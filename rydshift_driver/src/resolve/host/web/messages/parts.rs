@@ -3,7 +3,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fs::FsType;
-use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
 
 /// What of a standard type a message is made of: nothing beyond its own bytes, the values of
 /// its type arguments, or what does not cross.
@@ -11,7 +11,8 @@ pub(super) enum Parts {
     Own,
     Held(Held),
     Place,
-    Unwritten,
+    /// A type of the IR's own, which no definition path names.
+    Unnamed,
 }
 
 /// Which type arguments of a standard type are values it holds.
@@ -19,91 +20,9 @@ pub(super) enum Held {
     All,
     /// The first ones: what a collection allocates with is no part of a copy.
     First(usize),
-}
-
-/// Whether `standard` is an adapter a message copies as its own state and its sources'.
-pub(super) fn is_adapter(standard: StdType) -> bool {
-    matches!(
-        standard,
-        StdType::Iterated(
-            StdIterator::Take
-                | StdIterator::Skip
-                | StdIterator::StepBy
-                | StdIterator::Rev
-                | StdIterator::Chain
-                | StdIterator::Enumerate
-                | StdIterator::Fuse
-                | StdIterator::Zip
-                | StdIterator::Cycle
-                | StdIterator::Cloned
-                | StdIterator::Copied,
-        ) | StdType::Peekable
-    )
-}
-
-/// Whether `standard` lends a slice's or an option's elements, or steps through text: an
-/// iterator of what it has left of what it borrows.
-pub(super) fn is_lent(standard: StdType) -> bool {
-    matches!(
-        standard,
-        StdType::SliceIter
-            | StdType::OptionIter
-            | StdType::Chars
-            | StdType::CharIndices
-            | StdType::Bytes
-            | StdType::HashMapIter
-            | StdType::MapKeys
-            | StdType::MapValues
-            | StdType::BTreeMapRange
-            | StdType::Windows
-            | StdType::Chunks
-            | StdType::SplitWhitespace
-            | StdType::Lines
-            | StdType::StrSplit
-            | StdType::Iterated(
-                StdIterator::StrPieces
-                    | StdIterator::BTreeSetRange
-                    | StdIterator::Borrowing(
-                        Lender::Result
-                            | Lender::VecDeque
-                            | Lender::BinaryHeap
-                            | Lender::BTreeSet
-                            | Lender::HashSet
-                            | Lender::ChunksExact
-                            | Lender::RChunks
-                            | Lender::RChunksExact
-                            | Lender::LinkedList,
-                    ),
-            )
-    )
-}
-
-/// Whether `standard` is a source that repeats the value it holds, or gives one or none.
-pub(super) fn is_repeating(standard: StdType) -> bool {
-    matches!(
-        standard,
-        StdType::Iterated(
-            StdIterator::Repeat | StdIterator::RepeatN | StdIterator::Once | StdIterator::Empty
-        )
-    )
-}
-
-/// Whether `standard` gives up a collection's elements, the runtime's iterator of them.
-pub(super) fn is_owning(standard: StdType) -> bool {
-    matches!(
-        standard,
-        StdType::Iterated(StdIterator::Owning(
-            Owner::Vec
-                | Owner::Array
-                | Owner::Option
-                | Owner::Result
-                | Owner::VecDeque
-                | Owner::BinaryHeap
-                | Owner::BTreeSet
-                | Owner::HashSet
-                | Owner::LinkedList,
-        ))
-    )
+    /// The iterator it adapts and the closure it calls, beside the iterator it made of the last
+    /// item it took, whose front and back it holds: a flattening adapter's.
+    Flattening,
 }
 
 /// What a value of the standard type `standard` is made of, as a message.
@@ -181,6 +100,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::IoEmpty
         | StdType::IoRepeat
         | StdType::IoSink
+        // A buffer of vectored io lends its bytes, which cross as what it lends.
+        | StdType::IoSlice
         // Moved, a lock of threads has no thread waiting on it, and an error of a channel holds
         // no channel.
         | StdType::ThreadBuilder
@@ -221,18 +142,55 @@ pub(super) fn parts(standard: StdType) -> Parts {
                 | Lender::LinkedList,
             ),
         ) => Parts::Held(Held::All),
-        // What lends them mutably is a borrow that changes them in place.
-        StdType::Iterated(StdIterator::Borrowing(
-            Lender::ChunksMut
-            | Lender::OptionMut
-            | Lender::ResultMut
-            | Lender::VecDequeMut
-            | Lender::MapMut
-            | Lender::MapValuesMut
-            | Lender::BTreeMapRangeMut
-            | Lender::LinkedListMut,
-        )) => Parts::Place,
-        // An adapter holds its sources, and a source that repeats a value holds the value.
+        // A `char`'s escape, text's UTF-16 units, escapes and UTF-8 chunks, a byte slice's ASCII
+        // escape, a path's components and ancestors, and the process's arguments, variables and
+        // the paths a variable lists hold text alone: what they have left of it.
+        StdType::Iterated(
+            StdIterator::Borrowing(Lender::CharEscapeDebug)
+            | StdIterator::CharEscapeDefault
+            | StdIterator::CharEscapeUnicode
+            | StdIterator::StrEscapeDebug
+            | StdIterator::StrEscapeDefault
+            | StdIterator::StrEscapeUnicode
+            | StdIterator::EncodeUtf16
+            | StdIterator::EscapeAscii
+            | StdIterator::Utf8Chunks
+            | StdIterator::PathComponents
+            | StdIterator::PathIter
+            | StdIterator::PathAncestors
+            | StdIterator::Args
+            | StdIterator::ArgsOs
+            | StdIterator::Vars
+            | StdIterator::VarsOs
+            | StdIterator::SplitPaths,
+        ) => Parts::Own,
+        // What lends them mutably is a borrow that changes them in place, and what drains a
+        // collection takes from one it borrows mutably, which its drop changes; a directory's
+        // entries are read through a stream in this side's own table of them.
+        StdType::Iterated(
+            StdIterator::Borrowing(
+                Lender::ChunksMut
+                | Lender::OptionMut
+                | Lender::ResultMut
+                | Lender::VecDequeMut
+                | Lender::MapMut
+                | Lender::MapValuesMut
+                | Lender::BTreeMapRangeMut
+                | Lender::LinkedListMut,
+            )
+            | StdIterator::SlicePiecesMut
+            | StdIterator::ChunkByMut
+            | StdIterator::Draining(
+                Drainer::Vec | Drainer::String | Drainer::VecDeque | Drainer::BinaryHeap,
+            )
+            | StdIterator::HashDrain
+            | StdIterator::ReadDir,
+        ) => Parts::Place,
+        // An adapter holds the iterators it adapts, the function it calls and what it keeps; a
+        // source that repeats a value holds the value, and one that makes its items the function
+        // that makes them; a tree's set operation the elements it has left of both sets, and a
+        // hash set's those and what builds the hasher it finds by; a reader's iterator the
+        // reader; a slice's runs its elements and the function that splits or joins them.
         StdType::Iterated(
             StdIterator::Take
             | StdIterator::Skip
@@ -245,13 +203,54 @@ pub(super) fn parts(standard: StdType) -> Parts {
             | StdIterator::Cycle
             | StdIterator::Cloned
             | StdIterator::Copied
+            | StdIterator::Map
+            | StdIterator::Filter
+            | StdIterator::FilterMap
+            | StdIterator::Inspect
+            | StdIterator::SkipWhile
+            | StdIterator::TakeWhile
+            | StdIterator::MapWhile
+            | StdIterator::Scan
+            | StdIterator::DecodeUtf16
             | StdIterator::Repeat
             | StdIterator::RepeatN
-            | StdIterator::Once,
+            | StdIterator::Once
+            | StdIterator::FromFn
+            | StdIterator::Successors
+            | StdIterator::OnceWith
+            | StdIterator::RepeatWith
+            | StdIterator::HashSetDifference
+            | StdIterator::HashSetIntersection
+            | StdIterator::HashSetUnion
+            | StdIterator::HashSetSymmetricDifference
+            | StdIterator::IoBytes
+            | StdIterator::IoLines
+            | StdIterator::IoSplit
+            | StdIterator::SlicePieces
+            | StdIterator::ChunkBy,
         )
         | StdType::Peekable => Parts::Held(Held::All),
+        StdType::Iterated(
+            StdIterator::BTreeSetDifference
+            | StdIterator::BTreeSetIntersection
+            | StdIterator::BTreeSetUnion
+            | StdIterator::BTreeSetSymmetricDifference,
+        ) => Parts::Held(Held::First(1)),
+        StdType::Iterated(StdIterator::Flatten | StdIterator::FlatMap) => {
+            Parts::Held(Held::Flattening)
+        }
         // What gives up a collection's elements holds those it has left.
-        standard if is_owning(standard) => Parts::Held(Held::First(1)),
+        StdType::Iterated(StdIterator::Owning(
+            Owner::Vec
+            | Owner::Array
+            | Owner::Option
+            | Owner::Result
+            | Owner::VecDeque
+            | Owner::BinaryHeap
+            | Owner::BTreeSet
+            | Owner::HashSet
+            | Owner::LinkedList,
+        )) => Parts::Held(Held::First(1)),
         StdType::Vec
         | StdType::Box
         | StdType::VecDeque
@@ -321,11 +320,10 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::BufWriter
         | StdType::LineWriter
         | StdType::IntoInnerError => Parts::Held(Held::All),
-        // A shared pointer, a borrow of a lock, a cell or a collection, a buffer of vectored io, a
-        // thread, a channel's end, what wakes a task, and what holds a formatter or a panic's
-        // payload are the place they point at, or share one.
+        // A shared pointer, a borrow of a lock, a cell or a collection, a buffer of vectored io
+        // that may be changed, a thread, a channel's end, what wakes a task, and what holds a
+        // formatter or a panic's payload are the place they point at, or share one.
         StdType::Rc
-        | StdType::IoSlice
         | StdType::IoSliceMut
         | StdType::Weak
         | StdType::MutexGuard
@@ -364,8 +362,6 @@ pub(super) fn parts(standard: StdType) -> Parts {
         // A future that has run is the suspended frame of its body, which a generator of this
         // side's holds and no copy can be made of.
         | StdType::Future => Parts::Place,
-        StdType::RangeView
-        | StdType::Iterated(_)
-        | StdType::Iterator => Parts::Unwritten,
+        StdType::RangeView | StdType::Iterator => Parts::Unnamed,
     }
 }

@@ -16,7 +16,7 @@ mod parts;
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
-use parts::{Held, Parts, is_adapter, is_lent, is_owning, is_repeating, parts};
+use parts::{Held, Parts, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
 /// parameters cross by the codecs it is handed of them where `handed` says so.
@@ -57,12 +57,14 @@ impl Messages<'_> {
 #[derive(Clone, Copy)]
 pub(in crate::resolve) enum Uncopied<'tcx> {
     /// A place in the memory of the side that sends it, or what shares one: a pointer, a
-    /// borrow that may change it, a closure, what holds a lock or a thread, a channel's end, a
-    /// value held in this side's island or by the platform. The other side has no copy of it.
+    /// borrow that may change it, a suspended coroutine, what holds a lock or a thread, a
+    /// channel's end, a value held in this side's island or by the platform. The other side has
+    /// no copy of it.
     Place(Ty<'tcx>),
     /// A type the type parameters around the spawn choose.
     Chosen(Ty<'tcx>),
-    /// A value of the standard library the runtime writes no codec of yet.
+    /// A type no translated crate declares and the standard library's definitions do not name,
+    /// whose parts are unknown.
     Unwritten(Ty<'tcx>),
 }
 
@@ -85,7 +87,7 @@ pub(in crate::resolve) fn uncopied_message<'tcx>(
             "rydshift: a worker's messages cross as the bytes of their type, and `{part}` names no type a codec can be written of{whole}"
         ),
         Uncopied::Unwritten(_) => format!(
-            "rydshift: a worker's messages cross as copies, and the runtime writes no copy of `{part}` yet{whole}"
+            "rydshift: a worker's messages cross as copies, and `{part}` is a type of no translated crate, whose parts no copy can be written of{whole}"
         ),
     }
 }
@@ -139,10 +141,16 @@ impl<'tcx> MessageCx<'_, 'tcx> {
                     None => self.adt_uncopied(adt.did(), ty, args, messages, span),
                 }
             }
+            // A closure is code both sides load, and crosses as what it captured: a capture by
+            // a shared borrow as a copy of what it borrows.
+            TyKind::Closure(_, args) => args
+                .as_closure()
+                .upvar_tys()
+                .iter()
+                .find_map(|capture| self.uncopied(capture, messages, span)),
             TyKind::Foreign(_)
             | TyKind::RawPtr(..)
             | TyKind::Ref(_, _, ty::Mutability::Mut)
-            | TyKind::Closure(..)
             | TyKind::CoroutineClosure(..)
             | TyKind::Coroutine(..)
             | TyKind::CoroutineWitness(..) => Some(Uncopied::Place(ty)),
@@ -219,17 +227,29 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         span: Span,
     ) -> Option<Uncopied<'tcx>> {
         let types: Vec<Ty<'tcx>> = args.types().collect();
-        // An adapter crosses as its own state and its sources', each of which must be one of the
-        // runtime's iterators a copy is written of.
-        if is_adapter(standard) && !types.iter().all(|source| self.stepped_source(*source)) {
-            return Some(Uncopied::Unwritten(ty));
-        }
+        let flattened: Vec<Ty<'tcx>>;
         let held = match parts(standard) {
             Parts::Own => return None,
             Parts::Place => return Some(Uncopied::Place(ty)),
-            Parts::Unwritten => return Some(Uncopied::Unwritten(ty)),
+            Parts::Unnamed => return Some(Uncopied::Unwritten(ty)),
             Parts::Held(Held::All) => types.as_slice(),
             Parts::Held(Held::First(count)) => types.get(..count).unwrap_or_default(),
+            // What a flattening adapter holds of the iterable each item is is the iterator made
+            // of it.
+            Parts::Held(Held::Flattening) => {
+                let inner = self.flattened_inner(standard, &types);
+                let Some(inner) = inner else {
+                    return Some(Uncopied::Unwritten(ty));
+                };
+                flattened = match (standard, types.as_slice()) {
+                    (StdType::Iterated(StdIterator::FlatMap), [source, _, function]) => {
+                        vec![*source, *function, inner]
+                    }
+                    (_, [source, ..]) => vec![*source, inner],
+                    (_, []) => return Some(Uncopied::Unwritten(ty)),
+                };
+                flattened.as_slice()
+            }
         };
         // A key's records, and those of what builds a hash map's hashers.
         if let (StdType::HashMap, [key, _, state]) | (StdType::HashSet, [key, state]) =
@@ -264,28 +284,88 @@ impl<'tcx> MessageCx<'_, 'tcx> {
                 self.keep_clones(*source, messages, span);
             }
         }
+        // A set operation finds what it has left of one set in the other by their elements'
+        // records.
+        if let (
+            StdType::Iterated(
+                StdIterator::HashSetDifference
+                | StdIterator::HashSetIntersection
+                | StdIterator::HashSetUnion
+                | StdIterator::HashSetSymmetricDifference,
+            ),
+            [element, state],
+        ) = (standard, held)
+        {
+            self.keep(StdTrait::Hash, *element, messages, span);
+            self.keep(StdTrait::PartialEq, *element, messages, span);
+            self.keep(StdTrait::BuildHasher, *state, messages, span);
+        }
+        if let (
+            StdType::Iterated(
+                StdIterator::BTreeSetDifference
+                | StdIterator::BTreeSetIntersection
+                | StdIterator::BTreeSetUnion
+                | StdIterator::BTreeSetSymmetricDifference,
+            ),
+            [element],
+        ) = (standard, held)
+        {
+            self.keep(StdTrait::Ord, *element, messages, span);
+        }
+        // A flattening adapter is made again turning each item into an iterator as its
+        // `IntoIterator` does.
+        if let StdType::Iterated(StdIterator::Flatten | StdIterator::FlatMap) = standard {
+            let iterable = if standard == StdType::Iterated(StdIterator::FlatMap) {
+                types.get(1).copied()
+            } else {
+                types
+                    .first()
+                    .and_then(|source| self.resolver.iterator_item(*source))
+            };
+            if let Some(iterable) = iterable {
+                self.keep(StdTrait::IntoIterator, iterable, messages, span);
+            }
+        }
+        // A reader's iterator is made again reading through its reader's record.
+        if let (StdType::Iterated(StdIterator::IoBytes), [reader]) = (standard, held) {
+            self.keep(StdTrait::IoRead, *reader, messages, span);
+        }
+        if let (StdType::Iterated(StdIterator::IoLines | StdIterator::IoSplit), [reader]) =
+            (standard, held)
+        {
+            self.keep(StdTrait::BufRead, *reader, messages, span);
+        }
+        // An iterator of the program's that an adapter holds is made again stepping through its
+        // records, as the adapter stepped it.
+        if matches!(standard, StdType::Iterated(_) | StdType::Peekable) {
+            for part in held {
+                if self.is_program_iterator(*part) {
+                    self.keep(StdTrait::Iterator, *part, messages, span);
+                    self.keep(StdTrait::DoubleEndedIterator, *part, messages, span);
+                    self.keep(StdTrait::ExactSizeIterator, *part, messages, span);
+                }
+            }
+        }
         held.iter()
             .find_map(|part| self.uncopied(*part, messages, span))
     }
 
-    /// Whether `ty` is an iterator the runtime copies stepped: one that gives up or lends a
-    /// collection's elements, steps through text or repeats a value, or an adapter of those.
-    fn stepped_source(&self, ty: Ty<'tcx>) -> bool {
-        let TyKind::Adt(adt, args) = ty.kind() else {
-            return false;
+    /// Whether `ty` is an iterator of a translated crate's, which the runtime steps through its
+    /// record.
+    fn is_program_iterator(&self, ty: Ty<'tcx>) -> bool {
+        matches!(ty.kind(), TyKind::Adt(adt, _) if self.resolver.is_user(adt.did()))
+            && self.resolver.iterator_item(ty).is_some()
+    }
+
+    /// The iterator a flattening adapter makes of each item: of `FlatMap<I, U, F>`'s `U`, and of
+    /// `Flatten<I>`'s item.
+    fn flattened_inner(&self, standard: StdType, types: &[Ty<'tcx>]) -> Option<Ty<'tcx>> {
+        let iterable = if standard == StdType::Iterated(StdIterator::FlatMap) {
+            *types.get(1)?
+        } else {
+            self.resolver.iterator_item(*types.first()?)?
         };
-        match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
-            Some(standard)
-                if is_owning(standard) || is_lent(standard) || is_repeating(standard) =>
-            {
-                true
-            }
-            Some(StdType::HashMapIntoIter) => true,
-            Some(standard) if is_adapter(standard) => {
-                args.types().all(|source| self.stepped_source(source))
-            }
-            Some(_) | None => false,
-        }
+        self.resolver.made_iterator(iterable)
     }
 
     /// Keeps the proof that what the iterator `ty` yields implements `trait_id`.
@@ -301,16 +381,20 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         }
     }
 
-    /// Keeps the proofs of `Clone` of what the stepped iterator `ty` yields, and of what each
-    /// iterator it holds does: a clone of it clones each.
+    /// Keeps the proofs of `Clone` of what the iterator `ty` yields and of `ty` itself, and of
+    /// what each part a standard iterator holds is: a clone of it clones each.
     fn keep_clones(&self, ty: Ty<'tcx>, messages: &mut Messages<'tcx>, span: Span) {
         self.keep_item(StdTrait::Clone, ty, messages, span);
+        self.keep(StdTrait::Clone, ty, messages, span);
         let TyKind::Adt(adt, args) = ty.kind() else {
             return;
         };
-        if StdType::parse(&std_path(self.resolver.tcx, adt.did())).is_some_and(is_adapter) {
-            for source in args.types() {
-                self.keep_clones(source, messages, span);
+        if matches!(
+            StdType::parse(&std_path(self.resolver.tcx, adt.did())),
+            Some(StdType::Iterated(_) | StdType::Peekable)
+        ) {
+            for part in args.types() {
+                self.keep_clones(part, messages, span);
             }
         }
     }

@@ -15,7 +15,7 @@ import type { SliceMut } from "./slice-mut.ts";
 import { Debug as DebugSlice } from "./records.ts";
 
 /** How the runs between matches are cut, as Rust's iterator types each cut them. */
-type Cut = "split" | "inclusive";
+export type Cut = "split" | "inclusive";
 
 /**
  * Where a split of a slice stands: what it splits, what it has left between `start` and `end`,
@@ -143,6 +143,11 @@ class Runs<T, Piece extends Slice<T>> extends Iter<Piece> {
     return this.cut === "split" ? [1, some(left + 1)] : [1, some(Math.max(1, left))];
   }
 
+  /** What splits it and how, which a worker's message copies. */
+  get how(): { readonly matches: (element: T) => boolean; readonly cut: Cut } {
+    return { matches: this.matches, cut: this.cut };
+  }
+
   /** What it splits and where it stands. */
   get at(): Omit<PiecesAt<T>, "left"> {
     return { values: this.values, start: this.start, end: this.end, finished: this.finished };
@@ -156,8 +161,15 @@ class Runs<T, Piece extends Slice<T>> extends Iter<Piece> {
   }
 }
 
+/** How a split of a slice was made: what splits it, how, and from which end. */
+export interface PiecesMade<T> {
+  readonly matches: (element: T) => boolean;
+  readonly cut: Cut;
+  readonly taking: Taking;
+}
+
 /** Which end `Pieces` takes runs from, and how many it gives before the rest. */
-interface Taking {
+export interface Taking {
   readonly backward: boolean;
   /** `splitn`'s count; none for an iterator that gives every run. */
   readonly count: number | undefined;
@@ -176,6 +188,11 @@ export class Pieces<T, Piece extends Slice<T>> extends Iter<Piece> {
     const copy = new Pieces(this.runs.cloneWith(matches), this.taking);
     copy.left = this.left;
     return copy;
+  }
+
+  /** What splits it, how, and from which end, which a worker's message copies. */
+  get how(): PiecesMade<T> {
+    return { ...this.runs.how, taking: this.taking };
   }
 
   /** What it splits and where it stands, which a worker's message copies. */
@@ -256,6 +273,11 @@ function lent<T>(): Windowing<T, SliceMut<T>> {
 
 const EVERY: Taking = { backward: false, count: undefined };
 const BACKWARD: Taking = { backward: true, count: undefined };
+
+/** A split of `values`, shared, made as `cut` and `taking` say. */
+export function piecesOf<T>(values: Slice<T>, matches: (element: T) => boolean, cut: Cut, taking: Taking): Pieces<T, Slice<T>> {
+  return new Pieces(runs(values, matches, cut, shared()), taking);
+}
 
 export function split<T>(values: Slice<T>, matches: (element: T) => boolean): Iter<Slice<T>> {
   return new Pieces(runs(values, matches, "split", shared()), EVERY);

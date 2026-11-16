@@ -18,6 +18,7 @@ import {
 } from "../../iter/clone.ts";
 import {
 	ArrayIter,
+	BoxedIter,
 	ChainIter,
 	CycleIter,
 	type DoubleEndedIter,
@@ -41,6 +42,11 @@ import { itemClone, type Items } from "./items.ts";
 export function steppedClone<T>(items: Items<T>): Clone<Iter<T>> {
 	const record: Clone<Iter<T>> = {
 		clone(iterator, at) {
+			for (const adapted of items.adapted) {
+				const made = adapted.clone(iterator, at);
+				if (made !== undefined) return made;
+			}
+			if (iterator instanceof BoxedIter) return new BoxedIter(record.clone(iterator.source, at));
 			if (iterator instanceof ArrayIter) {
 				const cloned = iterator.cloned;
 				if (cloned === undefined) return panic("rydshift: a worker's message holds a cycle of what no clone made");
@@ -57,10 +63,6 @@ export function steppedClone<T>(items: Items<T>): Clone<Iter<T>> {
 			if (iterator instanceof RepeatIter) return cloneRepeat(itemClone(items)).clone(iterator, at);
 			if (iterator instanceof RepeatNIter) return cloneRepeatN(itemClone(items)).clone(iterator, at);
 			if (iterator instanceof TextIter) return cloneText<T>().clone(iterator, at);
-			for (const adapted of items.adapted) {
-				const made = adapted.clone(iterator, at);
-				if (made !== undefined) return made;
-			}
 			return panic("rydshift: a worker's message holds a cycle of an iterator no clone is written of");
 		},
 	};

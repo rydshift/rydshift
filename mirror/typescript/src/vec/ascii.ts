@@ -29,7 +29,8 @@ function escapedByte(byte: number): string {
   return byte >= 0x20 && byte <= 0x7e ? String.fromCharCode(byte) : `\\x${byte.toString(16).padStart(2, "0")}`;
 }
 
-const escapeByte = (byte: number): Iterable<number> => of([...escapedByte(byte)].map((character) => character.charCodeAt(0)));
+/** What `escape_ascii` makes each byte into. */
+export const escapeByte = (byte: number): Iterable<number> => of([...escapedByte(byte)].map((character) => character.charCodeAt(0)));
 
 export type EscapeAscii = FlatMapIter<number, Iterable<number>, number>;
 

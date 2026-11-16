@@ -26,6 +26,7 @@ export function mapTracked<T, U>(
     self,
     (value: T): U => tracked(value, stdLocations().iterators.mapClosureCall),
     tracked,
+    mapper,
   );
 }
 

@@ -29,6 +29,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let flattened = impls
             .iter()
             .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator))?;
+        self.iterable_into(flattened, span)
+    }
+
+    /// What turns a value the proof `flattened` of `IntoIterator` is of into an iterator, when
+    /// it is not an iterator of the runtime's itself.
+    pub(crate) fn iterable_into(
+        &self,
+        flattened: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
         if matches!(
             flattened.trait_ref.self_ty,
             Type::Adt(..) | Type::Parameter(_) | Type::Projection { .. }

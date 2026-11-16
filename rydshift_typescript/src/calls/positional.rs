@@ -70,7 +70,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The runtime's `Holds` of what each item of `inner` holds, as Rust's flattening tells from
     /// its type, where it is not any number: an array's length, or at most one for an option, a
     /// result or an array of no item or one given up.
-    pub(super) fn holds(&self, inner: &Type) -> Option<JsExpression<'a>> {
+    pub(crate) fn holds(&self, inner: &Type) -> Option<JsExpression<'a>> {
         let held = |kind: HoldsKind, size: Option<u64>| {
             let mut fields = vec![(
                 HoldsField::Kind.as_str().to_owned(),

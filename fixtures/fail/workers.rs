@@ -113,13 +113,13 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// A map holds the function it maps by, which no codec of a map is written beside yet.
-pub fn iterating(scope: &Global) {
-    let _ = Worker::spawn(scope, run_iterating);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::iter::Map<std::vec::IntoIter<u8>, fn(u8) -> u8>` yet
+// A drain takes its elements out of a vector it borrows mutably, which its drop changes.
+pub fn draining(scope: &Global) {
+    let _ = Worker::spawn(scope, run_draining);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and `std::vec::Drain<'_, u8>` is a place in the memory of the side that sends it, which the other side has no copy of
 }
 
-pub fn run_iterating(scope: WorkerScope<std::iter::Map<std::vec::IntoIter<u8>, fn(u8) -> u8>, u8>) {
+pub fn run_draining(scope: WorkerScope<std::vec::Drain<'static, u8>, u8>) {
     let _ = scope;
 }
 

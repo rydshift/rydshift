@@ -451,6 +451,7 @@ pub mod fmt;
 pub mod format_spec;
 pub mod integer;
 pub mod island;
+pub mod island_iterators;
 pub mod iterator;
 pub mod javascript;
 pub mod kernels;

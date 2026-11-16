@@ -16,7 +16,7 @@ import { elements, ringOf, type VecDeque, zeroSized } from "../collections/vec-d
 import { LinkedList, pushBack as pushBackLinkedList } from "../collections/linked-list/linked-list.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
 import { Cell, RefCell } from "../cell/cell.ts";
-import { fromOnce, type Kind, newOnce, OnceCell } from "../cell/once.ts";
+import { fromOnce, type Kind, LazyCell, newOnce, OnceCell } from "../cell/once.ts";
 import type { BuildHasher } from "../hash/build.ts";
 import { BuildHasherDefault } from "../hash/build.ts";
 import { RandomState } from "../hash/random.ts";
@@ -276,6 +276,41 @@ export function onceCell<T>(held: Wire<T>): Wire<OnceCell<T>> {
 
 export function onceLock<T>(held: Wire<T>): Wire<OnceCell<T>> {
   return once(held, "lock");
+}
+
+/**
+ * A `LazyCell<T, F>` or a `LazyLock<T, F>`: the function that makes its value while it has not,
+ * the value once made, or that the function panicked.
+ */
+function lazy<T>(held: Wire<T>, make: Wire<() => T>, kind: Kind): Wire<LazyCell<T>> {
+	return {
+		encode(writer, value) {
+			const state = value.state;
+			if (state.tag === "uninit") {
+				writeU8(writer, 0);
+				make.encode(writer, state.make);
+			} else if (state.tag === "init") {
+				writeU8(writer, 1);
+				held.encode(writer, state.value);
+			} else {
+				writeU8(writer, 2);
+			}
+		},
+		decode(reader) {
+			const tag = readU8(reader);
+			if (tag === 0) return new LazyCell<T>({ tag: "uninit", make: make.decode(reader) }, kind);
+			if (tag === 1) return new LazyCell<T>({ tag: "init", value: held.decode(reader) }, kind);
+			return new LazyCell<T>({ tag: "poisoned" }, kind);
+		},
+	};
+}
+
+export function lazyCell<T>(held: Wire<T>, make: Wire<() => T>): Wire<LazyCell<T>> {
+	return lazy(held, make, "cell");
+}
+
+export function lazyLock<T>(held: Wire<T>, make: Wire<() => T>): Wire<LazyCell<T>> {
+	return lazy(held, make, "lock");
 }
 
 /** A `RefCell<T>`: its borrows, as its bytes count them, and its value. */

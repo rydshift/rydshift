@@ -206,6 +206,17 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::RefCell => member(IslandMember::RefCell, vec![part(0)]),
             Message::OnceCell => member(IslandMember::OnceCell, vec![part(0)]),
             Message::OnceLock => member(IslandMember::OnceLock, vec![part(0)]),
+            Message::LazyCell => member(IslandMember::LazyCell, vec![part(0), part(1)]),
+            Message::LazyLock => member(IslandMember::LazyLock, vec![part(0), part(1)]),
+            // What a buffer of vectored io lends crosses as a byte slice does.
+            Message::IoSlice => self.crossing_wire(
+                &Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                },
+                crossing,
+                span,
+            ),
             Message::Cursor => member(IslandMember::Cursor, vec![part(0)]),
             Message::IoTake => member(IslandMember::IoTake, vec![part(0)]),
             Message::IoChain => member(IslandMember::IoChain, vec![part(0), part(1)]),
@@ -234,7 +245,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::SteppedIter => match ty.iterator_item() {
                 Some(item) => member(
                     IslandMember::SteppedIter,
-                    vec![self.stepped_items(item, proofs, span)],
+                    vec![self.stepped_items(item, &[ty], proofs, span)],
                 ),
                 None => self.uncrossed(span, crossing, "an iterator without its item"),
             },
@@ -267,7 +278,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 match item {
                     Some(item) => member(
                         IslandMember::SteppedIter,
-                        vec![self.stepped_items(&item, proofs, span)],
+                        vec![self.stepped_items(&item, &[ty], proofs, span)],
                     ),
                     None => self.uncrossed(span, crossing, "a lending iterator without its item"),
                 }

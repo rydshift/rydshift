@@ -2,8 +2,8 @@
 // message: `Zip`, `Enumerate` by how the crate holds `usize`, `Cloned` and `Copied`. Each is handed
 // what crosses of its sources' items, and is one of the adapters its own items may be made by.
 import { copied, enumerate, enumerateWide } from "../../iter/adapters.ts";
-import { cloneCopied, cloneCrossedEnumerate, cloneCrossedText, cloneEnumerate, cloneZip } from "../../iter/clone.ts";
-import { ClonedIter, CopiedIter, CrossedIter, EnumerateIter, type Iter, TextIter, ZipIter } from "../../iter/iter.ts";
+import { cloneChain, cloneCopied, cloneCrossedEnumerate, cloneCrossedText, cloneEnumerate, cloneZip } from "../../iter/clone.ts";
+import { ChainIter, ClonedIter, CopiedIter, CrossedIter, EnumerateIter, type Iter, TextIter, ZipIter } from "../../iter/iter.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Clone } from "../../lang/traits.ts";
 import { steppedClone } from "./clone.ts";
@@ -172,5 +172,32 @@ export function copiedItems<T>(source: Items<T>, copy: ((value: T) => T) | undef
 		},
 		read: (reader): Iter<T> => copied(wire.decode(reader), copy),
 		clone: (value, at) => (value instanceof CopiedIter ? cloneCopied(steppedClone(source)).clone(value, at) : undefined),
+	};
+}
+
+/**
+ * `Chain<A, B>`: each half while it holds one, each by the codec of its own sources, which the
+ * other's need not share.
+ */
+export function chained<T>(first: Items<T>, second: Items<T>): Adapted<T> {
+	const firstWire = steppedIter(first);
+	const secondWire = steppedIter(second);
+	const writeHalf = (writer: Writer, wire: typeof firstWire, held: Iter<T> | null): undefined => {
+		writeLength(writer, held === null ? 0 : 1);
+		if (held !== null) wire.encode(writer, held);
+	};
+	const readHalf = (reader: Reader, wire: typeof firstWire): Iter<T> | null => (readU32(reader) === 1 ? wire.decode(reader) : null);
+	return {
+		holds: (value) => value instanceof ChainIter,
+		write(writer, value) {
+			if (!(value instanceof ChainIter)) return unheld("a chain");
+			writeHalf(writer, firstWire, value.first);
+			writeHalf(writer, secondWire, value.second);
+		},
+		read(reader) {
+			const held = readHalf(reader, firstWire);
+			return new ChainIter(held, readHalf(reader, secondWire));
+		},
+		clone: (value, at) => (value instanceof ChainIter ? cloneChain(steppedClone(first), steppedClone(second)).clone(value, at) : undefined),
 	};
 }

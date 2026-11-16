@@ -25,6 +25,8 @@ export {
   refCell,
   onceCell,
   onceLock,
+  lazyCell,
+  lazyLock,
   reverse,
   vecDeque,
   linkedList,
@@ -115,5 +117,42 @@ export { items } from "../iterator-messages/items.ts";
 export { mapKeys, mapValues } from "../iterator-messages/map-half.ts";
 export { matchIndices, matchIndicesCrossed, matchIndicesWide, textSplits } from "../text-messages.ts";
 export { steppedIter } from "../iterator-messages/stepped.ts";
-export { charIndicesCrossed, clonedItems, copiedItems, enumerated, enumeratedCrossed, enumeratedWide, zipped } from "../iterator-messages/adapted.ts";
+export { chained, charIndicesCrossed, clonedItems, copiedItems, enumerated, enumeratedCrossed, enumeratedWide, zipped } from "../iterator-messages/adapted.ts";
+export {
+  filtered,
+  filterMapped,
+  flatMapped,
+  flattened,
+  fromFn,
+  inspected,
+  iterableItself,
+  mapped,
+  mappedWhile,
+  onceWith,
+  repeatWith,
+  scanned,
+  scanReference,
+  scanValue,
+  skippedWhile,
+  successors,
+  takenWhile,
+} from "../iterator-messages/called.ts";
+export {
+  chunkBy,
+  decodedUtf16,
+  encodedUtf16,
+  fixed,
+  handedIter,
+  mapHalfIter,
+  programIter,
+  slicePieces,
+  utf8Chunks,
+} from "../iterator-messages/sources.ts";
+export { btreeDifference, btreeIntersection, btreeSymmetricDifference, btreeUnion, hashSetOperation } from "../iterator-messages/sets.ts";
+export { args, argsOs, pathAncestors, pathComponents, pathIter, splitPaths, vars, varsOs } from "../iterator-messages/os.ts";
+export { readerBytes, readerLines, readerSplit } from "../iterator-messages/readers.ts";
+export { escapeDefault as escapeCharDefault, escapeUnicode as escapeCharUnicode } from "../../char/escapes.ts";
+export { escapeDebug as escapeCharDebug } from "../../char/char.ts";
+export { escapeByte } from "../../vec/ascii.ts";
+export { cloneShared } from "../../lang/closure.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";

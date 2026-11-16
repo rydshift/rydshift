@@ -124,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The `SizeHint` of a reader of `ty`, which Rust specializes by the type: a byte slice's, an
     /// `io::empty`'s, an `io::repeat`'s, a `Take`'s, a `Chain`'s and a `BufReader`'s of what they read, a `&mut`'s
     /// and a box's of what they reach. `None` for any other, which hints nothing.
-    fn reader_hint(&self, ty: &Type) -> Option<JsExpression<'a>> {
+    pub(crate) fn reader_hint(&self, ty: &Type) -> Option<JsExpression<'a>> {
         let io = |member: &str| self.runtime_member(RuntimeValue::Io, member);
         match ty {
             Type::Reference {

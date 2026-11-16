@@ -43,6 +43,11 @@ pub(super) enum Message {
     RefCell,
     OnceCell,
     OnceLock,
+    /// A lazy cell or lock: the function that makes its value, the value once made, or neither.
+    LazyCell,
+    LazyLock,
+    /// A buffer of vectored io, as the bytes it lends.
+    IoSlice,
     Cursor,
     IoTake,
     IoChain,
@@ -220,6 +225,9 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::RefCell => Carried::Message(Message::RefCell),
         StdType::OnceCell => Carried::Message(Message::OnceCell),
         StdType::OnceLock => Carried::Message(Message::OnceLock),
+        StdType::LazyCell => Carried::Message(Message::LazyCell),
+        StdType::LazyLock => Carried::Message(Message::LazyLock),
+        StdType::IoSlice => Carried::Message(Message::IoSlice),
         StdType::Cursor => Carried::Message(Message::Cursor),
         StdType::IoTake => Carried::Message(Message::IoTake),
         StdType::IoChain => Carried::Message(Message::IoChain),
@@ -258,6 +266,25 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | Owner::HashSet
             | Owner::LinkedList,
         )) => Carried::Message(Message::OwningIter),
+        // What borrows mutably, drains or holds an operating system's handle is a place.
+        StdType::Iterated(
+            StdIterator::SlicePiecesMut
+            | StdIterator::ChunkByMut
+            | StdIterator::Draining(_)
+            | StdIterator::HashDrain
+            | StdIterator::ReadDir
+            | StdIterator::Borrowing(
+                Lender::ChunksMut
+                | Lender::OptionMut
+                | Lender::ResultMut
+                | Lender::VecDequeMut
+                | Lender::MapMut
+                | Lender::MapValuesMut
+                | Lender::BTreeMapRangeMut
+                | Lender::LinkedListMut,
+            ),
+        ) => Carried::Uncrossed,
+        // Every other is copied as the runtime steps it, each part by the codec of its type.
         StdType::Iterated(
             StdIterator::Take
             | StdIterator::Skip
@@ -270,12 +297,56 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | StdIterator::Cycle
             | StdIterator::Cloned
             | StdIterator::Copied
+            | StdIterator::Map
+            | StdIterator::Filter
+            | StdIterator::FilterMap
+            | StdIterator::Inspect
+            | StdIterator::SkipWhile
+            | StdIterator::TakeWhile
+            | StdIterator::MapWhile
+            | StdIterator::Scan
+            | StdIterator::Flatten
+            | StdIterator::FlatMap
+            | StdIterator::DecodeUtf16
             | StdIterator::Repeat
             | StdIterator::RepeatN
-            | StdIterator::BTreeSetRange
-            | StdIterator::StrPieces
             | StdIterator::Once
             | StdIterator::Empty
+            | StdIterator::FromFn
+            | StdIterator::Successors
+            | StdIterator::OnceWith
+            | StdIterator::RepeatWith
+            | StdIterator::BTreeSetRange
+            | StdIterator::StrPieces
+            | StdIterator::SlicePieces
+            | StdIterator::ChunkBy
+            | StdIterator::HashSetDifference
+            | StdIterator::HashSetIntersection
+            | StdIterator::HashSetUnion
+            | StdIterator::HashSetSymmetricDifference
+            | StdIterator::BTreeSetDifference
+            | StdIterator::BTreeSetIntersection
+            | StdIterator::BTreeSetUnion
+            | StdIterator::BTreeSetSymmetricDifference
+            | StdIterator::StrEscapeDebug
+            | StdIterator::StrEscapeDefault
+            | StdIterator::StrEscapeUnicode
+            | StdIterator::CharEscapeDefault
+            | StdIterator::CharEscapeUnicode
+            | StdIterator::EncodeUtf16
+            | StdIterator::EscapeAscii
+            | StdIterator::Utf8Chunks
+            | StdIterator::PathComponents
+            | StdIterator::PathIter
+            | StdIterator::PathAncestors
+            | StdIterator::Args
+            | StdIterator::ArgsOs
+            | StdIterator::Vars
+            | StdIterator::VarsOs
+            | StdIterator::SplitPaths
+            | StdIterator::IoBytes
+            | StdIterator::IoLines
+            | StdIterator::IoSplit
             | StdIterator::Borrowing(
                 Lender::Result
                 | Lender::VecDeque
@@ -285,7 +356,8 @@ pub(super) fn carried(standard: StdType) -> Carried {
                 | Lender::ChunksExact
                 | Lender::RChunks
                 | Lender::RChunksExact
-                | Lender::LinkedList,
+                | Lender::LinkedList
+                | Lender::CharEscapeDebug,
             ),
         )
         | StdType::Peekable => Carried::Message(Message::SteppedIter),
@@ -400,7 +472,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::PeekMut
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)
-        | StdType::Iterated(_)
         | StdType::JoinHandle
         | StdType::ScopedJoinHandle
         | StdType::ThreadScope
@@ -421,15 +492,11 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::RecvTimeoutError
         // A file is a descriptor in this side's own table of them.
         | StdType::Fs(FsType::File)
-        | StdType::IoSlice
         | StdType::IoSliceMut
         | StdType::StdoutLock
         | StdType::StdinLock
         | StdType::StderrLock
         | StdType::PanicHookInfo
-        // A lazy cell holds the closure that makes its value, which no message carries.
-        | StdType::LazyCell
-        | StdType::LazyLock
         | StdType::Iterator => Carried::Uncrossed,
     }
 }

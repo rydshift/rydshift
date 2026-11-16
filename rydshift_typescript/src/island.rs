@@ -7,6 +7,8 @@ pub(crate) mod check;
 mod codec_parameters;
 mod standard_wire;
 mod stepped_items;
+mod stepped_parts;
+mod stepped_sources;
 mod value_wire;
 pub(crate) mod wasm;
 mod wire;

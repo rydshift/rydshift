@@ -1001,6 +1001,8 @@ export class MapIter<T, U> extends Iter<U> {
     readonly source: Iter<T>,
     readonly mapper: (value: T) => U,
     readonly trackedMapper?: (value: T, at: Location) => U,
+    /** The program's function a tracked map calls, which a worker's message crosses as itself. */
+    readonly called?: (value: T, caller: Location, traitCaller: Location) => U,
   ) {
     super();
   }
@@ -1009,7 +1011,7 @@ export class MapIter<T, U> extends Iter<U> {
   }
   /** A map of `source` by `mapper`, made as this one is: a clone keeps what its kind does. */
   remapped(source: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
-    return new MapIter(source, mapper, this.trackedMapper);
+    return new MapIter(source, mapper, this.trackedMapper, this.called);
   }
   next(): Option<U> {
     const value = this.source.next();

@@ -5,6 +5,7 @@
 import {
 	type Access,
 	ArrayIter,
+	BoxedIter,
 	ChainIter,
 	CycleIter,
 	type FuseEnd,
@@ -40,6 +41,7 @@ const REPEAT_N = 9;
 const CYCLE = 10;
 const TEXT = 11;
 const ADAPTED = 12;
+const BOXED = 13;
 
 const FUSE_ENDS: readonly FuseEnd[] = ["drops", "keeps"];
 
@@ -66,7 +68,18 @@ export function steppedIter<T>(items: Items<T>): Wire<Iter<T>> {
 	const cached = option(items.wire);
 	const wire: Wire<Iter<T>> = of<Iter<T>>({
 		encode(writer, value) {
-			if (value instanceof ArrayIter) {
+			// An adapter whose sources the compiler composed the codecs of comes first: a chain of
+			// two whose items cross alike is one.
+			const index = items.adapted.findIndex((adapted) => adapted.holds(value));
+			const adapted = items.adapted[index];
+			if (adapted !== undefined) {
+				writeU8(writer, ADAPTED);
+				writeU8(writer, index);
+				adapted.write(writer, value);
+			} else if (value instanceof BoxedIter) {
+				writeU8(writer, BOXED);
+				wire.encode(writer, value.source);
+			} else if (value instanceof ArrayIter) {
 				writeU8(writer, ELEMENTS);
 				elements.encode(writer, value);
 			} else if (value instanceof TakeIter) {
@@ -128,12 +141,7 @@ export function steppedIter<T>(items: Items<T>): Wire<Iter<T>> {
 					writeU8(writer, width);
 				}
 			} else {
-				const index = items.adapted.findIndex((adapted) => adapted.holds(value));
-				const adapted = items.adapted[index];
-				if (adapted === undefined) return panic("rydshift: a worker's message holds an iterator whose source is one no copy is written of");
-				writeU8(writer, ADAPTED);
-				writeU8(writer, index);
-				adapted.write(writer, value);
+				return panic("rydshift: a worker's message holds an iterator whose source is one no copy is written of");
 			}
 		},
 		decode(reader) {
@@ -203,6 +211,8 @@ export function steppedIter<T>(items: Items<T>): Wire<Iter<T>> {
 					}
 					return new TextIter(left, widths);
 				}
+				case BOXED:
+					return new BoxedIter(wire.decode(reader));
 				case ADAPTED: {
 					const adapted = items.adapted[readU8(reader)];
 					if (adapted === undefined) return panic("rydshift: a worker's message holds an adapter of no kind its items have");

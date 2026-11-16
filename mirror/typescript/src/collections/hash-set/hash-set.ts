@@ -248,14 +248,33 @@ export function union<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): ChainIte
   return chain(iter(larger), difference(smaller, larger));
 }
 
+/**
+ * What a set operation keeps of the elements it walks: those `set` holds, or those it does not.
+ * It carries the set, which a worker's message copies beside what the walk has left.
+ */
+export interface Membership<T, S> {
+  (value: T): boolean;
+  readonly set: HashSet<T, S>;
+  readonly held: boolean;
+}
+
+export function membership<T, S>(set: HashSet<T, S>, held: boolean): Membership<T, S> {
+  return Object.assign((value: T) => contains(set, value) === held, { set, held });
+}
+
+/** Whether `predicate` is a set operation's, and not a program's. */
+export function isMembership<T, S>(predicate: (value: T) => boolean): predicate is Membership<T, S> {
+  return "set" in predicate && "held" in predicate;
+}
+
 /** The smaller set's elements the larger has. */
 export function intersection<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): FilterIter<T> {
   const [smaller, larger] = len(self) <= len(other) ? [self, other] : [other, self];
-  return filter(iter(smaller), (value) => contains(larger, value));
+  return filter(iter(smaller), membership(larger, true));
 }
 
 export function difference<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): FilterIter<T> {
-  return filter(iter(self), (value) => !contains(other, value));
+  return filter(iter(self), membership(other, false));
 }
 
 export function symmetricDifference<T, S>(self: HashSet<T, S>, other: HashSet<T, S>): ChainIter<T> {

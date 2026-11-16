@@ -5,6 +5,7 @@
 
 import type { Ordering } from "../cmp/index.ts";
 import { type DoubleEndedIter, Iter } from "../iter/iter.ts";
+import { panic } from "../lang/panic.ts";
 import type { Option } from "../option/index.ts";
 import { compareBytes, equalBytes, type OsBytes } from "./os-str.ts";
 
@@ -313,6 +314,17 @@ export function compareComponents(left: Components, right: Components): Ordering
 		const order = compareComponent(mine, other);
 		if (order !== "Equal") return order;
 	}
+}
+
+/** A state by its discriminant, as a worker's message carries it. */
+function stateOf(discriminant: number): State {
+	if (discriminant === START_DIR || discriminant === BODY || discriminant === DONE) return discriminant;
+	return panic(`rydshift: a worker's message holds a path's components in no state there is (${discriminant})`);
+}
+
+/** The components of `path` that stand where a copy of some stood, each end's state by its discriminant. */
+export function componentsAt(path: readonly number[], start: number, end: number, hasPhysicalRoot: boolean, front: number, back: number): Components {
+	return new Components(path, start, end, hasPhysicalRoot, stateOf(front), stateOf(back));
 }
 
 /** `path::Iter`: the components, each as its `OsStr`. */
