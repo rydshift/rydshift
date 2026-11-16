@@ -1,8 +1,9 @@
 //! Closures generic code is handed and gives back inside other values, copies of values that hold
 //! a closure whose copy has its own state, arrays behind pointers and cells as slices, and futures
 //! behind an `Rc`, a cell or a box as `dyn Future`: an async block's and a future of the
-//! crate's, which writes the context it is polled with.
+//! crate's, which writes the context it is polled with; and closures a `Cow` borrows or owns.
 
+use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::cmp::Reverse;
 use std::future::Future;
@@ -298,9 +299,33 @@ fn futures() {
     println!("futures end");
 }
 
+/// Folds `start` through each closure a `Cow` borrows or owns, as generic code that takes each
+/// as a function.
+fn cow_steps<F: Fn(i32) -> i32 + Clone>(steps: Cow<'_, [F]>, start: i32) -> i32 {
+    let owned = matches!(steps, Cow::Owned(_));
+    let folded = steps.iter().fold(start, |value, step| step(value));
+    if owned {
+        folded.saturating_neg()
+    } else {
+        folded
+    }
+}
+
+fn cows() {
+    let doubled = |value: i32| value.saturating_mul(2);
+    let borrowed = [doubled, doubled];
+    println!(
+        "borrowed cow {}",
+        cow_steps(Cow::Borrowed(&borrowed[..]), 3)
+    );
+    let owned = vec![doubled, doubled, doubled];
+    println!("owned cow {}", cow_steps(Cow::Owned(owned), 3));
+}
+
 pub fn main() {
     crossings();
     copies();
     shared();
     futures();
+    cows();
 }

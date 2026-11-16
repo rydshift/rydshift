@@ -100,15 +100,20 @@ extension BTreeMap {
     /// The map as generic code holds it: each value as that side holds the value's type, in the
     /// same place of a tree of the same shape, dropped as the original's would be.
     public func crossed<Crossed>(_ each: @escaping (V) -> Crossed, _ back: @escaping (Crossed) -> V) -> BTreeMap<K, Crossed> {
-        var crossedValue: ((Crossed) -> Void)? = nil
-        if let dropping = drops.value {
-            crossedValue = { (value: Crossed) in dropping(back(value)) }
-        }
-        let crossed = BTreeMap<K, Crossed>(compare, EntryDrops(key: drops.key, value: crossedValue))
+        let crossed = BTreeMap<K, Crossed>(
+            compare, EntryDrops(key: drops.key, value: crossedDrop(drops.value, back)))
         crossed.root = root.map { (tree: TreeNode<K, V>) in tree.crossed(each, parent: nil) }
         crossed.length = length
         return crossed
     }
+}
+
+/// What drops a value as generic code holds it: `dropping` of it crossed back, if anything drops.
+private func crossedDrop<V, Crossed>(
+    _ dropping: ((V) -> Void)?, _ back: @escaping (Crossed) -> V
+) -> ((Crossed) -> Void)? {
+    guard let dropping else { return nil }
+    return { (value: Crossed) in dropping(back(value)) }
 }
 
 extension TreeNode {

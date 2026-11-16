@@ -99,15 +99,20 @@ extension BTreeMap {
     /// The map as generic code holds it: each value as that side holds the value's type, in the
     /// same place of a tree of the same shape, dropped as the original's would be.
     public func crossed<Crossed>(_ each: @escaping (V) -> Crossed, _ back: @escaping (Crossed) -> V) -> BTreeMap<K, Crossed> {
-        var crossedValue: ((Crossed) throws(Panic) -> Void)? = nil
-        if let dropping = drops.value {
-            crossedValue = { (value: Crossed) throws(Panic) in try dropping(back(value)) }
-        }
-        let crossed = BTreeMap<K, Crossed>(compare, EntryDrops(key: drops.key, value: crossedValue))
+        let crossed = BTreeMap<K, Crossed>(
+            compare, EntryDrops(key: drops.key, value: crossedDrop(drops.value, back)))
         crossed.root = root.map { (tree: TreeNode<K, V>) in tree.crossed(each, parent: nil) }
         crossed.length = length
         return crossed
     }
+}
+
+/// What drops a value as generic code holds it: `dropping` of it crossed back, if anything drops.
+private func crossedDrop<V, Crossed>(
+    _ dropping: ((V) throws(Panic) -> Void)?, _ back: @escaping (Crossed) -> V
+) -> ((Crossed) throws(Panic) -> Void)? {
+    guard let dropping else { return nil }
+    return { (value: Crossed) throws(Panic) in try dropping(back(value)) }
 }
 
 extension TreeNode {
@@ -122,5 +127,18 @@ extension TreeNode {
             children.map { (child: TreeNode<K, V>) in child.crossed(each, parent: crossed) }
         }
         return crossed
+    }
+}
+
+extension Cow {
+    /// The `Cow` as generic code holds it: what it borrows, or what it owns, as that side holds
+    /// the one it holds.
+    public func crossed<OtherB, OtherO, Failure: Swift.Error>(
+        _ borrowed: (B) throws(Failure) -> OtherB, _ owned: (O) throws(Failure) -> OtherO
+    ) throws(Failure) -> Cow<OtherB, OtherO> {
+        switch self {
+        case .Borrowed(let held): return .Borrowed(try borrowed(held))
+        case .Owned(let held): return .Owned(try owned(held))
+        }
     }
 }

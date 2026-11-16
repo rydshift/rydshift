@@ -128,6 +128,17 @@ impl SwiftCodegen<'_> {
                 Some(Runtime::OnceCell.ty(each(parts)?))
             }
             Type::Std(StdType::LinkedList, parts) => Some(Runtime::LinkedList.ty(each(parts)?)),
+            // A `Cow` borrows what its first argument is, and owns what its second is.
+            Type::Std(StdType::Cow, parts) if let [borrowed, owned] = parts.as_slice() => {
+                let lent = Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(borrowed.clone()),
+                };
+                Some(Runtime::Cow.ty(vec![
+                    self.callee_type(&lent, instantiation, span)?,
+                    self.callee_type(owned, instantiation, span)?,
+                ]))
+            }
             Type::Std(StdType::BTreeMap, parts) => Some(Runtime::BTreeMap.ty(each(parts)?)),
             Type::Slice(element) => Some(SwiftType::Named {
                 path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],

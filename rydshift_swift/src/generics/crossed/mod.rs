@@ -144,6 +144,30 @@ pub(super) fn is_placed_object(ty: &Type) -> bool {
 }
 
 /// `call`, a call handed `crossing`, a crossing closure, tried where that closure can throw.
+/// `call`, tried where either of the two crossings it is handed throws.
+fn tried_where_either(
+    first: &SwiftExpression,
+    second: &SwiftExpression,
+    call: SwiftExpression,
+) -> SwiftExpression {
+    if throws(first) || throws(second) {
+        call.tried()
+    } else {
+        call
+    }
+}
+
+/// Whether `crossing` is a closure that throws.
+fn throws(crossing: &SwiftExpression) -> bool {
+    matches!(
+        crossing,
+        SwiftExpression::Closure {
+            throws: Some(_),
+            ..
+        }
+    )
+}
+
 pub(super) fn tried_where(crossing: &SwiftExpression, call: SwiftExpression) -> SwiftExpression {
     match crossing {
         SwiftExpression::Closure {
@@ -306,6 +330,22 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(tried_where(
                     &each,
                     value.member("crossed").call(vec![each.clone()]),
+                ))
+            }
+            // A `Cow` crosses what it borrows, or what it owns, as it holds the one or the other.
+            Type::Std(StdType::Cow, parts) if let [borrowed, owned] = parts.as_slice() => {
+                let lent = Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(borrowed.clone()),
+                };
+                let borrowing = self.crossing(&lent, instantiation, toward, span)?;
+                let owning = self.crossing(owned, instantiation, toward, span)?;
+                Some(tried_where_either(
+                    &borrowing,
+                    &owning,
+                    value
+                        .member("crossed")
+                        .call(vec![borrowing.clone(), owning.clone()]),
                 ))
             }
             // A tree's keys never hold a closure, which has no `Ord`.
