@@ -4,6 +4,7 @@
 mod browser;
 mod cards;
 pub mod counting;
+pub mod crossing;
 pub mod ledger;
 mod page;
 mod signup;
@@ -20,6 +21,7 @@ pub fn start() {
         .and_then(|()| browser::wire(&page))
         .and_then(|()| counting::wire(&page))
         .and_then(|()| ledger::wire(&page))
+        .and_then(|()| crossing::wire(&page))
         .and_then(|()| signup::wire(&page))
         .and_then(|()| threads::wire(&page))
     {

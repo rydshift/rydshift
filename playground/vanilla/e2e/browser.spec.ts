@@ -126,6 +126,14 @@ test.describe("Browser card", () => {
 		);
 	});
 
+	test("a worker is sent iterators part way along, the functions they call and a closure", async ({ page }) => {
+		await openPage(page);
+		await page.locator("#crossing-send").click();
+		await expect(page.locator("#crossing-result")).toHaveText(
+			'mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily',
+		);
+	});
+
 	test("a panic in a handler is reported and ends the program", async ({ page }) => {
 		const logged: string[] = [];
 		page.on("console", (message) => {
