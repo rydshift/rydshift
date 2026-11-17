@@ -196,7 +196,9 @@ result parameter represented as `ControlFlow<Stop, Accumulated>` (of nothing for
 and `Try::from_output` as `proceed`; the runtime's short-circuiting defaults and its
 `tryForEachOption` and `tryForEachResult` call them when the impl supplies them. A call of
 `try_fold`, `try_rfold` or `try_for_each` whose closure gives a `ControlFlow` is the `Result` form
-of it, as a `ControlFlow` is held as a `Result`, `Continue` first. A record of `Debug` of an iterator is likewise a function of
+of it, as a `ControlFlow` is held as a `Result`, `Continue` first; so are `try_find` and
+`try_reduce` (`iter/try-consumers.ts`), and the driver makes `try_collect` the `collect` of an
+`Option` or a `Result` through `&mut self`, as the standard library's is. A record of `Debug` of an iterator is likewise a function of
 `IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
 items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator

@@ -13,7 +13,9 @@ pub(super) fn iter_method(function: IterFunction) -> Option<IterMethod> {
         IterFunction::IntoIter
         | IterFunction::TryFold
         | IterFunction::TryForEach
-        | IterFunction::TryRfold => return None,
+        | IterFunction::TryRfold
+        | IterFunction::TryFind
+        | IterFunction::TryReduce => return None,
         IterFunction::RepeatN => IterMethod::RepeatN,
         IterFunction::Repeat => IterMethod::Repeat,
         IterFunction::Once => IterMethod::Once,
@@ -61,6 +63,10 @@ pub(super) fn iter_method(function: IterFunction) -> Option<IterMethod> {
         IterFunction::TryFoldResult => IterMethod::TryFoldResult,
         IterFunction::TryRfoldOption => IterMethod::TryRfoldOption,
         IterFunction::TryRfoldResult => IterMethod::TryRfoldResult,
+        IterFunction::TryFindOption => IterMethod::TryFindOption,
+        IterFunction::TryFindResult => IterMethod::TryFindResult,
+        IterFunction::TryReduceOption => IterMethod::TryReduceOption,
+        IterFunction::TryReduceResult => IterMethod::TryReduceResult,
         IterFunction::Product => IterMethod::Product,
         IterFunction::Min => IterMethod::Min,
         IterFunction::Max => IterMethod::Max,
@@ -189,6 +195,12 @@ pub(super) fn consumes_iterator(function: IterFunction) -> bool {
             | IterFunction::TryRfold
             | IterFunction::TryRfoldOption
             | IterFunction::TryRfoldResult
+            | IterFunction::TryFind
+            | IterFunction::TryFindOption
+            | IterFunction::TryFindResult
+            | IterFunction::TryReduce
+            | IterFunction::TryReduceOption
+            | IterFunction::TryReduceResult
             | IterFunction::Peek
             | IterFunction::SizeHint
             | IterFunction::Len

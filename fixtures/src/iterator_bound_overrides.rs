@@ -241,6 +241,37 @@ fn through<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
     println!("try_for_each {flowed:?}");
 }
 
+/// `try_find`, `try_reduce` and `try_collect`, each into the residuals it takes: `try_collect`
+/// leaves the iterator where it stopped.
+fn short_circuits<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
+    println!(
+        "try_find {:?}",
+        make().try_find(|value| (*value < 9).then_some(*value == 2))
+    );
+    let found: Result<Option<u32>, u32> =
+        make().try_find(|value| if *value == 3 { Err(*value) } else { Ok(*value == 1) });
+    println!("try_find {found:?}");
+    println!(
+        "try_reduce {:?}",
+        make().try_reduce(|left, right| left.checked_add(right))
+    );
+    let reduced: Result<Option<u32>, u32> =
+        make().try_reduce(|left, right| if right == 2 { Err(left) } else { Ok(left + right) });
+    println!("try_reduce {reduced:?}");
+    let mut options = make().map(|value| (value != 2).then_some(value));
+    println!(
+        "try_collect {:?} rest {:?}",
+        options.try_collect::<Vec<u32>>(),
+        options.next()
+    );
+    let mut results = make().map(|value| if value == 2 { Err(value) } else { Ok(value) });
+    println!(
+        "try_collect {:?} rest {:?}",
+        results.try_collect::<Vec<u32>>(),
+        results.next()
+    );
+}
+
 /// `try_rfold` into each residual it takes, from the back.
 fn from_the_back<I: DoubleEndedIterator<Item = u32>>(make: impl Fn() -> I) {
     println!(
@@ -297,6 +328,8 @@ pub fn main() {
     reached(|| [3_u32, 4].into_iter());
     println!("{:?}", largest_by_key([2_u32, 5, 1].into_iter()));
     from_the_back(|| [1_u32, 2, 3].into_iter());
+    short_circuits(|| [1_u32, 2, 3].into_iter());
+    short_circuits(|| Countdown(4));
     println!("{:?}", largest_of(Countdown(6)));
     // A sum or a product called as the trait's own, of the standard library's impl.
     println!(

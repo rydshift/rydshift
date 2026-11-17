@@ -30,7 +30,7 @@ use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{
     GenericArgsRef, Instance, InstanceKind, TraitRef as RustTraitRef, Ty, TyKind,
 };
-use rustc_span::Span;
+use rustc_span::{Span, sym};
 use rydshift_ir::call::{Call, CallItem, StdTraitMethod, TraitId, TraitMethodId};
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use rydshift_ir::need::Need;
@@ -45,7 +45,7 @@ use rydshift_ir::types::Type;
 use super::body::BodyResolver;
 use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
-use super::paths::std_key;
+use super::paths::{std_key, std_path};
 pub(in crate::resolve) use site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -92,6 +92,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
     }
 
+    /// Where `def_id` is `Iterator::try_collect`, the `collect` it is and the arguments it is
+    /// called at: of `&mut` the iterator, into what the call gives.
+    fn collected_by_try_collect(
+        &self,
+        site: &CallSite<'tcx>,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<(DefId, GenericArgsRef<'tcx>)> {
+        let tcx = self.resolver.tcx;
+        if self.resolver.is_user(def_id)
+            || std_path(tcx, def_id) != "core::iter::traits::iterator::Iterator::try_collect"
+        {
+            return None;
+        }
+        let collect = tcx.get_diagnostic_item(sym::iterator_collect_fn)?;
+        let iterator = generic_args.types().next()?;
+        let borrowed = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, iterator);
+        Some((collect, tcx.mk_args(&[borrowed.into(), site.output.into()])))
+    }
+
     /// The call of `def_id` at `generic_args` made at `site` with `operands`.
     pub(in crate::resolve) fn call_item(
         &mut self,
@@ -100,6 +120,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         operands: CallOperands<'_>,
     ) -> Expression {
+        // `try_collect` is `collect` through `&mut self` into what it gives, as the standard
+        // library's is: the collection of the outputs, stopped at the first residual.
+        if let Some((collect, collected)) = self.collected_by_try_collect(site, def_id, generic_args)
+        {
+            return self.call_item(site, collect, collected, operands);
+        }
         let span = site.span;
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
@@ -260,7 +286,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Some(StdItem::Iter(
                         general @ (IterFunction::TryFold
                         | IterFunction::TryForEach
-                        | IterFunction::TryRfold),
+                        | IterFunction::TryRfold
+                        | IterFunction::TryFind
+                        | IterFunction::TryReduce),
                     )) => {
                         // Each by what its closure gives: a `ControlFlow` is held as a `Result`
                         // is, `Continue` first.
@@ -268,6 +296,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             (IterFunction::TryFoldOption, IterFunction::TryFoldResult)
                         } else if general == IterFunction::TryRfold {
                             (IterFunction::TryRfoldOption, IterFunction::TryRfoldResult)
+                        } else if general == IterFunction::TryFind {
+                            (IterFunction::TryFindOption, IterFunction::TryFindResult)
+                        } else if general == IterFunction::TryReduce {
+                            (IterFunction::TryReduceOption, IterFunction::TryReduceResult)
                         } else {
                             (IterFunction::TryForEachOption, IterFunction::TryForEachResult)
                         };
@@ -294,7 +326,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             | Type::Projection { .. } => {
                                 self.resolver.error(
                                     span,
-                                    "rydshift: try_fold, try_rfold and try_for_each support Option, Result and ControlFlow residuals",
+                                    "rydshift: a short-circuiting iterator method supports Option, Result and ControlFlow residuals",
                                 );
                                 general
                             }

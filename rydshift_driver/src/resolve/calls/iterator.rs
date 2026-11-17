@@ -82,6 +82,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::TryRfold
             | IterFunction::TryRfoldOption
             | IterFunction::TryRfoldResult
+            | IterFunction::TryFind
+            | IterFunction::TryFindOption
+            | IterFunction::TryFindResult
+            | IterFunction::TryReduce
+            | IterFunction::TryReduceOption
+            | IterFunction::TryReduceResult
             | IterFunction::Product
             | IterFunction::Min
             | IterFunction::Max
@@ -276,6 +282,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::TryRfold
             | IterFunction::TryRfoldOption
             | IterFunction::TryRfoldResult
+            | IterFunction::TryFind
+            | IterFunction::TryFindOption
+            | IterFunction::TryFindResult
+            | IterFunction::TryReduce
+            | IterFunction::TryReduceOption
+            | IterFunction::TryReduceResult
             | IterFunction::Product
             | IterFunction::MaxBy
             | IterFunction::Position

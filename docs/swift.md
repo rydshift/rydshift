@@ -451,7 +451,9 @@ hands its closure the same way. An impl's nightly `try_fold`, `try_for_each` and
 similarly take the
 witness's plain throwing folder and represent their `Try` result parameter as
 `Flow<Accumulated, Stop>`; `Try::from_output` makes `.proceed`, so short-circuiting defaults
-dispatch through the override. Every other provided method is a requirement of the runtime's
+dispatch through the override. A call of `try_find` or `try_reduce` is the runtime's of the
+`Option` or `Result` it gives (`iter/TryConsumers.swift`), a `ControlFlow` being held as a
+`Result`. Every other provided method is a requirement of the runtime's
 `IteratorProvidedWitness`, `DoubleEndedProvidedWitness` or `ExactSizeProvidedWitness`
 (`iter/Provided.swift`), declared as the back end lowers a trait's method: generic at the
 method's own type parameters and the witness of each bound the trait declares it with, then the

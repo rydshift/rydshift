@@ -242,6 +242,10 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::TryFoldResult => call_method("tryFoldResult", rest, Panics::May),
             IterFunction::TryRfoldOption => call_method("tryRfoldOption", rest, Panics::May),
             IterFunction::TryRfoldResult => call_method("tryRfoldResult", rest, Panics::May),
+            IterFunction::TryFindOption => call_method("tryFindOption", rest, Panics::May),
+            IterFunction::TryFindResult => call_method("tryFindResult", rest, Panics::May),
+            IterFunction::TryReduceOption => call_method("tryReduceOption", rest, Panics::May),
+            IterFunction::TryReduceResult => call_method("tryReduceResult", rest, Panics::May),
             IterFunction::TryForEachOption => call_method("tryForEachOption", rest, Panics::May),
             IterFunction::TryForEachResult => call_method("tryForEachResult", rest, Panics::May),
             IterFunction::IsSortedBy => call_method("isSortedBy", rest, Panics::May),
@@ -328,7 +332,11 @@ impl<'ir> Lowering<'ir, '_> {
                     Panics::May,
                 )
             }
-            IterFunction::TryFold | IterFunction::TryForEach | IterFunction::TryRfold => {
+            IterFunction::TryFold
+            | IterFunction::TryForEach
+            | IterFunction::TryRfold
+            | IterFunction::TryFind
+            | IterFunction::TryReduce => {
                 self.module
                     .error(span, "rydshift: a `try_` method without its residual");
                 return None;

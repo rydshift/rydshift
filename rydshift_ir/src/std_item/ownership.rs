@@ -237,6 +237,9 @@ impl IterFunction {
             Self::Filter
             | Self::Count
             | Self::Find
+            | Self::TryFind
+            | Self::TryFindOption
+            | Self::TryFindResult
             | Self::Skip
             | Self::TakeWhile
             | Self::SkipWhile
@@ -310,6 +313,9 @@ impl IterFunction {
             | Self::TryRfold
             | Self::TryRfoldOption
             | Self::TryRfoldResult
+            | Self::TryReduce
+            | Self::TryReduceOption
+            | Self::TryReduceResult
             | Self::Position
             | Self::Rposition
             | Self::Any

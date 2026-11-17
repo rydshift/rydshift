@@ -192,4 +192,5 @@ export {
 	repeatN,
 } from "../sources.ts";
 export { shuntedSome, shuntedOk } from "../shunt.ts";
+export { tryFindOption, tryFindResult, tryReduceOption, tryReduceResult } from "../try-consumers.ts";
 export { cloneOnceWith, cloneRepeatWith, onceWith, repeatWith } from "../with.ts";
