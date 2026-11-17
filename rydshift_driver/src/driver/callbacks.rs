@@ -81,6 +81,10 @@ pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> Exit
     // keeps every body.
     args.push("-Clink-dead-code".to_string());
     args.push("-Zalways-encode-mir".to_string());
+    // The instances of a generic function are read from that monomorphization too, which lists
+    // what each body names only where no optimization folded a call away: inlining, or a pass
+    // that prunes what the platform's uninhabited bindings make unreachable.
+    args.push("-Zmir-opt-level=0".to_string());
     let platforms = match back_end::capabilities(&callbacks.back_end) {
         Ok(capabilities) => capabilities.hosts,
         Err(message) => {
