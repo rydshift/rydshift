@@ -110,12 +110,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         ExpressionKind::Constant {
                             symbol,
                             read: super::items::constant_read(self.resolver, expr.ty, &ty),
-                            proof: self.resolver.tcx.trait_of_assoc(*def_id).map(|trait_id| {
-                                self.selected_proof(
-                                    RustTraitRef::from_assoc(self.resolver.tcx, trait_id, args),
-                                    span,
-                                )
-                            }),
+                            proof: self
+                                .resolver
+                                .tcx
+                                .trait_of_assoc(*def_id)
+                                .map(|trait_id| {
+                                    self.selected_proof(
+                                        RustTraitRef::from_assoc(self.resolver.tcx, trait_id, args),
+                                        span,
+                                    )
+                                })
+                                .map(Box::new),
                             bound_parts: self.copy_bound_parts(expr.ty, span),
                         }
                     }
@@ -267,7 +272,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         op,
                         lhs: Box::new(self.expr(*lhs)),
                         rhs: Box::new(self.expr(*rhs)),
-                        proof,
+                        proof: proof.map(Box::new),
                         caller: binary_panics(
                             op,
                             thir[*lhs].ty,

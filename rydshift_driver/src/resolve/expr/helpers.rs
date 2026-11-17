@@ -68,7 +68,7 @@ pub(super) fn index_expression(
     ExpressionKind::Index {
         base: Box::new(base),
         index: Box::new(index),
-        proof,
+        proof: Box::new(proof),
         mutable: mutable.map(Box::new),
         caller,
     }

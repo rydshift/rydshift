@@ -250,7 +250,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             item,
             iterable,
             body,
-            iterator,
+            iterator: iterator.map(Box::new),
         }
     }
 

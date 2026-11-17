@@ -133,7 +133,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 body,
                 iterator,
             } => {
-                self.for_loop(*id, item, iterable, body, iterator.as_ref());
+                self.for_loop(*id, item, iterable, body, iterator.as_deref());
                 if !matches!(dest, Dest::Discard) {
                     self.deliver(dest, self.js.undefined(), &Type::Unit);
                 }

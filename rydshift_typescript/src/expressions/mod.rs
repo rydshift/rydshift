@@ -38,8 +38,8 @@ use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::body::Dest;
-use super::host::functions::plain_function;
 use super::calls::crossing::Narrowing;
+use super::host::functions::plain_function;
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
 use super::runtime::trait_records::{TraitMethod, TraitRecordMember};
@@ -104,7 +104,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 variant,
                 destructor,
             } => self.hoisted_value(expression.span, &expression.ty, || {
-                self.constructor(*symbol, *variant, destructor, &expression.ty, expression.span)
+                self.constructor(
+                    *symbol,
+                    *variant,
+                    destructor,
+                    &expression.ty,
+                    expression.span,
+                )
             }),
             ExpressionKind::Constant {
                 symbol,
@@ -222,7 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.text_of(right, &rhs.ty),
                         operand_ty,
                         OperatorDispatch {
-                            proof: proof.as_ref(),
+                            proof: proof.as_deref(),
                             caller: *caller,
                         },
                         expression.span,
@@ -233,7 +239,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         right,
                         operand_ty,
                         OperatorDispatch {
-                            proof: proof.as_ref(),
+                            proof: proof.as_deref(),
                             caller: *caller,
                         },
                         expression.span,
@@ -295,7 +301,7 @@ impl<'a> TsCodegen<'_, 'a> {
             } => self.try_expression(
                 operand,
                 *returns,
-                error_conversion.as_ref(),
+                error_conversion.as_deref(),
                 expression.span,
             ),
             ExpressionKind::Scope { scope, value } => self.scoped(*scope, value),

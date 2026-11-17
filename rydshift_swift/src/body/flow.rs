@@ -40,7 +40,7 @@ impl<'ir> Lowering<'ir, '_> {
                 body,
                 iterator,
             } => {
-                self.for_loop(*id, item, iterable, body, iterator.as_ref(), out)?;
+                self.for_loop(*id, item, iterable, body, iterator.as_deref(), out)?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::Loop { id, body, .. } => {
@@ -358,7 +358,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let (caller, proof) =
                     if let ExpressionKind::Index { caller, proof, .. } = &expression.kind {
-                        (*caller, Some(proof))
+                        (*caller, Some(&**proof))
                     } else {
                         (None, None)
                     };

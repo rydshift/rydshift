@@ -208,7 +208,7 @@ pub enum ExpressionKind {
         symbol: SymbolId,
         read: ConstantRead,
         /// The implementation that defines this associated constant.
-        proof: Option<super::call::Proof>,
+        proof: Option<Box<super::call::Proof>>,
         /// Parts of a copied constant that are `Copy` through a bound in scope.
         bound_parts: Vec<super::call::Proof>,
     },
@@ -243,7 +243,7 @@ pub enum ExpressionKind {
         lhs: Box<Expression>,
         rhs: Box<Expression>,
         /// The implementation of this operator, when the operator is a trait.
-        proof: Option<super::call::Proof>,
+        proof: Option<Box<super::call::Proof>>,
         caller: Option<CallerLocation>,
     },
     Logical {
@@ -290,7 +290,7 @@ pub enum ExpressionKind {
     Try {
         operand: Box<Expression>,
         returns: TryType,
-        error_conversion: Option<Proof>,
+        error_conversion: Option<Box<Proof>>,
     },
     /// Temporaries that name `scope` are dropped when `value` has been computed, however that
     /// ends.
@@ -327,7 +327,7 @@ pub enum ExpressionKind {
         body: Box<Expression>,
         /// How the iterator yields its items, when it is not one of the standard library: a
         /// type of this crate, or a type parameter. `iterable` is then that iterator.
-        iterator: Option<Proof>,
+        iterator: Option<Box<Proof>>,
     },
     Loop {
         id: TargetId,
@@ -397,7 +397,7 @@ pub enum ExpressionKind {
     Index {
         base: Box<Expression>,
         index: Box<Expression>,
-        proof: super::call::Proof,
+        proof: Box<super::call::Proof>,
         /// The `IndexMut` implementation, when the base type has one.
         mutable: Option<Box<super::call::Proof>>,
         caller: Option<CallerLocation>,

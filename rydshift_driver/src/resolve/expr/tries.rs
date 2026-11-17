@@ -58,7 +58,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Ok(ExpressionKind::Try {
             operand: Box::new(self.expr(operand)),
             returns,
-            error_conversion,
+            error_conversion: error_conversion.map(Box::new),
         })
     }
 

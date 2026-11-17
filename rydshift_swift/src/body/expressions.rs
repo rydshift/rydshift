@@ -83,7 +83,7 @@ impl<'ir> Lowering<'ir, '_> {
                     op: *op,
                     lhs,
                     rhs,
-                    proof: proof.as_ref(),
+                    proof: proof.as_deref(),
                     caller: *caller,
                 };
                 lowering.binary(operation, span, out)
@@ -244,7 +244,7 @@ impl<'ir> Lowering<'ir, '_> {
                 operand,
                 returns,
                 error_conversion,
-            } => self.try_value(operand, *returns, error_conversion.as_ref(), span, out),
+            } => self.try_value(operand, *returns, error_conversion.as_deref(), span, out),
             ExpressionKind::Repeat {
                 value,
                 length,
