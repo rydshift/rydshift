@@ -351,7 +351,12 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg(&modules_directory)
             .arg("-L")
             .arg(&build)
-            .args(["-lRydshiftApple", "-lRydshiftMirror"]);
+            .args(
+                RUNTIME_PRODUCTS
+                    .iter()
+                    .rev()
+                    .map(|product| format!("-l{product}")),
+            );
         if !library.is_empty() {
             command.arg(format!("-l{krate}"));
         }

@@ -113,8 +113,17 @@ fn swift_build(root: &Path, package: RuntimePackage) -> Command {
 /// Set to `off`, the runtimes are built without SwiftPM's sandbox.
 const SWIFTPM_SANDBOX: &str = "RYDSHIFT_SWIFTPM_SANDBOX";
 
-/// The directory of `package`'s library and module, as SwiftPM lays out its build.
-pub(super) fn runtime(root: &Path, package: RuntimePackage) -> Result<PathBuf, String> {
+/// A runtime as it is built for this machine.
+pub(super) struct BuiltRuntime {
+    /// The directory of its libraries and modules, as SwiftPM lays out its build.
+    directory: PathBuf,
+    /// The directory of the module map of its C target, which its module imports where the C
+    /// library is GNU's, and which every module that imports the runtime then reads too.
+    system: PathBuf,
+}
+
+/// `package` as it is built for this machine.
+pub(super) fn runtime(root: &Path, package: RuntimePackage) -> Result<BuiltRuntime, String> {
     let output = swift_build(root, package)
         .arg("--show-bin-path")
         .output()
@@ -127,7 +136,12 @@ pub(super) fn runtime(root: &Path, package: RuntimePackage) -> Result<PathBuf, S
     }
     let text = String::from_utf8(output.stdout)
         .map_err(|error| format!("swift build named no path: {error}"))?;
-    Ok(PathBuf::from(text.trim()))
+    Ok(BuiltRuntime {
+        directory: PathBuf::from(text.trim()),
+        system: root
+            .join(package.package())
+            .join("Sources/RydshiftSystem/include"),
+    })
 }
 
 /// The runtime's libraries this machine builds, as its package declares them: `RydshiftApple`
@@ -187,7 +201,11 @@ pub(super) enum Compilation {
 /// `swiftc`, optimizing as `compilation` says, against the runtime built in `runtime`, for this
 /// machine: on a Mac, at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
 /// which the check tells the warnings it allows from the rest by.
-pub(super) fn swiftc(runtime: &Path, deployment: &str, compilation: Compilation) -> Command {
+pub(super) fn swiftc(
+    runtime: &BuiltRuntime,
+    deployment: &str,
+    compilation: Compilation,
+) -> Command {
     let mut command = Command::new("swiftc");
     command.arg("-O");
     match (compilation, threads()) {
@@ -219,9 +237,11 @@ pub(super) fn swiftc(runtime: &Path, deployment: &str, compilation: Compilation)
     command
         .args(["-Xfrontend", "-debug-diagnostic-names"])
         .arg("-I")
-        .arg(runtime)
+        .arg(&runtime.directory)
+        .arg("-I")
+        .arg(&runtime.system)
         .arg("-L")
-        .arg(runtime);
+        .arg(&runtime.directory);
     command
 }
 
