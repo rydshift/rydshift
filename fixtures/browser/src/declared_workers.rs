@@ -66,48 +66,9 @@ pub mod platform {
 
 use platform::{Global, Worker, WorkerScope};
 
-/// Counts down from `left`, its own `fold` sending what it folded into to a worker.
-pub struct Counted<'scope> {
-    pub scope: &'scope Global,
-    pub left: u8,
-}
-
-impl Iterator for Counted<'_> {
-    type Item = u8;
-
-    fn next(&mut self) -> Option<u8> {
-        let next = self.left.checked_sub(1)?;
-        self.left = next;
-        Some(next)
-    }
-
-    fn fold<Folded, Step>(mut self, init: Folded, mut step: Step) -> Folded
-    where
-        Step: FnMut(Folded, u8) -> Folded,
-    {
-        let mut accumulated = init;
-        while let Some(item) = self.next() {
-            accumulated = step(accumulated, item);
-        }
-        if let Ok(worker) = Worker::spawn(self.scope, held::<Folded>) {
-            worker.post(&accumulated);
-        }
-        accumulated
-    }
-}
-
 /// Runs in the worker, which holds what it is sent.
 fn held<Message>(scope: WorkerScope<Message, u8>) {
     let _ = scope;
-}
-
-/// Folds the iterator by the program's call, then by the standard library's own `count`, which
-/// folds through the iterator's own `fold`.
-pub fn folds_through(scope: &Global) -> usize {
-    let summed = Counted { scope, left: 3 }
-        .fold(0_u32, |total, item| total.saturating_add(u32::from(item)));
-    let counted = Counted { scope, left: 4 }.count();
-    usize::try_from(summed).unwrap_or(0).saturating_add(counted)
 }
 
 /// A family of types, one for each type it is applied to.
@@ -158,36 +119,4 @@ pub fn closed_through(scope: &Global) {
     closing_over(scope, 7_u8);
 }
 
-/// What spawns a worker for the hasher it is hashed into, which the runtime's own hashing hands
-/// as a handle.
-pub struct Keyed<'scope> {
-    pub scope: &'scope Global,
-    pub key: u8,
-}
-
-impl PartialEq for Keyed<'_> {
-    fn eq(&self, other: &Self) -> bool {
-        self.key == other.key
-    }
-}
-
-impl Eq for Keyed<'_> {}
-
-impl std::hash::Hash for Keyed<'_> {
-    fn hash<Hashing: std::hash::Hasher>(&self, state: &mut Hashing) {
-        let _ = Worker::spawn(self.scope, held::<Hashing>);
-        state.write_u8(self.key);
-    }
-}
-
-/// Hashes a key that spawns a worker for its hasher, by the program's call and in a set.
-pub fn hashes_through(scope: &Global) -> usize {
-    let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    std::hash::Hash::hash(&Keyed { scope, key: 1 }, &mut hasher);
-    let _ = std::hash::Hasher::finish(&hasher);
-    let mut keys = std::collections::HashSet::new();
-    keys.insert(Keyed { scope, key: 2 });
-    keys.insert(Keyed { scope, key: 2 });
-    keys.len()
-}
 

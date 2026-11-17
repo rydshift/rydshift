@@ -264,11 +264,23 @@ impl<'tcx> Resolver<'tcx> {
                 self.tabled_layout(function, ty, parameters, layouts),
             )),
             None => {
-                self.error_in(
-                    function,
-                    span,
-                    format!("rydshift: what keys the layout of `{ty}` in the program's table is not handed"),
-                );
+                // The standard library's own calls of its trait's method hand none of what the
+                // method's own type parameters are, which a value keyed by one of them needs.
+                let foreign = self
+                    .tcx
+                    .associated_item(function)
+                    .trait_item_def_id()
+                    .is_some_and(|method| !method.is_local());
+                let message = if foreign {
+                    format!(
+                        "rydshift: a standard trait's method of the program's impl keys a value by `{ty}`, of its own type parameters, whose layout the standard library's own calls of the method hand none of"
+                    )
+                } else {
+                    format!(
+                        "rydshift: what keys the layout of `{ty}` in the program's table is not handed"
+                    )
+                };
+                self.error_in(function, span, message);
                 ArgumentLayout::Unknown
             }
         }

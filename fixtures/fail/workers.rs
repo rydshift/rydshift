@@ -132,3 +132,63 @@ pub fn reading(scope: &Global) {
 pub fn run_reading(scope: WorkerScope<std::fs::File, u8>) {
     let _ = scope;
 }
+
+fn held<Message>(scope: WorkerScope<Message, u8>) {
+    let _ = scope;
+}
+
+// A standard trait's method of the program's impl that keys a function value by a type parameter
+// of its own: the standard library's own calls of the method, as `count`'s of `fold`, hand no
+// layout of it.
+pub struct Counted<'scope> {
+    pub scope: &'scope Global,
+    pub left: u8,
+}
+
+impl Iterator for Counted<'_> {
+    type Item = u8;
+
+    fn next(&mut self) -> Option<u8> {
+        let next = self.left.checked_sub(1)?;
+        self.left = next;
+        Some(next)
+    }
+
+    fn fold<Folded, Step>(mut self, init: Folded, mut step: Step) -> Folded
+    //~^ ERROR rydshift: a standard trait's method of the program's impl keys a value by `Folded`, of its own type parameters, whose layout the standard library's own calls of the method hand none of
+    //~^^ ERROR rydshift: a standard trait's method of the program's impl keys a value by `Step`, of its own type parameters, whose layout the standard library's own calls of the method hand none of
+    where
+        Step: FnMut(Folded, u8) -> Folded,
+    {
+        let mut accumulated = init;
+        while let Some(item) = self.next() {
+            accumulated = step(accumulated, item);
+        }
+        let _ = Worker::spawn(self.scope, held::<Folded>);
+        accumulated
+    }
+}
+
+pub fn counted(scope: &Global) -> usize {
+    Counted { scope, left: 3 }.count()
+}
+
+// The same of a hasher, which the standard library's own hashing chooses.
+pub struct Keyed<'scope> {
+    pub scope: &'scope Global,
+    pub key: u8,
+}
+
+impl std::hash::Hash for Keyed<'_> {
+    fn hash<Hashing: std::hash::Hasher>(&self, state: &mut Hashing) {
+    //~^ ERROR rydshift: a standard trait's method of the program's impl keys a value by `Hashing`, of its own type parameters, whose layout the standard library's own calls of the method hand none of
+        let _ = Worker::spawn(self.scope, held::<Hashing>);
+        state.write_u8(self.key);
+    }
+}
+
+pub fn keyed(scope: &Global) -> u64 {
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    std::hash::Hash::hash(&Keyed { scope, key: 1 }, &mut hasher);
+    std::hash::Hasher::finish(&hasher)
+}
