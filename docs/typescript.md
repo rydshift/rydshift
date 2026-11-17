@@ -521,6 +521,8 @@ functions and data types; rustc has already enforced that bound. The bigint name
 `AtomicI128` and `AtomicU128` the same operations as every narrower integer atomic.
 `MaybeUninit`, `Box::new_uninit` and `Box::write` erase to the value they initialize. Their IR
 still records the wrapper, so dropping a `MaybeUninit<T>` never invokes the drop of `T`.
+`Box::leak` gives the `&mut` of what the box held: an object is its own, and a value borrowed
+through a `Ref` is held in a fresh `cell`.
 A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, or
 as the hasher a `BuildHasher` makes, so the runtime can call the translated impl's methods, and
 is taken back out when that code returns it or drops it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use

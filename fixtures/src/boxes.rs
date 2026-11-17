@@ -1,6 +1,6 @@
 //! Boxes: a type that holds itself through one, a value read and written through one, a clone
 //! that holds a value of its own, the impls a box forwards to its value, and the drop of what a
-//! box holds where the box is dropped, also as a panic unwinds.
+//! box holds where the box is dropped, also as a panic unwinds, and what a leaked box held.
 
 #[derive(Debug)]
 enum List {
@@ -81,6 +81,34 @@ fn consume(holder: Holder) {
     println!("consume {}", holder.held.0);
 }
 
+/// What a box held, leaked: a value, an object, a slice, a vector and a function, each borrowed for good
+/// and written through the borrow, which nothing drops.
+fn leaked() {
+    let count: &'static mut u32 = Box::leak(Box::new(4));
+    *count += 1;
+    let again: &u32 = count;
+    println!("leaked {again}");
+    let words: &'static mut Vec<&str> = Box::leak(Box::new(vec!["a"]));
+    words.push("b");
+    println!("leaked {words:?}");
+    let slice: &'static mut [u8] = Box::leak(vec![3_u8, 1, 2].into_boxed_slice());
+    slice.sort_unstable();
+    if let Some(first) = slice.first_mut() {
+        *first = 9;
+    }
+    println!("leaked {slice:?}");
+    let vector: &'static mut [u8] = vec![5_u8, 4].leak();
+    vector.sort_unstable();
+    println!("leaked {vector:?}");
+    let mut calls = 0_u32;
+    let counting: &mut dyn FnMut() -> u32 = Box::leak(Box::new(move || {
+        calls += 1;
+        calls
+    }));
+    counting();
+    println!("leaked {}", counting());
+}
+
 pub fn main() {
     let numbers = list(&[1, 2, 3, 4]);
     println!("{:?}", numbers);
@@ -135,6 +163,7 @@ pub fn main() {
     });
     let pair = (Box::new(Noisy("left")), Box::new(Noisy("right")));
     println!("{} {} {}", first.0, pair.0.0, pair.1.0);
+    leaked();
     println!("main ends");
 }
 

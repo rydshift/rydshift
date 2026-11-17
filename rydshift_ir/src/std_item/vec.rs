@@ -11,6 +11,8 @@ pub enum VecFunction {
     WriteBoxViaMove,
     BoxNewUninit,
     BoxNew,
+    /// What a box holds, leaked: a mutable borrow of it that lives as long as the program.
+    BoxLeak,
     Len,
     Iter,
     Pop,
@@ -61,6 +63,7 @@ impl VecFunction {
             | "alloc::boxed::Box::write" => Self::WriteBoxViaMove,
             "alloc::boxed::Box::new_uninit" => Self::BoxNewUninit,
             "alloc::boxed::Box::new" => Self::BoxNew,
+            "alloc::boxed::Box::leak" => Self::BoxLeak,
             "alloc::vec::Vec::len" => Self::Len,
             "core::slice::slice::iter" | "core::array::array::iter" => Self::Iter,
             "alloc::vec::Vec::pop" => Self::Pop,
@@ -68,9 +71,11 @@ impl VecFunction {
             "core::slice::slice::first" => Self::First,
             "core::slice::slice::is_empty" | "alloc::vec::Vec::is_empty" => Self::IsEmpty,
             "core::slice::slice::to_vec" | "alloc::slice::slice::to_vec" => Self::ToVec,
-            // A vector and a slice of all of one expose the same elements.
+            // A vector and a slice of all of one expose the same elements; a leaked vector is
+            // moved into the slice, which nothing drops.
             "alloc::vec::Vec::as_slice"
             | "alloc::vec::Vec::as_mut_slice"
+            | "alloc::vec::Vec::leak"
             | "core::array::array::as_slice" => Self::AsSlice,
             "alloc::vec::Vec::into_boxed_slice" => Self::IntoBoxedSlice,
             // A boxed slice is its elements: the vector made of them holds no more.

@@ -253,6 +253,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::WriteBoxViaMove
                 | VecFunction::BoxNewUninit
                 | VecFunction::BoxNew
+                | VecFunction::BoxLeak
                 | VecFunction::Len
                 | VecFunction::Iter
                 | VecFunction::Pop

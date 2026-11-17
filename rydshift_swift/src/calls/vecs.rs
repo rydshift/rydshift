@@ -12,7 +12,8 @@ use crate::calls::iterators::owning::Called;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
-use crate::types::changed_in_place;
+use crate::runtime::Runtime;
+use crate::types::{changed_in_place, mutable_reference_is_object};
 use spliced::Splicing;
 
 mod spliced;
@@ -237,6 +238,33 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 return self.iterator_of(value, &iterable.ty, &call.proofs, span);
+            }
+            // What a box held, borrowed for good: the box, which nothing else names, is the place.
+            VecFunction::BoxLeak => {
+                let value = receiver()?;
+                let held = match arguments.first().map(|argument| &argument.ty) {
+                    Some(Type::Std(StdType::Box, held)) => held.first(),
+                    Some(_) | None => None,
+                };
+                match held {
+                    // A box of a function is its `Owning`, which is its own mutable borrow.
+                    Some(held) if self.module.callable_signature(held).is_some() => value,
+                    Some(held) if mutable_reference_is_object(held) => value.member("value"),
+                    Some(Type::Slice(_)) => Runtime::MutSlice.value().call_labelled("boxed", value),
+                    Some(held) => {
+                        let leaked = self.fresh("leaked");
+                        out.push(Statement::Let {
+                            name: leaked.clone(),
+                            ty: None,
+                            value: Some(value),
+                        });
+                        self.place_reference(SwiftExpression::Name(leaked).member("value"), held, span)?
+                    }
+                    None => {
+                        self.module.error(span, "rydshift: Box::leak of what is no box");
+                        return None;
+                    }
+                }
             }
             // A box of a function is the function's `Owning`, which a closure that owns a value
             // with glue is already.

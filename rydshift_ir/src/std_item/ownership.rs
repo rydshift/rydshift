@@ -431,6 +431,7 @@ impl VecFunction {
             | Self::WriteBoxViaMove
             | Self::BoxNewUninit
             | Self::BoxNew
+            | Self::BoxLeak
             | Self::Len
             | Self::Iter
             | Self::Pop

@@ -198,6 +198,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => self.rejected(span, "rydshift: Vec wrapper without a value"),
                 };
             }
+            // What a box held, borrowed for good: an object is its own mutable borrow, and a
+            // value borrowed through a place is held in a place of its own nothing else names.
+            VecFunction::BoxLeak => {
+                let Some(value) = values.into_iter().next() else {
+                    return self.rejected(span, "rydshift: Box::leak without a box");
+                };
+                let celled = matches!(receiver_ty, Some(Type::Std(StdType::Box, held))
+                    if held.first().is_some_and(|held| boxed_mutable_reference(held, self.index)));
+                return if celled {
+                    self.js.call(self.runtime(RuntimeValue::CellRef), [value])
+                } else {
+                    value
+                };
+            }
             VecFunction::BoxNew | VecFunction::AsSlice | VecFunction::IntoBoxedSlice => {
                 return match values.into_iter().next() {
                     Some(value) => value,
@@ -386,6 +400,7 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::WriteBoxViaMove
         | VecFunction::BoxNewUninit
         | VecFunction::BoxNew
+        | VecFunction::BoxLeak
         | VecFunction::Len
         | VecFunction::Iter
         | VecFunction::Pop

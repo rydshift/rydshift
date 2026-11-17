@@ -424,6 +424,8 @@ runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeF
 generic code uses that value form because a type parameter supplies no concrete stepping
 operation. `MaybeUninit<T>` is an optional storage slot, while `Box::new_uninit` and
 `Box::write` make and initialize the runtime's box without observing the empty slot.
+`Box::leak` borrows the box itself for good: a `MutRef` of its `value`, the object where a `&mut`
+is one, a `MutSlice` of a boxed slice and the `Owning` of a boxed function.
 `..end`, `..=end` and `..` are `RustRangeTo`, `RustRangeToInclusive` and `RustRangeFull`
 (`ops/RangeValues.swift`, `ops/RangeTo.swift`), each with the impls Rust derives for it, which
 index slices, vectors and text, drain them and bound a B-tree's `range` as Rust's do

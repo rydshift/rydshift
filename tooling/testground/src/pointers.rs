@@ -193,6 +193,34 @@ fn boxes() {
     println!("{} {} {}", first.0, pair.0.0, pair.1.0);
 }
 
+/// What a box held, leaked: a value, an object, a slice, a vector and a function, each borrowed for good
+/// and written through the borrow, which nothing drops.
+fn leaked() {
+    let count: &'static mut u32 = Box::leak(Box::new(4));
+    *count += 1;
+    let again: &u32 = count;
+    println!("leaked {again}");
+    let words: &'static mut Vec<&str> = Box::leak(Box::new(vec!["a"]));
+    words.push("b");
+    println!("leaked {words:?}");
+    let slice: &'static mut [u8] = Box::leak(vec![3_u8, 1, 2].into_boxed_slice());
+    slice.sort_unstable();
+    if let Some(first) = slice.first_mut() {
+        *first = 9;
+    }
+    println!("leaked {slice:?}");
+    let vector: &'static mut [u8] = vec![5_u8, 4].leak();
+    vector.sort_unstable();
+    println!("leaked {vector:?}");
+    let mut calls = 0_u32;
+    let counting: &mut dyn FnMut() -> u32 = Box::leak(Box::new(move || {
+        calls += 1;
+        calls
+    }));
+    counting();
+    println!("leaked {}", counting());
+}
+
 fn counted() {
     for _ in 0..2 {
         println!("shared mutation {:?}", shared_mutation());
@@ -419,6 +447,7 @@ fn cow_text() {
 
 pub fn main() {
     boxes();
+    leaked();
     counted();
     cows();
     cow_text();
