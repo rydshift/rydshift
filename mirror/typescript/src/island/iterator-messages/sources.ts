@@ -11,6 +11,7 @@ import { type Decoded, DecodeUtf16, EncodeUtf16 } from "../../str/utf16.ts";
 import { type Utf8Chunk, Utf8Chunks } from "../../str/lossy.ts";
 import { ChunkBy, chunkBy as chunkSlice, cloneChunkBy } from "../../vec/chunk-by.ts";
 import { arrayOf, type Slice } from "../../vec/indexing.ts";
+import { SliceWindows, WINDOWINGS, windowsOf } from "../../vec/windows.ts";
 import { cloneSlicePieces, Pieces, piecesOf } from "../../vec/pieces.ts";
 import { u16 } from "../codec.ts";
 import { of, option, type Reader, readU16, readU32, readU8, text, type Wire, type Writer, writeLength, writeU16, writeU8 } from "../wire.ts";
@@ -177,6 +178,37 @@ function readElements<T>(reader: Reader, element: Wire<T>): T[] {
 	const values: T[] = [];
 	for (let index = 0; index < count; index += 1) values.push(element.decode(reader));
 	return values;
+}
+
+/**
+ * `Windows`, `Chunks`, `ChunksExact`, `RChunks` and `RChunksExact`: the slice they cut, how and
+ * how wide, which windows of it are left, and whether an `nth` past the end emptied them.
+ */
+export function sliceWindows<T>(element: Wire<T>): Adapted<Slice<T>> {
+	return {
+		holds: (value) => value instanceof SliceWindows,
+		write(writer, value) {
+			if (!(value instanceof SliceWindows)) return unheld("a slice's windows");
+			writeElements(writer, element, arrayOf(value.source));
+			writeCount(writer, value.size);
+			writeU8(writer, WINDOWINGS.indexOf(value.windowed));
+			writeCount(writer, value.offset + value.front);
+			writeCount(writer, value.offset + value.back);
+			writeFlag(writer, value.emptied);
+		},
+		read(reader) {
+			const values = readElements(reader, element);
+			const size = readCount(reader);
+			const windowed = WINDOWINGS[readU8(reader)];
+			if (windowed === undefined) return panic("rydshift: a worker's message holds windows of a slice cut in no way there is");
+			const made = windowsOf(values, size, windowed);
+			made.front = readCount(reader);
+			made.back = readCount(reader);
+			made.emptied = readFlag(reader);
+			return made;
+		},
+		clone: (value) => value instanceof SliceWindows ? value.remade(value.values.slice(value.front, value.back).map((entry) => entry.value)) : undefined,
+	};
 }
 
 /** `ChunkBy<T, P>`: the slice, where it stands in it from either end, then the predicate that joins neighbours. */

@@ -15,7 +15,10 @@ import { Debug as DebugSlice } from "./records.ts";
 import type { SliceMut } from "./slice-mut.ts";
 
 /** Rust's type of the windows: how it cuts the slice, and its name. */
-type Windowed = "Chunks" | "ChunksExact" | "RChunks" | "RChunksExact" | "Windows";
+export type Windowed = "Chunks" | "ChunksExact" | "RChunks" | "RChunksExact" | "Windows";
+
+/** Each way of cutting a slice into windows, in the order a worker's message names them by. */
+export const WINDOWINGS: readonly Windowed[] = ["Chunks", "ChunksExact", "RChunks", "RChunksExact", "Windows"];
 
 /**
  * The windows of `source`, `size` elements each, as `windowed` cuts them. `offset` is how many of
@@ -29,7 +32,7 @@ export class SliceWindows<T, W> extends ArrayIter<W> {
     readonly size: number,
     readonly windowed: Windowed,
     readonly offset = 0,
-    private emptied = false,
+    public emptied = false,
   ) {
     super(windows);
   }
@@ -124,27 +127,38 @@ function backRuns<T>(values: Slice<T>, size: number, exact: boolean): SliceMut<T
   return runs;
 }
 
+/** The windows of `size` elements that are copies of the slice's: overlapping, or its chunks. */
+type Copied = "Windows" | "Chunks" | "ChunksExact";
+
+function copies<T>(values: Slice<T>, size: number, windowed: Copied): T[][] {
+  const array = arrayOf(values);
+  if (windowed !== "Windows") return chunkStarts(array.length, size, windowed === "Chunks").map((start) => array.slice(start, start + size));
+  const result: T[][] = [];
+  for (let index = 0; index + size <= array.length; index += 1) result.push(array.slice(index, index + size));
+  return result;
+}
+
+/** The windows `windowed` cuts `values` into, which a worker's message makes again as they were cut. */
+export function windowsOf<T>(values: Slice<T>, size: number, windowed: Windowed): SliceWindows<T, Slice<T>> {
+  const cut: Slice<T>[] = windowed === "RChunks" || windowed === "RChunksExact"
+    ? backRuns(values, size, windowed === "RChunksExact")
+    : copies(values, size, windowed);
+  return new SliceWindows<T, Slice<T>>(cut, values, size, windowed);
+}
+
 export function windows<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
   nonZero(size, "window", at);
-  const result: T[][] = [];
-  for (let index = 0; index + size <= length(values); index += 1) {
-    result.push(arrayOf(values).slice(index, index + size));
-  }
-  return new SliceWindows(result, values, size, "Windows");
+  return new SliceWindows(copies(values, size, "Windows"), values, size, "Windows");
 }
 
 export function chunks<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
   nonZero(size, "chunk", at);
-  const array = arrayOf(values);
-  const result = chunkStarts(array.length, size, false).map((start) => array.slice(start, start + size));
-  return new SliceWindows(result, values, size, "Chunks");
+  return new SliceWindows(copies(values, size, "Chunks"), values, size, "Chunks");
 }
 
 export function chunksExact<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<Slice<T>> {
   nonZero(size, "chunk", at);
-  const array = arrayOf(values);
-  const result: Slice<T>[] = chunkStarts(array.length, size, true).map((start) => array.slice(start, start + size));
-  return new SliceWindows(result, values, size, "ChunksExact");
+  return new SliceWindows<T, Slice<T>>(copies(values, size, "ChunksExact"), values, size, "ChunksExact");
 }
 
 /** `rchunks`: runs of `size` from the end, the last given the short head. */

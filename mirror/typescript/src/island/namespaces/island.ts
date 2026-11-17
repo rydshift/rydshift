@@ -146,6 +146,7 @@ export {
   mapHalfIter,
   programIter,
   slicePieces,
+  sliceWindows,
   utf8Chunks,
 } from "../iterator-messages/sources.ts";
 export { btreeDifference, btreeIntersection, btreeSymmetricDifference, btreeUnion, hashSetOperation } from "../iterator-messages/sets.ts";

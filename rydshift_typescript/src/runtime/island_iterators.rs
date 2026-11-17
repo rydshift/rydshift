@@ -36,6 +36,7 @@ pub enum IslandIterator {
     DecodedUtf16,
     Utf8Chunks,
     ChunkBy,
+    SliceWindows,
     SlicePieces,
     /// The set operations of a tree and of a hash set.
     BtreeDifference,
@@ -98,6 +99,7 @@ impl IslandIterator {
             Self::DecodedUtf16 => "decodedUtf16",
             Self::Utf8Chunks => "utf8Chunks",
             Self::ChunkBy => "chunkBy",
+            Self::SliceWindows => "sliceWindows",
             Self::SlicePieces => "slicePieces",
             Self::BtreeDifference => "btreeDifference",
             Self::BtreeIntersection => "btreeIntersection",

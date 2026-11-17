@@ -79,9 +79,16 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Iterated(kind), arguments) => {
                 adapted.extend(self.iterated_adapter(*kind, arguments, item, proofs, span));
             }
+            // A slice's windows and chunks cross as the slice they cut.
+            Type::Std(StdType::Windows | StdType::Chunks, _) => {
+                adapted.extend(self.slice_windows(item, proofs, span));
+            }
             // A search of text, or its pieces after each line or between whitespace.
             Type::Std(StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines, _) => {
-                adapted.push(self.js.call(self.island_member(IslandMember::TextSplits), []));
+                adapted.push(
+                    self.js
+                        .call(self.island_member(IslandMember::TextSplits), []),
+                );
             }
             // Each character beside the byte it starts at crosses into a crate that holds `usize`
             // exactly.
@@ -127,6 +134,23 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::TraitObject(_)
             | Type::Host(_) => {}
         }
+    }
+
+    /// The codec of a slice's windows, each the slice of elements `item` borrows.
+    fn slice_windows(
+        &self,
+        item: &Type,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let crossing = Crossing::Message(proofs);
+        let Type::Slice(element) = item.peel_references() else {
+            return Some(self.uncrossed(span, crossing, "a slice's windows of no slice"));
+        };
+        Some(self.iterator_codec(
+            IslandIterator::SliceWindows,
+            vec![self.crossing_wire(element, crossing, span)],
+        ))
     }
 
     /// The `Items` of iterators yielding `item` that may be the iterator `source`.
@@ -201,7 +225,10 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 "PLAIN_STRINGS"
             };
-            codec(member, vec![self.runtime_member(RuntimeValue::Env, holding)])
+            codec(
+                member,
+                vec![self.runtime_member(RuntimeValue::Env, holding)],
+            )
         };
         match kind {
             // The runtime's own stepped iterators, which hand on what yields the same items.
@@ -231,12 +258,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Lender::BinaryHeap
                 | Lender::BTreeSet
                 | Lender::HashSet
-                | Lender::ChunksExact
-                | Lender::RChunks
-                | Lender::RChunksExact
                 | Lender::LinkedList
                 | Lender::CharEscapeDebug,
             ) => None,
+            StdIterator::Borrowing(
+                Lender::ChunksExact | Lender::RChunks | Lender::RChunksExact,
+            ) => self.slice_windows(item, proofs, span),
             StdIterator::StrPieces => self.text_pieces(item, span),
             StdIterator::Chain => codec(
                 IslandIterator::Chained,
@@ -262,21 +289,27 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdIterator::Enumerate => {
                 let Type::Tuple(pair) = item else {
-                    return Some(self.uncrossed(span, crossing, "an enumeration of other than pairs"));
+                    return Some(self.uncrossed(
+                        span,
+                        crossing,
+                        "an enumeration of other than pairs",
+                    ));
                 };
                 let [_, counted] = pair.as_slice() else {
-                    return Some(self.uncrossed(span, crossing, "an enumeration of other than pairs"));
+                    return Some(self.uncrossed(
+                        span,
+                        crossing,
+                        "an enumeration of other than pairs",
+                    ));
                 };
                 let source = self.source_items(counted, part(0), proofs, span);
                 Some(match self.program.integers {
-                    IntegerHolding::Number => self.js.call(
-                        self.island_member(IslandMember::Enumerated),
-                        [source],
-                    ),
-                    IntegerHolding::Bigint => self.js.call(
-                        self.island_member(IslandMember::EnumeratedWide),
-                        [source],
-                    ),
+                    IntegerHolding::Number => self
+                        .js
+                        .call(self.island_member(IslandMember::Enumerated), [source]),
+                    IntegerHolding::Bigint => self
+                        .js
+                        .call(self.island_member(IslandMember::EnumeratedWide), [source]),
                     // The runtime counts by number, and its items cross into the crate.
                     IntegerHolding::Exact => self.js.call(
                         self.island_member(IslandMember::EnumeratedCrossed),
@@ -293,21 +326,24 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.kept_record(proofs, StdTrait::Clone, item, span),
                 ],
             )),
-            StdIterator::Copied => Some(self.js.call(
-                self.island_member(IslandMember::CopiedItems),
-                [
-                    self.source_items(&referenced(item), part(0), proofs, span),
-                    self.copy_function(item, proofs, span)
-                        .unwrap_or_else(|| self.js.undefined()),
-                ],
-            )),
+            StdIterator::Copied => Some(
+                self.js.call(
+                    self.island_member(IslandMember::CopiedItems),
+                    [
+                        self.source_items(&referenced(item), part(0), proofs, span),
+                        self.copy_function(item, proofs, span)
+                            .unwrap_or_else(|| self.js.undefined()),
+                    ],
+                ),
+            ),
             // What keeps or hands each item to a function yields its source's.
             StdIterator::Filter => kept_by(IslandIterator::Filtered),
             StdIterator::Inspect => kept_by(IslandIterator::Inspected),
             StdIterator::TakeWhile => kept_by(IslandIterator::TakenWhile),
             StdIterator::SkipWhile => kept_by(IslandIterator::SkippedWhile),
             StdIterator::Map => {
-                let tracked = matches!(part(1), Some(Type::Function { caller, .. }) if caller.tracks());
+                let tracked =
+                    matches!(part(1), Some(Type::Function { caller, .. }) if caller.tracks());
                 codec(
                     IslandIterator::Mapped,
                     vec![
@@ -382,9 +418,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::ChunkBy => runs_by(IslandIterator::ChunkBy),
             StdIterator::SlicePieces => runs_by(IslandIterator::SlicePieces),
             StdIterator::BTreeSetDifference => tree_operation(IslandIterator::BtreeDifference),
-            StdIterator::BTreeSetIntersection => {
-                tree_operation(IslandIterator::BtreeIntersection)
-            }
+            StdIterator::BTreeSetIntersection => tree_operation(IslandIterator::BtreeIntersection),
             StdIterator::BTreeSetUnion => tree_operation(IslandIterator::BtreeUnion),
             StdIterator::BTreeSetSymmetricDifference => {
                 tree_operation(IslandIterator::BtreeSymmetricDifference)
