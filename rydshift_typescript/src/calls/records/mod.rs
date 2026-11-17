@@ -412,7 +412,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// The standard library's proof of `trait_id` for `&[u8]`, standing on its proofs for `[u8]` and
 /// `u8`: what a buffer of vectored io's is, as the slice of bytes it views.
-fn viewed_bytes(trait_id: TraitId) -> Proof {
+pub(crate) fn viewed_bytes(trait_id: TraitId) -> Proof {
     let byte = Type::Int(IntType::U8);
     let proved = |self_ty: Type, nested: Vec<Proof>| {
         Proof::standard(

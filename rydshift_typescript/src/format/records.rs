@@ -10,6 +10,8 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use crate::calls::records::viewed_bytes;
+
 use super::super::TsCodegen;
 use super::super::calls::records::fixed::fixed_namespace;
 use super::super::calls::string_objects::{Specialization, specializes_to_string};
@@ -183,6 +185,17 @@ impl<'a> TsCodegen<'_, 'a> {
                         TraitMethod::Fmt.as_str().to_string(),
                         self.js.arrow_expr(vec![value, formatter], body),
                     )]));
+                }
+                // A buffer of vectored io is written as the bytes it views.
+                if formatting == FmtTrait::Debug
+                    && matches!(
+                        bound.trait_ref.self_ty.peel_references(),
+                        Type::Std(StdType::IoSlice | StdType::IoSliceMut, _)
+                    )
+                {
+                    let bytes = viewed_bytes(bound.trait_ref.trait_id);
+                    let slice = bytes.nested.first().unwrap_or(&bytes);
+                    return self.nested_std_record(slice, fmt_record(formatting), span);
                 }
                 if formatting == FmtTrait::Debug
                     && let Some(record) = self.iterator_debug_record(bound, span)

@@ -146,6 +146,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = match (value_member, deque_value_member) {
             (_, Some(member)) => member,
             (Some(member), None) if direct_values => member.as_str(),
+            // A list's `retain` lends each element mutably: one held as a value through a
+            // reference object.
+            (None, None)
+                if call.kind == CollectionKind::LinkedList
+                    && operation == CollectionOperation::Retain
+                    && !direct_values =>
+            {
+                collection_member(CollectionOperation::RetainMut)
+            }
             (Some(_) | None, None) => collection_member(operation),
         };
         let member = if borrowed_query {

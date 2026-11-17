@@ -52,6 +52,12 @@ parsed_items! {
         /// A slice of arrays as the elements they hold, in order.
         AsFlattened = "core::slice::slice::as_flattened",
         AsFlattenedMut = "core::slice::slice::as_flattened_mut",
+        /// What exact chunks leave over of the slice, at its end or at its start, lent shared by
+        /// the iterator, or mutably by one that is given up.
+        ChunksExactRemainder = "core::slice::iter::ChunksExact::remainder",
+        RchunksExactRemainder = "core::slice::iter::RChunksExact::remainder",
+        ChunksExactMutIntoRemainder = "core::slice::iter::ChunksExactMut::into_remainder",
+        RchunksExactMutIntoRemainder = "core::slice::iter::RChunksExactMut::into_remainder",
     }
 }
 
@@ -91,6 +97,10 @@ impl SliceRunsFunction {
             Self::AsRchunksMut => "asRchunksMut",
             Self::AsFlattened => "asFlattened",
             Self::AsFlattenedMut => "asFlattenedMut",
+            Self::ChunksExactRemainder | Self::RchunksExactRemainder => "chunksRemainder",
+            Self::ChunksExactMutIntoRemainder | Self::RchunksExactMutIntoRemainder => {
+                "chunksIntoRemainder"
+            }
         }
     }
 
@@ -127,6 +137,10 @@ impl SliceRunsFunction {
             | Self::AsChunksMut
             | Self::AsRchunksMut
             | Self::AsFlattenedMut => RunsShape::ChunkMut,
+            Self::ChunksExactRemainder
+            | Self::RchunksExactRemainder
+            | Self::ChunksExactMutIntoRemainder
+            | Self::RchunksExactMutIntoRemainder => RunsShape::Remainder,
         }
     }
 
@@ -193,7 +207,11 @@ impl SliceRunsFunction {
             | Self::SplitInclusive
             | Self::SplitInclusiveMut
             | Self::ChunkBy
-            | Self::ChunkByMut => None,
+            | Self::ChunkByMut
+            | Self::ChunksExactRemainder
+            | Self::RchunksExactRemainder
+            | Self::ChunksExactMutIntoRemainder
+            | Self::RchunksExactMutIntoRemainder => None,
         }
     }
 }
@@ -213,4 +231,6 @@ pub enum RunsShape {
     Chunk,
     /// The length of the arrays it lends, of a mutable slice.
     ChunkMut,
+    /// Nothing: it is called on an iterator of exact chunks.
+    Remainder,
 }

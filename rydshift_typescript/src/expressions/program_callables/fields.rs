@@ -2,7 +2,8 @@
 //! implements a function trait, where generic code takes that field's type parameter as a
 //! function: each such field turned, in place, into what generic code takes, or back.
 
-use oxc_ast::ast::{BinaryOperator, Statement};
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
+use oxc_span::SPAN;
 use rydshift_ir::adt::{AdtKind, Representation};
 use rydshift_ir::call::Call;
 use rydshift_ir::generics::Generics;
@@ -99,24 +100,38 @@ impl<'a> TsCodegen<'_, 'a> {
                     continue;
                 };
                 let read = js.member(js.ident(value), key);
-                let made = match direction {
-                    Direction::Handed => self.program_callables_in(
-                        read,
-                        &field_declared,
-                        &field_actual,
-                        call,
-                        generics,
-                        span,
-                    ),
-                    Direction::GivenBack => self.program_values_in(
-                        read,
-                        &field_declared,
-                        &field_actual,
-                        call,
-                        generics,
-                        span,
-                    ),
+                // What turning the field makes is made where the variant holds it.
+                let mut made = None;
+                converted.extend(self.collect(|| {
+                    made = Some(match direction {
+                        Direction::Handed => self.program_callables_in(
+                            read,
+                            &field_declared,
+                            &field_actual,
+                            call,
+                            generics,
+                            span,
+                        ),
+                        Direction::GivenBack => self.program_values_in(
+                            read,
+                            &field_declared,
+                            &field_actual,
+                            call,
+                            generics,
+                            span,
+                        ),
+                    });
+                }));
+                let Some(made) = made else {
+                    continue;
                 };
+                // The field holds the function generic code takes where its type says the value.
+                let made = JsExpression::new_ts_as_expression(
+                    SPAN,
+                    JsExpression::new_ts_as_expression(SPAN, made, js.ty_unknown(), js),
+                    self.compile_type(&field_actual),
+                    js,
+                );
                 converted.push(js.expr_stmt(js.assign(
                     js.target_member(js.ident(value), key),
                     made,

@@ -174,10 +174,16 @@ impl<'a> TsCodegen<'_, 'a> {
             });
         });
         body.push(self.js.ret(converted));
+        // What is handed is the caller's value, whose type says what it is when the container
+        // holds none.
+        let ty = match direction {
+            Direction::Handed => Some(self.compile_type(made)),
+            Direction::GivenBack => None,
+        };
         self.js.arrow(
             vec![JsParam {
                 name,
-                ty: None,
+                ty,
                 optional: false,
             }],
             None,

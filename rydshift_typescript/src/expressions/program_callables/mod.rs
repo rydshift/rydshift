@@ -6,7 +6,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::call::{Call, ProofSource, TraitId};
 use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -19,7 +19,7 @@ use fields::Direction;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::names::{Positional, value_case};
+use super::super::names::Positional;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::option_result::OptionResultMethod;
@@ -50,7 +50,22 @@ impl<'a> TsCodegen<'_, 'a> {
         }) else {
             return value;
         };
-        let Some(record) = self.trait_record(proof, span) else {
+        // The impl's method, which a call of the value is.
+        let ProofSource::Local(implementation) = proof.source else {
+            return value;
+        };
+        let Some(function) = self
+            .index
+            .implementation_of(implementation)
+            .and_then(|implementation| {
+                implementation.functions.iter().find(|function| {
+                    self.krate
+                        .symbols
+                        .get(function.symbol)
+                        .is_some_and(|symbol| symbol.name == method)
+                })
+            })
+        else {
             return value;
         };
         let taken = match proof.trait_ref.arguments.first() {
@@ -75,14 +90,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let receiver = if method == "call_once" {
             self.js.call(
                 self.runtime_member(RuntimeValue::Closure, ClosureMethod::Taken.as_str()),
-                [self.js.ident(&made)],
+                [self.js.ident(&made), self.js.ident(&held_value)],
             )
         } else {
             self.js.ident(&held_value)
         };
         let called = self
             .js
-            .call(self.js.member(record, &value_case(method)), [receiver, handed]);
+            .call(self.symbol(function.symbol, span), [receiver, handed]);
         // What generic code gives back of it is the value again, and what it drops of it the
         // value, by the value's own glue.
         let mut made_of = vec![
@@ -101,6 +116,49 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         self.push(self.js.let_decl(&made, None, Some(callable), true));
         self.js.ident(&made)
+    }
+
+    /// Whether `call` hands generic code a value of the program's that implements a function
+    /// trait, which it is handed as the function made of it.
+    pub(crate) fn converts_program_callables(call: &Call) -> bool {
+        call.proofs.iter().any(|proof| {
+            matches!(
+                proof.trait_ref.trait_id,
+                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+            ) && matches!(proof.trait_ref.self_ty.peel_references(), Type::Adt(..))
+        })
+    }
+
+    /// `callee`, a function of `count` parameters called with what holds values of the program's
+    /// made functions: TypeScript has no type for a value handed as a function and given back as
+    /// itself, so the call is of a function of what it is handed, given back as `output`.
+    pub(crate) fn erased_call(
+        &self,
+        callee: JsExpression<'a>,
+        values: Vec<JsExpression<'a>>,
+        output: &Type,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let params = (0..values.len())
+            .map(|index| JsParam {
+                name: format!("handed{index}"),
+                ty: Some(js.ty_unknown()),
+                optional: false,
+            })
+            .collect();
+        let erased = JsExpression::new_ts_as_expression(
+            SPAN,
+            JsExpression::new_ts_as_expression(SPAN, callee, js.ty_unknown(), js),
+            js.ty_function(params, js.ty_unknown()),
+            js,
+        );
+        let called = js.call(erased, values);
+        JsExpression::new_ts_as_expression(
+            SPAN,
+            JsExpression::new_ts_as_expression(SPAN, called, js.ty_unknown(), js),
+            self.compile_type(output),
+            js,
+        )
     }
 
     /// `glue`, of the argument `argument` handed for `parameter`: where generic code takes the
@@ -176,7 +234,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A struct or an enum has each field that holds one turned back in place.
         if let (Type::Adt(..), Type::Adt(..)) = (declared, actual) {
-            let given = self.spill("given", value, declared);
+            let given = self.spill("given", value, actual);
             let converted = self.adt_fields_converted(
                 &given,
                 declared,
@@ -226,7 +284,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.program_values_in(part, held, made, call, generics, span)
                 })
                 .collect();
-            return self.js.array(parts);
+            return JsExpression::new_ts_as_expression(
+                SPAN,
+                self.js.array(parts),
+                self.compile_type(actual),
+                &self.js,
+            );
         }
         self.rejected(
             span,

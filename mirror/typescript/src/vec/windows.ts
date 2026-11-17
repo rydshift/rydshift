@@ -91,7 +91,7 @@ export class SliceWindows<T, W> extends ArrayIter<W> {
 }
 
 /** `Debug` of a slice's windows, as each of Rust's types of them writes itself. */
-export function debugSliceWindows<T, W>(item: Debug<T>): Debug<ArrayIter<W>> {
+export function debugSliceWindows<T>(item: Debug<T>): Debug<object> {
   return {
     fmt: (windows, formatter) => {
       if (windows instanceof SliceWindows) return windows.debug(item, formatter);
@@ -170,7 +170,32 @@ export function chunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Locat
 /** `chunks_exact_mut`: windows of exactly `size` elements that change the slice in place. */
 export function chunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
   nonZero(size, "chunk", at);
-  return of<T[] | SliceMut<T>>(chunkStarts(length(values), size, true).map((start) => sliceMut(values, start, start + size)));
+  const total = length(values);
+  const windows = chunkStarts(total, size, true).map((start) => sliceMut(values, start, start + size));
+  return new ExactChunksMut<T>(windows, sliceMut(values, total - (total % size), total));
+}
+
+/** Exact chunks lent mutably, with what they leave over, which `into_remainder` lends. */
+export class ExactChunksMut<T> extends ArrayIter<T[] | SliceMut<T>> {
+  constructor(
+    windows: readonly (T[] | SliceMut<T>)[],
+    readonly remainder: T[] | SliceMut<T>,
+  ) {
+    super(windows);
+  }
+}
+
+/** `ChunksExact::remainder` and `RChunksExact::remainder`: what is left over of the slice, at its end or its start. */
+export function chunksRemainder<T>(chunks: ArrayIter<Slice<T>>): Slice<T> {
+  if (!(chunks instanceof SliceWindows)) return panic("rydshift: the remainder of what no exact chunks of a slice made");
+  const total = length(chunks.source);
+  const left = total % chunks.size;
+  return chunks.windowed === "RChunksExact" ? sliceMut(chunks.source, 0, left) : sliceMut(chunks.source, total - left, total);
+}
+
+/** `ChunksExactMut::into_remainder` and `RChunksExactMut::into_remainder`: what is left over, lent mutably. */
+export function chunksIntoRemainder<T>(chunks: ArrayIter<T[] | SliceMut<T>>): T[] | SliceMut<T> {
+  return chunks instanceof ExactChunksMut ? chunks.remainder : panic("rydshift: the remainder of what no exact chunks of a slice made");
 }
 
 export function rchunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
@@ -180,5 +205,5 @@ export function rchunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Loca
 
 export function rchunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
   nonZero(size, "chunk", at);
-  return of<T[] | SliceMut<T>>(backRuns(values, size, true));
+  return new ExactChunksMut<T>(backRuns(values, size, true), sliceMut(values, 0, length(values) % size));
 }

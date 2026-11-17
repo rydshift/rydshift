@@ -31,7 +31,8 @@ impl<'a> TsCodegen<'_, 'a> {
             RunsShape::Sized
             | RunsShape::SizedMut
             | RunsShape::Predicate
-            | RunsShape::PredicateMut => {}
+            | RunsShape::PredicateMut
+            | RunsShape::Remainder => {}
             RunsShape::Chunk | RunsShape::ChunkMut => {
                 let receiver = arguments.first().map(|receiver| &receiver.ty);
                 let Some(length) =

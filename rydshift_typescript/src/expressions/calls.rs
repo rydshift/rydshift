@@ -70,9 +70,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments.iter().map(|argument| &argument.ty),
                     output,
                 );
-                let called = self
-                    .js
-                    .call_typed(self.symbol(*symbol, span), type_arguments, values);
+                let called = if Self::converts_program_callables(call) {
+                    self.erased_call(self.symbol(*symbol, span), values, output)
+                } else {
+                    self.js
+                        .call_typed(self.symbol(*symbol, span), type_arguments, values)
+                };
                 // Generic code hands back whatever reference it holds. This caller keeps a
                 // value of the type it chose as a `Ref` or as the object itself, and takes the
                 // one it keeps.

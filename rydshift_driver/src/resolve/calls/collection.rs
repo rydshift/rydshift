@@ -273,10 +273,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .into_iter()
                 .collect();
         }
-        if call.kind == CollectionKind::VecDeque {
+        if matches!(
+            call.kind,
+            CollectionKind::VecDeque | CollectionKind::LinkedList
+        ) {
             let element = generic_args.types().next();
-            // A deque is searched by comparing its elements, a sorted one by their order or by
-            // that of the key sought, and grows by clones of a value.
+            // A deque or a list is searched by comparing its elements, a sorted deque by their
+            // order or by that of the key sought, and grows by clones of a value.
             let proved = match call.operation.deque_bound() {
                 Some(DequeBound::ElementEquality) => {
                     element.map(|element| (StdTrait::PartialEq, element))

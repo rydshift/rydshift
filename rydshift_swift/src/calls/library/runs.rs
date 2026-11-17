@@ -53,6 +53,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let name = function.runtime_name();
         match function.shape() {
+            RunsShape::Remainder => self
+                .module
+                .unsupported(Some(span), "what exact chunks of a slice leave over"),
             RunsShape::Sized => Some(slices(self)?.member(name).call(values).tried()),
             RunsShape::SizedMut => {
                 let mut values = values.into_iter();

@@ -289,14 +289,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 (kind, CollectionMethod::IntoIter)
             }
-            // A deque or a heap by value gives up an iterator that holds its buffer.
+            // A deque, a heap or a list by value gives up an iterator that holds its elements.
             CollectionFunction::IntoIter(
-                kind @ (CollectionKind::VecDeque | CollectionKind::BinaryHeap),
+                kind @ (CollectionKind::VecDeque
+                | CollectionKind::BinaryHeap
+                | CollectionKind::LinkedList),
             ) if matches!(
                 output,
                 Type::Std(StdType::Iterated(StdIterator::Owning(owner)), _)
                     if (*owner == Owner::VecDeque && kind == CollectionKind::VecDeque)
                         || (*owner == Owner::BinaryHeap && kind == CollectionKind::BinaryHeap)
+                        || (*owner == Owner::LinkedList && kind == CollectionKind::LinkedList)
             ) =>
             {
                 values.extend(
@@ -309,7 +312,8 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionFunction::IntoIter(
                 kind @ (CollectionKind::HashMap
                 | CollectionKind::BTreeMap
-                | CollectionKind::VecDeque),
+                | CollectionKind::VecDeque
+                | CollectionKind::LinkedList),
             ) if arguments
                 .first()
                 .is_some_and(|held| matches!(held.ty, Type::Reference { mutable: true, .. })) =>

@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::trait_records::TraitMethod;
 
@@ -87,6 +88,17 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let Some(record) = record else {
             return self.js.undefined();
+        };
+        // A record takes the reader or writer as its `&mut self` is held: a value-like one as a
+        // reference object, which a method of `&self` is handed holding the value it reads.
+        let writer = if matches!(
+            member,
+            TraitMethod::IsReadVectored | TraitMethod::IsWriteVectored
+        ) && self.reference_is_boxed(&proof.trait_ref.self_ty)
+        {
+            self.js.call(self.runtime(RuntimeValue::CellRef), [writer])
+        } else {
+            writer
         };
         self.js.call(
             self.js.member(record, member.as_str()),

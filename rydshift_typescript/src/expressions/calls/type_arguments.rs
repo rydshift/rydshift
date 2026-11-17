@@ -29,7 +29,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|argument| self.generic_argument_type(argument))
                 .collect();
         };
-        if call.type_arguments.contains(&Type::Never) {
+        // A value of the program's that implements a function trait is handed as the function
+        // made of it, whose type the callee's parameter takes, so the call shows no argument.
+        if call.type_arguments.contains(&Type::Never) || Self::converts_program_callables(call) {
             return Vec::new();
         }
         let function = declaration.function;

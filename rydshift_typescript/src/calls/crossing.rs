@@ -129,6 +129,16 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `value`, a `usize` the runtime gives, as the crate holds it.
+    /// The range `range`, of the program's `usize` bounds, as the runtime holds a range.
+    pub(crate) fn narrowed_bounds(&self, range: JsExpression<'a>) -> JsExpression<'a> {
+        let method = match self.program.integers {
+            IntegerHolding::Exact => CrossingMethod::NarrowRangeHybrid,
+            IntegerHolding::Bigint => CrossingMethod::NarrowRange,
+            IntegerHolding::Number => return range,
+        };
+        self.js.call(self.pointer_member(method), [range])
+    }
+
     pub(crate) fn runtime_index_held(&self, value: JsExpression<'a>) -> JsExpression<'a> {
         match self.program.integers {
             IntegerHolding::Exact => self

@@ -71,8 +71,14 @@ export function debugListIter<T>(item: Debug<T>): Debug<ArrayIter<T>> {
 }
 
 /** `Debug` of a list's `IterMut`, whose items are its elements' places or the objects they are. */
-export function debugListIterMut<T>(item: Debug<T>): Debug<ArrayIter<T | Ref<T>>> {
-	return debugListIter({ fmt: (value: T | Ref<T>, formatter) => item.fmt(deref(value), formatter) });
+export function debugListIterMut<T>(item: Debug<T>): Debug<ArrayIter<Ref<T>> | ArrayIter<T>> {
+	const element = { fmt: (value: T | Ref<T>, formatter: Formatter) => item.fmt(deref(value), formatter) };
+	return {
+		fmt: (iterator, formatter) => {
+			if (iterator instanceof ListIter) return iterator.debug(element, formatter);
+			throw new Error("rydshift: the `Debug` of a list's iterator that no list made");
+		},
+	};
 }
 
 export function DebugLinkedList<T>(shown: Debug<T>): Debug<LinkedList<T>> {

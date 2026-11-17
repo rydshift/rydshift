@@ -231,7 +231,15 @@ impl<'a> TsCodegen<'_, 'a> {
             // What an index reaches of the slice or text it indexes, borrowed and lent.
             TraitId::Std(StdTrait::SliceIndex) => {
                 let container = bound.arguments.first().unwrap_or(self_ty);
-                let output = self.projection_output(bound);
+                // An `Output` the item's bounds fix is that type, whose place a mutable borrow
+                // of it is.
+                let projected = self.projection_output(bound);
+                let output = self
+                    .projections
+                    .borrow()
+                    .get(&projected)
+                    .cloned()
+                    .unwrap_or(projected);
                 let borrowed = |mutable: bool, ty: &Type| {
                     self.compile_type(&Type::Reference {
                         mutable,

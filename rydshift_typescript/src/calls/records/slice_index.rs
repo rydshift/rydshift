@@ -38,7 +38,26 @@ impl<'a> TsCodegen<'_, 'a> {
         let held = || self.js.ident(target);
         // A position is read as the program holds it, which `index` reports exactly; `get` and
         // a range read it as the runtime holds it.
-        let crossed = || self.runtime_index(self.js.ident(at), index);
+        // A pair of bounds is read as the range it names, as `slice::range` checks one.
+        let pair = matches!(index, Type::Tuple(parts)
+            if parts.len() == 2
+                && parts.iter().all(|part| matches!(part, Type::Std(StdType::Bound, _))));
+        let crossed = || {
+            if pair {
+                let range = self.js.call(
+                    self.runtime_member(RuntimeValue::Bound, "range"),
+                    [
+                        self.js.ident(at),
+                        self.js.call(
+                            self.runtime_member(RuntimeValue::Bound, "PairRangeBounds"),
+                            [],
+                        ),
+                    ],
+                );
+                return self.narrowed_bounds(range);
+            }
+            self.runtime_index(self.js.ident(at), index)
+        };
         let (output, members): (Type, [(TraitMethod, JsExpression<'a>); 4]) = match container {
             Type::Slice(element) => {
                 let output = if position {

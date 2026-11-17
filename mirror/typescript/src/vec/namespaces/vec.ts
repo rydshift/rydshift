@@ -87,6 +87,8 @@ export {
 export {
 	chunks,
 	chunksExact,
+	chunksIntoRemainder,
+	chunksRemainder,
 	chunksExactMut,
 	chunksMut,
 	rchunks,

@@ -29,7 +29,7 @@ export function partialOrd<T>(inner: PartialOrd<T>): PartialOrd<T | Ref<T>> {
 }
 
 /** `PartialEq` of `&T`, which is the value it refers to: `T`'s, called at the library's site of `&T`'s. */
-export function sharedPartialEq<T>(inner: PartialEq<T>): PartialEq<T> {
+export function sharedPartialEq<T, U = T>(inner: PartialEq<T, U>): PartialEq<T, U> {
   return {
     eq: (left, right) => inner.eq(left, right, wrappedEqAt("ref")),
     ne: (left, right) => notEqual(inner, left, right),

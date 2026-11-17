@@ -12,7 +12,9 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
-use super::super::runtime::RuntimeValue;
+use super::super::js::Param as JsParam;
+use super::super::runtime::javascript::ReferenceField;
+use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::vec::VecMethod;
@@ -45,6 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
             if !seen.contains(&trait_id) {
                 seen.push(trait_id);
                 let record = self.trait_record(supertrait, span)?;
+                let record = self.through_place(proof, supertrait, record);
                 keyed.push((
                     self.vtable_member(trait_id, span)?,
                     self.borrowed_iterator_record(record, trait_id, borrowed_iterator),
@@ -53,6 +56,58 @@ impl<'a> TsCodegen<'_, 'a> {
             self.object_supertrait_records(supertrait, span, borrowed_iterator, seen, keyed)?;
         }
         Some(())
+    }
+
+    /// `record`, of the supertrait `supertrait` of the object `proof` proves: where the object's
+    /// trait takes its value by `&mut` and the value is one a mutable borrow holds as a reference
+    /// object, the object holds that place, and the record of `Deref` or `Index`, which takes the
+    /// value by `&self`, reads the value out of it.
+    fn through_place(
+        &self,
+        proof: &Proof,
+        supertrait: &Proof,
+        record: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let pair = (proof.trait_ref.trait_id, supertrait.trait_ref.trait_id);
+        let member = if pair == (TraitId::Std(StdTrait::DerefMut), TraitId::Std(StdTrait::Deref)) {
+            "deref"
+        } else if pair == (TraitId::Std(StdTrait::IndexMut), TraitId::Std(StdTrait::Index)) {
+            "index"
+        } else {
+            return record;
+        };
+        let held = &proof.trait_ref.self_ty;
+        if !self.reference_is_boxed(held) {
+            return record;
+        }
+        let name = self.temp("vt");
+        self.push(js.let_decl(&name, None, Some(record), true));
+        let place = self.temp("place");
+        let index = self.temp("index");
+        let mut params = vec![JsParam {
+            name: place.clone(),
+            ty: Some(self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)])),
+            optional: false,
+        }];
+        let mut values = vec![js.member(js.ident(&place), ReferenceField::Value.as_str())];
+        if member == "index" {
+            let indexed = supertrait
+                .trait_ref
+                .arguments
+                .first()
+                .map(|argument| self.compile_type(argument));
+            params.push(JsParam {
+                name: index.clone(),
+                ty: indexed,
+                optional: false,
+            });
+            values.push(js.ident(&index));
+        }
+        js.object([(
+            member.to_owned(),
+            js.arrow_expr(params, js.call(js.member(js.ident(&name), member), values)),
+        )])
     }
 
     /// `operand` coerced by `kind` to the type of `expression`.

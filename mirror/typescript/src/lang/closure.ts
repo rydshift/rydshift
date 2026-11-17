@@ -113,8 +113,7 @@ export function heldBy(value: unknown): unknown {
 const taken = new WeakSet<object>();
 
 /** What a call by `FnOnce` of `made`, a function made of a value of the program's, takes: the value, which it holds no more. */
-export function takenBy(made: object): unknown {
-  const held = callables.get(made);
+export function takenBy<T>(made: object, held: T): T {
   callables.delete(made);
   drops.delete(made);
   taken.add(made);
@@ -142,15 +141,20 @@ export function heldGlue<T>(glue: (value: T) => void): (value: T) => void {
   };
 }
 
-/** Turns each element of `values` into what `mapping` makes of it, in place. */
-export function mapInPlace<T>(values: T[], mapping: (value: T) => T): undefined {
+/**
+ * Turns each element of `values` into what `mapping` makes of it, in place: a value of the
+ * program's into the function generic code takes for it, or back, which the array holds whatever
+ * its element type says.
+ */
+export function mapInPlace<T>(values: T[], mapping: (value: T) => unknown): undefined {
   for (let index = 0; index < values.length; index += 1) {
     const value = values[index];
-    if (value !== undefined) values[index] = mapping(value);
+    if (value !== undefined) Reflect.set(values, index, mapping(value));
   }
 }
 
 /** Turns each element of the slice `values` into what `mapping` makes of it, in place. */
-export function mapSliceInPlace<T>(values: Slice<T>, mapping: (value: T) => T): undefined {
-  for (let index = 0; index < length(values); index += 1) set(values, index, mapping(checked(values, index)));
+export function mapSliceInPlace<T>(values: Slice<T>, mapping: (value: T) => unknown): undefined {
+  const written: Slice<unknown> = values;
+  for (let index = 0; index < length(values); index += 1) set(written, index, mapping(checked(values, index)));
 }
