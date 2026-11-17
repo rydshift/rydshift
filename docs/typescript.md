@@ -298,7 +298,26 @@ both (`expressions/closures/crossing.rs`, `island/registered.ts`). A function of
 parameters, a constructor and a trait's method made values in code of none are the module's
 constants, registered under their place's key. Each crate writes a module that loads every module
 of its own that registers something and the same module of each crate it links, which a worker
-loads (`host/functions.rs`). A decoded crate value keeps its ordinary runtime
+loads (`host/functions.rs`). A closure or a function value written in generic code is registered
+for each instance of the code the crate makes, under the place's key and the instance's key, the
+identities of the layouts the instance's type parameters have (`Island.instanceValue`,
+`host/registrations.rs`); the driver lists the instances before layouts settle
+(`resolve/crossing_closures.rs`). A generic function of a library registers a maker of its values
+at any instance, and each crate that links it registers those of the instances it makes
+(`Island.registerMadeClosure`, `Island.registerMadeValues`), matched by the closure's item path,
+which every build of the crate gives it. A value of the program's that implements a function
+trait, handed to generic code that takes it as a function or given back by it, is turned in
+place wherever it is held: a field, a shared slot (`Rc`, `Arc`, a cell, a lock, a once or lazy
+cell), each collection, a map's entry, an iterator's items, an enum's variant and a `Result`'s
+parts (`expressions/program_callables/`, `lang/closure.ts`), and generic code calls it through a
+record that also answers the value's other traits (`Closure.heldRecord`). What a standard trait's
+method of the program's impl takes as its own type parameters crosses by the codecs a call of the
+program's names, `fold`'s and `try_fold`'s; any other call, the runtime's own among them, names
+none, and the method holds handles in their place (`Island.foldCodec`, `HANDLED`), as code generic
+over a type with no bound can only hold such a value, drop it or send it on. A layout composed of
+a type parameter's projection and an impl's own parameter is tabled with its codec, which a
+message reads by the template and its atoms' layouts (`Island.setTabledCodecs`,
+`Island.tabledCodec`, `resolve/layouts/codecs.rs`). A decoded crate value keeps its ordinary runtime
 shape, so its generated drop glue runs a destructor just as it does for a value made locally.
 A panic is a thrown `RustPanic` (`lang/panic.ts`). A program's main thread reports each one as
 it begins, as Rust's default hook does, so a panic `catch_unwind` stops is reported too, and
@@ -441,7 +460,10 @@ converted where the call crosses; a box's and a `&mut`'s, those of what they hol
 `dyn Write`'s, through its vtable (`io/write.ts`). A `BufReader` keeps one buffer for its
 life and whether a read has initialized it, and reads through the records of what it wraps, as
 `Take` does; every reader's `readBuf` is told whether the buffer it reads into is initialized
-and leaves that as Rust's `read_buf` leaves its cursor, which `read_to_end`, a `BufReader`'s fill
+and leaves that as Rust's `read_buf` leaves its cursor; a `BorrowedBuf` and its `BorrowedCursor`
+are ports of Rust's (`io/borrowed-buf.ts`), filled from the start of the slice they lend, its
+initialized part counted apart, so `read_buf_exact` and an `append` past the cursor's room
+behave as Rust's do, which `read_to_end`, a `BufReader`'s fill
 and `io::copy` read by; a `BufWriter` and a
 `LineWriter` are made with the record of the writer they wrap, which their writes and their drop
 reach it by, so the drop flushes through it unless that writer panicked (`io/buffered/`). An address is the runtime's: a

@@ -36,7 +36,12 @@ the text of `mirror/island`'s sources.
     `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own. A host character conversion carries
-    one Unicode scalar between Rust `char` and a platform string or Swift `Character`.
+    one Unicode scalar between Rust `char` and a platform string or Swift `Character`. A crate
+    lists, for each closure and function value of a generic function a worker's message may
+    hold, the instances of the function it makes, each with its key and the call that makes it
+    (`host/web/workers.rs`: `ClosureInstances`, `ValueInstances`), and the same of a linked
+    crate's generic functions, matched by item path (`LinkedClosureInstances`,
+    `LinkedValueInstances`).
     A call's `Proof` keeps both its selected concrete trait reference and, when it is handed to a
     generic callee, the callee's declaration-form reference. The latter preserves representation
     decisions that depend on whether a trait argument was declared as a type parameter. It also

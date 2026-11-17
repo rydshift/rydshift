@@ -61,7 +61,8 @@ the build's exit status and the files it wrote disagree. It has the back end che
 `exactOptionalPropertyTypes`, against the language's own library and nothing of a platform, the
 two globals the module that loads an island names declared in
 `rydshift_typescript/conformance/globals.d.ts`), then runs every entry natively and through the
-back end, several at a time, and compares stdout and stderr byte for byte, the exit code, and
+back end, several at a time, each reading the same three lines on its standard input
+(`process.rs`), and compares stdout and stderr byte for byte, the exit code, and
 the message of the panic that ended the run, which each side writes to a file of its own. A suite
 of a platform's bindings (`Run::Expected`) is held to its `expected/` in place of a native run,
 which lists its entries too. With
