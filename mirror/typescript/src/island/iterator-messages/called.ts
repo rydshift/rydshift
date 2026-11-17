@@ -300,7 +300,7 @@ function readInner<T>(reader: Reader, inner: Wire<Iter<T>>): Iter<T> | null {
 }
 
 /** `Flatten<I>`: its own state, then its source while it holds one. */
-export function flattened<S, T>(source: Items<S>, inner: Items<T>, made: Flattened<S, T>): Adapted<T> {
+export function flattened<S, T>(source: Items<S>, inner: Items<T>, made: Flattened<S, NoInfer<T>>): Adapted<T> {
 	const wire = steppedIter(source);
 	const innerWire = steppedIter(inner);
 	return {
@@ -330,7 +330,7 @@ export function flatMapped<S, V, T>(
 	source: Items<S>,
 	mapper: Wire<(value: S) => V>,
 	inner: Items<T>,
-	made: Flattened<V, T>,
+	made: Flattened<V, NoInfer<T>>,
 	clone: Clone<(value: S) => V> | undefined,
 ): Adapted<T> {
 	const wire = steppedIter(source);

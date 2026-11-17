@@ -77,7 +77,9 @@ export function chosenWorkerEntry<Run extends object>(run: Run, key: string, ins
  * A worker of `run`, a function value registered where it became one, made of the module
  * written for it, with the codecs of its messages.
  */
-export function spawnWorker<In, Out>(run: object, sending: Wire<In>, receiving: Wire<Out>): SpawnedWorker<In, Out> {
+// What a message is decoded as decides its type: a codec may encode a wider one, as an array's
+// encodes any slice of its length.
+export function spawnWorker<In, Out>(run: object, sending: Wire<In, NoInfer<In>>, receiving: Wire<Out, NoInfer<Out>>): SpawnedWorker<In, Out> {
 	const making = workerModules.get(run);
 	if (making === undefined) return panic("rydshift: a worker spawned with a function no module was written for");
 	const worker = making();
@@ -89,7 +91,7 @@ export function spawnWorker<In, Out>(run: object, sending: Wire<In>, receiving: 
  * What a worker's module runs: `run` handed the worker's side, as an entry into the program,
  * in a dedicated worker's global scope, then the messages that came before it listened.
  */
-export function serveWorker<In, Out>(run: (scope: WorkerScope<In, Out>) => undefined, receiving: Wire<In>, sending: Wire<Out>): undefined {
+export function serveWorker<In, Out>(run: (scope: WorkerScope<In, Out>) => undefined, receiving: Wire<In, NoInfer<In>>, sending: Wire<Out, NoInfer<Out>>): undefined {
 	if (!isInstance(host, "DedicatedWorkerGlobalScope")) return panic("a worker's module runs in a dedicated worker");
 	const global = host;
 	entry(() => run(new WorkerScope(global, sending, receiving)));
