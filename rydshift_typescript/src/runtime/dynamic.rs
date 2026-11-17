@@ -80,6 +80,22 @@ pub enum ClosureMethod {
     /// Turns each element of a vector, an array or a slice in place.
     MapInPlace,
     MapSliceInPlace,
+    MapShared,
+    MapWeak,
+    MapFirst,
+    MapOnce,
+    MapLazy,
+    HeldRecord,
+    MapDeque,
+    MapList,
+    MapHeap,
+    MapHashSet,
+    MapTreeSet,
+    MapHashKeys,
+    MapHashValues,
+    MapTreeKeys,
+    MapTreeValues,
+    MapHeld,
 }
 
 impl ClosureMethod {
@@ -96,6 +112,22 @@ impl ClosureMethod {
             Self::HeldGlue => "heldGlue",
             Self::MapInPlace => "mapInPlace",
             Self::MapSliceInPlace => "mapSliceInPlace",
+            Self::MapShared => "mapShared",
+            Self::MapWeak => "mapWeak",
+            Self::MapFirst => "mapFirst",
+            Self::MapOnce => "mapOnce",
+            Self::MapLazy => "mapLazy",
+            Self::HeldRecord => "heldRecord",
+            Self::MapDeque => "mapDeque",
+            Self::MapList => "mapList",
+            Self::MapHeap => "mapHeap",
+            Self::MapHashSet => "mapHashSet",
+            Self::MapTreeSet => "mapTreeSet",
+            Self::MapHashKeys => "mapHashKeys",
+            Self::MapHashValues => "mapHashValues",
+            Self::MapTreeKeys => "mapTreeKeys",
+            Self::MapTreeValues => "mapTreeValues",
+            Self::MapHeld => "mapHeld",
         }
     }
 }

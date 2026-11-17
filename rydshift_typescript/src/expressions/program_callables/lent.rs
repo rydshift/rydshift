@@ -53,22 +53,42 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let in_place = matches!(
             actual,
-            Type::Std(StdType::Vec, _) | Type::Array { .. } | Type::Slice(_) | Type::Tuple(_) | Type::Adt(..)
+            Type::Std(StdType::Vec, _)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Tuple(_)
+                | Type::Adt(..)
         );
         // What a shared borrow lends that is no object of its own is read, never changed: a
         // copy of it made what generic code takes is what it reads.
         if !in_place {
-            if let Some((held, made)) = held_by(declared, actual, StdType::Box) {
+            if let Some((held, made)) = super::transparent(declared, actual) {
                 return self.lent_callables(value, held, made, mutable, call, generics, span);
             }
             return self.program_callables_in(value, declared, actual, call, generics, span);
         }
         let lent = self.spill("lent", value, actual);
-        let handed = self.converted_in_place(&lent, declared, actual, call, generics, Direction::Handed, span);
+        let handed = self.converted_in_place(
+            &lent,
+            declared,
+            actual,
+            call,
+            generics,
+            Direction::Handed,
+            span,
+        );
         for statement in handed {
             self.push(statement);
         }
-        let back = self.converted_in_place(&lent, declared, actual, call, generics, Direction::GivenBack, span);
+        let back = self.converted_in_place(
+            &lent,
+            declared,
+            actual,
+            call,
+            generics,
+            Direction::GivenBack,
+            span,
+        );
         self.lent_restores.borrow_mut().extend(back);
         js.ident(&lent)
     }
@@ -140,8 +160,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     let index = || js.number(index_number(position));
                     let part = js.index(js.ident(lent), index());
                     let converted = match direction {
-                        Direction::Handed => self.program_callables_in(part, held, made, call, generics, span),
-                        Direction::GivenBack => self.program_values_in(part, held, made, call, generics, span),
+                        Direction::Handed => {
+                            self.program_callables_in(part, held, made, call, generics, span)
+                        }
+                        Direction::GivenBack => {
+                            self.program_values_in(part, held, made, call, generics, span)
+                        }
                     };
                     js.expr_stmt(js.assign(js.target_index(js.ident(lent), index()), converted))
                 })
@@ -165,9 +189,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut converted = None;
         let mut body = self.collect(|| {
             converted = Some(match direction {
-                Direction::Handed => {
-                    self.program_callables_in(self.js.ident(&name), held, made, call, generics, span)
-                }
+                Direction::Handed => self.program_callables_in(
+                    self.js.ident(&name),
+                    held,
+                    made,
+                    call,
+                    generics,
+                    span,
+                ),
                 Direction::GivenBack => {
                     self.program_values_in(self.js.ident(&name), held, made, call, generics, span)
                 }

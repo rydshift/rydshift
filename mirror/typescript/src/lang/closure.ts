@@ -1,4 +1,7 @@
 import type { Clone } from "./traits.ts";
+import type { Rc, Weak } from "../rc/rc.ts";
+import { isRef, ref } from "./ref.ts";
+import type { LazyCell, OnceCell } from "../cell/once.ts";
 import { bufferOf, made as madeIn } from "../vec/capacity.ts";
 import { checked, length, set, type Slice } from "../vec/indexing.ts";
 
@@ -109,6 +112,34 @@ export function heldBy(value: unknown): unknown {
   return typeof value === "function" && callables.has(value) ? callables.get(value) : value;
 }
 
+/**
+ * `record`, of another trait of a value of the program's that generic code takes as a function:
+ * each member reads the value the function made of it holds, through a borrow too, and each
+ * member named in `remaking`, which makes a value of that type, gives back the function `remake`
+ * makes of what it made.
+ */
+export function heldRecord<R extends object>(record: R, remake: (value: unknown) => unknown, remaking: readonly string[]): R {
+  const held = (value: unknown): unknown => {
+    // A tuple that holds one is read as the tuple of what each holds.
+    if (Array.isArray(value)) return value.map(held);
+    if (typeof value !== "object" || value === null || !isRef(value)) return heldBy(value);
+    return ref(() => heldBy(value.v), (written: unknown) => {
+      Reflect.set(value, "v", remake(written));
+    });
+  };
+  return new Proxy(record, {
+    get(target, key, receiver) {
+      const member: unknown = Reflect.get(target, key, receiver);
+      if (typeof member === "object" && member !== null) return heldRecord(member, remake, remaking);
+      if (typeof member !== "function") return member;
+      return (...handed: unknown[]) => {
+        const made: unknown = Reflect.apply(member, target, handed.map(held));
+        return typeof key === "string" && remaking.includes(key) ? remake(made) : made;
+      };
+    },
+  });
+}
+
 /** The functions made of a value of the program's whose value a call by `FnOnce` took. */
 const taken = new WeakSet<object>();
 
@@ -151,6 +182,39 @@ export function mapInPlace<T>(values: T[], mapping: (value: T) => unknown): unde
     const value = values[index];
     if (value !== undefined) Reflect.set(values, index, mapping(value));
   }
+}
+
+/**
+ * Turns the value an `Rc` or an `Arc` shares into what `mapping` makes of it, in place: every
+ * pointer to the allocation reads what it holds now.
+ */
+export function mapShared<T>(shared: Rc<T>, mapping: (value: T) => unknown): undefined {
+  Reflect.set(shared.allocation, "value", mapping(shared.allocation.value));
+}
+
+/** Turns the value a `Weak` points to, where its allocation still holds one, in place. */
+export function mapWeak<T>(weak: Weak<T>, mapping: (value: T) => unknown): undefined {
+  if (weak.allocation !== null) Reflect.set(weak.allocation, "value", mapping(weak.allocation.value));
+}
+
+/** Turns the value a cell or a lock holds into what `mapping` makes of it, in place. */
+export function mapHeld<T>(holder: { value: T }, mapping: (value: T) => unknown): undefined {
+  Reflect.set(holder, "value", mapping(holder.value));
+}
+
+/** Turns the value `Reverse`, `AssertUnwindSafe` or a `Cow` holds as its `0`, in place. */
+export function mapFirst<T>(holder: { 0: T }, mapping: (value: T) => unknown): undefined {
+  Reflect.set(holder, 0, mapping(holder[0]));
+}
+
+/** Turns the value a once cell holds, where it holds one, in place. */
+export function mapOnce<T>(cell: OnceCell<T>, mapping: (value: T) => unknown): undefined {
+  if (cell.slot.full) Reflect.set(cell.slot, "value", mapping(cell.slot.value));
+}
+
+/** Turns the value a lazy cell made, where it made one, in place; what makes it is called as it is. */
+export function mapLazy<T>(cell: LazyCell<T>, mapping: (value: T) => unknown): undefined {
+  if (cell.state.tag === "init") Reflect.set(cell.state, "value", mapping(cell.state.value));
 }
 
 /** Turns each element of the slice `values` into what `mapping` makes of it, in place. */

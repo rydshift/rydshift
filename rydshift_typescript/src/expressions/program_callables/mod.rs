@@ -14,6 +14,8 @@ use rydshift_ir::types::Type;
 
 pub(crate) mod fields;
 mod lent;
+mod records;
+mod shared;
 
 use fields::Direction;
 
@@ -218,7 +220,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mapping = |held: &Type, made: &Type| {
             self.direction_mapping(held, made, call, generics, Direction::GivenBack, span)
         };
-        if let Some((held, made)) = held_by(declared, actual, StdType::Box) {
+        if let Some((held, made)) = transparent(declared, actual) {
             return self.program_values_in(value, held, made, call, generics, span);
         }
         if let Some((held, made)) = held_by(declared, actual, StdType::Option) {
@@ -291,6 +293,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 &self.js,
             );
         }
+        if let Some(container) = shared::in_place(declared, actual) {
+            return self.in_place_callables(value, container, actual, call, generics, Direction::GivenBack, span);
+        }
+        if let Some(parts) = shared::result_parts(declared, actual) {
+            return self.result_callables(value, parts, call, generics, Direction::GivenBack, span);
+        }
         self.rejected(
             span,
             "rydshift: a value of the program's that implements a function trait, given back by generic code that takes it as a function inside what no conversion of it is written of",
@@ -351,7 +359,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             return self.js.ident(&moved);
         }
-        if let Some((held, made)) = held_by(declared, actual, StdType::Box) {
+        if let Some((held, made)) = transparent(declared, actual) {
             return self.program_callables_in(value, held, made, call, generics, span);
         }
         if let Some((held, made)) = held_by(declared, actual, StdType::Option) {
@@ -393,6 +401,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect();
             return self.js.array(parts);
+        }
+        if let Some(container) = shared::in_place(declared, actual) {
+            return self.in_place_callables(value, container, actual, call, generics, Direction::Handed, span);
+        }
+        if let Some(parts) = shared::result_parts(declared, actual) {
+            return self.result_callables(value, parts, call, generics, Direction::Handed, span);
         }
         self.rejected(
             span,
@@ -449,6 +463,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     ) && proof.trait_ref.self_ty.peel_references() == held
                 });
         }
+        // A marker of a type holds no value of it.
+        if let Type::Std(StdType::PhantomData, _) = declared {
+            return false;
+        }
         if let (Type::Std(_, held), Type::Std(_, made)) | (Type::Tuple(held), Type::Tuple(made)) =
             (declared, actual)
         {
@@ -480,4 +498,20 @@ pub(super) fn held_by<'ty>(
         return Some((held.first()?, made.first()?));
     }
     None
+}
+
+/// What `declared` and `actual` hold, where both are a box or another wrapper the runtime holds
+/// as the value it wraps.
+pub(super) fn transparent<'ty>(declared: &'ty Type, actual: &'ty Type) -> Option<(&'ty Type, &'ty Type)> {
+    [
+        StdType::Box,
+        StdType::ManuallyDrop,
+        StdType::MaybeUninit,
+        StdType::UnsafeCell,
+        StdType::Pin,
+        StdType::Wrapping,
+        StdType::Saturating,
+    ]
+    .into_iter()
+    .find_map(|holder| held_by(declared, actual, holder))
 }

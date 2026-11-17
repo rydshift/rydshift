@@ -345,7 +345,10 @@ impl<'a> TsCodegen<'_, 'a> {
             call.proofs
                 .iter()
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
-                .filter_map(|proof| self.trait_record(proof, span)),
+                .filter_map(|proof| {
+                    let record = self.trait_record(proof, span)?;
+                    Some(self.held_callable_record(record, proof, call, span))
+                }),
         );
         // A direct call of a trait impl carries the impl record's layouts first. The function is
         // handed only its own; the record's member handles the trait method's requirements.

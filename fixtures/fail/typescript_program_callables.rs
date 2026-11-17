@@ -1,8 +1,8 @@
 //@ backend: typescript
 #![feature(fn_traits, unboxed_closures)]
-// A value of the program's that implements a function trait, given back inside an `Rc` by generic
-// code that takes it as a function: the allocation is shared with whatever else holds it, which
-// no conversion of it can reach.
+// A value of the program's that implements a function trait, given back by generic code that
+// takes it as a function inside an adapter of an iterator, whose items a function of the
+// adapter's makes as it steps.
 
 pub struct Adder {
     pub step: u32,
@@ -28,12 +28,24 @@ impl Fn<(u32,)> for Adder {
     }
 }
 
-fn kept<F: Fn(u32) -> u32>(step: F) -> std::rc::Rc<F> {
-    std::rc::Rc::new(step)
+fn kept<F: Fn(u32) -> u32>(steps: Vec<F>) -> std::iter::Map<std::vec::IntoIter<F>, fn(F) -> F> {
+    steps.into_iter().map(std::convert::identity as fn(F) -> F)
 }
 
-pub fn given_back_shared() -> u32 {
-    let kept = kept(Adder { step: 1 });
+pub fn given_back_adapted() -> u32 {
+    let mut kept = kept(vec![Adder { step: 1 }]);
     //~^ ERROR rydshift: a value of the program's that implements a function trait, given back by generic code that takes it as a function inside what no conversion of it is written of
-    kept.step
+    kept.next().map_or(0, |adder| adder.step)
+}
+
+fn applied<F: Fn(u32) -> u32>(mut steps: std::iter::Map<std::vec::IntoIter<F>, fn(F) -> F>) -> u32 {
+    steps.next().map_or(0, |step| step(1))
+}
+
+pub fn handed_adapted() -> u32 {
+    let steps = vec![Adder { step: 2 }]
+        .into_iter()
+        .map(std::convert::identity as fn(Adder) -> Adder);
+    applied(steps)
+    //~^ ERROR rydshift: a value of the program's that implements a function trait, handed to generic code that takes it as a function inside what no conversion of it is written of
 }
