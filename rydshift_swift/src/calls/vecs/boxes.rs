@@ -25,8 +25,17 @@ impl<'ir> Lowering<'ir, '_> {
             Some(_) | None => None,
         };
         Some(match held {
-            // A box of a function is its `Owning`, which is its own mutable borrow.
-            Some(held) if self.module.callable_signature(held).is_some() => value,
+            // A box of a function is its `Owning`, which the borrow reaches in a place that
+            // holds it, nothing else naming it.
+            Some(held) if self.module.callable_signature(held).is_some() => {
+                let leaked = self.fresh("leaked");
+                out.push(Statement::Var {
+                    name: leaked.clone(),
+                    ty: None,
+                    value: Some(value),
+                });
+                self.place_reference(SwiftExpression::Name(leaked), held, span)?
+            }
             Some(held) if mutable_reference_is_object(held) => value.member("value"),
             Some(Type::Slice(_)) => Runtime::MutSlice.value().call_labelled("boxed", value),
             Some(held) => {
