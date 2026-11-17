@@ -15,6 +15,7 @@ mod library_impls;
 mod non_zero;
 mod option_deref;
 mod proofs;
+mod provided;
 mod site;
 mod slices;
 mod std_methods;
@@ -151,6 +152,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     )),
                     caller: None,
                     site: None,
+                    provided: None,
                 },
                 arguments: self.resolved_operands(operands),
             }
@@ -191,6 +193,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     )),
                     caller: None,
                     site: None,
+                    provided: None,
                 },
                 arguments: self.resolved_operands(operands),
             }
@@ -299,6 +302,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 layouts: self.requirement_site(def_id, generic_args, span),
                                 caller: None,
                                 site: None,
+                                provided: None,
                             },
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
@@ -331,6 +335,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 layouts: None,
                                 caller: None,
                                 site: None,
+                                provided: None,
                             },
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
@@ -347,6 +352,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 .or_else(|| self.requirement_site(def_id, generic_args, span)),
                             caller: None,
                             site: None,
+                            provided: None,
                         },
                         arguments: self.std_arguments(def_id, generic_args, site, operands),
                     },
@@ -367,6 +373,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if let ExpressionKind::Call { call, .. } = &mut kind {
             call.caller = caller;
             call.site = Some(self.caller(site.fn_span));
+            // A standard call through a bound reaches an impl's own of the method where the
+            // bound's impl writes one.
+            if matches!(
+                call.item,
+                CallItem::Std(_)
+                    | CallItem::TraitMethod {
+                        trait_id: TraitId::Std(_),
+                        ..
+                    }
+            ) {
+                call.provided = self.provided_call(def_id, generic_args, span);
+            }
         }
         let expression = Expression {
             kind,

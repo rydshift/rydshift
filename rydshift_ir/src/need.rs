@@ -22,102 +22,7 @@ pub enum Need {
     /// A call through a bound of a provided method of an iterator trait, which an impl of the
     /// program's the call reaches at an instance of the code it is written in writes its own of:
     /// what the back end hands generic code of the impl must carry that method.
-    ProvidedOverride(OverriddenMethod),
-}
-
-/// A provided method of `Iterator`, `DoubleEndedIterator` or `ExactSizeIterator`, which an impl
-/// may write its own of.
-#[derive(
-    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
-)]
-pub enum OverriddenMethod {
-    SizeHint,
-    Count,
-    Last,
-    Nth,
-    Fold,
-    TryFold,
-    ForEach,
-    Any,
-    All,
-    Find,
-    FindMap,
-    Position,
-    Rposition,
-    Reduce,
-    MaxBy,
-    MinBy,
-    Rfind,
-    NthBack,
-    Rfold,
-    TryRfold,
-    Len,
-    /// Any other, such as `max`, `sum`, `cmp` or `collect`, which takes the records of bounds of
-    /// its own or makes an adapter.
-    Other,
-}
-
-impl OverriddenMethod {
-    /// Every one a back end's record of an impl may carry.
-    pub const CARRIABLE: [OverriddenMethod; 21] = [
-        OverriddenMethod::SizeHint,
-        OverriddenMethod::Count,
-        OverriddenMethod::Last,
-        OverriddenMethod::Nth,
-        OverriddenMethod::Fold,
-        OverriddenMethod::TryFold,
-        OverriddenMethod::ForEach,
-        OverriddenMethod::Any,
-        OverriddenMethod::All,
-        OverriddenMethod::Find,
-        OverriddenMethod::FindMap,
-        OverriddenMethod::Position,
-        OverriddenMethod::Rposition,
-        OverriddenMethod::Reduce,
-        OverriddenMethod::MaxBy,
-        OverriddenMethod::MinBy,
-        OverriddenMethod::Rfind,
-        OverriddenMethod::NthBack,
-        OverriddenMethod::Rfold,
-        OverriddenMethod::TryRfold,
-        OverriddenMethod::Len,
-    ];
-
-    /// The method's name in Rust.
-    pub const fn rust_name(self) -> &'static str {
-        match self {
-            OverriddenMethod::SizeHint => "size_hint",
-            OverriddenMethod::Count => "count",
-            OverriddenMethod::Last => "last",
-            OverriddenMethod::Nth => "nth",
-            OverriddenMethod::Fold => "fold",
-            OverriddenMethod::TryFold => "try_fold",
-            OverriddenMethod::ForEach => "for_each",
-            OverriddenMethod::Any => "any",
-            OverriddenMethod::All => "all",
-            OverriddenMethod::Find => "find",
-            OverriddenMethod::FindMap => "find_map",
-            OverriddenMethod::Position => "position",
-            OverriddenMethod::Rposition => "rposition",
-            OverriddenMethod::Reduce => "reduce",
-            OverriddenMethod::MaxBy => "max_by",
-            OverriddenMethod::MinBy => "min_by",
-            OverriddenMethod::Rfind => "rfind",
-            OverriddenMethod::NthBack => "nth_back",
-            OverriddenMethod::Rfold => "rfold",
-            OverriddenMethod::TryRfold => "try_rfold",
-            OverriddenMethod::Len => "len",
-            OverriddenMethod::Other => "a provided method",
-        }
-    }
-
-    /// The provided method of an iterator trait named `name`.
-    pub fn named(name: &str) -> OverriddenMethod {
-        OverriddenMethod::CARRIABLE
-            .into_iter()
-            .find(|method| method.rust_name() == name)
-            .unwrap_or(OverriddenMethod::Other)
-    }
+    ProvidedOverride(crate::provided::ProvidedMethod),
 }
 
 /// What a layout query learns of the type it is asked of.
@@ -296,16 +201,6 @@ mod tests {
         assert_eq!(Need::of_std_function("core::mem::swap"), None);
         // A function of another crate is not the standard one its name starts like.
         assert_eq!(Need::of_std_function("codec::transmute_bytes"), None);
-    }
-
-    #[test]
-    fn a_provided_method_is_named_as_rust_names_it() {
-        use super::OverriddenMethod;
-        for method in OverriddenMethod::CARRIABLE {
-            assert_eq!(OverriddenMethod::named(method.rust_name()), method);
-        }
-        assert_eq!(OverriddenMethod::named("max"), OverriddenMethod::Other);
-        assert_eq!(OverriddenMethod::named("next"), OverriddenMethod::Other);
     }
 
     #[test]

@@ -44,10 +44,15 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         self.caller_consumed.set(false);
+        if let Some(provided) = call.provided.as_deref()
+            && let Some(called) = self.provided_call(provided, call, arguments, output, span)
+        {
+            return called;
+        }
         self.dispatched_call(call, arguments, output, span)
     }
 
-    fn dispatched_call(
+    pub(super) fn dispatched_call(
         &self,
         call: &Call,
         arguments: &[Expression],

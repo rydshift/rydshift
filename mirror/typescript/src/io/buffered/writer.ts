@@ -35,6 +35,8 @@ export interface InnerWriter {
 export class BufWriter<W> {
 	/** Whether the inner writer panicked in a write, which leaves the buffer to no flush. */
 	panicked = false;
+	/** The value of the program's it writes through, while generic code holds the function made of it in its place. */
+	kept: { readonly value: W } | undefined = undefined;
 
 	constructor(public inner: W, public buf: number[], readonly target: InnerWriter) {}
 }
@@ -46,8 +48,9 @@ export function withCapacityBufWriter<W, H>(
 	record: IoWriteRecord<H>,
 	reach: Reach<W, H>,
 ): BufWriter<W> {
-	const held = () => reach(() => writer.inner, (value) => {
-		writer.inner = value;
+	const held = () => reach(() => (writer.kept === undefined ? writer.inner : writer.kept.value), (value) => {
+		if (writer.kept === undefined) writer.inner = value;
+		else writer.kept = { value };
 	});
 	const writer: BufWriter<W> = new BufWriter(inner, made([], BYTE_LAYOUT, capacityValue), {
 		write: (bytes) => record.write(held(), bytes),

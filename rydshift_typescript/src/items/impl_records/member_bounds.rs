@@ -12,14 +12,17 @@ use rydshift_ir::types::Type;
 use crate::TsCodegen;
 
 /// The generics the runtime calls `function`, an impl's own member of the standard trait
-/// `trait_ref` named `name`, with, where they are not the function's own: `RangeBounds::contains`
-/// is handed the record of each bound the trait's declares, in the trait's order, whatever order
-/// the impl writes them in.
+/// `trait_ref` named `name`, with, where they are not the function's own: an impl's own of a
+/// provided iterator method, and `RangeBounds::contains`, are handed the record of each bound the
+/// trait declares, in the trait's order, whatever order the impl writes them in.
 pub(super) fn std_member_contract(
     trait_ref: &TraitRef,
     name: &str,
     function: &Function,
 ) -> Option<Generics> {
+    if let Some(declared) = &function.declared {
+        return Some((**declared).clone());
+    }
     if trait_ref.trait_id != TraitId::Std(StdTrait::RangeBounds)
         || RangeBoundsMethod::parse(name) != Some(RangeBoundsMethod::Contains)
     {

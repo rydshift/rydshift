@@ -3,6 +3,7 @@ import type { Clone, Default } from "../lang/traits.ts";
 import type { Dyn } from "../lang/index.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
+import type { Result } from "../result/index.ts";
 import { ArrayIter, BoxedIter, isPresent, proceed, type ControlFlow, type ErasedIteratorRecord, type FoldCodecs, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
 
 /**
@@ -246,9 +247,14 @@ function ownConsumers<I, T, P extends number | bigint>(
   record: ErasedIteratorRecord<T, P>,
   counted: (value: P) => number,
   widened: (index: number) => P,
-): Pick<IteratorRecord<I, T>, "any" | "all" | "find" | "rfind" | "position" | "rposition" | "forEach" | "reduce" | "maxBy" | "minBy" | "nthBack" | "findMap"> {
-  const { any, all, find, rfind, forEach, reduce, maxBy, minBy, position, rposition, nthBack, findMap } = record;
+): Pick<
+  IteratorRecord<I, T>,
+  "any" | "all" | "find" | "rfind" | "position" | "rposition" | "forEach" | "reduce" | "maxBy" | "minBy" | "nthBack" | "findMap" | "advanceBy" | "advanceBackBy"
+> {
+  const { any, all, find, rfind, forEach, reduce, maxBy, minBy, position, rposition, nthBack, findMap, advanceBy, advanceBackBy } = record;
   const indexed = (found: Option<P>): Option<number> => (isPresent(found) ? some(counted(unwrapSome(found))) : null);
+  const left = (stepped: Result<undefined, P>): Result<undefined, number> =>
+    stepped.ok ? stepped : { ok: false, error: counted(stepped.error) };
   return {
     ...(any === undefined ? {} : { any }),
     ...(all === undefined ? {} : { all }),
@@ -262,6 +268,10 @@ function ownConsumers<I, T, P extends number | bigint>(
     ...(rposition === undefined ? {} : { rposition: (target: I, predicate: (value: T) => boolean) => indexed(rposition(target, predicate)) }),
     ...(nthBack === undefined ? {} : { nthBack: (target: I, index: number) => nthBack(target, widened(index)) }),
     ...(findMap === undefined ? {} : { findMap: findMap.bind(record) }),
+    ...(advanceBy === undefined ? {} : { advanceBy: (target: I, count: number) => left(advanceBy(target, widened(count))) }),
+    ...(advanceBackBy === undefined
+      ? {}
+      : { advanceBackBy: (target: I, count: number) => left(advanceBackBy(target, widened(count))) }),
   };
 }
 

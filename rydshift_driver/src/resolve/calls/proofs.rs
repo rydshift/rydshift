@@ -39,6 +39,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             )),
             caller: self.call_caller(def_id, generic_args, span),
             site: Some(self.caller(span)),
+            provided: None,
         }
     }
 
@@ -79,6 +80,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
             )),
         }
+    }
+
+    /// The proof of each bound that `def_id`, a provided method of a standard trait, declares
+    /// itself, and of each that one implies, as the program's own items take them.
+    pub(super) fn provided_proofs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
+        let identity = GenericArgs::identity_for_item(self.resolver.tcx, def_id);
+        self.proofs_of(
+            self.resolver
+                .provided_trait_refs(def_id, generic_args, span),
+            self.resolver.provided_trait_refs(def_id, identity, span),
+            span,
+        )
     }
 
     /// The proof of each bound that `def_id` declares itself.

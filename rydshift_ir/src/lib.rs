@@ -55,6 +55,7 @@ pub mod need;
 pub mod operator;
 pub mod pattern;
 pub mod plugin;
+pub mod provided;
 pub mod reach;
 pub mod references;
 pub mod std_item;

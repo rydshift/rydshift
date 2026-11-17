@@ -61,6 +61,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 layouts: None,
                 caller: None,
                 site: None,
+                provided: None,
             },
             arguments: vec![value],
         })

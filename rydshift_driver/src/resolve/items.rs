@@ -231,6 +231,7 @@ fn resolve_generic_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
             body,
         },
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+        declared: None,
     })
 }
 
@@ -313,6 +314,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
                 params,
             }),
             reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+            declared: resolver.declared_by_trait(def_id.to_def_id()),
         });
     }
     // A binding whose attribute was reported as meaning nothing has nothing to resolve, and
@@ -372,6 +374,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         output,
         code: Code::Body { params, body },
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+        declared: resolver.declared_by_trait(def_id.to_def_id()),
     })
 }
 

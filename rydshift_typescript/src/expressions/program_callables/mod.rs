@@ -392,8 +392,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     ) && proof.trait_ref.self_ty.peel_references() == held
                 });
         }
-        // A marker of a type holds no value of it.
-        if let Type::Std(StdType::PhantomData, _) = declared {
+        // A marker of a type, a hasher's builder and an enum's discriminant hold no value of it.
+        if let Type::Std(
+            StdType::PhantomData | StdType::BuildHasherDefault | StdType::Discriminant,
+            _,
+        ) = declared
+        {
             return false;
         }
         if let (Type::Std(_, held), Type::Std(_, made)) | (Type::Tuple(held), Type::Tuple(made)) =

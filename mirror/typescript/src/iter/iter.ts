@@ -6,6 +6,7 @@ import { stdLocations } from "../lang/std-locations.ts";
 import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
+import type { Result } from "../result/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { cell } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
@@ -81,6 +82,13 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   maxBy?(iterator: I, compare: (left: T, right: T) => Ordering): Option<T>;
   minBy?(iterator: I, compare: (left: T, right: T) => Ordering): Option<T>;
   nthBack?(iterator: I, index: P): Option<T>;
+  /**
+   * An iterator whose impl writes its own `advance_by` or `advance_back_by` hands it, which `nth`
+   * and `nth_back` step past what they skip by: how many of `count` it could not step past, where
+   * it could not step past them all.
+   */
+  advanceBy?(iterator: I, count: P): Result<undefined, P>;
+  advanceBackBy?(iterator: I, count: P): Result<undefined, P>;
   findMap?<U>(iterator: I, mapper: (value: T) => Option<U>): Option<U>;
   /** The glue of its items, where they have some, which generic code drops them with. */
   readonly Item_drop?: ((value: T) => void) | undefined;
@@ -142,6 +150,8 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly maxBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
   readonly minBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
   readonly nthBack?: ErasedCall<[unknown, P], Option<T>> | undefined;
+  readonly advanceBy?: ErasedCall<[unknown, P], Result<undefined, P>> | undefined;
+  readonly advanceBackBy?: ErasedCall<[unknown, P], Result<undefined, P>> | undefined;
   findMap?<U>(iterator: unknown, mapper: (value: T) => Option<U>): Option<U>;
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
@@ -930,6 +940,18 @@ export class RecordIter<I, T> extends Iter<T> {
   /** The iterator's own `nth`, or Rust's. */
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
     return this.record.nth === undefined ? super.nth(index, dropItem) : this.record.nth(this.iterator, index);
+  }
+  /** The iterator's own `advance_by`, or Rust's, which Rust's `nth` steps past what it skips by. */
+  override advanceBy(count: number, dropItem?: (value: T) => void): number {
+    if (this.record.advanceBy === undefined) return super.advanceBy(count, dropItem);
+    const stepped = this.record.advanceBy(this.iterator, count);
+    return stepped.ok ? 0 : stepped.error;
+  }
+  /** The iterator's own `advance_back_by`, or Rust's, which Rust's `nth_back` steps by. */
+  override advanceBackBy(count: number, dropItem?: (value: T) => void): number {
+    if (this.record.advanceBackBy === undefined) return super.advanceBackBy(count, dropItem);
+    const stepped = this.record.advanceBackBy(this.iterator, count);
+    return stepped.ok ? 0 : stepped.error;
   }
   override drop(): undefined {
     this.dropIterator?.(this.iterator);

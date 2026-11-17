@@ -66,6 +66,7 @@ pub(super) fn non_zero_function(
             layouts: None,
             caller: None,
             site: None,
+            provided: None,
         },
         arguments,
     }

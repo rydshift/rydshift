@@ -19,7 +19,20 @@ use super::selection::type_key;
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn generics(&self, def_id: DefId) -> Generics {
-        let short_circuiting_fold = self.short_circuiting_fold(def_id);
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        self.generics_with(def_id, def_id, identity)
+    }
+
+    /// The type and const parameters of `params_of`, bounded by what `clauses_of` declares
+    /// itself at `args`: an impl's own method as the trait declares it, or an item as itself.
+    pub(super) fn generics_with(
+        &self,
+        params_of: DefId,
+        clauses_of: DefId,
+        args: GenericArgsRef<'tcx>,
+    ) -> Generics {
+        let def_id = params_of;
+        let short_circuiting_fold = self.short_circuiting_fold(clauses_of);
         let definitions = self.tcx.generics_of(def_id);
         let params = definitions
             .own_params
@@ -54,8 +67,7 @@ impl<'tcx> Resolver<'tcx> {
                 })
             })
             .collect();
-        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
-        let clauses = self.own_clauses(def_id, identity);
+        let clauses = self.own_clauses(clauses_of, args);
         let trait_clauses = clauses
             .iter()
             .filter(|(clause, _span)| clause.as_trait_clause().is_some())
@@ -257,7 +269,7 @@ impl<'tcx> Resolver<'tcx> {
             .filter(|clause| clause.as_trait_clause().is_some())
             .map(|clause| (clause, span))
             .collect();
-        self.instantiated_trait_refs(def_id, clauses, generic_args)
+        self.instantiated_trait_refs(clauses, generic_args, self.is_user(def_id))
     }
 
     /// Every trait clause of `def_id`, instantiated at `generic_args`, and whether its identity
@@ -309,16 +321,34 @@ impl<'tcx> Resolver<'tcx> {
             .filter(|(clause, _clause_span)| clause.as_trait_clause().is_some())
             .map(|(clause, _clause_span)| (clause, span))
             .collect();
-        self.instantiated_trait_refs(def_id, clauses, generic_args)
+        self.instantiated_trait_refs(clauses, generic_args, self.is_user(def_id))
+    }
+
+    /// The same of a provided method of a standard trait, with the records the bounds it
+    /// declares imply, as the program's items take them: what an impl's own of it is handed.
+    pub(super) fn provided_trait_refs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<RustTraitRef<'tcx>> {
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self
+            .own_clauses(def_id, identity)
+            .into_iter()
+            .filter(|(clause, _clause_span)| clause.as_trait_clause().is_some())
+            .map(|(clause, _clause_span)| (clause, span))
+            .collect();
+        self.instantiated_trait_refs(clauses, generic_args, true)
     }
 
     fn instantiated_trait_refs(
         &self,
-        def_id: DefId,
         clauses: Vec<(ty::Clause<'tcx>, Span)>,
         generic_args: GenericArgsRef<'tcx>,
+        local: bool,
     ) -> Vec<RustTraitRef<'tcx>> {
-        self.with_implied_records(clauses, self.is_user(def_id))
+        self.with_implied_records(clauses, local)
             .into_iter()
             // A bound on a concrete type is proved where it is written: the item is handed
             // nothing for it, as it declares nothing for it.

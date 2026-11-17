@@ -179,7 +179,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }];
                 let mut arguments = vec![self.js.ident(iterator)];
                 match overridden {
-                    IteratorOverride::Nth => {
+                    IteratorOverride::Nth | IteratorOverride::AdvanceBy => {
                         params.push(JsParam {
                             name: index.to_string(),
                             ty: Some(self.compile_type(&Type::Int(IntType::Usize))),

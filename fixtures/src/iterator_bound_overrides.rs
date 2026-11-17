@@ -1,0 +1,226 @@
+//! A provided method of `Iterator` an impl writes its own of, called through a bound: Rust calls
+//! the impl's own wherever the call is made, one that takes what the call hands among them, and
+//! the impl's own of a method another method's default reaches, through that default.
+
+use std::cmp::Ordering;
+use std::num::NonZero;
+
+/// Counts down from its start, writing its own of the methods that take what the call hands.
+pub struct Countdown(pub u32);
+
+impl Iterator for Countdown {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        let left = self.0.checked_sub(1)?;
+        self.0 = left;
+        Some(left)
+    }
+
+    fn max(self) -> Option<u32> {
+        println!("own max {}", self.0);
+        Some(self.0)
+    }
+
+    fn min(self) -> Option<u32> {
+        println!("own min");
+        Some(0)
+    }
+
+    fn sum<S: std::iter::Sum<u32>>(self) -> S {
+        println!("own sum");
+        S::sum(std::iter::once(self.0))
+    }
+
+    fn product<P: std::iter::Product<u32>>(self) -> P {
+        println!("own product");
+        P::product(std::iter::once(2))
+    }
+
+    fn cmp<I>(self, other: I) -> Ordering
+    where
+        I: IntoIterator<Item = u32>,
+    {
+        println!("own cmp {}", other.into_iter().count());
+        Ordering::Less
+    }
+
+    fn partial_cmp<I>(self, other: I) -> Option<Ordering>
+    where
+        I: IntoIterator,
+        u32: PartialOrd<I::Item>,
+    {
+        let first = other.into_iter().next();
+        println!("own partial_cmp {}", first.is_some());
+        first.and_then(|first| self.0.partial_cmp(&first))
+    }
+
+    fn eq<I>(self, other: I) -> bool
+    where
+        I: IntoIterator,
+        u32: PartialEq<I::Item>,
+    {
+        println!("own eq");
+        other
+            .into_iter()
+            .next()
+            .is_some_and(|first| self.0 == first)
+    }
+
+    fn max_by_key<B: Ord, F: FnMut(&u32) -> B>(self, mut f: F) -> Option<u32> {
+        println!("own max_by_key");
+        let _key = f(&self.0);
+        Some(self.0)
+    }
+
+    fn is_sorted(self) -> bool {
+        println!("own is_sorted");
+        false
+    }
+
+    fn collect<B: FromIterator<u32>>(self) -> B {
+        println!("own collect");
+        B::from_iter(std::iter::once(9))
+    }
+
+    fn partition<B, F>(self, mut f: F) -> (B, B)
+    where
+        B: Default + Extend<u32>,
+        F: FnMut(&u32) -> bool,
+    {
+        println!("own partition {}", f(&self.0));
+        (B::default(), B::default())
+    }
+}
+
+/// Writes only the methods other methods' defaults reach: `nth` reaches its `advance_by`, `ne`
+/// its `eq_by` through `eq`, `lt` and its kin its `partial_cmp_by` through `partial_cmp`, `cmp`
+/// its `cmp_by`, and `is_sorted` its `is_sorted_by`.
+pub struct Reached(pub u32);
+
+impl Iterator for Reached {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        let left = self.0.checked_sub(1)?;
+        self.0 = left;
+        Some(left)
+    }
+
+    fn advance_by(&mut self, n: usize) -> Result<(), NonZero<usize>> {
+        println!("own advance_by {n}");
+        self.0 = self.0.saturating_sub(u32::try_from(n).unwrap_or(u32::MAX));
+        Ok(())
+    }
+
+    fn eq_by<I, F>(self, other: I, mut eq: F) -> bool
+    where
+        I: IntoIterator,
+        F: FnMut(u32, I::Item) -> bool,
+    {
+        println!("own eq_by");
+        other
+            .into_iter()
+            .next()
+            .is_some_and(|first| eq(self.0, first))
+    }
+
+    fn partial_cmp_by<I, F>(self, other: I, mut partial_cmp: F) -> Option<Ordering>
+    where
+        I: IntoIterator,
+        F: FnMut(u32, I::Item) -> Option<Ordering>,
+    {
+        println!("own partial_cmp_by");
+        other
+            .into_iter()
+            .next()
+            .and_then(|first| partial_cmp(self.0, first))
+    }
+
+    fn cmp_by<I, F>(self, other: I, mut cmp: F) -> Ordering
+    where
+        I: IntoIterator,
+        F: FnMut(u32, I::Item) -> Ordering,
+    {
+        println!("own cmp_by");
+        other
+            .into_iter()
+            .next()
+            .map_or(Ordering::Greater, |first| cmp(self.0, first))
+    }
+
+    fn is_sorted_by<F>(self, mut compare: F) -> bool
+    where
+        F: FnMut(&u32, &u32) -> bool,
+    {
+        println!("own is_sorted_by {}", compare(&1, &2));
+        true
+    }
+}
+
+/// Writes its own `map`, from which no impl can give back a `Map`, which only the standard
+/// library builds: `max_by_key` through a bound runs it and goes no further.
+pub struct Mapped(pub u32);
+
+impl Iterator for Mapped {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        let left = self.0.checked_sub(1)?;
+        self.0 = left;
+        Some(left)
+    }
+
+    fn map<B, F: FnMut(u32) -> B>(self, mut f: F) -> std::iter::Map<Self, F> {
+        let _mapped = f(self.0);
+        panic!("own map {}", self.0)
+    }
+}
+
+/// Each method that takes what the call hands, through a bound.
+fn through<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
+    println!("max {:?} min {:?}", make().max(), make().min());
+    println!("sum {}", make().sum::<u32>());
+    println!("product {}", make().product::<u32>());
+    println!("cmp {:?}", make().cmp(vec![1_u32, 2]));
+    println!("partial_cmp {:?}", make().partial_cmp(vec![1_u32]));
+    println!("eq {}", make().eq(vec![3_u32]));
+    println!("max_by_key {:?}", make().max_by_key(|value| *value));
+    println!("is_sorted {}", make().is_sorted());
+    println!("collect {:?}", make().collect::<Vec<u32>>());
+    let (kept, left): (Vec<u32>, Vec<u32>) = make().partition(|value| *value > 1);
+    println!("partition {kept:?} {left:?}");
+}
+
+/// Each method whose default reaches another, through a bound.
+fn reached<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
+    println!("nth {:?}", make().nth(1));
+    println!("ne {}", make().ne(vec![3_u32]));
+    println!(
+        "lt {} le {} gt {} ge {}",
+        make().lt(vec![3_u32]),
+        make().le(vec![3_u32]),
+        make().gt(vec![3_u32]),
+        make().ge(vec![3_u32])
+    );
+    println!("partial_cmp {:?}", make().partial_cmp(vec![2_u32]));
+    println!("cmp {:?}", make().cmp(vec![2_u32]));
+    println!("eq {}", make().eq(vec![3_u32]));
+    println!("is_sorted {}", make().is_sorted());
+}
+
+fn largest_by_key<I: Iterator<Item = u32>>(items: I) -> Option<u32> {
+    items.max_by_key(|value| *value)
+}
+
+pub fn main() {
+    through(|| Countdown(3));
+    through(|| [3_u32, 1, 2].into_iter());
+    reached(|| Reached(4));
+    reached(|| [3_u32, 4].into_iter());
+    println!("{:?}", largest_by_key([2_u32, 5, 1].into_iter()));
+}
+
+pub fn panic_case_own_map_through_a_bound() {
+    println!("{:?}", largest_by_key(Mapped(2)));
+}

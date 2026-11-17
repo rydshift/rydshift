@@ -10,7 +10,8 @@ use rustc_middle::ty::{
     TypingEnv, Unnormalized,
 };
 use rustc_span::Span;
-use rydshift_ir::need::{Need, OverriddenMethod};
+use rydshift_ir::need::Need;
+use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdTrait;
 
 use crate::resolve::host::has_host_attribute;
@@ -166,7 +167,7 @@ impl<'tcx> BodyScan<'_, 'tcx> {
     /// The provided method of an iterator trait that naming the function `ty` is the type of
     /// calls through a bound, where an impl of the crate's an instance of the body reaches
     /// writes its own of it.
-    fn overridden_through_bound(&mut self, ty: Ty<'tcx>) -> Option<OverriddenMethod> {
+    fn overridden_through_bound(&mut self, ty: Ty<'tcx>) -> Option<ProvidedMethod> {
         let TyKind::FnDef(function, arguments) = ty.kind() else {
             return None;
         };
@@ -176,13 +177,13 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
         let tcx = self.tcx;
         let trait_def = tcx.trait_of_assoc(*function)?;
-        if !matches!(
-            StdTrait::parse(&std_path(tcx, trait_def)),
-            Some(StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator)
-        ) || !tcx.defaultness(*function).has_value()
-        {
+        if !tcx.defaultness(*function).has_value() {
             return None;
         }
+        let method = ProvidedMethod::of(
+            StdTrait::parse(&std_path(tcx, trait_def))?,
+            tcx.item_name(*function).as_str(),
+        )?;
         let root = self.root;
         let instances = self
             .instances
@@ -201,7 +202,7 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                     if target.is_local() && tcx.impl_of_assoc(target).is_some()
             )
         });
-        reaches_own.then(|| OverriddenMethod::named(tcx.item_name(*function).as_str()))
+        reaches_own.then_some(method)
     }
 
     /// The need of naming the function that `ty` is the type of, called or not.

@@ -125,9 +125,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     &self.met_required(function.symbol),
                     // A method of a standard trait's impl that tracks its caller takes the location
                     // a call through a bound hands; a call through a known impl may hand none.
+                    // An impl's own of a provided iterator method is called through a bound with
+                    // the location, whether or not the impl tracks.
                     declared.map_or_else(
                         || {
-                            if function.caller.tracks() {
+                            if function.caller.tracks() || function.declared.is_some() {
                                 RequirementCaller::ImplTracked
                             } else {
                                 RequirementCaller::Own

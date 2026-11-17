@@ -33,7 +33,9 @@
     write_all_vectored,
     core_io_borrowed_buf,
     read_buf,
-    borrowed_buf_init
+    borrowed_buf_init,
+    iter_advance_by,
+    iter_order_by
 )]
 #![expect(
     internal_features,
@@ -50,6 +52,7 @@ pub mod any_objects;
 pub mod assignments;
 pub mod basics;
 pub mod bound_impls;
+pub mod bound_overrides;
 pub mod bound_witnesses;
 pub mod buffered;
 pub mod callable_values;

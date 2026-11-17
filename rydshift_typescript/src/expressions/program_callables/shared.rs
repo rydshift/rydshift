@@ -1,11 +1,12 @@
 //! A value of the program's that implements a function trait inside an allocation others may
-//! point to, a cell, a lock, a range, an io adapter that reaches it by its bound, or a collection:
-//! what holds it is turned in place, as every pointer to it reads what it holds, and one handed to generic code is turned back as the call ends. A
+//! point to, a cell, a lock, a range, an io adapter, or a collection: what holds it is turned in
+//! place, as every pointer to it reads what it holds, and one handed to generic code is turned back as the call ends. A
 //! collection that hashes or orders what it holds reads each through the function made of it.
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::Call;
+use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -38,7 +39,7 @@ const fn turn(position: usize, method: ClosureMethod, remade: bool) -> Turn {
 }
 
 /// The containers turned in place, and how each of their type arguments is.
-const IN_PLACE: [(StdType, &[Turn]); 40] = [
+const IN_PLACE: [(StdType, &[Turn]); 46] = [
     (StdType::Rc, &[turn(0, ClosureMethod::MapShared, false)]),
     (StdType::Weak, &[turn(0, ClosureMethod::MapWeak, false)]),
     (StdType::Cell, &[turn(0, ClosureMethod::MapHeld, false)]),
@@ -80,6 +81,32 @@ const IN_PLACE: [(StdType, &[Turn]); 40] = [
             turn(0, ClosureMethod::MapChainFirst, false),
             turn(1, ClosureMethod::MapChainSecond, false),
         ],
+    ),
+    // What writes or reads through a value it holds keeps that value while the function made of
+    // it stands in its place.
+    (
+        StdType::BufWriter,
+        &[turn(0, ClosureMethod::MapWriter, false)],
+    ),
+    (
+        StdType::LineWriter,
+        &[turn(0, ClosureMethod::MapLineWriter, false)],
+    ),
+    (
+        StdType::Iterated(StdIterator::IoBytes),
+        &[turn(0, ClosureMethod::MapReader, false)],
+    ),
+    (
+        StdType::Iterated(StdIterator::IoLines),
+        &[turn(0, ClosureMethod::MapReader, false)],
+    ),
+    (
+        StdType::Iterated(StdIterator::IoSplit),
+        &[turn(0, ClosureMethod::MapReader, false)],
+    ),
+    (
+        StdType::IntoInnerError,
+        &[turn(0, ClosureMethod::MapIntoInnerWriter, false)],
     ),
     (
         StdType::AssertUnwindSafe,

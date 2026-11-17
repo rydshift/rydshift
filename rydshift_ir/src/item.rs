@@ -83,6 +83,10 @@ pub struct Function {
     pub code: Code,
     /// Whether code outside this crate can call the function.
     pub reachable: bool,
+    /// For an impl's own of a provided method of an iterator trait, the generics the trait
+    /// declares the method with, at this impl and in this function's parameters: what a call
+    /// through a bound hands it.
+    pub declared: Option<Box<Generics>>,
 }
 
 /// Whether a function receives its own caller's location.

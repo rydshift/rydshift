@@ -19,6 +19,7 @@ mod path_conversions;
 mod places;
 pub(crate) mod program_callables;
 pub(crate) mod properties;
+mod provided;
 mod ranges;
 mod trait_calls;
 mod tries;

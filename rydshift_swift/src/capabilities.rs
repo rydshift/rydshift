@@ -6,8 +6,9 @@ use rydshift_ir::backend::{
     Capabilities, IslandHost, IslandMemory, IslandSupport, LayoutHanding, OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
-use rydshift_ir::need::{Need, OverriddenMethod};
+use rydshift_ir::need::Need;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
+use rydshift_ir::provided::ProvidedMethod;
 
 use super::CONVENTIONS;
 use super::decisions::declared;
@@ -26,25 +27,25 @@ pub(crate) fn expressed() -> BTreeSet<Need> {
         .into_iter()
         .chain(
             [
-                OverriddenMethod::SizeHint,
-                OverriddenMethod::Count,
-                OverriddenMethod::Last,
-                OverriddenMethod::Nth,
-                OverriddenMethod::Fold,
-                OverriddenMethod::TryFold,
-                OverriddenMethod::ForEach,
-                OverriddenMethod::Any,
-                OverriddenMethod::All,
-                OverriddenMethod::Find,
-                OverriddenMethod::Position,
-                OverriddenMethod::FindMap,
-                OverriddenMethod::Reduce,
-                OverriddenMethod::MaxBy,
-                OverriddenMethod::MinBy,
-                OverriddenMethod::NthBack,
-                OverriddenMethod::Rfold,
-                OverriddenMethod::TryRfold,
-                OverriddenMethod::Len,
+                ProvidedMethod::SizeHint,
+                ProvidedMethod::Count,
+                ProvidedMethod::Last,
+                ProvidedMethod::Nth,
+                ProvidedMethod::Fold,
+                ProvidedMethod::TryFold,
+                ProvidedMethod::ForEach,
+                ProvidedMethod::Any,
+                ProvidedMethod::All,
+                ProvidedMethod::Find,
+                ProvidedMethod::Position,
+                ProvidedMethod::FindMap,
+                ProvidedMethod::Reduce,
+                ProvidedMethod::MaxBy,
+                ProvidedMethod::MinBy,
+                ProvidedMethod::NthBack,
+                ProvidedMethod::Rfold,
+                ProvidedMethod::TryRfold,
+                ProvidedMethod::Len,
             ]
             .map(Need::ProvidedOverride),
         )

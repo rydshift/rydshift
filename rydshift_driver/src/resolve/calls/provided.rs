@@ -1,0 +1,56 @@
+//! A call through a bound of a provided method of an iterator trait, which hands an impl of the
+//! program's that writes its own of the method what the trait declares the method to take.
+
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TypeFlags, TypeVisitableExt};
+use rustc_span::Span;
+use rydshift_ir::call::{MethodArguments, ProvidedCall};
+
+use crate::resolve::body::BodyResolver;
+use crate::resolve::layouts::DemandKind;
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// What a call of `def_id` at `generic_args` hands an impl's own of it, where it is a provided
+    /// method of an iterator trait whose `Self` only a bound knows: a receiver of a known type
+    /// reaches the impl it has, which the call names itself.
+    pub(super) fn provided_call(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Option<Box<ProvidedCall>> {
+        let method = self.resolver.provided_method(def_id)?;
+        let receiver = generic_args.types().next()?;
+        // An opaque type is its hidden type's, whose impl the call reaches by name.
+        if !receiver.has_param() && !receiver.has_type_flags(TypeFlags::HAS_TY_PROJECTION) {
+            return None;
+        }
+        let trait_def = self.resolver.tcx.trait_of_assoc(def_id)?;
+        Some(Box::new(ProvidedCall {
+            method,
+            receiver: self.selected_proof(
+                RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
+                span,
+            ),
+            arguments: MethodArguments {
+                type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+                const_arguments: self
+                    .resolver
+                    .own_const_arguments(def_id, generic_args, span),
+                proofs: self.provided_proofs(def_id, generic_args, span),
+                // What the method's own type parameters build, which the impl that meets it may
+                // sort by.
+                layouts: Some(self.resolver.layout_site(
+                    self.owner,
+                    span,
+                    DemandKind::Requirement {
+                        method: def_id,
+                        arguments: generic_args,
+                    },
+                )),
+            },
+            declared: self.resolver.generics(def_id),
+            links: self.resolver.provided_links(method),
+        }))
+    }
+}

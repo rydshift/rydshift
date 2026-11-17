@@ -331,9 +331,13 @@ export class Bytes<H, R> extends Iter<Result<number, IoError>> {
 		super();
 	}
 
+	/** The value of the program's it reads through, while generic code holds the function made of it in its place. */
+	kept: { readonly value: H } | undefined = undefined;
+
 	held(): R {
-		return this.reach(() => this.reader, (value) => {
-			this.reader = value;
+		return this.reach(() => (this.kept === undefined ? this.reader : this.kept.value), (value) => {
+			if (this.kept === undefined) this.reader = value;
+			else this.kept = { value };
 		});
 	}
 
@@ -373,9 +377,13 @@ export class Lines<H, B, T extends string | RustString> extends Iter<Result<T, I
 		super();
 	}
 
+	/** The value of the program's it reads through, while generic code holds the function made of it in its place. */
+	kept: { readonly value: H } | undefined = undefined;
+
 	held(): B {
-		return this.reach(() => this.reader, (value) => {
-			this.reader = value;
+		return this.reach(() => (this.kept === undefined ? this.reader : this.kept.value), (value) => {
+			if (this.kept === undefined) this.reader = value;
+			else this.kept = { value };
 		});
 	}
 
@@ -414,9 +422,13 @@ export class Split<H, B> extends Iter<Result<number[], IoError>> {
 		super();
 	}
 
+	/** The value of the program's it reads through, while generic code holds the function made of it in its place. */
+	kept: { readonly value: H } | undefined = undefined;
+
 	held(): B {
-		return this.reach(() => this.reader, (value) => {
-			this.reader = value;
+		return this.reach(() => (this.kept === undefined ? this.reader : this.kept.value), (value) => {
+			if (this.kept === undefined) this.reader = value;
+			else this.kept = { value };
 		});
 	}
 

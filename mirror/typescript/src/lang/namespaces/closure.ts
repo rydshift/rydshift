@@ -42,3 +42,4 @@ export {
 	mapTreeSet,
 	mapTreeValues,
 } from "../held-collections.ts";
+export { mapIntoInnerWriter, mapLineWriter, mapReader, mapWriter } from "../../io/held-values.ts";

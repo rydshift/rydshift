@@ -30,6 +30,34 @@ pub struct Call {
     /// The location this call would hand a callee that tracks its caller, whether or not the one
     /// it reaches does: none for a call the IR makes itself or a function named as a value.
     pub site: Option<CallerLocation>,
+    /// A call through a bound of a provided method of an iterator trait: what an impl of the
+    /// program's that writes its own of the method is handed, where the bound's impl is one.
+    pub provided: Option<Box<ProvidedCall>>,
+}
+
+/// What a call through a bound of a provided method of an iterator trait hands an impl's own of
+/// the method, as the trait declares it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ProvidedCall {
+    pub method: crate::provided::ProvidedMethod,
+    /// The proof of the trait the method is of, of the receiver's type: the record of the
+    /// receiver's impl, which carries the impl's own of the method where it writes one.
+    pub receiver: Proof,
+    /// The type, const and proof arguments of the method's own generics, the proofs in the order
+    /// the trait declares its bounds.
+    pub arguments: MethodArguments,
+    /// The generics the trait declares the method with, its own after the trait's `Self`.
+    pub declared: crate::generics::Generics,
+    /// The generics each provided method the method's default reaches is declared with, in
+    /// whatever order: an impl's own of one is called where it writes none of this one.
+    pub links: Vec<ProvidedLink>,
+}
+
+/// A provided method a default reaches, as its trait declares it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ProvidedLink {
+    pub method: crate::provided::ProvidedMethod,
+    pub declared: crate::generics::Generics,
 }
 
 /// What a trait method used as a value is handed for the generics it declares itself.

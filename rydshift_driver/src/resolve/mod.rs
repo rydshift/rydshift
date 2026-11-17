@@ -20,6 +20,7 @@ mod lending;
 mod literals;
 mod mono;
 mod paths;
+mod provided;
 mod reporting;
 pub mod resolution;
 mod selection;

@@ -29,7 +29,9 @@
     write_all_vectored,
     core_io_borrowed_buf,
     read_buf,
-    borrowed_buf_init
+    borrowed_buf_init,
+    iter_advance_by,
+    iter_order_by
 )]
 #![expect(
     internal_features,
@@ -104,6 +106,7 @@ pub mod into_iterator_values;
 pub mod io_write;
 pub mod io_writers;
 pub mod ip_addr;
+pub mod iterator_bound_overrides;
 pub mod iterator_steps;
 pub mod iterator_try_fold;
 pub mod iterators;

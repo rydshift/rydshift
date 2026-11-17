@@ -147,6 +147,17 @@ chains them; the iterator class keeps only what an adapter overrides (`next`, `n
 (`types/iterators.rs`). A `scan` keeps its state in a runtime cell, but hands the mapping closure
 the object itself for an object-held state and the cell reference for a value-held state, matching
 the representation of Rust's `&mut State` in either case.
+An impl of the program's that writes its own of a provided method of `Iterator`,
+`DoubleEndedIterator` or `ExactSizeIterator` is called wherever Rust calls it. The runtime's
+iterators reach an impl's own `size_hint`, `count`, `last`, `nth`, `advance_by`, the folds, `len`
+and the consumers of one closure through the record they step it by, their defaults running
+through those of the others as Rust's do. Any other, called through a bound, is the impl's own
+where the bound's record has it, its record following the trait's declaration of the method
+(`Function::declared`): the call hands it what the trait declares the method to take
+(`ProvidedCall`), and where the impl writes none of it, its own of what the default reaches, as
+the default reaches it, `ne` its `eq` or `eq_by`, `lt` and its kin their `partial_cmp` or
+`partial_cmp_by`, `cmp` its `cmp_by`, `is_sorted` its `is_sorted_by`, and the `_by_key` methods its
+`map` (`expressions/provided/`).
 Range constructors explicitly name their element type, so a hybrid pointer-sized endpoint does
 not narrow the range expression to the representation of one endpoint.
 Array and vector `IntoIterator` calls likewise name their Rust element type, including an empty
@@ -309,10 +320,12 @@ which every build of the crate gives it. A value of the program's that implement
 trait, handed to generic code that takes it as a function or given back by it, is turned in
 place wherever it is held: a field, a shared slot (`Rc`, `Arc`, a cell, a lock, a once or lazy
 cell), each collection, a map's entry, an iterator's items, an enum's variant, a `Result`'s
-parts, a range's ends, and the reader of an io `Cursor`, `Take`, `Chain` or `BufReader`, each of
-which reaches it through the bound the call hands (`expressions/program_callables/`,
-`lang/closure.ts`). A `BufWriter`, a `LineWriter` and an io `Bytes` keep what they write or read
-through as they are made, which no turn reaches, and are refused. Generic code calls it through a
+parts, a range's ends, and what an io adapter holds: the reader of a `Cursor`, `Take`, `Chain` or
+`BufReader`, each of which reaches it through the bound the call hands, and the writer or reader
+of a `BufWriter`, `LineWriter`, `IntoInnerError`, `Bytes`, `Lines` or `Split`, which keeps the
+value while the function made of it stands in its place, so what it writes or reads through
+still reaches the value (`expressions/program_callables/`, `lang/closure.ts`,
+`io/held-values.ts`). Generic code calls it through a
 record that also answers the value's other traits (`Closure.heldRecord`). What a standard trait's
 method of the program's impl takes as its own type parameters crosses by the codecs a call of the
 program's names, `fold`'s and `try_fold`'s; any other call, the runtime's own among them, names

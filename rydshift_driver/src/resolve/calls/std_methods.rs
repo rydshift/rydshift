@@ -241,6 +241,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 layouts,
                 caller: None,
                 site: None,
+                provided: None,
             },
             arguments: self.std_arguments(def_id, generic_args, site, operands),
         })

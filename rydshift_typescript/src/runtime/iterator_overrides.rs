@@ -7,6 +7,8 @@ pub enum IteratorOverride {
     Count,
     Last,
     Nth,
+    /// `advance_by`, which Rust's `nth` steps past what it skips by.
+    AdvanceBy,
     /// `fold`, which Rust's other defaults run through.
     Fold,
     /// `try_fold`, which Rust's short-circuiting defaults run through.
@@ -87,10 +89,11 @@ impl OwnConsumer {
 }
 
 impl IteratorOverride {
-    pub const ALL: [Self; 17] = [
+    pub const ALL: [Self; 18] = [
         Self::Count,
         Self::Last,
         Self::Nth,
+        Self::AdvanceBy,
         Self::Fold,
         Self::TryFold,
         Self::Consumer(OwnConsumer::Any),
@@ -111,6 +114,7 @@ impl IteratorOverride {
     pub const fn rust_name(self) -> &'static str {
         match self {
             Self::TryFold => "try_fold",
+            Self::AdvanceBy => "advance_by",
             Self::Consumer(consumer) => consumer.rust_name(),
             Self::Count | Self::Last | Self::Nth | Self::Fold => self.as_str(),
         }
@@ -124,6 +128,7 @@ impl IteratorOverride {
             Self::Nth => "nth",
             Self::Fold => "fold",
             Self::TryFold => "tryFold",
+            Self::AdvanceBy => "advanceBy",
             Self::Consumer(consumer) => consumer.as_str(),
         }
     }
