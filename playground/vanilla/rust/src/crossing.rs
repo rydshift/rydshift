@@ -8,6 +8,8 @@ use std::path::Path;
 
 use rydshift::web::worker::{Worker, WorkerScope};
 
+use fixtures_dependency_base::values::{offsetting, squaring};
+
 use crate::page::{Page, PageError, show};
 
 fn tripled(value: u32) -> u32 {
@@ -40,7 +42,7 @@ fn scaling<T: Into<u32> + Copy + 'static>(factor: T) -> impl Fn(u32) -> u32 + 's
 /// What the page sends: iterators that call functions of the crate's and a closure, text and a
 /// path stepped part way, a set operation, a constructor made a function, a lazy cell, a slice's
 /// exact chunks, text split by a closure and a closure made in generic code.
-pub struct Crossing<F, P: FnMut(char) -> bool, S> {
+pub struct Crossing<F, P: FnMut(char) -> bool, S, O> {
     pub mapped: std::iter::Map<std::vec::IntoIter<u32>, fn(u32) -> u32>,
     pub filtered: std::iter::Filter<std::vec::IntoIter<u32>, F>,
     pub powers: std::iter::Successors<u32, fn(&u32) -> Option<u32>>,
@@ -53,6 +55,8 @@ pub struct Crossing<F, P: FnMut(char) -> bool, S> {
     pub words: std::str::Split<'static, P>,
     pub scaled: S,
     pub doubling: fn(u32) -> u32,
+    pub offset: O,
+    pub squaring: fn(u32) -> u32,
 }
 
 /// The message the page sends, each iterator part way along.
@@ -61,6 +65,7 @@ pub fn sent(
 ) -> Crossing<
     impl FnMut(&u32) -> bool + 'static,
     impl FnMut(char) -> bool + 'static,
+    impl Fn(u32) -> u32 + 'static,
     impl Fn(u32) -> u32 + 'static,
 > {
     let mut mapped = vec![1_u32, 2, 3, 4].into_iter().map(tripled as fn(u32) -> u32);
@@ -95,15 +100,18 @@ pub fn sent(
         words,
         scaled: scaling(3_u8),
         doubling: doubling::<u32>(),
+        offset: offsetting(5_u8),
+        squaring: squaring::<u32>(),
     }
 }
 
 /// What the worker makes of what it is sent, as the page shows it.
-pub fn summary<F, P, S>(crossing: Crossing<F, P, S>) -> String
+pub fn summary<F, P, S, O>(crossing: Crossing<F, P, S, O>) -> String
 where
     F: FnMut(&u32) -> bool + 'static,
     P: FnMut(char) -> bool + 'static,
     S: Fn(u32) -> u32 + 'static,
+    O: Fn(u32) -> u32 + 'static,
 {
     let mapped: Vec<u32> = crossing.mapped.collect();
     let filtered: Vec<u32> = crossing.filtered.collect();
@@ -118,22 +126,25 @@ where
     let chunks: Vec<Vec<u32>> = crossing.chunks.map(<[u32]>::to_vec).collect();
     let words: Vec<&str> = crossing.words.collect();
     format!(
-        "mapped {mapped:?}; filtered {filtered:?}; powers {powers:?}; escaped {escaped}; components {}; difference {difference:?}; wrapped {:?}; lazy {}; chunks {chunks:?} {remainder:?}; words {words:?}; scaled {}; doubled {} {}",
+        "mapped {mapped:?}; filtered {filtered:?}; powers {powers:?}; escaped {escaped}; components {}; difference {difference:?}; wrapped {:?}; lazy {}; chunks {chunks:?} {remainder:?}; words {words:?}; scaled {}; doubled {} {}; offset {}; squared {}",
         components.join("|"),
         (crossing.wrap)(7),
         *crossing.lazy,
         (crossing.scaled)(14),
         (crossing.doubling)(21),
         std::ptr::fn_addr_eq(crossing.doubling, doubling::<u32>()),
+        (crossing.offset)(10),
+        (crossing.squaring)(9),
     )
 }
 
 /// Runs in the worker: answers each message with what it makes of it.
-pub fn answer_crossing<F, P, S>(scope: WorkerScope<Crossing<F, P, S>, String>)
+pub fn answer_crossing<F, P, S, O>(scope: WorkerScope<Crossing<F, P, S, O>, String>)
 where
     F: FnMut(&u32) -> bool + 'static,
     P: FnMut(char) -> bool + 'static,
     S: Fn(u32) -> u32 + 'static,
+    O: Fn(u32) -> u32 + 'static,
 {
     let replying = scope.clone();
     scope
@@ -142,16 +153,17 @@ where
 }
 
 /// Spawns the worker for messages of the type of `_probe`, whose closures name it.
-fn spawned_for<F, P, S>(
+fn spawned_for<F, P, S, O>(
     page: &Page,
-    _probe: &Crossing<F, P, S>,
-) -> Result<Worker<Crossing<F, P, S>, String>, rydshift::web::Error>
+    _probe: &Crossing<F, P, S, O>,
+) -> Result<Worker<Crossing<F, P, S, O>, String>, rydshift::web::Error>
 where
     F: FnMut(&u32) -> bool + 'static,
     P: FnMut(char) -> bool + 'static,
     S: Fn(u32) -> u32 + 'static,
+    O: Fn(u32) -> u32 + 'static,
 {
-    Ok(Worker::spawn(page.scope(), answer_crossing::<F, P, S>)?)
+    Ok(Worker::spawn(page.scope(), answer_crossing::<F, P, S, O>)?)
 }
 
 pub fn wire(page: &Page) -> Result<(), PageError> {
@@ -183,7 +195,7 @@ mod tests {
     fn what_the_worker_answers() {
         assert_eq!(
             summary(sent(9)),
-            "mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words [\"beta\", \"gamma\", \"delta\"]; scaled 42; doubled 42 true"
+            "mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words [\"beta\", \"gamma\", \"delta\"]; scaled 42; doubled 42 true; offset 15; squared 81"
         );
     }
 }
