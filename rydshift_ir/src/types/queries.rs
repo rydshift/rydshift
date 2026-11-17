@@ -290,6 +290,8 @@ impl Type {
             | StdType::WriterPanicked
             | StdType::IoSlice
             | StdType::IoSliceMut
+            | StdType::BorrowedBuf
+            | StdType::BorrowedCursor
             | StdType::Stdout
             | StdType::StdoutLock
             | StdType::Stderr

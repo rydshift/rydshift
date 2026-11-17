@@ -179,6 +179,8 @@ impl Held {
             | StdType::WriterPanicked
             | StdType::IoSlice
             | StdType::IoSliceMut
+            | StdType::BorrowedBuf
+            | StdType::BorrowedCursor
             | StdType::Stdout
             | StdType::Stderr
             | StdType::Stdin

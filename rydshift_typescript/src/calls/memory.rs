@@ -94,7 +94,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     address(right),
                 );
             }
-            MemFunction::Swap | MemFunction::Replace | MemFunction::Take => {}
+            // A value no code reads is made where the call's type is known, so it reaches the
+            // operations on places only as what is no operation on one.
+            MemFunction::Swap
+            | MemFunction::Replace
+            | MemFunction::Take
+            | MemFunction::MaybeUninitUninit => {}
         }
         let Some(place_type) = arguments.first().and_then(|argument| {
             let Type::Reference { pointee, .. } = &argument.ty else {
@@ -132,6 +137,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::ManuallyDrop
             | MemFunction::UnsafeCell
             | MemFunction::MaybeUninitNew
+            | MemFunction::MaybeUninitUninit
             | MemFunction::Discriminant
             | MemFunction::FunctionAddressEq => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");

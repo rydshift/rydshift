@@ -14,6 +14,8 @@ pub enum MemFunction {
     ManuallyDrop,
     /// `MaybeUninit::new`: the value is stored without acquiring drop glue.
     MaybeUninitNew,
+    /// `MaybeUninit::uninit`: a value no code reads before it is written.
+    MaybeUninitUninit,
     /// `UnsafeCell::new`, `into_inner`, `get_mut` and `from_mut`: the same value, or the same
     /// place, with or without the cell around it.
     UnsafeCell,
@@ -36,6 +38,7 @@ impl MemFunction {
             "core::mem::manually_drop::ManuallyDrop::new"
             | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,
             "core::mem::maybe_uninit::MaybeUninit::new" => Self::MaybeUninitNew,
+            "core::mem::maybe_uninit::MaybeUninit::uninit" => Self::MaybeUninitUninit,
             "core::cell::UnsafeCell::new"
             | "core::cell::UnsafeCell::into_inner"
             | "core::cell::UnsafeCell::get_mut"

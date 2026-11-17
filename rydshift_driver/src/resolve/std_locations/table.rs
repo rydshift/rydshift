@@ -375,6 +375,9 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Text(TextSite::IoReadBufAdvance) => {
             (File::Library("library/core/src/io/borrowed_buf.rs"), 380, 9)
         }
+        StdPanicSite::Text(TextSite::BorrowedCursorAppend) => {
+            (File::Library("library/core/src/io/borrowed_buf.rs"), 410, 9)
+        }
         StdPanicSite::Text(TextSite::IoReadExactSlice) => {
             (File::Library("library/alloc/src/io/read.rs"), 1042, 31)
         }

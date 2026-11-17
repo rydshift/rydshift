@@ -493,6 +493,8 @@ pub(super) fn carried(standard: StdType) -> Carried {
         // A file is a descriptor in this side's own table of them.
         | StdType::Fs(FsType::File)
         | StdType::IoSliceMut
+        | StdType::BorrowedBuf
+        | StdType::BorrowedCursor
         | StdType::StdoutLock
         | StdType::StdinLock
         | StdType::StderrLock

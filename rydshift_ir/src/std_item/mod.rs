@@ -5,6 +5,7 @@
 mod macros;
 pub mod any;
 pub mod atomic;
+pub mod borrowed_buf;
 pub mod cell;
 pub mod char;
 pub mod clone;
@@ -330,6 +331,10 @@ pub enum StdType {
     /// `io::IoSlice` and `io::IoSliceMut`, a buffer of vectored io: the slice of bytes each views.
     IoSlice,
     IoSliceMut,
+    /// `io::BorrowedBuf`, a buffer filled from its start, and `io::BorrowedCursor`, what writes
+    /// the part of one not yet filled.
+    BorrowedBuf,
+    BorrowedCursor,
     /// `panic::PanicHookInfo`, what the hook is told of a panic.
     PanicHookInfo,
     /// `panic::Location`, where in the source a panic is.

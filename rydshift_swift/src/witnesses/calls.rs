@@ -69,6 +69,9 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::IoRead(IoReadMethod::ReadToString) => "readToString",
         StdTraitMethodName::IoRead(IoReadMethod::ReadVectored) => "readVectored",
         StdTraitMethodName::IoRead(IoReadMethod::IsReadVectored) => "isReadVectored",
+        StdTraitMethodName::IoRead(IoReadMethod::ReadBuf | IoReadMethod::ReadBufExact) => {
+            return None;
+        }
         StdTraitMethodName::BufRead(BufReadMethod::FillBuf) => "fillBuf",
         StdTraitMethodName::BufRead(BufReadMethod::Consume) => "consume",
         StdTraitMethodName::BufRead(BufReadMethod::ReadUntil) => "readUntil",

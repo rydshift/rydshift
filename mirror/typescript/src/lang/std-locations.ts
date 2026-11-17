@@ -207,6 +207,7 @@ export interface TextLocations {
 	readonly ioSlicesMutAdvance: Location;
 	readonly ioReadProbe: Location;
 	readonly ioReadBufAdvance: Location;
+	readonly borrowedCursorAppend: Location;
 	readonly ioReadExactSlice: Location;
 	readonly bufWriterFlushConsumed: Location;
 	readonly lineWriterShimTail: Location;

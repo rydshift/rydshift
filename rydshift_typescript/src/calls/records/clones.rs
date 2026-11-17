@@ -328,6 +328,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::WriterPanicked
                 | StdType::IoSlice
                 | StdType::IoSliceMut
+                | StdType::BorrowedBuf
+                | StdType::BorrowedCursor
                 | StdType::IoChain
                 | StdType::AccessError
                 | StdType::PanicHookInfo

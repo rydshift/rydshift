@@ -52,6 +52,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             IoReadMethod::Take => io("take", std::iter::once(reader).chain(values).collect()),
+            // A read into a cursor reads through the record's own `read_buf`.
+            IoReadMethod::ReadBuf | IoReadMethod::ReadBufExact => {
+                let (reader, held) = self.held_through(StdTrait::IoRead, proof, reader);
+                let Some(record) = self.called_record(held, span) else {
+                    return self.js.undefined();
+                };
+                let member = if method == IoReadMethod::ReadBuf {
+                    "readBuf"
+                } else {
+                    "readBufExact"
+                };
+                io(
+                    member,
+                    std::iter::once(reader)
+                        .chain([record])
+                        .chain(values)
+                        .collect(),
+                )
+            }
             IoReadMethod::Chain => io("chain", std::iter::once(reader).chain(values).collect()),
             IoReadMethod::Read
             | IoReadMethod::ReadExact

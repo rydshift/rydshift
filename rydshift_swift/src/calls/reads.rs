@@ -78,6 +78,9 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 holding(self, made)
             }
+            StdTraitMethodName::IoRead(IoReadMethod::ReadBuf | IoReadMethod::ReadBufExact) => self
+                .module
+                .unsupported(Some(span), "a read into a buffer's cursor"),
             StdTraitMethodName::IoRead(IoReadMethod::Take) => {
                 Some(reading(Reading::IoTake).call(std::iter::once(reader).chain(values).collect()))
             }

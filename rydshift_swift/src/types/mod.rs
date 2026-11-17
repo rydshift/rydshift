@@ -253,6 +253,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::WriterPanicked
         | StdType::IoSlice
         | StdType::IoSliceMut
+        | StdType::BorrowedBuf
+        | StdType::BorrowedCursor
         | StdType::Stdout
         | StdType::StdoutLock
         | StdType::Stdin

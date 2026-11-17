@@ -326,6 +326,8 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::StdinLock, _) => RuntimeValue::StdinLock,
         // Its `Display` is the error's, whatever writer it holds.
         Type::Std(StdType::IntoInnerError, _) => RuntimeValue::IntoInnerError,
+        Type::Std(StdType::BorrowedBuf, _) => RuntimeValue::BorrowedBuf,
+        Type::Std(StdType::BorrowedCursor, _) => RuntimeValue::BorrowedCursor,
         Type::Reference { .. }
         | Type::Tuple(_)
         | Type::Array { .. }

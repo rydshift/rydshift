@@ -336,6 +336,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::ManuallyDrop
                 | MemFunction::UnsafeCell
                 | MemFunction::MaybeUninitNew
+                | MemFunction::MaybeUninitUninit
                 | MemFunction::Discriminant
                 | MemFunction::FunctionAddressEq,
             ) => Vec::new(),

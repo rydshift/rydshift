@@ -53,6 +53,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.buffered_call(buffered, impls, arguments, values, span);
             }
             IoFunction::Slices(slices) => return self.io_slice_call(slices, values, span),
+            IoFunction::Borrowed(borrowed) => {
+                return self.borrowed_buf_call(borrowed, arguments, values, span);
+            }
             IoFunction::CursorNew => "cursorNew",
             IoFunction::CursorPosition => "cursorPosition",
             IoFunction::CursorSetPosition => "cursorSetPosition",

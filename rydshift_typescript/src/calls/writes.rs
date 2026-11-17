@@ -42,8 +42,19 @@ impl<'a> TsCodegen<'_, 'a> {
         values: Vec<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        // The blanket impls of a borrow and a box are those of what they hold, which their proof
-        // nests; any other impl is called through its record.
+        let (writer, proof) = self.held_through(trait_id, proof, writer);
+        self.record_write(member, proof, writer, values, span)
+    }
+
+    /// `writer`, a `&mut` of the type `proof` proves `trait_id` of, as what holds the impl: the
+    /// blanket impls of a borrow and a box are those of what they hold, which their proof nests,
+    /// read out of a borrow that is a reference object.
+    pub(super) fn held_through<'p>(
+        &self,
+        trait_id: StdTrait,
+        proof: &'p Proof,
+        writer: JsExpression<'a>,
+    ) -> (JsExpression<'a>, &'p Proof) {
         let held = proof
             .nested
             .iter()
@@ -55,16 +66,26 @@ impl<'a> TsCodegen<'_, 'a> {
         let boxed = matches!(proof.trait_ref.self_ty, Type::Std(StdType::Box, _));
         let (Some(held), ProofSource::Standard, true) = (held, &proof.source, forwarded || boxed)
         else {
-            return self.record_write(member, proof, writer, values, span);
+            return (writer, proof);
         };
-        // What a borrow holds, read out of it where it is a reference object; a box is what it
-        // holds.
         let inner = if forwarded && self.reference_is_boxed(&proof.trait_ref.self_ty) {
             self.js.member(writer, ReferenceField::Value.as_str())
         } else {
             writer
         };
-        self.written_through(trait_id, member, held, inner, values, span)
+        self.held_through(trait_id, held, inner)
+    }
+
+    /// The record of the impl `proof` selects, as a call of it from the program takes it: the
+    /// standard library's own counts as the runtime does, which the call's crossing converts.
+    pub(super) fn called_record(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        if matches!(proof.source, ProofSource::Standard)
+            && proof.trait_ref.trait_id != TraitId::Std(StdTrait::Seek)
+        {
+            self.runtime_record(proof, span)
+        } else {
+            self.trait_record(proof, span)
+        }
     }
 
     /// `member` of `writer`, through the record of the impl `proof` selects.
@@ -76,17 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
         values: Vec<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        // A call of the standard library's own impl takes the integers the runtime gives, which
-        // the call's crossing converts to the program's holding; a seek's positions are the
-        // program's.
-        let record = if matches!(proof.source, ProofSource::Standard)
-            && proof.trait_ref.trait_id != TraitId::Std(StdTrait::Seek)
-        {
-            self.runtime_record(proof, span)
-        } else {
-            self.trait_record(proof, span)
-        };
-        let Some(record) = record else {
+        let Some(record) = self.called_record(proof, span) else {
             return self.js.undefined();
         };
         // A record takes the reader or writer as its `&mut self` is held: a value-like one as a

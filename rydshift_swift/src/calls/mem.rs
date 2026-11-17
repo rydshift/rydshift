@@ -42,6 +42,9 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let unit = SwiftExpression::Tuple(Vec::new());
         match function {
+            MemFunction::MaybeUninitUninit => self
+                .module
+                .unsupported(Some(span), "a value no code reads before it is written"),
             // What is forgotten is moved into the call and never dropped.
             MemFunction::Forget => {
                 let value = self.one(arguments, span, out)?;

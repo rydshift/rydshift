@@ -199,6 +199,27 @@ impl<'a> TsCodegen<'_, 'a> {
             Ok(converted) => return converted,
             Err(value) => value,
         };
+        // A buffer filled from its start is made of the slice it lends, initialized or not, or
+        // of what a cursor has not filled.
+        if let Type::Std(StdType::BorrowedBuf, _) = target {
+            let member = if let Type::Slice(element) = source {
+                if matches!(element.as_ref(), Type::Std(StdType::MaybeUninit, _)) {
+                    Some("fromUninit")
+                } else {
+                    Some("fromInit")
+                }
+            } else if let Type::Std(StdType::BorrowedCursor, _) = source {
+                Some("fromCursor")
+            } else {
+                None
+            };
+            if let Some(member) = member {
+                return self.js.call(
+                    self.runtime_member(RuntimeValue::BorrowedBuf, member),
+                    [value],
+                );
+            }
+        }
         // An error of a writer given back is its error, the writer dropped.
         if matches!(target, Type::Std(StdType::IoError, _))
             && let Type::Std(StdType::IntoInnerError, held) = source

@@ -84,6 +84,8 @@ impl StdType {
             "alloc::io::buffered::bufwriter::WriterPanicked" => Self::WriterPanicked,
             "core::io::io_slice::IoSlice" => Self::IoSlice,
             "core::io::io_slice::IoSliceMut" => Self::IoSliceMut,
+            "core::io::borrowed_buf::BorrowedBuf" => Self::BorrowedBuf,
+            "core::io::borrowed_buf::BorrowedCursor" => Self::BorrowedCursor,
             "std::panic::PanicHookInfo" => Self::PanicHookInfo,
             "core::panic::location::Location" => Self::PanicLocation,
             "std::time::Instant" => Self::Instant,

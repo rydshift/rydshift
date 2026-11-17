@@ -1,7 +1,7 @@
 use std::ffi::{OsStr, OsString};
 use std::io::{
-    self, BufRead, BufReader, BufWriter, IoSlice, IoSliceMut, LineWriter, Read, Seek, SeekFrom,
-    Write,
+    self, BorrowedBuf, BufRead, BufReader, BufWriter, IoSlice, IoSliceMut, LineWriter, Read, Seek,
+    SeekFrom, Write,
 };
 use std::mem::ManuallyDrop;
 use std::path::PathBuf;
@@ -32,6 +32,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "ioSlicesMutAdvance" => Some("text.ioSlicesMutAdvance"),
         "ioReadProbe" => Some("text.ioReadProbe"),
         "ioReadBufAdvance" => Some("text.ioReadBufAdvance"),
+        "borrowedCursorAppend" => Some("text.borrowedCursorAppend"),
         "ioReadExactSlice" => Some("text.ioReadExactSlice"),
         "bufWriterFlushConsumed" => Some("text.bufWriterFlushConsumed"),
         "lineWriterShimTail" => Some("text.lineWriterShimTail"),
@@ -126,6 +127,11 @@ pub(super) fn record_io_sites() -> io::Result<()> {
     record_caught("ioReadBufAdvance", || {
         let mut bytes = Vec::with_capacity(64);
         let _read = OverReading.read_to_end(&mut bytes);
+    })?;
+    record_caught("borrowedCursorAppend", || {
+        let mut storage = [0_u8; 1];
+        let mut buffer = BorrowedBuf::from(&mut storage[..]);
+        buffer.unfilled().append(std::hint::black_box(b"ab"));
     })?;
     record_caught("ioReadExactSlice", || {
         let mut buffer = [0_u8; 4];

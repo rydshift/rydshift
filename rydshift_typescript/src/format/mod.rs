@@ -1,5 +1,6 @@
 //! Formatting and printing: `format_args!` templates and the calls around them.
 
+mod borrowed_buf;
 mod calls;
 mod discards;
 mod env;
@@ -22,6 +23,7 @@ mod released;
 mod template;
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
@@ -33,6 +35,7 @@ use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
@@ -350,6 +353,18 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Layout(function) => {
                 self.layout_call(function, layouts, arguments, span, values)
             }
+            // A value no code reads before it writes it, held as any value of its type is.
+            StdItem::Mem(MemFunction::MaybeUninitUninit) => JsExpression::new_ts_as_expression(
+                SPAN,
+                JsExpression::new_ts_as_expression(
+                    SPAN,
+                    self.js.undefined(),
+                    self.js.ty_unknown(),
+                    &self.js,
+                ),
+                self.compile_type(output),
+                &self.js,
+            ),
             StdItem::Mem(function) => {
                 self.memory_call(function, impls, layouts, arguments, span, values)
             }

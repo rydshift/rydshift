@@ -1,6 +1,7 @@
 //! Errors of `core::io` and `alloc::io`, and the process's standard streams.
 
 use super::StdType;
+use super::borrowed_buf::BorrowedBufFunction;
 use super::io_buffered::BufferedFunction;
 use super::io_slices::IoSliceFunction;
 use crate::types::{IntType, Type};
@@ -63,6 +64,8 @@ pub enum IoFunction {
     Buffered(BufferedFunction),
     /// A function of the buffers of vectored io.
     Slices(IoSliceFunction),
+    /// A method of a buffer filled from its start, or of what fills it.
+    Borrowed(BorrowedBufFunction),
 }
 
 /// A standard stream of the process.
@@ -183,7 +186,8 @@ impl IoFunction {
             _ => {
                 return BufferedFunction::parse(path)
                     .map(Self::Buffered)
-                    .or_else(|| IoSliceFunction::parse(path).map(Self::Slices));
+                    .or_else(|| IoSliceFunction::parse(path).map(Self::Slices))
+                    .or_else(|| BorrowedBufFunction::parse(path).map(Self::Borrowed));
             }
         })
     }
@@ -209,6 +213,10 @@ pub enum IoReadMethod {
     ReadVectored,
     /// `is_read_vectored`: whether the reader reads into a run of buffers at once.
     IsReadVectored,
+    /// `read_buf`: as many bytes as the reader gives into what a cursor has not filled.
+    ReadBuf,
+    /// `read_buf_exact`: bytes enough to fill what a cursor has not, or an `UnexpectedEof`.
+    ReadBufExact,
 }
 
 /// A method of `io::BufRead`.
@@ -249,6 +257,8 @@ impl IoReadMethod {
             "take" => Self::Take,
             "read_vectored" => Self::ReadVectored,
             "is_read_vectored" => Self::IsReadVectored,
+            "read_buf" => Self::ReadBuf,
+            "read_buf_exact" => Self::ReadBufExact,
             _ => return None,
         })
     }

@@ -4,6 +4,7 @@
     btree_set_entry,
     bufreader_peek,
     closure_track_caller,
+    core_io_borrowed_buf,
     fmt_helpers_for_derive,
     fn_traits,
     iter_advance_by,

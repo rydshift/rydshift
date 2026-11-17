@@ -77,6 +77,8 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::WriterPanicked
         | StdType::IoSlice
         | StdType::IoSliceMut
+        | StdType::BorrowedBuf
+        | StdType::BorrowedCursor
         | StdType::TryReserveError
         | StdType::Stdout
         | StdType::StdoutLock

@@ -418,7 +418,11 @@ impl TraitMethod {
             IoReadMethod::ReadToString => Some(Self::ReadToString),
             IoReadMethod::ReadVectored => Some(Self::ReadVectored),
             IoReadMethod::IsReadVectored => Some(Self::IsReadVectored),
-            IoReadMethod::Bytes | IoReadMethod::Chain | IoReadMethod::Take => None,
+            IoReadMethod::Bytes
+            | IoReadMethod::Chain
+            | IoReadMethod::Take
+            | IoReadMethod::ReadBuf
+            | IoReadMethod::ReadBufExact => None,
         }
     }
 

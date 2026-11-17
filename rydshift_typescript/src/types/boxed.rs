@@ -126,6 +126,8 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::LazyCell
                     | StdType::LazyLock
                     | StdType::Cursor
+                    | StdType::BorrowedBuf
+                    | StdType::BorrowedCursor
                     | StdType::Fs(
                         FsType::File
                             | FsType::OpenOptions

@@ -29,6 +29,8 @@ sites! {
         /// default advance of its cursor, and `read_exact`'s default.
         IoReadProbe,
         IoReadBufAdvance,
+        /// `BorrowedCursor::append` of more than the cursor has room for.
+        BorrowedCursorAppend,
         IoReadExactSlice,
         /// A writer's write past its buffer: `BufWriter`'s flush and `LineWriter`'s write.
         BufWriterFlushConsumed,

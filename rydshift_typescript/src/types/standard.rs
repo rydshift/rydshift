@@ -230,6 +230,12 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::IntoInnerError, arguments) => {
                 self.wrapper_type(RuntimeType::IntoInnerError, arguments)
             }
+            Type::Std(StdType::BorrowedBuf, arguments) => {
+                self.wrapper_type(RuntimeType::BorrowedBuf, arguments)
+            }
+            Type::Std(StdType::BorrowedCursor, arguments) => {
+                self.wrapper_type(RuntimeType::BorrowedCursor, arguments)
+            }
             Type::Std(StdType::WriterPanicked, _) => self.runtime_type(RuntimeType::WriterPanicked),
             // A buffer of vectored io is the slice of bytes it views.
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => {

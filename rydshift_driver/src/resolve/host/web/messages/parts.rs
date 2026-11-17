@@ -321,10 +321,12 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::LineWriter
         | StdType::IntoInnerError => Parts::Held(Held::All),
         // A shared pointer, a borrow of a lock, a cell or a collection, a buffer of vectored io
-        // that may be changed, a thread, a channel's end, what wakes a task, and what holds a
+        // that may be changed or one filled from its start, a thread, a channel's end, what wakes a task, and what holds a
         // formatter or a panic's payload are the place they point at, or share one.
         StdType::Rc
         | StdType::IoSliceMut
+        | StdType::BorrowedBuf
+        | StdType::BorrowedCursor
         | StdType::Weak
         | StdType::MutexGuard
         | StdType::RwLockReadGuard

@@ -76,6 +76,8 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::Option | StdType::Discriminant | StdType::NonZero => 1,
                     StdType::OnceCell | StdType::OnceLock => 1,
                     StdType::Cursor | StdType::IoTake => 1,
+                    // The type of the elements it lends.
+                    StdType::BorrowedBuf | StdType::BorrowedCursor => 1,
                     // Each of the reader or writer it wraps, and a writer's error of its writer.
                     StdType::BufReader
                     | StdType::BufWriter

@@ -203,6 +203,8 @@ impl Untranslated {
             | StdType::WriterPanicked
             | StdType::IoSlice
             | StdType::IoSliceMut
+            | StdType::BorrowedBuf
+            | StdType::BorrowedCursor
             | StdType::IoChain
             | StdType::PanicHookInfo
             | StdType::PanicLocation

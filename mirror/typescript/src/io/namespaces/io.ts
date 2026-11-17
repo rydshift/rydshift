@@ -1,5 +1,6 @@
 // The `Io` namespace: exactly the functions and records generated code reaches through it.
 export { abort, exit } from "../io.ts";
+export { readBuf, readBufExact } from "../borrowed-buf.ts";
 export { eprint, print, StderrWrite, StdoutWrite } from "../streams.ts";
 export {
 	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, fromRawOsError, getRef, intoInner, kind, lastOsError,

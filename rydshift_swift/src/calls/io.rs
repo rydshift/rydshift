@@ -194,6 +194,9 @@ impl<'ir> Lowering<'ir, '_> {
                 self.buffered_call(buffered, call, arguments, span, out)
             }
             // A buffer of vectored io is the slice of bytes it views, moved through its place.
+            IoFunction::Borrowed(_) => self
+                .module
+                .unsupported(Some(span), "a buffer filled from its start, or its cursor"),
             IoFunction::Slices(slices) => {
                 let member = match slices {
                     IoSliceFunction::New
