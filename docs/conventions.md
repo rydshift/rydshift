@@ -13,7 +13,9 @@ An unsupported construct is an error at the most
 precise span available (`Resolver::error`, or `TsCodegen::error` in the TypeScript back
 end, which reports through `Diagnostics`); never emit `undefined` or a guess. A construct
 that an output language may have no exact form for (raw memory, layout, SIMD, inline
-assembly, foreign code) is a `Need`. Which needs a language expresses is the back end's
+assembly, foreign code, or a call through a bound that reaches an impl's own of a provided
+iterator method, found by resolving the call at each instance rustc makes of the body) is a
+`Need`. Which needs a language expresses is the back end's
 to say, never the resolver's: classification finds every need before resolution, and
 selection sets the item aside, with every item whose body it is written in, since
 nothing outside that body can name it. A set-aside item is never resolved, so nothing

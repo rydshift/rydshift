@@ -6,7 +6,7 @@ use rydshift_ir::backend::{
     Capabilities, IslandHost, IslandMemory, IslandSupport, LayoutHanding, OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
-use rydshift_ir::need::Need;
+use rydshift_ir::need::{Need, OverriddenMethod};
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
@@ -18,9 +18,28 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
-/// The needs Swift expresses: layout queries and threads, Swift's own.
+/// The needs Swift expresses: layout queries and threads, Swift's own, and each provided
+/// iterator method a protocol of the runtime's iterator witnesses requires, which an impl's own
+/// meets and generic code reaches through the witness.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    BTreeSet::from([Need::LayoutQuery, Need::Threads])
+    [Need::LayoutQuery, Need::Threads]
+        .into_iter()
+        .chain(
+            [
+                OverriddenMethod::SizeHint,
+                OverriddenMethod::Count,
+                OverriddenMethod::Last,
+                OverriddenMethod::Nth,
+                OverriddenMethod::Fold,
+                OverriddenMethod::TryFold,
+                OverriddenMethod::NthBack,
+                OverriddenMethod::Rfold,
+                OverriddenMethod::TryRfold,
+                OverriddenMethod::Len,
+            ]
+            .map(Need::ProvidedOverride),
+        )
+        .collect()
 }
 
 /// Swift has values, references, calls, layouts and threads of its own. Every other need is set

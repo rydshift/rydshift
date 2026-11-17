@@ -7,7 +7,7 @@ use rydshift_ir::backend::{
     LayoutHanding, OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
-use rydshift_ir::need::Need;
+use rydshift_ir::need::{Need, OverriddenMethod};
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
@@ -18,9 +18,16 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Web])
 }
 
-/// The needs TypeScript expresses.
+/// The needs TypeScript expresses: layout queries, and each provided iterator method an impl's
+/// record carries its own of (`calls/iterator_records/`), which generic code reaches through it.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    BTreeSet::from([Need::LayoutQuery])
+    std::iter::once(Need::LayoutQuery)
+        .chain(
+            OverriddenMethod::CARRIABLE
+                .into_iter()
+                .map(Need::ProvidedOverride),
+        )
+        .collect()
 }
 
 /// TypeScript has values, references, calls and rustc-composed layouts. Every other need is set

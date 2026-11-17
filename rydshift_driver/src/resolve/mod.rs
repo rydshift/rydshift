@@ -18,6 +18,7 @@ mod items;
 mod layouts;
 mod lending;
 mod literals;
+mod mono;
 mod paths;
 mod reporting;
 pub mod resolution;
