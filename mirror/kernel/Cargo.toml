@@ -7,6 +7,10 @@ publish = false
 [lib]
 crate-type = ["cdylib"]
 
+# The toolchain's own libm, which `float_math_oracle` computes with.
+[dependencies]
+libm = { path = "../libm" }
+
 # Its exports are `no_mangle`, and its casts are what it exports.
 [lints.clippy]
 unwrap_used = "deny"

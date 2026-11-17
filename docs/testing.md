@@ -297,7 +297,11 @@ answer at random and panic, and writes which elements each case compared, in ord
 ended and where it left them; `sorts.ts` replays every case through the runtime. Its binary
 `float_text_oracle` writes what each placeholder `text.ts` checks writes of the same floats
 (`src/oracle/float_text.rs`, which the kernel's export shares), for the Swift runtime's
-`FloatText` (`mirror/swift/Oracles/`) to replay. Its binary `location_oracle` makes each panic
+`FloatText` (`mirror/swift/Oracles/`) to replay, and `float_math_oracle` what Rust's own libm
+(`mirror/libm`) gives of each float function over the inputs `oracle.ts` reads, for `FloatMath`
+(`pixi run test:float-swift`). Parity's native run takes the C library's float functions from
+`mirror/reference_math` (the fixture probe links it), so what a module prints of them is Rust's
+own libm on every host. Its binary `location_oracle` makes each panic
 of the standard library's that is not `#[track_caller]` (overflow in `Sum` and `pow`, capacity
 overflow, a sort's order violation, a panic in cleanup, a failed spawn) and writes where Rust
 reports it, which depends on the machine that builds (`rust-src` installed or not). Native,

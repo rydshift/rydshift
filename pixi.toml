@@ -28,6 +28,7 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "test:mirror-swift-aborting" = "swift test --package-path mirror/swift-aborting --scratch-path target/swift/mirror-aborting"
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "generate:libm" = "deno run -A tooling/generate-libm.ts"
+"generate:exp2-table" = "deno run -A tooling/generate-exp2-table.ts"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
 "generate:apple" = "deno run -A tooling/apple/generate.ts"
 "generate:aborting" = "swift run --package-path tooling/aborting --scratch-path target/swift/aborting -c release Aborting $PIXI_PROJECT_ROOT && cargo run --quiet -p tooling --bin aborting-sources -- $PIXI_PROJECT_ROOT"
@@ -65,8 +66,10 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "test:integers" = { cmd = "deno run -A mirror/kernel/integers.ts", depends-on = ["build:kernel"] }
 "test:text" = { cmd = "deno run -A mirror/kernel/text.ts", depends-on = ["build:kernel"] }
 "build:float-text-oracle" = "cargo build -p mirror_kernel --release --bin float_text_oracle"
+"build:float-math-oracle" = "cargo build -p mirror_kernel --release --bin float_math_oracle"
 "build:location-oracle" = "cargo build -p mirror_kernel --profile oracle --bin location_oracle"
 # The Swift runtime's floats as text, against Rust's, over the bit patterns `test:text` checks.
+"test:float-swift" = { cmd = "target/release/float_math_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release FloatMath", depends-on = ["build:float-math-oracle"] }
 "test:text-swift" = { cmd = "target/release/float_text_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release FloatText", depends-on = ["build:float-text-oracle"] }
 "test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
 "test:sorts-swift" = { cmd = "target/release/sort_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Sorts", depends-on = ["build:sort-oracle"] }

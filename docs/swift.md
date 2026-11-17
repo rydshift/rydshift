@@ -755,7 +755,9 @@ and drops it with the allocation, and an `Rc` of a `RefCell` of one the cell's b
 while adapting the upgraded value to the trait object.
 A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
 name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
-is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`). A
+is the runtime's port of Rust's own `libm`, through `RustFloat` (`num/float/Libm.swift`,
+`num/libm/`), the same on every platform, which `pixi run test:float-swift` holds to the
+toolchain's. A
 function pointer cast to an integer, equality and `ptr::fn_addr_eq` read a stable address word through
 `Memory.functionAddress`, then truncates it to the destination width as Rust does
 (`body/casts.rs`). A

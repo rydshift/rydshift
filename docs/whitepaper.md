@@ -216,11 +216,15 @@ one that keeps exact parity.
   lands on a tie of two `f32`s by the exact value. Pointer-sized arithmetic stays
   exact across the safe-number boundary and overflows only past the type's own range.
 - **Float functions:** `sin`, `exp`, `ln`, `powf`, `hypot`, `mul_add` and the
-  rest are a TypeScript port of Rust's own `libm`, for `f64` and `f32`. Native Rust
-  calls the host's math library, so its last digit varies by platform; the
-  reference here is Rust on `wasm32`, where the math is Rust's own, and the port
-  matches it bit for bit. JavaScript's built-in `Math` functions are not used: they
-  differ from Rust in the last digit on some inputs.
+  rest are a port of Rust's own `libm`, for `f64` and `f32`, in each runtime. Native
+  Rust takes them from the C library where the platform has one, whose last digit
+  varies by platform and by processor, so the reference is the deterministic one:
+  the math Rust brings where it brings its own, the pinned toolchain's `libm`
+  (`mirror/libm`, copied by `pixi run generate:libm` and held to the toolchain's by
+  a gate). Each port matches it bit for bit, and parity's native run computes with it
+  too (`mirror/reference_math`, which the fixture probe links in place of the C
+  library's). JavaScript's built-in `Math` functions and the platform's are not used:
+  they differ from Rust's in the last digit on some inputs.
 
 ### 5.2 Option
 

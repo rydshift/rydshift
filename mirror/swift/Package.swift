@@ -33,6 +33,9 @@ let package = Package(
         // Replays Rust's text of floats, which `mirror/kernel`'s `float_text_oracle` writes.
         .executableTarget(
             name: "FloatText", dependencies: ["RydshiftMirror"], path: "Oracles/FloatText"),
+        // Replays Rust's own libm, which `mirror/kernel`'s `float_math_oracle` computes with.
+        .executableTarget(
+            name: "FloatMath", dependencies: ["RydshiftMirror"], path: "Oracles/FloatMath"),
         // What the replays of `mirror/kernel`'s oracles share: the comparisons and the tally.
         .target(name: "OracleSupport", dependencies: ["RydshiftMirror"], path: "Oracles/Support"),
         // Replays Rust's sorts, selection and binary heap, which `sort_oracle` writes.

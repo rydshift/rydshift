@@ -108,8 +108,8 @@ and a context its `Debug`.
 
 `@rydshift/mirror`, the runtime the generated code
 imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
-functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
-WebAssembly. Its sources are one directory per family, named for the family's path in
+functions (`src/num/libm/`) are a port of Rust's `libm`, the toolchain's own (`mirror/libm`),
+which `pixi run test:float` holds it to; nothing in it is itself WebAssembly. Its sources are one directory per family, named for the family's path in
 `std` (`option/`, `cmp/`, `fmt/`, `cell/`, `sync/`, `collections/hash-map/`,
 `num/integer/`); `lang/` holds what the language itself needs and no library module does
 (references, trait objects, tuples, closures, the trait record types, panics). A family's
