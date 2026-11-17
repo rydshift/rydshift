@@ -11,14 +11,28 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::javascript::AdtField;
 
 /// Which way a conversion goes: into what generic code takes, or back to the program's values.
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Direction {
+pub(crate) enum Direction {
     Handed,
     GivenBack,
 }
+
+/// A struct or an enum whose fields are being turned, and the function that turns them, which
+/// a field of the same type inside it calls.
+pub(crate) struct Converting {
+    declared: Type,
+    actual: Type,
+    direction: Direction,
+    function: String,
+    recurs: bool,
+}
+
+/// rustc's default `recursion_limit`, past which it instantiates no type.
+const RECURSION_LIMIT: usize = 128;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether the struct or enum `actual`, which the callee declares as `declared`, holds a
@@ -36,7 +50,13 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return false;
         };
-        if symbol != made_symbol || within.contains(actual) {
+        // A type that holds itself is met again; one whose arguments grow as it nests holds no
+        // value deeper than rustc instantiates a type.
+        let nested = within
+            .iter()
+            .filter(|outer| matches!(outer, Type::Adt(outer_symbol, ..) if outer_symbol == symbol))
+            .count();
+        if symbol != made_symbol || within.contains(actual) || nested >= RECURSION_LIMIT {
             return false;
         }
         let Some(adt) = self.index.adt(*symbol) else {
@@ -48,11 +68,12 @@ impl<'a> TsCodegen<'_, 'a> {
         within.push(actual.clone());
         let holds = fields.variants.iter().any(|variant| {
             variant.fields.iter().any(|field| {
-                self.holds_program_callable(
+                self.holds_program_callable_within(
                     &adt.field_type(&field.ty, held),
                     &adt.field_type(&field.ty, made),
                     call,
                     generics,
+                    within,
                 )
             })
         });
@@ -64,6 +85,72 @@ impl<'a> TsCodegen<'_, 'a> {
     /// declares as `declared`, that holds a value of the program's that implements a function
     /// trait into what generic code takes, or back, in place.
     pub(super) fn adt_fields_converted(
+        &self,
+        value: &str,
+        declared: &Type,
+        actual: &Type,
+        call: &Call,
+        generics: (Option<&Generics>, &Generics),
+        direction: Direction,
+        span: SpanId,
+    ) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        // A type that holds itself is turned by a function that calls itself where it does.
+        let recurring = self
+            .converting_adts
+            .borrow_mut()
+            .iter_mut()
+            .find(|outer| {
+                outer.declared == *declared && outer.actual == *actual && outer.direction == direction
+            })
+            .map(|outer| {
+                outer.recurs = true;
+                outer.function.clone()
+            });
+        if let Some(function) = recurring {
+            return vec![js.expr_stmt(js.call(js.ident(&function), [js.ident(value)]))];
+        }
+        let function = self.temp("converted");
+        let converted = |value: &str| {
+            self.converting_adts.borrow_mut().push(Converting {
+                declared: declared.clone(),
+                actual: actual.clone(),
+                direction,
+                function: function.clone(),
+                recurs: false,
+            });
+            let statements =
+                self.adt_fields_turned(value, declared, actual, call, generics, direction, span);
+            let recurs = self
+                .converting_adts
+                .borrow_mut()
+                .pop()
+                .is_some_and(|outer| outer.recurs);
+            (statements, recurs)
+        };
+        let (statements, recurs) = converted(value);
+        if !recurs {
+            return statements;
+        }
+        let param = self.temp("value");
+        let (body, _) = converted(&param);
+        let turn = js.arrow(
+            vec![JsParam {
+                name: param,
+                ty: Some(self.compile_type(actual)),
+                optional: false,
+            }],
+            Some(js.ty_undefined()),
+            body,
+        );
+        vec![
+            js.let_decl(&function, None, Some(turn), true),
+            js.expr_stmt(js.call(js.ident(&function), [js.ident(value)])),
+        ]
+    }
+
+    /// The statements that turn the fields of `value` that hold such a value.
+    fn adt_fields_turned(
         &self,
         value: &str,
         declared: &Type,

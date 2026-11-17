@@ -12,7 +12,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-mod fields;
+pub(crate) mod fields;
 mod lent;
 
 use fields::Direction;

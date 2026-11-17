@@ -139,6 +139,23 @@ impl<'a> Js<'a> {
         ))
     }
 
+    /// `readonly [key]?: ty`, under a computed key such as a symbol.
+    pub fn optional_computed_property_signature(
+        &self,
+        key: Expression<'a>,
+        ty: TSType<'a>,
+    ) -> TSSignature<'a> {
+        TSSignature::TSPropertySignature(TSPropertySignature::boxed(
+            SPAN,
+            true,
+            true,
+            true,
+            PropertyKey::from(key),
+            Some(TSTypeAnnotation::boxed(SPAN, ty, self)),
+            self,
+        ))
+    }
+
     pub fn property_signature(&self, key: &str, ty: TSType<'a>, readonly: bool) -> TSSignature<'a> {
         TSSignature::TSPropertySignature(TSPropertySignature::boxed(
             SPAN,

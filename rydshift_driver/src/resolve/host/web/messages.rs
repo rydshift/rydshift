@@ -136,7 +136,8 @@ impl<'tcx> MessageCx<'_, 'tcx> {
                 if Need::of_std_type(&path).is_some_and(|need| !self.resolver.expresses(need)) {
                     return Some(Uncopied::Place(ty));
                 }
-                match StdType::parse(&path) {
+                // An iterator of the standard library is named as type resolution names it.
+                match StdType::parse(&path).or_else(|| StdIterator::parse(&path).map(StdType::Iterated)) {
                     Some(standard) => self.standard_uncopied(standard, ty, args, messages, span),
                     None => self.adt_uncopied(adt.did(), ty, args, messages, span),
                 }

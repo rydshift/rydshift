@@ -66,10 +66,18 @@ impl<'a> TsCodegen<'_, 'a> {
         symbol: SymbolId,
         variant_index: usize,
         destructor: &Option<Destructor>,
+        ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
         let Some(adt) = self.index.adt(symbol) else {
             return self.rejected(span, "rydshift: unresolved constructor type");
+        };
+        // The constructor's own type says what each field it takes is, which a constructor made
+        // a value of its own, with no call around it, is typed by.
+        let taken: &[Type] = if let Type::Function { params, .. } = ty {
+            params
+        } else {
+            &[]
         };
         let Some(definition) = self.built_fields(adt) else {
             return self.js.null();
@@ -83,7 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .enumerate()
             .map(|(index, _)| JsParam {
                 name: Positional::Argument.name(index),
-                ty: None,
+                ty: taken.get(index).map(|field| self.compile_type(field)),
                 optional: false,
             })
             .collect();

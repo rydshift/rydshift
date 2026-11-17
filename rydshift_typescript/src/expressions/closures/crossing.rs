@@ -120,7 +120,8 @@ impl<'a> TsCodegen<'_, 'a> {
             signature.push(name);
             types.push(declared.ty.clone());
         }
-        let factory = self.names.borrow_mut().fresh("closureOf");
+        // Module-level, named by the place, as no name of the program's can be.
+        let factory = format!("closureOf${}_{}", span.krate.0, span.index);
         let previous = self.closure_supply.replace(Some(ClosureSupply {
             span,
             params,

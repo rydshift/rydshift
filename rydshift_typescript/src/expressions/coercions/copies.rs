@@ -35,7 +35,8 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(name) = known {
             return self.js.ident(&name);
         }
-        let name = self.names.borrow_mut().fresh("pointed");
+        // Module-level, named by the place, as no name of the program's can be.
+        let name = format!("pointed${}_{}", span.krate.0, span.index);
         let mut registrations = self.object_registrations.borrow_mut();
         registrations.push(self.js.let_decl(&name, None, Some(closure), true));
         registrations.push(self.js.expr_stmt(self.js.call(

@@ -127,7 +127,7 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.ty_intersection(vec![
             self.erased_record(erased, object)?,
             self.js.ty_object(keyed),
-            self.js.ty_literal(vec![self.dyn_drop_signature()]),
+            self.dyn_runtime_members(),
         ]))
     }
 

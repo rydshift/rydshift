@@ -90,7 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(self.js.ty_intersection(vec![
                 spread,
                 self.js.ty_object(named),
-                self.js.ty_literal(vec![self.dyn_drop_signature()]),
+                self.dyn_runtime_members(),
             ]));
         }
         match object.trait_id {
@@ -114,7 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         identity(),
                         true,
                     )]),
-                    self.js.ty_literal(vec![self.dyn_drop_signature()]),
+                    self.dyn_runtime_members(),
                 ]))
             }
             // Its record, spread and by name, its formatting records and its glue.
@@ -129,7 +129,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                     true,
                 )]),
-                self.js.ty_literal(vec![self.dyn_drop_signature()]),
+                self.dyn_runtime_members(),
             ])),
             TraitId::Std(StdTrait::IoWrite) => Some(self.js.ty_intersection(vec![
                 self.js.ty_object(vec![(
@@ -143,11 +143,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                     true,
                 )]),
-                self.js.ty_literal(vec![self.dyn_drop_signature()]),
+                self.dyn_runtime_members(),
             ])),
             // An object of auto traits alone is only dropped.
             TraitId::Std(held) if held.object_only_holds() => {
-                Some(self.js.ty_literal(vec![self.dyn_drop_signature()]))
+                Some(self.dyn_runtime_members())
             }
             // A comparison's, a dereference's, an index's, a view's or `ToString`'s.
             TraitId::Std(_) => self.std_object_vtable_type(object),
@@ -201,7 +201,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_literal(vec![poll()]),
                 true,
             )]),
-            js.ty_literal(vec![drop]),
+            js.ty_literal(vec![
+                drop,
+                js.optional_computed_property_signature(
+                    self.runtime_member(RuntimeValue::Dyn, DynDrop::CopyKey.as_str()),
+                    js.ty_string(),
+                ),
+            ]),
         ])
     }
 

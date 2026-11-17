@@ -16,7 +16,7 @@ pub(super) mod numeric;
 mod operands;
 mod path_conversions;
 mod places;
-mod program_callables;
+pub(crate) mod program_callables;
 pub(crate) mod properties;
 mod ranges;
 mod trait_calls;
@@ -103,7 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 variant,
                 destructor,
             } => self.hoisted_value(expression.span, || {
-                self.constructor(*symbol, *variant, destructor, expression.span)
+                self.constructor(*symbol, *variant, destructor, &expression.ty, expression.span)
             }),
             ExpressionKind::Constant {
                 symbol,

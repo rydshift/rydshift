@@ -257,6 +257,8 @@ pub struct TsCodegen<'ir, 'a> {
     /// What turns back, as the call being made ends, what its arguments lent turned for generic
     /// code that takes values of the program's as functions (`expressions/program_callables/`).
     lent_restores: RefCell<Vec<Statement<'a>>>,
+    /// The structs and enums whose fields are being turned for generic code, outermost first.
+    converting_adts: RefCell<Vec<expressions::program_callables::fields::Converting>>,
     recursive_types: RefCell<BTreeMap<SymbolId, String>>,
     recursive_to_platform: RefCell<BTreeMap<SymbolId, String>>,
     recursive_from_platform: RefCell<BTreeMap<SymbolId, String>>,
@@ -345,6 +347,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             hoisted_pointers: RefCell::default(),
             closure_supply: RefCell::default(),
             lent_restores: RefCell::default(),
+            converting_adts: RefCell::default(),
             recursive_types: RefCell::default(),
             recursive_to_platform: RefCell::default(),
             recursive_from_platform: RefCell::default(),
