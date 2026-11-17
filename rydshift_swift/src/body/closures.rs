@@ -68,15 +68,15 @@ pub(super) struct Owned<'ir> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// A closure of `ty` with `params` and `body`, which takes `captures` by value. One that owns
-    /// a value with glue is the runtime's `Owning`, whose drop drops each of them it still holds,
-    /// in the order it took them: a move out of one in its body clears the flag that says so.
+    /// A closure of `ty` with `params` and `body`, which takes `captures` by value and borrows
+    /// `lent`. One that owns a value with glue is the runtime's `Owning`, whose drop drops each of
+    /// them it still holds, in the order it took them: a move out of one in its body clears the
+    /// flag that says so.
     pub(crate) fn closure(
         &mut self,
         params: &'ir [Param],
         body: &'ir Expression,
-        captures: &'ir [Capture],
-        lent: &'ir [Capture],
+        (captures, lent): (&'ir [Capture], &'ir [Capture]),
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,

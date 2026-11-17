@@ -234,7 +234,7 @@ impl<'ir> Lowering<'ir, '_> {
                 lent,
                 clone: None,
                 ..
-            } => self.closure(params, body, captures, lent, &expression.ty, span, out),
+            } => self.closure(params, body, (captures, lent), &expression.ty, span, out),
             ExpressionKind::Closure {
                 kind: ClosureKind::Coroutine { .. },
                 ..
