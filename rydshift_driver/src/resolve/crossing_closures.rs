@@ -6,6 +6,7 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
+use rustc_hir::{OpaqueTyOrigin, RpitContext};
 use rustc_middle::ty::TyKind;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::web::workers::{
@@ -53,6 +54,24 @@ impl Resolver<'_> {
             .iter_local_def_id()
             .filter(|def_id| tcx.def_kind(*def_id) == DefKind::OpaqueTy)
         {
+            // What a trait's method returns hides a type only where the trait writes its body.
+            let declared_alone = match tcx.opaque_ty_origin(opaque) {
+                OpaqueTyOrigin::FnReturn {
+                    parent,
+                    in_trait_or_impl,
+                }
+                | OpaqueTyOrigin::AsyncFn {
+                    parent,
+                    in_trait_or_impl,
+                } => {
+                    in_trait_or_impl == Some(RpitContext::Trait)
+                        && !tcx.defaultness(parent).has_value()
+                }
+                OpaqueTyOrigin::TyAlias { .. } => false,
+            };
+            if declared_alone {
+                continue;
+            }
             let hidden = tcx
                 .type_of(opaque)
                 .instantiate_identity()
