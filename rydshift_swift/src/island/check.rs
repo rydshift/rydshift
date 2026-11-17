@@ -64,6 +64,7 @@ mod tests {
             unit: Unit::Library,
             target: native_target().unwrap(),
             threads: false,
+            atomic_width: 64,
             overflow_checks: true,
             debug_assertions: true,
             panics: Panics::Throw,
