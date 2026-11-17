@@ -20,6 +20,7 @@ use super::items::associated_type_id;
 use super::selection::select_impl;
 
 mod consts;
+mod iterator_items;
 mod projected;
 mod std_adt;
 

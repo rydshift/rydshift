@@ -1,10 +1,7 @@
 //! Standard library algebraic data types.
 
-use rustc_middle::ty::{
-    self, AdtDef, GenericArgsRef, IsRigid, ParamEnv, TraitRef, Ty, TyKind, TypingEnv, Unnormalized,
-    Upcast,
-};
-use rustc_span::{Span, sym};
+use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, Ty, TyKind, Unnormalized};
+use rustc_span::Span;
 use rydshift_ir::std_item::iterator_type::{NamedTypes, StdIterator};
 use rydshift_ir::std_item::sync::holds_receiver;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -13,7 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Resolver;
 use super::super::paths::{is_cow, is_erased_runtime_type, is_transparent_wrapper, std_path};
-use super::super::selection::{reveal_opaque, select_impl, std_trait_def};
+use super::super::selection::{reveal_opaque, std_trait_def};
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn std_adt_type(
@@ -298,41 +295,6 @@ impl<'tcx> Resolver<'tcx> {
         Some(Type::Std(kind, arguments))
     }
 
-    /// What an iterator of type `ty` yields. `None` when `ty` is not an iterator. A standard
-    /// adapter a type holds at a parameter it does not bound by `Iterator`, as itertools'
-    /// `Interleave<I, J>` holds `Fuse<I>`, yields what that parameter would as an iterator: no
-    /// value of it is made but of one.
-    pub(in crate::resolve) fn iterator_item(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
-        let tcx = self.tcx;
-        let typing_env = self.typing_env();
-        let iterator = tcx.get_diagnostic_item(sym::Iterator)?;
-        let item = tcx.get_diagnostic_item(sym::IteratorItem)?;
-        let assumed = if select_impl(tcx, typing_env, TraitRef::new(tcx, iterator, [ty])).is_some()
-        {
-            typing_env
-        } else {
-            let TyKind::Adt(_, args) = ty.kind() else {
-                return None;
-            };
-            let clauses = args
-                .types()
-                .chain(std::iter::once(ty))
-                .filter(|argument| matches!(argument.kind(), TyKind::Param(_)))
-                .map(|parameter| {
-                    let clause: ty::Clause<'tcx> =
-                        TraitRef::new(tcx, iterator, [parameter]).upcast(tcx);
-                    clause
-                });
-            let param_env = ParamEnv::new(tcx, typing_env.param_env.caller_bounds().chain(clauses));
-            let assumed = TypingEnv::new(param_env, typing_env.typing_mode());
-            select_impl(tcx, assumed, TraitRef::new(tcx, iterator, [ty]))?;
-            assumed
-        };
-        let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
-        tcx.try_normalize_erasing_regions(assumed, Unnormalized::new_wip(projection))
-            .ok()
-    }
-
     /// The types a back end names a standard iterator `iterator` of type `ty` by beside its
     /// item: what the iterator it adapts gives, then what its closure gives or what it keeps.
     fn named_types(&self, iterator: StdIterator, ty: Ty<'tcx>, span: Span) -> Option<Vec<Type>> {
@@ -341,7 +303,10 @@ impl<'tcx> Resolver<'tcx> {
         };
         // An allocator holds nothing and stands for nothing translated.
         let tcx = self.tcx;
-        let unerased = || args.types().filter(move |argument| !is_erased_runtime_type(tcx, *argument));
+        let unerased = || {
+            args.types()
+                .filter(move |argument| !is_erased_runtime_type(tcx, *argument))
+        };
         let mut types = unerased();
         let mut named = match iterator.named_types() {
             NamedTypes::Item => Vec::new(),

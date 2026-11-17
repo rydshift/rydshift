@@ -53,6 +53,26 @@ fn boxed(value: u8) -> Pin<Box<dyn Future<Output = u8>>> {
     Box::pin(async move { value + 1 })
 }
 
+/// A struct holding an adapter at a type parameter it does not bound: a value of it is made
+/// only of a function the adapter's impl of `Iterator` takes.
+struct Held<F> {
+    filtered: std::iter::Filter<std::vec::IntoIter<u32>, F>,
+}
+
+fn held(threshold: u32) -> Held<impl FnMut(&u32) -> bool> {
+    Held {
+        filtered: vec![5_u32, 10, 15, 20]
+            .into_iter()
+            .filter(move |value| *value > threshold),
+    }
+}
+
+fn held_adapters() {
+    let mut held = held(9);
+    let _ = held.filtered.next();
+    println!("held {:?}", held.filtered.collect::<Vec<_>>());
+}
+
 #[expect(
     clippy::useless_vec,
     reason = "the fixture holds iterators and bounds over a vector"
@@ -62,6 +82,7 @@ fn boxed(value: u8) -> Pin<Box<dyn Future<Output = u8>>> {
     reason = "the fixture holds an iterator of the crate's handed on through `&mut`"
 )]
 pub fn main() {
+    held_adapters();
     let zipped: Vec<(u8, u8)> = Countdown(2).zip(Countdown(2)).rev().collect();
     let chained: Vec<u8> = Countdown(1).chain(Countdown(2)).rev().collect();
     println!("{zipped:?} {chained:?}");

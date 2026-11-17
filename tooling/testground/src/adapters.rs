@@ -322,8 +322,29 @@ fn consumers() {
     println!("{wrapped:?} {errors:?}");
 }
 
+/// A struct holding an adapter at a type parameter it does not bound: a value of it is made
+/// only of a function the adapter's impl of `Iterator` takes.
+struct Held<F> {
+    filtered: std::iter::Filter<std::vec::IntoIter<u32>, F>,
+}
+
+fn held(threshold: u32) -> Held<impl FnMut(&u32) -> bool> {
+    Held {
+        filtered: vec![5_u32, 10, 15, 20]
+            .into_iter()
+            .filter(move |value| *value > threshold),
+    }
+}
+
+fn held_adapters() {
+    let mut held = held(9);
+    let _ = held.filtered.next();
+    println!("held {:?}", held.filtered.collect::<Vec<_>>());
+}
+
 pub fn main() {
     every_adapter();
+    held_adapters();
     reads();
     consumers();
     println!("end");
