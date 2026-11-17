@@ -19,13 +19,13 @@ use crate::resolve::layouts::DemandKind;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The item the body is written in, whose instances a place in it is written for.
-    pub(super) fn instanced_owner(&self) -> DefId {
+    pub(in crate::resolve) fn instanced_owner(&self) -> DefId {
         self.resolver.tcx.typeck_root_def_id(self.owner)
     }
 
     /// The arguments of each instance rustc makes of `owner`, its own arguments of those of each
     /// function it monomorphizes that is written in it, closures among them.
-    pub(super) fn owner_instances(&self, owner: DefId) -> Vec<GenericArgsRef<'tcx>> {
+    pub(in crate::resolve) fn owner_instances(&self, owner: DefId) -> Vec<GenericArgsRef<'tcx>> {
         let tcx = self.resolver.tcx;
         // rustc's monomorphization stops the session at an error already reported, which the
         // build fails of anyway.
@@ -55,7 +55,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// `ty`, written in `owner`, at the instance of it `arguments` make.
-    pub(super) fn at_instance(&self, ty: Ty<'tcx>, arguments: GenericArgsRef<'tcx>) -> Ty<'tcx> {
+    pub(in crate::resolve) fn at_instance(
+        &self,
+        ty: Ty<'tcx>,
+        arguments: GenericArgsRef<'tcx>,
+    ) -> Ty<'tcx> {
         let tcx = self.resolver.tcx;
         let instantiated = EarlyBinder::bind(tcx, ty)
             .instantiate(tcx, arguments)
@@ -69,7 +73,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// What picks an instance of `owner` as the program runs: the layouts of its type
     /// parameters, whose identities the place reads, and its const parameters.
-    pub(super) fn instance_keyed_by(
+    pub(in crate::resolve) fn instance_keyed_by(
         &self,
         owner: DefId,
         span: Span,
@@ -95,7 +99,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The key of the instance `arguments` make.
-    pub(super) fn instance_key(&self, arguments: GenericArgsRef<'tcx>, span: Span) -> InstanceKey {
+    pub(in crate::resolve) fn instance_key(
+        &self,
+        arguments: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> InstanceKey {
         let tcx = self.resolver.tcx;
         InstanceKey {
             types: arguments

@@ -16,7 +16,9 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::web::workers::{
     InstanceKey, WorkerEntry, WorkerFunction, WorkerInstances, WorkerRuns,
 };
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Code;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::references::References;
 use rydshift_ir::references::item_symbols;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -272,12 +274,22 @@ impl<'a> TsCodegen<'_, 'a> {
     /// the identities of the layouts it is handed of its type parameters, and its const
     /// parameters' values.
     fn place_key(&self, instances: &WorkerInstances, span: SpanId) -> JsExpression<'a> {
+        self.instance_place_key(instances.keyed_by, &instances.consts, span)
+    }
+
+    /// `Browser.instanceKey([identities], [consts])` of the instance a place is running in,
+    /// keyed by the layouts `keyed_by` hands and the const parameters `consts`.
+    pub(crate) fn instance_place_key(
+        &self,
+        keyed_by: LayoutSite,
+        consts: &[GenericParamId],
+        span: SpanId,
+    ) -> JsExpression<'a> {
         let identities = self
-            .site_layouts(Some(instances.keyed_by), span)
+            .site_layouts(Some(keyed_by), span)
             .into_iter()
             .map(|layout| self.js.member(layout, &SortLayoutField::Identity.key()));
-        let consts = instances
-            .consts
+        let consts = consts
             .iter()
             .map(|parameter| self.js.ident(&self.const_parameter(parameter)));
         self.js.call(
@@ -287,7 +299,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `Browser.instanceKey([identities], [consts])` of the instance `key` names.
-    fn instance_key(&self, key: &InstanceKey, span: SpanId) -> JsExpression<'a> {
+    pub(crate) fn instance_key(&self, key: &InstanceKey, span: SpanId) -> JsExpression<'a> {
         let identities = key
             .types
             .iter()

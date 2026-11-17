@@ -1,13 +1,17 @@
-//! A closure a worker's message may hold. It is made by a function of the module's of what it
-//! captured, which the module registers under the place's key with the codec of those captures,
-//! so a message carries the key and the captures, and the other side makes the closure again by
-//! the same function. Each closure it makes is marked with the key and what it was handed, as is
-//! each clone of one, which that function makes too.
+//! A closure a worker's message may hold. It is made by a function of what it captured, which
+//! the module registers under the place's key with the codec of those captures, so a message
+//! carries the key and the captures, and the other side makes the closure again by the same
+//! function. Each closure it makes is marked with the key and what it was handed, as is each
+//! clone of one, which that function makes too. One written in generic code is made by a
+//! function of its own where it is written, under the key of the place and of the instance the
+//! code runs as, and the module registers that function once for each instance.
 
 use std::collections::HashMap;
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::expression::ClosureKind;
+use rydshift_ir::generics::GenericParamKind;
+use rydshift_ir::host::web::workers::{ClosureInstance, ClosureInstances};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -19,6 +23,19 @@ use super::super::super::runtime::island_iterators::IslandIterator;
 use super::super::coercions::copies::place_key;
 use super::Closure;
 
+/// Where a closure a worker's message may hold is made, and under what key.
+#[derive(Clone, Copy)]
+pub(crate) enum Crossing<'ir> {
+    /// In code of no type parameters: by a function of the module's, under the place's key.
+    Plain,
+    /// In generic code: by a function of its own, under the key of the place and of the
+    /// instance the code runs as.
+    Instanced(&'ir ClosureInstances),
+    /// The function the module registers for `instance`, written where the enclosing
+    /// function's type parameters are bound to it.
+    Registered(&'ir ClosureInstance),
+}
+
 /// What the module's function that makes a closure hands it: each capture's value by its local,
 /// the function itself, which a clone calls again, and the names of what it shares rather than
 /// owns, which a clone hands on as they are.
@@ -29,22 +46,30 @@ pub(crate) struct ClosureSupply {
     shared: Vec<String>,
 }
 
-impl<'a> TsCodegen<'_, 'a> {
-    /// Whether `closure`, written at `span`, is one a worker's message may hold, made here by its
-    /// module's function: one of code of no type parameters, which that function can be written
-    /// outside of.
-    pub(super) fn crosses(&self, closure: &Closure<'_>, span: SpanId) -> bool {
-        closure.kind == ClosureKind::Function
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// How `closure`, written at `span`, is made where a worker's message may hold it: by a
+    /// function of the module's in code of no type parameters, and by one of its own in
+    /// generic code the driver found the instances of.
+    pub(super) fn crossing(&self, closure: &Closure<'_>, span: SpanId) -> Option<Crossing<'ir>> {
+        let crosses = closure.kind == ClosureKind::Function
             && self.krate.crossing_closures.contains(&span)
             && self
                 .closure_supply
                 .borrow()
                 .as_ref()
-                .is_none_or(|supply| supply.span != span)
-            && self
-                .item
-                .get()
-                .is_some_and(|item| plain_function(self.index, item))
+                .is_none_or(|supply| supply.span != span);
+        if !crosses {
+            return None;
+        }
+        let item = self.item.get()?;
+        if plain_function(self.index, item) {
+            return Some(Crossing::Plain);
+        }
+        self.krate
+            .closure_instances
+            .iter()
+            .find(|instances| instances.span == span)
+            .map(Crossing::Instanced)
     }
 
     /// The value the module's function that makes the closure being made hands what it took
@@ -69,13 +94,16 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `closure` made by its module's function, handed what it captures where it is made: what
     /// it takes by value, as a closure takes it, what it reads of parts of locals, and the whole
     /// locals it borrows.
-    pub(super) fn crossing_closure(
+    pub(crate) fn crossing_closure(
         &self,
         closure: Closure<'_>,
         ty: &Type,
         span: SpanId,
+        crossing: Crossing<'ir>,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        // What the function is handed is written only where the closure is made.
+        let made_here = !matches!(crossing, Crossing::Registered(_));
         let mut values = Vec::new();
         let mut params = HashMap::new();
         let mut signature = Vec::new();
@@ -85,21 +113,25 @@ impl<'a> TsCodegen<'_, 'a> {
             let ty = capture.value.ty.clone();
             let outer = self.local_name(capture.local);
             let has_glue = self.needs_drop(&ty);
-            values.push(match outer.as_deref().filter(|_| has_glue) {
-                Some(outer) => {
-                    let moved = js.ident(outer);
-                    self.clear_drop_flag(capture.local, span);
-                    moved
-                }
-                None => self.compile_expr(&capture.value),
-            });
+            if made_here {
+                values.push(match outer.as_deref().filter(|_| has_glue) {
+                    Some(outer) => {
+                        let moved = js.ident(outer);
+                        self.clear_drop_flag(capture.local, span);
+                        moved
+                    }
+                    None => self.compile_expr(&capture.value),
+                });
+            }
             let param = self.temp(&self.capture_hint(capture.local, "captured"));
             params.insert(capture.local, param.clone());
             signature.push(param);
             types.push(ty);
         }
         for capture in closure.lent {
-            values.push(self.compile_expr(&capture.value));
+            if made_here {
+                values.push(self.compile_expr(&capture.value));
+            }
             let param = self.temp(&self.capture_hint(capture.local, "lent"));
             params.insert(capture.local, param.clone());
             shared.push(param.clone());
@@ -120,8 +152,11 @@ impl<'a> TsCodegen<'_, 'a> {
             signature.push(name);
             types.push(declared.ty.clone());
         }
-        // Module-level, named by the place, as no name of the program's can be.
-        let factory = format!("closureOf${}_{}", span.krate.0, span.index);
+        let factory = match crossing {
+            // Module-level, named by the place, as no name of the program's can be.
+            Crossing::Plain => format!("closureOf${}_{}", span.krate.0, span.index),
+            Crossing::Instanced(_) | Crossing::Registered(_) => self.temp("closureOf"),
+        };
         let previous = self.closure_supply.replace(Some(ClosureSupply {
             span,
             params,
@@ -136,12 +171,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(made) = made else {
             return js.undefined();
         };
-        let key = place_key(span);
         let mut body = statements;
         body.push(js.ret(Some(js.call(
             self.island_iterator(IslandIterator::ClosureMade),
             [
-                js.string(&key),
+                self.closure_key(crossing, span),
                 js.array(signature.iter().map(|name| js.ident(name))),
                 made,
             ],
@@ -155,24 +189,90 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             })
             .collect();
-        let captured = Type::Tuple(types);
-        let mut registrations = self.object_registrations.borrow_mut();
-        registrations.push(js.let_decl(
+        let factory_made = js.let_decl(
             &factory,
             None,
             Some(js.arrow(factory_params, Some(self.compile_type(ty)), body)),
             true,
-        ));
-        registrations.push(js.expr_stmt(js.call(
-            self.island_iterator(IslandIterator::RegisterClosure),
-            [
-                js.string(&key),
-                self.message_wire(&captured, &[], span),
-                js.ident(&factory),
-            ],
-        )));
-        drop(registrations);
-        js.call(js.ident(&factory), values)
+        );
+        let registered = |captured: &Type| {
+            js.call(
+                self.island_iterator(IslandIterator::RegisterClosure),
+                [
+                    self.closure_key(crossing, span),
+                    self.message_wire(captured, &[], span),
+                    js.ident(&factory),
+                ],
+            )
+        };
+        match crossing {
+            Crossing::Plain => {
+                let registration = js.expr_stmt(registered(&Type::Tuple(types)));
+                let mut registrations = self.object_registrations.borrow_mut();
+                registrations.push(factory_made);
+                registrations.push(registration);
+                drop(registrations);
+                js.call(js.ident(&factory), values)
+            }
+            Crossing::Instanced(_) => {
+                self.push(factory_made);
+                js.call(js.ident(&factory), values)
+            }
+            // What it captures crosses as its types at the instance.
+            Crossing::Registered(instance) => {
+                self.push(factory_made);
+                let captured = Type::Tuple(
+                    types
+                        .iter()
+                        .map(|ty| self.at_instance(ty, instance))
+                        .collect(),
+                );
+                registered(&captured)
+            }
+        }
+    }
+
+    /// The key the closure written at `span` is registered and marked under.
+    fn closure_key(&self, crossing: Crossing<'ir>, span: SpanId) -> JsExpression<'a> {
+        let js = &self.js;
+        let place = place_key(span);
+        match crossing {
+            Crossing::Plain => js.string(&place),
+            Crossing::Instanced(instances) => js.binary(
+                js.string(&format!("{place}:")),
+                BinaryOperator::Addition,
+                self.instance_place_key(instances.keyed_by, &instances.consts, span),
+            ),
+            Crossing::Registered(instance) => js.binary(
+                js.string(&format!("{place}:")),
+                BinaryOperator::Addition,
+                self.instance_key(&instance.key, span),
+            ),
+        }
+    }
+
+    /// `ty`, written in the function `instance` calls, at that instance.
+    fn at_instance(&self, ty: &Type, instance: &ClosureInstance) -> Type {
+        let rydshift_ir::call::CallItem::Function(symbol) = instance.enclosing.item else {
+            return ty.clone();
+        };
+        let Some(declaration) = self.index.function(symbol) else {
+            return ty.clone();
+        };
+        let parameters: Vec<_> = declaration
+            .parent_generics
+            .into_iter()
+            .flat_map(|generics| &generics.params)
+            .chain(&declaration.function.generics.params)
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .collect();
+        ty.with_parameters(&|parameter| {
+            parameters
+                .iter()
+                .position(|param| param.id == *parameter)
+                .and_then(|position| instance.enclosing.type_arguments.get(position))
+                .cloned()
+        })
     }
 
     /// The name a binding of what `local` holds starts from.

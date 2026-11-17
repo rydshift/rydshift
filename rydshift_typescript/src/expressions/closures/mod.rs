@@ -3,7 +3,7 @@
 mod crossing;
 mod trait_functions;
 
-pub(crate) use crossing::ClosureSupply;
+pub(crate) use crossing::{ClosureSupply, Crossing};
 pub(crate) use trait_functions::TraitFunctionValue;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
@@ -37,8 +37,8 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if self.crosses(&closure, span) {
-            return self.crossing_closure(closure, ty, span);
+        if let Some(crossing) = self.crossing(&closure, span) {
+            return self.crossing_closure(closure, ty, span, crossing);
         }
         let js = &self.js;
         let Closure {

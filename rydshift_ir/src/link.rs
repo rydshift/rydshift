@@ -297,6 +297,9 @@ pub struct Library {
     pub composed_identities: Vec<IdentityEntry>,
     /// The closures of its own a worker's message may hold, by where each is written.
     pub crossing_closures: Vec<SpanId>,
+    /// Those of them written in generic functions, with the instances each is registered for.
+    #[serde(default)]
+    pub closure_instances: Vec<crate::host::web::workers::ClosureInstances>,
 }
 
 impl Library {
@@ -311,6 +314,7 @@ impl Library {
                 spans: self.spans,
                 layouts: self.layouts,
                 crossing_closures: self.crossing_closures,
+                closure_instances: self.closure_instances,
             },
             symbols: self.symbols,
             keys: self.keys,
@@ -365,6 +369,7 @@ pub struct LibraryRef<'ir> {
     pub identity_templates: &'ir [PortableTemplate],
     pub composed_identities: &'ir [IdentityEntry],
     pub crossing_closures: &'ir [SpanId],
+    pub closure_instances: &'ir [crate::host::web::workers::ClosureInstances],
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share

@@ -31,6 +31,27 @@ pub struct WorkerInstance {
     pub runs: WorkerRuns,
 }
 
+/// A closure written in a generic function that a worker's message may hold: its module registers
+/// what makes it once for each instance rustc makes of the function, under the key of where it is
+/// written and of the instance, which the place reads as the program runs.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ClosureInstances {
+    pub span: crate::symbol::SpanId,
+    /// The layouts of the enclosing function's type parameters, whose identities key an instance.
+    pub keyed_by: crate::layout::LayoutSite,
+    /// The enclosing function's const parameters, whose values key an instance after its types.
+    pub consts: Vec<crate::generics::GenericParamId>,
+    pub instances: Vec<ClosureInstance>,
+}
+
+/// An instance of the function a closure is written in: its key, and what a call of the
+/// function at it hands the function, which the closure's code reads.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ClosureInstance {
+    pub key: InstanceKey,
+    pub enclosing: crate::call::Call,
+}
+
 /// The identities of an instance's type arguments, then its const arguments, which the program
 /// keys by their values as the place keys by its own const parameters'.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

@@ -17,7 +17,7 @@ mod try_fold;
 
 use std::collections::HashMap;
 
-use oxc_ast::ast::Statement;
+use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::Body;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::Expression;
@@ -41,9 +41,11 @@ use crate::decisions::Decided;
 
 /// What a generated function returns: its own body, or an expression written in it.
 #[derive(Clone, Copy)]
-enum FunctionBody<'e> {
+enum FunctionBody<'e, 'a> {
     Whole,
     Returning(&'e Expression),
+    /// What the callback writes, in the function's scope.
+    Made(&'e dyn Fn() -> JsExpression<'a>),
 }
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -267,12 +269,25 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         })
     }
 
+    /// `function`'s parameters and generics bound as its declaration binds them, returning what
+    /// `made` writes in that scope.
+    pub(crate) fn function_made(
+        &self,
+        function: &'ir Function,
+        parent: Option<&Generics>,
+        made: &dyn Fn() -> JsExpression<'a>,
+    ) -> JsFunction<'a> {
+        self.within_item(function.symbol, || {
+            self.function_code(function, parent, true, FunctionBody::Made(made))
+        })
+    }
+
     fn function_code(
         &self,
         function: &'ir Function,
         parent: Option<&Generics>,
         located_callables: bool,
-        returned: FunctionBody<'_>,
+        returned: FunctionBody<'_, 'a>,
     ) -> JsFunction<'a> {
         self.start_function_names();
         self.located_callable_parameters.set(located_callables);
@@ -401,6 +416,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let body = self.bind_parameters(parameters, || match returned {
             FunctionBody::Whole => self.expression_into(&function_body.value, &Dest::Return),
             FunctionBody::Returning(value) => self.expression_into(value, &Dest::Return),
+            FunctionBody::Made(made) => {
+                let value = made();
+                self.push(self.js.ret(Some(value)));
+            }
         });
         JsFunction {
             type_params: parent
