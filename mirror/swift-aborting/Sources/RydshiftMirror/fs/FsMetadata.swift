@@ -3,6 +3,7 @@
     import Darwin
 #elseif canImport(Glibc)
     import Glibc
+    import RydshiftSystem
 #endif
 
 /// The creation time `stat` gave of a file, or why there is none.
@@ -132,26 +133,24 @@ extension FsMetadata {
                 changed: timespecOf(buffer.st_ctimespec),
                 birth: .known(timespecOf(buffer.st_birthtimespec))))
         #else
-            var buffer = statx()
-            let mask = UInt32(STATX_BASIC_STATS) | UInt32(STATX_BTIME)
+            var buffer = RydshiftStatx()
             let result: Int32
             switch reached {
             case .path(let bytes, let follow):
                 if bytes.contains(0) { return .err(Env.interiorNul()) }
-                let flags = follow ? Int32(0) : AT_SYMLINK_NOFOLLOW
                 result = Env.withCString(bytes) { (path: UnsafePointer<CChar>) -> Int32 in
-                    statx(AT_FDCWD, path, flags | AT_STATX_SYNC_AS_STAT, mask, &buffer)
+                    rydshift_statx_path(path, follow ? 1 : 0, &buffer)
                 }
             case .descriptor(let fd):
-                result = statx(fd, "", AT_EMPTY_PATH | AT_STATX_SYNC_AS_STAT, mask, &buffer)
+                result = rydshift_statx_descriptor(fd, &buffer)
             case .entry(let directory, let name):
                 result = Env.withCString(name) { (path: UnsafePointer<CChar>) -> Int32 in
-                    statx(directory, path, AT_SYMLINK_NOFOLLOW | AT_STATX_SYNC_AS_STAT, mask, &buffer)
+                    rydshift_statx_entry(directory, path, &buffer)
                 }
             }
             if result != 0 { return .err(IoError(code: errno)) }
             let birth: FsBirth =
-                buffer.stx_mask & UInt32(STATX_BTIME) != 0
+                buffer.has_birth != 0
                 ? .known(Timespec(seconds: buffer.stx_btime.tv_sec, nanos: buffer.stx_btime.tv_nsec))
                 : .unavailable("creation time is not available for the filesystem")
             return .ok(FsMetadata(

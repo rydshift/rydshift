@@ -27,13 +27,22 @@ final class Monitor: @unchecked Sendable {
         pthread_mutexattr_init(&attributes)
         switch kind {
         case .plain: break
-        case .reentrant: pthread_mutexattr_settype(&attributes, PTHREAD_MUTEX_RECURSIVE)
+        case .reentrant: pthread_mutexattr_settype(&attributes, Int32(PTHREAD_MUTEX_RECURSIVE))
         }
         pthread_mutex_init(mutex, &attributes)
         pthread_mutexattr_destroy(&attributes)
         condition = UnsafeMutablePointer<pthread_cond_t>.allocate(capacity: 1)
         condition.initialize(to: pthread_cond_t())
-        pthread_cond_init(condition, nil)
+        #if canImport(Darwin)
+            pthread_cond_init(condition, nil)
+        #else
+            // A timed wait counts on the clock no one sets, as Rust's does.
+            var conditionAttributes = pthread_condattr_t()
+            pthread_condattr_init(&conditionAttributes)
+            pthread_condattr_setclock(&conditionAttributes, CLOCK_MONOTONIC)
+            pthread_cond_init(condition, &conditionAttributes)
+            pthread_condattr_destroy(&conditionAttributes)
+        #endif
     }
 
     deinit {
@@ -66,8 +75,27 @@ final class Monitor: @unchecked Sendable {
 
     /// `wait`, for no longer than `seconds` and `nanoseconds`: false where the time ran out.
     func wait(seconds: Swift.Int, nanoseconds: Swift.Int) -> Swift.Bool {
-        var relative = timespec(tv_sec: seconds, tv_nsec: nanoseconds)
-        return pthread_cond_timedwait_relative_np(condition, mutex, &relative) != ETIMEDOUT
+        #if canImport(Darwin)
+            var relative = timespec(tv_sec: seconds, tv_nsec: nanoseconds)
+            return pthread_cond_timedwait_relative_np(condition, mutex, &relative) != ETIMEDOUT
+        #else
+            // Linux waits until a time on the condition's clock: now, and the wait, saturated.
+            var now = timespec()
+            clock_gettime(CLOCK_MONOTONIC, &now)
+            var nanos = now.tv_nsec + nanoseconds
+            var carried = 0
+            if nanos >= 1_000_000_000 {
+                nanos -= 1_000_000_000
+                carried = 1
+            }
+            let (summed, overflowed) = now.tv_sec.addingReportingOverflow(seconds)
+            let (deadlineSeconds, carriedOver) = summed.addingReportingOverflow(carried)
+            var deadline =
+                overflowed || carriedOver
+                ? timespec(tv_sec: Swift.Int.max, tv_nsec: 999_999_999)
+                : timespec(tv_sec: deadlineSeconds, tv_nsec: nanos)
+            return pthread_cond_timedwait(condition, mutex, &deadline) != ETIMEDOUT
+        #endif
     }
 
     func notifyAll() {

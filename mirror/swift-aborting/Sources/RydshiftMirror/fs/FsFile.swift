@@ -3,6 +3,7 @@
     import Darwin
 #elseif canImport(Glibc)
     import Glibc
+    import RydshiftSystem
 #endif
 
 /// `fs::File`: an open descriptor, closed as it drops.
@@ -301,7 +302,11 @@ public struct FsFileTimes {
         var converted: [timespec] = []
         for time in [accessed, modified] {
             guard let time else {
-                converted.append(timespec(tv_sec: 0, tv_nsec: Swift.Int(UTIME_OMIT)))
+                #if canImport(Darwin)
+                    converted.append(timespec(tv_sec: 0, tv_nsec: Swift.Int(UTIME_OMIT)))
+                #else
+                    converted.append(timespec(tv_sec: 0, tv_nsec: rydshift_utime_omit()))
+                #endif
                 continue
             }
             guard let seconds = Swift.Int(exactly: time.time.seconds) else {

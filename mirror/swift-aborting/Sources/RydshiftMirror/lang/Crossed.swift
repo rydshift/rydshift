@@ -130,3 +130,16 @@ extension TreeNode {
         return crossed
     }
 }
+
+extension Cow {
+    /// The `Cow` as generic code holds it: what it borrows, or what it owns, as that side holds
+    /// the one it holds.
+    public func crossed<OtherB, OtherO, Failure: Swift.Error>(
+        _ borrowed: (B) throws(Failure) -> OtherB, _ owned: (O) throws(Failure) -> OtherO
+    ) throws(Failure) -> Cow<OtherB, OtherO> {
+        switch self {
+        case .Borrowed(let held): return .Borrowed(try borrowed(held))
+        case .Owned(let held): return .Owned(try owned(held))
+        }
+    }
+}
