@@ -1,6 +1,8 @@
 // The runtime's sorts, selection and binary heap against Rust's own: every case the native
 // oracle (`src/bin/sort_oracle/`) ran is run again here, and each must compare the same elements
 // in the same order, end the same way, and leave every element where Rust left it.
+// The standard library's panic locations are set, as a program's root module sets them.
+import "../typescript/test/setup.ts";
 import { BinaryHeap, Vec } from "../typescript/src/index.ts";
 import { RustPanic } from "../typescript/src/lang/panic.ts";
 import type { BinaryHeap as Heap } from "../typescript/src/collections/binary-heap/binary-heap.ts";

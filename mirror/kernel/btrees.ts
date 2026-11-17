@@ -3,6 +3,8 @@
 // the same keys in the same order, drop the same values in the same order, end the same way and
 // hold the same keys. Which keys a search compares follows the shape of the tree, so a tree that
 // compares as Rust's does has Rust's shape.
+// The standard library's panic locations are set, as a program's root module sets them.
+import "../typescript/test/setup.ts";
 import { BTreeMap, BTreeSet } from "../typescript/src/index.ts";
 import type { BTreeMap as Map } from "../typescript/src/collections/btree-map/btree-map.ts";
 import type { BTreeSet as Set } from "../typescript/src/collections/btree-set/btree-set.ts";

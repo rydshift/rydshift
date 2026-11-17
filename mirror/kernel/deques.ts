@@ -2,11 +2,13 @@
 // (`src/bin/deque_oracle.rs`) ran is run again here on a deque of placeholders laid out as the
 // case's elements, and after each step it must have Rust's capacity and wrap where Rust's ring
 // does: its two slices as long as Rust's.
+// The standard library's panic locations are set, as a program's root module sets them.
+import "../typescript/test/setup.ts";
 import { filter } from "../typescript/src/iter/adapters.ts";
 import { ArrayIter } from "../typescript/src/iter/iter.ts";
 import { numericRange } from "../typescript/src/ops/range.ts";
 import type { SortLayout } from "../typescript/src/slice/sort/layout.ts";
-import { made } from "../typescript/src/vec/capacity.ts";
+import { exactCount, made } from "../typescript/src/vec/capacity.ts";
 import { length } from "../typescript/src/vec/indexing.ts";
 import { drain } from "../typescript/src/collections/vec-deque/drain.ts";
 import {
@@ -29,7 +31,8 @@ function trusted(count: number): ArrayIter<number> {
 
 function shape(deque: VecDeque<number>): string {
 	const [front, back] = asSlices(deque);
-	return `${capacityVecDeque(deque)}/${length(front)}/${length(back)}`;
+	// A capacity is a `usize`, which the runtime holds as a number with `2 ** 64` for `usize::MAX`.
+	return `${exactCount(capacityVecDeque(deque))}/${length(front)}/${length(back)}`;
 }
 
 function number(text: string | undefined): number {
