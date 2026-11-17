@@ -185,7 +185,7 @@ pub(super) enum Compilation {
 }
 
 /// `swiftc`, optimizing as `compilation` says, against the runtime built in `runtime`, for this
-/// Mac at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
+/// machine: on a Mac, at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
 /// which the check tells the warnings it allows from the rest by.
 pub(super) fn swiftc(runtime: &Path, deployment: &str, compilation: Compilation) -> Command {
     let mut command = Command::new("swiftc");
@@ -204,15 +204,19 @@ pub(super) fn swiftc(runtime: &Path, deployment: &str, compilation: Compilation)
             command.arg("-continue-building-after-errors");
         }
     }
-    command
-        .args(["-swift-version", "6"])
-        .args([
+    command.args(["-swift-version", "6"]);
+    // A Mac builds for the oldest macOS the program runs on; any other host for itself, which
+    // has no versions to deploy to.
+    if cfg!(target_vendor = "apple") {
+        command.args([
             "-target",
             &format!(
                 "{}-apple-macos{deployment}",
                 super::platform::architecture()
             ),
-        ])
+        ]);
+    }
+    command
         .args(["-Xfrontend", "-debug-diagnostic-names"])
         .arg("-I")
         .arg(runtime)
