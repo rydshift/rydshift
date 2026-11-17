@@ -54,7 +54,7 @@ mod tests {
     use rydshift_ir::translation::Panics;
 
     use super::check;
-    use crate::capabilities::native_target;
+    use crate::capabilities::apple_target;
 
     const TRIPLE: &str = "aarch64-apple-darwin";
 
@@ -62,7 +62,7 @@ mod tests {
         Manifest {
             crate_name: "codec".to_owned(),
             unit: Unit::Library,
-            target: native_target().unwrap(),
+            target: apple_target(TRIPLE),
             threads: false,
             atomic_width: 64,
             overflow_checks: true,

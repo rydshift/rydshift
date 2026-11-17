@@ -69,18 +69,23 @@ pub(crate) fn native_target() -> Result<IslandTarget, String> {
             ));
         }
     };
+    Ok(apple_target(triple))
+}
+
+/// The island of the Mac `triple` names, a static library the Swift program links.
+pub(crate) fn apple_target(triple: &str) -> IslandTarget {
     let archive = IslandArtifact {
         crate_type: Some(CrateType::Staticlib),
         flags: Vec::new(),
         prefix: "lib".to_owned(),
         suffix: ".a".to_owned(),
     };
-    Ok(IslandTarget {
+    IslandTarget {
         triple: triple.to_owned(),
         pointer_width: 64,
         widens: None,
         build_std: false,
         library: archive.clone(),
         binary: archive,
-    })
+    }
 }
