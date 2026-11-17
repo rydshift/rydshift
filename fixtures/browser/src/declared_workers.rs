@@ -1,6 +1,7 @@
 //! A worker declared by the program's own bindings, whose messages need not outlive the program:
 //! an iterator's own `fold` sends what it folds into, which a call of the program's hands the
-//! codec of and one of the standard library's own, `count`'s, holds as a handle.
+//! codec of and one of the standard library's own, `count`'s, holds as a handle; and an impl's
+//! method sends a type of its impl's parameter and its own both, whose codec it looks up.
 
 /// The platform's types the iterator spawns its worker through, declared as a binding is.
 pub mod platform {
@@ -106,4 +107,36 @@ pub fn folds_through(scope: &Global) -> usize {
         .fold(0_u32, |total, item| total.saturating_add(u32::from(item)));
     let counted = Counted { scope, left: 4 }.count();
     usize::try_from(summed).unwrap_or(0).saturating_add(counted)
+}
+
+/// A family of types, one for each type it is applied to.
+pub trait Family {
+    type Member<Item: 'static>: 'static;
+}
+
+/// The family of boxes.
+pub struct Boxes;
+
+impl Family for Boxes {
+    type Member<Item: 'static> = Box<Item>;
+}
+
+/// What spawns a worker for a type its method chooses.
+pub trait Sends {
+    fn send<Own: 'static>(&self, scope: &Global);
+}
+
+/// What holds a family, whose member of the method's own type its worker is sent: a type of the
+/// impl's parameter and the method's own both, which the program's table holds the codec of.
+pub struct Holder<Held>(pub std::marker::PhantomData<Held>);
+
+impl<Held: Family> Sends for Holder<Held> {
+    fn send<Own: 'static>(&self, scope: &Global) {
+        let _ = Worker::spawn(scope, held::<Held::Member<Own>>);
+    }
+}
+
+/// Spawns a worker for the family of boxes' member of bytes.
+pub fn families_through(scope: &Global) {
+    Holder::<Boxes>(std::marker::PhantomData).send::<u8>(scope);
 }
