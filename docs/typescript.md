@@ -308,8 +308,11 @@ at any instance, and each crate that links it registers those of the instances i
 which every build of the crate gives it. A value of the program's that implements a function
 trait, handed to generic code that takes it as a function or given back by it, is turned in
 place wherever it is held: a field, a shared slot (`Rc`, `Arc`, a cell, a lock, a once or lazy
-cell), each collection, a map's entry, an iterator's items, an enum's variant and a `Result`'s
-parts (`expressions/program_callables/`, `lang/closure.ts`), and generic code calls it through a
+cell), each collection, a map's entry, an iterator's items, an enum's variant, a `Result`'s
+parts, a range's ends, and the reader of an io `Cursor`, `Take`, `Chain` or `BufReader`, each of
+which reaches it through the bound the call hands (`expressions/program_callables/`,
+`lang/closure.ts`). A `BufWriter`, a `LineWriter` and an io `Bytes` keep what they write or read
+through as they are made, which no turn reaches, and are refused. Generic code calls it through a
 record that also answers the value's other traits (`Closure.heldRecord`). What a standard trait's
 method of the program's impl takes as its own type parameters crosses by the codecs a call of the
 program's names, `fold`'s and `try_fold`'s; any other call, the runtime's own among them, names

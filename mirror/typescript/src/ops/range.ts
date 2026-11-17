@@ -166,6 +166,11 @@ export class RangeInclusiveImpl<T> extends Iter<T>
   get end(): T {
     return this.currentEnd;
   }
+  /** Turns each end into what `mapping` makes of it, in place. */
+  turnEnds(mapping: (value: T) => unknown): void {
+    Reflect.set(this, "currentStart", mapping(this.currentStart));
+    Reflect.set(this, "currentEnd", mapping(this.currentEnd));
+  }
   // As Rust's: each end steps past what it gives, and the range is exhausted only where that
   // passed the type's end, so that `1..=3` taken whole is `4..=3`.
   next(): Option<T> {

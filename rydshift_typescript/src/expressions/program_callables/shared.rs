@@ -1,6 +1,6 @@
 //! A value of the program's that implements a function trait inside an allocation others may
-//! point to, a cell, a lock, or a collection: what holds it is turned in place, as every pointer
-//! to it reads what it holds, and one handed to generic code is turned back as the call ends. A
+//! point to, a cell, a lock, a range, an io adapter that reaches it by its bound, or a collection:
+//! what holds it is turned in place, as every pointer to it reads what it holds, and one handed to generic code is turned back as the call ends. A
 //! collection that hashes or orders what it holds reads each through the function made of it.
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -38,7 +38,7 @@ const fn turn(position: usize, method: ClosureMethod, remade: bool) -> Turn {
 }
 
 /// The containers turned in place, and how each of their type arguments is.
-const IN_PLACE: [(StdType, &[Turn]); 31] = [
+const IN_PLACE: [(StdType, &[Turn]); 40] = [
     (StdType::Rc, &[turn(0, ClosureMethod::MapShared, false)]),
     (StdType::Weak, &[turn(0, ClosureMethod::MapWeak, false)]),
     (StdType::Cell, &[turn(0, ClosureMethod::MapHeld, false)]),
@@ -48,6 +48,39 @@ const IN_PLACE: [(StdType, &[Turn]); 31] = [
     (StdType::LazyCell, &[turn(0, ClosureMethod::MapLazy, false)]),
     (StdType::LazyLock, &[turn(0, ClosureMethod::MapLazy, false)]),
     (StdType::Reverse, &[turn(0, ClosureMethod::MapFirst, false)]),
+    (
+        StdType::Range,
+        &[turn(0, ClosureMethod::MapRangeEnds, false)],
+    ),
+    (
+        StdType::RangeInclusive,
+        &[turn(0, ClosureMethod::MapRangeEnds, false)],
+    ),
+    (
+        StdType::RangeFrom,
+        &[turn(0, ClosureMethod::MapRangeEnds, false)],
+    ),
+    (
+        StdType::RangeTo,
+        &[turn(0, ClosureMethod::MapRangeEnds, false)],
+    ),
+    (
+        StdType::RangeToInclusive,
+        &[turn(0, ClosureMethod::MapRangeEnds, false)],
+    ),
+    (StdType::Cursor, &[turn(0, ClosureMethod::MapInner, false)]),
+    (StdType::IoTake, &[turn(0, ClosureMethod::MapInner, false)]),
+    (
+        StdType::BufReader,
+        &[turn(0, ClosureMethod::MapInner, false)],
+    ),
+    (
+        StdType::IoChain,
+        &[
+            turn(0, ClosureMethod::MapChainFirst, false),
+            turn(1, ClosureMethod::MapChainSecond, false),
+        ],
+    ),
     (
         StdType::AssertUnwindSafe,
         &[turn(0, ClosureMethod::MapFirst, false)],

@@ -6,6 +6,8 @@ import { isRef, ref } from "./ref.ts";
 import type { LazyCell, OnceCell } from "../cell/once.ts";
 import { bufferOf, made as madeIn } from "../vec/capacity.ts";
 import { checked, length, set, type Slice } from "../vec/indexing.ts";
+import type { Range, RangeFrom, RangeInclusive, RangeTo, RangeToInclusive } from "../ops/index.ts";
+import { RangeFromImpl, RangeImpl, RangeInclusiveImpl, RangeToImpl, RangeToInclusiveImpl } from "../ops/range.ts";
 
 /** What each closure that owns captured values drops when it is dropped. */
 const owned = new WeakMap<object, () => void>();
@@ -221,6 +223,46 @@ export function mapHeld<T>(holder: { value: T }, mapping: (value: T) => unknown)
 /** Turns the value `Reverse`, `AssertUnwindSafe` or a `Cow` holds as its `0`, in place. */
 export function mapFirst<T>(holder: { 0: T }, mapping: (value: T) => unknown): undefined {
   Reflect.set(holder, 0, mapping(holder[0]));
+}
+
+/**
+ * Turns each end a range holds in place: both of a `Range` and a `RangeInclusive`, the start of a
+ * `RangeFrom`, and the end of a `RangeTo` and a `RangeToInclusive`.
+ */
+export function mapRangeEnds<T>(
+  range: Range<T> | RangeInclusive<T> | RangeFrom<T> | RangeTo<T> | RangeToInclusive<T>,
+  mapping: (value: T) => unknown,
+): undefined {
+  if (range instanceof RangeInclusiveImpl) {
+    range.turnEnds(mapping);
+  } else if (range instanceof RangeFromImpl) {
+    Reflect.set(range, "start", mapping(range.start));
+  } else if (range instanceof RangeToImpl || range instanceof RangeToInclusiveImpl) {
+    Reflect.set(range, "end", mapping(range.end));
+  } else if (range instanceof RangeImpl) {
+    Reflect.set(range, "start", mapping(range.start));
+    Reflect.set(range, "end", mapping(range.end));
+  } else {
+    throw new TypeError("a range of no kind the runtime makes");
+  }
+}
+
+/**
+ * Turns what an io `Cursor`, `Take` or `BufReader` holds, in place: each reaches it by the bound
+ * the call hands, which reads it as any value handed alone.
+ */
+export function mapInner<T>(holder: { inner: T }, mapping: (value: T) => unknown): undefined {
+  Reflect.set(holder, "inner", mapping(holder.inner));
+}
+
+/** Turns the reader an io `Chain` reads first, in place. */
+export function mapChainFirst<T>(chain: { first: T }, mapping: (value: T) => unknown): undefined {
+  Reflect.set(chain, "first", mapping(chain.first));
+}
+
+/** Turns the reader an io `Chain` reads second, in place. */
+export function mapChainSecond<T>(chain: { second: T }, mapping: (value: T) => unknown): undefined {
+  Reflect.set(chain, "second", mapping(chain.second));
 }
 
 /** Turns the value a once cell holds, where it holds one, in place. */

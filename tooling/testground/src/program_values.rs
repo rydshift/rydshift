@@ -1,7 +1,7 @@
 //! Covers: fixtures::program_callables.
 //! A type of the program's that implements the function traits: called as itself, which runs the
-//! impl's method, and handed to generic code that calls it as a function, inside what holds it
-//! or lent, and dropped by that code as itself.
+//! impl's method, and handed to generic code that calls it as a function, inside what holds it,
+//! a range or an io adapter among them, or lent, and dropped by that code as itself.
 
 use std::cell::RefCell;
 use std::cmp::Reverse;
@@ -514,6 +514,120 @@ impl Fn<(u32,)> for Loud {
     }
 }
 
+/// What adds its step, and reads as an empty reader, which `Read`'s adapters hold.
+pub struct Spring {
+    pub step: u32,
+}
+
+impl std::io::Read for Spring {
+    fn read(&mut self, _buffer: &mut [u8]) -> std::io::Result<usize> {
+        Ok(0)
+    }
+}
+
+impl FnOnce<(u32,)> for Spring {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.step)
+    }
+}
+
+impl FnMut<(u32,)> for Spring {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.step)
+    }
+}
+
+impl Fn<(u32,)> for Spring {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.step)
+    }
+}
+
+fn ranged<F: Fn(u32) -> u32>(start: F, end: F) -> std::ops::Range<F> {
+    start..end
+}
+
+fn applied_range<F: Fn(u32) -> u32>(steps: std::ops::Range<F>) -> u32 {
+    (steps.end)((steps.start)(1))
+}
+
+fn applied_ends<F: Fn(u32) -> u32>(steps: &std::ops::RangeInclusive<F>) -> u32 {
+    (steps.end())((steps.start())(1))
+}
+
+fn applied_open<F: Fn(u32) -> u32>(
+    from: std::ops::RangeFrom<F>,
+    to: std::ops::RangeTo<F>,
+    through: std::ops::RangeToInclusive<F>,
+) -> u32 {
+    (through.end)((to.end)((from.start)(1)))
+}
+
+fn cursor_given_back<F: Fn(u32) -> u32>(step: F) -> std::io::Cursor<F> {
+    let mut cursor = std::io::Cursor::new(step);
+    cursor.set_position(2);
+    cursor
+}
+
+fn applied_cursor<F: Fn(u32) -> u32>(cursor: &std::io::Cursor<F>) -> u32 {
+    (cursor.get_ref())(u32::try_from(cursor.position()).unwrap_or(u32::MAX))
+}
+
+fn applied_readers<F: Fn(u32) -> u32>(
+    taken: std::io::Take<F>,
+    chained: &std::io::Chain<F, F>,
+    buffered: &std::io::BufReader<F>,
+) -> u32 {
+    let (first, second) = chained.get_ref();
+    let limit = u32::try_from(taken.limit()).unwrap_or(u32::MAX);
+    (buffered.get_ref())(second(first((taken.get_ref())(limit))))
+}
+
+/// Inside a range, each end turned, and inside an io adapter that reaches what it holds by its
+/// bound: a cursor, a `Take`, a `Chain` and a `BufReader`.
+pub fn held_in_ranges_and_readers() {
+    use std::io::Read;
+    let steps = ranged(Adder { step: 1, calls: 0 }, Adder { step: 2, calls: 0 });
+    println!("given back range {} {}", (steps.start)(10), steps.end.step);
+    println!(
+        "range {}",
+        applied_range(Adder { step: 3, calls: 0 }..Adder { step: 4, calls: 0 })
+    );
+    let inclusive = Adder { step: 5, calls: 0 }..=Adder { step: 6, calls: 0 };
+    println!(
+        "inclusive {} {}",
+        applied_ends(&inclusive),
+        inclusive.end().step
+    );
+    println!(
+        "open {}",
+        applied_open(
+            Adder { step: 7, calls: 0 }..,
+            ..Adder { step: 8, calls: 0 },
+            ..=Adder { step: 9, calls: 0 }
+        )
+    );
+    let cursor = cursor_given_back(Adder { step: 10, calls: 0 });
+    println!(
+        "cursor {} {}",
+        applied_cursor(&cursor),
+        cursor.get_ref().step
+    );
+    let chained = Spring { step: 1 }.chain(Spring { step: 2 });
+    let buffered = std::io::BufReader::new(Spring { step: 3 });
+    println!(
+        "readers {}",
+        applied_readers(Spring { step: 4 }.take(5), &chained, &buffered)
+    );
+    println!(
+        "still readers {} {}",
+        chained.get_ref().0.step,
+        buffered.get_ref().step
+    );
+}
+
 /// Each dropped by generic code as itself, once: after a call by `FnOnce` took it, and as the
 /// callee lets go of one it called by `Fn`.
 pub fn dropped_by_generic_code() {
@@ -532,5 +646,6 @@ pub fn main() {
     held_in_std_containers();
     held_in_entries();
     held_in_guards();
+    held_in_ranges_and_readers();
     dropped_by_generic_code();
 }
