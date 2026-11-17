@@ -3,15 +3,18 @@
 //! itself, and carries the rest of the standard library's values (`island/messages.ts`).
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeType;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::carried::{Carried, Half, Lent, Message, Shared, carried};
+use super::carried::standard::carried;
+use super::carried::{Carried, Half, Lent, Message, Shared};
 use super::wire::{Crossing, untyped};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -31,6 +34,19 @@ impl<'a> TsCodegen<'_, 'a> {
         match (carried(standard), crossing) {
             (Carried::Held, _) => part(0),
             (Carried::Shared(shared), _) => self.shared_wire(shared, arguments, crossing, span),
+            // An iterator's codec makes the adapter of its kind, which the runtime types as any
+            // iterator of its item: the codec is of the adapter `ty` is.
+            (Carried::Message(message), Crossing::Message(proofs)) if message.is_iterator() => {
+                JsExpression::new_ts_as_expression(
+                    SPAN,
+                    self.message_only_wire(message, ty, arguments, proofs, span),
+                    self.runtime_type_with_arguments(
+                        RuntimeType::Wire,
+                        vec![self.compile_type(ty)],
+                    ),
+                    &self.js,
+                )
+            }
             (Carried::Message(message), Crossing::Message(proofs)) => {
                 self.message_only_wire(message, ty, arguments, proofs, span)
             }

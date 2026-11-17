@@ -381,6 +381,7 @@ runtime_names! {
         BuildHasherDefault => "BuildHasherDefault",
         BuildHasher => "BuildHasher",
         MessageCodec => "MessageCodec",
+        Wire => "Wire",
         Peekable => "Peekable",
         Future => "Future",
         Context => "Context",
