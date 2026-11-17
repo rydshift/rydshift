@@ -16,10 +16,6 @@ import {
   extendTuple,
   fold,
   last,
-  max,
-  maxBy,
-  maxByKey,
-  min,
   nthBack,
   partition,
   product,
@@ -33,6 +29,7 @@ import {
   tryFoldOption,
   tryFoldResult,
 } from "../src/iter/consumers.ts";
+import { max, maxBy, maxByKey, min } from "../src/iter/extremes.ts";
 import type { Ref } from "../src/lang/ref.ts";
 import { defaultRecord, empty, fromFn, fromRecord, of, repeat, repeatN } from "../src/iter/sources.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
