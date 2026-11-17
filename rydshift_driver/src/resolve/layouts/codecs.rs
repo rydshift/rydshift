@@ -258,6 +258,33 @@ impl<'tcx> Resolver<'tcx> {
 
     /// Settles what each function is handed the codecs of, what each call of one hands, and
     /// what each method looks up in the program's table by the layouts `layout_needs` hands it.
+    /// Walks the codec of each type a call of `demands` hands, as the codecs settle them, for
+    /// the closures of generic code it reaches, which it records. What does not cross is
+    /// reported where the codecs settle.
+    pub(super) fn reach_closures(&self, demands: &[Demand<'tcx>], settled: &SettledCodecs<'tcx>) {
+        let tcx = self.tcx;
+        for demand in demands {
+            let Some((callee, arguments)) = codec_callee(&demand.kind) else {
+                continue;
+            };
+            let Ok(callee_needs) = self.codec_needs_of(callee, &settled.needs) else {
+                continue;
+            };
+            let messages = MessageCx {
+                resolver: self,
+                typing_env: TypingEnv::post_analysis(tcx, demand.owner),
+                owner: demand.owner,
+                handed: Handed::Codecs,
+            };
+            for need in callee_needs {
+                let ty = self.codec_at(need, arguments, demand.owner);
+                let mut walk = Messages::new();
+                // Only the closures the walk records are kept: the codecs settle every type again.
+                let _uncopied = messages.uncopied(ty, &mut walk, demand.span);
+            }
+        }
+    }
+
     pub(super) fn settle_codecs(
         &self,
         demands: &[Demand<'tcx>],

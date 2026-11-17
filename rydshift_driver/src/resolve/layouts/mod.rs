@@ -115,7 +115,8 @@ impl<'tcx> Resolver<'tcx> {
         let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);
         let spawns = self.layout_demands.borrow().codecs.clone();
         // Only the closures the pass records are kept: the layouts settle every codec again.
-        let _reached = self.codec_needs(&demands, spawns);
+        let reached = self.codec_needs(&demands, spawns);
+        self.reach_closures(&demands, &reached);
         let mut held = self.layout_demands.borrow_mut();
         let added = std::mem::take(&mut held.demands);
         held.demands = demands;
