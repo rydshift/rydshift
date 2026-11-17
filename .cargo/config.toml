@@ -29,6 +29,11 @@ codegen-backend = "llvm"
 [profile.dev.package.rydshift_swift]
 codegen-backend = "llvm"
 
+# Cranelift saturates a float cast to `u128` above its range to 0, and oxc's number printer
+# takes a literal's hex form from that cast.
+[profile.dev.package.oxc_ecmascript]
+codegen-backend = "llvm"
+
 [profile.dev.package.mirror_island]
 codegen-backend = "llvm"
 
