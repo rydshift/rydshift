@@ -28,7 +28,6 @@ use super::super::js::Param as JsParam;
 use super::super::paths::{
     module_file, registrations_file, relative_specifier, styled_address, worker_file,
 };
-use super::super::runtime::vec::SortLayoutField;
 use super::super::{CrateContext, TsCodegen};
 use super::BrowserFunction;
 
@@ -288,7 +287,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let identities = self
             .site_layouts(Some(keyed_by), span)
             .into_iter()
-            .map(|layout| self.js.member(layout, &SortLayoutField::Identity.key()));
+            .map(|layout| self.layout_identity(layout));
         let consts = consts
             .iter()
             .map(|parameter| self.js.ident(&self.const_parameter(parameter)));

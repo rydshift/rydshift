@@ -413,6 +413,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         params.extend(self.bind_codecs(function.symbol));
         params.extend(self.bind_parameter_glue(parent, &function.generics));
+        // What a callback writes is no value of the function's output.
+        let made = matches!(returned, FunctionBody::Made(_));
         let body = self.bind_parameters(parameters, || match returned {
             FunctionBody::Whole => self.expression_into(&function_body.value, &Dest::Return),
             FunctionBody::Returning(value) => self.expression_into(value, &Dest::Return),
@@ -444,7 +446,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }))
                 .collect(),
             params,
-            return_type: if self.hasher_parameter(&function.output, parent, &function.generics) {
+            return_type: if made {
+                self.js.ty_unknown()
+            } else if self.hasher_parameter(&function.output, parent, &function.generics) {
                 self.runtime_type(RuntimeType::Hasher)
             } else {
                 self.compile_type(&function.output)
