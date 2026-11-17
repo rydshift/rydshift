@@ -113,6 +113,8 @@ function holdingTwo<R>(call: () => R, first: () => void, second: () => void): R 
 }
 
 export function nthBack<T>(self: Iter<T>, index: number, dropItem?: (value: T) => void): Option<T> {
+  const own = self.ownNthBack(index);
+  if (own !== undefined) return own;
   return self.nthBack(index, dropItem);
 }
 
@@ -139,6 +141,8 @@ export function rfold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, 
 
 /** `reduce`: the first item, then a fold of the rest from it. */
 export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => T): Option<T> {
+  const own = self.ownReduce(reducer);
+  if (own !== undefined) return own;
   const first = self.next();
   if (!isPresent(first)) {
     self.drop();
@@ -148,6 +152,8 @@ export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => 
 }
 
 export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefined {
+  const own = self.ownForEach(visitor);
+  if (own !== undefined) return own;
   self.fold(undefined, (_unit, value) => {
     visitor(value);
     return undefined;
@@ -156,18 +162,24 @@ export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefine
 }
 
 export function all<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
+  const own = self.ownAll(predicate);
+  if (own !== undefined) return own;
   return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
     predicate(value) ? proceed(undefined) : stop(undefined)
   ).tag === "Continue";
 }
 
 export function any<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
+  const own = self.ownAny(predicate);
+  if (own !== undefined) return own;
   return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
     predicate(value) ? stop(undefined) : proceed(undefined)
   ).tag === "Break";
 }
 
 export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
+  const own = self.ownFind(predicate);
+  if (own !== undefined) return own;
   return found(self.tryFold<undefined, T>(undefined, (_unit, value) => {
     if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
     self.release(value, dropItem);
@@ -176,6 +188,8 @@ export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropIte
 }
 
 export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
+  const own = self.ownRfind(predicate);
+  if (own !== undefined) return own;
   return found(self.tryRfold<undefined, T>(undefined, (_unit, value) => {
     if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
     self.release(value, dropItem);
@@ -184,6 +198,8 @@ export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropIt
 }
 
 export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Option<U> {
+  const own = self.ownFindMap(mapper);
+  if (own !== undefined) return own;
   return found(self.tryFold<undefined, U>(undefined, (_unit, value) => {
     const mapped = mapper(value);
     return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
@@ -191,12 +207,16 @@ export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): O
 }
 
 export function position<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
+  const own = self.ownPosition(predicate);
+  if (own !== undefined) return own;
   const flow = self.tryFold<number, number>(0, (index, value) => (predicate(value) ? stop(index) : proceed(index + 1)));
   return flow.tag === "Break" ? some(flow[0]) : null;
 }
 
 /** As Rust's: counted down from the length, from the back. */
 export function rposition<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
+  const own = self.ownRposition(predicate);
+  if (own !== undefined) return own;
   const flow = self.tryRfold<number, number>(self.len(), (index, value) => {
     const at = index - 1;
     return predicate(value) ? stop(at) : proceed(at);
@@ -216,6 +236,8 @@ export function min<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd<T>, dropIte
 
 /** `max_by`: of equal items the last; the one it does not keep is dropped. */
 export function maxBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering, dropItem?: (value: T) => void): Option<T> {
+  const own = self.ownMaxBy(compare);
+  if (own !== undefined) return own;
   return reduce(self, (best, value) => {
     const ordering = holdingTwo(() => compare(best, value), () => self.release(best, dropItem), () => self.release(value, dropItem));
     if (ordering !== "Greater") {
@@ -229,6 +251,8 @@ export function maxBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering
 
 /** `min_by`: of equal items the first. */
 export function minBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering, dropItem?: (value: T) => void): Option<T> {
+  const own = self.ownMinBy(compare);
+  if (own !== undefined) return own;
   return reduce(self, (best, value) => {
     const ordering = holdingTwo(() => compare(best, value), () => self.release(best, dropItem), () => self.release(value, dropItem));
     if (ordering === "Greater") {

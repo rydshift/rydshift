@@ -1,3 +1,4 @@
+import type { Ordering } from "../cmp/index.ts";
 import { FORMATTED, LITERAL, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import type { Buffer } from "../vec/capacity.ts";
@@ -65,6 +66,22 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
     codecs?: FoldCodecs,
   ) => ControlFlow<B, A>) | undefined;
+  /**
+   * An iterator whose impl writes its own of a provided consumer hands it, which Rust calls in
+   * place of the default wherever the call is made, generic code's among them.
+   */
+  readonly all?: ((iterator: I, predicate: (value: T) => boolean) => boolean) | undefined;
+  readonly any?: ((iterator: I, predicate: (value: T) => boolean) => boolean) | undefined;
+  readonly find?: ((iterator: I, predicate: (value: T) => boolean) => Option<T>) | undefined;
+  readonly rfind?: ((iterator: I, predicate: (value: T) => boolean) => Option<T>) | undefined;
+  readonly position?: ((iterator: I, predicate: (value: T) => boolean) => Option<number>) | undefined;
+  readonly rposition?: ((iterator: I, predicate: (value: T) => boolean) => Option<number>) | undefined;
+  readonly forEach?: ((iterator: I, visitor: (value: T) => void) => undefined) | undefined;
+  readonly reduce?: ((iterator: I, reducer: (accumulator: T, value: T) => T) => Option<T>) | undefined;
+  readonly maxBy?: ((iterator: I, compare: (left: T, right: T) => Ordering) => Option<T>) | undefined;
+  readonly minBy?: ((iterator: I, compare: (left: T, right: T) => Ordering) => Option<T>) | undefined;
+  readonly nthBack?: ((iterator: I, index: number) => Option<T>) | undefined;
+  findMap?<U>(iterator: I, mapper: (value: T) => Option<U>): Option<U>;
   /** The glue of its items, where they have some, which generic code drops them with. */
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
@@ -350,6 +367,43 @@ export abstract class Iter<T> implements Iterable<T> {
   }
 
   /** `count`; `at` is where it is called, which an infinite iterator panics at. */
+  /** The impl's own of a provided consumer, where the iterator is the program's and has one. */
+  ownAll(_predicate: (value: T) => boolean): boolean | undefined {
+    return undefined;
+  }
+  ownAny(_predicate: (value: T) => boolean): boolean | undefined {
+    return undefined;
+  }
+  ownFind(_predicate: (value: T) => boolean): Option<T> | undefined {
+    return undefined;
+  }
+  ownRfind(_predicate: (value: T) => boolean): Option<T> | undefined {
+    return undefined;
+  }
+  ownPosition(_predicate: (value: T) => boolean): Option<number> | undefined {
+    return undefined;
+  }
+  ownRposition(_predicate: (value: T) => boolean): Option<number> | undefined {
+    return undefined;
+  }
+  ownForEach(_visitor: (value: T) => void): undefined | undefined {
+    return undefined;
+  }
+  ownReduce(_reducer: (accumulator: T, value: T) => T): Option<T> | undefined {
+    return undefined;
+  }
+  ownMaxBy(_compare: (left: T, right: T) => Ordering): Option<T> | undefined {
+    return undefined;
+  }
+  ownMinBy(_compare: (left: T, right: T) => Ordering): Option<T> | undefined {
+    return undefined;
+  }
+  ownNthBack(_index: number): Option<T> | undefined {
+    return undefined;
+  }
+  ownFindMap<U>(_mapper: (value: T) => Option<U>): Option<U> | undefined {
+    return undefined;
+  }
   count(dropItem?: (value: T) => void, _at?: Location): number {
     return this.fold(0, (counted, value) => {
       this.release(value, dropItem);
@@ -791,6 +845,43 @@ export class RecordIter<I, T> extends Iter<T> {
   override count(dropItem?: (value: T) => void, at?: Location): number {
     if (this.record.count !== undefined) return this.record.count(this.iterator);
     return this.iterator instanceof Iter ? this.iterator.count(dropItem, at) : super.count(dropItem);
+  }
+  /** The impl's own of each provided consumer it writes, from its record. */
+  override ownAll(predicate: (value: T) => boolean): boolean | undefined {
+    return this.record.all?.(this.iterator, predicate);
+  }
+  override ownAny(predicate: (value: T) => boolean): boolean | undefined {
+    return this.record.any?.(this.iterator, predicate);
+  }
+  override ownFind(predicate: (value: T) => boolean): Option<T> | undefined {
+    return this.record.find?.(this.iterator, predicate);
+  }
+  override ownRfind(predicate: (value: T) => boolean): Option<T> | undefined {
+    return this.record.rfind?.(this.iterator, predicate);
+  }
+  override ownPosition(predicate: (value: T) => boolean): Option<number> | undefined {
+    return this.record.position?.(this.iterator, predicate);
+  }
+  override ownRposition(predicate: (value: T) => boolean): Option<number> | undefined {
+    return this.record.rposition?.(this.iterator, predicate);
+  }
+  override ownForEach(visitor: (value: T) => void): undefined | undefined {
+    return this.record.forEach?.(this.iterator, visitor);
+  }
+  override ownReduce(reducer: (accumulator: T, value: T) => T): Option<T> | undefined {
+    return this.record.reduce?.(this.iterator, reducer);
+  }
+  override ownMaxBy(compare: (left: T, right: T) => Ordering): Option<T> | undefined {
+    return this.record.maxBy?.(this.iterator, compare);
+  }
+  override ownMinBy(compare: (left: T, right: T) => Ordering): Option<T> | undefined {
+    return this.record.minBy?.(this.iterator, compare);
+  }
+  override ownNthBack(index: number): Option<T> | undefined {
+    return this.record.nthBack?.(this.iterator, index);
+  }
+  override ownFindMap<U>(mapper: (value: T) => Option<U>): Option<U> | undefined {
+    return this.record.findMap?.(this.iterator, mapper);
   }
   /** The iterator's own `last`, which takes it, or Rust's: one of the runtime's is its own. */
   override last(dropItem?: (value: T) => void, at?: Location): Option<T> {
