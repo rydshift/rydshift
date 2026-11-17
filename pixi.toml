@@ -108,6 +108,9 @@ deno = { version = "*", channel = "https://prefix.dev/github-releases" }
 c-compiler = "*"
 # Configures the wasi-libc a 64-bit island's standard library is built on.
 cmake = ">=4.5.0,<5"
+# Compile and archive an island's C library and unwinder, at the release libunwind is pinned to.
+clang = "==23.1.4"
+llvm-tools = "==23.1.4"
 
 [activation.env]
 # Share toolchains with the global rustup install instead of re-downloading

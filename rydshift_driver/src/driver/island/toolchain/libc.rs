@@ -18,12 +18,13 @@ pub(super) const WASI_LIBC: Pinned = Pinned {
 
 /// What the fork lacks for threads: the start of a thread and the argument `thread-spawn` hands
 /// it are as wide as a pointer.
-const PATCH: &str = include_str!("wasi-libc.patch");
+pub(super) const PATCH: &str = include_str!("wasi-libc.patch");
 
-/// LLVM's libunwind, at the release of the clang that compiles it.
+/// LLVM's libunwind, at the release of the clang that compiles it, 23.1.4, whose unwinder defines
+/// the tag the compiler's exceptions throw.
 pub(super) const LIBUNWIND: Pinned = Pinned {
     repository: "https://github.com/llvm/llvm-project",
-    commit: "2078da43e25a4623cab2d0d60decddf709aaea28",
+    commit: "7a941dfb2877a0b8cf30323fefa85ad019e0b0f5",
     paths: &["libunwind"],
 };
 

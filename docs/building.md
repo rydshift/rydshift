@@ -117,7 +117,11 @@ WebAssembly unwinder, and the standard library, its bindings of WASI made as wid
 compiled once for each way a program panics into a sysroot of its own. The first island build
 of each rustc makes them, which needs the network, `git`, `cmake`, a clang that targets
 WebAssembly and LLVM's archiver (`RYDSHIFT_CLANG`, `RYDSHIFT_LLVM_AR` and `RYDSHIFT_LLVM_RANLIB`
-name others), and keeps them under the launcher's home, or in `RYDSHIFT_ISLAND_TOOLCHAIN`. Each
+name others), and keeps them under the launcher's home, or in `RYDSHIFT_ISLAND_TOOLCHAIN`, in a
+directory named for the rustc and for the sources they are made of, so a new pin makes them
+again. libunwind is pinned to the release of the clang the repository's pixi environment pins,
+23.1.4, whose unwinder defines the tag the compiler's exceptions throw; a clang that predates it
+defines the tag in each object instead, which the unwinder's definition takes the place of. Each
 is made in a directory of its own and put in place whole. `rydshift island-toolchain --backend
 <name> --out <file>` makes them and writes where they are. The island's second run is `cargo
 rustc --lib --crate-type cdylib` against that sysroot with the flags of the build's panic

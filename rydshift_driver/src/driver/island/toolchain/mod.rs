@@ -12,6 +12,7 @@ pub(in crate::driver) mod provided;
 pub(in crate::driver) mod spec;
 mod standard;
 
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
 
@@ -21,7 +22,7 @@ use rydshift_ir::translation::{Panics, Strategy};
 
 use super::super::toolchain::Toolchain;
 use fetch::{Pinned, fetch};
-use libc::{LIBUNWIND, NativeTools, WASI_LIBC, build_libc, build_libunwind, patch};
+use libc::{LIBUNWIND, NativeTools, PATCH, WASI_LIBC, build_libc, build_libunwind, patch};
 use standard::{CompiledFor, build_sysroot};
 
 /// Names where the island toolchains are kept, in place of the launcher's home.
@@ -72,7 +73,7 @@ fn kept() -> Result<PathBuf, String> {
         Some(root) => PathBuf::from(root),
         None => home()?.join("islands"),
     };
-    // What is kept is the rustc's, by its version and commit.
+    // What is kept is the rustc's, by its version and commit, and of the sources it is made of.
     let version: String = rustc_interface::util::rustc_version_str()
         .unwrap_or("unversioned")
         .chars()
@@ -84,7 +85,12 @@ fn kept() -> Result<PathBuf, String> {
             }
         })
         .collect();
-    Ok(root.join(version))
+    let mut sources = DefaultHasher::new();
+    for pinned in [&WASI_LIBC, &LIBUNWIND] {
+        (pinned.repository, pinned.commit, pinned.paths).hash(&mut sources);
+    }
+    PATCH.hash(&mut sources);
+    Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
 /// Puts `partial`, made whole, at `whole`. Where another build put it there first, theirs is
