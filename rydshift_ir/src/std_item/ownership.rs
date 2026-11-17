@@ -307,6 +307,9 @@ impl IterFunction {
             | Self::TryFold
             | Self::TryFoldOption
             | Self::TryFoldResult
+            | Self::TryRfold
+            | Self::TryRfoldOption
+            | Self::TryRfoldResult
             | Self::Position
             | Self::Rposition
             | Self::Any

@@ -223,6 +223,7 @@ export function fromRecordHybrid<I, T>(
     last,
     nth: nth === undefined ? undefined : (target, index) => nth(target, index),
     tryFold,
+    tryForEach: record.tryForEach,
     tryRfold: record.tryRfold,
     ...(own === undefined
       ? {}
@@ -294,6 +295,7 @@ export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T
     last,
     nth: nth === undefined ? undefined : (target, index) => nth(target, BigInt(index)),
     tryFold,
+    tryForEach: record.tryForEach,
     tryRfold: record.tryRfold,
     ...(own === undefined
       ? {}

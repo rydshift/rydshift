@@ -191,9 +191,12 @@ handed the records the Rust type's `Clone` impl asks for, in its order
 `Clone`. A crate iterator's `fold` takes the record's ordinary two-argument
 folder. Its body calls that folder without the caller-location parameters used by unconstrained
 generic callables, so the record satisfies the runtime iterator witness and Rust's defaults
-dispatch through it. Its nightly `try_fold` is another record member, with the result parameter
-represented as `ControlFlow<Stop, Accumulated>` and `Try::from_output` as `proceed`; the runtime's
-short-circuiting defaults call that member when the impl supplies it. A record of `Debug` of an iterator is likewise a function of
+dispatch through it. Its nightly `try_fold` and `try_for_each` are other record members, with the
+result parameter represented as `ControlFlow<Stop, Accumulated>` (of nothing for `try_for_each`)
+and `Try::from_output` as `proceed`; the runtime's short-circuiting defaults and its
+`tryForEachOption` and `tryForEachResult` call them when the impl supplies them. A call of
+`try_fold`, `try_rfold` or `try_for_each` whose closure gives a `ControlFlow` is the `Result` form
+of it, as a `ControlFlow` is held as a `Result`, `Continue` first. A record of `Debug` of an iterator is likewise a function of
 `IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
 items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator

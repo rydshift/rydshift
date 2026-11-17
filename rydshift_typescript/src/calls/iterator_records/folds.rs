@@ -198,4 +198,52 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
         )
     }
+
+    /// `tryForEach<B>(iterator, visitor)` of a record: the impl's own `try_for_each`, whose
+    /// visitor and result are the runtime's `ControlFlow` of nothing.
+    pub(super) fn own_try_for_each_member(
+        &self,
+        mut params: Vec<JsParam<'a>>,
+        mut arguments: Vec<JsExpression<'a>>,
+        callee: JsExpression<'a>,
+        item: &Type,
+    ) -> (String, JsExpression<'a>) {
+        let stop = "Stop";
+        let flow = || {
+            self.runtime_type_with_arguments(
+                RuntimeType::ControlFlow,
+                vec![
+                    self.js.ty_ref(stop, Vec::new()),
+                    self.compile_type(&Type::Unit),
+                ],
+            )
+        };
+        let visitor = self.js.ty_function(
+            vec![JsParam {
+                name: RecordParameter::Value.as_str().to_string(),
+                ty: Some(self.compile_type(item)),
+                optional: false,
+            }],
+            flow(),
+        );
+        params.push(JsParam {
+            name: "visitor".to_string(),
+            ty: Some(visitor),
+            optional: false,
+        });
+        arguments.push(self.js.ident("visitor"));
+        let call = self.js.call(callee, arguments);
+        (
+            IteratorOverride::TryForEach.as_str().to_string(),
+            self.js.constrained_arrow_expr(
+                vec![TypeParam {
+                    name: stop.to_string(),
+                    constraint: None,
+                }],
+                params,
+                Some(flow()),
+                call,
+            ),
+        )
+    }
 }

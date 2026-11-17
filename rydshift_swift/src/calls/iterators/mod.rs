@@ -389,6 +389,9 @@ fn takes_by_value(function: IterFunction) -> bool {
             | IterFunction::TryFold
             | IterFunction::TryFoldOption
             | IterFunction::TryFoldResult
+            | IterFunction::TryRfold
+            | IterFunction::TryRfoldOption
+            | IterFunction::TryRfoldResult
             | IterFunction::TryForEach
             | IterFunction::TryForEachOption
             | IterFunction::TryForEachResult

@@ -134,7 +134,7 @@ impl<'tcx> Resolver<'tcx> {
             return false;
         };
         let folding = match name.as_str() {
-            "try_fold" => StdTrait::Iterator,
+            "try_fold" | "try_for_each" => StdTrait::Iterator,
             "try_rfold" => StdTrait::DoubleEndedIterator,
             _ => return false,
         };

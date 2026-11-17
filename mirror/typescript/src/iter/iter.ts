@@ -67,6 +67,11 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
     codecs?: FoldCodecs,
   ) => ControlFlow<B, A>) | undefined;
+  /** One whose impl writes its own `try_for_each`, which Rust calls wherever the call is made. */
+  readonly tryForEach?: (<B>(
+    iterator: I,
+    visitor: (value: T) => ControlFlow<B, undefined>,
+  ) => ControlFlow<B, undefined>) | undefined;
   /**
    * An iterator whose impl writes its own of a provided consumer hands it, which Rust calls in
    * place of the default wherever the call is made, generic code's among them.
@@ -118,6 +123,10 @@ type ErasedTryRfold<T> = {
   ): ControlFlow<B, A>;
 }["call"];
 
+type ErasedTryForEach<T> = {
+  call<B>(iterator: unknown, visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined>;
+}["call"];
+
 type ErasedTryFold<T> = {
   call<A, B>(
     iterator: unknown,
@@ -138,6 +147,7 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly fold?: ErasedFold<T> | undefined;
   readonly rfold?: ErasedRfold<T> | undefined;
   readonly tryFold?: ErasedTryFold<T> | undefined;
+  readonly tryForEach?: ErasedTryForEach<T> | undefined;
   readonly tryRfold?: ErasedTryRfold<T> | undefined;
   readonly any?: ErasedCall<[unknown, (value: T) => boolean], boolean> | undefined;
   readonly all?: ErasedCall<[unknown, (value: T) => boolean], boolean> | undefined;
@@ -469,6 +479,11 @@ export abstract class Iter<T> implements Iterable<T> {
       const item = unwrapSome(value);
       accumulated = owning(this, () => folder(accumulated, item));
     }
+  }
+
+  /** Rust's default `try_for_each`: `try_fold` of nothing, which an impl's own `try_fold` answers. */
+  tryForEach<B>(visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined> {
+    return this.tryFold<undefined, B>(undefined, (_unit, value) => visitor(value));
   }
 
   tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, _codecs?: FoldCodecs): ControlFlow<B, A> {
@@ -926,6 +941,12 @@ export class RecordIter<I, T> extends Iter<T> {
     return this.record.tryRfold === undefined
       ? super.tryRfold(initial, folder)
       : this.record.tryRfold(this.iterator, initial, folder);
+  }
+  /** The iterator's own `try_for_each`, or Rust's default. */
+  override tryForEach<B>(visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined> {
+    return this.record.tryForEach === undefined
+      ? super.tryForEach(visitor)
+      : this.record.tryForEach(this.iterator, visitor);
   }
   /** The iterator's own `try_fold`, or Rust's default. */
   override tryFold<A, B>(

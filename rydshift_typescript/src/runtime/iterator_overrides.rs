@@ -13,6 +13,8 @@ pub enum IteratorOverride {
     Fold,
     /// `try_fold`, which Rust's short-circuiting defaults run through.
     TryFold,
+    /// `try_for_each`, whose closure and result are short-circuiting as `try_fold`'s are.
+    TryForEach,
     /// A provided consumer of one closure or one index, which the runtime's calls in place of
     /// the default wherever the call is made.
     Consumer(OwnConsumer),
@@ -89,13 +91,14 @@ impl OwnConsumer {
 }
 
 impl IteratorOverride {
-    pub const ALL: [Self; 18] = [
+    pub const ALL: [Self; 19] = [
         Self::Count,
         Self::Last,
         Self::Nth,
         Self::AdvanceBy,
         Self::Fold,
         Self::TryFold,
+        Self::TryForEach,
         Self::Consumer(OwnConsumer::Any),
         Self::Consumer(OwnConsumer::All),
         Self::Consumer(OwnConsumer::Find),
@@ -114,6 +117,7 @@ impl IteratorOverride {
     pub const fn rust_name(self) -> &'static str {
         match self {
             Self::TryFold => "try_fold",
+            Self::TryForEach => "try_for_each",
             Self::AdvanceBy => "advance_by",
             Self::Consumer(consumer) => consumer.rust_name(),
             Self::Count | Self::Last | Self::Nth | Self::Fold => self.as_str(),
@@ -128,6 +132,7 @@ impl IteratorOverride {
             Self::Nth => "nth",
             Self::Fold => "fold",
             Self::TryFold => "tryFold",
+            Self::TryForEach => "tryForEach",
             Self::AdvanceBy => "advanceBy",
             Self::Consumer(consumer) => consumer.as_str(),
         }

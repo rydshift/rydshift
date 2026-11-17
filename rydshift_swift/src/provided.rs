@@ -8,13 +8,14 @@ use rydshift_ir::provided::ProvidedMethod;
 /// (`items/folds.rs`), wherever a call of them is made. Every other one a call through a bound
 /// reaches by the requirement in the trait's own convention (`items/impls/adapted.rs`,
 /// `calls/provided/`).
-pub(crate) const CARRIED: [ProvidedMethod; 19] = [
+pub(crate) const CARRIED: [ProvidedMethod; 20] = [
     ProvidedMethod::SizeHint,
     ProvidedMethod::Count,
     ProvidedMethod::Last,
     ProvidedMethod::Nth,
     ProvidedMethod::Fold,
     ProvidedMethod::TryFold,
+    ProvidedMethod::TryForEach,
     ProvidedMethod::ForEach,
     ProvidedMethod::Any,
     ProvidedMethod::All,
@@ -30,10 +31,9 @@ pub(crate) const CARRIED: [ProvidedMethod; 19] = [
     ProvidedMethod::Len,
 ];
 
-/// The provided methods whose declaration bounds a type parameter by `Try`, which Swift has no
-/// witness of: an impl's own of one is refused where a call through a bound reaches it.
-pub(crate) const UNWITNESSED: [ProvidedMethod; 4] = [
-    ProvidedMethod::TryForEach,
+/// The provided methods whose declaration names `Residual`, which Swift has no witness of: an
+/// impl's own of one is refused where a call through a bound reaches it.
+pub(crate) const UNWITNESSED: [ProvidedMethod; 3] = [
     ProvidedMethod::TryCollect,
     ProvidedMethod::TryReduce,
     ProvidedMethod::TryFind,

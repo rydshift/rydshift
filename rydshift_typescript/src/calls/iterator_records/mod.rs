@@ -215,6 +215,18 @@ impl<'a> TsCodegen<'_, 'a> {
                             handed,
                         ));
                     }
+                    IteratorOverride::TryForEach => {
+                        return Some(self.own_try_for_each_member(
+                            params,
+                            arguments,
+                            callee(function),
+                            &instantiate_type(
+                                &item_type.ty,
+                                &implementation.generics,
+                                &bound.type_arguments,
+                            ),
+                        ));
+                    }
                     // What the record's type takes as `unknown`, which the impl's own takes as the
                     // type its generic parameter is bound to.
                     IteratorOverride::Consumer(OwnConsumer::NthBack) => {

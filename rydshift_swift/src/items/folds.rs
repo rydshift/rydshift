@@ -1,6 +1,6 @@
 //! An impl's own fold or provided consumer of the iterator traits, whose closure the runtime's
-//! iterator witnesses hand as they hand their own: `Iterator`'s `fold`, `try_fold`, `for_each`
-//! and consumers of one closure, and `DoubleEndedIterator`'s `rfold` and `try_rfold`. A call of
+//! iterator witnesses hand as they hand their own: `Iterator`'s `fold`, `try_fold`, `for_each`,
+//! `try_for_each` and consumers of one closure, and `DoubleEndedIterator`'s `rfold` and `try_rfold`. A call of
 //! one hands its closure as the function takes it.
 
 use rydshift_ir::call::TraitId;
@@ -17,7 +17,7 @@ use crate::generics::callables::{Erased, ErasedAs};
 pub(crate) enum Fold {
     /// `fold` or `rfold`, whose folder gives what it accumulates.
     Plain,
-    /// `try_fold` or `try_rfold`, whose folder and result are the runtime's flow.
+    /// `try_fold`, `try_for_each` or `try_rfold`, whose folder and result are the runtime's flow.
     ShortCircuiting,
     /// A provided consumer of one closure, such as `any` or `reduce`, which the witness hands as a
     /// Swift function.
@@ -31,7 +31,7 @@ pub(crate) fn overridden(trait_id: TraitId, name: &str) -> Option<Fold> {
     };
     let (folds, fold) = match name {
         "fold" => (StdTrait::Iterator, Fold::Plain),
-        "try_fold" => (StdTrait::Iterator, Fold::ShortCircuiting),
+        "try_fold" | "try_for_each" => (StdTrait::Iterator, Fold::ShortCircuiting),
         "for_each" => (StdTrait::Iterator, Fold::Plain),
         "any" | "all" | "find" | "position" | "find_map" | "reduce" | "max_by" | "min_by" => {
             (StdTrait::Iterator, Fold::Consumer)
@@ -67,11 +67,16 @@ pub(super) fn fitted_fold(
     let Member::TraitImpl { trait_id, .. } = member else {
         return None;
     };
-    let fold = overridden(*trait_id, name?)?;
+    let name = name?;
+    let fold = overridden(*trait_id, name)?;
     fit_folders(fold, erased);
     match fold {
         Fold::Plain | Fold::Consumer => None,
         Fold::ShortCircuiting => match (&function.output, &function.code) {
+            // `try_for_each` folds nothing.
+            (Type::Parameter(result), Code::Body { .. }) if name == "try_for_each" => {
+                Some((result.clone(), Type::Unit))
+            }
             (Type::Parameter(result), Code::Body { params, .. }) => params
                 .get(1)
                 .map(|initial| (result.clone(), initial.ty.clone())),

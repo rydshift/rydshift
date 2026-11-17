@@ -123,6 +123,11 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
     }
 
     // The impl's own provided consumers, which its witness gives Rust's defaults of.
+    override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Bound0.Item) throws(Panic) -> Flow<Void, Stop>)
+        throws(Panic) -> Flow<Void, Stop>?
+    {
+        try Witness.Bound0.tryForEach(place, visitor)
+    }
     override func ownAnyImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.Bound0.any(place, predicate)
     }

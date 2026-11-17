@@ -277,6 +277,9 @@ public class Iter<Item> {
 
     // An impl's own of each provided consumer, which a holder of an iterator of the program's
     // answers from its witness (`OwnConsumers.swift`); no other iterator has one.
+    func ownTryForEachImpl<Stop>(_ visitor: (Item) throws(Panic) -> Flow<Void, Stop>) throws(Panic) -> Flow<Void, Stop>? {
+        nil
+    }
     func ownAnyImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? { nil }
     func ownAllImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? { nil }
     func ownFindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item?? { nil }

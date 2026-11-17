@@ -1,6 +1,6 @@
-//! An impl's own `Iterator::try_fold` or `DoubleEndedIterator::try_rfold`, whose result the
-//! runtime's hands as a `ControlFlow`: its function and the member of its impl's record are
-//! written alike.
+//! An impl's own `Iterator::try_fold`, `try_for_each` or `DoubleEndedIterator::try_rfold`, whose
+//! result the runtime's hands as a `ControlFlow`: its function and the member of its impl's
+//! record are written alike.
 
 use std::cell::RefCell;
 
@@ -14,15 +14,13 @@ impl TsCodegen<'_, '_> {
     /// `Iterator::try_fold` or `DoubleEndedIterator::try_rfold`, whose result the runtime's
     /// hands as a `ControlFlow`.
     pub(crate) fn try_fold_override(&self, function: &Function) -> Option<(GenericParamId, Type)> {
-        let is_try_fold = self
-            .krate
-            .symbols
-            .get(function.symbol)
-            .is_some_and(|symbol| matches!(symbol.name.as_str(), "try_fold" | "try_rfold"));
-        if !is_try_fold {
+        let name = self.krate.symbols.get(function.symbol)?.name.as_str();
+        if !matches!(name, "try_fold" | "try_rfold" | "try_for_each") {
             return None;
         }
         match &function.output {
+            // `try_for_each` folds nothing.
+            Type::Parameter(result) if name == "try_for_each" => Some((result.clone(), Type::Unit)),
             Type::Parameter(result) => function
                 .parameter_types()
                 .get(1)

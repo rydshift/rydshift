@@ -447,7 +447,8 @@ which the double-ended holders fold from the back through.
 An impl's `fold`, `rfold` and `for_each` take the witness's ordinary closure rather than the
 caller-located callable convention of unconstrained generic functions, and its consumers a plain
 throwing one (`items/folds.rs`), so defaults dispatch through its override, and a call of one
-hands its closure the same way. An impl's nightly `try_fold` and `try_rfold` similarly take the
+hands its closure the same way. An impl's nightly `try_fold`, `try_for_each` and `try_rfold`
+similarly take the
 witness's plain throwing folder and represent their `Try` result parameter as
 `Flow<Accumulated, Stop>`; `Try::from_output` makes `.proceed`, so short-circuiting defaults
 dispatch through the override. Every other provided method is a requirement of the runtime's
@@ -462,8 +463,8 @@ as the default reaches it (`ne` through `eq` and `eq_by`, `lt` and its kin throu
 and `partial_cmp_by`, `cmp` through `cmp_by`, `is_sorted` through `is_sorted_by`, and the keyed
 ones through `map`), whose comparison or closure a helper of the runtime's makes
 (`iter/ProvidedDefaults.swift`); else the standard library's (`calls/provided/`). The default of
-each requirement is never reached. An impl's own of a method whose bounds name `Try`
-(`try_for_each`, `try_collect`, `try_reduce`, `try_find`) is a need Swift does not express
+each requirement is never reached. An impl's own of a method whose declaration names `Residual`
+(`try_collect`, `try_reduce`, `try_find`) is a need Swift does not express
 (`Need::ProvidedOverride`).
 A `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of

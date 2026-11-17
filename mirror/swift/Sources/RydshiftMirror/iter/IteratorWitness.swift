@@ -25,6 +25,9 @@ public protocol IteratorWitness: IteratorProvidedWitness {
         _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop>
     static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) throws(Panic)
+    static func tryForEach<Stop>(
+        _ iterator: MutRef<Value>, _ visitor: (Item) throws(Panic) -> Flow<Void, Stop>
+    ) throws(Panic) -> Flow<Void, Stop>
     // The provided consumers of one closure an impl may write its own of (`OwnConsumers.swift`).
     static func any(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)
         -> Swift.Bool
@@ -53,6 +56,13 @@ public enum IteratedGlue<Witness: IteratorWitness>: DropGlue {
 }
 
 extension IteratorWitness {
+    /// Rust's default `try_for_each`: `try_fold` of nothing, through the impl's own `try_fold`.
+    public static func tryForEach<Stop>(
+        _ iterator: MutRef<Value>, _ visitor: (Item) throws(Panic) -> Flow<Void, Stop>
+    ) throws(Panic) -> Flow<Void, Stop> {
+        try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Stop> in try visitor(item) }
+    }
+
     public static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint {
         (0, nil)
     }
@@ -174,6 +184,11 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
     override func countImpl() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
     // The impl's own provided consumers, which its witness gives Rust's defaults of.
+    override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) throws(Panic) -> Flow<Void, Stop>)
+        throws(Panic) -> Flow<Void, Stop>?
+    {
+        try Witness.tryForEach(place, visitor)
+    }
     override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.any(place, predicate)
     }

@@ -140,6 +140,9 @@ impl Lowering<'_, '_> {
             | IterFunction::TryFold
             | IterFunction::TryFoldOption
             | IterFunction::TryFoldResult
+            | IterFunction::TryRfold
+            | IterFunction::TryRfoldOption
+            | IterFunction::TryRfoldResult
             | IterFunction::Product
             | IterFunction::Min
             | IterFunction::Max

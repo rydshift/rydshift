@@ -258,14 +258,22 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         }
                     }
                     Some(StdItem::Iter(
-                        general @ (IterFunction::TryFold | IterFunction::TryForEach),
+                        general @ (IterFunction::TryFold
+                        | IterFunction::TryForEach
+                        | IterFunction::TryRfold),
                     )) => {
-                        let folds = general == IterFunction::TryFold;
+                        // Each by what its closure gives: a `ControlFlow` is held as a `Result`
+                        // is, `Continue` first.
+                        let (option, result) = if general == IterFunction::TryFold {
+                            (IterFunction::TryFoldOption, IterFunction::TryFoldResult)
+                        } else if general == IterFunction::TryRfold {
+                            (IterFunction::TryRfoldOption, IterFunction::TryRfoldResult)
+                        } else {
+                            (IterFunction::TryForEachOption, IterFunction::TryForEachResult)
+                        };
                         let function = match self.ty(site.output, span).peel_references() {
-                            Type::Std(StdType::Option, _) if folds => IterFunction::TryFoldOption,
-                            Type::Std(StdType::Result, _) if folds => IterFunction::TryFoldResult,
-                            Type::Std(StdType::Option, _) => IterFunction::TryForEachOption,
-                            Type::Std(StdType::Result, _) => IterFunction::TryForEachResult,
+                            Type::Std(StdType::Option, _) => option,
+                            Type::Std(StdType::Result | StdType::ControlFlow, _) => result,
                             Type::Unit
                             | Type::Never
                             | Type::Bool
@@ -286,7 +294,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             | Type::Projection { .. } => {
                                 self.resolver.error(
                                     span,
-                                    "rydshift: Iterator::try_fold and try_for_each support Option and Result residuals",
+                                    "rydshift: try_fold, try_rfold and try_for_each support Option, Result and ControlFlow residuals",
                                 );
                                 general
                             }

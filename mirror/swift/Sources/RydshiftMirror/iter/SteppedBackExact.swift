@@ -13,6 +13,11 @@ public final class SteppedBackExact<
     }
 
     override func dropImpl() throws(Panic) { try base.drop() }
+    override func ownTryForEachImpl<Stop>(_ visitor: (Back.Bound0.Item) throws(Panic) -> Flow<Void, Stop>)
+        throws(Panic) -> Flow<Void, Stop>?
+    {
+        try base.ownTryForEach(visitor)
+    }
     override func ownAnyImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try base.ownAny(predicate)
     }

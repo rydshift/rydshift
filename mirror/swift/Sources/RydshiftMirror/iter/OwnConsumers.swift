@@ -138,6 +138,11 @@ extension IteratorImplWitness {
 extension Iter {
     /// The impl's own of each provided consumer, where the iterator's holder answers one; a
     /// consumer that gives an optional gives it as the answer held in another.
+    func ownTryForEach<Stop>(_ visitor: (Item) throws(Panic) -> Flow<Void, Stop>) throws(Panic) -> Flow<Void, Stop>? {
+        if let exchange { return try exchange.ownTryForEach(visitor) }
+        return try ownTryForEachImpl(visitor)
+    }
+
     func ownAny(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         if let exchange { return try exchange.ownAny(predicate) }
         return try ownAnyImpl(predicate)

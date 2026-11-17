@@ -312,14 +312,62 @@ extension Iter {
         }
     }
 
-    public func tryForEachOption(_ visitor: (Item) throws(Panic) -> Void?) throws(Panic) -> Void? {
-        try tryFoldOption(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
+    /// `try_rfold` whose closure gives an `Option`: it stops at the first `None`.
+    public func tryRfoldOption<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated?
+    ) throws(Panic) -> Accumulated? {
+        let flow = try tryRfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Void> in
+            guard let folded = try folder(accumulated, item) else { return .stop(()) }
+            return .proceed(folded)
+        }
+        guard case .proceed(let accumulated) = flow else { return nil }
+        return accumulated
     }
 
+    /// `try_rfold` whose closure gives a `Result`: it stops at the first `Err`.
+    public func tryRfoldResult<Accumulated, Failure>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> RustResult<Accumulated, Failure>
+    ) throws(Panic) -> RustResult<Accumulated, Failure> {
+        let flow = try tryRfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Failure> in
+            switch try folder(accumulated, item) {
+            case .ok(let folded): return .proceed(folded)
+            case .err(let failure): return .stop(failure)
+            }
+        }
+        switch flow {
+        case .proceed(let accumulated): return .ok(accumulated)
+        case .stop(let failure): return .err(failure)
+        }
+    }
+
+    /// `try_for_each` into an `Option`: the impl's own where it writes one, which takes the
+    /// runtime's flow.
+    public func tryForEachOption(_ visitor: (Item) throws(Panic) -> Void?) throws(Panic) -> Void? {
+        let own = try ownTryForEach { (item: Item) throws(Panic) -> Flow<Void, Void> in
+            try visitor(item) == nil ? .stop(()) : .proceed(())
+        }
+        switch own {
+        case .some(.proceed): return ()
+        case .some(.stop): return nil
+        case .none: return try tryFoldOption(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
+        }
+    }
+
+    /// `try_for_each` into a `Result`: the impl's own where it writes one.
     public func tryForEachResult<Failure>(_ visitor: (Item) throws(Panic) -> RustResult<Void, Failure>)
         throws(Panic) -> RustResult<Void, Failure>
     {
-        try tryFoldResult(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
+        let own = try ownTryForEach { (item: Item) throws(Panic) -> Flow<Void, Failure> in
+            switch try visitor(item) {
+            case .ok: return .proceed(())
+            case .err(let failure): return .stop(failure)
+            }
+        }
+        switch own {
+        case .some(.proceed): return .ok(())
+        case .some(.stop(let failure)): return .err(failure)
+        case .none: return try tryFoldResult(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
+        }
     }
 
     /// `is_sorted_by`: whether `ordered` holds of each item and the one after it. The item it

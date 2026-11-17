@@ -4,6 +4,7 @@
 
 use std::cmp::Ordering;
 use std::num::NonZero;
+use std::ops::ControlFlow;
 
 /// Counts down from its start, writing its own of the methods that take what the call hands.
 pub struct Countdown(pub u32);
@@ -81,6 +82,15 @@ impl Iterator for Countdown {
     fn collect<B: FromIterator<u32>>(self) -> B {
         println!("own collect");
         B::from_iter(std::iter::once(9))
+    }
+
+    fn try_for_each<F, R>(&mut self, mut f: F) -> R
+    where
+        F: FnMut(u32) -> R,
+        R: std::ops::Try<Output = ()>,
+    {
+        println!("own try_for_each {}", self.0);
+        f(self.0)
     }
 
     fn partition<B, F>(self, mut f: F) -> (B, B)
@@ -175,6 +185,33 @@ impl Iterator for Mapped {
         let _mapped = f(self.0);
         panic!("own map {}", self.0)
     }
+
+    fn chain<U>(self, other: U) -> std::iter::Chain<Self, U::IntoIter>
+    where
+        U: IntoIterator<Item = u32>,
+    {
+        drop(other);
+        panic!("own chain {}", self.0)
+    }
+}
+
+/// A trait of the program's whose method bounds `Self::Item`, which an impl at a known item need
+/// not, and whose bound names `Iterator`'s `Item` through it.
+pub trait Largest: Iterator {
+    fn largest(self) -> Option<Self::Item>
+    where
+        Self::Item: Ord;
+}
+
+impl Largest for Countdown {
+    fn largest(self) -> Option<u32> {
+        println!("own largest {}", self.0);
+        Some(self.0)
+    }
+}
+
+fn largest_of<L: Largest<Item = u32>>(items: L) -> Option<u32> {
+    items.largest()
 }
 
 /// Each method that takes what the call hands, through a bound.
@@ -190,6 +227,46 @@ fn through<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
     println!("collect {:?}", make().collect::<Vec<u32>>());
     let (kept, left): (Vec<u32>, Vec<u32>) = make().partition(|value| *value > 1);
     println!("partition {kept:?} {left:?}");
+    println!(
+        "try_for_each {:?}",
+        make().try_for_each(|value| (value > 1).then_some(()))
+    );
+    let flowed = make().try_for_each(|value| {
+        if value > 1 {
+            ControlFlow::Continue(())
+        } else {
+            ControlFlow::Break(value)
+        }
+    });
+    println!("try_for_each {flowed:?}");
+}
+
+/// `try_rfold` into each residual it takes, from the back.
+fn from_the_back<I: DoubleEndedIterator<Item = u32>>(make: impl Fn() -> I) {
+    println!(
+        "try_rfold {:?}",
+        make().try_rfold(0_u32, |sum, value| sum.checked_add(value))
+    );
+    let summed: Result<u32, u32> = make().try_rfold(0, |sum, value| {
+        if value == 2 { Err(sum) } else { Ok(sum + value) }
+    });
+    println!("try_rfold {summed:?}");
+    let flowed = make().try_rfold(0_u32, |sum, value| {
+        if value == 1 {
+            ControlFlow::Break(sum)
+        } else {
+            ControlFlow::Continue(sum + value)
+        }
+    });
+    println!("try_rfold {flowed:?}");
+    let folded = make().try_fold(0_u32, |sum, value| {
+        if value == 3 {
+            ControlFlow::Break(sum)
+        } else {
+            ControlFlow::Continue(sum + value)
+        }
+    });
+    println!("try_fold {folded:?}");
 }
 
 /// Each method whose default reaches another, through a bound.
@@ -219,6 +296,8 @@ pub fn main() {
     reached(|| Reached(4));
     reached(|| [3_u32, 4].into_iter());
     println!("{:?}", largest_by_key([2_u32, 5, 1].into_iter()));
+    from_the_back(|| [1_u32, 2, 3].into_iter());
+    println!("{:?}", largest_of(Countdown(6)));
     // A sum or a product called as the trait's own, of the standard library's impl.
     println!(
         "{} {}",

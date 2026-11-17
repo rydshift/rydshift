@@ -342,25 +342,43 @@ export function tryFoldResult<T, U, E>(
   return flow.tag === "Break" ? flow[0] : { ok: true, value: flow[0] };
 }
 
+/** `try_for_each` into an `Option`, through the iterator's own `try_for_each` where it has one. */
 export function tryForEachOption<T>(self: Iter<T>, visitor: (value: T) => Option<undefined>): Option<undefined> {
-  return tryFoldOption<T, undefined>(self, undefined, (_state, value) => visitor(value));
+  const flow = self.tryForEach<null>((value) => (isPresent(visitor(value)) ? proceed(undefined) : stop(null)));
+  return flow.tag === "Break" ? null : some(undefined);
 }
 
+/** `try_for_each` into a `Result`, through the iterator's own `try_for_each` where it has one. */
 export function tryForEachResult<T, E>(self: Iter<T>, visitor: (value: T) => Result<undefined, E>): Result<undefined, E> {
-  return tryFoldResult<T, undefined, E>(self, undefined, (_state, value) => visitor(value));
+  const flow = self.tryForEach<Result<never, E>>((value) => {
+    const result = visitor(value);
+    return result.ok ? proceed(undefined) : stop(result);
+  });
+  return flow.tag === "Break" ? flow[0] : { ok: true, value: undefined };
 }
 
-export function tryFoldControlFlow<T, U, B>(
+export function tryRfoldOption<T, U>(
   self: Iter<T>,
   initial: U,
-  folder: (accumulator: U, value: T) => ControlFlow<B, U>,
-  codecs?: FoldCodecs,
-): ControlFlow<B, U> {
-  return self.tryFold(initial, folder, codecs);
+  folder: (accumulator: U, value: T) => Option<U>,
+): Option<U> {
+  const flow = self.tryRfold<U, null>(initial, (accumulated, value) => {
+    const result = folder(accumulated, value);
+    return isPresent(result) ? proceed(unwrapSome(result)) : stop(null);
+  });
+  return flow.tag === "Break" ? null : some(flow[0]);
 }
 
-export function tryForEachControlFlow<T, B>(self: Iter<T>, visitor: (value: T) => ControlFlow<B, void>): ControlFlow<B, void> {
-  return tryFoldControlFlow<T, void, B>(self, undefined, (_state, value) => visitor(value));
+export function tryRfoldResult<T, U, E>(
+  self: Iter<T>,
+  initial: U,
+  folder: (accumulator: U, value: T) => Result<U, E>,
+): Result<U, E> {
+  const flow = self.tryRfold<U, Result<never, E>>(initial, (accumulated, value) => {
+    const result = folder(accumulated, value);
+    return result.ok ? proceed(result.value) : stop(result);
+  });
+  return flow.tag === "Break" ? flow[0] : { ok: true, value: flow[0] };
 }
 
 export function next<T>(self: Iter<T>): Option<T> {

@@ -240,6 +240,8 @@ impl<'ir> Lowering<'ir, '_> {
             }
             IterFunction::TryFoldOption => call_method("tryFoldOption", rest, Panics::May),
             IterFunction::TryFoldResult => call_method("tryFoldResult", rest, Panics::May),
+            IterFunction::TryRfoldOption => call_method("tryRfoldOption", rest, Panics::May),
+            IterFunction::TryRfoldResult => call_method("tryRfoldResult", rest, Panics::May),
             IterFunction::TryForEachOption => call_method("tryForEachOption", rest, Panics::May),
             IterFunction::TryForEachResult => call_method("tryForEachResult", rest, Panics::May),
             IterFunction::IsSortedBy => call_method("isSortedBy", rest, Panics::May),
@@ -326,7 +328,7 @@ impl<'ir> Lowering<'ir, '_> {
                     Panics::May,
                 )
             }
-            IterFunction::TryFold | IterFunction::TryForEach => {
+            IterFunction::TryFold | IterFunction::TryForEach | IterFunction::TryRfold => {
                 self.module
                     .error(span, "rydshift: a `try_` method without its residual");
                 return None;
