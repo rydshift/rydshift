@@ -20,6 +20,7 @@ use super::super::names::Positional;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::trait_records::TraitMethod;
+use super::program_callables::Called;
 use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
 use crate::calls::std_traits::StdTraitCall;
@@ -151,8 +152,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         called,
                         &callee.function.output,
                         output,
-                        call,
-                        (callee.parent_generics, &callee.function.generics),
+                        Called {
+                            call,
+                            generics: (callee.parent_generics, &callee.function.generics),
+                        },
                         span,
                     ),
                     None => called,
@@ -411,7 +414,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &callee.function.generics,
                 &call.type_arguments,
                 &|parameter, argument, glue| {
-                    self.callable_glue(parameter, argument, glue, call, generics)
+                    self.callable_glue(parameter, argument, glue, Called { call, generics })
                 },
             ));
         }

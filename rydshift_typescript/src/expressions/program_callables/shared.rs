@@ -6,7 +6,6 @@
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::Call;
-use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -16,6 +15,7 @@ use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::dynamic::ClosureMethod;
 use super::super::super::runtime::option_result::OptionResultMethod;
+use super::Called;
 use super::fields::Direction;
 use super::held_by;
 
@@ -199,8 +199,7 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         (turns, held, made): (&[Turn], &[Type], &[Type]),
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -211,13 +210,13 @@ impl<'a> TsCodegen<'_, 'a> {
             else {
                 continue;
             };
-            if !self.holds_program_callable(held, made, call, generics) {
+            if !self.holds_program_callable(held, made, Called { call, generics }) {
                 continue;
             }
             let turned = |direction: Direction| {
                 let mut handed = vec![
                     js.ident(&container),
-                    self.direction_mapping(held, made, call, generics, direction, span),
+                    self.direction_mapping(held, made, Called { call, generics }, direction, span),
                 ];
                 if turn.remade {
                     handed.push(self.callable_remake(made, call, span));
@@ -243,8 +242,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: JsExpression<'a>,
         (held, made): (&[Type], &[Type]),
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -256,14 +254,14 @@ impl<'a> TsCodegen<'_, 'a> {
             let (Some(held), Some(made)) = (held.get(position), made.get(position)) else {
                 continue;
             };
-            if !self.holds_program_callable(held, made, call, generics) {
+            if !self.holds_program_callable(held, made, Called { call, generics }) {
                 continue;
             }
             value = self.js.call(
                 self.runtime_member(RuntimeValue::Result, method.as_str()),
                 [
                     value,
-                    self.direction_mapping(held, made, call, generics, direction, span),
+                    self.direction_mapping(held, made, Called { call, generics }, direction, span),
                 ],
             );
         }
@@ -277,8 +275,7 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         (held, made): (&Type, &Type),
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -287,7 +284,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Closure, ClosureMethod::ItemsOf.as_str()),
             [
                 value,
-                self.direction_mapping(held, made, call, generics, direction, span),
+                self.direction_mapping(held, made, Called { call, generics }, direction, span),
             ],
         );
         // What the caller holds is typed as its iterator, which yields its items again.
@@ -306,8 +303,7 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         (held, made): (&Type, &Type),
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -316,7 +312,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Closure, ClosureMethod::VariantOf.as_str()),
             [
                 value,
-                self.direction_mapping(held, made, call, generics, direction, span),
+                self.direction_mapping(held, made, Called { call, generics }, direction, span),
             ],
         );
         JsExpression::new_ts_as_expression(

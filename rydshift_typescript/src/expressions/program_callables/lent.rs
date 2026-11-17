@@ -5,8 +5,6 @@
 //! between.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::call::Call;
-use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -16,6 +14,7 @@ use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::dynamic::ClosureMethod;
 use super::super::super::runtime::javascript::ReferenceField;
+use super::Called;
 use super::fields::Direction;
 use super::held_by;
 use crate::index_number;
@@ -29,8 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
         declared: &Type,
         actual: &Type,
         mutable: bool,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
@@ -38,12 +36,19 @@ impl<'a> TsCodegen<'_, 'a> {
         if mutable && self.reference_is_boxed(actual) {
             let lent = self.spill("lent", value, actual);
             let place = || js.member(js.ident(&lent), ReferenceField::Value.as_str());
-            let handed = self.program_callables_in(place(), declared, actual, call, generics, span);
+            let handed = self.program_callables_in(
+                place(),
+                declared,
+                actual,
+                Called { call, generics },
+                span,
+            );
             self.push(js.expr_stmt(js.assign(
                 js.target_member(js.ident(&lent), ReferenceField::Value.as_str()),
                 handed,
             )));
-            let back = self.program_values_in(place(), declared, actual, call, generics, span);
+            let back =
+                self.program_values_in(place(), declared, actual, Called { call, generics }, span);
             let restore = js.expr_stmt(js.assign(
                 js.target_member(js.ident(&lent), ReferenceField::Value.as_str()),
                 back,
@@ -63,17 +68,29 @@ impl<'a> TsCodegen<'_, 'a> {
         // copy of it made what generic code takes is what it reads.
         if !in_place {
             if let Some((held, made)) = super::transparent(declared, actual) {
-                return self.lent_callables(value, held, made, mutable, call, generics, span);
+                return self.lent_callables(
+                    value,
+                    held,
+                    made,
+                    mutable,
+                    Called { call, generics },
+                    span,
+                );
             }
-            return self.program_callables_in(value, declared, actual, call, generics, span);
+            return self.program_callables_in(
+                value,
+                declared,
+                actual,
+                Called { call, generics },
+                span,
+            );
         }
         let lent = self.spill("lent", value, actual);
         let handed = self.converted_in_place(
             &lent,
             declared,
             actual,
-            call,
-            generics,
+            Called { call, generics },
             Direction::Handed,
             span,
         );
@@ -84,8 +101,7 @@ impl<'a> TsCodegen<'_, 'a> {
             &lent,
             declared,
             actual,
-            call,
-            generics,
+            Called { call, generics },
             Direction::GivenBack,
             span,
         );
@@ -123,8 +139,7 @@ impl<'a> TsCodegen<'_, 'a> {
         lent: &str,
         declared: &Type,
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> Vec<Statement<'a>> {
@@ -144,7 +159,8 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 ClosureMethod::MapInPlace
             };
-            let mapping = self.direction_mapping(held, made, call, generics, direction, span);
+            let mapping =
+                self.direction_mapping(held, made, Called { call, generics }, direction, span);
             return vec![js.expr_stmt(js.call(
                 self.runtime_member(RuntimeValue::Closure, method.as_str()),
                 [js.ident(lent), mapping],
@@ -155,23 +171,39 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .zip(made)
                 .enumerate()
-                .filter(|(_, (held, made))| self.holds_program_callable(held, made, call, generics))
+                .filter(|(_, (held, made))| {
+                    self.holds_program_callable(held, made, Called { call, generics })
+                })
                 .map(|(position, (held, made))| {
                     let index = || js.number(index_number(position));
                     let part = js.index(js.ident(lent), index());
                     let converted = match direction {
-                        Direction::Handed => {
-                            self.program_callables_in(part, held, made, call, generics, span)
-                        }
-                        Direction::GivenBack => {
-                            self.program_values_in(part, held, made, call, generics, span)
-                        }
+                        Direction::Handed => self.program_callables_in(
+                            part,
+                            held,
+                            made,
+                            Called { call, generics },
+                            span,
+                        ),
+                        Direction::GivenBack => self.program_values_in(
+                            part,
+                            held,
+                            made,
+                            Called { call, generics },
+                            span,
+                        ),
                     };
                     js.expr_stmt(js.assign(js.target_index(js.ident(lent), index()), converted))
                 })
                 .collect();
         }
-        self.adt_fields_converted(lent, declared, actual, call, generics, direction, span)
+        self.adt_fields_converted(
+            lent,
+            (declared, actual),
+            Called { call, generics },
+            direction,
+            span,
+        )
     }
 
     /// The function that turns each element of type `made`, which the callee declares as `held`,
@@ -180,8 +212,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         held: &Type,
         made: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -193,13 +224,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.ident(&name),
                     held,
                     made,
-                    call,
-                    generics,
+                    Called { call, generics },
                     span,
                 ),
-                Direction::GivenBack => {
-                    self.program_values_in(self.js.ident(&name), held, made, call, generics, span)
-                }
+                Direction::GivenBack => self.program_values_in(
+                    self.js.ident(&name),
+                    held,
+                    made,
+                    Called { call, generics },
+                    span,
+                ),
             });
         });
         body.push(self.js.ret(converted));

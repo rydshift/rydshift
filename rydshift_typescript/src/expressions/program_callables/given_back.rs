@@ -3,8 +3,6 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::Call;
-use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -13,6 +11,7 @@ use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::dynamic::ClosureMethod;
 use super::super::super::runtime::option_result::OptionResultMethod;
+use super::Called;
 use super::fields::Direction;
 use super::{held_by, shared, transparent};
 use crate::index_number;
@@ -26,12 +25,11 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         declared: &Type,
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let (parent, own) = generics;
-        if !self.holds_program_callable(declared, actual, call, generics) {
+        if !self.holds_program_callable(declared, actual, Called { call, generics }) {
             return value;
         }
         let direct = self
@@ -52,10 +50,16 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mapping = |held: &Type, made: &Type| {
-            self.direction_mapping(held, made, call, generics, Direction::GivenBack, span)
+            self.direction_mapping(
+                held,
+                made,
+                Called { call, generics },
+                Direction::GivenBack,
+                span,
+            )
         };
         if let Some((held, made)) = transparent(declared, actual) {
-            return self.program_values_in(value, held, made, call, generics, span);
+            return self.program_values_in(value, held, made, Called { call, generics }, span);
         }
         if let Some((held, made)) = held_by(declared, actual, StdType::Option) {
             return self.js.call(
@@ -73,10 +77,8 @@ impl<'a> TsCodegen<'_, 'a> {
             let given = self.spill("given", value, actual);
             let converted = self.adt_fields_converted(
                 &given,
-                declared,
-                actual,
-                call,
-                generics,
+                (declared, actual),
+                Called { call, generics },
                 Direction::GivenBack,
                 span,
             );
@@ -117,7 +119,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.ident(&tuple),
                         self.js.number(index_number(position)),
                     );
-                    self.program_values_in(part, held, made, call, generics, span)
+                    self.program_values_in(part, held, made, Called { call, generics }, span)
                 })
                 .collect();
             return JsExpression::new_ts_as_expression(
@@ -132,8 +134,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 container,
                 actual,
-                call,
-                generics,
+                Called { call, generics },
                 Direction::GivenBack,
                 span,
             );
@@ -143,22 +144,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 items,
                 actual,
-                call,
-                generics,
+                Called { call, generics },
                 Direction::GivenBack,
                 span,
             );
         }
         if let Some(parts) = shared::result_parts(declared, actual) {
-            return self.result_callables(value, parts, call, generics, Direction::GivenBack, span);
+            return self.result_callables(
+                value,
+                parts,
+                Called { call, generics },
+                Direction::GivenBack,
+                span,
+            );
         }
         if let Some(parts) = shared::variant_parts(declared, actual) {
             return self.variant_callables(
                 value,
                 parts,
                 actual,
-                call,
-                generics,
+                Called { call, generics },
                 Direction::GivenBack,
                 span,
             );

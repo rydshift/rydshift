@@ -28,6 +28,13 @@ use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use crate::index_number;
 
+/// A call of generic code, and the generics that declare what it takes.
+#[derive(Clone, Copy)]
+pub(crate) struct Called<'c> {
+    pub(crate) call: &'c Call,
+    pub(crate) generics: (Option<&'c Generics>, &'c Generics),
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, of `ty`, as the function generic code takes where `ty` is a type of the program's
     /// that implements a function trait the call's proofs select; `value` itself otherwise.
@@ -170,11 +177,10 @@ impl<'a> TsCodegen<'_, 'a> {
         parameter: &rydshift_ir::generics::GenericParamId,
         argument: &Type,
         glue: JsExpression<'a>,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
     ) -> JsExpression<'a> {
         let declared = Type::Parameter(parameter.clone());
-        if !self.holds_program_callable(&declared, argument, call, generics) {
+        if !self.holds_program_callable(&declared, argument, Called { call, generics }) {
             return glue;
         }
         self.js.call(
@@ -191,12 +197,11 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         declared: &Type,
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let (parent, own) = generics;
-        if !self.holds_program_callable(declared, actual, call, generics) {
+        if !self.holds_program_callable(declared, actual, Called { call, generics }) {
             return value;
         }
         if self
@@ -218,17 +223,22 @@ impl<'a> TsCodegen<'_, 'a> {
             if self.callable_parameter_type(pointee, parent, own).is_some() {
                 return self.program_callable(value, actual, call, span);
             }
-            return self.lent_callables(value, pointee, made, *mutable, call, generics, span);
+            return self.lent_callables(
+                value,
+                pointee,
+                made,
+                *mutable,
+                Called { call, generics },
+                span,
+            );
         }
         // A struct or an enum moved to it has each field that holds one turned in place.
         if let (Type::Adt(..), Type::Adt(..)) = (declared, actual) {
             let moved = self.spill("moved", value, actual);
             let converted = self.adt_fields_converted(
                 &moved,
-                declared,
-                actual,
-                call,
-                generics,
+                (declared, actual),
+                Called { call, generics },
                 Direction::Handed,
                 span,
             );
@@ -238,10 +248,10 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.ident(&moved);
         }
         if let Some((held, made)) = transparent(declared, actual) {
-            return self.program_callables_in(value, held, made, call, generics, span);
+            return self.program_callables_in(value, held, made, Called { call, generics }, span);
         }
         if let Some((held, made)) = held_by(declared, actual, StdType::Option) {
-            let mapping = self.callables_mapping(held, made, call, generics, span);
+            let mapping = self.callables_mapping(held, made, Called { call, generics }, span);
             return self.js.call(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
                 [value, mapping],
@@ -256,7 +266,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None
             }
         }) {
-            let mapping = self.callables_mapping(held, made, call, generics, span);
+            let mapping = self.callables_mapping(held, made, Called { call, generics }, span);
             return self.js.call(
                 self.runtime_member(RuntimeValue::Closure, ClosureMethod::CallablesOf.as_str()),
                 [value, mapping],
@@ -275,7 +285,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.ident(&tuple),
                         self.js.number(index_number(position)),
                     );
-                    self.program_callables_in(part, held, made, call, generics, span)
+                    self.program_callables_in(part, held, made, Called { call, generics }, span)
                 })
                 .collect();
             return self.js.array(parts);
@@ -285,8 +295,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 container,
                 actual,
-                call,
-                generics,
+                Called { call, generics },
                 Direction::Handed,
                 span,
             );
@@ -296,22 +305,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 items,
                 actual,
-                call,
-                generics,
+                Called { call, generics },
                 Direction::Handed,
                 span,
             );
         }
         if let Some(parts) = shared::result_parts(declared, actual) {
-            return self.result_callables(value, parts, call, generics, Direction::Handed, span);
+            return self.result_callables(
+                value,
+                parts,
+                Called { call, generics },
+                Direction::Handed,
+                span,
+            );
         }
         if let Some(parts) = shared::variant_parts(declared, actual) {
             return self.variant_callables(
                 value,
                 parts,
                 actual,
-                call,
-                generics,
+                Called { call, generics },
                 Direction::Handed,
                 span,
             );
@@ -328,11 +341,16 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         held: &Type,
         made: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        self.direction_mapping(held, made, call, generics, Direction::Handed, span)
+        self.direction_mapping(
+            held,
+            made,
+            Called { call, generics },
+            Direction::Handed,
+            span,
+        )
     }
 
     /// Whether the caller's `actual` holds, where the callee declares `declared` to hold a type
@@ -342,10 +360,14 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         declared: &Type,
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
     ) -> bool {
-        self.holds_program_callable_within(declared, actual, call, generics, &mut Vec::new())
+        self.holds_program_callable_within(
+            declared,
+            actual,
+            Called { call, generics },
+            &mut Vec::new(),
+        )
     }
 
     /// The same, inside the structs and enums `within`, which a recursive one reaches again.
@@ -353,8 +375,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         declared: &Type,
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         within: &mut Vec<Type>,
     ) -> bool {
         let (parent, own) = generics;
@@ -379,7 +400,7 @@ impl<'a> TsCodegen<'_, 'a> {
             (declared, actual)
         {
             return held.iter().zip(made).any(|(held, made)| {
-                self.holds_program_callable_within(held, made, call, generics, within)
+                self.holds_program_callable_within(held, made, Called { call, generics }, within)
             });
         }
         if let (Type::Array { element: held, .. }, Type::Array { element: made, .. })
@@ -387,9 +408,14 @@ impl<'a> TsCodegen<'_, 'a> {
         | (Type::Reference { pointee: held, .. }, Type::Reference { pointee: made, .. }) =
             (declared, actual)
         {
-            return self.holds_program_callable_within(held, made, call, generics, within);
+            return self.holds_program_callable_within(
+                held,
+                made,
+                Called { call, generics },
+                within,
+            );
         }
-        self.adt_holds_program_callable(declared, actual, call, generics, within)
+        self.adt_holds_program_callable(declared, actual, Called { call, generics }, within)
     }
 }
 

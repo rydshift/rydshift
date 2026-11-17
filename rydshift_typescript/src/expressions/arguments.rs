@@ -13,6 +13,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
+use super::program_callables::Called;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
@@ -49,16 +50,20 @@ impl<'a> TsCodegen<'_, 'a> {
             ty if self.holds_program_callable(
                 &declared,
                 ty,
-                call,
-                (callee.parent_generics, &callee.function.generics),
+                Called {
+                    call,
+                    generics: (callee.parent_generics, &callee.function.generics),
+                },
             ) =>
             {
                 self.program_callables_in(
                     value,
                     &declared,
                     ty,
-                    call,
-                    (callee.parent_generics, &callee.function.generics),
+                    Called {
+                        call,
+                        generics: (callee.parent_generics, &callee.function.generics),
+                    },
                     span,
                 )
             }

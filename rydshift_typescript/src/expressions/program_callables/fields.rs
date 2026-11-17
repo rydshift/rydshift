@@ -5,14 +5,13 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use oxc_span::SPAN;
 use rydshift_ir::adt::{AdtKind, Representation};
-use rydshift_ir::call::Call;
-use rydshift_ir::generics::Generics;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::javascript::AdtField;
+use super::Called;
 
 /// Which way a conversion goes: into what generic code takes, or back to the program's values.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -42,8 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         declared: &Type,
         actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        Called { call, generics }: Called<'_>,
         within: &mut Vec<Type>,
     ) -> bool {
         let (Type::Adt(symbol, held, _), Type::Adt(made_symbol, made, _)) = (declared, actual)
@@ -71,8 +69,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.holds_program_callable_within(
                     &adt.field_type(&field.ty, held),
                     &adt.field_type(&field.ty, made),
-                    call,
-                    generics,
+                    Called { call, generics },
                     within,
                 )
             })
@@ -87,10 +84,8 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn adt_fields_converted(
         &self,
         value: &str,
-        declared: &Type,
-        actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        (declared, actual): (&Type, &Type),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> Vec<Statement<'a>> {
@@ -121,8 +116,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 function: function.clone(),
                 recurs: false,
             });
-            let statements =
-                self.adt_fields_turned(value, declared, actual, call, generics, direction, span);
+            let statements = self.adt_fields_turned(
+                value,
+                (declared, actual),
+                Called { call, generics },
+                direction,
+                span,
+            );
             let recurs = self
                 .converting_adts
                 .borrow_mut()
@@ -156,10 +156,8 @@ impl<'a> TsCodegen<'_, 'a> {
     fn adt_fields_turned(
         &self,
         value: &str,
-        declared: &Type,
-        actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
+        (declared, actual): (&Type, &Type),
+        Called { call, generics }: Called<'_>,
         direction: Direction,
         span: SpanId,
     ) -> Vec<Statement<'a>> {
@@ -179,7 +177,11 @@ impl<'a> TsCodegen<'_, 'a> {
             for (field_index, field) in variant.fields.iter().enumerate() {
                 let field_declared = adt.field_type(&field.ty, held);
                 let field_actual = adt.field_type(&field.ty, made);
-                if !self.holds_program_callable(&field_declared, &field_actual, call, generics) {
+                if !self.holds_program_callable(
+                    &field_declared,
+                    &field_actual,
+                    Called { call, generics },
+                ) {
                     continue;
                 }
                 let Some(key) = self
@@ -198,16 +200,14 @@ impl<'a> TsCodegen<'_, 'a> {
                             read,
                             &field_declared,
                             &field_actual,
-                            call,
-                            generics,
+                            Called { call, generics },
                             span,
                         ),
                         Direction::GivenBack => self.program_values_in(
                             read,
                             &field_declared,
                             &field_actual,
-                            call,
-                            generics,
+                            Called { call, generics },
                             span,
                         ),
                     });
