@@ -290,7 +290,7 @@ public struct ThreadBuilder {
     /// pthread takes, in whole pages.
     static func stackBytes(_ requested: Swift.UInt?) -> Swift.Int {
         let asked = requested.flatMap { (size: Swift.UInt) in Swift.Int(exactly: size) } ?? minimumStack
-        let page = Swift.max(sysconf(_SC_PAGESIZE), 1)
+        let page = Swift.max(sysconf(Int32(_SC_PAGESIZE)), 1)
         let least = Swift.max(asked, pthreadMinimum)
         let (rounded, overflow) = least.addingReportingOverflow(page - 1)
         return overflow ? least : rounded - rounded % page
@@ -312,8 +312,12 @@ final class ThreadStart: @unchecked Sendable {
         var attributes = pthread_attr_t()
         pthread_attr_init(&attributes)
         pthread_attr_setstacksize(&attributes, stack)
-        pthread_attr_setdetachstate(&attributes, PTHREAD_CREATE_DETACHED)
-        var handle: pthread_t? = nil
+        pthread_attr_setdetachstate(&attributes, Int32(PTHREAD_CREATE_DETACHED))
+        #if canImport(Darwin)
+            var handle: pthread_t? = nil
+        #else
+            var handle = pthread_t()
+        #endif
         // From here on the elements of a vector may be lent to two threads at once.
         SharedElements.threaded.store(true, ordering: .releasing)
         let context = Unmanaged.passRetained(start)

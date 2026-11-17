@@ -2,6 +2,7 @@
     import Darwin
 #elseif canImport(Glibc)
     import Glibc
+    import RydshiftSystem
 #endif
 import Synchronization
 
@@ -221,8 +222,12 @@ final class ThreadState: @unchecked Sendable {
         if let held = pthread_getspecific(key) {
             return Unmanaged<ThreadState>.fromOpaque(held).takeUnretainedValue()
         }
-        let state =
-            pthread_main_np() != 0 ? main : ThreadState(RustThread(id: ThreadId.next(), named: nil))
+        #if canImport(Darwin)
+            let isMain = pthread_main_np() != 0
+        #else
+            let isMain = rydshift_is_main_thread() != 0
+        #endif
+        let state = isMain ? main : ThreadState(RustThread(id: ThreadId.next(), named: nil))
         pthread_setspecific(key, Unmanaged.passRetained(state).toOpaque())
         return state
     }

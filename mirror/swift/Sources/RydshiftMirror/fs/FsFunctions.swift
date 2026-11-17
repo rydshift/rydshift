@@ -2,6 +2,7 @@
     import Darwin
 #elseif canImport(Glibc)
     import Glibc
+    import RydshiftSystem
 #endif
 
 /// `std::fs`, `Path`'s functions that ask the file system and `path::absolute`, each as Rust's
@@ -137,7 +138,7 @@ public enum Fs {
             let fallback = ENOTSUP
         #else
             let renamed = withPaths(from, to) { (source: UnsafePointer<CChar>, target: UnsafePointer<CChar>) in
-                Int32(syscall(Swift.Int(SYS_renameat2), AT_FDCWD, source, AT_FDCWD, target, 1))
+                rydshift_rename_noreplace(source, target)
             }
             let fallback = ENOSYS
         #endif

@@ -2,6 +2,7 @@
     import Darwin
 #elseif canImport(Glibc)
     import Glibc
+    import RydshiftSystem
 #endif
 
 /// `io::Error` in the forms of Rust's `Repr` the runtime gives: an operating system's error code,
@@ -234,8 +235,13 @@ public struct IoError: @unchecked Sendable {
     /// into a buffer of 128 bytes.
     static func described(_ code: Int32) -> [UInt8] {
         var buffer = [CChar](repeating: 0, count: 128)
-        let failed = buffer.withUnsafeMutableBufferPointer { (storage: inout UnsafeMutableBufferPointer<CChar>) in
-            strerror_r(code, storage.baseAddress, storage.count) < 0
+        let failed = buffer.withUnsafeMutableBufferPointer { (storage: inout UnsafeMutableBufferPointer<CChar>) -> Swift.Bool in
+            guard let start = storage.baseAddress else { return true }
+            #if canImport(Darwin)
+                return strerror_r(code, start, storage.count) < 0
+            #else
+                return rydshift_strerror_r(code, start, storage.count) < 0
+            #endif
         }
         if failed { return Array("strerror_r failure".utf8) }
         return buffer.prefix { (character: CChar) in character != 0 }.map { (character: CChar) in
