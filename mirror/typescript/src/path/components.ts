@@ -11,12 +11,12 @@ import { compareBytes, equalBytes, type OsBytes } from "./os-str.ts";
 
 /** `path::Prefix`, a Windows path's start, which no Unix path has, but a program may make. */
 export type Prefix =
-	| { readonly tag: "Verbatim"; readonly 0: OsBytes }
-	| { readonly tag: "VerbatimUNC"; readonly 0: OsBytes; readonly 1: OsBytes }
-	| { readonly tag: "VerbatimDisk"; readonly 0: number }
-	| { readonly tag: "DeviceNS"; readonly 0: OsBytes }
-	| { readonly tag: "UNC"; readonly 0: OsBytes; readonly 1: OsBytes }
-	| { readonly tag: "Disk"; readonly 0: number };
+	| { readonly tag: "Verbatim"; 0: OsBytes }
+	| { readonly tag: "VerbatimUNC"; 0: OsBytes; 1: OsBytes }
+	| { readonly tag: "VerbatimDisk"; 0: number }
+	| { readonly tag: "DeviceNS"; 0: OsBytes }
+	| { readonly tag: "UNC"; 0: OsBytes; 1: OsBytes }
+	| { readonly tag: "Disk"; 0: number };
 
 /** `path::PrefixComponent`: the prefix's bytes, and what they were parsed as. */
 export class PrefixComponent {
@@ -25,11 +25,11 @@ export class PrefixComponent {
 
 /** `path::Component`, tagged with its variant's name. */
 export type Component =
-	| { readonly tag: "Prefix"; readonly 0: PrefixComponent }
+	| { readonly tag: "Prefix"; 0: PrefixComponent }
 	| { readonly tag: "RootDir" }
 	| { readonly tag: "CurDir" }
 	| { readonly tag: "ParentDir" }
-	| { readonly tag: "Normal"; readonly 0: OsBytes };
+	| { readonly tag: "Normal"; 0: OsBytes };
 
 const ROOT_DIR: Component = { tag: "RootDir" };
 const CUR_DIR: Component = { tag: "CurDir" };

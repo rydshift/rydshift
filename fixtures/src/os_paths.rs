@@ -20,13 +20,26 @@ fn text() {
     owned.push(OsStr::new("cd"));
     println!("{owned:?} {} {}", owned.len(), owned.capacity() >= 4);
     let borrowed: &OsStr = &owned;
-    println!("{:?} {:?} {}", borrowed.to_str(), borrowed.to_string_lossy(), borrowed.is_empty());
+    println!(
+        "{:?} {:?} {}",
+        borrowed.to_str(),
+        borrowed.to_string_lossy(),
+        borrowed.is_empty()
+    );
     let invalid = OsStr::from_bytes(b"x\xffy");
-    println!("{invalid:?} {:?} {}", invalid.to_str(), invalid.to_string_lossy());
+    println!(
+        "{invalid:?} {:?} {}",
+        invalid.to_str(),
+        invalid.to_string_lossy()
+    );
     println!("{}", invalid.display());
     let bytes = OsString::from_vec(vec![0x61, 0x80, 0x62]).into_vec();
     println!("{bytes:?}");
-    println!("{:?} {:?}", OsStr::new("Mixed").to_ascii_lowercase(), OsStr::new("Mixed").to_ascii_uppercase());
+    println!(
+        "{:?} {:?}",
+        OsStr::new("Mixed").to_ascii_lowercase(),
+        OsStr::new("Mixed").to_ascii_uppercase()
+    );
     println!("{}", OsStr::new("ABC").eq_ignore_ascii_case("abc"));
     owned.clear();
     println!("{owned:?} {}", owned.is_empty());
@@ -48,14 +61,31 @@ fn components() {
     println!("{:?}", path.iter().collect::<Vec<_>>());
     println!("{:?}", path.components().rev().collect::<Vec<_>>());
     println!("{:?}", path.ancestors().collect::<Vec<_>>());
-    println!("{:?} {:?} {:?}", path.file_name(), path.file_stem(), path.extension());
+    println!(
+        "{:?} {:?} {:?}",
+        path.file_name(),
+        path.file_stem(),
+        path.extension()
+    );
     println!("{:?} {:?}", path.file_prefix(), path.parent());
-    println!("{} {}", path.is_absolute(), Path::new("rel/a").is_relative());
+    println!(
+        "{} {}",
+        path.is_absolute(),
+        Path::new("rel/a").is_relative()
+    );
     println!("{} {}", path.has_root(), path.starts_with("/usr"));
     println!("{}", path.ends_with("lib.tar.gz"));
     let mut components = Path::new("a/b/c").components();
     components.next_back();
     println!("{:?} {:?}", components.as_path(), components);
+    // A component is `Copy`: a copy whose name a binding replaces leaves the first as it was.
+    if let Some(first) = Path::new("x/y").components().next() {
+        let mut renamed = first;
+        if let Component::Normal(ref mut name) = renamed {
+            *name = std::ffi::OsStr::new("z");
+        }
+        println!("{first:?} {renamed:?}");
+    }
 }
 
 fn built() {
@@ -92,12 +122,24 @@ fn compared() {
     let buffer = PathBuf::from("/a/b");
     let text = OsStr::new("/a/b");
     println!("{} {} {}", path == buffer, buffer == *path, path == text);
-    println!("{} {}", Path::new("/a/./b") == Path::new("/a/b"), Path::new("a//b") == Path::new("a/b"));
+    println!(
+        "{} {}",
+        Path::new("/a/./b") == Path::new("/a/b"),
+        Path::new("a//b") == Path::new("a/b")
+    );
     println!("{:?}", Path::new("/a/b").cmp(Path::new("/a/c")));
     println!("{:?}", Path::new("/a").partial_cmp(Path::new("/a/")));
-    println!("{}", hashed(Path::new("/a/./b")) == hashed(Path::new("/a/b")));
+    println!(
+        "{}",
+        hashed(Path::new("/a/./b")) == hashed(Path::new("/a/b"))
+    );
     println!("{}", hashed(OsStr::new("x")) == hashed(OsStr::new("x")));
-    println!("[{:>10}] [{:<10}] [{:.3}]", Path::new("ab").display(), Path::new("cd").display(), Path::new("efghij").display());
+    println!(
+        "[{:>10}] [{:<10}] [{:.3}]",
+        Path::new("ab").display(),
+        Path::new("cd").display(),
+        Path::new("efghij").display()
+    );
     println!("{:?}", Path::new("tab\there\"q\""));
 }
 

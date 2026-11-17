@@ -6,6 +6,7 @@ use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
 
@@ -264,11 +265,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Fs(FsType::FileType | FsType::FileTimes),
                 _,
             ) => value,
-            // An address is a tag and what the variant holds, and a binding may replace what it
-            // holds in place.
-            Type::Std(StdType::IpAddr | StdType::SocketAddr, _) => {
-                self.js.object_with_spread(value, Vec::new())
-            }
+            // An address and a part of a path are a tag and what the variant holds, and a binding
+            // may replace what it holds in place.
+            Type::Std(
+                StdType::IpAddr
+                | StdType::SocketAddr
+                | StdType::Path(PathType::Component | PathType::Prefix),
+                _,
+            ) => self.js.object_with_spread(value, Vec::new()),
+            // What a path's prefix holds is its own, which nothing changes.
+            Type::Std(StdType::Path(PathType::PrefixComponent), _) => value,
             // A `Poll` and a `Bound` are never changed in place, so one of values that are their
             // own copies is its own copy.
             Type::Std(StdType::Poll | StdType::Bound, arguments)
@@ -317,7 +323,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // Any other standard type that is `Copy` and holds state, as `path::Ancestors` does,
             // is copied by the runtime's clone of it.
             Type::Std(_, _) => self.runtime_copy(value, ty).unwrap_or_else(|| {
-                self.rejected(span, "rydshift: copying a value of this type is not generated")
+                self.rejected(
+                    span,
+                    "rydshift: copying a value of this type is not generated",
+                )
             }),
             Type::Adt(..) | Type::Slice(_) | Type::TraitObject(_) | Type::Host(_) => self.rejected(
                 span,
