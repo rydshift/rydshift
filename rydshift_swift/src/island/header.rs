@@ -1,6 +1,7 @@
 //! The C module a crate's generated Swift calls its island through: a module map and a header
 //! that declares each export the crate's code calls under a C name, bound to the export's
-//! symbol. It declares only: the symbols are the program's island's, which the program links.
+//! symbol. It declares only: the symbols are the program's island's, which the program links,
+//! with the libraries of the system the module map links wherever the module is imported.
 
 use rydshift_ir::adt::{Opaque, Representation};
 use rydshift_ir::backend::OutputFile;
@@ -10,6 +11,7 @@ use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::types::{FloatType, IntType, Type};
 use rydshift_ir::{Crate, CrateKind};
 
+use super::native::Native;
 use crate::paths::{ISLAND_MODULE_MAP, island_header_directory, island_module};
 
 /// The header of the C module, beside its module map.
@@ -50,9 +52,9 @@ pub(crate) fn c_function(export: &str) -> String {
         .collect()
 }
 
-/// The symbol `export` is defined as in the island: Mach-O prefixes a C symbol with `_`.
-pub(crate) fn symbol(export: &str) -> String {
-    format!("_{export}")
+/// The symbol `export` is defined as in the island compiled for `native`.
+pub(crate) fn symbol(native: Native, export: &str) -> String {
+    format!("{}{export}", native.symbol_prefix())
 }
 
 /// The key the program's island knows the crate by, which names the support entries its
@@ -102,6 +104,8 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
     if declarations.is_empty() {
         return Ok(Vec::new());
     }
+    // The island is compiled for the machine the program is built on, where this runs.
+    let native = Native::host()?;
     let key = island_key(krate);
     let entries = ENTRIES
         .iter()
@@ -109,16 +113,21 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
     let mut header = format!(
         "// What the generated Swift of `{key}` calls of the program's island, each export under a C name.\n#pragma once\n\n#include <stdbool.h>\n#include <stdint.h>\n\n"
     );
-    for line in entries.chain(declarations) {
-        header.push_str(&line);
+    for declared in entries.chain(declarations) {
+        header.push_str(&declared.spelled(native));
         header.push('\n');
     }
+    let links: String = native
+        .libraries()
+        .iter()
+        .map(|library| format!("    link \"{library}\"\n"))
+        .collect();
     let directory = island_header_directory(krate);
     Ok(vec![
         OutputFile {
             path: directory.join(ISLAND_MODULE_MAP),
             code: format!(
-                "module {} {{\n    header \"{HEADER}\"\n    export *\n}}\n",
+                "module {} {{\n    header \"{HEADER}\"\n{links}    export *\n}}\n",
                 island_module(krate)?
             ),
         },
@@ -130,7 +139,7 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
 }
 
 /// Declares `function` when it is reached through an export.
-fn declare(function: &Function, declarations: &mut Vec<String>) -> Result<(), String> {
+fn declare(function: &Function, declarations: &mut Vec<Declaration>) -> Result<(), String> {
     if let Code::Island(island) = &function.code {
         declarations.push(island_declaration(island, &function.output)?);
     }
@@ -139,7 +148,7 @@ fn declare(function: &Function, declarations: &mut Vec<String>) -> Result<(), St
 
 /// The declaration of the export of an island function that gives `output`. One whose values
 /// cross as bytes takes and gives nothing: they cross through the support's buffers.
-fn island_declaration(island: &Island, output: &Type) -> Result<String, String> {
+fn island_declaration(island: &Island, output: &Type) -> Result<Declaration, String> {
     match island.convention {
         Convention::Bytes => Ok(declaration("void", &island.export, "void")),
         Convention::Direct => {
@@ -180,13 +189,33 @@ fn direct_param(index: usize, ty: &Type) -> Result<String, String> {
     }
 }
 
+/// A C function that gives `output`, of `params`, bound to the symbol of `export`.
+struct Declaration {
+    output: String,
+    export: String,
+    params: String,
+}
+
+impl Declaration {
+    /// It in C, bound to the symbol the island compiled for `native` defines.
+    fn spelled(&self, native: Native) -> String {
+        format!(
+            "{} {}({}) __asm__(\"{}\");",
+            self.output,
+            c_function(&self.export),
+            self.params,
+            symbol(native, &self.export)
+        )
+    }
+}
+
 /// A C function bound to the symbol of `export`.
-fn declaration(output: &str, export: &str, params: &str) -> String {
-    format!(
-        "{output} {}({params}) __asm__(\"{}\");",
-        c_function(export),
-        symbol(export)
-    )
+fn declaration(output: &str, export: &str, params: &str) -> Declaration {
+    Declaration {
+        output: output.to_owned(),
+        export: export.to_owned(),
+        params: params.to_owned(),
+    }
 }
 
 /// The error of a value selected to cross as itself that cannot.
@@ -234,7 +263,7 @@ mod tests {
     use rydshift_ir::island::shim::entry_exports;
     use rydshift_ir::types::{IntType, Type};
 
-    use super::{ENTRIES, c_function, export_name, island_declaration};
+    use super::{ENTRIES, Native, c_function, export_name, island_declaration};
 
     #[test]
     fn an_export_is_named_in_c_by_its_letters_and_digits() {
@@ -264,7 +293,7 @@ mod tests {
             }],
         };
         assert_eq!(
-            island_declaration(&island, &Type::Int(IntType::Usize)),
+            island_declaration(&island, &Type::Int(IntType::Usize)).map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "uintptr_t rydshift_lib_c_island_3(int32_t argument0) __asm__(\"_rydshift:lib:c:island:3\");"
                     .to_owned()
@@ -275,7 +304,8 @@ mod tests {
             ..island
         };
         assert_eq!(
-            island_declaration(&nothing, &Type::Unit),
+            island_declaration(&nothing, &Type::Unit)
+                .map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "void rydshift_lib_c_island_3(void) __asm__(\"_rydshift:lib:c:island:3\");"
                     .to_owned()
@@ -317,7 +347,7 @@ mod tests {
             ],
         };
         assert_eq!(
-            island_declaration(&island, &Type::Bool),
+            island_declaration(&island, &Type::Bool).map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "bool rydshift_lib_c_island_4(const uint8_t *_Nullable argument0_start, uintptr_t argument0_length, uint32_t *_Nullable argument1_start, uintptr_t argument1_length, const uint8_t *_Nullable argument2_start, uintptr_t argument2_length) __asm__(\"_rydshift:lib:c:island:4\");"
                     .to_owned()
@@ -336,9 +366,18 @@ mod tests {
             }],
         };
         assert_eq!(
-            island_declaration(&island, &Type::Str),
+            island_declaration(&island, &Type::Str)
+                .map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "void rydshift_bin_tool_island_0(void) __asm__(\"_rydshift:bin:tool:island:0\");"
+                    .to_owned()
+            )
+        );
+        assert_eq!(
+            island_declaration(&island, &Type::Str)
+                .map(|declared| declared.spelled(Native::LinuxX86)),
+            Ok(
+                "void rydshift_bin_tool_island_0(void) __asm__(\"rydshift:bin:tool:island:0\");"
                     .to_owned()
             )
         );

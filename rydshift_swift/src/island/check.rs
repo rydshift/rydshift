@@ -9,6 +9,7 @@ use rydshift_ir::island::shim::entry_exports;
 
 use super::archive::defined_symbols;
 use super::header::symbol;
+use super::native::Native;
 
 /// What is wrong with `island`.
 pub(crate) fn check_island(island: &BuiltIsland<'_>) -> Result<(), String> {
@@ -28,13 +29,18 @@ fn check(held: &[&Manifest], triple: &str, defined: &BTreeSet<String>) -> Result
         return Ok(());
     };
     let name = &built.crate_name;
+    let native = Native::of_triple(triple).ok_or_else(|| {
+        format!(
+            "rydshift: the island of `{name}` is compiled for {triple}, which is no machine the Swift back end hosts islands on"
+        )
+    })?;
     for manifest in held {
         let entries = entry_exports(&crate_key(manifest.unit, &manifest.crate_name));
         let missing = manifest
             .exports
             .iter()
             .chain(&entries)
-            .find(|export| !defined.contains(&symbol(export)));
+            .find(|export| !defined.contains(&symbol(native, export)));
         if let Some(export) = missing {
             return Err(format!(
                 "rydshift: the island of `{name}` has no export `{export}`: what it reaches is not compiled for {triple}"
@@ -54,7 +60,7 @@ mod tests {
     use rydshift_ir::translation::Panics;
 
     use super::check;
-    use crate::capabilities::apple_target;
+    use crate::island::native::Native;
 
     const TRIPLE: &str = "aarch64-apple-darwin";
 
@@ -62,7 +68,7 @@ mod tests {
         Manifest {
             crate_name: "codec".to_owned(),
             unit: Unit::Library,
-            target: apple_target(TRIPLE),
+            target: Native::MacArm.target(),
             threads: false,
             atomic_width: 64,
             overflow_checks: true,
@@ -114,6 +120,25 @@ mod tests {
             )
             .collect();
         assert!(check(&[&manifest()], TRIPLE, &defined).is_err());
+    }
+
+    #[test]
+    fn an_elf_island_names_its_exports_without_an_underscore() {
+        let defined: BTreeSet<String> = std::iter::once("rydshift:lib:codec:island:4".to_owned())
+            .chain(entry_exports("lib:codec"))
+            .collect();
+        assert_eq!(
+            check(&[&manifest()], "x86_64-unknown-linux-gnu", &defined),
+            Ok(())
+        );
+        let underscored = symbols("lib:codec", &["rydshift:lib:codec:island:4"]);
+        assert!(check(&[&manifest()], "x86_64-unknown-linux-gnu", &underscored).is_err());
+    }
+
+    #[test]
+    fn an_island_of_no_machine_hosted_is_refused() {
+        let defined = symbols("lib:codec", &["rydshift:lib:codec:island:4"]);
+        assert!(check(&[&manifest()], "wasm32-wasip1", &defined).is_err());
     }
 
     #[test]

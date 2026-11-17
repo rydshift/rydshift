@@ -1,5 +1,6 @@
 //! The symbols a static library defines, as the linker finds them: the symbol table that is the
-//! first member of a BSD archive, which rustc and `ranlib` write on Apple's platforms.
+//! first member of the archive, a BSD one's as rustc and `ranlib` write it on Apple's platforms,
+//! or a GNU one's as they write it on Linux.
 
 use std::collections::BTreeSet;
 
@@ -16,10 +17,18 @@ const LONG_NAME: &str = "#1/";
 /// How wide the offsets and lengths of a symbol table are.
 #[derive(Clone, Copy)]
 enum Width {
-    /// `__.SYMDEF`: four bytes.
+    /// `__.SYMDEF` or `/`: four bytes.
     Narrow,
-    /// `__.SYMDEF_64`: eight bytes.
+    /// `__.SYMDEF_64` or `/SYM64/`: eight bytes.
     Wide,
+}
+
+/// The order of a word's bytes: a BSD table's is the target's, little-endian on every machine
+/// an island is compiled for, and a GNU table's always big-endian.
+#[derive(Clone, Copy)]
+enum Order {
+    Little,
+    Big,
 }
 
 /// The names of the symbols the archive `bytes` defines, as its symbol table lists them.
@@ -46,34 +55,51 @@ pub(crate) fn defined_symbols(bytes: &[u8]) -> Result<BTreeSet<String>, String> 
         }
         None => (written, data),
     };
-    let width = match name {
-        "__.SYMDEF" | "__.SYMDEF SORTED" => Width::Narrow,
-        "__.SYMDEF_64" | "__.SYMDEF_64 SORTED" => Width::Wide,
-        other => {
-            return Err(format!(
-                "its first member is `{other}`, not a symbol table: `ranlib` writes one"
-            ));
-        }
-    };
-    symbols(content, width)
+    match name {
+        "__.SYMDEF" | "__.SYMDEF SORTED" => bsd_symbols(content, Width::Narrow),
+        "__.SYMDEF_64" | "__.SYMDEF_64 SORTED" => bsd_symbols(content, Width::Wide),
+        "/" => gnu_symbols(content, Width::Narrow),
+        "/SYM64/" => gnu_symbols(content, Width::Wide),
+        other => Err(format!(
+            "its first member is `{other}`, not a symbol table: `ranlib` writes one"
+        )),
+    }
 }
 
-/// The names a symbol table lists: the length of its entries, each the offset of its name and
-/// of its member, then the length of its names and the names. Apple's targets are
-/// little-endian, and the archive is written in their order.
-fn symbols(table: &[u8], width: Width) -> Result<BTreeSet<String>, String> {
+/// The names a GNU symbol table lists: how many there are, the offset of the member that
+/// defines each, then their names, each ended by a zero.
+fn gnu_symbols(table: &[u8], width: Width) -> Result<BTreeSet<String>, String> {
     let mut reader = Reader { rest: table };
-    let entries_length = reader.word(width)?;
+    let count = reader.word(width, Order::Big)?;
+    for _ in 0..count {
+        reader.word(width, Order::Big)?;
+    }
+    let mut names = reader.rest.split(|byte| *byte == 0);
+    let mut defined = BTreeSet::new();
+    for _ in 0..count {
+        let name = names
+            .next()
+            .ok_or_else(|| "a symbol's name is past the end of the symbol table".to_owned())?;
+        defined.insert(String::from_utf8_lossy(name).into_owned());
+    }
+    Ok(defined)
+}
+
+/// The names a BSD symbol table lists: the length of its entries, each the offset of its name
+/// and of its member, then the length of its names and the names.
+fn bsd_symbols(table: &[u8], width: Width) -> Result<BTreeSet<String>, String> {
+    let mut reader = Reader { rest: table };
+    let entries_length = reader.word(width, Order::Little)?;
     let mut entries = Reader {
         rest: reader.take(entries_length)?,
     };
-    let names_length = reader.word(width)?;
+    let names_length = reader.word(width, Order::Little)?;
     let names = reader.take(names_length)?;
     let mut defined = BTreeSet::new();
     while !entries.rest.is_empty() {
-        let offset = entries.word(width)?;
+        let offset = entries.word(width, Order::Little)?;
         // The member that defines it.
-        entries.word(width)?;
+        entries.word(width, Order::Little)?;
         let name = names
             .get(offset..)
             .ok_or_else(|| "a symbol's name is past the end of the symbol table".to_owned())?;
@@ -100,18 +126,26 @@ impl<'bytes> Reader<'bytes> {
     }
 
     /// The next offset or length of a symbol table.
-    fn word(&mut self, width: Width) -> Result<usize, String> {
+    fn word(&mut self, width: Width, order: Order) -> Result<usize, String> {
         let too_large = |_| "a symbol table's offset is larger than memory".to_owned();
         match width {
             Width::Narrow => {
                 let bytes =
                     <[u8; 4]>::try_from(self.take(4)?).map_err(|_| "it is cut short".to_owned())?;
-                usize::try_from(u32::from_le_bytes(bytes)).map_err(too_large)
+                let word = match order {
+                    Order::Little => u32::from_le_bytes(bytes),
+                    Order::Big => u32::from_be_bytes(bytes),
+                };
+                usize::try_from(word).map_err(too_large)
             }
             Width::Wide => {
                 let bytes =
                     <[u8; 8]>::try_from(self.take(8)?).map_err(|_| "it is cut short".to_owned())?;
-                usize::try_from(u64::from_le_bytes(bytes)).map_err(too_large)
+                let word = match order {
+                    Order::Little => u64::from_le_bytes(bytes),
+                    Order::Big => u64::from_be_bytes(bytes),
+                };
+                usize::try_from(word).map_err(too_large)
             }
         }
     }
@@ -208,6 +242,55 @@ mod tests {
         content.extend(name);
         let bytes = long_named("__.SYMDEF_64", &content);
         assert!(defined_symbols(&bytes).unwrap().contains("_wide"));
+    }
+
+    /// A GNU symbol table of `names`, each defined by the member at offset 8, its words `width`
+    /// bytes wide.
+    fn gnu_table(names: &[&str], width: usize) -> Vec<u8> {
+        let word = |value: usize| {
+            let bytes = u64::try_from(value).unwrap().to_be_bytes();
+            bytes
+                .get(bytes.len().checked_sub(width).unwrap()..)
+                .unwrap()
+                .to_vec()
+        };
+        let mut table = word(names.len());
+        for _ in names {
+            table.extend(word(8));
+        }
+        for name in names {
+            table.extend(name.as_bytes());
+            table.push(0);
+        }
+        table
+    }
+
+    #[test]
+    fn a_gnu_table_is_read() {
+        let bytes = archive(
+            "/",
+            &gnu_table(&["rydshift:lib:codec:island:4", "rust_begin_unwind"], 4),
+        );
+        let defined = defined_symbols(&bytes).unwrap();
+        assert!(defined.contains("rydshift:lib:codec:island:4"));
+        assert!(defined.contains("rust_begin_unwind"));
+        assert_eq!(defined.len(), 2);
+    }
+
+    #[test]
+    fn a_wide_gnu_table_is_read() {
+        let bytes = archive("/SYM64/", &gnu_table(&["wide"], 8));
+        assert!(defined_symbols(&bytes).unwrap().contains("wide"));
+    }
+
+    #[test]
+    fn a_gnu_table_short_of_its_names_is_refused() {
+        let mut content = gnu_table(&["only"], 4);
+        let count = content.get_mut(..4).unwrap();
+        count.copy_from_slice(&2_u32.to_be_bytes());
+        content.splice(4..4, 8_u32.to_be_bytes());
+        content.truncate(content.len().checked_sub(1).unwrap());
+        assert!(defined_symbols(&archive("/", &content)).is_err());
     }
 
     #[test]

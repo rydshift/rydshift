@@ -849,21 +849,22 @@ value from then on; `catch_unwind`, `resume_unwind`, `panic_any` and the panic h
 runtime's (`calls/unwind.rs`), a payload of `panic_any` the `DynAny` of a box that owns the
 value, dropped where Rust drops its `Box<dyn Any + Send>`; a panic reports where Rust does
 (`docs/panic-locations.md`). Code of the main actor's
-starts threads as any code does. Its islands are native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
+starts threads as any code does. Its islands are native (`island/`): rustc compiles the crate for the machine the program is built on, a Mac or a Linux machine on x86_64 or aarch64 (`island/native.rs`), as a static
 library, a library's `<crate>.island.a` beside its root file and a binary's
 `bin/<name>.island.a`, which holds its library's and its dependencies' island functions too;
 generated code calls each export through the C ABI. Each crate whose code calls into an
 island has a C module, `RydshiftIsland_<module>`, in `<crate>.island/` beside its root file
-(`island/header.rs`: a module map, and a header that binds each export's C name to its
-Mach-O symbol), which the file imports. A value that is one value of the machine crosses as
+(`island/header.rs`: a module map that links the libraries of the system rustc links a static
+library with, and a header that binds each export's C name to its symbol, which Mach-O spells
+with an underscore and ELF without), which the file imports. A value that is one value of the machine crosses as
 its C type, and a slice of them or a `&str`, where every value of the function crosses as
 itself, as where its elements start and how many there are: the island borrows them where the
 program holds them, and changes a `&mut [T]`'s in place (`island/binding/slices.rs`, the
 runtime's `Island.lendSlice` and its kin). Anything more crosses through the byte codec
 (`island/binding.rs`, `island/wire.rs`, the codec of each struct and enum that crosses its
 `_islandCodec()`); a type whose values stay in the island is a struct of its `IslandHandle`, whose glue releases it through its drop
-export. A built island is checked by its archive's symbol table (`island/archive.rs`,
-`island/check.rs`), and the conformance check links the archive of each program it compiles
+export. A built island is checked by its archive's symbol table, a BSD one on a Mac and a GNU one on
+Linux (`island/archive.rs`, `island/check.rs`), and the conformance check links the archive of each program it compiles
 (`conformance/islands.rs`).
 Rust's five `FpCategory` cases are represented by their variant names; `f32::classify` and
 `f64::classify` map Swift's floating-point classes to those names, and patterns compare them.

@@ -17,7 +17,7 @@ environment: rydshift: cannot read how many threads this machine runs ({error}),
 environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the binary `{}` of an island as no `bin`
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
-environment: rydshift: the Swift back end hosts islands on macOS on x86_64 and aarch64, and this is {os} on {arch}
+environment: rydshift: the Swift back end hosts islands on macOS and Linux on x86_64 and aarch64, and this is {os} on {arch}
 environment: rydshift: the Kotlin back end cannot translate this Rust ({need}) and hosts no islands yet
 environment: rydshift: the Kotlin back end generates no code yet, and the build asked it for the crate `{}`: build with another back end
 environment: rydshift: the Kotlin back end writes no Maven package yet
@@ -1152,6 +1152,7 @@ internal: rydshift: an asserted callable without a callable signature
 internal: rydshift: a buffer of vectored io of no slice
 internal: rydshift: `io::copy` from a `BufReader` without its reader's `Read`
 internal: rydshift: the Swift back end does not translate {what}
+internal: rydshift: the island of `{name}` is compiled for {triple}, which is no machine the Swift back end hosts islands on
 internal: rydshift: Box::leak of what is no box
 internal: rydshift: Box::leak without a box
 internal: rydshift: `from` without its value

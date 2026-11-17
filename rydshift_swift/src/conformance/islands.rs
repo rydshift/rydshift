@@ -50,8 +50,8 @@ impl Islands {
 }
 
 /// Links the island the program `command` makes calls: `own`, a binary's, which holds the
-/// library's and the dependencies' island functions too, else the library's at `library`. What
-/// rustc links a static library with on macOS (`-lSystem -lc -lm`) is libSystem, as `swiftc` is.
+/// library's and the dependencies' island functions too, else the library's at `library`. The
+/// libraries of the system it links come with the C module the code that calls it imports.
 pub(super) fn link(command: &mut Command, own: Option<&Path>, library: &Path) {
     let island = own
         .filter(|archive| archive.is_file())

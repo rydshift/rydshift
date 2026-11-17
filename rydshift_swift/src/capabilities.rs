@@ -3,8 +3,7 @@
 use std::collections::BTreeSet;
 
 use rydshift_ir::backend::{
-    Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
-    LayoutHanding, OptInHint,
+    Capabilities, IslandHost, IslandMemory, IslandSupport, LayoutHanding, OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::need::Need;
@@ -12,6 +11,7 @@ use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
 use super::decisions::declared;
+use super::island::native::Native;
 
 /// The platforms whose bindings Swift calls: Apple's.
 pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
@@ -35,7 +35,7 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
         layouts: LayoutHanding::Composed,
         islands: match islands {
             Islands::Enabled => {
-                let target = native_target()?;
+                let target = Native::host()?.target();
                 IslandSupport::Enabled(Box::new(IslandHost {
                     // A native island runs threads as any native code does.
                     threaded: target.clone(),
@@ -54,38 +54,4 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
         hosts: hosts(),
         decisions: declared(),
     })
-}
-
-/// An island compiled for the Mac the program is built on, as a static library the Swift
-/// program links and calls through the C ABI. Its standard library is the target's own, which
-/// unwinds. A binary's island is compiled as a static library too: Swift's `@main` runs it.
-pub(crate) fn native_target() -> Result<IslandTarget, String> {
-    let triple = match (std::env::consts::OS, std::env::consts::ARCH) {
-        ("macos", "x86_64") => "x86_64-apple-darwin",
-        ("macos", "aarch64") => "aarch64-apple-darwin",
-        (os, arch) => {
-            return Err(format!(
-                "rydshift: the Swift back end hosts islands on macOS on x86_64 and aarch64, and this is {os} on {arch}"
-            ));
-        }
-    };
-    Ok(apple_target(triple))
-}
-
-/// The island of the Mac `triple` names, a static library the Swift program links.
-pub(crate) fn apple_target(triple: &str) -> IslandTarget {
-    let archive = IslandArtifact {
-        crate_type: Some(CrateType::Staticlib),
-        flags: Vec::new(),
-        prefix: "lib".to_owned(),
-        suffix: ".a".to_owned(),
-    };
-    IslandTarget {
-        triple: triple.to_owned(),
-        pointer_width: 64,
-        widens: None,
-        build_std: false,
-        library: archive.clone(),
-        binary: archive,
-    }
 }
