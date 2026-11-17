@@ -93,7 +93,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if named {
                     self.function_value(call, &expression.ty, expression.span)
                 } else {
-                    self.hoisted_value(expression.span, || {
+                    self.hoisted_value(expression.span, &expression.ty, || {
                         self.function_value(call, &expression.ty, expression.span)
                     })
                 }
@@ -102,7 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 symbol,
                 variant,
                 destructor,
-            } => self.hoisted_value(expression.span, || {
+            } => self.hoisted_value(expression.span, &expression.ty, || {
                 self.constructor(*symbol, *variant, destructor, &expression.ty, expression.span)
             }),
             ExpressionKind::Constant {
@@ -162,7 +162,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 proof,
                 own,
                 caller,
-            } => self.hoisted_value(expression.span, || {
+            } => self.hoisted_value(expression.span, &expression.ty, || {
                 self.trait_function(
                     TraitFunctionValue {
                         method: *method,

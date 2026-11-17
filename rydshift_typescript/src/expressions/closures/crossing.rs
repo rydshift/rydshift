@@ -11,7 +11,7 @@ use std::collections::HashMap;
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::host::web::workers::{ClosureInstance, ClosureInstances};
+use rydshift_ir::host::web::workers::{EnclosingInstance, ClosureInstances};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -33,7 +33,7 @@ pub(crate) enum Crossing<'ir> {
     Instanced(&'ir ClosureInstances),
     /// The function the module registers for `instance`, written where the enclosing
     /// function's type parameters are bound to it.
-    Registered(&'ir ClosureInstance),
+    Registered(&'ir EnclosingInstance),
 }
 
 /// What the module's function that makes a closure hands it: each capture's value by its local,
@@ -252,7 +252,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     /// `ty`, written in the function `instance` calls, at that instance.
-    fn at_instance(&self, ty: &Type, instance: &ClosureInstance) -> Type {
+    fn at_instance(&self, ty: &Type, instance: &EnclosingInstance) -> Type {
         let rydshift_ir::call::CallItem::Function(symbol) = instance.enclosing.item else {
             return ty.clone();
         };

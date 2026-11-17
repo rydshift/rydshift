@@ -282,6 +282,7 @@ impl Resolved<'_> {
             composed_identities: &self.composed_identities,
             crossing_closures: &self.krate.crossing_closures,
             closure_instances: &self.krate.closure_instances,
+            value_instances: &self.krate.value_instances,
         }
     }
 

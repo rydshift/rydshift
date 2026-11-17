@@ -300,6 +300,9 @@ pub struct Library {
     /// Those of them written in generic functions, with the instances each is registered for.
     #[serde(default)]
     pub closure_instances: Vec<crate::host::web::workers::ClosureInstances>,
+    /// The generic functions that make functions values a worker's message may hold.
+    #[serde(default)]
+    pub value_instances: Vec<crate::host::web::workers::ValueInstances>,
 }
 
 impl Library {
@@ -315,6 +318,7 @@ impl Library {
                 layouts: self.layouts,
                 crossing_closures: self.crossing_closures,
                 closure_instances: self.closure_instances,
+                value_instances: self.value_instances,
             },
             symbols: self.symbols,
             keys: self.keys,
@@ -370,6 +374,7 @@ pub struct LibraryRef<'ir> {
     pub composed_identities: &'ir [IdentityEntry],
     pub crossing_closures: &'ir [SpanId],
     pub closure_instances: &'ir [crate::host::web::workers::ClosureInstances],
+    pub value_instances: &'ir [crate::host::web::workers::ValueInstances],
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share

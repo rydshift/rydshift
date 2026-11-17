@@ -168,13 +168,18 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A closure made a function pointer in code of no type parameters is the module's
         // constant, which it registers, so that a worker's message can name it.
-        if let CoercionKind::ClosureFunctionPointer { .. } = kind
-            && self
+        if let CoercionKind::ClosureFunctionPointer { .. } = kind {
+            if self
                 .item
                 .get()
                 .is_some_and(|item| plain_function(self.index, item))
-        {
-            return self.hoisted_pointer(value, expression.span);
+            {
+                return self.hoisted_pointer(value, expression.span);
+            }
+            // In generic code, the one registered for the instance it runs as.
+            if let Some(values) = self.value_instances_here() {
+                return self.instance_value(values, expression.span, &expression.ty, || value);
+            }
         }
         if matches!(
             (&operand.ty, &expression.ty),

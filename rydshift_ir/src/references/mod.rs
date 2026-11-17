@@ -53,6 +53,9 @@ pub trait References {
 
     /// A constructor of a struct or an enum's variant, or a method of a trait, is made a value.
     fn made_value(&mut self) {}
+
+    /// `value`, a function, a constructor or a trait's method, is made a value.
+    fn value_made(&mut self, _value: &Expression) {}
 }
 
 impl References for BTreeSet<SymbolId> {
@@ -180,6 +183,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) => {}
         ExpressionKind::TraitFunction { proof, own, .. } => {
             symbols.made_value();
+            symbols.value_made(expression);
             proof_symbols(proof, symbols);
             for own in &own.proofs {
                 proof_symbols(own, symbols);
@@ -193,6 +197,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         ExpressionKind::Function(call) => {
             symbols.call(call);
             symbols.function_value(call);
+            symbols.value_made(expression);
             call_item_symbols(&call.item, symbols);
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);
@@ -202,6 +207,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             symbol, destructor, ..
         } => {
             symbols.made_value();
+            symbols.value_made(expression);
             symbols.symbol(*symbol);
             if let Some(destructor) = destructor {
                 proofs_symbols(&destructor.proofs, symbols);
@@ -229,6 +235,9 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             | CoercionKind::ClosureFunctionPointer { worker } = kind
             {
                 symbols.reified(operand, &expression.ty, worker.as_deref());
+            }
+            if let CoercionKind::ClosureFunctionPointer { .. } = kind {
+                symbols.value_made(expression);
             }
         }
         ExpressionKind::Copy {
@@ -299,6 +308,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         } => {
             if *kind == ClosureKind::StandardFunction {
                 symbols.standard_function_value();
+                symbols.value_made(expression);
             }
             symbols.closure(expression);
             for capture in captures.iter().chain(lent) {

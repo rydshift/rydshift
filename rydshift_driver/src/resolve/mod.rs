@@ -139,6 +139,11 @@ pub struct Resolver<'tcx> {
     crossing_closures: RefCell<FxHashSet<LocalDefId>>,
     /// Where each closure resolved so far is written.
     closure_spans: RefCell<FxHashMap<LocalDefId, SpanId>>,
+    /// The generic functions that make a function, a constructor or a trait's method a value,
+    /// which a worker's message may hold as a function pointer.
+    valued_owners: RefCell<FxHashSet<LocalDefId>>,
+    /// Whether a worker's message was walked, which only a crate that spawns workers does.
+    messages_walked: Cell<bool>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -448,6 +453,8 @@ pub fn declare_crate(
         quiet: Cell::new(false),
         crossing_closures: RefCell::default(),
         closure_spans: RefCell::default(),
+        valued_owners: RefCell::default(),
+        messages_walked: Cell::new(false),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

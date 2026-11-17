@@ -14,7 +14,7 @@ use rydshift_ir::Module;
 use rydshift_ir::backend::{Items, OutputFile};
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::host::web::workers::{ClosureInstances, WorkerFunction};
+use rydshift_ir::host::web::workers::{ClosureInstances, ValueInstances, WorkerFunction};
 use rydshift_ir::item::{Code, ConstantKind, Item};
 use rydshift_ir::references::{References, item_symbols};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
@@ -41,6 +41,10 @@ struct FunctionValues<'index, 'ir> {
     /// Each closure written in a generic function that the module registers for its instances,
     /// beside the function.
     registered: Vec<(SymbolId, Expression)>,
+    /// The generic functions that register the values they make, for their instances.
+    valued: &'ir [ValueInstances],
+    /// Each value a generic function of `valued` makes, beside the function.
+    values: Vec<(SymbolId, Expression)>,
     /// The function the walk is in.
     within: Option<SymbolId>,
     /// Whether a value is made a trait object a worker's message can copy, or a closure a
@@ -113,6 +117,16 @@ impl References for FunctionValues<'_, '_> {
             self.registers = true;
         }
     }
+
+    fn value_made(&mut self, value: &Expression) {
+        if let Some(within) = self.within
+            && !self.plain_function
+            && self.valued.iter().any(|values| values.function == within)
+        {
+            self.registers = true;
+            self.values.push((within, value.clone()));
+        }
+    }
 }
 
 /// Whether `symbol` is a function of no type parameters, its own or its impl's or trait's.
@@ -130,14 +144,16 @@ pub(crate) fn plain_function(index: &CrateIndex<'_>, symbol: SymbolId) -> bool {
 /// function pointer, which it registers too.
 fn function_values<'ir>(
     index: &CrateIndex<'ir>,
-    (crossing, instanced): (&'ir [SpanId], &'ir [ClosureInstances]),
+    krate: &'ir rydshift_ir::Crate,
     items: &Items,
     module: &Module,
 ) -> FoundValues {
     let mut values = FunctionValues {
         index,
-        crossing,
-        instanced,
+        crossing: &krate.crossing_closures,
+        instanced: &krate.closure_instances,
+        valued: &krate.value_instances,
+        values: Vec::new(),
         found: Vec::new(),
         registered: Vec::new(),
         within: None,
@@ -156,6 +172,7 @@ fn function_values<'ir>(
         functions: values.found,
         registers: values.registers,
         closures: values.registered,
+        values: values.values,
     }
 }
 
@@ -165,6 +182,8 @@ struct FoundValues {
     functions: Vec<SymbolId>,
     registers: bool,
     closures: Vec<(SymbolId, Expression)>,
+    /// Each value of a generic function it registers for the function's instances.
+    values: Vec<(SymbolId, Expression)>,
 }
 
 /// The thread-locals `module` declares, of the items `items` generates, which it registers.
@@ -202,15 +221,7 @@ pub(crate) fn registering_files(context: &CrateContext<'_>) -> Vec<PathBuf> {
         .modules
         .iter()
         .filter(|module| {
-            let found = function_values(
-                context.index,
-                (
-                    &context.krate.crossing_closures,
-                    &context.krate.closure_instances,
-                ),
-                context.items,
-                module,
-            );
+            let found = function_values(context.index, context.krate, context.items, module);
             found.registers
                 || !found.functions.is_empty()
                 || !thread_locals(context.items, module).is_empty()
@@ -265,13 +276,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 [self.js.string(&key(symbol)), value],
             ))
         };
-        let found = function_values(
-            self.index,
-            (&self.krate.crossing_closures, &self.krate.closure_instances),
-            self.items,
-            self.module,
-        );
-        let closures = self.closure_registrations(&found.closures);
+        let found = function_values(self.index, self.krate, self.items, self.module);
+        let mut closures = self.closure_registrations(&found.closures);
+        closures.extend(self.value_registrations_of(&found.values));
         let functions = found.functions.into_iter().filter_map(|symbol| {
             let span = self.krate.symbols.get(symbol)?.span;
             Some(register(symbol, self.symbol(symbol, span)))
@@ -283,6 +290,58 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 Some(register(symbol, self.static_cell(symbol, span)))
             });
         functions.chain(locals).chain(closures).collect()
+    }
+
+    /// For each instance of each generic function of `values`, each value it makes evaluated
+    /// where its type parameters are bound to what a call of it at the instance hands it, which
+    /// registers the value for the instance.
+    fn value_registrations_of(&self, values: &[(SymbolId, Expression)]) -> Vec<Statement<'a>> {
+        let js = &self.js;
+        let mut functions: Vec<SymbolId> = values.iter().map(|(within, _)| *within).collect();
+        functions.dedup();
+        let mut statements = Vec::new();
+        for function in functions {
+            let (Some(instances), Some(declaration)) = (
+                self.krate
+                    .value_instances
+                    .iter()
+                    .find(|instances| instances.function == function),
+                self.index.function(function),
+            ) else {
+                continue;
+            };
+            let Code::Body {
+                params: parameters, ..
+            } = &declaration.function.code
+            else {
+                continue;
+            };
+            let span = self
+                .krate
+                .symbols
+                .get(function)
+                .map(|symbol| symbol.span);
+            let Some(span) = span else {
+                continue;
+            };
+            let made = || {
+                js.array(
+                    values
+                        .iter()
+                        .filter(|(within, _)| *within == function)
+                        .map(|(_, value)| self.compile_expr(value)),
+                )
+            };
+            for instance in &instances.instances {
+                let registering =
+                    self.function_made(declaration.function, declaration.parent_generics, &made);
+                let mut arguments: Vec<JsExpression<'a>> =
+                    parameters.iter().map(|_| js.undefined()).collect();
+                arguments.extend(self.generic_arguments(&instance.enclosing, function, span));
+                statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
+            }
+        }
+        statements
     }
 
     /// For each instance of the generic function each of `closures` is written in, the

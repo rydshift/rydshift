@@ -7,7 +7,9 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::TyKind;
-use rydshift_ir::host::web::workers::{ClosureInstance, ClosureInstances};
+use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::host::web::workers::{ClosureInstances, EnclosingInstance, ValueInstances};
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
 
 use super::Resolver;
@@ -57,6 +59,17 @@ impl Resolver<'_> {
         crossing
     }
 
+    /// Records that `owner`, where it is generic, makes a function a value.
+    pub(in crate::resolve) fn record_valued_owner(&self, owner: DefId) {
+        let tcx = self.tcx;
+        let root = tcx.typeck_root_def_id(owner);
+        if let Some(local) = root.as_local()
+            && tcx.generics_of(root).requires_monomorphization(tcx)
+        {
+            self.valued_owners.borrow_mut().insert(local);
+        }
+    }
+
     /// Each closure written in a generic function that a worker's message may hold, with the
     /// instances rustc makes of the function, which its module registers it for.
     pub(in crate::resolve) fn closure_instances(&self) -> Vec<ClosureInstances> {
@@ -65,32 +78,15 @@ impl Resolver<'_> {
         let mut found = Vec::new();
         for closure in closures {
             let owner = tcx.typeck_root_def_id(closure.to_def_id());
-            if !tcx.generics_of(owner).requires_monomorphization(tcx) {
-                continue;
-            }
             let span_id = self.closure_spans.borrow().get(&closure).copied();
-            let (Some(span_id), Some(local), Some(symbol)) =
-                (span_id, owner.as_local(), self.symbol_of(owner))
+            let Some(span_id) = span_id else {
+                continue;
+            };
+            let Some((keyed_by, consts, instances)) =
+                self.enclosing_instances(owner, tcx.def_span(closure))
             else {
                 continue;
             };
-            // A body rustc cannot build is reported where it is resolved.
-            let Ok((thir, _)) = tcx.thir_body(local) else {
-                continue;
-            };
-            let thir = thir.borrow();
-            let _owner = self.enter(owner);
-            let body = BodyResolver::new(self, &thir, owner);
-            let span = tcx.def_span(closure);
-            let instances = body
-                .owner_instances(owner)
-                .into_iter()
-                .map(|arguments| ClosureInstance {
-                    key: body.instance_key(arguments, span),
-                    enclosing: body.function_call(symbol, owner, arguments, span),
-                })
-                .collect();
-            let (keyed_by, consts) = body.instance_keyed_by(owner, span);
             found.push(ClosureInstances {
                 span: span_id,
                 keyed_by,
@@ -100,6 +96,61 @@ impl Resolver<'_> {
         }
         found.sort_by_key(|closure| closure.span.index);
         found
+    }
+
+    /// Each generic function that makes a function a value, with the instances rustc makes of
+    /// it, where the crate spawns a worker whose message may hold that value.
+    pub(in crate::resolve) fn value_instances(&self) -> Vec<ValueInstances> {
+        if !self.messages_walked.get() {
+            return Vec::new();
+        }
+        let tcx = self.tcx;
+        let owners: Vec<LocalDefId> = self.valued_owners.borrow().iter().copied().collect();
+        let mut found: Vec<ValueInstances> = owners
+            .into_iter()
+            .filter_map(|owner| {
+                let function = self.symbol_of(owner.to_def_id())?;
+                let (keyed_by, consts, instances) =
+                    self.enclosing_instances(owner.to_def_id(), tcx.def_span(owner))?;
+                Some(ValueInstances {
+                    function,
+                    keyed_by,
+                    consts,
+                    instances,
+                })
+            })
+            .collect();
+        found.sort_by_key(|values| values.function);
+        found
+    }
+
+    /// The instances rustc makes of `owner`, a generic function of the crate, each with its key
+    /// and the call of the function at it, and what keys one as the program runs.
+    fn enclosing_instances(
+        &self,
+        owner: DefId,
+        span: rustc_span::Span,
+    ) -> Option<(LayoutSite, Vec<GenericParamId>, Vec<EnclosingInstance>)> {
+        let tcx = self.tcx;
+        if !tcx.generics_of(owner).requires_monomorphization(tcx) {
+            return None;
+        }
+        let (local, symbol) = (owner.as_local()?, self.symbol_of(owner)?);
+        // A body rustc cannot build is reported where it is resolved.
+        let (thir, _) = tcx.thir_body(local).ok()?;
+        let thir = thir.borrow();
+        let _owner = self.enter(owner);
+        let body = BodyResolver::new(self, &thir, owner);
+        let instances = body
+            .owner_instances(owner)
+            .into_iter()
+            .map(|arguments| EnclosingInstance {
+                key: body.instance_key(arguments, span),
+                enclosing: body.function_call(symbol, owner, arguments, span),
+            })
+            .collect();
+        let (keyed_by, consts) = body.instance_keyed_by(owner, span);
+        Some((keyed_by, consts, instances))
     }
 
     /// Reports each closure written in a generic function that only settling the codecs found a

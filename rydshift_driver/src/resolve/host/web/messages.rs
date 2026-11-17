@@ -110,6 +110,7 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         span: Span,
     ) -> Option<Uncopied<'tcx>> {
         let tcx = self.resolver.tcx;
+        self.resolver.messages_walked.set(true);
         let ty = tcx
             .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
             .unwrap_or(ty);

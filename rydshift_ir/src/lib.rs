@@ -186,6 +186,9 @@ pub struct Crate {
     pub crossing_closures: Vec<symbol::SpanId>,
     /// Those of them written in generic functions, with the instances each is registered for.
     pub closure_instances: Vec<host::web::workers::ClosureInstances>,
+    /// The generic functions that make functions values a worker's message may hold, with the
+    /// instances each value is registered for.
+    pub value_instances: Vec<host::web::workers::ValueInstances>,
 }
 
 impl Crate {
@@ -277,6 +280,9 @@ pub struct Linked {
     pub crossing_closures: Vec<symbol::SpanId>,
     /// Those of them written in generic functions, with the instances each is registered for.
     pub closure_instances: Vec<host::web::workers::ClosureInstances>,
+    /// The generic functions that make functions values a worker's message may hold, with the
+    /// instances each value is registered for.
+    pub value_instances: Vec<host::web::workers::ValueInstances>,
 }
 
 /// Where the generated code of a linked crate is.

@@ -41,13 +41,27 @@ pub struct ClosureInstances {
     pub keyed_by: crate::layout::LayoutSite,
     /// The enclosing function's const parameters, whose values key an instance after its types.
     pub consts: Vec<crate::generics::GenericParamId>,
-    pub instances: Vec<ClosureInstance>,
+    pub instances: Vec<EnclosingInstance>,
 }
 
-/// An instance of the function a closure is written in: its key, and what a call of the
-/// function at it hands the function, which the closure's code reads.
+/// A generic function that makes a function, a constructor or a trait's method a value, which
+/// a worker's message may hold as a function pointer: its module registers each such value once
+/// for each instance rustc makes of the function, under the key of where it is made and of the
+/// instance, and generic code reads the value registered there.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
-pub struct ClosureInstance {
+pub struct ValueInstances {
+    pub function: crate::symbol::SymbolId,
+    /// The layouts of the function's type parameters, whose identities key an instance.
+    pub keyed_by: crate::layout::LayoutSite,
+    /// The function's const parameters, whose values key an instance after its types.
+    pub consts: Vec<crate::generics::GenericParamId>,
+    pub instances: Vec<EnclosingInstance>,
+}
+
+/// An instance of a generic function: its key, and what a call of the function at it hands the
+/// function, which code written in it reads.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct EnclosingInstance {
     pub key: InstanceKey,
     pub enclosing: crate::call::Call,
 }

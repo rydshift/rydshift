@@ -3,9 +3,12 @@
 //! its vtable; and a closure made a function pointer, which the module hoists and registers. The
 //! module runs each registration before anything of it does.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_span::SPAN;
 use rydshift_ir::coercion::ObjectCopy;
+use rydshift_ir::host::web::workers::ValueInstances;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::host::functions::plain_function;
@@ -17,7 +20,49 @@ pub(crate) fn place_key(span: SpanId) -> String {
     format!("{}:{}", span.krate.0, span.index)
 }
 
-impl<'a> TsCodegen<'_, 'a> {
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// The instances the generic function being written registers the values it makes for,
+    /// where a worker's message may hold one.
+    pub(crate) fn value_instances_here(&self) -> Option<&'ir ValueInstances> {
+        let item = self.item.get()?;
+        self.krate
+            .value_instances
+            .iter()
+            .find(|values| values.function == item)
+    }
+
+    /// The value `make` makes at `span` in generic code, of type `ty`: the one registered under
+    /// the key of the place and of the instance the code runs as, made and registered the first
+    /// time, so every evaluation of one instance gives the same function.
+    pub(crate) fn instance_value(
+        &self,
+        values: &ValueInstances,
+        span: SpanId,
+        ty: &Type,
+        make: impl FnOnce() -> JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let mut made = None;
+        let mut body = self.collect(|| made = Some(make()));
+        body.push(js.ret(made));
+        let key = js.binary(
+            js.string(&format!("{}:", place_key(span))),
+            BinaryOperator::Addition,
+            self.instance_place_key(values.keyed_by, &values.consts, span),
+        );
+        let registered = js.call(
+            self.island_member(IslandMember::InstanceValue),
+            [key, js.arrow(Vec::new(), None, body)],
+        );
+        // The registry holds any function, which is this value's type.
+        JsExpression::new_ts_as_expression(
+            SPAN,
+            JsExpression::new_ts_as_expression(SPAN, registered, js.ty_unknown(), js),
+            self.compile_type(ty),
+            js,
+        )
+    }
+
     /// `closure`, made a function pointer at `span` in code of no type parameters, as the
     /// module's constant, registered under its place's key the first time.
     pub(crate) fn hoisted_pointer(
@@ -53,6 +98,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn hoisted_value(
         &self,
         span: SpanId,
+        ty: &Type,
         make: impl FnOnce() -> JsExpression<'a>,
     ) -> JsExpression<'a> {
         if !self
@@ -60,7 +106,10 @@ impl<'a> TsCodegen<'_, 'a> {
             .get()
             .is_some_and(|item| plain_function(self.index, item))
         {
-            return make();
+            return match self.value_instances_here() {
+                Some(values) => self.instance_value(values, span, ty, make),
+                None => make(),
+            };
         }
         let mut made = None;
         let statements = self.collect(|| made = Some(make()));

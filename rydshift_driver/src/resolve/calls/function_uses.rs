@@ -111,6 +111,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ty: Ty<'tcx>,
         span: Span,
     ) -> ExpressionKind {
+        // A value made in generic code is registered for each instance of that code.
+        if let TyKind::FnDef(..) = ty.kind() {
+            self.resolver.record_valued_owner(self.owner);
+        }
         match ty.kind() {
             TyKind::FnDef(def_id, arguments) if self.resolver.is_user(*def_id) => {
                 match self.resolver.symbol_of(*def_id) {

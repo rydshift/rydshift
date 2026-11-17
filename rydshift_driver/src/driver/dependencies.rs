@@ -246,6 +246,7 @@ impl Crates<'_> {
             layouts: parts.linked.layouts,
             crossing_closures: parts.linked.crossing_closures,
             closure_instances: parts.linked.closure_instances,
+            value_instances: parts.linked.value_instances,
         };
         Ok((krate, parts.linked.spans, built))
     }

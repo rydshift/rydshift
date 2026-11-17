@@ -23,6 +23,19 @@ export function registerValue(key: string, value: object): undefined {
 	registered.set(key, value);
 }
 
+/**
+ * The value registered under `key`, which `make` makes and registers the first time: a function
+ * generic code makes a value of, the same function at every evaluation of one instance of that
+ * code, as Rust's pointer to it is, and named by the key in a worker's message.
+ */
+export function instanceValue(key: string, make: () => object): object {
+	const known = registered.get(key);
+	if (known !== undefined) return known;
+	const made = make();
+	registerValue(key, made);
+	return made;
+}
+
 /** Whether `value` is a function, which a function value of any signature is. */
 function isFunction<F>(value: unknown): value is F {
 	return typeof value === "function";
@@ -39,7 +52,7 @@ function registeredValue<T>(named: string, is: (value: unknown) => value is T): 
 		encode(writer, value) {
 			const key: unknown = typeof value === "object" || typeof value === "function" ? Reflect.get(Object(value), KEY) : undefined;
 			if (typeof key !== "string") {
-				return panic(`rydshift: a worker's message holds ${named} the program registered no key of: one made in generic code, a closure made a function pointer, or one a dependency's own code makes`);
+				return panic(`rydshift: a worker's message holds ${named} the program registered no key of`);
 			}
 			text.encode(writer, key);
 		},

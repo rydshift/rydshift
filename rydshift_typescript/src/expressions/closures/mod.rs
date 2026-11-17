@@ -201,13 +201,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 // A function of the standard library made a value in code of no type parameters
                 // is the module's constant, which it registers, so that a worker's message can
                 // name it.
-                if kind == ClosureKind::StandardFunction
-                    && self
+                if kind == ClosureKind::StandardFunction {
+                    if self
                         .item
                         .get()
                         .is_some_and(|item| plain_function(self.index, item))
-                {
-                    return self.hoisted_pointer(function, span);
+                    {
+                        return self.hoisted_pointer(function, span);
+                    }
+                    if let Some(values) = self.value_instances_here() {
+                        return self.instance_value(values, span, ty, || function);
+                    }
                 }
                 function
             }
