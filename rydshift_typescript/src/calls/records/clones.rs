@@ -89,9 +89,9 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// A copy of `value`, a closure of `ty` whose copy makes it again: what it holds is `Copy`, so
-    /// the runtime's clone of it, which clones each, copies each.
-    pub(crate) fn closure_copy(
+    /// A copy of `value`, of a `Copy` type `ty` the runtime clones: a closure whose copy makes it
+    /// again, whose clone of what it holds copies each, or a standard type whose clone is its copy.
+    pub(crate) fn runtime_copy(
         &self,
         value: JsExpression<'a>,
         ty: &Type,

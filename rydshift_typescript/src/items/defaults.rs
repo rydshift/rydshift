@@ -38,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } = ty
         {
             return self
-                .closure_copy(value, ty)
+                .runtime_copy(value, ty)
                 .unwrap_or_else(|| self.rejected(span, "rydshift: a copied closure has no clone"));
         }
         if matches!(ty, Type::Reference { .. } | Type::Function { .. }) {
@@ -260,6 +260,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SocketAddrV4
                 | StdType::SocketAddrV6
                 | StdType::FmtError
+                | StdType::IoSlice
                 | StdType::Fs(FsType::FileType | FsType::FileTimes),
                 _,
             ) => value,
@@ -313,11 +314,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 [value],
             ),
-            Type::Adt(..)
-            | Type::Slice(_)
-            | Type::TraitObject(_)
-            | Type::Std(_, _)
-            | Type::Host(_) => self.rejected(
+            // Any other standard type that is `Copy` and holds state, as `path::Ancestors` does,
+            // is copied by the runtime's clone of it.
+            Type::Std(_, _) => self.runtime_copy(value, ty).unwrap_or_else(|| {
+                self.rejected(span, "rydshift: copying a value of this type is not generated")
+            }),
+            Type::Adt(..) | Type::Slice(_) | Type::TraitObject(_) | Type::Host(_) => self.rejected(
                 span,
                 "rydshift: copying a value of this type is not generated",
             ),
