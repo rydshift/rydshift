@@ -82,7 +82,7 @@ function chained<J>(other: J, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown) {
@@ -148,7 +148,7 @@ function zipped<J>(other: J, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "(u32, u32)",
-				identity: "92de6572f8073b9fca574f34de45756d",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown) {
@@ -233,7 +233,7 @@ function cycled<I>(iterator: I, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown2) {
@@ -333,7 +333,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -366,7 +366,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, u32)",
-		identity: "a720790d53fc65bc6a257c1fd1f7636a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, number][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U32.Debug])).fmt)] satisfies Argument[];
@@ -401,7 +401,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -459,7 +459,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_iterator_arguments::Countdown",
-		identity: "5186c2ead7d0938bbabf11f7af4afd5f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue0), "keeps", (value: Countdown) => {
 		return Iter.fromRecordHybrid(iterable4.intoIter(value), iterable4.intoIter_0, dropGlue0);
@@ -469,7 +469,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -535,7 +535,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					live3 = false;
@@ -545,7 +545,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [number[], number[]];
 					const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args17[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];

@@ -285,7 +285,7 @@ function fields(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Range<number>, number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], {
@@ -327,7 +327,7 @@ function fields(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number, number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -479,7 +479,7 @@ function iterators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -517,7 +517,7 @@ function iterators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -798,7 +798,7 @@ function records(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(core::ops::range::Range<i32>, &str)",
-		identity: "6c18b7be0731961a1be0bc51a532e9b3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Range<number>, string, RandomState>;
 	HashMap.insert(ranges, Range.new<number>(1, 4), "first");
@@ -1038,7 +1038,7 @@ function elementKinds(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Iter.collectVec(Iter.rev(RangeInclusive.new<bigint>(-2n, 1n, I128)), void 0, {
 		size: 16,
@@ -1046,7 +1046,7 @@ function elementKinds(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i128",
-		identity: "498e35633d04ac1843d2a16e7aec7ce6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [bigint[], bigint[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U64.Debug).fmt), Fmt.arg(args[1], Vec.Debug(I128.Debug).fmt)] satisfies Argument[];
@@ -1089,7 +1089,7 @@ function elementKinds(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
@@ -1118,7 +1118,7 @@ function elementKinds(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
@@ -1318,7 +1318,7 @@ function empties(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Iter.collectVec(RangeInclusive.new<number>(high, low, I32), void 0, {
 		size: 4,
@@ -1326,7 +1326,7 @@ function empties(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];

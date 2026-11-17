@@ -183,7 +183,7 @@ function files(base2: number[]): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let tmp!: FsFile | undefined;
@@ -1449,7 +1449,7 @@ function directories(base2: number[]): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	loop2: for (const item2 of Result.unwrap(Fs.readDir(Path.join(base2, OsStr.ofText("tree"))), Io.Debug, panicSite59)) {
@@ -1545,7 +1545,7 @@ function directories(base2: number[]): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -1908,7 +1908,7 @@ function buffered(base2: number[]): undefined {
 			}
 			live = false;
 			dropGlue3(writer);
-			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$1743228593190514389_57811), void 0, {
+			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$[crate]_57811), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1920,7 +1920,7 @@ function buffered(base2: number[]): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v2!: Arguments;
@@ -2066,9 +2066,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
-const pointed$1743228593190514389_57811: {
+const pointed$[crate]_57811: {
 	"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
 	return Result.unwrap(argument0_, Io.Debug, Location.std().library.fnMutCallMut);
 };
-Island.registerValue("1743228593190514389:57811", pointed$1743228593190514389_57811);
+Island.registerValue("[crate]:57811", pointed$[crate]_57811);

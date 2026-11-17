@@ -122,16 +122,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$14629720482148429004_72621, {
+	Vec.sortBy(values, pointed$[crate]_72621, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -224,9 +224,9 @@ export function main(): undefined {
 	print(v9);
 	return;
 }
-const pointed$14629720482148429004_72621: {
+const pointed$[crate]_72621: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("14629720482148429004:72621", pointed$14629720482148429004_72621);
+Island.registerValue("[crate]:72621", pointed$[crate]_72621);

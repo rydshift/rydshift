@@ -232,7 +232,7 @@ function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::library::Shape",
-			identity: "689b08eb916dc9e5c8797c950228bd53",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "Circle",
@@ -254,7 +254,7 @@ function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "uses_library::Plot",
-			identity: "c32c8b57557fd9fee91d6320333d7c22",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		describe<Plot>(Vec.index(plots, IntegerCrossing.narrowHybrid(0), panicSite1), impl0)
@@ -365,7 +365,7 @@ function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
@@ -379,7 +379,7 @@ function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "uses_library::Word",
-		identity: "9128bac4e34696f950ff64ac5a2fce81",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), applyTwice<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;

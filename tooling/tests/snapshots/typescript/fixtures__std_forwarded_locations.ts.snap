@@ -159,7 +159,7 @@ function wrapperSites(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_forwarded_locations::Tracked",
-		identity: "f8e857034922650a21183b9784f9685b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const boxedSlice: Tracked[] = Vec.made([{ 0: "slice clone" } satisfies Tracked] satisfies Tracked[], {
@@ -174,7 +174,7 @@ function wrapperSites(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_forwarded_locations::Tracked",
-		identity: "f8e857034922650a21183b9784f9685b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const _slice: Tracked[] = Vec.Clone(impl0, void 0, Location.std().collections.vecCloneElement).clone(boxedSlice);
@@ -196,7 +196,7 @@ function wrapperSites(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_forwarded_locations::Tracked",
-		identity: "f8e857034922650a21183b9784f9685b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([{ 0: "slice eq" } satisfies Tracked] satisfies Tracked[], {
 		size: 16,
@@ -210,7 +210,7 @@ function wrapperSites(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_forwarded_locations::Tracked",
-		identity: "f8e857034922650a21183b9784f9685b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let set: BTreeSet<Tracked> = BTreeSet.new(impl4) satisfies BTreeSet<Tracked>;
@@ -236,7 +236,7 @@ function ownedIteratorSites(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_forwarded_locations::Tracked",
-		identity: "f8e857034922650a21183b9784f9685b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})));
 	const _array: ArrayIter<Tracked> = Iter.cloneRustArray<Tracked>(impl0).clone(Vec.intoIter<Tracked>([{ 0: "array into iter" } satisfies Tracked] satisfies Tracked[]));

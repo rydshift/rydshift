@@ -146,7 +146,7 @@ export function processArrayOperations(inputNumbers: number[], scaleFactor: numb
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let runningTotal: number = 0;
@@ -298,7 +298,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const processed: number[] = processArrayOperations(numbers, 2.5);
@@ -393,7 +393,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([1, 3] satisfies number[], {
 		size: 8,
@@ -401,7 +401,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], F64.Debug.fmt)] satisfies Argument[];
@@ -424,7 +424,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], Vec.made(Vec.new(), {
 		size: 8,
@@ -432,7 +432,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[])] satisfies [number];
 	const args20: Argument[] = [Fmt.arg(args19[0], F64.Debug.fmt)] satisfies Argument[];
@@ -455,7 +455,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], 2.5)] satisfies [number[]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];

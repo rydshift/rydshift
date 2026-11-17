@@ -394,7 +394,7 @@ export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 				copy: false,
 				freeze: true,
 				name: "fixtures::program_inventory::InventoryError",
-				identity: "307cb1cec7d9be0ba3272d2601e61015",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([
 					{
 						name: "DuplicateSku",
@@ -458,7 +458,7 @@ const Inventory = {
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, fixtures::program_inventory::Product)",
-				identity: "e99971723a7cde643b802005fb17ab8e",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE) satisfies HashMap<RustString, Product, RandomState>,
 			orders: Vec.made(Vec.new(), {
@@ -473,7 +473,7 @@ const Inventory = {
 				copy: false,
 				freeze: true,
 				name: "fixtures::program_inventory::Receipt",
-				identity: "1286de2160d8ec7d9635facce302c999",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Receipt[],
 			unitsSold: BTreeMap.new(RustString.Ord) satisfies BTreeMap<RustString, number>,
@@ -539,7 +539,7 @@ const Inventory = {
 			copy: false,
 			freeze: true,
 			name: "fixtures::program_inventory::ReceiptLine",
-			identity: "9bc788a9dd0f698af86857f319a1fab2",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies ReceiptLine[];
 		let totalCents: bigint = 0n;
@@ -592,7 +592,7 @@ const Inventory = {
 			copy: false,
 			freeze: true,
 			name: "fixtures::program_inventory::ReceiptLine",
-			identity: "9bc788a9dd0f698af86857f319a1fab2",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		const receipt: Receipt = {
@@ -617,7 +617,7 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "&fixtures::program_inventory::Product",
-			identity: "967dcc3b308910d7b94f833fa10f163f",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		Vec.sortByKey(products, (product: Product): [number, string] => {
@@ -634,7 +634,7 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "&fixtures::program_inventory::Product",
-			identity: "967dcc3b308910d7b94f833fa10f163f",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		return products;
@@ -658,7 +658,7 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "(&str, u32)",
-			identity: "46fdd87694d36a87dea251b59dcb12e7",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		Vec.sortByKey(sold, (parameter2: [string, number]): [Reverse<number>, string] => {
@@ -679,7 +679,7 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "(&str, u32)",
-			identity: "46fdd87694d36a87dea251b59dcb12e7",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		return sold;
@@ -716,7 +716,7 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_inventory::OrderLine",
-		identity: "772948784d580e60fad5a67701d90235",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies OrderLine[];
 	loop: for (const item of Str.split(source2, ",", "char")) {
@@ -781,7 +781,7 @@ function importAndPlace(inventory: Inventory, source2: string): Result<bigint, D
 		return err(try_.error);
 	}
 	const lines: OrderLine[] = try_.value;
-	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$14629720482148429004_201838);
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$[crate]_201838);
 	const vt = impl12;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
@@ -1261,7 +1261,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&fixtures::program_inventory::Product",
-		identity: "967dcc3b308910d7b94f833fa10f163f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortBy(catalog, byPrice, {
@@ -1276,7 +1276,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&fixtures::program_inventory::Product",
-		identity: "967dcc3b308910d7b94f833fa10f163f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
@@ -1294,7 +1294,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, u64)",
-		identity: "265541111d33105531c064f95a6fa417",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[RustString, bigint][]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[RustString, bigint]>([RustString.Debug, U64.Debug])).fmt)] satisfies Argument[];
@@ -1383,9 +1383,9 @@ export const impl13 = { from: (arg0: InventoryError, _at?: Location) => {
 export const impl14 = { fmt: (arg0: Inventory, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
 } };
-const pointed$14629720482148429004_201838: {
+const pointed$[crate]_201838: {
 	"call"(arg0: InventoryError, caller0?: Location, traitCaller?: Location): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("14629720482148429004:201838", pointed$14629720482148429004_201838);
+Island.registerValue("[crate]:201838", pointed$[crate]_201838);

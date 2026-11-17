@@ -1406,7 +1406,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::copies::Count",
-		identity: "a1a32d1619da117617b2c8f9d5f702dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(points, 0, panicSite18)[0] = 7;
@@ -1732,7 +1732,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString, number[]], [RustString.from("b"), Vec.made([3] satisfies number[], {
 		size: 4,
@@ -1740,7 +1740,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString, number[]]] satisfies [RustString, number[]][], RustString.Hash, {
 		...RustString.PartialEq,
@@ -1757,7 +1757,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8b49422e220c44271ab5b8bc65b63e8f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), RandomState.Clone).clone(originalMap);
@@ -1777,7 +1777,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let originalPairs: [RustString, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap), void 0, {
@@ -1792,7 +1792,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8b49422e220c44271ab5b8bc65b63e8f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(originalPairs, Tuple.PartialOrd<[RustString, number[]]>([RustString.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
@@ -1807,7 +1807,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8b49422e220c44271ab5b8bc65b63e8f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let clonedPairs: [RustString, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap), void 0, {
@@ -1822,7 +1822,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8b49422e220c44271ab5b8bc65b63e8f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(clonedPairs, Tuple.PartialOrd<[RustString, number[]]>([RustString.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
@@ -1837,7 +1837,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8b49422e220c44271ab5b8bc65b63e8f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -1875,7 +1875,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([3] satisfies number[], {
 		size: 4,
@@ -1883,7 +1883,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][], {
 		size: 24,
@@ -1897,7 +1897,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(nestedOriginal);

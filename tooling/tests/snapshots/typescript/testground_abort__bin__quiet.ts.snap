@@ -39,7 +39,7 @@ function main(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const values: Guard[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["second", "third"] satisfies string[], void 0, "positional"), pointed$3984445129397338516_40), dropGlue0, {
+			const values: Guard[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["second", "third"] satisfies string[], void 0, "positional"), pointed$[crate]_40), dropGlue0, {
 				size: 16,
 				align: 8,
 				niche: {
@@ -51,7 +51,7 @@ function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "quiet::Guard",
-				identity: "903b02d11299d54d4d84abf99faa0be0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live = true;
@@ -122,10 +122,10 @@ function main(): undefined {
 		}
 	}
 }
-const pointed$3984445129397338516_40: {
+const pointed$[crate]_40: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Guard;
 }["call"] = (argument0: string) => {
 	return { 0: argument0 };
 };
-Island.registerValue("3984445129397338516:40", pointed$3984445129397338516_40);
+Island.registerValue("[crate]:40", pointed$[crate]_40);
 Process.run(main);

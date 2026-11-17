@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, Closure, Island, Vec, some, ok, err, unwinding, Option, Result, Tuple, LazyCell, Discriminant, HashMap, HashSet, BTreeSet, Iter, Layouts, Location, RandomState, Browser, OsStr, Path, PathAncestors, Env } from "@rydshift/mirror";
 import type { PathComponent, PathComponents, SplitPaths, SliceMut, Wire, Host, SpawnedWorker, WorkerScope, SortLayout, EncodeUtf16, MapIter, FilterIter, ChainIter, TakeIter, FlatMapIter, BTreeSetDifference, Remade } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
-import { EventListener } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/events.ts";
-import { onMessage2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker.ts";
-import { impl1 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker/sides.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-[crate]/web.ts";
+import { EventListener } from "./deps/rydshift-0.1.0-[crate]/web/events.ts";
+import { onMessage2 } from "./deps/rydshift-0.1.0-[crate]/web/worker.ts";
+import { impl1 } from "./deps/rydshift-0.1.0-[crate]/web/worker/sides.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
 const panicSite0 = Location.at("fixtures/browser/src/adapted_workers.rs", 22, 5);
 const panicSite1 = Location.at("fixtures/browser/src/adapted_workers.rs", 72, 36);
 const panicSite2 = Location.at("fixtures/browser/src/adapted_workers.rs", 72, 65);
@@ -51,7 +51,7 @@ export function summed(scope: WorkerScope<[MapIter<number, number>, FilterIter<n
 			let powers!: TakeIter<number>;
 			const patternValue = parameter;
 			true && (mapped = patternValue[0], true) && (filtered = patternValue[1], true) && (powers = patternValue[2], true);
-			const sum: number = Iter.fold(Iter.chain(Iter.chain(mapped, filtered), powers), 0, pointed$7698322454115903063_308);
+			const sum: number = Iter.fold(Iter.chain(Iter.chain(mapped, filtered), powers), 0, pointed$[crate]_308);
 			Browser.postMessage(replying2, sum);
 			return;
 		}, (): Remade<{
@@ -75,7 +75,7 @@ export function summed(scope: WorkerScope<[MapIter<number, number>, FilterIter<n
 		copy: false,
 		freeze: true,
 		name: "(core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<u32>, fn(u32) -> u32>, core::iter::adapters::filter::Filter<alloc::vec::into_iter::IntoIter<u32>, fn(&'_ u32) -> bool>, core::iter::adapters::take::Take<core::iter::sources::successors::Successors<u32, fn(&'_ u32) -> core::option::Option<u32>>>)",
-		identity: "45f5abc386ae1a922356166730b74a3b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -83,7 +83,7 @@ export function summed(scope: WorkerScope<[MapIter<number, number>, FilterIter<n
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -92,7 +92,7 @@ export function summed(scope: WorkerScope<[MapIter<number, number>, FilterIter<n
 		copy: false,
 		freeze: true,
 		name: "fixtures_browser::adapted_workers::summed::{{closure}}",
-		identity: "15ba44a898a804640018120444dd7469",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	return;
@@ -142,7 +142,7 @@ export function adaptersThrough(scope: Host.Global): Result<SpawnedWorker<[MapIt
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), doubled);
 	Iter.next(mapped);
@@ -156,7 +156,7 @@ export function adaptersThrough(scope: Host.Global): Result<SpawnedWorker<[MapIt
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), even);
 	const powers: TakeIter<number> = Iter.take(Iter.successors(some(1), nextPower), IntegerCrossing.narrowHybrid(5));
@@ -203,7 +203,7 @@ export function countedSets(scope: WorkerScope<[BTreeSetDifference<number>, Chai
 		copy: false,
 		freeze: true,
 		name: "(alloc::collections::btree::set::Difference<'_, u32>, std::collections::hash::set::Union<'_, u32, std::hash::random::RandomState>)",
-		identity: "ea9e43aae04142ffe8d83838bc5166eb",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -211,7 +211,7 @@ export function countedSets(scope: WorkerScope<[BTreeSetDifference<number>, Chai
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -220,7 +220,7 @@ export function countedSets(scope: WorkerScope<[BTreeSetDifference<number>, Chai
 		copy: false,
 		freeze: true,
 		name: "fixtures_browser::adapted_workers::counted_sets::{{closure}}",
-		identity: "ef5a423efd5369cd828ab02589f8d38d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	return;
@@ -263,7 +263,7 @@ export function setsThrough(scope: Host.Global): Result<SpawnedWorker<[BTreeSetD
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const second: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([2, 4] satisfies number[], void 0, "positional"), U32.Ord, U32.PartialOrd, {
@@ -275,7 +275,7 @@ export function setsThrough(scope: Host.Global): Result<SpawnedWorker<[BTreeSetD
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let difference: BTreeSetDifference<number> = BTreeSet.difference(first, second);
@@ -289,7 +289,7 @@ export function setsThrough(scope: Host.Global): Result<SpawnedWorker<[BTreeSetD
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const right: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([6, 7] satisfies number[], void 0, "positional"), U32.Hash, {
@@ -301,7 +301,7 @@ export function setsThrough(scope: Host.Global): Result<SpawnedWorker<[BTreeSetD
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	Browser.postMessage(worker, [difference, HashSet.union(left, right)] satisfies [BTreeSetDifference<number>, ChainIter<number>]);
@@ -347,7 +347,7 @@ export function measuredTexts(scope: WorkerScope<[FlatMapIter<string, Iterable<s
 		copy: false,
 		freeze: true,
 		name: "(core::str::iter::EscapeDefault<'_>, core::str::iter::EncodeUtf16<'_>, core::slice::ascii::EscapeAscii<'_>, std::path::Components<'_>, std::path::Ancestors<'_>, std::env::SplitPaths<'_>)",
-		identity: "afde7e0c48dbbc9cb38d95534b5d175e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -355,7 +355,7 @@ export function measuredTexts(scope: WorkerScope<[FlatMapIter<string, Iterable<s
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -364,7 +364,7 @@ export function measuredTexts(scope: WorkerScope<[FlatMapIter<string, Iterable<s
 		copy: false,
 		freeze: true,
 		name: "fixtures_browser::adapted_workers::measured_texts::{{closure}}",
-		identity: "b59509177e5d00e4ee571970b10f6b9c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	return;
@@ -551,7 +551,7 @@ export function applied<F extends {
 			copy: false,
 			freeze: false,
 			name: "core::cell::lazy::LazyCell<u32>",
-			identity: "a2c3f2e6778ff4bc089577a9a7b0746e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		{
@@ -560,7 +560,7 @@ export function applied<F extends {
 			copy: true,
 			freeze: true,
 			name: "core::io::io_slice::IoSlice<'_>",
-			identity: "cedb83ac1414e9830ebc4952ec01df23",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		{
@@ -575,7 +575,7 @@ export function applied<F extends {
 			copy: true,
 			freeze: true,
 			name: "fn(u32) -> core::option::Option<u32>",
-			identity: "5904ee757cbaa6b48203d93eeca3bb92",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		layout0
@@ -585,7 +585,7 @@ export function applied<F extends {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, Layouts.laid({
 		size: 0,
@@ -606,13 +606,13 @@ export function valuesThrough(scope: Host.Global): Result<undefined, Error_> {
 	const offset: number = 7;
 	const step: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = closureOf$7698322454115903063_683(offset);
+	}["call"] = closureOf$[crate]_683(offset);
 	const try_: Result<SpawnedWorker<[LazyCell<number>, number[] | SliceMut<number>, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 	}["call"], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]], number>, unknown> = Browser.attempt(() => {
-		return Browser.spawnWorker(Browser.workerEntry(pointed$7698322454115903063_694, () => {
+		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_694, () => {
 			return new Worker(new URL("./adapted_workers.worker.made694.ts", import.meta.url), { type: "module" });
 		}), Island.of<[LazyCell<number>, number[] | SliceMut<number>, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
@@ -665,7 +665,7 @@ export function valuesThrough(scope: Host.Global): Result<undefined, Error_> {
 	Browser.postMessage(worker, [
 		lazy,
 		bytes,
-		pointed$7698322454115903063_718,
+		pointed$[crate]_718,
 		step
 	] satisfies [LazyCell<number>, number[] | SliceMut<number>, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
@@ -674,36 +674,36 @@ export function valuesThrough(scope: Host.Global): Result<undefined, Error_> {
 	}["call"]]);
 	return ok(void 0);
 }
-Island.registerValue("7698322454115903063:0", doubled);
-Island.registerValue("7698322454115903063:1", even);
-Island.registerValue("7698322454115903063:3", nextPower);
-Island.registerValue("7698322454115903063:4", summed);
-Island.registerValue("7698322454115903063:7", countedSets);
-Island.registerValue("7698322454115903063:10", measuredTexts);
-Island.registerValue("7698322454115903063:13", fortyTwo);
-const pointed$7698322454115903063_308: {
+Island.registerValue("[crate]:0", doubled);
+Island.registerValue("[crate]:1", even);
+Island.registerValue("[crate]:3", nextPower);
+Island.registerValue("[crate]:4", summed);
+Island.registerValue("[crate]:7", countedSets);
+Island.registerValue("[crate]:10", measuredTexts);
+Island.registerValue("[crate]:13", fortyTwo);
+const pointed$[crate]_308: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number, argument1_: number): number => {
 	return U32.wrappingAdd(argument0_, argument1_);
 };
-Island.registerValue("7698322454115903063:308", pointed$7698322454115903063_308);
-const closureOf$7698322454115903063_683 = (offset2: number): {
+Island.registerValue("[crate]:308", pointed$[crate]_308);
+const closureOf$[crate]_683 = (offset2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const offset3: number = offset2;
-	return Island.closureMade("7698322454115903063:683", [offset2], (value: number): number => {
+	return Island.closureMade("[crate]:683", [offset2], (value: number): number => {
 		return U32.saturatingAdd(value, offset3);
 	});
 };
-Island.registerClosure("7698322454115903063:683", Island.of<[number]>({
+Island.registerClosure("[crate]:683", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$7698322454115903063_683);
-const pointed$7698322454115903063_694: {
+}), closureOf$[crate]_683);
+const pointed$[crate]_694: {
 	"call"(arg0: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 	}["call"], {
@@ -722,14 +722,14 @@ const pointed$7698322454115903063_694: {
 		copy: true,
 		freeze: true,
 		name: "fixtures_browser::adapted_workers::values_through::{{closure}}",
-		identity: "04c27c05f20942632dd83d6e6cecb910",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("7698322454115903063:694", pointed$7698322454115903063_694);
-const pointed$7698322454115903063_718: {
+Island.registerValue("[crate]:694", pointed$[crate]_694);
+const pointed$[crate]_718: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 }["call"] = (value4: number): Option<number> => {
 	return some(value4);
 };
-Island.registerValue("7698322454115903063:718", pointed$7698322454115903063_718);
+Island.registerValue("[crate]:718", pointed$[crate]_718);

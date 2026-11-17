@@ -527,7 +527,7 @@ export function weight2<T>(self: T[], dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("1743228593190514389:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -738,7 +738,7 @@ function makeAll<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustString {
-	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("1743228593190514389:86672:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:86672:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1034,7 +1034,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::impl_choice::Counted",
-			identity: "73a919e945e8c4d8fcfdac4f6fd12daf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	} satisfies Holder<Counted>;
@@ -1180,7 +1180,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::impl_choice::Parcel",
-			identity: "c198a467533731c629075c0833034e93",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), impl19<Parcel>(impl18, {
 			size: 4,
@@ -1188,7 +1188,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::impl_choice::Parcel",
-			identity: "c198a467533731c629075c0833034e93",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))
 	] satisfies [RustString, RustString, RustString];
@@ -1254,7 +1254,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "core::option::Option<testground::impl_choice::Parcel>",
-			identity: "42cca93ae9f6337505b025cb9c76897b",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1274,7 +1274,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "core::option::Option<testground::impl_choice::Parcel>",
-			identity: "42cca93ae9f6337505b025cb9c76897b",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1340,7 +1340,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::impl_choice::Token",
-		identity: "8254d74ab03e556dc920d4f522f4f415",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString, RustString];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], RustString.Display.fmt)] satisfies Argument[];
@@ -1378,7 +1378,7 @@ export function main(): undefined {
 	}["call"] = Selected.add;
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
-	}["call"] = pointed$1743228593190514389_87249;
+	}["call"] = pointed$[crate]_87249;
 	let selected: Selected<number> = { 0: 4 } satisfies Selected<number>;
 	let v11!: Arguments;
 	const args21: [number, number, number | bigint] = [
@@ -1394,7 +1394,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) } satisfies Selected<number[]>)
 	] satisfies [number, number, number | bigint];
@@ -1685,7 +1685,7 @@ export const impl30 = {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -1704,7 +1704,7 @@ export const impl30 = {
 	copy: false,
 	freeze: true,
 	name: "core::option::Option<testground::impl_choice::Parcel>",
-	identity: "42cca93ae9f6337505b025cb9c76897b",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([{
 		name: "None",
 		value: 0
@@ -1717,7 +1717,7 @@ export const impl30 = {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -1730,14 +1730,14 @@ export const impl30 = {
 	copy: false,
 	freeze: true,
 	name: "testground::impl_choice::Parcel",
-	identity: "c198a467533731c629075c0833034e93",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:1743228593190514389:2145", function<T>(self: T[], dictionary1: {
+Island.registerMaker("values:[crate]:2145", function<T>(self: T[], dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:86444:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -1759,7 +1759,7 @@ Island.registerMaker("values:1743228593190514389:2145", function<T>(self: T[], d
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:86672:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:86672:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1775,10 +1775,10 @@ Island.registerMaker("values:1743228593190514389:2145", function<T>(self: T[], d
 	copy: false,
 	freeze: true,
 	name: "testground::impl_choice::Token",
-	identity: "8254d74ab03e556dc920d4f522f4f415",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:1743228593190514389:2178", function<T>(dictionary1: {
+Island.registerMaker("values:[crate]:2178", function<T>(dictionary1: {
 	"make"(arg0: number): T;
 	readonly LIMIT: () => number;
 }, dictionary2: {
@@ -1792,7 +1792,7 @@ Island.registerMaker("values:1743228593190514389:2178", function<T>(dictionary1:
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:86672:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:86672:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1800,9 +1800,9 @@ Island.registerMaker("values:1743228593190514389:2178", function<T>(dictionary1:
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): T;
 	}["call"]];
 } as never);
-const pointed$1743228593190514389_87249: {
+const pointed$[crate]_87249: {
 	"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("1743228593190514389:87249", pointed$1743228593190514389_87249);
+Island.registerValue("[crate]:87249", pointed$[crate]_87249);

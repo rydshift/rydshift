@@ -333,7 +333,7 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "u128",
-			identity: "b77aaa8011a442b3178f36c20c32e030",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -357,7 +357,7 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -376,7 +376,7 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -396,7 +396,7 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "fixtures::hyper_complex::Cents",
-			identity: "af8716af43224d00beb1a0f6dea07c39",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -423,7 +423,7 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<alloc::string::String>",
-			identity: "e900901748b90e608fa04e0fa2aee748",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -452,7 +452,7 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "&alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>",
-				identity: "d4a077943fba6ec1e4d4bbf5407cf1e5",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -508,7 +508,7 @@ export function default_2(): User {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies RustString[],
 		prefs: BTreeMap.Default<RustString, RustString>(RustString.Ord).default() satisfies BTreeMap<RustString, RustString>
@@ -1072,7 +1072,7 @@ export function transformNumbers(nums: bigint[] | SliceMut<bigint>): bigint[] {
 		copy: true,
 		freeze: true,
 		name: "i128",
-		identity: "498e35633d04ac1843d2a16e7aec7ce6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -1360,7 +1360,7 @@ export function collectionsLab(): [VecDeque<number>, HashSet<RustString, RandomS
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.pushFront(dq, 0);
@@ -1380,7 +1380,7 @@ export function collectionsLab(): [VecDeque<number>, HashSet<RustString, RandomS
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<RustString, RandomState>;
 	loop: for (const item of [
@@ -1407,7 +1407,7 @@ export function collectionsLab(): [VecDeque<number>, HashSet<RustString, RandomS
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
-		identity: "683e9deaec46aa96fa4effab40eeee4f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, bigint, RandomState>;
 	loop2: for (const item2 of [
@@ -1598,7 +1598,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		prefs: BTreeMap.from([[RustString.from("theme"), RustString.from("dark")] satisfies [RustString, RustString]] satisfies [RustString, RustString][], RustString.Ord, {
@@ -1616,7 +1616,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, alloc::string::String)",
-			identity: "f64c986491949d6563ff70454fa59d1e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	} satisfies User;
@@ -1825,7 +1825,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const tx: bigint[] = transformNumbers(nums);
@@ -1860,7 +1860,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const hist: BTreeMap<RustString, number | bigint> = histogram(words);
@@ -2169,7 +2169,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::hyper_complex::User",
-				identity: "5d2e725eac7d2ab966c1a76d8956c1b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v24!: Arguments;
@@ -2237,12 +2237,12 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u128, fixtures::hyper_complex::User)",
-				identity: "416db4c2cc21f4974cd6b570987af5e7",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE) satisfies HashMap<bigint, User, RandomState>;
 			HashMap.insert(usersById, Vec.index(users, 0, panicSite14).id, impl25.clone(Vec.index(users, 0, panicSite15)));
 			let v26!: Arguments;
-			const args49: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 7n), pointed$14629720482148429004_101792)] satisfies [Result<RustString, AppError>];
+			const args49: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 7n), pointed$[crate]_101792)] satisfies [Result<RustString, AppError>];
 			const args50: Argument[] = [Fmt.arg(args49[0], Result.Debug(RustString.Debug, impl52).fmt)] satisfies Argument[];
 			v26 = Fmt.compose(["lookup_user(existing) = ", "\n"], args50, [{
 				arg: 0,
@@ -2257,7 +2257,7 @@ export function main(): undefined {
 			}]);
 			print(v26);
 			let v27!: Arguments;
-			const args51: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 8n), pointed$14629720482148429004_101822)] satisfies [Result<RustString, AppError>];
+			const args51: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 8n), pointed$[crate]_101822)] satisfies [Result<RustString, AppError>];
 			const args52: Argument[] = [Fmt.arg(args51[0], Result.Debug(RustString.Debug, impl52).fmt)] satisfies Argument[];
 			v27 = Fmt.compose(["lookup_user(missing) = ", "\n"], args52, [{
 				arg: 0,
@@ -2689,15 +2689,15 @@ export function impl63<T>(dictionary1: {
 	} };
 	return record14;
 }
-const pointed$14629720482148429004_101792: {
+const pointed$[crate]_101792: {
 	"call"(arg0: User, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0: User): RustString => {
 	return impl40.summary(argument0, void 0);
 };
-Island.registerValue("14629720482148429004:101792", pointed$14629720482148429004_101792);
-const pointed$14629720482148429004_101822: {
+Island.registerValue("[crate]:101792", pointed$[crate]_101792);
+const pointed$[crate]_101822: {
 	"call"(arg0: User, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0: User): RustString => {
 	return impl40.summary(argument0, void 0);
 };
-Island.registerValue("14629720482148429004:101822", pointed$14629720482148429004_101822);
+Island.registerValue("[crate]:101822", pointed$[crate]_101822);

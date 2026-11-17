@@ -29,7 +29,7 @@ function inputs(): number[] {
 		copy: true,
 		freeze: true,
 		name: "f32",
-		identity: "1f814bf16f812452b283244dea52bee6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.extend(values, Iter.map(Range.new<number>(0, 41), (step: number): number => {
@@ -151,7 +151,7 @@ function shown<
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), " ", { borrow: (value: RustString) => {
 				return value.text;
@@ -182,40 +182,40 @@ export function main(): undefined {
 	const unary: [string, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]][] = [
-		["acos", pointed$10339373281095750559_13116] satisfies [string, {
+		["acos", pointed$[crate]_13116] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["atan", pointed$10339373281095750559_13123] satisfies [string, {
+		["atan", pointed$[crate]_13123] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["sinh", pointed$10339373281095750559_13130] satisfies [string, {
+		["sinh", pointed$[crate]_13130] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["cosh", pointed$10339373281095750559_13137] satisfies [string, {
+		["cosh", pointed$[crate]_13137] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["tanh", pointed$10339373281095750559_13144] satisfies [string, {
+		["tanh", pointed$[crate]_13144] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["asinh", pointed$10339373281095750559_13151] satisfies [string, {
+		["asinh", pointed$[crate]_13151] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["atanh", pointed$10339373281095750559_13158] satisfies [string, {
+		["atanh", pointed$[crate]_13158] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["exp", pointed$10339373281095750559_13165] satisfies [string, {
+		["exp", pointed$[crate]_13165] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["exp_m1", pointed$10339373281095750559_13172] satisfies [string, {
+		["exp_m1", pointed$[crate]_13172] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["ln_1p", pointed$10339373281095750559_13179] satisfies [string, {
+		["ln_1p", pointed$[crate]_13179] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["log2", pointed$10339373281095750559_13186] satisfies [string, {
+		["log2", pointed$[crate]_13186] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]],
-		["log10", pointed$10339373281095750559_13193] satisfies [string, {
+		["log10", pointed$[crate]_13193] satisfies [string, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]]
 	] satisfies [string, {
@@ -288,7 +288,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(f32, f32)",
-		identity: "5a92dcc594e7e63954a7d3b4aa72b196",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -401,7 +401,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -466,7 +466,7 @@ export function main(): undefined {
 	print(v6);
 	const tanh: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$10339373281095750559_13503;
+	}["call"] = pointed$[crate]_13503;
 	let v7!: Arguments;
 	const args13: [RustString] = [shown<number, ArrayIter<number>>(Vec.intoIter<number>(Vec.map([.25, 3] satisfies number[], tanh), void 0, "positional"), F32.LowerExp, {
 		next: (iterator: ArrayIter<number>) => {
@@ -497,133 +497,133 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
-const pointed$10339373281095750559_13115: {
+const pointed$[crate]_13115: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return Kernels.f32Acos(argument0_);
 };
-Island.registerValue("10339373281095750559:13115", pointed$10339373281095750559_13115);
-const pointed$10339373281095750559_13116: {
+Island.registerValue("[crate]:13115", pointed$[crate]_13115);
+const pointed$[crate]_13116: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13115;
-Island.registerValue("10339373281095750559:13116", pointed$10339373281095750559_13116);
-const pointed$10339373281095750559_13122: {
+}["call"] = pointed$[crate]_13115;
+Island.registerValue("[crate]:13116", pointed$[crate]_13116);
+const pointed$[crate]_13122: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_2: number): number => {
 	return Kernels.f32Atan(argument0_2);
 };
-Island.registerValue("10339373281095750559:13122", pointed$10339373281095750559_13122);
-const pointed$10339373281095750559_13123: {
+Island.registerValue("[crate]:13122", pointed$[crate]_13122);
+const pointed$[crate]_13123: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13122;
-Island.registerValue("10339373281095750559:13123", pointed$10339373281095750559_13123);
-const pointed$10339373281095750559_13129: {
+}["call"] = pointed$[crate]_13122;
+Island.registerValue("[crate]:13123", pointed$[crate]_13123);
+const pointed$[crate]_13129: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_3: number): number => {
 	return Kernels.f32Sinh(argument0_3);
 };
-Island.registerValue("10339373281095750559:13129", pointed$10339373281095750559_13129);
-const pointed$10339373281095750559_13130: {
+Island.registerValue("[crate]:13129", pointed$[crate]_13129);
+const pointed$[crate]_13130: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13129;
-Island.registerValue("10339373281095750559:13130", pointed$10339373281095750559_13130);
-const pointed$10339373281095750559_13136: {
+}["call"] = pointed$[crate]_13129;
+Island.registerValue("[crate]:13130", pointed$[crate]_13130);
+const pointed$[crate]_13136: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_4: number): number => {
 	return Kernels.f32Cosh(argument0_4);
 };
-Island.registerValue("10339373281095750559:13136", pointed$10339373281095750559_13136);
-const pointed$10339373281095750559_13137: {
+Island.registerValue("[crate]:13136", pointed$[crate]_13136);
+const pointed$[crate]_13137: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13136;
-Island.registerValue("10339373281095750559:13137", pointed$10339373281095750559_13137);
-const pointed$10339373281095750559_13143: {
+}["call"] = pointed$[crate]_13136;
+Island.registerValue("[crate]:13137", pointed$[crate]_13137);
+const pointed$[crate]_13143: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_5: number): number => {
 	return Kernels.f32Tanh(argument0_5);
 };
-Island.registerValue("10339373281095750559:13143", pointed$10339373281095750559_13143);
-const pointed$10339373281095750559_13144: {
+Island.registerValue("[crate]:13143", pointed$[crate]_13143);
+const pointed$[crate]_13144: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13143;
-Island.registerValue("10339373281095750559:13144", pointed$10339373281095750559_13144);
-const pointed$10339373281095750559_13150: {
+}["call"] = pointed$[crate]_13143;
+Island.registerValue("[crate]:13144", pointed$[crate]_13144);
+const pointed$[crate]_13150: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_6: number): number => {
 	return Kernels.f32Asinh(argument0_6);
 };
-Island.registerValue("10339373281095750559:13150", pointed$10339373281095750559_13150);
-const pointed$10339373281095750559_13151: {
+Island.registerValue("[crate]:13150", pointed$[crate]_13150);
+const pointed$[crate]_13151: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13150;
-Island.registerValue("10339373281095750559:13151", pointed$10339373281095750559_13151);
-const pointed$10339373281095750559_13157: {
+}["call"] = pointed$[crate]_13150;
+Island.registerValue("[crate]:13151", pointed$[crate]_13151);
+const pointed$[crate]_13157: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_7: number): number => {
 	return Kernels.f32Atanh(argument0_7);
 };
-Island.registerValue("10339373281095750559:13157", pointed$10339373281095750559_13157);
-const pointed$10339373281095750559_13158: {
+Island.registerValue("[crate]:13157", pointed$[crate]_13157);
+const pointed$[crate]_13158: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13157;
-Island.registerValue("10339373281095750559:13158", pointed$10339373281095750559_13158);
-const pointed$10339373281095750559_13164: {
+}["call"] = pointed$[crate]_13157;
+Island.registerValue("[crate]:13158", pointed$[crate]_13158);
+const pointed$[crate]_13164: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_8: number): number => {
 	return Kernels.f32Exp(argument0_8);
 };
-Island.registerValue("10339373281095750559:13164", pointed$10339373281095750559_13164);
-const pointed$10339373281095750559_13165: {
+Island.registerValue("[crate]:13164", pointed$[crate]_13164);
+const pointed$[crate]_13165: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13164;
-Island.registerValue("10339373281095750559:13165", pointed$10339373281095750559_13165);
-const pointed$10339373281095750559_13171: {
+}["call"] = pointed$[crate]_13164;
+Island.registerValue("[crate]:13165", pointed$[crate]_13165);
+const pointed$[crate]_13171: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_9: number): number => {
 	return Kernels.f32ExpM1(argument0_9);
 };
-Island.registerValue("10339373281095750559:13171", pointed$10339373281095750559_13171);
-const pointed$10339373281095750559_13172: {
+Island.registerValue("[crate]:13171", pointed$[crate]_13171);
+const pointed$[crate]_13172: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13171;
-Island.registerValue("10339373281095750559:13172", pointed$10339373281095750559_13172);
-const pointed$10339373281095750559_13178: {
+}["call"] = pointed$[crate]_13171;
+Island.registerValue("[crate]:13172", pointed$[crate]_13172);
+const pointed$[crate]_13178: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_10: number): number => {
 	return Kernels.f32Ln1p(argument0_10);
 };
-Island.registerValue("10339373281095750559:13178", pointed$10339373281095750559_13178);
-const pointed$10339373281095750559_13179: {
+Island.registerValue("[crate]:13178", pointed$[crate]_13178);
+const pointed$[crate]_13179: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13178;
-Island.registerValue("10339373281095750559:13179", pointed$10339373281095750559_13179);
-const pointed$10339373281095750559_13185: {
+}["call"] = pointed$[crate]_13178;
+Island.registerValue("[crate]:13179", pointed$[crate]_13179);
+const pointed$[crate]_13185: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_11: number): number => {
 	return Kernels.f32Log2(argument0_11);
 };
-Island.registerValue("10339373281095750559:13185", pointed$10339373281095750559_13185);
-const pointed$10339373281095750559_13186: {
+Island.registerValue("[crate]:13185", pointed$[crate]_13185);
+const pointed$[crate]_13186: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13185;
-Island.registerValue("10339373281095750559:13186", pointed$10339373281095750559_13186);
-const pointed$10339373281095750559_13192: {
+}["call"] = pointed$[crate]_13185;
+Island.registerValue("[crate]:13186", pointed$[crate]_13186);
+const pointed$[crate]_13192: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_12: number): number => {
 	return Kernels.f32Log10(argument0_12);
 };
-Island.registerValue("10339373281095750559:13192", pointed$10339373281095750559_13192);
-const pointed$10339373281095750559_13193: {
+Island.registerValue("[crate]:13192", pointed$[crate]_13192);
+const pointed$[crate]_13193: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13192;
-Island.registerValue("10339373281095750559:13193", pointed$10339373281095750559_13193);
-const pointed$10339373281095750559_13502: {
+}["call"] = pointed$[crate]_13192;
+Island.registerValue("[crate]:13193", pointed$[crate]_13193);
+const pointed$[crate]_13502: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_13: number): number => {
 	return Kernels.f32Tanh(argument0_13);
 };
-Island.registerValue("10339373281095750559:13502", pointed$10339373281095750559_13502);
-const pointed$10339373281095750559_13503: {
+Island.registerValue("[crate]:13502", pointed$[crate]_13502);
+const pointed$[crate]_13503: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"] = pointed$10339373281095750559_13502;
-Island.registerValue("10339373281095750559:13503", pointed$10339373281095750559_13503);
+}["call"] = pointed$[crate]_13502;
+Island.registerValue("[crate]:13503", pointed$[crate]_13503);

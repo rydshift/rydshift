@@ -504,7 +504,7 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	show("hash map", HashMap.iter(map), {
@@ -544,7 +544,7 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new<number>(3, 9), I32.Hash, {
@@ -556,7 +556,7 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	show("hash set", HashSet.iter(set), {
@@ -640,7 +640,7 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	show("btree map", BTreeMap.iter(tree), {
@@ -683,7 +683,7 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	show("btree set range", BTreeSet.range(ordered, RangeFrom.new<number>(1, I32.MAX), I32.PartialOrd, {
@@ -709,7 +709,7 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	show("deque", VecDeque.iter(deque), {
@@ -1018,7 +1018,7 @@ function adapters(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}, "keeps"), {
@@ -1041,7 +1041,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[i32; 2]",
-		identity: "5c4ea985e5de341bf846e0a35536545c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), "keeps", void 0, {
 		kind: "fixed",
@@ -1080,7 +1080,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]), Iter.cloneArray<number>()), {
 		next: (iterator: CycleIter<number>) => {
@@ -1166,7 +1166,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([4] satisfies number[], {
 		size: 4,
@@ -1174,7 +1174,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][], {
 		size: 24,
@@ -1188,7 +1188,7 @@ function adapters(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), "keeps");
 	Iter.next(flattened);

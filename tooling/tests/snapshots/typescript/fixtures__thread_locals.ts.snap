@@ -67,7 +67,7 @@ function NAMES(): LocalKey<RefCell<number[]>> {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}));
 			return v;
@@ -101,7 +101,7 @@ function GUARDED(): LocalKey<RefCell<number[]>> {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies number[]);
 			return v;
@@ -376,7 +376,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [number[]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -399,7 +399,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [number[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -421,7 +421,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	LocalKey.withBorrow(NAMES(), (names4: number[]): undefined => {
@@ -521,9 +521,9 @@ export function panicCaseWithBorrowMutWhileBorrowed(): undefined {
 	});
 	return;
 }
-Island.registerValue("14629720482148429004:6713", COUNTER());
-Island.registerValue("14629720482148429004:6714", PRESET());
-Island.registerValue("14629720482148429004:6715", DEPTH());
-Island.registerValue("14629720482148429004:6716", NAMES());
-Island.registerValue("14629720482148429004:6717", TOTAL());
-Island.registerValue("14629720482148429004:6718", GUARDED());
+Island.registerValue("[crate]:6713", COUNTER());
+Island.registerValue("[crate]:6714", PRESET());
+Island.registerValue("[crate]:6715", DEPTH());
+Island.registerValue("[crate]:6716", NAMES());
+Island.registerValue("[crate]:6717", TOTAL());
+Island.registerValue("[crate]:6718", GUARDED());

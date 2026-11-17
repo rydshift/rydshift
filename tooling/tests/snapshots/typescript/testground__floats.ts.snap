@@ -140,16 +140,16 @@ function bits(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$1743228593190514389_58214, {
+	Vec.sortBy(values, pointed$[crate]_58214, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -526,7 +526,7 @@ export function default_(): Calls {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies RustString[] } satisfies Calls;
 }
@@ -2061,7 +2061,7 @@ function ties(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop: for (const item of values) {
@@ -2183,7 +2183,7 @@ function ties(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f32",
-		identity: "1f814bf16f812452b283244dea52bee6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop2: for (const item2 of singles) {
@@ -2506,7 +2506,7 @@ function singleValues(): number[] {
 		copy: true,
 		freeze: true,
 		name: "f32",
-		identity: "1f814bf16f812452b283244dea52bee6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -3337,9 +3337,9 @@ export const impl1 = {
 		return Fmt.defaultWriteFmt(impl1, writer, argumentsValue);
 	}
 };
-const pointed$1743228593190514389_58214: {
+const pointed$[crate]_58214: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("1743228593190514389:58214", pointed$1743228593190514389_58214);
+Island.registerValue("[crate]:58214", pointed$[crate]_58214);

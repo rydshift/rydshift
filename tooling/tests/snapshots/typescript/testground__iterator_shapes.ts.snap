@@ -285,7 +285,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	const all: boolean = Iter.all(Vec.iter(values), (value10: number): boolean => {
@@ -357,7 +357,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (even = patternValue[0], true) && (odd = patternValue[1], true);
@@ -371,7 +371,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -385,7 +385,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (left3 = patternValue2[0], true) && (right3 = patternValue2[1], true);
@@ -465,7 +465,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const taken: number[] = Iter.collectVec(Iter.takeWhile(Vec.iter(values), (value14: number): boolean => {
@@ -482,7 +482,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&i32",
-		identity: "bf167484bafeec4d8f7a3485d060b148",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const skipped: number[] = Iter.collectVec(Iter.skipWhile(Vec.iter(values), (value15: number): boolean => {
@@ -499,7 +499,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&i32",
-		identity: "bf167484bafeec4d8f7a3485d060b148",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v9!: Arguments;
@@ -516,7 +516,7 @@ function consumers(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		running,
@@ -595,7 +595,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&i32, char)",
-		identity: "bf3e7f4cf68fad95dd5309dab427d424",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, string][]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt)] satisfies Argument[];
@@ -624,7 +624,7 @@ function consumers(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[][];
 	loop: while (true) {
@@ -637,7 +637,7 @@ function consumers(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			loop2: while (true) {
@@ -717,7 +717,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies bigint[], void 0, "positional"), U64), Iter.collectVec(Iter.take(IntegerCrossing.iterator(Iter.enumerate(Iter.rev(Vec.iter(values))), (crossed3) => {
 		return IntegerCrossing.pair(crossed3, (crossed4) => {
@@ -735,7 +735,7 @@ function consumers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, &i32)",
-		identity: "43caee6a4040bc02c80266d1d6c9b548",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [bigint, [number | bigint, number][]];
 	const args24: Argument[] = [Fmt.arg(args23[0], U64.Display.fmt), Fmt.arg(args23[1], Vec.Debug(Tuple.Debug<[number | bigint, number]>([Usize.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -1297,7 +1297,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	show("hash map", HashMap.iter(map), {
@@ -1337,7 +1337,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new<number>(3, 9), I32.Hash, {
@@ -1349,7 +1349,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	show("hash set", HashSet.iter(set), {
@@ -1433,7 +1433,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	show("btree map", BTreeMap.iter(tree), {
@@ -1476,7 +1476,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), RangeFrom.new<number>(1, I32.MAX), I32.PartialOrd, {
 		...I32.PartialEq,
@@ -1501,7 +1501,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		next: (iterator: ArrayIter<number>) => {
@@ -1796,7 +1796,7 @@ function hints(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}, "keeps"), {
@@ -1819,7 +1819,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[i32; 2]",
-		identity: "5c4ea985e5de341bf846e0a35536545c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), "keeps", void 0, {
 		kind: "fixed",
@@ -1858,7 +1858,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]), Iter.cloneArray<number>()), {
 		next: (iterator: CycleIter<number>) => {
@@ -1944,7 +1944,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([4] satisfies number[], {
 		size: 4,
@@ -1952,7 +1952,7 @@ function hints(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][], {
 		size: 24,
@@ -1966,7 +1966,7 @@ function hints(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), "keeps");
 	Iter.next(flattened);
@@ -2065,7 +2065,7 @@ function splices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s: number[] = values;
@@ -2101,7 +2101,7 @@ function splices(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v!: Arguments;
@@ -2168,7 +2168,7 @@ function splices(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let tmp!: SpliceIter<number> | undefined;
@@ -2225,7 +2225,7 @@ function splices(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let tmp2!: SpliceIter<number> | undefined;
@@ -2280,7 +2280,7 @@ function splices(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let tmp3!: SpliceIter<number> | undefined;
@@ -2429,7 +2429,7 @@ function splices(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let spliced2: SpliceIter<number> = Vec.splice(values2, IntegerCrossing.range(Range.new<number | bigint>(1, 2), (crossed5) => {
@@ -2467,7 +2467,7 @@ function splices(): undefined {
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					Vec.extend(more, [
@@ -2481,7 +2481,7 @@ function splices(): undefined {
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})), void 0, {
 						size: 4,
@@ -2489,7 +2489,7 @@ function splices(): undefined {
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v4!: Arguments;
@@ -2633,7 +2633,7 @@ function splices(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Tick",
-						identity: "7e692ca8ef05ac5065efccea18810208",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -2683,7 +2683,7 @@ function splices(): undefined {
 												copy: true,
 												freeze: true,
 												name: "i32",
-												identity: "a77070c6165673104bf2e9da707ee6e0",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											const source: number[] = [
@@ -2894,7 +2894,7 @@ export function panicCaseSpliceReplacement(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{

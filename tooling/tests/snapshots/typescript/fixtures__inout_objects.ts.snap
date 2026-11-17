@@ -267,7 +267,7 @@ function reset(values: number[]): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Mem.replaceArray(values, value);
@@ -297,7 +297,7 @@ function fill(map: HashMap<number, number[], RandomState>, key: number): undefin
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), key);
 	return;
@@ -366,7 +366,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	pushOne(values);
@@ -408,7 +408,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Holder;
 	pushOne(holder.values);
@@ -541,7 +541,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::inout_objects::Shape",
-		identity: "97430b415ad9439d7a50708609988fbe",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Dot",
@@ -644,7 +644,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	growTwice<number[]>(grown, impl12);
@@ -678,7 +678,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, alloc::vec::Vec<u8>)",
-		identity: "e68b3d0183811ee252fcb5470e635059",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, number[], RandomState>;
 	fill(map, 4);
@@ -735,7 +735,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::inout_objects::Tally",
-			identity: "625063647174665d0b53084d488b7c69",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -763,7 +763,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::inout_objects::Tally",
-			identity: "625063647174665d0b53084d488b7c69",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -809,7 +809,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::inout_objects::Tally",
-					identity: "625063647174665d0b53084d488b7c69",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -839,7 +839,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<dyn fixtures::inout_objects::Counter>",
-				identity: "2290ddcba84fb865e38f7c5be8788ea3",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{

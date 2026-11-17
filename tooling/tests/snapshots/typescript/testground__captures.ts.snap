@@ -163,7 +163,7 @@ function typed(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const evens: number[] = Iter.collectVec(Iter.filter(Vec.iter(numbers), (number_2: number): boolean => {
@@ -183,7 +183,7 @@ function typed(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&i32",
-		identity: "bf167484bafeec4d8f7a3485d060b148",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1824,7 +1824,7 @@ function owningDrops(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "alloc::boxed::Box<dyn core::ops::function::Fn() -> alloc::string::String>",
-																				identity: "7d33b0e6bcdb05f010a7863c69555d43",
+																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}) satisfies {
 																				"call"(caller0?: Location, traitCaller?: Location): RustString;
@@ -1912,7 +1912,7 @@ function owningDrops(): undefined {
 																						copy: false,
 																						freeze: true,
 																						name: "alloc::string::String",
-																						identity: "bfabbf69c127423b5f0a6b59740603b4",
+																						identity: "[identity]",
 																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																					})] satisfies [RustString[]];
 																					const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -2291,7 +2291,7 @@ export function default_(): Bus {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn core::ops::function::FnMut(&'_ testground::captures::Event)>",
-		identity: "512e982fcd7225d5969261d7029fb04c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies {
 		"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
@@ -2310,7 +2310,7 @@ function listeners(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[]));
 	{
@@ -2385,7 +2385,7 @@ function listeners(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::captures::listeners::{{closure}}",
-										identity: "d7543c553a8e1f88ce4f2cbb42bb7965",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, (value: Remade<{
 										"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
@@ -2430,7 +2430,7 @@ function listeners(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::captures::listeners::{{closure}}",
-												identity: "4cde04f0bbf0499674a9fe9f3315ce95",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, (value: Remade<{
 												"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
@@ -2504,7 +2504,7 @@ function listeners(): undefined {
 														copy: false,
 														freeze: true,
 														name: "testground::captures::listeners::{{closure}}",
-														identity: "5e7aaff184c4d76167cad8dc9d2babb4",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, (value: Remade<{
 														"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
@@ -2703,13 +2703,13 @@ function listeners(): undefined {
 function addOffset(offset: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$1743228593190514389_23025(offset);
+	return closureOf$[crate]_23025(offset);
 }
 function counter(start: number, step: number): Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]> {
 	let value: number = start;
-	return closureOf$1743228593190514389_23039(value, step);
+	return closureOf$[crate]_23039(value, step);
 }
 function boxedScale(scale: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -2753,7 +2753,7 @@ function compose<
 						const inner3: G = inner2;
 						let owned = true;
 						let owned2 = true;
-						return Island.closureMade("1743228593190514389:23065:" + Browser.instanceKey([
+						return Island.closureMade("[crate]:23065:" + Browser.instanceKey([
 							Layouts.identityOf(layout0),
 							Layouts.identityOf(layout1),
 							Layouts.identityOf(layout2),
@@ -2844,7 +2844,7 @@ function compose<
 function prefixed(prefix: RustString): Remade<{
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 }["call"]> {
-	return closureOf$1743228593190514389_23078(prefix);
+	return closureOf$[crate]_23078(prefix);
 }
 type Memoizer<F> = {
 	calculation: F;
@@ -2874,7 +2874,7 @@ const Memoizer = {
 							copy: true,
 							freeze: true,
 							name: "(u64, u64)",
-							identity: "306d468460d1fadd7f686dc9df234713",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}, HashMap.WIDE) satisfies HashMap<bigint, bigint, RandomState>;
 						live2 = false;
@@ -3025,7 +3025,7 @@ function returned(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, {
 				size: 4,
@@ -3033,7 +3033,7 @@ function returned(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, {
 				size: 24,
@@ -3047,7 +3047,7 @@ function returned(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, {
 				size: 0,
@@ -3055,7 +3055,7 @@ function returned(): undefined {
 				copy: true,
 				freeze: true,
 				name: "testground::captures::returned::{{closure}}",
-				identity: "e51f49368669ea7d1f5f990a2a50f5fe",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, {
 				size: 24,
@@ -3069,7 +3069,7 @@ function returned(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::captures::returned::{{closure}}",
-				identity: "7b7f2bce1f6ad63797ea28653b3447ad",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, void 0, void 0, void 0, void 0, (value: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -3194,7 +3194,7 @@ function returned(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(&str, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)",
-						identity: "bd75fc27d5c13a428218f0c8ab1f655c",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE) satisfies HashMap<string, {
 						"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
@@ -3494,7 +3494,7 @@ function returned(): undefined {
 								copy: true,
 								freeze: true,
 								name: "&str",
-								identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							const s3: unknown = Vec.new() satisfies unknown;
@@ -3546,7 +3546,7 @@ function returned(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::boxed::Box<dyn core::ops::function::Fn(&'_ str, &'_ str) -> core::cmp::Ordering>",
-								identity: "b5d27c373cb53d466d956ebb1514d0a0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							{
@@ -3574,7 +3574,7 @@ function returned(): undefined {
 											copy: true,
 											freeze: true,
 											name: "&str",
-											identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										});
 										let v8!: Arguments;
@@ -3853,7 +3853,7 @@ export function panicCaseMissingOperation(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(&str, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)",
-		identity: "bd75fc27d5c13a428218f0c8ab1f655c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, {
 		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
@@ -3920,7 +3920,7 @@ export const impl5 = { fmt: (arg0: Event, arg1: Formatter) => {
 export const impl6 = { default: () => {
 	return default_();
 } };
-Island.registerValue("1743228593190514389:474", factorial);
+Island.registerValue("[crate]:474", factorial);
 (function<
 	A,
 	B,
@@ -3939,12 +3939,12 @@ Island.registerValue("1743228593190514389:474", factorial);
 		const inner3: G = inner2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("1743228593190514389:23065:" + Browser.instanceKey([
-			"a77070c6165673104bf2e9da707ee6e0",
-			"a77070c6165673104bf2e9da707ee6e0",
-			"bfabbf69c127423b5f0a6b59740603b4",
-			"e51f49368669ea7d1f5f990a2a50f5fe",
-			"7b7f2bce1f6ad63797ea28653b3447ad"
+		return Island.closureMade("[crate]:23065:" + Browser.instanceKey([
+			"[identity]",
+			"[identity]",
+			"[identity]",
+			"[identity]",
+			"[identity]"
 		], []), [outer2, inner2], Closure.owning((value: A): C => {
 			let live = true;
 			{
@@ -3985,12 +3985,12 @@ Island.registerValue("1743228593190514389:474", factorial);
 			}
 		}));
 	};
-	return Island.registerClosure("1743228593190514389:23065:" + Browser.instanceKey([
-		"a77070c6165673104bf2e9da707ee6e0",
-		"a77070c6165673104bf2e9da707ee6e0",
-		"bfabbf69c127423b5f0a6b59740603b4",
-		"e51f49368669ea7d1f5f990a2a50f5fe",
-		"7b7f2bce1f6ad63797ea28653b3447ad"
+	return Island.registerClosure("[crate]:23065:" + Browser.instanceKey([
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]"
 	], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
 	}["call"], {
@@ -4018,7 +4018,7 @@ Island.registerValue("1743228593190514389:474", factorial);
 	copy: true,
 	freeze: true,
 	name: "i32",
-	identity: "a77070c6165673104bf2e9da707ee6e0",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, {
 	size: 4,
@@ -4026,7 +4026,7 @@ Island.registerValue("1743228593190514389:474", factorial);
 	copy: true,
 	freeze: true,
 	name: "i32",
-	identity: "a77070c6165673104bf2e9da707ee6e0",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, {
 	size: 24,
@@ -4040,7 +4040,7 @@ Island.registerValue("1743228593190514389:474", factorial);
 	copy: false,
 	freeze: true,
 	name: "alloc::string::String",
-	identity: "bfabbf69c127423b5f0a6b59740603b4",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, {
 	size: 0,
@@ -4048,7 +4048,7 @@ Island.registerValue("1743228593190514389:474", factorial);
 	copy: true,
 	freeze: true,
 	name: "testground::captures::returned::{{closure}}",
-	identity: "e51f49368669ea7d1f5f990a2a50f5fe",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, {
 	size: 24,
@@ -4062,14 +4062,14 @@ Island.registerValue("1743228593190514389:474", factorial);
 	copy: false,
 	freeze: true,
 	name: "testground::captures::returned::{{closure}}",
-	identity: "7b7f2bce1f6ad63797ea28653b3447ad",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, void 0, void 0, void 0, void 0, (value: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]): void => {
 	Closure.drop(value);
 });
-Island.registerMaker("1743228593190514389:23065", function<
+Island.registerMaker("[crate]:23065", function<
 	A,
 	B,
 	C,
@@ -4087,7 +4087,7 @@ Island.registerMaker("1743228593190514389:23065", function<
 		const inner3: G = inner2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("1743228593190514389:23065:" + Browser.instanceKey([
+		return Island.closureMade("[crate]:23065:" + Browser.instanceKey([
 			Layouts.identityOf(layout0),
 			Layouts.identityOf(layout1),
 			Layouts.identityOf(layout2),
@@ -4133,7 +4133,7 @@ Island.registerMaker("1743228593190514389:23065", function<
 			}
 		}));
 	};
-	return ["1743228593190514389:23065:" + Browser.instanceKey([
+	return ["[crate]:23065:" + Browser.instanceKey([
 		Layouts.identityOf(layout0),
 		Layouts.identityOf(layout1),
 		Layouts.identityOf(layout2),
@@ -4141,23 +4141,23 @@ Island.registerMaker("1743228593190514389:23065", function<
 		Layouts.identityOf(layout4)
 	], []), closureOf];
 } as never);
-const closureOf$1743228593190514389_23025 = (offset2: number): {
+const closureOf$[crate]_23025 = (offset2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const offset3: number = offset2;
-	return Island.closureMade("1743228593190514389:23025", [offset2], (value: number): number => {
+	return Island.closureMade("[crate]:23025", [offset2], (value: number): number => {
 		return I32.Add.add(value, offset3, panicSite26);
 	});
 };
-Island.registerClosure("1743228593190514389:23025", Island.of<[number]>({
+Island.registerClosure("[crate]:23025", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.i32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$1743228593190514389_23025);
-const closureOf$1743228593190514389_23039 = (value2: number, step2: number): Remade<{
+}), closureOf$[crate]_23025);
+const closureOf$[crate]_23039 = (value2: number, step2: number): Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]> => {
 	const make = (value3: number, step3: number): Remade<{
@@ -4171,12 +4171,12 @@ const closureOf$1743228593190514389_23039 = (value2: number, step2: number): Rem
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
 			const made: [number, number] = Tuple.Clone<[number, number]>([I32.Clone, I32.Clone], [void 0, void 0], Location.std().library.closureCloneCapture).clone([value3, step3]);
-			return closureOf$1743228593190514389_23039(made[0], made[1]);
+			return closureOf$[crate]_23039(made[0], made[1]);
 		});
 	};
-	return Island.closureMade("1743228593190514389:23039", [value2, step2], make(value2, step2));
+	return Island.closureMade("[crate]:23039", [value2, step2], make(value2, step2));
 };
-Island.registerClosure("1743228593190514389:23039", Island.of<[number, number]>({
+Island.registerClosure("[crate]:23039", Island.of<[number, number]>({
 	encode: (writer, value4) => {
 		Island.i32.encode(writer, value4[0]);
 		Island.i32.encode(writer, value4[1]);
@@ -4184,8 +4184,8 @@ Island.registerClosure("1743228593190514389:23039", Island.of<[number, number]>(
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$1743228593190514389_23039);
-const closureOf$1743228593190514389_23078 = (prefix2: RustString): Remade<{
+}), closureOf$[crate]_23039);
+const closureOf$[crate]_23078 = (prefix2: RustString): Remade<{
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 }["call"]> => {
 	const make = (prefix3: RustString): Remade<{
@@ -4197,16 +4197,16 @@ const closureOf$1743228593190514389_23078 = (prefix2: RustString): Remade<{
 			"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 		}["call"]> => {
 			const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([prefix3]);
-			return closureOf$1743228593190514389_23078(made[0]);
+			return closureOf$[crate]_23078(made[0]);
 		});
 	};
-	return Island.closureMade("1743228593190514389:23078", [prefix2], make(prefix2));
+	return Island.closureMade("[crate]:23078", [prefix2], make(prefix2));
 };
-Island.registerClosure("1743228593190514389:23078", Island.of<[RustString]>({
+Island.registerClosure("[crate]:23078", Island.of<[RustString]>({
 	encode: (writer, value) => {
 		Island.rustString.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.rustString.decode(reader)];
 	}
-}), closureOf$1743228593190514389_23078);
+}), closureOf$[crate]_23078);

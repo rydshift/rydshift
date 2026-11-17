@@ -369,7 +369,7 @@ function scrambled(count: number): number[] {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -413,7 +413,7 @@ function filled(count: number): BTreeMap<Key, Value> {
 		copy: false,
 		freeze: true,
 		name: "(testground::trees::Key, testground::trees::Value)",
-		identity: "a1e55f7b994ce1167348dcfb8c3851bd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue0,
@@ -613,7 +613,7 @@ function compared(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v2!: Arguments;
@@ -809,7 +809,7 @@ function compared(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(testground::trees::Key, testground::trees::Value)",
-					identity: "a1e55f7b994ce1167348dcfb8c3851bd",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, {
 					key: dropGlue0,
@@ -1259,7 +1259,7 @@ function compared(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::trees::Key",
-						identity: "147be76a2aaf4291bdfabb5e5c663b8f",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					{
@@ -1276,7 +1276,7 @@ function compared(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::trees::Key",
-								identity: "147be76a2aaf4291bdfabb5e5c663b8f",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
@@ -1656,7 +1656,7 @@ function tree(): BTreeMap<Loud, Loud> {
 		copy: false,
 		freeze: true,
 		name: "(testground::kit::Loud, testground::kit::Loud)",
-		identity: "21619e7492d0be38b689094b5e74e2f2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue6,
@@ -1796,7 +1796,7 @@ function views(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(testground::kit::Loud, testground::kit::Loud)",
-				identity: "21619e7492d0be38b689094b5e74e2f2",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, {
 				key: dropGlue6,
@@ -2048,7 +2048,7 @@ function views(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Loud",
-										identity: "73a8d1d3932ea33c67876ac8048cb031",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live6 = true;
@@ -2111,7 +2111,7 @@ function views(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(testground::kit::Loud, testground::kit::Loud)",
-												identity: "21619e7492d0be38b689094b5e74e2f2",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, {
 												key: dropGlue6,
@@ -2131,7 +2131,7 @@ function views(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Loud",
-												identity: "73a8d1d3932ea33c67876ac8048cb031",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let live8 = true;
@@ -2195,7 +2195,7 @@ function views(): undefined {
 														copy: false,
 														freeze: true,
 														name: "(testground::kit::Loud, testground::kit::Loud)",
-														identity: "21619e7492d0be38b689094b5e74e2f2",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, HashMap.WIDE, {
 														key: dropGlue6,
@@ -2232,7 +2232,7 @@ function views(): undefined {
 														copy: false,
 														freeze: true,
 														name: "(i32, alloc::string::String)",
-														identity: "2b0c56aa43fa9abfb326e2eec57ede12",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													})), (text: RustString): number | bigint => {
 														return IntegerCrossing.wideHybrid(RustString.len(text));
@@ -2242,7 +2242,7 @@ function views(): undefined {
 														copy: true,
 														freeze: true,
 														name: "usize",
-														identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													const sum: number = Iter.sum(BTreeMap.intoKeys(BTreeMap.from([[3, "c"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], U32.Ord, {
@@ -2260,7 +2260,7 @@ function views(): undefined {
 														copy: true,
 														freeze: true,
 														name: "(u32, char)",
-														identity: "9066146f83a22ac66ffc2f6071eff148",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													})), U32);
 													let v9!: Arguments;
@@ -2560,7 +2560,7 @@ export function panicCaseAppendComparison(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(testground::trees::Key, testground::trees::Value)",
-				identity: "a1e55f7b994ce1167348dcfb8c3851bd",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, {
 				key: dropGlue0,
@@ -2736,7 +2736,7 @@ export function panicCaseOtherHalf(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::kit::Loud, testground::kit::Brittle)",
-		identity: "46a59ae3bfbd382414f846c9992d3b25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue6,

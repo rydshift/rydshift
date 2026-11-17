@@ -75,7 +75,7 @@ export function default_(): Pieces {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies RustString[] } satisfies Pieces;
 }
@@ -412,7 +412,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[],
 		calls: 0,
@@ -461,7 +461,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	Result.unwrap(report<number[]>(buffer, 7, Io.VecWrite), Io.Debug, panicSite3);
@@ -723,7 +723,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[],
 		layout: {
@@ -738,7 +738,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u8>",
-			identity: "d11e34ceea00e717843db3986cc0db7f",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -821,7 +821,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::boxed::Box<dyn core::io::write::Write>",
-					identity: "bdd0b646e368fa4a6f220cf14355f631",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -844,7 +844,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::io_writers::Partial",
-					identity: "ff961a39b1e73d69784e7d864dff3101",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -874,7 +874,7 @@ export function main(): undefined {
 					copy: true,
 					freeze: true,
 					name: "u8",
-					identity: "cfb1622e7734f8af272d8d182905dc25",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}) satisfies number[],
 				calls: 0,
@@ -924,7 +924,7 @@ export function panicCaseFormatterFailure(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	const s: number[] = sink;

@@ -1179,7 +1179,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u64, i64)",
-		identity: "223f44e1177cfe828a5adad211ac8c53",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
 	loop2: for (const item3 of [
@@ -1207,7 +1207,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&u64, &i64)",
-		identity: "60d071cb19e523c9055eef803f331550",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(accounts, Tuple.PartialOrd<[number, number]>([RefRecord.sharedPartialOrd(U64Number.PartialOrd), RefRecord.sharedPartialOrd(I64Number.PartialOrd)]), {
@@ -1222,7 +1222,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&u64, &i64)",
-		identity: "60d071cb19e523c9055eef803f331550",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const ordered: BTreeMap<number, string> = BTreeMap.from([
@@ -1244,7 +1244,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i64, &str)",
-		identity: "9091d35240a25ac84c3584460debabee",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v14!: Arguments;
@@ -1389,7 +1389,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u64",
-			identity: "9110c405939d5d41da31bd531a9a1255",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number, number, number[]];
@@ -1616,7 +1616,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(keyed, (value4: number): number => {
@@ -1627,7 +1627,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const zipped: [[[number, number], number], number][] = Iter.collectVec(Iter.zip(Iter.zip(Iter.zip(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), [10, 20] satisfies number[], void 0, "positional"), [100, 200] satisfies number[], void 0, "positional"), [1e3, 2e3] satisfies number[], void 0, "positional"), void 0, {
@@ -1636,7 +1636,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(((u64, u64), u64), u64)",
-		identity: "c432debe47b78c4988bfad711cb0142f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v19!: Arguments;

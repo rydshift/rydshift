@@ -685,7 +685,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_iterable_witnesses::Loud",
-		identity: "1412bb8ee3e519fa34a0cfa3a9f2ece7",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live3 = true;
@@ -784,7 +784,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "(i32, i32)",
-				identity: "c58ea643119548ad963125981514395a",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), {
 				intoIter: (value: BTreeMap<number, number>) => {
@@ -828,7 +828,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), {
 				intoIter: (value: BTreeSet<number>) => {
@@ -869,7 +869,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), {
 				intoIter: (value: BinaryHeap<number>) => {
@@ -913,7 +913,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "(i32, i32)",
-				identity: "c58ea643119548ad963125981514395a",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE), {
 				intoIter: (value: HashMap<number, number, RandomState>) => {
@@ -957,7 +957,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE), {
 				intoIter: (value: HashSet<number, RandomState>) => {
@@ -1003,7 +1003,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::std_iterable_witnesses::Loud",
-				identity: "1412bb8ee3e519fa34a0cfa3a9f2ece7",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { fromIter: <
 				Taken,
@@ -1030,7 +1030,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::std_iterable_witnesses::Loud",
-					identity: "1412bb8ee3e519fa34a0cfa3a9f2ece7",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				});
 			} }, dropGlue1, dropGlue4);
@@ -1064,7 +1064,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::std_iterable_witnesses::Loud",
-						identity: "1412bb8ee3e519fa34a0cfa3a9f2ece7",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}) satisfies Loud[];
 					let s4!: Loud[];
@@ -1084,7 +1084,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::std_iterable_witnesses::Loud",
-								identity: "1412bb8ee3e519fa34a0cfa3a9f2ece7",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							live5 = false;
@@ -1148,7 +1148,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), void 0, "positional"), { nextBack: (iterator: ArrayIter<number>) => {
 								return Iter.nextBack(iterator);
@@ -1171,7 +1171,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							})] satisfies [number[]];
 							const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -1198,7 +1198,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), void 0, "positional"), { len: (iterator: ArrayIter<number>) => {
 								return IntegerCrossing.wideHybrid(Iter.len(iterator));
@@ -1241,7 +1241,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "core::option::Option<i32>",
-								identity: "3b9f6df7a79ac307d69f3471613839de",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([{
 									name: "None",
 									value: 0
@@ -1262,7 +1262,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "core::result::Result<i32, &str>",
-								identity: "580d8009e85c6ebb1ab0780d010296cb",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([{
 									name: "Ok",
 									value: 0
@@ -1283,7 +1283,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "core::num::wrapping::Wrapping<i32>",
-								identity: "ded6747eb108ce9077e14e4b545ee62c",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), { sum: <Taken>(iterator: Taken, takenRecord: {
 								readonly next: (iterator: Taken) => Option<number>;
@@ -1301,7 +1301,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "core::num::saturating::Saturating<u8>",
-								identity: "5e68279d2bde3bf8a212ad95139bc531",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), { sum: <Taken>(iterator: Taken, takenRecord: {
 								readonly next: (iterator: Taken) => Option<number>;
@@ -1325,7 +1325,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "core::time::Duration",
-								identity: "21c52b576073fcd1b4821ede44755711",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), { sum: <Taken>(iterator: Taken, takenRecord: {
 								readonly next: (iterator: Taken) => Option<Duration>;
@@ -1469,7 +1469,7 @@ export function panicCaseDurationSumOverflow(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::time::Duration",
-		identity: "21c52b576073fcd1b4821ede44755711",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), { sum: <Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken) => Option<Duration>;

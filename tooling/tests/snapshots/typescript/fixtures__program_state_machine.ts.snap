@@ -90,7 +90,7 @@ export function default_(): EventLog {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies RustString[] } satisfies EventLog;
 }
@@ -528,7 +528,7 @@ const TrafficLight = {
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies string[];
 		let current: Option<History> = Option.asDeref(self.history);
@@ -570,7 +570,7 @@ export function default_4(): TrafficLight {
 			copy: false,
 			freeze: true,
 			name: "alloc::rcs::rc::Rc<core::cell::RefCell<dyn fixtures::program_state_machine::Observer>>",
-			identity: "a7c6a560f0c1df190774a35e852a8e2d",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies Dyn<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1133,7 +1133,7 @@ export function default_6(): VendingMachine {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, u32)",
-			identity: "388f2bf7501663bd525895db916b5eac",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies [RustString, number][],
 		observers: Vec.Default<Dyn<{
@@ -1157,7 +1157,7 @@ export function default_6(): VendingMachine {
 			copy: false,
 			freeze: true,
 			name: "alloc::rcs::rc::Rc<core::cell::RefCell<dyn fixtures::program_state_machine::Observer>>",
-			identity: "a7c6a560f0c1df190774a35e852a8e2d",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies Dyn<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1200,7 +1200,7 @@ export function main(): undefined {
 									copy: false,
 									freeze: true,
 									name: "fixtures::program_state_machine::EventLog",
-									identity: "7116e033b2d82506ee860ef20b544689",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1218,7 +1218,7 @@ export function main(): undefined {
 									copy: false,
 									freeze: true,
 									name: "fixtures::program_state_machine::EventCounter",
-									identity: "3a9e50f46415878de19c16a5a3f88040",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1286,7 +1286,7 @@ export function main(): undefined {
 											copy: false,
 											freeze: true,
 											name: "fixtures::program_state_machine::EventLog",
-											identity: "7116e033b2d82506ee860ef20b544689",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -1304,7 +1304,7 @@ export function main(): undefined {
 											copy: false,
 											freeze: true,
 											name: "fixtures::program_state_machine::EventCounter",
-											identity: "3a9e50f46415878de19c16a5a3f88040",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {

@@ -78,7 +78,7 @@ function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 		"alloc::vec::Vec<",
 		layout0,
 		">"
-	]), "7727ea092a38f24647379daa73e3bfbe", [layout0]));
+	]), "[identity]", [layout0]));
 }
 function bareIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 	return Layouts.identityOf(layout0);
@@ -94,7 +94,7 @@ function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 			layout0,
 			">"
 		]
-	}), "05baa0ec082e2e6d3d46e93a640660b7", [layout0]), (value: Option<T>): void => {
+	}), "[identity]", [layout0]), (value: Option<T>): void => {
 		dropGlue0(value, drop0);
 	});
 }
@@ -112,7 +112,7 @@ function pairIdentity<
 			layout1,
 			">"
 		]
-	})]), "62036285a8bbbf60ed4e8f661319adcb", [layout0, layout1]));
+	})]), "[identity]", [layout0, layout1]));
 }
 function holdsBoxed<T>(value: Dyn<{
 	readonly typeId: string;
@@ -147,7 +147,7 @@ function holdsBoxed<T>(value: Dyn<{
 		"alloc::boxed::Box<",
 		layout0,
 		">"
-	]), "eb878fd40cd6c757a83d420c356d78a5", [layout0]));
+	]), "[identity]", [layout0]));
 	return Option.isSome(Dyn.holds<T>(object_.data, object_.vtable, identity) ? some(object_.data) : null);
 }
 function generic(): undefined {
@@ -162,9 +162,9 @@ function generic(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "d11e34ceea00e717843db3986cc0db7f"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -174,9 +174,9 @@ function generic(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "b71770e4e66d299e9fb61fa7f0d906ff"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -192,9 +192,9 @@ function generic(): undefined {
 			copy: true,
 			freeze: true,
 			name: "char",
-			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "e866b71937db8ff78d5e938f3bd33ce0"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -204,9 +204,9 @@ function generic(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u16",
-			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "c0859a41f00a754f14e6f336abf6536d"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -216,7 +216,7 @@ function generic(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, {
 			size: 24,
@@ -230,9 +230,9 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "3ab7f9c441c89b78eb658e953462d674")
+		}), "[identity]")
 	] satisfies [boolean, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
@@ -319,7 +319,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -342,7 +342,7 @@ function generic(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args6: Argument[] = [Fmt.arg(args5[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -358,7 +358,7 @@ function generic(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const vt = { typeId: "18c7e938243722d84b0bfdf58c47d418" };
+	const vt = { typeId: "[identity]" };
 	const boxed: Dyn<{
 		readonly typeId: string;
 	} & {
@@ -382,7 +382,7 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::boxed::Box<u8>",
-			identity: "18c7e938243722d84b0bfdf58c47d418",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -400,7 +400,7 @@ function generic(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), holdsBoxed<number>(boxed, {
 				size: 2,
@@ -408,7 +408,7 @@ function generic(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u16",
-				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [boolean, boolean];
 			const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
@@ -455,15 +455,15 @@ function generic(): undefined {
 export function main(): undefined {
 	generic();
 	const identities: string[] = [
-		"cfb1622e7734f8af272d8d182905dc25",
-		"c7c24df5a0dd2fff9becbbe2b5e5131e",
-		"e866b71937db8ff78d5e938f3bd33ce0",
-		"24c161f26c70c1f1b9f602dc5fe9f65c",
-		"bfabbf69c127423b5f0a6b59740603b4",
-		"d11e34ceea00e717843db3986cc0db7f",
-		"ab1f2ceb3661a36bee9642f488aef921",
-		"26c3b64253c6330b8f3488ea07d84e01",
-		"0e8103475a21d0a976e6b4c677a259f8"
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]",
+		"[identity]"
 	] satisfies string[];
 	loop: for (const item of identities) {
 		const identity: string = item;
@@ -528,7 +528,7 @@ export function main(): undefined {
 	const args3: [boolean] = [{
 		...TypeId.PartialEq,
 		isEq: true
-	}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "5b69f49c61310584aa59723058114b39" }), "5b69f49c61310584aa59723058114b39")] satisfies [boolean];
+	}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "[identity]" }), "[identity]")] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -546,7 +546,7 @@ export function main(): undefined {
 	const args5: [boolean] = [{
 		...TypeId.PartialEq,
 		isEq: true
-	}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "5b69f49c61310584aa59723058114b39" }), "f56ab846314d047350c160f8a657368c")] satisfies [boolean];
+	}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "[identity]" }), "[identity]")] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -561,9 +561,9 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	const own: string[] = [
-		"78873d32697dc8c511b445558ef1e7e6",
-		"0d77e216ae18a5730b058bac64b6c1fe",
-		"56e6a7fd36e305b63dc6af1ed4b79324"
+		"[identity]",
+		"[identity]",
+		"[identity]"
 	] satisfies string[];
 	loop2: for (const item2 of own) {
 		const identity2: string = item2;
@@ -598,7 +598,7 @@ export function main(): undefined {
 			{
 				...TypeId.PartialEq,
 				isEq: true
-			}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "78873d32697dc8c511b445558ef1e7e6" }))
+			}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "[identity]" }))
 		] satisfies [number | bigint, number | bigint, boolean];
 		const args10: Argument[] = [
 			Fmt.arg(args9[0], Usize.Display.fmt),
@@ -653,7 +653,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "5004fa36f0606d66ae61623751d47d67",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(sorted, TypeId.PartialOrd, {
@@ -662,7 +662,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "5004fa36f0606d66ae61623751d47d67",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop3: for (const item3 of sorted) {
@@ -746,7 +746,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "5004fa36f0606d66ae61623751d47d67",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
@@ -773,7 +773,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "5004fa36f0606d66ae61623751d47d67",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<string, RandomState>;
 	loop5: for (const item5 of Iter.chain(Vec.iter(identities), identities, void 0, "coercible")) {
@@ -807,8 +807,8 @@ export function main(): undefined {
 	}>> = Result.err(Unwind.catchUnwind((): never => {
 		panicArguments(Fmt.compose(["plain"], [], []), panicSite2);
 	}, {
-		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "bfabbf69c127423b5f0a6b59740603b4"
+		literal: "[identity]",
+		formatted: "[identity]"
 	}));
 	let live = true;
 	{
@@ -826,8 +826,8 @@ export function main(): undefined {
 			}>> = Result.err(Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite3);
 			}, {
-				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "bfabbf69c127423b5f0a6b59740603b4"
+				literal: "[identity]",
+				formatted: "[identity]"
 			}));
 			let live2 = true;
 			{
@@ -923,11 +923,11 @@ export function main(): undefined {
 											{
 												...TypeId.PartialEq,
 												isEq: true
-											}.eq(identity5, "24c161f26c70c1f1b9f602dc5fe9f65c"),
+											}.eq(identity5, "[identity]"),
 											{
 												...TypeId.PartialEq,
 												isEq: true
-											}.eq(identity5, "bfabbf69c127423b5f0a6b59740603b4"),
+											}.eq(identity5, "[identity]"),
 											identity5
 										] satisfies [boolean, boolean, string];
 										const args22: Argument[] = [

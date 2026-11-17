@@ -263,7 +263,7 @@ function twice<F extends {
 			}["call"] => {
 				const step3: F = step2;
 				let owned = true;
-				return Island.closureMade("14629720482148429004:26651:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+				return Island.closureMade("[crate]:26651:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 					return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
 				}, (): void => {
 					if (owned) {
@@ -322,7 +322,7 @@ function compose<
 						const first3: F = first2;
 						let owned = true;
 						let owned2 = true;
-						return Island.closureMade("14629720482148429004:26666:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+						return Island.closureMade("[crate]:26666:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 							return second3(first3(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
 						}, (): void => {
 							if (owned) {
@@ -703,7 +703,7 @@ function crossings(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::crossings::{{closure}}",
-		identity: "9c644fdfc74584fdfb1192a0a26f5345",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -735,7 +735,7 @@ function crossings(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::crossings::{{closure}}",
-		identity: "af9f40e7a1376c9a9fc409da554b1cfe",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), {
 		size: 0,
@@ -743,7 +743,7 @@ function crossings(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::twice<fixtures::closure_crossings::crossings::{{closure}}>::{{closure}}",
-		identity: "df9463dfc91bf924fa1cdef890a958b5",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -779,7 +779,7 @@ function crossings(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::crossings::{{closure}}",
-		identity: "9d7078823f504a7068d590bbc08c0faa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -787,7 +787,7 @@ function crossings(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::crossings::{{closure}}",
-		identity: "253be3e119331a41723243c0d9bccd4a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -925,7 +925,7 @@ function crossings(): undefined {
 	let v6!: Arguments;
 	const args11: [number] = [sumAll<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>([pointed$14629720482148429004_26957, pointed$14629720482148429004_26964] satisfies {
+	}["call"]>([pointed$[crate]_26957, pointed$[crate]_26964] satisfies {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"][], 10)] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
@@ -3240,7 +3240,7 @@ function futures(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::closure_crossings::Countdown",
-			identity: "66e298ae9b61aefe8d2340f81f93281a",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3266,7 +3266,7 @@ function futures(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::closure_crossings::Countdown",
-			identity: "66e298ae9b61aefe8d2340f81f93281a",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3357,7 +3357,7 @@ function futures(): undefined {
 											copy: false,
 											freeze: true,
 											name: "fixtures::closure_crossings::Countdown",
-											identity: "66e298ae9b61aefe8d2340f81f93281a",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -3457,7 +3457,7 @@ function futures(): undefined {
 													copy: false,
 													freeze: true,
 													name: "fixtures::closure_crossings::Countdown",
-													identity: "66e298ae9b61aefe8d2340f81f93281a",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -3601,7 +3601,7 @@ function futures(): undefined {
 															copy: false,
 															freeze: true,
 															name: "fixtures::closure_crossings::futures::{{closure}}",
-															identity: "f1f246139dbf9def2473f750b507d237",
+															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 														},
 														vtable: {
@@ -3707,7 +3707,7 @@ function futures(): undefined {
 																			copy: false,
 																			freeze: true,
 																			name: "fixtures::closure_crossings::futures::{{closure}}",
-																			identity: "219ba5cc3265804f90bfbabceb3e0a4f",
+																			identity: "[identity]",
 																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																		},
 																		vtable: {
@@ -4006,7 +4006,7 @@ function cows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::cows::{{closure}}",
-		identity: "708d7b6dd15b132c85a04d1fd8851b9b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -4036,7 +4036,7 @@ function cows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::cows::{{closure}}",
-		identity: "708d7b6dd15b132c85a04d1fd8851b9b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -4060,7 +4060,7 @@ function cows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::closure_crossings::cows::{{closure}}",
-		identity: "708d7b6dd15b132c85a04d1fd8851b9b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -4171,7 +4171,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("14629720482148429004:26651:" + Browser.instanceKey(["af9f40e7a1376c9a9fc409da554b1cfe"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:26651:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
 		}, (): void => {
 			if (owned) {
@@ -4181,7 +4181,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("14629720482148429004:26651:" + Browser.instanceKey(["af9f40e7a1376c9a9fc409da554b1cfe"], []), Island.of<[{
+	return Island.registerClosure("[crate]:26651:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4201,7 +4201,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	copy: true,
 	freeze: true,
 	name: "fixtures::closure_crossings::crossings::{{closure}}",
-	identity: "af9f40e7a1376c9a9fc409da554b1cfe",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 (function<F extends {
@@ -4212,7 +4212,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("14629720482148429004:26651:" + Browser.instanceKey(["9c644fdfc74584fdfb1192a0a26f5345"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:26651:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
 		}, (): void => {
 			if (owned) {
@@ -4222,7 +4222,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("14629720482148429004:26651:" + Browser.instanceKey(["9c644fdfc74584fdfb1192a0a26f5345"], []), Island.of<[{
+	return Island.registerClosure("[crate]:26651:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4242,7 +4242,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	copy: true,
 	freeze: true,
 	name: "fixtures::closure_crossings::crossings::{{closure}}",
-	identity: "9c644fdfc74584fdfb1192a0a26f5345",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 (function<F extends {
@@ -4253,7 +4253,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("14629720482148429004:26651:" + Browser.instanceKey(["df9463dfc91bf924fa1cdef890a958b5"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:26651:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
 		}, (): void => {
 			if (owned) {
@@ -4263,7 +4263,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("14629720482148429004:26651:" + Browser.instanceKey(["df9463dfc91bf924fa1cdef890a958b5"], []), Island.of<[{
+	return Island.registerClosure("[crate]:26651:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4283,10 +4283,10 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	copy: true,
 	freeze: true,
 	name: "fixtures::closure_crossings::twice<fixtures::closure_crossings::crossings::{{closure}}>::{{closure}}",
-	identity: "df9463dfc91bf924fa1cdef890a958b5",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("14629720482148429004:26651", function<F extends {
+Island.registerMaker("[crate]:26651", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
 	const closureOf = (step2: F): {
@@ -4294,7 +4294,7 @@ Island.registerMaker("14629720482148429004:26651", function<F extends {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("14629720482148429004:26651:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:26651:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
 		}, (): void => {
 			if (owned) {
@@ -4304,7 +4304,7 @@ Island.registerMaker("14629720482148429004:26651", function<F extends {
 			}
 		}));
 	};
-	return ["14629720482148429004:26651:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:26651:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
 (function<
 	F extends {
@@ -4321,7 +4321,7 @@ Island.registerMaker("14629720482148429004:26651", function<F extends {
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("14629720482148429004:26666:" + Browser.instanceKey(["9d7078823f504a7068d590bbc08c0faa", "253be3e119331a41723243c0d9bccd4a"], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:26666:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
 		}, (): void => {
 			if (owned) {
@@ -4336,7 +4336,7 @@ Island.registerMaker("14629720482148429004:26651", function<F extends {
 			}
 		}));
 	};
-	return Island.registerClosure("14629720482148429004:26666:" + Browser.instanceKey(["9d7078823f504a7068d590bbc08c0faa", "253be3e119331a41723243c0d9bccd4a"], []), Island.of<[{
+	return Island.registerClosure("[crate]:26666:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -4363,7 +4363,7 @@ Island.registerMaker("14629720482148429004:26651", function<F extends {
 	copy: true,
 	freeze: true,
 	name: "fixtures::closure_crossings::crossings::{{closure}}",
-	identity: "9d7078823f504a7068d590bbc08c0faa",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, {
 	size: 0,
@@ -4371,10 +4371,10 @@ Island.registerMaker("14629720482148429004:26651", function<F extends {
 	copy: true,
 	freeze: true,
 	name: "fixtures::closure_crossings::crossings::{{closure}}",
-	identity: "253be3e119331a41723243c0d9bccd4a",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("14629720482148429004:26666", function<
+Island.registerMaker("[crate]:26666", function<
 	F extends {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"],
@@ -4389,7 +4389,7 @@ Island.registerMaker("14629720482148429004:26666", function<
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("14629720482148429004:26666:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:26666:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
 		}, (): void => {
 			if (owned) {
@@ -4404,17 +4404,17 @@ Island.registerMaker("14629720482148429004:26666", function<
 			}
 		}));
 	};
-	return ["14629720482148429004:26666:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
+	return ["[crate]:26666:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
 } as never);
-const pointed$14629720482148429004_26957: {
+const pointed$[crate]_26957: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value8: number): number => {
 	return I32.Add.add(value8, 1, panicSite19);
 };
-Island.registerValue("14629720482148429004:26957", pointed$14629720482148429004_26957);
-const pointed$14629720482148429004_26964: {
+Island.registerValue("[crate]:26957", pointed$[crate]_26957);
+const pointed$[crate]_26964: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value9: number): number => {
 	return I32.Add.add(value9, 2, panicSite20);
 };
-Island.registerValue("14629720482148429004:26964", pointed$14629720482148429004_26964);
+Island.registerValue("[crate]:26964", pointed$[crate]_26964);

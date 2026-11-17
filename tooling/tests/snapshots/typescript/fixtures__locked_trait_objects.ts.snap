@@ -453,7 +453,7 @@ function locked(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::locked_trait_objects::Dog",
-			identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1279,14 +1279,14 @@ function locked(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::locked_trait_objects::Dog",
-					identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
 					...vt3,
 					Speak: vt3,
 					[Dyn.DROP_GLUE]: dropGlue0,
-					[Dyn.COPY_KEY]: "14629720482148429004:152544"
+					[Dyn.COPY_KEY]: "[crate]:152544"
 				}
 			};
 			{
@@ -2106,14 +2106,14 @@ function poisoned(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::locked_trait_objects::Dog",
-			identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
 			...vt2,
 			Speak: vt2,
 			[Dyn.DROP_GLUE]: dropGlue0,
-			[Dyn.COPY_KEY]: "14629720482148429004:152668"
+			[Dyn.COPY_KEY]: "[crate]:152668"
 		}
 	};
 	{
@@ -2628,8 +2628,8 @@ function poisoned(): undefined {
 							}
 						}
 					})[0], {
-						literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-						formatted: "bfabbf69c127423b5f0a6b59740603b4"
+						literal: "[identity]",
+						formatted: "[identity]"
 					});
 					{
 						let unwound19 = false;
@@ -3181,14 +3181,14 @@ function poisoned(): undefined {
 									copy: false,
 									freeze: true,
 									name: "fixtures::locked_trait_objects::Dog",
-									identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
 									...vt4,
 									Speak: vt4,
 									[Dyn.DROP_GLUE]: dropGlue0,
-									[Dyn.COPY_KEY]: "14629720482148429004:152900"
+									[Dyn.COPY_KEY]: "[crate]:152900"
 								}
 							};
 							{
@@ -3361,8 +3361,8 @@ function poisoned(): undefined {
 													}
 												}
 											})[0], {
-												literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-												formatted: "bfabbf69c127423b5f0a6b59740603b4"
+												literal: "[identity]",
+												formatted: "[identity]"
 											});
 											{
 												let unwound16 = false;
@@ -3796,7 +3796,7 @@ function iterators(): undefined {
 			copy: false,
 			freeze: true,
 			name: "core::array::iter::IntoIter<u8, 4>",
-			identity: "01bfd17b3fd691f2c7e947317bfd4b25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -4012,7 +4012,7 @@ function iterators(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 				} catch (thrown4) {
@@ -4205,20 +4205,20 @@ function iterators(): undefined {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<Mutex<unknown>>> = {
-				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$14629720482148429004_153115()))),
+				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_153115()))),
 				layout: {
 					size: 2,
 					align: 1,
 					copy: false,
 					freeze: true,
 					name: "core::iter::adapters::filter::Filter<core::ops::range::Range<u8>, fixtures::locked_trait_objects::iterators::{{closure}}>",
-					identity: "e255f021a2bd98da92c810cada068dbd",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
 					...vt3,
 					Iterator: vt3,
-					[Dyn.COPY_KEY]: "14629720482148429004:153126"
+					[Dyn.COPY_KEY]: "[crate]:153126"
 				}
 			};
 			{
@@ -4671,7 +4671,7 @@ function iterators(): undefined {
 									copy: false,
 									freeze: true,
 									name: "core::str::iter::Chars<'_>",
-									identity: "81e748778005974cca1ac06269c620fa",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -5281,7 +5281,7 @@ function undropped(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::locked_trait_objects::Dog",
-			identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -5346,13 +5346,13 @@ function undropped(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::locked_trait_objects::Dog",
-			identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
 			...vt3,
 			Speak: vt3,
-			[Dyn.COPY_KEY]: "14629720482148429004:153344"
+			[Dyn.COPY_KEY]: "[crate]:153344"
 		}
 	};
 	let live = true;
@@ -5465,7 +5465,7 @@ function undropped(): undefined {
 							copy: false,
 							freeze: true,
 							name: "core::array::iter::IntoIter<u8, 2>",
-							identity: "8c20723c143e8416cbfedd770dfa272e",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -5607,7 +5607,7 @@ function borrowed(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::locked_trait_objects::Dog",
-					identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -5822,7 +5822,7 @@ function borrowed(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::locked_trait_objects::Dog",
-					identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -6031,7 +6031,7 @@ function borrowed(): undefined {
 									copy: false,
 									freeze: true,
 									name: "fixtures::locked_trait_objects::Dog",
-									identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -6347,7 +6347,7 @@ function borrowed(): undefined {
 											copy: false,
 											freeze: true,
 											name: "fixtures::locked_trait_objects::Dog",
-											identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -6493,7 +6493,7 @@ function borrowed(): undefined {
 													copy: false,
 													freeze: true,
 													name: "core::array::iter::IntoIter<u8, 3>",
-													identity: "e7d5a90eb28a5566ef4c3274a1b2eac2",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -6671,7 +6671,7 @@ export const impl0 = {
 		return rename(deref(arg0), arg1);
 	}
 };
-Island.registerObject("14629720482148429004:152544", Island.of<Dog>({
+Island.registerObject("[crate]:152544", Island.of<Dog>({
 	encode: (writer, value2) => {
 		Island.text.encode(writer, value2.name);
 		Island.u8.encode(writer, value2.barks);
@@ -6688,7 +6688,7 @@ Island.registerObject("14629720482148429004:152544", Island.of<Dog>({
 		...vt2,
 		Speak: vt2,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "14629720482148429004:152544"
+		[Dyn.COPY_KEY]: "[crate]:152544"
 	};
 }, {
 	size: 24,
@@ -6702,10 +6702,10 @@ Island.registerObject("14629720482148429004:152544", Island.of<Dog>({
 	copy: false,
 	freeze: true,
 	name: "fixtures::locked_trait_objects::Dog",
-	identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("14629720482148429004:152668", Island.of<Dog>({
+Island.registerObject("[crate]:152668", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -6722,7 +6722,7 @@ Island.registerObject("14629720482148429004:152668", Island.of<Dog>({
 		...vt,
 		Speak: vt,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "14629720482148429004:152668"
+		[Dyn.COPY_KEY]: "[crate]:152668"
 	};
 }, {
 	size: 24,
@@ -6736,10 +6736,10 @@ Island.registerObject("14629720482148429004:152668", Island.of<Dog>({
 	copy: false,
 	freeze: true,
 	name: "fixtures::locked_trait_objects::Dog",
-	identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("14629720482148429004:152900", Island.of<Dog>({
+Island.registerObject("[crate]:152900", Island.of<Dog>({
 	encode: (writer2, value2) => {
 		Island.text.encode(writer2, value2.name);
 		Island.u8.encode(writer2, value2.barks);
@@ -6756,7 +6756,7 @@ Island.registerObject("14629720482148429004:152900", Island.of<Dog>({
 		...vt3,
 		Speak: vt3,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "14629720482148429004:152900"
+		[Dyn.COPY_KEY]: "[crate]:152900"
 	};
 }, {
 	size: 24,
@@ -6770,26 +6770,26 @@ Island.registerObject("14629720482148429004:152900", Island.of<Dog>({
 	copy: false,
 	freeze: true,
 	name: "fixtures::locked_trait_objects::Dog",
-	identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const closureOf$14629720482148429004_153115 = (): {
+const closureOf$[crate]_153115 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("14629720482148429004:153115", [], (value2: number): boolean => {
+	return Island.closureMade("[crate]:153115", [], (value2: number): boolean => {
 		return {
 			...U8.PartialEq,
 			isEq: true
 		}.eq(U8.rem(value2, 2, panicSite17), 1);
 	});
 };
-Island.registerClosure("14629720482148429004:153115", Island.of<[]>({
+Island.registerClosure("[crate]:153115", Island.of<[]>({
 	encode: (writer, value3) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$14629720482148429004_153115);
-Island.registerObject("14629720482148429004:153126", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
+}), closureOf$[crate]_153115);
+Island.registerObject("[crate]:153126", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]>(), void 0)])) as Wire<FilterIter<number>>, () => {
 	const vt2 = {
@@ -6809,7 +6809,7 @@ Island.registerObject("14629720482148429004:153126", Island.steppedIter(Island.i
 	return {
 		...vt2,
 		Iterator: vt2,
-		[Dyn.COPY_KEY]: "14629720482148429004:153126"
+		[Dyn.COPY_KEY]: "[crate]:153126"
 	};
 }, {
 	size: 2,
@@ -6817,10 +6817,10 @@ Island.registerObject("14629720482148429004:153126", Island.steppedIter(Island.i
 	copy: false,
 	freeze: true,
 	name: "core::iter::adapters::filter::Filter<core::ops::range::Range<u8>, fixtures::locked_trait_objects::iterators::{{closure}}>",
-	identity: "e255f021a2bd98da92c810cada068dbd",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("14629720482148429004:153344", Island.of<Dog>({
+Island.registerObject("[crate]:153344", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -6836,7 +6836,7 @@ Island.registerObject("14629720482148429004:153344", Island.of<Dog>({
 	return {
 		...vt2,
 		Speak: vt2,
-		[Dyn.COPY_KEY]: "14629720482148429004:153344"
+		[Dyn.COPY_KEY]: "[crate]:153344"
 	};
 }, {
 	size: 24,
@@ -6850,6 +6850,6 @@ Island.registerObject("14629720482148429004:153344", Island.of<Dog>({
 	copy: false,
 	freeze: true,
 	name: "fixtures::locked_trait_objects::Dog",
-	identity: "d0a0e362c16d4d1a25eea5c8fa5594c7",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });

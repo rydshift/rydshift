@@ -653,9 +653,9 @@ export function default_(): DefaultBomb {
 		...Usize.PartialEq,
 		isEq: true
 	}.eq(index, 2)) {
-		Unwind.panicAny("default failed", "24c161f26c70c1f1b9f602dc5fe9f65c", {
-			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "bfabbf69c127423b5f0a6b59740603b4"
+		Unwind.panicAny("default failed", "[identity]", {
+			literal: "[identity]",
+			formatted: "[identity]"
 		}, panicSite5);
 	}
 	return { 0: index } satisfies DefaultBomb;
@@ -989,7 +989,7 @@ function markersAndDefaults(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}));
 			BinaryHeap.push(heap, RustString.from("heap"));
@@ -1123,7 +1123,7 @@ function markersAndDefaults(): undefined {
 			const args15: [RustString, RustString, RustString, Option<number>] = [
 				shared<number>(7, I32.Display),
 				shared<string>("text", Str.Display),
-				named<number>(2.5, { typeId: "ac4203ffdec97ce4180c889da671fbaf" }, F64.Display),
+				named<number>(2.5, { typeId: "[identity]" }, F64.Display),
 				pinned<Future<number>>(Future.ready(3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 					return Future.Future.poll(value, deref(right), at);
 				} })
@@ -1249,7 +1249,7 @@ function borrows(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), { asRef: (value: number[]) => {
 			return value;
@@ -1317,7 +1317,7 @@ function borrows(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), { borrow: (value: number[]) => {
 			return value;
@@ -1420,7 +1420,7 @@ function borrows(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), { asMut: (value: number[]) => {
 			return deref(value);
@@ -1434,7 +1434,7 @@ function borrows(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), { borrowMut: (value: number[]) => {
 			return deref(value);
@@ -1526,7 +1526,7 @@ function borrows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let number_: number = 5;
@@ -1712,7 +1712,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const removed: number[] = Iter.collectVec(Vec.drain(values, IntegerCrossing.narrowRangeHybrid(Bound.range({
@@ -1724,7 +1724,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1775,7 +1775,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, char)",
-		identity: "0e8103475a21d0a976e6b4c677a259f8",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -1812,7 +1812,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, char)",
-		identity: "0e8103475a21d0a976e6b4c677a259f8",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, string][]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
@@ -1847,7 +1847,7 @@ function windows(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -1869,7 +1869,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string, number][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -1897,7 +1897,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const removed2: number[] = Iter.collectVec(VecDeque.drain(deque, IntegerCrossing.narrowRangeHybrid(Bound.range({
@@ -1909,7 +1909,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let word: RustString = RustString.from("range");
@@ -2002,7 +2002,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const removed3: number[] = Iter.collectVec(Vec.splice(spliced, IntegerCrossing.narrowRangeHybrid(Bound.range({
@@ -2014,7 +2014,7 @@ function windows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -2306,7 +2306,7 @@ function owners(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$1743228593190514389_197410), void 0, {
+	const args9: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_197410), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2318,7 +2318,7 @@ function owners(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -2447,9 +2447,9 @@ export const impl24 = {
 export const impl25 = { asRef: (arg0: Name) => {
 	return asRef(arg0);
 } };
-const pointed$1743228593190514389_197410: {
+const pointed$[crate]_197410: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: string): RustString => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("1743228593190514389:197410", pointed$1743228593190514389_197410);
+Island.registerValue("[crate]:197410", pointed$[crate]_197410);

@@ -37,7 +37,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -67,7 +67,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const repeated: RustString[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<RustString>(words), Iter.cloneVecArray<RustString>(RustString.Clone)), IntegerCrossing.narrowHybrid(5)), void 0, {
@@ -82,7 +82,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -106,7 +106,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::cycle_repeats::Point",
-		identity: "67f4b59601941d0892492e657d472804",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<Point>(points, void 0, "positional"), Iter.cloneVecArray<Point>(impl3)), IntegerCrossing.narrowHybrid(3)), void 0, {
@@ -115,7 +115,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::cycle_repeats::Point",
-		identity: "67f4b59601941d0892492e657d472804",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(moved, 0, panicSite0).x = 9;
@@ -162,7 +162,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, char)",
-		identity: "b9aa413f4eadb673b378f46a6f1334a5",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -186,7 +186,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -210,7 +210,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], void 0, "positional"), Iter.cloneVecArray<number>(I32.Clone));
 	let v7!: Arguments;

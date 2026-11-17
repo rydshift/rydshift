@@ -83,7 +83,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const hashRight: HashSet<number, RandomState> = HashSet.from([
@@ -99,7 +99,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const hashResults: HashSet<number, RandomState>[] = [
@@ -113,7 +113,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitand(hashLeft, hashRight),
@@ -127,7 +127,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitor(hashLeft, hashRight),
@@ -141,7 +141,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitxor(hashLeft, hashRight),
@@ -155,7 +155,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.sub(hashLeft, hashRight)
@@ -168,7 +168,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		Vec.sort(values, I32.PartialOrd, {
@@ -177,7 +177,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		let v!: Arguments;
@@ -209,7 +209,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const treeRight: BTreeSet<number> = BTreeSet.from([
@@ -225,7 +225,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -239,7 +239,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} }.bitand(treeLeft, treeRight)] satisfies [BTreeSet<number>];
@@ -267,7 +267,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} }.bitor(treeLeft, treeRight)] satisfies [BTreeSet<number>];
@@ -295,7 +295,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} }.bitxor(treeLeft, treeRight)] satisfies [BTreeSet<number>];
@@ -323,7 +323,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} }.sub(treeLeft, treeRight)] satisfies [BTreeSet<number>];

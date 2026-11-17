@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures_dependency_same_version.std-locations.ts";
 import { Usize, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { encodedLen } from "./deps/base16ct-1.0.0-03913607b683759b/index.ts";
-import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-8520a1515d64d43b/index.ts";
+import { encodedLen } from "./deps/base16ct-1.0.0-[crate]/index.ts";
+import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [encodedLen([

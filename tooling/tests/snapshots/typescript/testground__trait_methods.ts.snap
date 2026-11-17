@@ -257,7 +257,7 @@ function receivers(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_methods::Square",
-			identity: "a8ffaf849becebf5c8a21c72db2a9997",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -464,7 +464,7 @@ function receivers(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::trait_methods::Square",
-							identity: "a8ffaf849becebf5c8a21c72db2a9997",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -499,7 +499,7 @@ function receivers(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::trait_methods::Square",
-									identity: "a8ffaf849becebf5c8a21c72db2a9997",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1747,7 +1747,7 @@ export function spoken4(self: Held2): RustString {
 function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustString[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -1765,7 +1765,7 @@ function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -2055,7 +2055,7 @@ function namesAndParsing(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_methods::Tile",
-			identity: "d3ec5801f0d9126385a05fbb47b1fc26",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		allSpoken<number>([5] satisfies number[], impl14, {
@@ -2064,7 +2064,7 @@ function namesAndParsing(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		left(),
@@ -2259,7 +2259,7 @@ function namesAndParsing(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		readAll<bigint, ParseIntError>(["1", "two"] satisfies string[], I64.FromStr, {
@@ -2268,7 +2268,7 @@ function namesAndParsing(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		readAll<Point, RustString>(["1,2", "3"] satisfies string[], impl20, {
@@ -2277,7 +2277,7 @@ function namesAndParsing(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_methods::Point",
-			identity: "539eb59cc010081f9edc438751db0e53",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [Result<bigint[], ParseIntError>, Result<bigint[], ParseIntError>, Result<Point[], RustString>];
@@ -2628,7 +2628,7 @@ function conversions(): undefined {
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}));
 					const lock: Mutex<number> = Mutex.new(5);
@@ -2981,7 +2981,7 @@ function conversions(): undefined {
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					const fromArray: number[] = [14, 15] satisfies number[];
@@ -3045,7 +3045,7 @@ function conversions(): undefined {
 							copy: true,
 							freeze: true,
 							name: "i32",
-							identity: "a77070c6165673104bf2e9da707ee6e0",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}),
 						RustString.intoBytes(RustString.from("hi")),
@@ -3356,7 +3356,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3369,13 +3369,13 @@ export const impl20 = { fromStr: (arg0: string) => {
 	copy: false,
 	freeze: true,
 	name: "testground::trait_methods::Tile",
-	identity: "d3ec5801f0d9126385a05fbb47b1fc26",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3388,13 +3388,13 @@ export const impl20 = { fromStr: (arg0: string) => {
 	copy: true,
 	freeze: true,
 	name: "u8",
-	identity: "cfb1622e7734f8af272d8d182905dc25",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:1743228593190514389:5394", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+Island.registerMaker("values:[crate]:5394", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};

@@ -582,7 +582,7 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), ", ", { borrow: (value: RustString) => {
 		return value.text;
@@ -1026,10 +1026,10 @@ function asyncChain(xs: number[]): Future<number> {
 	});
 }
 function evenLenStrings(v: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(v), closureOf$14629720482148429004_278614());
+	return Iter.filter(Vec.intoIter<RustString>(v), closureOf$[crate]_278614());
 }
 function evenLenInts(v: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$14629720482148429004_278634());
+	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_278634());
 }
 function labelledLoops(xs: number[] | SliceMut<number>): number {
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(xs)), (crossed) => {
@@ -1078,7 +1078,7 @@ function parseAndSum(xs: string[] | SliceMut<string>): Result<number, RustString
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), (nums: number[]): number => {
 		return Iter.sum(Iter.map(Vec.iter(nums), (x: number): number => {
@@ -1100,7 +1100,7 @@ function inferenceFun(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s: string = "42";
@@ -1319,7 +1319,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -1391,7 +1391,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::ultra_complex::Circle",
-			identity: "3bc240317cd6b0891688092a810c5835",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1431,7 +1431,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::ultra_complex::Rect",
-					identity: "602bfc4e819e7eaa9d449da08110a44c",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1497,7 +1497,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn fixtures::ultra_complex::Shape>",
-		identity: "56ed484715b91adbbe3c4d182f129b51",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1570,7 +1570,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::string::String",
-								identity: "bfabbf69c127423b5f0a6b59740603b4",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies RustString[]));
 							{
@@ -1643,7 +1643,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "i32",
-										identity: "a77070c6165673104bf2e9da707ee6e0",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									})), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 										return Future.Future.poll(value, deref(right), at);
@@ -1896,7 +1896,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "alloc::string::String",
-										identity: "bfabbf69c127423b5f0a6b59740603b4",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									const ints: number[] = Vec.made([
@@ -1910,7 +1910,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "i32",
-										identity: "a77070c6165673104bf2e9da707ee6e0",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v31!: Arguments;
@@ -1926,7 +1926,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "alloc::string::String",
-										identity: "bfabbf69c127423b5f0a6b59740603b4",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									})] satisfies [RustString[]];
 									const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -1949,7 +1949,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "i32",
-										identity: "a77070c6165673104bf2e9da707ee6e0",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									})] satisfies [number[]];
 									const args46: Argument[] = [Fmt.arg(args45[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2205,35 +2205,35 @@ export function impl9(supertrait0: {
 export const impl10 = { clone: (arg0: SharedState, _at?: Location) => {
 	return clone2(arg0);
 } };
-const closureOf$14629720482148429004_278614 = (): {
+const closureOf$[crate]_278614 = (): {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("14629720482148429004:278614", [], (x: RustString): boolean => {
+	return Island.closureMade("[crate]:278614", [], (x: RustString): boolean => {
 		return {
 			...Usize.PartialEq,
 			isEq: true
 		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, RustString.Display))), 2, panicSite12), 0);
 	});
 };
-Island.registerClosure("14629720482148429004:278614", Island.of<[]>({
+Island.registerClosure("[crate]:278614", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$14629720482148429004_278614);
-const closureOf$14629720482148429004_278634 = (): {
+}), closureOf$[crate]_278614);
+const closureOf$[crate]_278634 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("14629720482148429004:278634", [], (x: number): boolean => {
+	return Island.closureMade("[crate]:278634", [], (x: number): boolean => {
 		return {
 			...Usize.PartialEq,
 			isEq: true
 		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, I32.Display))), 2, panicSite13), 0);
 	});
 };
-Island.registerClosure("14629720482148429004:278634", Island.of<[]>({
+Island.registerClosure("[crate]:278634", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$14629720482148429004_278634);
+}), closureOf$[crate]_278634);

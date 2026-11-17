@@ -36,7 +36,7 @@ function COUNTED(): LazyLock<number[]> {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		}) };
@@ -318,7 +318,7 @@ function lazyCells(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	});
@@ -391,7 +391,7 @@ function lazyCells(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	});
@@ -513,7 +513,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLazyCellPoisoned(): undefined {
-	const lazy: LazyCell<number> = LazyCell.new(pointed$1743228593190514389_121764);
+	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_121764);
 	const first: Result<number, Dyn<{
 		readonly typeId: string;
 	} & {
@@ -526,8 +526,8 @@ export function panicCaseLazyCellPoisoned(): undefined {
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): number => {
 		return LazyCell.force(lazy);
 	})[0], {
-		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "bfabbf69c127423b5f0a6b59740603b4"
+		literal: "[identity]",
+		formatted: "[identity]"
 	});
 	{
 		let unwound = false;
@@ -599,9 +599,9 @@ export function panicCaseOnceCellReentrantInit(): undefined {
 	print(v);
 	return;
 }
-const pointed$1743228593190514389_121764: {
+const pointed$[crate]_121764: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): never => {
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
 };
-Island.registerValue("1743228593190514389:121764", pointed$1743228593190514389_121764);
+Island.registerValue("[crate]:121764", pointed$[crate]_121764);

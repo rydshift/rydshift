@@ -20,7 +20,7 @@ export function nextTicket(): number {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).size;
 	return Atomic.fetchAdd(TICKETS(), 1, AtomicOrdering.Relaxed);
@@ -32,7 +32,7 @@ export function ticketsHandedOut(): number {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).size;
 	return Atomic.load(TICKETS(), AtomicOrdering.Relaxed);

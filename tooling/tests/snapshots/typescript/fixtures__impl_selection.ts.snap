@@ -1106,7 +1106,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::impl_selection::Counted",
-			identity: "3acaeb512cb5120314686eb73e7edf5d",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	} satisfies Holder<Counted>;
@@ -1561,7 +1561,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::impl_selection::Parcel",
-		identity: "6fbc23637b94faf9f88dad56ecb68558",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl25<Parcel>(impl24))] satisfies [RustString];
 	const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1619,7 +1619,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<fixtures::impl_selection::Parcel>",
-		identity: "0919c640bbb8deccd03d0ff90b3f44bd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1666,7 +1666,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::impl_selection::Token",
-		identity: "66bc79f4b773fe90c740743866300ccd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString];
 	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1721,7 +1721,7 @@ export function main(): undefined {
 	print(v24);
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
-	}["call"] = pointed$14629720482148429004_105587;
+	}["call"] = pointed$[crate]_105587;
 	let v25!: Arguments;
 	const args49: [number | bigint] = [Selected.length<number>({ 0: Vec.made([
 		1,
@@ -1733,7 +1733,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Selected<number[]>)] satisfies [number | bigint];
 	const args50: Argument[] = [Fmt.arg(args49[0], Usize.Display.fmt)] satisfies Argument[];
@@ -2002,9 +2002,9 @@ export const impl36 = {
 	},
 	LIMIT
 };
-const pointed$14629720482148429004_105587: {
+const pointed$[crate]_105587: {
 	"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("14629720482148429004:105587", pointed$14629720482148429004_105587);
+Island.registerValue("[crate]:105587", pointed$[crate]_105587);

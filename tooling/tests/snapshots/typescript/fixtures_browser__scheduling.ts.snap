@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U8, U32, Closure, some, ok, err, panicLiteral, unwinding, Tuple, deref, Rc, Cell, Discriminant, Location, Future, Browser } from "@rydshift/mirror";
 import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade } from "@rydshift/mirror";
-import { AnimationFrame } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/render.ts";
-import { impl1109, from90 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
-import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/timers.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
-import type { ScrollIntoViewOptions, ScrollBehavior } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
+import { AnimationFrame } from "./deps/rydshift-0.1.0-[crate]/web/render.ts";
+import { impl1109, from90 } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
+import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0-[crate]/web/timers.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
+import type { ScrollIntoViewOptions, ScrollBehavior } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
 function dropGlue0(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
@@ -61,7 +61,7 @@ export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<n
 				copy: false,
 				freeze: true,
 				name: "fixtures_browser::scheduling::tick::{{closure}}",
-				identity: "86e40b74320ae377a4555f12230e84e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, (value: Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
@@ -86,7 +86,7 @@ export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<n
 						copy: true,
 						freeze: true,
 						name: "fixtures_browser::scheduling::tick::{{closure}}",
-						identity: "a11244681a1c53398a336b8ff7d8cd5c",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					if (!try_2.ok) {
@@ -188,7 +188,7 @@ export function frame(window: Host.Window, drawn: Rc<Cell<number>>): Result<Anim
 				copy: false,
 				freeze: true,
 				name: "fixtures_browser::scheduling::frame::{{closure}}",
-				identity: "1d635d464f7124baccba5b47136eb8e8",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, (value: Remade<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;

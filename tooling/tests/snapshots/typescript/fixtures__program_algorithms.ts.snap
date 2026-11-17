@@ -156,7 +156,7 @@ function runLengthEncode(text: string): [string, number | bigint][] {
 		copy: true,
 		freeze: true,
 		name: "(char, usize)",
-		identity: "ad5d7edf824f5b7fca145670dc4c0f5f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [string, number | bigint][];
 	loop: for (const item of Str.chars(text)) {
@@ -222,7 +222,7 @@ function vigenere(text: string, key: string): RustString {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let keyIndex: number | bigint = 0;
@@ -237,7 +237,7 @@ function vigenere(text: string, key: string): RustString {
 	}));
 }
 function normalizedCharacters(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$14629720482148429004_189119, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$[crate]_189119, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -251,7 +251,7 @@ function normalizedCharacters(text: string): string[] {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -280,7 +280,7 @@ function anagram(left: string, right: string): boolean {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortUnstable(right2, Char.PartialOrd, {
@@ -295,7 +295,7 @@ function anagram(left: string, right: string): boolean {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return {
@@ -319,7 +319,7 @@ function wordWrap(text: string, width: number | bigint): RustString[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	let current: RustString = RustString.new();
@@ -398,7 +398,7 @@ function fromRoman(text: string): Option<number> {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	if (try_ === null) {
@@ -481,7 +481,7 @@ function convertBaseU64(value2: bigint, base: number): RustString {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop: while (true) {
@@ -559,7 +559,7 @@ function convertBaseU128(value2: bigint, base: number): RustString {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop: while (true) {
@@ -631,7 +631,7 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 		copy: true,
 		freeze: true,
 		name: "bool",
-		identity: "380942019dd8a6fe137938170a0ccf21",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let value2!: Ref<boolean>;
@@ -674,7 +674,7 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -1020,7 +1020,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const right2: string[] = Iter.collectVec(Str.chars(right), void 0, {
@@ -1035,7 +1035,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let lengths: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(right2)), 1, panicSite85)), I32.Clone), {
@@ -1044,7 +1044,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), IntegerCrossing.narrowHybrid(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(left2)), 1, panicSite86)), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
 		size: 24,
@@ -1058,7 +1058,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(left2)), (crossed) => {
@@ -1113,7 +1113,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop3: while (true) {
@@ -1149,7 +1149,7 @@ function nQueens(size: number | bigint): number | bigint {
 		copy: true,
 		freeze: true,
 		name: "bool",
-		identity: "380942019dd8a6fe137938170a0ccf21",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116)), Bool.Clone), {
 		size: 1,
@@ -1163,7 +1163,7 @@ function nQueens(size: number | bigint): number | bigint {
 		copy: true,
 		freeze: true,
 		name: "bool",
-		identity: "380942019dd8a6fe137938170a0ccf21",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117)), Bool.Clone), {
 		size: 1,
@@ -1177,7 +1177,7 @@ function nQueens(size: number | bigint): number | bigint {
 		copy: true,
 		freeze: true,
 		name: "bool",
-		identity: "380942019dd8a6fe137938170a0ccf21",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 }
@@ -1607,7 +1607,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let quick: number[] = input.slice();
@@ -1816,7 +1816,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize)",
-		identity: "ce3c4d08e54167fc7110ce89ed266335",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v16!: Arguments;
@@ -1842,9 +1842,9 @@ export function panicCaseInvalidBase(): undefined {
 	}
 	return;
 }
-const pointed$14629720482148429004_189119: {
+const pointed$[crate]_189119: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("14629720482148429004:189119", pointed$14629720482148429004_189119);
+Island.registerValue("[crate]:189119", pointed$[crate]_189119);

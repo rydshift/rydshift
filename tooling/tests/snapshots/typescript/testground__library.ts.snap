@@ -347,7 +347,7 @@ export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("1743228593190514389:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -473,7 +473,7 @@ export function produceAll<
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("1743228593190514389:123506:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:123506:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -2698,7 +2698,7 @@ function textAndSlices(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Str.trimAscii("  x  "),
@@ -2900,7 +2900,7 @@ function textAndSlices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let right: number[] = Vec.made([2, 3] satisfies number[], {
@@ -2909,7 +2909,7 @@ function textAndSlices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.append(left, right);
@@ -2921,7 +2921,7 @@ function textAndSlices(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.first(left),
@@ -3124,7 +3124,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::library::Shape",
-			identity: "689b08eb916dc9e5c8797c950228bd53",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "Circle",
@@ -3210,7 +3210,7 @@ export function main(): undefined {
 					copy: true,
 					freeze: true,
 					name: "u32",
-					identity: "79f19461b401588885a89e43144b08f1",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				})
 			] satisfies [number, string, number, number, number[]];
@@ -4151,7 +4151,7 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -4170,7 +4170,7 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	copy: true,
 	freeze: true,
 	name: "testground::library::Shape",
-	identity: "689b08eb916dc9e5c8797c950228bd53",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([
 		{
 			name: "Circle",
@@ -4186,11 +4186,11 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 		}
 	], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:1743228593190514389:2918", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+Island.registerMaker("values:[crate]:2918", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -4198,14 +4198,14 @@ Island.registerMaker("values:1743228593190514389:2918", function<T>(items: T[] |
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
 	}["call"]];
 } as never);
-Island.registerMaker("values:1743228593190514389:2928", function<
+Island.registerMaker("values:[crate]:2928", function<
 	T,
 	Associated0
 >(items: T[] | SliceMut<T>, dictionary1: {
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:123506:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:123506:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
 		};

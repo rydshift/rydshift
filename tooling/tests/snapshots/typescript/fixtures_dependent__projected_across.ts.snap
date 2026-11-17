@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_dependent.std-locations.ts";
 import { U8, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout, ArrayIter, TextIter } from "@rydshift/mirror";
-import { Peeking, impl2, next } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import { Peeking, impl2, next } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 function dropGlue1<
 	I,
 	Associated0
@@ -106,7 +106,7 @@ function withMore<
 						copy: true,
 						freeze: true,
 						name: "bool",
-						identity: "380942019dd8a6fe137938170a0ccf21",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}])) satisfies [Associated0, boolean][];
 					let live2 = true;
@@ -213,7 +213,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		next: (iterator: ArrayIter<string>) => {
@@ -314,7 +314,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -354,7 +354,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, boolean][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug])).fmt)] satisfies Argument[];
@@ -396,7 +396,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string, boolean][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, boolean]>([Char.Debug, Bool.Debug])).fmt)] satisfies Argument[];

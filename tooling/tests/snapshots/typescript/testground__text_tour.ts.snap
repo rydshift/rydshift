@@ -372,7 +372,7 @@ function extend(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), {
 		intoIter: (value: string[]) => {
@@ -487,7 +487,7 @@ function extend(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], RustString.new()] satisfies [number[], RustString];
 	({ extend: <
@@ -596,7 +596,7 @@ function extend(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], RustString.new()] satisfies [number[], RustString], [[4, "d"] satisfies [number, string], [5, "e"] satisfies [number, string]] satisfies [number, string][], { extend: <
 		Taken,
@@ -778,7 +778,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, char)",
-		identity: "2bc8edfae49e534b248c2b283918dd7c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number | bigint, string][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
@@ -801,7 +801,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -930,7 +930,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -961,7 +961,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -990,7 +990,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -1019,7 +1019,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -1333,7 +1333,7 @@ function searches(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args64: Argument[] = [Fmt.arg(args63[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -2009,7 +2009,7 @@ function methods(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$1743228593190514389_214768), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_214768), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -2144,7 +2144,7 @@ function boundaries(): undefined {
 			copy: true,
 			freeze: true,
 			name: "(usize, char)",
-			identity: "2bc8edfae49e534b248c2b283918dd7c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number | bigint, number | bigint, [number | bigint, string][]];
@@ -2378,7 +2378,7 @@ function boundaries(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -2486,7 +2486,7 @@ function boundaries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize, usize)",
-		identity: "2468475b65b2c2091e70a201f8072ef0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number | bigint, number | bigint, number | bigint][]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number | bigint, number | bigint, number | bigint]>([
@@ -2804,7 +2804,7 @@ function boundaries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -2833,7 +2833,7 @@ function boundaries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -2906,7 +2906,7 @@ function boundaries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args42: Argument[] = [Fmt.arg(args41[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -3004,7 +3004,7 @@ function boundaries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortUnstable(sorted, RefRecord.sharedPartialOrd(Str.PartialOrd), {
@@ -3019,7 +3019,7 @@ function boundaries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v26!: Arguments;
@@ -3681,7 +3681,7 @@ function utf8(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let matched: boolean = false;
@@ -3751,7 +3751,7 @@ function utf8(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let matched2: boolean = false;
@@ -3963,7 +3963,7 @@ function utf8(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const uncheckedOwned: RustString = v11;
@@ -4041,9 +4041,9 @@ export function main(): undefined {
 	utf8();
 	return;
 }
-const pointed$1743228593190514389_214768: {
+const pointed$[crate]_214768: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("1743228593190514389:214768", pointed$1743228593190514389_214768);
+Island.registerValue("[crate]:214768", pointed$[crate]_214768);

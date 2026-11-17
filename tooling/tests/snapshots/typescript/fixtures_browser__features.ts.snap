@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Discriminant, Future, Browser } from "@rydshift/mirror";
 import type { Result, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
-import { Detected } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/host.ts";
-import { impl3941 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
-import type { ColorSelectionResult, ShareData, MediaCapabilitiesDecodingInfo, MediaDecodingConfiguration, VideoConfiguration, MediaDecodingType } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
-import type { EyeDropper, NavigatorShare, ShareDataFiles, ShareDataText } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys/features.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-[crate]/web.ts";
+import { Detected } from "./deps/rydshift-0.1.0-[crate]/web/host.ts";
+import { impl3941 } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
+import type { ColorSelectionResult, ShareData, MediaCapabilitiesDecodingInfo, MediaDecodingConfiguration, VideoConfiguration, MediaDecodingType } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
+import type { EyeDropper, NavigatorShare, ShareDataFiles, ShareDataText } from "./deps/rydshift-0.1.0-[crate]/web/sys/features.ts";
 export function shareFuture(window: Host.Window, title: string): Future<Result<boolean, Error_>> {
 	const window2: Host.Window = window;
 	const title2: string = title;
@@ -197,7 +197,7 @@ export function shareFileFuture(window: Host.Window, file: Host.File, text: stri
 			copy: false,
 			freeze: true,
 			name: "rydshift::web::sys::File",
-			identity: "ff51664a944545580832b33ef55d07a6",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})));
 		const copy8: ShareDataText = texts;

@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_islands.std-locations.ts";
 import { Str, Fmt, print, Island, unwinding } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-e159bbd3ee2d7a60/index.ts";
+import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
 import { island } from "./fixtures_islands.island.ts";
 function dropGlue0(value: IslandValue): void {
 	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:0", value);

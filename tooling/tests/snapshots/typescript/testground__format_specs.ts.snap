@@ -1080,7 +1080,7 @@ function derived(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Child,
@@ -1106,7 +1106,7 @@ function derived(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::format_specs::State",
-			identity: "f2739492a8411f5c96fd287e2e42aeca",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "Ready",
@@ -1137,7 +1137,7 @@ function derived(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, i32)",
-			identity: "f066fe2dda54d0e18afaeea8b9db3cad",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		pair: [9, some(RustString.from("nine"))] satisfies [number, Option<RustString>]
@@ -1319,7 +1319,7 @@ function derived(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [string, string, string, number[]];
@@ -1620,7 +1620,7 @@ function writers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([1, 2] satisfies number[], {
 		size: 4,
@@ -1628,7 +1628,7 @@ function writers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], number[]];
 	let matched2: boolean = false;
@@ -1656,7 +1656,7 @@ function writers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([2, 1] satisfies number[], {
 		size: 4,
@@ -1664,7 +1664,7 @@ function writers(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], number[]];
 	let matched3: boolean = false;

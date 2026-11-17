@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_deferred_supported.std-locations.ts";
 import { Bool, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { processIdsAgree, indirectProcessIdsAgree } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
+import { processIdsAgree, indirectProcessIdsAgree } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean] = [processIdsAgree(), indirectProcessIdsAgree()] satisfies [boolean, boolean];

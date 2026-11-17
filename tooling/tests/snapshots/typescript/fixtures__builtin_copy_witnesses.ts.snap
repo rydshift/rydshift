@@ -73,7 +73,7 @@ export function main(): undefined {
 	print(v);
 	const pointer: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$14629720482148429004_20963;
+	}["call"] = pointed$[crate]_20963;
 	let third!: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"];
@@ -128,9 +128,9 @@ export function panicCaseNeverCopied(): undefined {
 	void 0;
 	const _pair: [never, never] = twice(Never.unreachable(), Never.Clone, Never.Clone);
 }
-const pointed$14629720482148429004_20963: {
+const pointed$[crate]_20963: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value2: number): number => {
 	return U32.Mul.mul(value2, 3, panicSite1);
 };
-Island.registerValue("14629720482148429004:20963", pointed$14629720482148429004_20963);
+Island.registerValue("[crate]:20963", pointed$[crate]_20963);

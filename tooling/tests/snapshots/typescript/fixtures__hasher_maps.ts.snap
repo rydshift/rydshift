@@ -254,7 +254,7 @@ function overriddenHashOne(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u64, &str)",
-		identity: "e8543a249bbd02ea55e68c264874e677",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	HashMap.insert(map, 7n, "seven");
@@ -360,7 +360,7 @@ function dynamicHasher(): undefined {
 			copy: true,
 			freeze: true,
 			name: "fixtures::hasher_maps::Identity",
-			identity: "d31d7a8049346aec9bb0f8a69c3f4636",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -540,7 +540,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, &str)",
-		identity: "1c73d9b6082ef1da2486731788e6f7a8",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<number, string, BuildHasherDefault>;
 	let v!: Arguments;
@@ -586,7 +586,7 @@ function sipped(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [number | bigint, number[]];
 			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -692,7 +692,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), IntegerCrossing.wideHybrid(HashMap.capacity(map))] satisfies [number[], number | bigint];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
@@ -825,7 +825,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 		size: 4,
@@ -833,7 +833,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [boolean, boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt), Fmt.arg(args13[1], Bool.Debug.fmt)] satisfies Argument[];
@@ -876,7 +876,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v8!: Arguments;
@@ -914,7 +914,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashSet<string, BuildHasherDefault>;
 	HashSet.extend(set, [
@@ -986,7 +986,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v10!: Arguments;
@@ -1002,7 +1002,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&&str",
-		identity: "70aaf758cc6932fdeb2d38d418efd9a2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Iter.collectVec(HashSet.difference(set, other), void 0, {
 		size: 8,
@@ -1016,7 +1016,7 @@ function sipped(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&&str",
-		identity: "70aaf758cc6932fdeb2d38d418efd9a2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[], string[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Str.Debug).fmt), Fmt.arg(args19[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -1067,7 +1067,7 @@ function seeded(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	loop: for (const item of [
@@ -1118,7 +1118,7 @@ function seeded(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u16, ())",
-		identity: "e5019a19a59caba5149bea45a035649c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v2!: Arguments;
@@ -1152,7 +1152,7 @@ function seeded(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&u16",
-		identity: "2d36b4392616d48353f82dde0534d13b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
@@ -1182,7 +1182,7 @@ function seeded(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&u16",
-		identity: "2d36b4392616d48353f82dde0534d13b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number | bigint, number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
@@ -1292,7 +1292,7 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, u32)",
-		identity: "599c5a2e68659d7693b11cb0afd12b88",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
 	let live = true;
@@ -1512,7 +1512,7 @@ function tombstones(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u64",
-				identity: "9110c405939d5d41da31bd531a9a1255",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [bigint[]];
 			const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -1540,7 +1540,7 @@ function tombstones(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(fixtures::hasher_maps::Placed, ())",
-				identity: "383ab231aaf1ff7d8e1ab570a5d67fda",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE).default() satisfies HashMap<Placed, undefined, BuildHasherDefault>;
 			{
@@ -1574,7 +1574,7 @@ function tombstones(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u64",
-						identity: "9110c405939d5d41da31bd531a9a1255",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [bigint[]];
 					const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -1685,7 +1685,7 @@ function announced(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, ())",
-		identity: "383ab231aaf1ff7d8e1ab570a5d67fda",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	{
@@ -1711,7 +1711,7 @@ function announced(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u64",
-				identity: "9110c405939d5d41da31bd531a9a1255",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [bigint[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -1748,7 +1748,7 @@ function announced(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let live = true;
@@ -1792,7 +1792,7 @@ function announced(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(fixtures::hasher_maps::Placed, ())",
-				identity: "383ab231aaf1ff7d8e1ab570a5d67fda",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE).default() satisfies HashMap<Placed, undefined, BuildHasherDefault>;
 			let live2 = true;
@@ -1928,7 +1928,7 @@ function emptyLookups(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, u32)",
-		identity: "599c5a2e68659d7693b11cb0afd12b88",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
 	{
@@ -2145,7 +2145,7 @@ function made<S>(dictionary1: BuildHasher<S> & {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<number, number, S>;
 	let live = true;
@@ -2226,7 +2226,7 @@ function longRun(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<number, number, BuildHasherDefault>;
 	let placing: HashMap<number, number, BuildHasherDefault> = HashMap.Default<number, number, BuildHasherDefault>(BuildHasherDefault.Default, U32.Hash, {
@@ -2240,7 +2240,7 @@ function longRun(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<number, number, BuildHasherDefault>;
 	let state: number = 12345;
@@ -2388,7 +2388,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, HashMap.WIDE);
 	} }, dropGlue8);
@@ -2446,7 +2446,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -2529,7 +2529,7 @@ export function panicCaseResize(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, u32)",
-		identity: "599c5a2e68659d7693b11cb0afd12b88",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
 	{
@@ -2575,7 +2575,7 @@ export function panicCaseClear(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::hasher_maps::panic_case_clear::Loud)",
-		identity: "8ff4ad98d6e097ca4b4950302feb87a0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<number, Loud, BuildHasherDefault>;
 	{
@@ -2613,7 +2613,7 @@ export function panicCaseClear(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue10)] satisfies [number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];

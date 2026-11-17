@@ -79,7 +79,7 @@ function set(text: Ref<RustString>, values: number[], boxed: Ref<number>, replac
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Mem.replaceArray(values, value2);
@@ -224,7 +224,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const previous: number[] = Mem.replaceArray(values, Vec.made([9] satisfies number[], {
@@ -233,7 +233,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	Vec.push(values, 10);
@@ -325,7 +325,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let more: number[] = Vec.made([6, 7] satisfies number[], {
@@ -334,7 +334,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Mem.swapObjects(other, more);
@@ -537,7 +537,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let assignedBox: number = 0;
@@ -882,7 +882,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let secondHeap: BinaryHeap<number> = BinaryHeap.from([2, 4] satisfies number[], I32.PartialOrd, {
@@ -891,7 +891,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let first2!: PeekMut<number>;

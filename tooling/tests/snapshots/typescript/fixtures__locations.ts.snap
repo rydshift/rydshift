@@ -208,7 +208,7 @@ export function panicCaseTrackCallerFunctionPointer(): undefined {
 export function panicCaseTrackCallerHeldFunction(): undefined {
 	const called: {
 		"call"(caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$14629720482148429004_151688;
+	}["call"] = pointed$[crate]_151688;
 	trackedLeaf(panicSite9);
 	return;
 }
@@ -220,7 +220,7 @@ export function trackedValue(self: TrackedValue, caller0: Location): undefined {
 export function panicCaseTrackCallerTraitMethodValue(): undefined {
 	const called: {
 		"call"(arg0: TrackedValue, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$14629720482148429004_151697;
+	}["call"] = pointed$[crate]_151697;
 	trackedValue({} satisfies TrackedValue, panicSite10);
 	return;
 }
@@ -425,7 +425,7 @@ export function panicCaseTrackCallerImplTraitObject(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::locations::TrackedImpl",
-			identity: "d7de01e6fd892cc1218ae264bde00468",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -839,8 +839,8 @@ export function panicCaseHookInfoLocation(): undefined {
 			}>> = Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["caught by the fixture"], [], []), panicSite40);
 			}, {
-				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "bfabbf69c127423b5f0a6b59740603b4"
+				literal: "[identity]",
+				formatted: "[identity]"
 			});
 			{
 				let unwound = false;
@@ -902,16 +902,16 @@ export const impl5 = { partialCmp: (arg0: TrackedStd, arg1: TrackedStd, caller0?
 export const impl6 = { from: (arg0: number, caller0?: Location) => {
 	return from(arg0, caller0 ?? panicSite46);
 } };
-Island.registerValue("14629720482148429004:3902", trackedLeaf);
-const pointed$14629720482148429004_151688: {
+Island.registerValue("[crate]:3902", trackedLeaf);
+const pointed$[crate]_151688: {
 	"call"(caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (callSite: Location, caller0: Location): undefined => {
 	return trackedLeaf(caller0);
 };
-Island.registerValue("14629720482148429004:151688", pointed$14629720482148429004_151688);
-const pointed$14629720482148429004_151697: {
+Island.registerValue("[crate]:151688", pointed$[crate]_151688);
+const pointed$[crate]_151697: {
 	"call"(arg0: TrackedValue, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: TrackedValue, callSite: Location, caller0: Location): undefined => {
 	return impl0.trackedValue(argument0, caller0);
 };
-Island.registerValue("14629720482148429004:151697", pointed$14629720482148429004_151697);
+Island.registerValue("[crate]:151697", pointed$[crate]_151697);

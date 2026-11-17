@@ -68,7 +68,7 @@ export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
 }
 export function tryFrom(value: bigint): Result<Meters, string> {
-	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$14629720482148429004_213201), (_: TryFromIntError): string => {
+	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_213201), (_: TryFromIntError): string => {
 		return "distance out of range";
 	});
 }
@@ -80,7 +80,7 @@ export function fromStr(text: string): Result<Meters, RustString> {
 		return err(try_.error);
 	}
 	const number_: string = try_.value;
-	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$14629720482148429004_213229), (error: ParseIntError): RustString => {
+	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_213229), (error: ParseIntError): RustString => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
@@ -107,7 +107,7 @@ const Request = {
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, alloc::string::String)",
-				identity: "f64c986491949d6563ff70454fa59d1e",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies [RustString, RustString][],
 			state: void 0
@@ -488,7 +488,7 @@ export function collectValues(values: number[] | SliceMut<number>): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -678,7 +678,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Version",
-		identity: "1b4eac399bf3dd403af59186ba1cc1fa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(versions, impl33, {
@@ -687,7 +687,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Version",
-		identity: "1b4eac399bf3dd403af59186ba1cc1fa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const versionNames: BTreeMap<Version, string> = Iter.collectBTreeMap(Iter.zip(Iter.copied(Vec.iter(versions), (value: Version): Version => {
@@ -716,7 +716,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(fixtures::program_types::Version, &str)",
-		identity: "35d6954cc8b6a8dc269fd9a48fc06bc1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -764,7 +764,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Stability",
-		identity: "ec9df2de98ccb1690e06020648ea3772",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Experimental",
@@ -792,7 +792,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Stability",
-		identity: "ec9df2de98ccb1690e06020648ea3772",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Experimental",
@@ -842,7 +842,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::program_types::UserKey, &str)",
-		identity: "7c0214c15e4d053fb9e851c073fc234d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<UserKey, string, RandomState>;
 	HashMap.insert(users, impl46.clone(key), "Ada");
@@ -864,7 +864,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_types::UserKey",
-		identity: "03b7290bb7ec972913263e12c02219b2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v9!: Arguments;
@@ -1312,15 +1312,15 @@ export function impl66<T>(dictionary1: {
 	} };
 	return record2;
 }
-const pointed$14629720482148429004_213201: {
+const pointed$[crate]_213201: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:213201", pointed$14629720482148429004_213201);
-const pointed$14629720482148429004_213229: {
+Island.registerValue("[crate]:213201", pointed$[crate]_213201);
+const pointed$[crate]_213229: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:213229", pointed$14629720482148429004_213229);
+Island.registerValue("[crate]:213229", pointed$[crate]_213229);

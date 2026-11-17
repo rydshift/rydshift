@@ -1326,7 +1326,7 @@ function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Mem.replaceArray(dictionary1.select(select2, value2), value3);
@@ -1923,7 +1923,7 @@ function references(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::generic_ops::Counter",
-		identity: "5da1e2a0b6c252e9b9eecac7f35c8c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	fill<Counter>(filled, counter(9, "same"), impl28);
@@ -1934,7 +1934,7 @@ function references(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let v9!: Arguments;
@@ -2040,7 +2040,7 @@ function references(): undefined {
 	});
 	twice<Counter, {
 		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"]>(held2, pointed$1743228593190514389_73792);
+	}["call"]>(held2, pointed$[crate]_73792);
 	let selected: number[] = Vec.made([
 		1,
 		2,
@@ -2051,7 +2051,7 @@ function references(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	replaceSelected<Selected>({} satisfies Selected, selected, impl35);
@@ -2277,9 +2277,9 @@ export const impl36 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<nu
 export const impl37 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
 	return value(deref(arg0));
 } };
-const pointed$1743228593190514389_73792: {
+const pointed$[crate]_73792: {
 	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Counter): undefined => {
 	return impl33.bump(argument0);
 };
-Island.registerValue("1743228593190514389:73792", pointed$1743228593190514389_73792);
+Island.registerValue("[crate]:73792", pointed$[crate]_73792);

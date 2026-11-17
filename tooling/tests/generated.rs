@@ -3,7 +3,8 @@
 //! allocation, a copy) shows as a diff to review (`cargo insta review`). The runner keeps the code
 //! of each module that passed (`target/test-runner/<back end>.generated/<package>/`); one that
 //! failed parity has none kept, and no snapshot taken. The standard library's sources are written
-//! as `[rust-src]`, wherever this machine keeps them.
+//! as `[rust-src]`, wherever this machine keeps them, and what the build's target is hashed into,
+//! a crate's key and a type's identity, as `[crate]` and `[identity]`.
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
@@ -87,6 +88,15 @@ fn generated_code_matches_its_snapshots() -> Result<(), String> {
         settings.set_snapshot_path(root.join("tooling/tests/snapshots").join(back_end));
         settings.set_prepend_module_to_snapshot(false);
         settings.set_omit_expression(true);
+        // rustc's key of a crate and a type's identity hash the build's target among the rest, so
+        // each machine gives the same crate and type another: a snapshot holds neither.
+        settings.add_filter(r"\b\d{15,20}([:_])", "[crate]$1");
+        settings.add_filter(
+            r"(deps/[A-Za-z0-9_]+-\d+\.\d+\.\d+)-[0-9a-f]{16}\b",
+            "${1}-[crate]",
+        );
+        settings.add_filter(r"\b([a-z0-9_]+_\d+_\d+_\d+)_[0-9a-f]{16}\b", "${1}_[crate]");
+        settings.add_filter(r#""[0-9a-f]{32}""#, r#""[identity]""#);
         for (name, file) in files(&kept(root, back_end))? {
             let code = std::fs::read_to_string(&file)
                 .map_err(|error| format!("cannot read {}: {error}", file.display()))?

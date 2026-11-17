@@ -70,7 +70,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_key_comparisons::Key, i32)",
-		identity: "b36046e0173a82419dafd94638e4a7c2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, number, RandomState>;
 	HashMap.insert(map, key("stored"), 10);
@@ -171,7 +171,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::hash_key_comparisons::Key",
-		identity: "b210035d8319635641784bc7e83b31f7",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<Key, RandomState>;
 	HashSet.insert(set, key("member"));

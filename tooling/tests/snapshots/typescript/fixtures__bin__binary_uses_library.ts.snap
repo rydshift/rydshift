@@ -224,7 +224,7 @@ function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::library_api::Shape",
-		identity: "b9699931aad069b993f75a3b6e7aaca2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Circle",
@@ -267,7 +267,7 @@ function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "binary_uses_library::Plot",
-		identity: "197820ddd4c56d8749d166099d10e979",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), describe<Plot>(Vec.index(plots, IntegerCrossing.narrowHybrid(0), panicSite1), impl0)] satisfies [number, RustString];
 	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
@@ -356,7 +356,7 @@ function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
@@ -370,7 +370,7 @@ function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "binary_uses_library::Word",
-		identity: "7ede5b039a22304342dc52109a957354",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [(number | bigint)[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];

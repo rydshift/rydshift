@@ -127,7 +127,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let count: number = 0;
@@ -140,7 +140,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const powers: number[] = Iter.collectVec(Iter.take(Iter.successors(some(1), (value: number): Option<number> => {
@@ -151,7 +151,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -169,7 +169,7 @@ function sources(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		once,
@@ -261,7 +261,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: while (true) {
@@ -418,7 +418,7 @@ function sources(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, usize)",
-		identity: "5b938f9bc992cdacf138bbe9437b4a5c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
 	let ordered: BTreeMap<string, number | bigint> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number | bigint>;
@@ -589,7 +589,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.extend(deque, [
@@ -604,7 +604,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const cloneRecord3: {
@@ -624,7 +624,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BinaryHeap.extend(heap, [
@@ -639,7 +639,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const cloneRecord4: {
@@ -927,7 +927,7 @@ function items(stop: number): MapIter<[number, number], Option<[number, Tick]>> 
 		2,
 		9,
 		4
-	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$1743228593190514389_31697(stop));
+	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$[crate]_31697(stop));
 }
 function collected(): undefined {
 	const found: Option<BTreeMap<number, Tick>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
@@ -939,7 +939,7 @@ function collected(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u32, testground::kit::Tick)",
-		identity: "bcd49ee73294aff2e20c9f78f9bd7781",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	let live = true;
@@ -972,7 +972,7 @@ function collected(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u32, testground::kit::Tick)",
-				identity: "bcd49ee73294aff2e20c9f78f9bd7781",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, { value: dropGlue0 });
 			{
@@ -987,7 +987,7 @@ function collected(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(u32, testground::kit::Tick)",
-						identity: "bcd49ee73294aff2e20c9f78f9bd7781",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue0 });
 					{
@@ -1035,7 +1035,7 @@ function collected(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							const hashSet: Option<HashSet<number, RandomState>> = Iter.collectOptionHashSet(Vec.intoIter<Option<number>>([some(3), null] satisfies Option<number>[], void 0, "positional"), U32.Hash, {
@@ -1047,7 +1047,7 @@ function collected(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE);
 							const held2: Option<Tick> = some({ 0: 10 } satisfies Tick);
@@ -1110,7 +1110,7 @@ function collected(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Tick",
-								identity: "7e692ca8ef05ac5065efccea18810208",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
@@ -1126,12 +1126,12 @@ function collected(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v3!: Arguments;
 									const args5: [Option<number[]>, Option<BTreeSet<number>>, Option<HashSet<number, RandomState>>, Option<VecDeque<Tick>>] = [
-										Option.map(heap, pointed$1743228593190514389_31824),
+										Option.map(heap, pointed$[crate]_31824),
 										set,
 										hashSet,
 										deque
@@ -1208,7 +1208,7 @@ function collected(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									const held4: Result<Tick, RustString> = ok({ 0: 20 } satisfies Tick);
@@ -1271,7 +1271,7 @@ function collected(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Tick",
-										identity: "7e692ca8ef05ac5065efccea18810208",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
@@ -1404,7 +1404,7 @@ function collected(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(testground::collect_sources::Keyed, u32)",
-												identity: "36df68db5251e0eafa19ace266498ca5",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v6!: Arguments;
@@ -1437,7 +1437,7 @@ function collected(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(testground::collect_sources::Keyed, char)",
-												identity: "4da5ec5d6afb0027e269df12c4b729ab",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v7!: Arguments;
@@ -1468,7 +1468,7 @@ function collected(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::collect_sources::Keyed",
-												identity: "1ea420a0503f6317d1609c4ed879975e",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v8!: Arguments;
@@ -1789,11 +1789,11 @@ export const impl6 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: Location) =>
 export const impl7 = { cmp: (arg0: Keyed, arg1: Keyed) => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$1743228593190514389_31697 = (stop2: number): {
+const closureOf$[crate]_31697 = (stop2: number): {
 	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Option<[number, Tick]>;
 }["call"] => {
 	const stop3: number = stop2;
-	return Island.closureMade("1743228593190514389:31697", [stop2], (parameter: [number, number]): Option<[number, Tick]> => {
+	return Island.closureMade("[crate]:31697", [stop2], (parameter: [number, number]): Option<[number, Tick]> => {
 		let key!: number;
 		let value!: number;
 		const patternValue = parameter;
@@ -1806,17 +1806,17 @@ const closureOf$1743228593190514389_31697 = (stop2: number): {
 		});
 	});
 };
-Island.registerClosure("1743228593190514389:31697", Island.of<[number]>({
+Island.registerClosure("[crate]:31697", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$1743228593190514389_31697);
-const pointed$1743228593190514389_31824: {
+}), closureOf$[crate]_31697);
+const pointed$[crate]_31824: {
 	"call"(arg0: BinaryHeap<number>, caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: BinaryHeap<number>): number[] => {
 	return BinaryHeap.intoSortedVec(argument0_);
 };
-Island.registerValue("1743228593190514389:31824", pointed$1743228593190514389_31824);
+Island.registerValue("[crate]:31824", pointed$[crate]_31824);

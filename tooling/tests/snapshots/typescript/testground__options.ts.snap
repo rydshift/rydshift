@@ -608,7 +608,7 @@ function matched(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		allPositive(Vec.made([
@@ -621,7 +621,7 @@ function matched(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		allPositive(Vec.made(Vec.new(), {
@@ -630,7 +630,7 @@ function matched(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[])
 	] satisfies [Result<number, RustString>, Result<number, RustString>, Result<number, RustString>];
@@ -1328,7 +1328,7 @@ function owned(): undefined {
 				return RustString.toUppercase(text.text);
 			}),
 			Option.andThen(Option.Clone(RustString.Clone).clone(value), (text2: RustString): Option<RustString> => {
-				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$1743228593190514389_147570);
+				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_147570);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustString): boolean => {
 				return {
@@ -1422,7 +1422,7 @@ function owned(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), null] satisfies Option<number[]>[]) {
 		const value2: Option<number[]> = item2;
@@ -1560,7 +1560,7 @@ function owned(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	Vec.push(Option.getOrInsert(ref(() => {
@@ -1573,7 +1573,7 @@ function owned(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false), 2);
 	loop3: for (const item3 of Option.iterMut(ref(() => {
@@ -1609,7 +1609,7 @@ function owned(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false), 8);
 	let wrapped: Option<Wrapped> = some({ 0: 4 } satisfies Wrapped);
@@ -1638,7 +1638,7 @@ function owned(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	};
@@ -1840,7 +1840,7 @@ function results(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number, number, number[]];
@@ -1968,7 +1968,7 @@ function results(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const failed: Result<number[], RustString> = Iter.collectResultVec(Iter.map(Vec.iter([
@@ -1983,7 +1983,7 @@ function results(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const options: Option<number[]> = Iter.collectOptionVec(Vec.intoIter<Option<number>>([some(1), null] satisfies Option<number>[], void 0, "positional"), void 0, {
@@ -1992,7 +1992,7 @@ function results(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const present: Option<number[]> = Iter.collectOptionVec(Vec.intoIter<Option<number>>([some(1), some(2)] satisfies Option<number>[], void 0, "positional"), void 0, {
@@ -2001,7 +2001,7 @@ function results(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
@@ -2172,7 +2172,7 @@ function results(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let vector!: number[];
@@ -2198,7 +2198,7 @@ function results(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let vector3!: number[];
@@ -2302,9 +2302,9 @@ export const impl0 = { deref: (arg0: Wrapped) => {
 export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>) => {
 	return derefMut(mirrorDeref(arg0));
 } };
-const pointed$1743228593190514389_147570: {
+const pointed$[crate]_147570: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: string): RustString => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("1743228593190514389:147570", pointed$1743228593190514389_147570);
+Island.registerValue("[crate]:147570", pointed$[crate]_147570);

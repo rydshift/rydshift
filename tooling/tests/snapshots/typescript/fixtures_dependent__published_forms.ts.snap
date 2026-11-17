@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures_dependent.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Str, Fmt, Dyn, format, print, Island, Vec, panicLiteral, unwinding, Option, RefRecord, deref, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, MapIter } from "@rydshift/mirror";
-import { Either } from "./deps/either-1.19.0-25b36d66aab6bba9/index.ts";
-import { drop, shout, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
-import { Shape } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/shapes.ts";
-import { impl3, impl4, impl6, eq, impl8, impl9, add, impl12, from, next } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/values.ts";
-import { impl0 as impl0_2, describeAll, impl1 as impl1_2, boxedNamed } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
-import { Either as Either2 } from "./deps/either-2.0.0-fd7dd969b1a15729/index.ts";
-import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
-import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/values.ts";
-import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
+import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
+import { drop, shout, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
+import { Shape } from "./deps/fixtures_dependency_base-0.1.0-[crate]/shapes.ts";
+import { impl3, impl4, impl6, eq, impl8, impl9, add, impl12, from, next } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
+import { impl0 as impl0_2, describeAll, impl1 as impl1_2, boxedNamed } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+import { Either as Either2 } from "./deps/either-2.0.0-[crate]/index.ts";
+import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
+import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
+import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 const panicSite0 = Location.at("fixtures/dependent/src/published_forms.rs", 68, 35);
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -417,7 +417,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "708f4cf24ce605f5f637403afc4dbba4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(points, impl8, {
@@ -426,7 +426,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "708f4cf24ce605f5f637403afc4dbba4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
@@ -478,7 +478,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "708f4cf24ce605f5f637403afc4dbba4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v16!: Arguments;
@@ -521,7 +521,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -561,7 +561,7 @@ export function main(): undefined {
 	let v20!: Arguments;
 	const args39: [number] = [Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
-	} }), pointed$15204295166631945114_1708), U32)] satisfies [number];
+	} }), pointed$[crate]_1708), U32)] satisfies [number];
 	const args40: Argument[] = [Fmt.arg(args39[0], U32.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
@@ -636,7 +636,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures_dependent::published_forms::Plain",
-					identity: "2dfb0350ace37466c098e303dc6666f1",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -669,7 +669,7 @@ export function main(): undefined {
 							copy: false,
 							freeze: true,
 							name: "fixtures_dependency::Tagged",
-							identity: "b473895f0c062bd23470f569997ba752",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -751,7 +751,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn fixtures_dependency_base::Describe>",
-		identity: "0d8acad3458567a8b7e5f497a3a89aee",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -870,9 +870,9 @@ export const impl1 = {
 		return shout<Choice>(arg0, impl1);
 	}
 };
-const pointed$15204295166631945114_1708: {
+const pointed$[crate]_1708: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("15204295166631945114:1708", pointed$15204295166631945114_1708);
+Island.registerValue("[crate]:1708", pointed$[crate]_1708);

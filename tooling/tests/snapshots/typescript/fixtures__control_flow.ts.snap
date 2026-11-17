@@ -100,7 +100,7 @@ export function whileControls(limit: number): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let current: number = 0;
@@ -130,7 +130,7 @@ export function forControls(limit: number): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: for (const item of Range.new<number>(0, limit)) {
@@ -152,7 +152,7 @@ export function loopControls(limit: number): [number[], number] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let current: number = 0;
@@ -181,7 +181,7 @@ export function labeledGrid(stop: number): [number, number][] {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
 	loop: for (const item of Range.new<number>(0, 4)) {
@@ -209,7 +209,7 @@ export function labeledContinue(limit: number): [number, number][] {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
 	loop: for (const item of Range.new<number>(0, limit)) {
@@ -286,7 +286,7 @@ export function closureReturn(values: number[] | SliceMut<number>): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -297,7 +297,7 @@ export function complexWhile(left: number, right: number): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: while (true) {
@@ -331,7 +331,7 @@ export function operandOrder(): [number, number[]] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	const s: number = pushAndGet(log, 1);

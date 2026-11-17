@@ -897,7 +897,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
 	conditionThenMutate(items);
@@ -916,7 +916,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>);
 	let tmp!: BorrowRefMut<HashMap<RustString, number, RandomState>> | undefined;

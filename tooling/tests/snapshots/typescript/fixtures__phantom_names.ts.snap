@@ -77,7 +77,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -106,7 +106,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
@@ -129,7 +129,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<(u8, &str)>",
-		identity: "19293f8e81b816b006c275a97572b3db",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -160,7 +160,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt), Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -206,7 +206,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
@@ -228,7 +228,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];

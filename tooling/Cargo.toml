@@ -36,7 +36,7 @@ testground_numbers = { path = "testground/numbers" }
 testground_wrapping = { path = "testground/wrapping" }
 
 [dev-dependencies]
-insta = "1.49.0"
+insta = { version = "1.49.0", features = ["filters"] }
 
 [build-dependencies]
 rydshift_ir = { path = "../rydshift_ir" }

@@ -150,7 +150,7 @@ function slices(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}), void 0, {
@@ -165,7 +165,7 @@ function slices(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<u8>",
-		identity: "d11e34ceea00e717843db3986cc0db7f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
@@ -235,7 +235,7 @@ function writes(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	const wrote: Result<number | bigint, IoError> = Result.map(Io.VecWrite.writeVectored(vector, parts), (crossed) => {
@@ -291,7 +291,7 @@ function writes(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const wrote2: Result<number | bigint, IoError> = Result.map(Io.CursorVecWrite.writeVectored(cursor, parts), (crossed2) => {
@@ -392,7 +392,7 @@ function writes(): Result<undefined, IoError> {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[],
 		calls: 0
@@ -513,7 +513,7 @@ function writes(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], Io.VecWrite, Io.heldReach);
 	{
@@ -577,7 +577,7 @@ function writes(): Result<undefined, IoError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies number[], Io.VecWrite, Io.heldReach);
 			{
@@ -770,7 +770,7 @@ function reads(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const repeat3: number = 0;
@@ -836,7 +836,7 @@ function reads(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Trickle;
 	const repeat5: number = 0;
@@ -946,7 +946,7 @@ function reads(): Result<undefined, IoError> {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$14629720482148429004_285438)] satisfies [Result<number[], IoError>];
+	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_285438)] satisfies [Result<number[], IoError>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U8.Debug), Io.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1034,7 +1034,7 @@ function copies(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let borrow: number[] | SliceMut<number> = Vec.indexRange([
@@ -1091,7 +1091,7 @@ function copies(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], Io.VecWrite, Io.heldReach);
 	let live = true;
@@ -1121,7 +1121,7 @@ function copies(): Result<undefined, IoError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) } satisfies Trickle;
 			let v2!: Arguments;
@@ -1222,7 +1222,7 @@ function copies(): Result<undefined, IoError> {
 					copy: true,
 					freeze: true,
 					name: "u8",
-					identity: "cfb1622e7734f8af272d8d182905dc25",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}) satisfies number[],
 				calls: 0
@@ -1285,7 +1285,7 @@ function copies(): Result<undefined, IoError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), {
 				size: 1,
@@ -1293,7 +1293,7 @@ function copies(): Result<undefined, IoError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let target: number[] = Vec.made(Vec.new(), {
@@ -1302,7 +1302,7 @@ function copies(): Result<undefined, IoError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies number[];
 			const copied3: Result<bigint, IoError> = Io.copyDeque(deque, target, Io.VecWrite);
@@ -1470,7 +1470,7 @@ export const impl1 = {
 		return false;
 	}
 };
-const pointed$14629720482148429004_285438: {
+const pointed$[crate]_285438: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[] | SliceMut<number>): number[] => {
 	return Vec.made(Vec.toVec(argument0_, U8.Clone), {
@@ -1479,8 +1479,8 @@ const pointed$14629720482148429004_285438: {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("14629720482148429004:285438", pointed$14629720482148429004_285438);
+Island.registerValue("[crate]:285438", pointed$[crate]_285438);

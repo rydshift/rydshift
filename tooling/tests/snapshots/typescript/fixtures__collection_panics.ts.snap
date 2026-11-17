@@ -22,7 +22,7 @@ function sized(length: number | bigint): number[] {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -132,7 +132,7 @@ export function panicCaseDequeIndex(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -168,7 +168,7 @@ export function panicCaseMapIndex(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u32)",
-		identity: "388f2bf7501663bd525895db916b5eac",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>;
 	HashMap.insert(map, RustString.toString("present", Str.Display), 1);
@@ -201,7 +201,7 @@ export function panicCaseBtreeIndex(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;

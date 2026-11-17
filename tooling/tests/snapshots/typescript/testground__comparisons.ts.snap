@@ -391,7 +391,7 @@ function textOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(Vec.iter(words), (word: string): number | bigint => {
@@ -402,7 +402,7 @@ function textOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -665,7 +665,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$1743228593190514389_36762)] satisfies [Option<number | bigint>];
+	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_36762)] satisfies [Option<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -1231,7 +1231,7 @@ function userEquality(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::comparisons::Tag",
-		identity: "e2e5f2022c4a437b097c34809642f656",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s7: unknown = Vec.new() satisfies unknown;
@@ -1256,7 +1256,7 @@ function userEquality(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::comparisons::Tag",
-		identity: "e2e5f2022c4a437b097c34809642f656",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1396,7 +1396,7 @@ function derivedOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::comparisons::Level",
-		identity: "121c4c9c8736815b6cf1f83b26d8c755",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Low",
@@ -3508,7 +3508,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3526,7 +3526,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3545,7 +3545,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "testground::comparisons::Celsius",
-			identity: "d578774933563dc355e009f5ba9ab2b9",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3565,7 +3565,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "f64",
-			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3592,7 +3592,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u16>",
-			identity: "b71770e4e66d299e9fb61fa7f0d906ff",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3614,7 +3614,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<&str>",
-			identity: "acac4f3cc1e07b124637f1221e2de589",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -3650,7 +3650,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "&bool",
-				identity: "8ba633cc607cd0fe90f2ecba3914cfe0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3679,7 +3679,7 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3697,7 +3697,7 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "i16",
-			identity: "1b80297ea72f839f33ba72221f9a393f",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3722,7 +3722,7 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "char",
-			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3748,7 +3748,7 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3769,7 +3769,7 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "(u8, u8)",
-			identity: "7d311253455a5117c9570c9455e07dcc",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3798,7 +3798,7 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "&[u8; 2]",
-				identity: "cc3d52e1716f99a9d9246406f73c00ce",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3865,7 +3865,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3883,7 +3883,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3902,7 +3902,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u16",
-				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3922,7 +3922,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "f32",
-				identity: "1f814bf16f812452b283244dea52bee6",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3949,7 +3949,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: false,
 				freeze: true,
 				name: "alloc::vec::Vec<i8>",
-				identity: "445a918d5cf5ff3b113887cbe4b986cb",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3978,7 +3978,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 					copy: true,
 					freeze: true,
 					name: "&bool",
-					identity: "8ba633cc607cd0fe90f2ecba3914cfe0",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -4006,7 +4006,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4024,7 +4024,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4043,7 +4043,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4063,7 +4063,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4084,7 +4084,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4113,7 +4113,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 					copy: true,
 					freeze: true,
 					name: "&testground::comparisons::Celsius",
-					identity: "6d937a5f6efb6ecb50be48870458013b",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -4225,7 +4225,7 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}]),
 		vtable: {
@@ -4254,7 +4254,7 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "&u8",
-				identity: "a865e2ba391359b1fad3c3dfc785e56b",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4277,7 +4277,7 @@ function derives(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u16",
-			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		note: some("icy"),
@@ -4365,7 +4365,7 @@ function derives(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i8",
-				identity: "07e35eb04f39eff3fc138e9e3f8f5322",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}),
 			warned: false
@@ -4407,7 +4407,7 @@ function derives(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::comparisons::Celsius",
-			identity: "d578774933563dc355e009f5ba9ab2b9",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		fifth: [{ 0: 5 } satisfies Celsius, 5] satisfies [Celsius, number],
@@ -4421,7 +4421,7 @@ function derives(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::comparisons::Celsius",
-		identity: "d578774933563dc355e009f5ba9ab2b9",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
@@ -4447,7 +4447,7 @@ function derives(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[],
 		fifth: [5, 5] satisfies [number, number],
@@ -4459,7 +4459,7 @@ function derives(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -4614,9 +4614,9 @@ export function impl43<T>(dictionary1: {
 	} };
 	return record;
 }
-const pointed$1743228593190514389_36762: {
+const pointed$[crate]_36762: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("1743228593190514389:36762", pointed$1743228593190514389_36762);
+Island.registerValue("[crate]:36762", pointed$[crate]_36762);

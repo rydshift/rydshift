@@ -180,7 +180,7 @@ function several(count: number | bigint): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_containers::Noisy",
-		identity: "c0ebd499f4c56a99e674b69b2159cbca",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Noisy[];
 	let live = true;
@@ -796,7 +796,7 @@ function tree(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::rcs::rc::Rc<fixtures::drop_containers::Node>",
-				identity: "502b55562bf3881961e0db4953f3ffae",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Rc<Node>[]);
 			live = false;
@@ -912,7 +912,7 @@ function tree(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::rcs::rc::Rc<fixtures::drop_containers::Node>",
-						identity: "502b55562bf3881961e0db4953f3ffae",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}));
 					live2 = false;

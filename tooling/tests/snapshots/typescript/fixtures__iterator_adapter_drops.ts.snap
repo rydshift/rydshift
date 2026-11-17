@@ -98,18 +98,18 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, pointed$14629720482148429004_133109), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_133109), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_adapter_drops::Noisy",
-		identity: "eb66684cc21b0f514ef2cecd6b3c6160",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 function mapped(): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$14629720482148429004_133116)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_133116)) {
 		const noisy2: Noisy = item;
 		{
 			let unwound = false;
@@ -145,7 +145,7 @@ function mapped(): undefined {
 	return;
 }
 function mappedUntil(stop: number): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(10, 15), pointed$14629720482148429004_133151)) {
+	loop: for (const item of Iter.map(Range.new<number>(10, 15), pointed$[crate]_133151)) {
 		const noisy2: Noisy = item;
 		{
 			let unwound = false;
@@ -247,7 +247,7 @@ function filterMapped(): undefined {
 	return;
 }
 function zipped(): undefined {
-	loop: for (const item of Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$14629720482148429004_133262), Iter.map(Range.new<number>(40, 42), pointed$14629720482148429004_133267), dropGlue0, void 0, dropGlue0)) {
+	loop: for (const item of Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_133262), Iter.map(Range.new<number>(40, 42), pointed$[crate]_133267), dropGlue0, void 0, dropGlue0)) {
 		const item2: [Noisy, Noisy] = item;
 		let moved = false;
 		let moved2 = false;
@@ -513,7 +513,7 @@ function zippedOwned(): undefined {
 	return;
 }
 function peeked(): undefined {
-	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$14629720482148429004_133359), dropGlue0);
+	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_133359), dropGlue0);
 	let live = true;
 	{
 		let unwound3 = false;
@@ -612,7 +612,7 @@ function peeked(): undefined {
 	}
 }
 function peekedAndDropped(): undefined {
-	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$14629720482148429004_133434), dropGlue0);
+	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_133434), dropGlue0);
 	let live = true;
 	{
 		let unwound = false;
@@ -690,7 +690,7 @@ function flatMapped(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::iterator_adapter_drops::Noisy",
-			identity: "eb66684cc21b0f514ef2cecd6b3c6160",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}, "keeps", dropGlue0);
@@ -766,7 +766,7 @@ function flatMapped(): undefined {
 	return;
 }
 function chained(): undefined {
-	const iterator: ChainIter<Noisy> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$14629720482148429004_133557), noisy(Range.new<number>(120, 122)), dropGlue0);
+	const iterator: ChainIter<Noisy> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_133557), noisy(Range.new<number>(120, 122)), dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -824,7 +824,7 @@ function chained(): undefined {
 	return;
 }
 function takenAndSkipped(): undefined {
-	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$14629720482148429004_133602), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
+	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_133602), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
@@ -940,7 +940,7 @@ function flattened(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<fixtures::iterator_adapter_drops::Noisy>",
-		identity: "af281bd41271e2f70e2bdab0aa4b52b3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue3), "keeps", dropGlue0);
 	{
@@ -1847,7 +1847,7 @@ function collections(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_adapter_drops::Noisy",
-		identity: "eb66684cc21b0f514ef2cecd6b3c6160",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	let live = true;
@@ -1927,7 +1927,7 @@ function collections(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
-				identity: "3403ca7c777f0c15310f730f7b225186",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, { value: dropGlue0 });
 			let live2 = true;
@@ -2040,7 +2040,7 @@ function collections(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
-						identity: "3403ca7c777f0c15310f730f7b225186",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, { value: dropGlue0 });
 					let live3 = true;
@@ -2079,7 +2079,7 @@ function collections(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
-								identity: "3403ca7c777f0c15310f730f7b225186",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE, { value: dropGlue0 });
 							let live4 = true;
@@ -2112,7 +2112,7 @@ function collections(): undefined {
 										copy: false,
 										freeze: true,
 										name: "(i32, fixtures::iterator_adapter_drops::Noisy)",
-										identity: "a96a1889c82f7df2c2283c0f6d24fd2a",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, { value: dropGlue0 }));
 									let taken3 = 0;
@@ -2371,7 +2371,7 @@ export function main(): undefined {
 }
 export function panicCaseLoopBodyPanics(): undefined {
 	const values: number[] = [1, 2] satisfies number[];
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$14629720482148429004_134663)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_134663)) {
 		const noisy2: Noisy = item;
 		{
 			let unwound = false;
@@ -3458,7 +3458,7 @@ export function panicCasePartitionClosurePanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_adapter_drops::Noisy",
-		identity: "eb66684cc21b0f514ef2cecd6b3c6160",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
@@ -3650,63 +3650,63 @@ export function panicCaseNextIfClosurePanics(): undefined {
 		}
 	}
 }
-const pointed$14629720482148429004_133109: {
+const pointed$[crate]_133109: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133109", pointed$14629720482148429004_133109);
-const pointed$14629720482148429004_133116: {
+Island.registerValue("[crate]:133109", pointed$[crate]_133109);
+const pointed$[crate]_133116: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133116", pointed$14629720482148429004_133116);
-const pointed$14629720482148429004_133151: {
+Island.registerValue("[crate]:133116", pointed$[crate]_133116);
+const pointed$[crate]_133151: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133151", pointed$14629720482148429004_133151);
-const pointed$14629720482148429004_133262: {
+Island.registerValue("[crate]:133151", pointed$[crate]_133151);
+const pointed$[crate]_133262: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133262", pointed$14629720482148429004_133262);
-const pointed$14629720482148429004_133267: {
+Island.registerValue("[crate]:133262", pointed$[crate]_133262);
+const pointed$[crate]_133267: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133267", pointed$14629720482148429004_133267);
-const pointed$14629720482148429004_133359: {
+Island.registerValue("[crate]:133267", pointed$[crate]_133267);
+const pointed$[crate]_133359: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133359", pointed$14629720482148429004_133359);
-const pointed$14629720482148429004_133434: {
+Island.registerValue("[crate]:133359", pointed$[crate]_133359);
+const pointed$[crate]_133434: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133434", pointed$14629720482148429004_133434);
-const pointed$14629720482148429004_133557: {
+Island.registerValue("[crate]:133434", pointed$[crate]_133434);
+const pointed$[crate]_133557: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133557", pointed$14629720482148429004_133557);
-const pointed$14629720482148429004_133602: {
+Island.registerValue("[crate]:133557", pointed$[crate]_133557);
+const pointed$[crate]_133602: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:133602", pointed$14629720482148429004_133602);
-const pointed$14629720482148429004_134663: {
+Island.registerValue("[crate]:133602", pointed$[crate]_133602);
+const pointed$[crate]_134663: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:134663", pointed$14629720482148429004_134663);
+Island.registerValue("[crate]:134663", pointed$[crate]_134663);

@@ -153,7 +153,7 @@ function popAll(values: number[]): [number[], number] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let total: number = 0;
@@ -248,7 +248,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [[number[], number]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), I32.Debug]).fmt)] satisfies Argument[];
@@ -271,7 +271,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[])] satisfies [[number[], number]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), I32.Debug]).fmt)] satisfies Argument[];
@@ -688,7 +688,7 @@ export function main(): undefined {
 		print(v17);
 		let v18!: Arguments;
 		const args35: [Option<RustString>, Option<RustString>] = [Option.andThen(Option.Clone(RustString.Clone).clone(value5), (text2: RustString): Option<RustString> => {
-			return Option.map(Str.stripPrefix(text2.text, "r"), pointed$14629720482148429004_130158);
+			return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_130158);
 		}), value5] satisfies [Option<RustString>, Option<RustString>];
 		const args36: Argument[] = [Fmt.arg(args35[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args35[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v18 = Fmt.compose([
@@ -849,7 +849,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), null] satisfies Option<number[]>[]) {
 		const value6: Option<number[]> = item7;
@@ -1052,7 +1052,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v31!: Arguments;
@@ -1195,9 +1195,9 @@ export const impl3 = { fmt: (arg0: Color, arg1: Formatter) => {
 export const impl5 = { eq: (arg0: Color, arg1: Color, _at?: Location) => {
 	return eq2(arg0, arg1);
 } };
-const pointed$14629720482148429004_130158: {
+const pointed$[crate]_130158: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: string): RustString => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("14629720482148429004:130158", pointed$14629720482148429004_130158);
+Island.registerValue("[crate]:130158", pointed$[crate]_130158);

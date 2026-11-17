@@ -334,7 +334,7 @@ export function apply(function_: {
 export function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$14629720482148429004_274566(amount);
+	return closureOf$[crate]_274566(amount);
 }
 export function first(self: Wrapper<number>): number {
 	return self.value;
@@ -743,7 +743,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::traits_generics::Square",
-			identity: "30c51849ae10e1233b9dae528f6e728f",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -777,7 +777,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::traits_generics::Rectangle",
-					identity: "ba47bc94262ec76eab87f3e17869f412",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -832,7 +832,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn fixtures::traits_generics::Shape>",
-		identity: "2e7e8e6859907985980e83e85a556e62",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -997,7 +997,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) } satisfies Bag, 1, panicSite16)] satisfies [number];
 			const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1111,7 +1111,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::traits_generics::Ranked",
-				identity: "630b261acca8fed146fc9aad38a0f590",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			Vec.sort(ranked, impl31, {
@@ -1126,7 +1126,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::traits_generics::Ranked",
-				identity: "630b261acca8fed146fc9aad38a0f590",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			loop4: for (const item4 of ranked) {
@@ -1433,19 +1433,19 @@ export const impl37 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl34 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$14629720482148429004_274566 = (amount2: number): {
+const closureOf$[crate]_274566 = (amount2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("14629720482148429004:274566", [amount2], (value: number): number => {
+	return Island.closureMade("[crate]:274566", [amount2], (value: number): number => {
 		return I32.Add.add(value, amount3, panicSite12);
 	});
 };
-Island.registerClosure("14629720482148429004:274566", Island.of<[number]>({
+Island.registerClosure("[crate]:274566", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.i32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$14629720482148429004_274566);
+}), closureOf$[crate]_274566);

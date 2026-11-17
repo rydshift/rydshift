@@ -381,7 +381,7 @@ function textOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(Vec.iter(words), (word: string): number | bigint => {
@@ -392,7 +392,7 @@ function textOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -655,7 +655,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$14629720482148429004_40611)] satisfies [Option<number | bigint>];
+	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_40611)] satisfies [Option<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -1221,7 +1221,7 @@ function userEquality(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::comparison_semantics::Tag",
-		identity: "e877639b5f526c160d928cc46a459912",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s7: unknown = Vec.new() satisfies unknown;
@@ -1246,7 +1246,7 @@ function userEquality(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::comparison_semantics::Tag",
-		identity: "e877639b5f526c160d928cc46a459912",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1386,7 +1386,7 @@ function derivedOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::comparison_semantics::Level",
-		identity: "7c1eb0e9e80c7b48bfd14f22c7e11ab8",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Low",
@@ -1604,9 +1604,9 @@ export const impl20 = { clone: (value: Level): Level => {
 		}).boost
 	} satisfies Level;
 } };
-const pointed$14629720482148429004_40611: {
+const pointed$[crate]_40611: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("14629720482148429004:40611", pointed$14629720482148429004_40611);
+Island.registerValue("[crate]:40611", pointed$[crate]_40611);

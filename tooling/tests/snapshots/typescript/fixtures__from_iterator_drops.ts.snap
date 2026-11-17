@@ -532,7 +532,7 @@ function noisy(names: string[] | SliceMut<string>): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::from_iterator_drops::Noisy",
-		identity: "abc19c865f99846718eb6d737e6c12d9",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -550,7 +550,7 @@ function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$14629720482148429004_80816();
+					s = closureOf$[crate]_80816();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -753,7 +753,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "usize",
-			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -1259,10 +1259,10 @@ export const impl10 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl8
 };
-const closureOf$14629720482148429004_80816 = (): {
+const closureOf$[crate]_80816 = (): {
 	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] => {
-	return Island.closureMade("14629720482148429004:80816", [], (noisy2: Noisy): number | bigint => {
+	return Island.closureMade("[crate]:80816", [], (noisy2: Noisy): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1281,9 +1281,9 @@ const closureOf$14629720482148429004_80816 = (): {
 		}
 	});
 };
-Island.registerClosure("14629720482148429004:80816", Island.of<[]>({
+Island.registerClosure("[crate]:80816", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$14629720482148429004_80816);
+}), closureOf$[crate]_80816);

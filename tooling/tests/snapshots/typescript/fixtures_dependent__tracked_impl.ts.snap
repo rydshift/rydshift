@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { Fmt, print, panicArguments, Location } from "@rydshift/mirror";
-import { untrackedNameOf } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import { untrackedNameOf } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 const panicSite0 = Location.at("fixtures/dependent/src/tracked_impl.rs", 19, 25);
 const panicSite1 = Location.at("fixtures/dependent/src/tracked_impl.rs", 9, 5);
 type Tracked = {};

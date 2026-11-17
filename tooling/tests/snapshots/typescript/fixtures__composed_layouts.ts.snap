@@ -885,7 +885,7 @@ function built<
 						copy: true,
 						freeze: true,
 						name: "bool",
-						identity: "380942019dd8a6fe137938170a0ccf21",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, layout0], false, {
 						repr: {},
@@ -926,7 +926,7 @@ function built<
 								copy: true,
 								freeze: true,
 								name: "bool",
-								identity: "380942019dd8a6fe137938170a0ccf21",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, layout0], false, {
 								repr: {},
@@ -983,7 +983,7 @@ function built<
 								copy: true,
 								freeze: true,
 								name: "u8",
-								identity: "cfb1622e7734f8af272d8d182905dc25",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}]], [0n, 1n], {
 								repr: {},
@@ -1013,7 +1013,7 @@ function built<
 										copy: true,
 										freeze: true,
 										name: "u8",
-										identity: "cfb1622e7734f8af272d8d182905dc25",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}]], [0n, 1n], {
 										repr: {},
@@ -1067,7 +1067,7 @@ function built<
 										copy: true,
 										freeze: true,
 										name: "u8",
-										identity: "cfb1622e7734f8af272d8d182905dc25",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
 										repr: {},
@@ -1089,7 +1089,7 @@ function built<
 												copy: true,
 												freeze: true,
 												name: "u8",
-												identity: "cfb1622e7734f8af272d8d182905dc25",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
 												repr: {},
@@ -1145,7 +1145,7 @@ function built<
 													copy: true,
 													freeze: true,
 													name: "bool",
-													identity: "380942019dd8a6fe137938170a0ccf21",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}, layout0], false, {
 													repr: {},
@@ -1163,7 +1163,7 @@ function built<
 													copy: true,
 													freeze: true,
 													name: "u8",
-													identity: "cfb1622e7734f8af272d8d182905dc25",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}]], [0n, 1n], {
 													repr: {},
@@ -1414,7 +1414,7 @@ export function namedWith<
 	T,
 	U
 >(self: T[], layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): string {
-	return Layouts.identityOf(Layouts.identified(Layouts.tuple([layout0, layout1]), "2df9b0eb2d85d238cab6f7d2827e3770", [layout0, layout1]));
+	return Layouts.identityOf(Layouts.identified(Layouts.tuple([layout0, layout1]), "[identity]", [layout0, layout1]));
 }
 function named<N>(named2: N, dictionary1: {
 	"namedWith"<U>(arg0: N, required0: SortLayout, drop1?: (value: U) => void): string;
@@ -1425,7 +1425,7 @@ function named<N>(named2: N, dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -1774,7 +1774,7 @@ export function sortedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: MapIter<[number | bigint, Associated0], [number | bigint, Associated0]>): void => {
 				Iter.drop(value);
@@ -1793,7 +1793,7 @@ export function sortedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: MapIter<[number | bigint, Associated0], [number | bigint, Associated0]>): void => {
 				Iter.drop(value);
@@ -1846,7 +1846,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u8; 18014398509481984]",
-		identity: "cd1ec838a6cbadabbfcc934d0125b87a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1874,7 +1874,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const wide: Wide[] = keys<Wide, {
@@ -1894,7 +1894,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "558fe9b669d9225d7a3690259ec0e2dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const counted: Counted[] = keys<Counted, {
@@ -1910,7 +1910,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "fixtures::composed_layouts::Counted",
-		identity: "62c3767b02d1e4995840f78a81814cdd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Logged, Logged>(small, small, impl8, impl7, {
@@ -1925,7 +1925,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -1933,7 +1933,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Logged, Wide>(small, wide, impl8, impl7, {
@@ -1948,7 +1948,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 56,
@@ -1956,7 +1956,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "558fe9b669d9225d7a3690259ec0e2dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Wide, Counted>(wide, counted, impl15, impl14, {
@@ -1971,7 +1971,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "558fe9b669d9225d7a3690259ec0e2dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 8,
@@ -1979,7 +1979,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "fixtures::composed_layouts::Counted",
-		identity: "62c3767b02d1e4995840f78a81814cdd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Counted, Logged>(counted, small, impl21, impl20, {
@@ -1994,7 +1994,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "fixtures::composed_layouts::Counted",
-		identity: "62c3767b02d1e4995840f78a81814cdd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -2002,7 +2002,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let values: Logged[] = keys<Logged, {
@@ -2015,7 +2015,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arrangeWith<Logged, number>(values, keys<number, {
@@ -2031,7 +2031,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl8, impl7, {
 		...impl5,
@@ -2045,7 +2045,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 2,
@@ -2053,7 +2053,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arranged<Logged[], Logged>(values, keys<Logged, {
@@ -2066,7 +2066,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl36<Logged>(impl8, impl7, {
 		...impl5,
@@ -2077,7 +2077,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl8, impl7, {
 		...impl5,
@@ -2088,7 +2088,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -2101,9 +2101,9 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), "4659962b2964988b7c57ae4187f28232"), {
+	})), "[identity]"), {
 		...TypeId.PartialEq,
 		isEq: true
 	}.eq(named<Logged[]>(values, impl37<Logged>({
@@ -2112,9 +2112,9 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), "fe6a198e0ae5926c96d8fe4d41688930")] satisfies [boolean, boolean];
+	})), "[identity]")] satisfies [boolean, boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -2144,13 +2144,13 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>(pointed$14629720482148429004_44662, {
+	}["call"]>(pointed$[crate]_44662, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arranged<bigint[], number[]>(numbers, keys<number[], {
@@ -2163,7 +2163,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u32; 2]",
-		identity: "af12e8c08b288bda68f00eb9b5980563",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl36<bigint>(U64.Ord, U64.PartialOrd, {
 		...U64.PartialEq,
@@ -2174,7 +2174,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.Ord(U32.Ord), Vec.PartialOrd(U32.PartialOrd), {
 		...Vec.PartialEq({
@@ -2188,7 +2188,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u32; 2]",
-		identity: "af12e8c08b288bda68f00eb9b5980563",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -2202,7 +2202,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), {
 		next: (iterator: ArrayIter<Logged>) => {
@@ -2249,7 +2249,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl8, impl7, {
 		...impl5,
@@ -2260,7 +2260,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "3e6d74d958a8ea53ddb6a223cb7ae41e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number | bigint, Logged][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number | bigint, Logged]>([Usize.Debug, impl0])).fmt)] satisfies Argument[];
@@ -2294,7 +2294,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "558fe9b669d9225d7a3690259ec0e2dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		next: (iterator: ArrayIter<Wide>) => {
@@ -2341,7 +2341,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "558fe9b669d9225d7a3690259ec0e2dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl15, impl14, {
 		...impl12,
@@ -2352,7 +2352,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "558fe9b669d9225d7a3690259ec0e2dc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [Option<[number | bigint, Wide]>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Tuple.Debug<[number | bigint, Wide]>([Usize.Debug, impl9])).fmt)] satisfies Argument[];
@@ -2790,9 +2790,9 @@ export function impl38<
 	};
 	return record13;
 }
-const pointed$14629720482148429004_44662: {
+const pointed$[crate]_44662: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("14629720482148429004:44662", pointed$14629720482148429004_44662);
+Island.registerValue("[crate]:44662", pointed$[crate]_44662);

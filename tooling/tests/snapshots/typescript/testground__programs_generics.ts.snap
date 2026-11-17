@@ -834,7 +834,7 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), ", ", { borrow: (value: RustString) => {
 		return value.text;
@@ -883,10 +883,10 @@ function longest(first: string, second: string): string {
 	}
 }
 function evenStrings(values: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$1743228593190514389_169476());
+	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$[crate]_169476());
 }
 function evenNumbers(values: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$1743228593190514389_169496());
+	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_169496());
 }
 type Tracker = {
 	label: string;
@@ -1520,7 +1520,7 @@ function generics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), I32.Display),
 		toOutput(7),
@@ -1536,7 +1536,7 @@ function generics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), impl12<string>(), Str.Debug)
 	] satisfies [RustString, RustString, RustString];
@@ -1956,7 +1956,7 @@ function generics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), void 0, {
 		size: 24,
@@ -1970,7 +1970,7 @@ function generics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Iter.collectVec(evenNumbers(Vec.made([
 		1,
@@ -1983,7 +1983,7 @@ function generics(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), void 0, {
 		size: 4,
@@ -1991,7 +1991,7 @@ function generics(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString[], number[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args29[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2031,7 +2031,7 @@ function generics(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.pushFront(queue, 0);
@@ -2058,7 +2058,7 @@ function generics(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v26!: Arguments;
@@ -2102,7 +2102,7 @@ function generics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[]));
 	{
@@ -2245,7 +2245,7 @@ function generics(): undefined {
 							copy: true,
 							freeze: true,
 							name: "i32",
-							identity: "a77070c6165673104bf2e9da707ee6e0",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						})), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 							return Future.Future.poll(value, mirrorDeref(right), at);
@@ -2573,35 +2573,35 @@ export function impl15<T>(dictionary0: {
 	} };
 	return record11;
 }
-const closureOf$1743228593190514389_169476 = (): {
+const closureOf$[crate]_169476 = (): {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("1743228593190514389:169476", [], (value: RustString): boolean => {
+	return Island.closureMade("[crate]:169476", [], (value: RustString): boolean => {
 		return {
 			...Usize.PartialEq,
 			isEq: true
 		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5), 0);
 	});
 };
-Island.registerClosure("1743228593190514389:169476", Island.of<[]>({
+Island.registerClosure("[crate]:169476", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$1743228593190514389_169476);
-const closureOf$1743228593190514389_169496 = (): {
+}), closureOf$[crate]_169476);
+const closureOf$[crate]_169496 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("1743228593190514389:169496", [], (value: number): boolean => {
+	return Island.closureMade("[crate]:169496", [], (value: number): boolean => {
 		return {
 			...Usize.PartialEq,
 			isEq: true
 		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6), 0);
 	});
 };
-Island.registerClosure("1743228593190514389:169496", Island.of<[]>({
+Island.registerClosure("[crate]:169496", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$1743228593190514389_169496);
+}), closureOf$[crate]_169496);

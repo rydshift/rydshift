@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures_islands.std-locations.ts";
 import { U32, U64, RustString, Fmt, print, Island } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-6e7db0f53cbd21f9/index.ts";
-import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-6e7db0f53cbd21f9/index.ts";
+import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
+import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import { island } from "./fixtures_islands.island.ts";
 function tallyInside(value: number): number {
 	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:20", Island.u32.lower(value)));

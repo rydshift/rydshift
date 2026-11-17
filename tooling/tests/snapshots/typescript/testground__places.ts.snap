@@ -106,7 +106,7 @@ function bumped(): [number, Point, number[]] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	bump(ref(() => {
@@ -150,7 +150,7 @@ function assign(target: Record, text: Ref<RustString>, values2: number[], boxed:
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Mem.replaceArray(values2, value3);
@@ -322,7 +322,7 @@ function swaps(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const previous: number[] = Mem.replaceArray(values2, Vec.made([9] satisfies number[], {
@@ -331,7 +331,7 @@ function swaps(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	Vec.push(values2, 10);
@@ -341,7 +341,7 @@ function swaps(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Mem.swapObjects(values2, more);
@@ -439,7 +439,7 @@ function swaps(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let left!: RustString[] | SliceMut<RustString>;
@@ -610,7 +610,7 @@ function throughReferences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let boxed: number = 0;
@@ -992,7 +992,7 @@ function throughReferences(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let secondHeap: BinaryHeap<number> = BinaryHeap.from([2, 4] satisfies number[], I32.PartialOrd, {
@@ -1001,7 +1001,7 @@ function throughReferences(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let first!: PeekMut<number>;
@@ -1361,7 +1361,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop2: for (const item2 of Vec.iterMut(all)) {
@@ -1374,7 +1374,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([3] satisfies number[], {
 		size: 4,
@@ -1382,7 +1382,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][], {
 		size: 24,
@@ -1396,7 +1396,7 @@ function values(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.indexMut(Vec.index(nested, 0, panicSite10), 1, panicSite11).v = 9;
@@ -1410,7 +1410,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::places::Point",
-		identity: "f06def7647b3026bbb295f9a6d7f518c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop3: for (const item3 of points) {

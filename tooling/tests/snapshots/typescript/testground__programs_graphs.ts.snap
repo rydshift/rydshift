@@ -76,7 +76,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "(usize, u64)",
-			identity: "2214f9cbb11110bbb5be60764f2d05b6",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies [number | bigint, bigint][], IntegerCrossing.narrowHybrid(nodeCount), Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.std().collections.vecCloneElement)), {
 			size: 24,
@@ -90,7 +90,7 @@ const Graph = {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<(usize, u64)>",
-			identity: "135554089d6fea8a875b8f0ff2e5e69e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		loop: for (const item of edges) {
@@ -119,7 +119,7 @@ const Graph = {
 				copy: true,
 				freeze: true,
 				name: "(usize, u64)",
-				identity: "2214f9cbb11110bbb5be60764f2d05b6",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		}
@@ -138,7 +138,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "bool",
-			identity: "380942019dd8a6fe137938170a0ccf21",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		let queue: VecDeque<number | bigint> = VecDeque.from([start] satisfies (number | bigint)[], {
@@ -147,7 +147,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "usize",
-			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		let order: (number | bigint)[] = Vec.made(Vec.new(), {
@@ -156,7 +156,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "usize",
-			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies (number | bigint)[];
 		Vec.indexMut(visited, start, panicSite2).v = true;
@@ -203,7 +203,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		loop: for (const item of Iter.flatten<[number | bigint, bigint][], [number | bigint, bigint]>(Vec.iter(self.adjacency), "keeps")) {
@@ -237,7 +237,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "core::cmp::Reverse<usize>",
-			identity: "943b37674ac62dca8a7820f2df134d80",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		let order: (number | bigint)[] = Vec.made(Vec.new(), {
@@ -246,7 +246,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "usize",
-			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies (number | bigint)[];
 		loop2: while (true) {
@@ -290,7 +290,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u64>",
-			identity: "4f30f5a77cd2f59f0369751829f5b75e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -305,7 +305,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "core::cmp::Reverse<(u64, usize)>",
-			identity: "81c8d3c341fa6dec8b7ec7ffd2cf2020",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		const value: Option<bigint> = some(0n);
@@ -356,7 +356,7 @@ const UnionFind = {
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}),
 			size: Vec.made(Vec.fromElem(1, IntegerCrossing.narrowHybrid(count), Usize.Clone), {
@@ -365,7 +365,7 @@ const UnionFind = {
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}),
 			components: count
@@ -461,7 +461,7 @@ function graphs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies (number | bigint)[];
 	const s: Graph = graph;
@@ -635,7 +635,7 @@ function graphs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize, u64)",
-		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(sorted, (parameter: [number | bigint, number | bigint, bigint]): [bigint, number | bigint, number | bigint] => {
@@ -659,7 +659,7 @@ function graphs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize, u64)",
-		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let sets: UnionFind = UnionFind.make(7);
@@ -675,7 +675,7 @@ function graphs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize, u64)",
-		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -1130,7 +1130,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const product: Matrix<bigint> = mul<bigint>(impl2<bigint>(I64.Clone).clone(left), Matrix.make<bigint>(3, 2, Vec.made([
@@ -1146,7 +1146,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
@@ -1154,7 +1154,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const identity: Matrix<bigint> = Matrix.identity<bigint>(2, I64.Clone, I64.Clone, I64.Default, { from: (value: number) => {
@@ -1165,7 +1165,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1176,7 +1176,7 @@ function matrices(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		trace<bigint>(product, I64.Clone, I64.Clone, I64.Add, I64.Default),
@@ -1186,7 +1186,7 @@ function matrices(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), product, {
 			...I64.PartialEq,
@@ -1274,7 +1274,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl13<bigint>(I64.Display).fmt)] satisfies Argument[];
@@ -1301,7 +1301,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), Matrix.make<number>(2, 2, Vec.made([
 		2,
@@ -1314,7 +1314,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), F64.Add, F64.Mul, F64.Clone, F64.Clone, F64.Default, {
 		size: 8,
@@ -1322,7 +1322,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let edited: Matrix<number> = Matrix.identity<number>(3, F64.Clone, F64.Clone, F64.Default, { from: (value: number) => {
@@ -1333,7 +1333,7 @@ function matrices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	asRef(indexMut<number>(edited, [0, 2] satisfies [number | bigint, number | bigint], panicSite50)).v = 2.5;
@@ -1343,13 +1343,13 @@ function matrices(): undefined {
 		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
 		Matrix.map<number, number, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"]>(floats, pointed$1743228593190514389_172402, F64.Clone, F64.Clone, {
+		}["call"]>(floats, pointed$[crate]_172402, F64.Clone, F64.Clone, {
 			size: 8,
 			align: 8,
 			copy: true,
 			freeze: true,
 			name: "f64",
-			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		floats,
@@ -1428,7 +1428,7 @@ export function panicCaseShapeMismatch(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), Matrix.make<bigint>(1, 2, Vec.made([3n, 4n] satisfies bigint[], {
 		size: 8,
@@ -1436,7 +1436,7 @@ export function panicCaseShapeMismatch(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
@@ -1444,7 +1444,7 @@ export function panicCaseShapeMismatch(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
@@ -1572,9 +1572,9 @@ export function impl13<T>(dictionary1: {
 	} };
 	return record8;
 }
-const pointed$1743228593190514389_172402: {
+const pointed$[crate]_172402: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };
-Island.registerValue("1743228593190514389:172402", pointed$1743228593190514389_172402);
+Island.registerValue("[crate]:172402", pointed$[crate]_172402);

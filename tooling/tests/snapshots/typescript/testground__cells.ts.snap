@@ -506,7 +506,7 @@ function guards(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
 	grow(values, 4);
@@ -911,7 +911,7 @@ function guards(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const previous: number[] = RefCell.replaceWith(refcell, (values2: number[]): number[] => {
@@ -923,7 +923,7 @@ function guards(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}, panicSite28);
@@ -984,7 +984,7 @@ function guards(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v8!: Arguments;
@@ -2543,7 +2543,7 @@ function NAMES(): LocalKey<RefCell<number[]>> {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}));
 			return v;
@@ -2577,7 +2577,7 @@ function GUARDED(): LocalKey<RefCell<number[]>> {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies number[]);
 			return v;
@@ -2837,7 +2837,7 @@ function threadLocals(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		LocalKey.takeRefCell(NAMES(), Vec.Default<number>({
@@ -2846,7 +2846,7 @@ function threadLocals(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))
 	] satisfies [number | bigint, number | bigint, number[], number[]];
@@ -2915,7 +2915,7 @@ function threadLocals(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	LocalKey.withBorrow(NAMES(), (names4: number[]): undefined => {
@@ -3105,7 +3105,7 @@ function unsafeCells(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies number[];
 	let v3!: Arguments;
@@ -3207,7 +3207,7 @@ function unsafeCells(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::kit::Loud",
-					identity: "73a8d1d3932ea33c67876ac8048cb031",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -3317,9 +3317,9 @@ export const impl2 = { default: () => {
 export const impl3 = { name: (arg0: Loud) => {
 	return name(arg0);
 } };
-Island.registerValue("1743228593190514389:501", TALLY());
-Island.registerValue("1743228593190514389:502", PRESET());
-Island.registerValue("1743228593190514389:503", DEPTH());
-Island.registerValue("1743228593190514389:504", NAMES());
-Island.registerValue("1743228593190514389:505", TOTAL());
-Island.registerValue("1743228593190514389:506", GUARDED());
+Island.registerValue("[crate]:501", TALLY());
+Island.registerValue("[crate]:502", PRESET());
+Island.registerValue("[crate]:503", DEPTH());
+Island.registerValue("[crate]:504", NAMES());
+Island.registerValue("[crate]:505", TOTAL());
+Island.registerValue("[crate]:506", GUARDED());

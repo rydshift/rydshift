@@ -52,7 +52,7 @@ function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): numb
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, layout0], false, {
 		repr: { c: true },
@@ -76,7 +76,7 @@ function inner(): number | bigint {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align;
 }
@@ -91,7 +91,7 @@ function inner2(): number | bigint {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size;
 }
@@ -105,7 +105,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u16",
-			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}.align;
 	};
@@ -116,7 +116,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::layout_queries::Record",
-		identity: "2231fe2d85927fb1471ba03b3e87c77e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, {
 		size: 12,
@@ -124,7 +124,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::layout_queries::Record",
-		identity: "2231fe2d85927fb1471ba03b3e87c77e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
@@ -196,7 +196,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::layout_queries::Choice",
-		identity: "b44b74a9da0fcc6d242d06c263cfb4f0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Empty",
@@ -223,7 +223,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::layout_queries::Choice",
-		identity: "b44b74a9da0fcc6d242d06c263cfb4f0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Empty",
@@ -277,7 +277,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, u32, u16)",
-		identity: "86a4f6deb3ac9ee9bd0a53c55ae81a9f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number | bigint, number | bigint, number | bigint, number | bigint]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint, number | bigint]>([
@@ -311,7 +311,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u16; 5]",
-		identity: "92d7b61364be8cd201d8f85a97ae5ba4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number | bigint, number | bigint, number | bigint, number | bigint]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint, number | bigint]>([
@@ -339,7 +339,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<&u8>",
-		identity: "ef61c93f2bfcb07c0d544b6ec46cc3f3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -373,7 +373,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), genericOffset<bigint>({
 		size: 8,
@@ -381,7 +381,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number | bigint, number | bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
@@ -417,7 +417,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<&u8>",
-		identity: "ef61c93f2bfcb07c0d544b6ec46cc3f3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -465,7 +465,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u64",
-			identity: "9110c405939d5d41da31bd531a9a1255",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {

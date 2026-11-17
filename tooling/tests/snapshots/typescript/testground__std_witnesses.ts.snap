@@ -372,7 +372,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -407,7 +407,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		listed([4, 5] satisfies number[], {
@@ -440,7 +440,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		listed(Vec.indexRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite3), {
@@ -473,7 +473,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number[], number[], number[]];
@@ -555,7 +555,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		listed(null, {
@@ -588,7 +588,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		listed(VecDeque.from([7, 8] satisfies number[], {
@@ -597,7 +597,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), {
 			intoIter: (value: VecDeque<number>) => {
@@ -629,7 +629,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number[], number[], number[]];
@@ -689,7 +689,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const tree: BTreeSet<number> = BTreeSet.from([2, 1] satisfies number[], I32.Ord, I32.PartialOrd, {
@@ -701,7 +701,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const map: BTreeMap<number, string> = BTreeMap.from([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], I32.Ord, {
@@ -719,7 +719,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, &str)",
-		identity: "906ed1eb61838cf8d1bb87a141addd68",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -773,7 +773,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&i32",
-			identity: "bf167484bafeec4d8f7a3485d060b148",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		listed(map, {
@@ -806,7 +806,7 @@ function witnesses(): undefined {
 			copy: true,
 			freeze: true,
 			name: "(&i32, &&str)",
-			identity: "07406328d9946ee4215e8f599ed56cce",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number | bigint, number[], [number, string][]];
@@ -869,7 +869,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const hashedMap: HashMap<number, string, RandomState> = HashMap.from([[1, "x"] satisfies [number, string], [2, "y"] satisfies [number, string]] satisfies [number, string][], I32.Hash, {
@@ -887,7 +887,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, char)",
-		identity: "b9aa413f4eadb673b378f46a6f1334a5",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v4!: Arguments;
@@ -921,7 +921,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&i32",
-		identity: "bf167484bafeec4d8f7a3485d060b148",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), I32.Ord, RefRecord.sharedPartialOrd(I32.PartialOrd), {
 		...RefRecord.sharedPartialEq({
@@ -941,7 +941,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&i32",
-		identity: "bf167484bafeec4d8f7a3485d060b148",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), sorted<[number, string]>(listed(hashedMap, {
 		intoIter: (value: HashMap<number, string, RandomState>) => {
@@ -973,7 +973,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&i32, &char)",
-		identity: "b2fd2f0ee0795d1dcfa4d6712145b69e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Tuple.Ord<[number, string]>([I32.Ord, Char.Ord]), Tuple.PartialOrd<[number, string]>([RefRecord.sharedPartialOrd(I32.PartialOrd), RefRecord.sharedPartialOrd(Char.PartialOrd)]), {
 		...Tuple.PartialEq<[number, string]>([{
@@ -1002,7 +1002,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&i32, &char)",
-		identity: "b2fd2f0ee0795d1dcfa4d6712145b69e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], [number, string][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt)] satisfies Argument[];
@@ -1063,7 +1063,7 @@ function witnesses(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1128,7 +1128,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "char",
-				identity: "e866b71937db8ff78d5e938f3bd33ce0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1159,7 +1159,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "&char",
-				identity: "cbe448f0618225835e4251a527f43736",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1190,7 +1190,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "&str",
-				identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1221,7 +1221,7 @@ function witnesses(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1341,7 +1341,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), Vec.made([2, 3] satisfies number[], {
 				size: 4,
@@ -1349,7 +1349,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1371,7 +1371,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies BinaryHeap<number>, Vec.made([
 				2,
@@ -1383,7 +1383,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1437,7 +1437,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), Vec.made([1, 3] satisfies number[], {
 				size: 4,
@@ -1445,7 +1445,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1473,7 +1473,7 @@ function witnesses(): undefined {
 				copy: true,
 				freeze: true,
 				name: "(i32, &str)",
-				identity: "906ed1eb61838cf8d1bb87a141addd68",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1526,7 +1526,7 @@ function witnesses(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "7e692ca8ef05ac5065efccea18810208",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue1);
 			let s3!: Tick[];
@@ -1540,7 +1540,7 @@ function witnesses(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Tick",
-						identity: "7e692ca8ef05ac5065efccea18810208",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					live2 = false;
@@ -1605,7 +1605,7 @@ function witnesses(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(i32, testground::kit::Tick)",
-						identity: "f2deebe647ab58e550b21b190521f778",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue1 });
 					let s4!: [number, Tick][];
@@ -1619,7 +1619,7 @@ function witnesses(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(i32, testground::kit::Tick)",
-								identity: "f2deebe647ab58e550b21b190521f778",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							live4 = false;
@@ -1686,7 +1686,7 @@ function witnesses(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies number[], Vec.made([1, 2] satisfies number[], {
 								size: 8,
@@ -1700,7 +1700,7 @@ function witnesses(): undefined {
 								copy: true,
 								freeze: true,
 								name: "&i32",
-								identity: "bf167484bafeec4d8f7a3485d060b148",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), { extend: <
 								Taken,
@@ -1723,7 +1723,7 @@ function witnesses(): undefined {
 								copy: true,
 								freeze: true,
 								name: "()",
-								identity: "05fc01408e45e7cddf9e041e3391eafc",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), { extend: <
 								Taken,
@@ -1927,7 +1927,7 @@ function witnesses(): undefined {
 												copy: true,
 												freeze: true,
 												name: "i32",
-												identity: "a77070c6165673104bf2e9da707ee6e0",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let greatest!: PeekMut<number>;
@@ -1980,7 +1980,7 @@ function witnesses(): undefined {
 												copy: true,
 												freeze: true,
 												name: "i32",
-												identity: "a77070c6165673104bf2e9da707ee6e0",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let iterator: ArrayIter<number> = VecDeque.iter(deque);
@@ -1997,7 +1997,7 @@ function witnesses(): undefined {
 												copy: false,
 												freeze: true,
 												name: "alloc::string::String",
-												identity: "bfabbf69c127423b5f0a6b59740603b4",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}));
 											const tree2: BTreeSet<number> = BTreeSet.from([
@@ -2013,7 +2013,7 @@ function witnesses(): undefined {
 												copy: true,
 												freeze: true,
 												name: "i32",
-												identity: "a77070c6165673104bf2e9da707ee6e0",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let walk: ArrayIter<number> = BTreeSet.iter(tree2);
@@ -2033,7 +2033,7 @@ function witnesses(): undefined {
 													copy: true,
 													freeze: true,
 													name: "&i32",
-													identity: "bf167484bafeec4d8f7a3485d060b148",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}),
 												IntegerCrossing.wideHybrid(Iter.count(cloned<ArrayIter<number>>(BinaryHeap.iter(BinaryHeap.from([3] satisfies number[], I32.PartialOrd, {
@@ -2042,7 +2042,7 @@ function witnesses(): undefined {
 													copy: true,
 													freeze: true,
 													name: "i32",
-													identity: "a77070c6165673104bf2e9da707ee6e0",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												})), Iter.cloneArray<number>()), void 0, panicSite6))
 											] satisfies [number[], number[], number | bigint];
@@ -2106,7 +2106,7 @@ function witnesses(): undefined {
 													copy: false,
 													freeze: true,
 													name: "alloc::string::String",
-													identity: "bfabbf69c127423b5f0a6b59740603b4",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}),
 												Iter.collectVec(cloned<ArrayIter<number>>(walk, Iter.cloneArray<number>()), void 0, {
@@ -2121,7 +2121,7 @@ function witnesses(): undefined {
 													copy: true,
 													freeze: true,
 													name: "&i32",
-													identity: "bf167484bafeec4d8f7a3485d060b148",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}),
 												Iter.collectVec(cloned<UncountedIter<number>>(BTreeSet.range(tree2, RangeFrom.new<number>(2, I32.MAX), I32.PartialOrd, {
@@ -2139,7 +2139,7 @@ function witnesses(): undefined {
 													copy: true,
 													freeze: true,
 													name: "&i32",
-													identity: "bf167484bafeec4d8f7a3485d060b148",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												})
 											] satisfies [RustString[], number[], number[]];
@@ -2199,7 +2199,7 @@ function witnesses(): undefined {
 												copy: true,
 												freeze: true,
 												name: "i32",
-												identity: "a77070c6165673104bf2e9da707ee6e0",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE)), Iter.cloneArray<number>()), void 0, {
 												size: 8,
@@ -2213,7 +2213,7 @@ function witnesses(): undefined {
 												copy: true,
 												freeze: true,
 												name: "&i32",
-												identity: "bf167484bafeec4d8f7a3485d060b148",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											})] satisfies [number[]];
 											const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2560,7 +2560,7 @@ function fill(map: HashMap<number, number[], RandomState>, key: number): undefin
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), key);
 	return;
@@ -2629,7 +2629,7 @@ function lent(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	pushOne(values);
@@ -2655,7 +2655,7 @@ function lent(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	double(values);
@@ -2741,7 +2741,7 @@ function lent(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::std_witnesses::Shape",
-		identity: "206a330da62d7f633e6a64b75c310952",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Dot",
@@ -2844,7 +2844,7 @@ function lent(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	growTwice<number[]>(grown, impl11);
@@ -2863,7 +2863,7 @@ function lent(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, alloc::vec::Vec<u8>)",
-		identity: "e68b3d0183811ee252fcb5470e635059",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, number[], RandomState>;
 	fill(map, 4);
@@ -2934,7 +2934,7 @@ function lent(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_witnesses::Tally",
-			identity: "c80b6712ad95c9f67248e3730b2a70d4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2962,7 +2962,7 @@ function lent(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_witnesses::Tally",
-			identity: "c80b6712ad95c9f67248e3730b2a70d4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3008,7 +3008,7 @@ function lent(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::std_witnesses::Tally",
-					identity: "c80b6712ad95c9f67248e3730b2a70d4",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -3038,7 +3038,7 @@ function lent(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<dyn testground::std_witnesses::Counter>",
-				identity: "987402054f78454cb30a49f49ab61bec",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{

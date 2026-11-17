@@ -414,7 +414,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Child,
@@ -440,7 +440,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::issue_formatting::State",
-			identity: "e27908331f3c26bf2ed19129747f2879",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "Ready",
@@ -471,7 +471,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, i32)",
-			identity: "f066fe2dda54d0e18afaeea8b9db3cad",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		pair: [9, some(RustString.toString("nine", Str.Display))] satisfies [number, Option<RustString>]
@@ -715,7 +715,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args56: Argument[] = [Fmt.arg(args55[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -800,7 +800,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const assertRight: number[] = Vec.made([1, 2] satisfies number[], {
@@ -809,7 +809,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let patternValue: [number[], number[]] = [assertLeft, assertRight] satisfies [number[], number[]];
@@ -838,7 +838,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([2, 1] satisfies number[], {
 		size: 4,
@@ -846,7 +846,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], number[]];
 	let matched3: boolean = false;

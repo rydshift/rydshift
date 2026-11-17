@@ -18,16 +18,16 @@ export function send<
 >(self: Holder<Held>, scope: Host.Global, dictionary1: {}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Own) => void): undefined {
 	Browser.attempt(() => {
 		return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<never, number>) => {
-			return ((Island.instanceValue("7698322454115903063:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+			return ((Island.instanceValue("[crate]:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 				return (argument0: WorkerScope<never, number>): undefined => {
 					return held<never>(argument0);
 				};
 			}) as unknown) as {
 				"call"(arg0: WorkerScope<never, number>, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"])(scope2);
-		}, Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [[Browser.instanceKey(["f7facf8d1b955d782a930cf3a70c577b", "cfb1622e7734f8af272d8d182905dc25"], []), () => {
+		}, Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [[Browser.instanceKey(["[identity]", "[identity]"], []), () => {
 			return new Worker(new URL("./declared_workers.worker.made926.0.ts", import.meta.url), { type: "module" });
-		}]]), Island.tabledCodec("2f7ec20ea984d83095441d0ae49e17bf", [layout0, layout1]).wire, Island.u8);
+		}]]), Island.tabledCodec("[identity]", [layout0, layout1]).wire, Island.u8);
 	});
 	return;
 }
@@ -38,7 +38,7 @@ export function familiesThrough(scope: Host.Global): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures_browser::declared_workers::Boxes",
-		identity: "f7facf8d1b955d782a930cf3a70c577b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 1,
@@ -46,7 +46,7 @@ export function familiesThrough(scope: Host.Global): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
@@ -57,16 +57,16 @@ export function spawningFor<Value>(scope: Host.Global, _value: Value, layout0: S
 		try {
 			Browser.attempt(() => {
 				return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<Value, number>) => {
-					return ((Island.instanceValue("7698322454115903063:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					return ((Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0: WorkerScope<Value, number>): undefined => {
 							return held<Value>(argument0, drop0);
 						};
 					}) as unknown) as {
 						"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 					}["call"])(scope2);
-				}, Browser.instanceKey([Layouts.identityOf(layout0)], []), [[Browser.instanceKey(["b7293069b688c4215c59e17f5bfa6685"], []), () => {
+				}, Browser.instanceKey([Layouts.identityOf(layout0)], []), [[Browser.instanceKey(["[identity]"], []), () => {
 					return new Worker(new URL("./declared_workers.worker.made949.0.ts", import.meta.url), { type: "module" });
-				}], [Browser.instanceKey(["60e77da58a9cb0c8d6e1137690a3237b"], []), () => {
+				}], [Browser.instanceKey(["[identity]"], []), () => {
 					return new Worker(new URL("./declared_workers.worker.made949.1.ts", import.meta.url), { type: "module" });
 				}]]), codec0.wire, Island.u8);
 			});
@@ -111,7 +111,7 @@ export function closingOver<Captured>(scope: Host.Global, captured: Captured, di
 				return closureOf(made[0]);
 			});
 		};
-		return Island.closureMade("7698322454115903063:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
+		return Island.closureMade("[crate]:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
 	};
 	spawningFor<Remade<{
 		"call"(caller0?: Location, traitCaller?: Location): Captured;
@@ -137,7 +137,7 @@ export function closedThrough(scope: Host.Global): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, Island.codecOf(Island.u8, U8.Hash, {
 		...U8.PartialEq,
@@ -148,7 +148,7 @@ export function closedThrough(scope: Host.Global): undefined {
 function offsetting(offset: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$7698322454115903063_974(offset);
+	return closureOf$[crate]_974(offset);
 }
 export function opaqueThrough(scope: Host.Global): undefined {
 	spawningFor<{
@@ -159,7 +159,7 @@ export function opaqueThrough(scope: Host.Global): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_browser::declared_workers::offsetting::{{closure}}",
-		identity: "b7293069b688c4215c59e17f5bfa6685",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, Island.codecOf(Island.functionValue<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -200,9 +200,9 @@ export function impl1<
 				return closureOf(made[0]);
 			});
 		};
-		return Island.closureMade("7698322454115903063:960:" + Browser.instanceKey(["cfb1622e7734f8af272d8d182905dc25"], []), [captured2], make(captured2));
+		return Island.closureMade("[crate]:960:" + Browser.instanceKey(["[identity]"], []), [captured2], make(captured2));
 	};
-	return Island.registerClosure("7698322454115903063:960:" + Browser.instanceKey(["cfb1622e7734f8af272d8d182905dc25"], []), Island.of<[number]>({
+	return Island.registerClosure("[crate]:960:" + Browser.instanceKey(["[identity]"], []), Island.of<[number]>({
 		encode: (writer, value) => {
 			Island.u8.encode(writer, value[0]);
 		},
@@ -216,13 +216,13 @@ export function impl1<
 	copy: true,
 	freeze: true,
 	name: "u8",
-	identity: "cfb1622e7734f8af272d8d182905dc25",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, Island.codecOf(Island.u8, U8.Hash, {
 	...U8.PartialEq,
 	isEq: true
 }, U8.Ord, U8.PartialOrd, void 0));
-Island.registerMaker("7698322454115903063:960", function<Captured>(scope: Host.Global, captured: Captured, dictionary1: {
+Island.registerMaker("[crate]:960", function<Captured>(scope: Host.Global, captured: Captured, dictionary1: {
 	readonly clone: (value: Captured) => Captured;
 }, dictionary2: {
 	readonly clone: (value: Captured, at?: Location) => Captured;
@@ -244,22 +244,22 @@ Island.registerMaker("7698322454115903063:960", function<Captured>(scope: Host.G
 				return closureOf(made[0]);
 			});
 		};
-		return Island.closureMade("7698322454115903063:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
+		return Island.closureMade("[crate]:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
 	};
-	return ["7698322454115903063:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
 (function<
 	Held,
 	Own,
 	Associated0
 >(self: Holder<Held>, scope: Host.Global, dictionary1: {}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Own) => void): unknown {
-	return [(Island.instanceValue("7698322454115903063:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<never, number>): undefined => {
 			return held<never>(argument0);
 		};
 	}) as unknown) as {
 		"call"(arg0: WorkerScope<never, number>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("7698322454115903063:925:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:925:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<number, number>): undefined => {
 			return held<number>(argument0);
 		};
@@ -272,7 +272,7 @@ Island.registerMaker("7698322454115903063:960", function<Captured>(scope: Host.G
 	copy: false,
 	freeze: true,
 	name: "fixtures_browser::declared_workers::Boxes",
-	identity: "f7facf8d1b955d782a930cf3a70c577b",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, {
 	size: 1,
@@ -280,21 +280,21 @@ Island.registerMaker("7698322454115903063:960", function<Captured>(scope: Host.G
 	copy: true,
 	freeze: true,
 	name: "u8",
-	identity: "cfb1622e7734f8af272d8d182905dc25",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:7698322454115903063:38", function<
+Island.registerMaker("values:[crate]:38", function<
 	Held,
 	Own,
 	Associated0
 >(self: Holder<Held>, scope: Host.Global, dictionary1: {}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Own) => void): unknown {
-	return [(Island.instanceValue("7698322454115903063:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<never, number>): undefined => {
 			return held<never>(argument0);
 		};
 	}) as unknown) as {
 		"call"(arg0: WorkerScope<never, number>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("7698322454115903063:925:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:925:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<number, number>): undefined => {
 			return held<number>(argument0);
 		};
@@ -304,14 +304,14 @@ Island.registerMaker("values:7698322454115903063:38", function<
 } as never);
 (function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
 	return [
-		(Island.instanceValue("7698322454115903063:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Value, number>): undefined => {
 				return held<Value>(argument0, drop0);
 			};
 		}) as unknown) as {
 			"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("7698322454115903063:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>): undefined => {
@@ -324,7 +324,7 @@ Island.registerMaker("values:7698322454115903063:38", function<
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("7698322454115903063:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
 			}["call"]>, number>): undefined => {
@@ -344,21 +344,21 @@ Island.registerMaker("values:7698322454115903063:38", function<
 	copy: true,
 	freeze: true,
 	name: "fixtures_browser::declared_workers::offsetting::{{closure}}",
-	identity: "b7293069b688c4215c59e17f5bfa6685",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, Island.codecOf(Island.functionValue<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(), void 0, void 0, void 0, void 0, void 0));
 (function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
 	return [
-		(Island.instanceValue("7698322454115903063:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Value, number>): undefined => {
 				return held<Value>(argument0, drop0);
 			};
 		}) as unknown) as {
 			"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("7698322454115903063:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>): undefined => {
@@ -371,7 +371,7 @@ Island.registerMaker("values:7698322454115903063:38", function<
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("7698322454115903063:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
 			}["call"]>, number>): undefined => {
@@ -391,21 +391,21 @@ Island.registerMaker("values:7698322454115903063:38", function<
 	copy: true,
 	freeze: true,
 	name: "fixtures_browser::declared_workers::closing_over<u8>::{{closure}}",
-	identity: "60e77da58a9cb0c8d6e1137690a3237b",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, Island.codecOf(Island.functionValue<Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>>(), void 0, void 0, void 0, void 0, void 0));
-Island.registerMaker("values:7698322454115903063:40", function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
+Island.registerMaker("values:[crate]:40", function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
 	return [
-		(Island.instanceValue("7698322454115903063:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Value, number>): undefined => {
 				return held<Value>(argument0, drop0);
 			};
 		}) as unknown) as {
 			"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("7698322454115903063:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>): undefined => {
@@ -418,7 +418,7 @@ Island.registerMaker("values:7698322454115903063:40", function<Value>(scope: Hos
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("7698322454115903063:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
 			}["call"]>, number>): undefined => {
@@ -433,19 +433,19 @@ Island.registerMaker("values:7698322454115903063:40", function<Value>(scope: Hos
 		}["call"]
 	];
 } as never);
-const closureOf$7698322454115903063_974 = (offset2: number): {
+const closureOf$[crate]_974 = (offset2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const offset3: number = offset2;
-	return Island.closureMade("7698322454115903063:974", [offset2], (value: number): number => {
+	return Island.closureMade("[crate]:974", [offset2], (value: number): number => {
 		return U8.saturatingAdd(value, offset3);
 	});
 };
-Island.registerClosure("7698322454115903063:974", Island.of<[number]>({
+Island.registerClosure("[crate]:974", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$7698322454115903063_974);
+}), closureOf$[crate]_974);

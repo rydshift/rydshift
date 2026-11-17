@@ -104,13 +104,13 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, pointed$14629720482148429004_28766), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_28766), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -408,7 +408,7 @@ function sets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	let live = true;
@@ -450,7 +450,7 @@ function sets(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::closure_panic_drops::Tagged",
-				identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue4);
 			let live2 = true;
@@ -853,7 +853,7 @@ export function panicCaseVecDedupByPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1094,7 +1094,7 @@ export function panicCaseVecResizeWithPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Noisy[];
 	{
@@ -1197,7 +1197,7 @@ export function panicCaseDequeRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
@@ -1318,7 +1318,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "8d6a398868d999ab6fe60863e8d41340",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
@@ -1437,7 +1437,7 @@ export function panicCaseHashMapRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "8d6a398868d999ab6fe60863e8d41340",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue0 });
 	{
@@ -1559,7 +1559,7 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	{
@@ -1685,7 +1685,7 @@ export function panicCaseHashSetRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, dropGlue4);
 	{
@@ -1803,7 +1803,7 @@ export function panicCaseHeapRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	{
@@ -1919,7 +1919,7 @@ export function panicCaseHashEntryClosurePanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "8d6a398868d999ab6fe60863e8d41340",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
 	{
@@ -2303,9 +2303,9 @@ export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const pointed$14629720482148429004_28766: {
+const pointed$[crate]_28766: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("14629720482148429004:28766", pointed$14629720482148429004_28766);
+Island.registerValue("[crate]:28766", pointed$[crate]_28766);

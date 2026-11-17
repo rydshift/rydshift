@@ -478,7 +478,7 @@ function ledger3(owner: string, cents: bigint): Ledger {
 			copy: false,
 			freeze: true,
 			name: "testground::programs_shop::Entry",
-			identity: "7e1eba6afa9af15b8b2f9625a328742b",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "Deposit",
@@ -689,7 +689,7 @@ function bank(): Result<undefined, BankError> {
 			copy: false,
 			freeze: true,
 			name: "testground::programs_shop::Checking",
-			identity: "603b43ef489696554bf9bec135907f79",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -736,7 +736,7 @@ function bank(): Result<undefined, BankError> {
 					copy: false,
 					freeze: true,
 					name: "testground::programs_shop::Savings",
-					identity: "aafed6764669753ea4dc2aba75557e4c",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -811,7 +811,7 @@ function bank(): Result<undefined, BankError> {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn testground::programs_shop::Account>",
-		identity: "533f0bfd33bfc6b8c6d5d5f7ab115495",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1176,7 +1176,7 @@ function bank(): Result<undefined, BankError> {
 							copy: true,
 							freeze: true,
 							name: "(&str, bool)",
-							identity: "9a50ed706acc12a645fa36510b22b6f0",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						});
 						let v2!: Arguments;
@@ -1693,7 +1693,7 @@ export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 				copy: false,
 				freeze: true,
 				name: "testground::programs_shop::InventoryError",
-				identity: "363157f9bf8ee30937ab97b292bae23a",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([
 					{
 						name: "Duplicate",
@@ -1797,7 +1797,7 @@ const Inventory = {
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, u32, u64)",
-				identity: "4f353ee82f2c72bc325b6bba063ca307",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies [RustString, number, bigint][],
 			total: 0n
@@ -1853,7 +1853,7 @@ const Inventory = {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, u32, u64)",
-			identity: "4f353ee82f2c72bc325b6bba063ca307",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		Vec.push(self.orders, receipt);
@@ -1877,7 +1877,7 @@ export function default_(): Inventory {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, testground::programs_shop::Product)",
-			identity: "53dd22709c56f369d8130aa1fb2beda9",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, HashMap.WIDE).default() satisfies HashMap<RustString, Product, RandomState>,
 		orders: Vec.Default<Receipt>({
@@ -1892,7 +1892,7 @@ export function default_(): Inventory {
 			copy: false,
 			freeze: true,
 			name: "testground::programs_shop::Receipt",
-			identity: "94da5e96e91abe329928f3871fb7bae5",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies Receipt[],
 		sold: BTreeMap.Default<RustString, number>(RustString.Ord).default() satisfies BTreeMap<RustString, number>
@@ -1911,7 +1911,7 @@ function parseOrder(source2: string): Result<[RustString, number][], Dyn<ErrorVt
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u32)",
-		identity: "388f2bf7501663bd525895db916b5eac",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [RustString, number][];
 	loop: for (const item of Str.split(source2, ",", "char")) {
@@ -1973,7 +1973,7 @@ function place(inventory: Inventory, source2: string): Result<bigint, Dyn<ErrorV
 		return err(try_.error);
 	}
 	const lines: [RustString, number][] = try_.value;
-	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$1743228593190514389_178462);
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_178462);
 	const vt = impl16;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
@@ -2059,12 +2059,12 @@ function shop(): undefined {
 			try {
 				let v2!: Arguments;
 				const args3: [Result<bigint, RustString>, Option<RustString>, string] = [
-					Result.mapErr(Result.asRef(placed), pointed$1743228593190514389_178581),
+					Result.mapErr(Result.asRef(placed), pointed$[crate]_178581),
 					Option.map(Option.andThen(Result.err(Result.asRef(placed)), (error2: Dyn<ErrorVtable>): Option<Dyn<ErrorVtable>> => {
 						return { source: (value: Dyn<ErrorVtable>) => {
 							return value.vtable.Error.source(value.data);
 						} }.source(error2);
-					}), pointed$1743228593190514389_178600),
+					}), pointed$[crate]_178600),
 					source2
 				] satisfies [Result<bigint, RustString>, Option<RustString>, string];
 				const args4: Argument[] = [
@@ -2145,7 +2145,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u64, &alloc::vec::Vec<(alloc::string::String, u32, u64)>)",
-		identity: "57603046d77bcaa816a3e73b7f791395",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, bigint, [RustString, number, bigint][]][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number, bigint, [RustString, number, bigint][]]>([
@@ -2181,7 +2181,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&testground::programs_shop::Product",
-		identity: "d33879f4274504a5b8d5ad08a3421628",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(stock, (product: Product): [number, string] => {
@@ -2198,7 +2198,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&testground::programs_shop::Product",
-		identity: "d33879f4274504a5b8d5ad08a3421628",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let sold: [string, number][] = Iter.collectVec(Iter.map(BTreeMap.iter(inventory.sold), (parameter: [RustString, number]): [string, number] => {
@@ -2219,7 +2219,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, u32)",
-		identity: "46fdd87694d36a87dea251b59dcb12e7",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(sold, (parameter2: [string, number]): [Reverse<number>, string] => {
@@ -2240,7 +2240,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, u32)",
-		identity: "46fdd87694d36a87dea251b59dcb12e7",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const byPrice: {
@@ -2265,7 +2265,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&testground::programs_shop::Product",
-		identity: "d33879f4274504a5b8d5ad08a3421628",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortBy(catalog, byPrice, {
@@ -2280,7 +2280,7 @@ function shop(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&testground::programs_shop::Product",
-		identity: "d33879f4274504a5b8d5ad08a3421628",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -2299,7 +2299,7 @@ function shop(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&alloc::string::String",
-			identity: "bb43b3f1970c5fa15f910ef67bfbb2e3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		stock,
@@ -2484,25 +2484,25 @@ export const impl17 = { from: (arg0: InventoryError, _at?: Location) => {
 export const impl18 = { default: () => {
 	return default_();
 } };
-const pointed$1743228593190514389_178462: {
+const pointed$[crate]_178462: {
 	"call"(arg0: InventoryError, caller0?: Location, traitCaller?: Location): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("1743228593190514389:178462", pointed$1743228593190514389_178462);
-const pointed$1743228593190514389_178581: {
+Island.registerValue("[crate]:178462", pointed$[crate]_178462);
+const pointed$[crate]_178581: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("1743228593190514389:178581", pointed$1743228593190514389_178581);
-const pointed$1743228593190514389_178600: {
+Island.registerValue("[crate]:178581", pointed$[crate]_178581);
+const pointed$[crate]_178600: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("1743228593190514389:178600", pointed$1743228593190514389_178600);
+Island.registerValue("[crate]:178600", pointed$[crate]_178600);

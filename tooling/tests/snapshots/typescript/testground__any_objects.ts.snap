@@ -132,12 +132,12 @@ function kept(loud: boolean): Dyn<{
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Loud",
-				identity: "73a8d1d3932ea33c67876ac8048cb031",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
 				[Dyn.DROP_GLUE]: dropGlue0,
-				[Dyn.COPY_KEY]: "1743228593190514389:8630"
+				[Dyn.COPY_KEY]: "[crate]:8630"
 			}
 		};
 		v4 = {
@@ -148,7 +148,7 @@ function kept(loud: boolean): Dyn<{
 				copy: false,
 				freeze: false,
 				name: "dyn core::marker::Send + core::marker::Sync",
-				identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -158,7 +158,7 @@ function kept(loud: boolean): Dyn<{
 				}>): void => {
 					Dyn.drop(value);
 				},
-				[Dyn.COPY_KEY]: "1743228593190514389:8632"
+				[Dyn.COPY_KEY]: "[crate]:8632"
 			}
 		};
 	} else {
@@ -170,10 +170,10 @@ function kept(loud: boolean): Dyn<{
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: { [Dyn.COPY_KEY]: "1743228593190514389:8635" }
+			vtable: { [Dyn.COPY_KEY]: "[crate]:8635" }
 		};
 	}
 	v = {
@@ -184,7 +184,7 @@ function kept(loud: boolean): Dyn<{
 			copy: false,
 			freeze: false,
 			name: "dyn core::marker::Send + core::marker::Sync",
-			identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -194,7 +194,7 @@ function kept(loud: boolean): Dyn<{
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "1743228593190514389:8638"
+			[Dyn.COPY_KEY]: "[crate]:8638"
 		}
 	};
 	return {
@@ -205,7 +205,7 @@ function kept(loud: boolean): Dyn<{
 			copy: false,
 			freeze: false,
 			name: "dyn core::marker::Send + core::marker::Sync",
-			identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -215,7 +215,7 @@ function kept(loud: boolean): Dyn<{
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "1743228593190514389:8640"
+			[Dyn.COPY_KEY]: "[crate]:8640"
 		}
 	};
 }
@@ -240,7 +240,7 @@ function described(value: Dyn<{
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 	}> = value;
-	const identity = "79f19461b401588885a89e43144b08f1";
+	const identity = "[identity]";
 	let patternValue: Option<number> = Dyn.holds<number>(object_.data, object_.vtable, identity) ? some(object_.data) : null;
 	if (true && patternValue !== null && (number_ = patternValue, true)) {
 		let v!: RustString;
@@ -272,7 +272,7 @@ function described(value: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
 		}> = value;
-		const identity2 = "bfabbf69c127423b5f0a6b59740603b4";
+		const identity2 = "[identity]";
 		let patternValue2: Option<RustString> = Dyn.holds<RustString>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null;
 		if (true && patternValue2 !== null && (text = patternValue2, true)) {
 			let v3!: RustString;
@@ -303,7 +303,7 @@ function described(value: Dyn<{
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 			}> = value;
-			const identity3 = "298f1b696f48a1f05fae3cbc29e54607";
+			const identity3 = "[identity]";
 			if (Dyn.holds<Countdown>(object_3.data, object_3.vtable, identity3)) {
 				return RustString.from("a countdown");
 			} else {
@@ -359,7 +359,7 @@ export function asAny(self: Health): Dyn<{
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 	}>;
-	const vt = { typeId: "d1e744bd740bab1c52f393a1dc9afa28" };
+	const vt = { typeId: "[identity]" };
 	v = {
 		data: self,
 		layout: {
@@ -368,7 +368,7 @@ export function asAny(self: Health): Dyn<{
 			copy: false,
 			freeze: true,
 			name: "testground::any_objects::Health",
-			identity: "d1e744bd740bab1c52f393a1dc9afa28",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -431,7 +431,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 				copy: false,
 				freeze: true,
 				name: "core::iter::adapters::filter::Filter<core::ops::range::Range<u32>, testground::any_objects::chosen::{{closure}}>",
-				identity: "166e5689f9b48c97aedf7e9320b66f51",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -450,7 +450,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 				copy: false,
 				freeze: true,
 				name: "testground::any_objects::Countdown",
-				identity: "298f1b696f48a1f05fae3cbc29e54607",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -492,7 +492,7 @@ function iterators(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})] satisfies [number[]];
 		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -523,7 +523,7 @@ function iterators(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::any_objects::Countdown",
-			identity: "298f1b696f48a1f05fae3cbc29e54607",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -610,7 +610,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::any_objects::Countdown",
-					identity: "298f1b696f48a1f05fae3cbc29e54607",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -673,7 +673,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "core::ops::range::Range<u32>",
-					identity: "e5e54aaeeebb6e348c2cff4ba6a44cb9",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -696,7 +696,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::any_objects::Countdown",
-					identity: "298f1b696f48a1f05fae3cbc29e54607",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -846,7 +846,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::kit::Loud",
-					identity: "73a8d1d3932ea33c67876ac8048cb031",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}), dropGlue0),
 				layout: {
@@ -861,7 +861,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::vec::into_iter::IntoIter<testground::kit::Loud>",
-					identity: "8df758f192f41a795f3618caa5ee138e",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -942,7 +942,7 @@ function iterators(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u32",
-							identity: "79f19461b401588885a89e43144b08f1",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}), void 0, "positional"),
 						layout: {
@@ -957,7 +957,7 @@ function iterators(): undefined {
 							copy: false,
 							freeze: true,
 							name: "alloc::vec::into_iter::IntoIter<u32>",
-							identity: "ee5f07a1c829aac46d4527f7e0df86f3",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1005,7 +1005,7 @@ function iterators(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::any_objects::Bounds",
-									identity: "074c7e74018bda2b73365ee35894bd76",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1040,7 +1040,7 @@ function iterators(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									live5 = false;
@@ -1064,7 +1064,7 @@ function iterators(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									})] satisfies [number[], number[]];
 									const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1106,7 +1106,7 @@ function iterators(): undefined {
 											copy: false,
 											freeze: false,
 											name: "dyn core::marker::Send + core::marker::Sync",
-											identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -1116,7 +1116,7 @@ function iterators(): undefined {
 											}>): void => {
 												Dyn.drop(value);
 											},
-											[Dyn.COPY_KEY]: "1743228593190514389:9048"
+											[Dyn.COPY_KEY]: "[crate]:9048"
 										}
 									};
 									let s8!: Dyn<{
@@ -1135,7 +1135,7 @@ function iterators(): undefined {
 													copy: false,
 													freeze: false,
 													name: "dyn core::marker::Send + core::marker::Sync",
-													identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -1145,7 +1145,7 @@ function iterators(): undefined {
 													}>): void => {
 														Dyn.drop(value);
 													},
-													[Dyn.COPY_KEY]: "1743228593190514389:9051"
+													[Dyn.COPY_KEY]: "[crate]:9051"
 												}
 											};
 											live6 = false;
@@ -1183,7 +1183,7 @@ function iterators(): undefined {
 										copy: false,
 										freeze: true,
 										name: "alloc::boxed::Box<dyn core::marker::Send + core::marker::Sync>",
-										identity: "e462a0c5a2d59b94bc625d85b8988c7d",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live7 = true;
@@ -1224,10 +1224,10 @@ function iterators(): undefined {
 													copy: false,
 													freeze: true,
 													name: "alloc::string::String",
-													identity: "bfabbf69c127423b5f0a6b59740603b4",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
-												vtable: { [Dyn.COPY_KEY]: "1743228593190514389:9085" }
+												vtable: { [Dyn.COPY_KEY]: "[crate]:9085" }
 											};
 											let live8 = true;
 											{
@@ -1331,7 +1331,7 @@ function iterators(): undefined {
 }
 function anys(): undefined {
 	const s7: unknown = Vec.new() satisfies unknown;
-	const vt = { typeId: "79f19461b401588885a89e43144b08f1" };
+	const vt = { typeId: "[identity]" };
 	const held3: Dyn<{
 		readonly typeId: string;
 	} & {
@@ -1349,7 +1349,7 @@ function anys(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1391,7 +1391,7 @@ function anys(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const vt2 = { typeId: "bfabbf69c127423b5f0a6b59740603b4" };
+			const vt2 = { typeId: "[identity]" };
 			const held2: Dyn<{
 				readonly typeId: string;
 			} & {
@@ -1415,7 +1415,7 @@ function anys(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::string::String",
-					identity: "bfabbf69c127423b5f0a6b59740603b4",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1447,7 +1447,7 @@ function anys(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					const vt3 = { typeId: "298f1b696f48a1f05fae3cbc29e54607" };
+					const vt3 = { typeId: "[identity]" };
 					const held: Dyn<{
 						readonly typeId: string;
 					} & {
@@ -1465,7 +1465,7 @@ function anys(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::any_objects::Countdown",
-							identity: "298f1b696f48a1f05fae3cbc29e54607",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1487,7 +1487,7 @@ function anys(): undefined {
 					{
 						let unwound = false;
 						try {
-							const vt4 = { typeId: "ac4203ffdec97ce4180c889da671fbaf" };
+							const vt4 = { typeId: "[identity]" };
 							s = {
 								data: 1.5,
 								layout: {
@@ -1496,7 +1496,7 @@ function anys(): undefined {
 									copy: true,
 									freeze: true,
 									name: "f64",
-									identity: "ac4203ffdec97ce4180c889da671fbaf",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1595,7 +1595,7 @@ function anys(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn core::any::Any>",
-		identity: "0bb493a057d69204c374fc66992b4f64",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1628,7 +1628,7 @@ function anys(): undefined {
 				}]);
 				print(v);
 			}
-			const vt5 = { typeId: "79f19461b401588885a89e43144b08f1" };
+			const vt5 = { typeId: "[identity]" };
 			let counter: Dyn<{
 				readonly typeId: string;
 			} & {
@@ -1646,7 +1646,7 @@ function anys(): undefined {
 					copy: true,
 					freeze: true,
 					name: "u32",
-					identity: "79f19461b401588885a89e43144b08f1",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1669,7 +1669,7 @@ function anys(): undefined {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 					}> = counter;
-					const identity = "79f19461b401588885a89e43144b08f1";
+					const identity = "[identity]";
 					let patternValue: Option<Ref<number>> = Dyn.downcastMut<number>(object_, identity);
 					if (true && patternValue !== null && (number_ = patternValue, true)) {
 						number_.v = U32.add(number_.v, 1, panicSite6);
@@ -1700,7 +1700,7 @@ function anys(): undefined {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 					}> = counter;
-					const identity2 = "bfabbf69c127423b5f0a6b59740603b4";
+					const identity2 = "[identity]";
 					let patternValue2: Result<RustString, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -1777,7 +1777,7 @@ function anys(): undefined {
 					if (!matched) {
 						panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-					const vt6 = { typeId: "bfabbf69c127423b5f0a6b59740603b4" };
+					const vt6 = { typeId: "[identity]" };
 					const text2: Dyn<{
 						readonly typeId: string;
 					} & {
@@ -1801,7 +1801,7 @@ function anys(): undefined {
 							copy: false,
 							freeze: true,
 							name: "alloc::string::String",
-							identity: "bfabbf69c127423b5f0a6b59740603b4",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1825,7 +1825,7 @@ function anys(): undefined {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 							}> = text2;
-							const identity3 = "bfabbf69c127423b5f0a6b59740603b4";
+							const identity3 = "[identity]";
 							let patternValue3: Result<RustString, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -1855,9 +1855,9 @@ function anys(): undefined {
 							}
 							let v6!: Arguments;
 							const args11: [boolean, boolean, boolean] = [
-								same<number, number>({ typeId: "79f19461b401588885a89e43144b08f1" }, { typeId: "79f19461b401588885a89e43144b08f1" }),
-								same<number, number>({ typeId: "79f19461b401588885a89e43144b08f1" }, { typeId: "a77070c6165673104bf2e9da707ee6e0" }),
-								ownIdentity<Health>({ 0: 3 } satisfies Health, { typeId: "d1e744bd740bab1c52f393a1dc9afa28" })
+								same<number, number>({ typeId: "[identity]" }, { typeId: "[identity]" }),
+								same<number, number>({ typeId: "[identity]" }, { typeId: "[identity]" }),
+								ownIdentity<Health>({ 0: 3 } satisfies Health, { typeId: "[identity]" })
 							] satisfies [boolean, boolean, boolean];
 							const args12: Argument[] = [
 								Fmt.arg(args11[0], Bool.Display.fmt),
@@ -1906,7 +1906,7 @@ function anys(): undefined {
 							]);
 							print(v6);
 							const s8: unknown = Vec.new() satisfies unknown;
-							const vt7 = impl3({ typeId: "d1e744bd740bab1c52f393a1dc9afa28" });
+							const vt7 = impl3({ typeId: "[identity]" });
 							const components: Dyn<{
 								"name"(arg0: unknown): RustString;
 								"asAny"(arg0: unknown): Dyn<{
@@ -1947,13 +1947,13 @@ function anys(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::any_objects::Health",
-									identity: "d1e744bd740bab1c52f393a1dc9afa28",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
 									...vt7,
 									Component: vt7,
-									Any: { typeId: "d1e744bd740bab1c52f393a1dc9afa28" }
+									Any: { typeId: "[identity]" }
 								}
 							}] satisfies Dyn<{
 								"name"(arg0: unknown): RustString;
@@ -1999,7 +1999,7 @@ function anys(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::boxed::Box<dyn testground::any_objects::Component>",
-								identity: "7926fb90340e556a6da9ef39c27fc2e5",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							{
@@ -2083,7 +2083,7 @@ function anys(): undefined {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
 										}> = dyn.vtable.asAny(dyn.data);
-										const identity4 = "d1e744bd740bab1c52f393a1dc9afa28";
+										const identity4 = "[identity]";
 										let patternValue4: Option<Health> = Dyn.holds<Health>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null;
 										if (true && patternValue4 !== null && (health = patternValue4, true)) {
 											let v7!: Arguments;
@@ -2150,7 +2150,7 @@ function anys(): undefined {
 											print(v7);
 										}
 									}
-									const vt9 = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
+									const vt9 = { typeId: "[identity]" };
 									const sendable: Dyn<{
 										readonly typeId: string;
 									} & {
@@ -2168,13 +2168,13 @@ function anys(): undefined {
 											copy: true,
 											freeze: true,
 											name: "u8",
-											identity: "cfb1622e7734f8af272d8d182905dc25",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
 											...vt9,
 											Any: vt9,
-											[Dyn.COPY_KEY]: "1743228593190514389:9375"
+											[Dyn.COPY_KEY]: "[crate]:9375"
 										}
 									};
 									{
@@ -2191,7 +2191,7 @@ function anys(): undefined {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
 											}> = sendable;
-											const identity5 = "cfb1622e7734f8af272d8d182905dc25";
+											const identity5 = "[identity]";
 											const s9: Option<number> = Dyn.holds<number>(object_5.data, object_5.vtable, identity5) ? some(object_5.data) : null;
 											const object_6: Dyn<{
 												readonly typeId: string;
@@ -2203,7 +2203,7 @@ function anys(): undefined {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
 											}> = sendable;
-											const identity6 = "20eff0baf1c4a6b94cfebd6565ec4c14";
+											const identity6 = "[identity]";
 											const args15: [Option<number>, Option<number>] = [s9, Dyn.holds<number>(object_6.data, object_6.vtable, identity6) ? some(object_6.data) : null] satisfies [Option<number>, Option<number>];
 											const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args15[1], Option.Debug(U16.Debug).fmt)] satisfies Argument[];
 											v8 = Fmt.compose([
@@ -2345,7 +2345,7 @@ export function impl3(supertrait0: {
 	};
 	return record;
 }
-Island.registerObject("1743228593190514389:8630", Island.of<Loud>({
+Island.registerObject("[crate]:8630", Island.of<Loud>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value[0]);
 	},
@@ -2355,7 +2355,7 @@ Island.registerObject("1743228593190514389:8630", Island.of<Loud>({
 }), () => {
 	return {
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "1743228593190514389:8630"
+		[Dyn.COPY_KEY]: "[crate]:8630"
 	};
 }, {
 	size: 16,
@@ -2369,10 +2369,10 @@ Island.registerObject("1743228593190514389:8630", Island.of<Loud>({
 	copy: false,
 	freeze: true,
 	name: "testground::kit::Loud",
-	identity: "73a8d1d3932ea33c67876ac8048cb031",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:8632", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:8632", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 }>>(), () => {
@@ -2383,7 +2383,7 @@ Island.registerObject("1743228593190514389:8632", Island.dynObject<Dyn<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "1743228593190514389:8632"
+		[Dyn.COPY_KEY]: "[crate]:8632"
 	};
 }, {
 	size: 0,
@@ -2391,21 +2391,21 @@ Island.registerObject("1743228593190514389:8632", Island.dynObject<Dyn<{
 	copy: false,
 	freeze: false,
 	name: "dyn core::marker::Send + core::marker::Sync",
-	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:8635", Island.u32, () => {
-	return { [Dyn.COPY_KEY]: "1743228593190514389:8635" };
+Island.registerObject("[crate]:8635", Island.u32, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:8635" };
 }, {
 	size: 4,
 	align: 4,
 	copy: true,
 	freeze: true,
 	name: "u32",
-	identity: "79f19461b401588885a89e43144b08f1",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:8638", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:8638", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 }>>(), () => {
@@ -2416,7 +2416,7 @@ Island.registerObject("1743228593190514389:8638", Island.dynObject<Dyn<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "1743228593190514389:8638"
+		[Dyn.COPY_KEY]: "[crate]:8638"
 	};
 }, {
 	size: 0,
@@ -2424,10 +2424,10 @@ Island.registerObject("1743228593190514389:8638", Island.dynObject<Dyn<{
 	copy: false,
 	freeze: false,
 	name: "dyn core::marker::Send + core::marker::Sync",
-	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:8640", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:8640", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 }>>(), () => {
@@ -2438,7 +2438,7 @@ Island.registerObject("1743228593190514389:8640", Island.dynObject<Dyn<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "1743228593190514389:8640"
+		[Dyn.COPY_KEY]: "[crate]:8640"
 	};
 }, {
 	size: 0,
@@ -2446,10 +2446,10 @@ Island.registerObject("1743228593190514389:8640", Island.dynObject<Dyn<{
 	copy: false,
 	freeze: false,
 	name: "dyn core::marker::Send + core::marker::Sync",
-	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:9048", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:9048", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 }>>(), () => {
@@ -2460,7 +2460,7 @@ Island.registerObject("1743228593190514389:9048", Island.dynObject<Dyn<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "1743228593190514389:9048"
+		[Dyn.COPY_KEY]: "[crate]:9048"
 	};
 }, {
 	size: 0,
@@ -2468,10 +2468,10 @@ Island.registerObject("1743228593190514389:9048", Island.dynObject<Dyn<{
 	copy: false,
 	freeze: false,
 	name: "dyn core::marker::Send + core::marker::Sync",
-	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:9051", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:9051", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 }>>(), () => {
@@ -2482,7 +2482,7 @@ Island.registerObject("1743228593190514389:9051", Island.dynObject<Dyn<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "1743228593190514389:9051"
+		[Dyn.COPY_KEY]: "[crate]:9051"
 	};
 }, {
 	size: 0,
@@ -2490,11 +2490,11 @@ Island.registerObject("1743228593190514389:9051", Island.dynObject<Dyn<{
 	copy: false,
 	freeze: false,
 	name: "dyn core::marker::Send + core::marker::Sync",
-	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:9085", Island.rustString, () => {
-	return { [Dyn.COPY_KEY]: "1743228593190514389:9085" };
+Island.registerObject("[crate]:9085", Island.rustString, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:9085" };
 }, {
 	size: 24,
 	align: 8,
@@ -2507,15 +2507,15 @@ Island.registerObject("1743228593190514389:9085", Island.rustString, () => {
 	copy: false,
 	freeze: true,
 	name: "alloc::string::String",
-	identity: "bfabbf69c127423b5f0a6b59740603b4",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("1743228593190514389:9375", Island.u8, () => {
-	const vt8 = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
+Island.registerObject("[crate]:9375", Island.u8, () => {
+	const vt8 = { typeId: "[identity]" };
 	return {
 		...vt8,
 		Any: vt8,
-		[Dyn.COPY_KEY]: "1743228593190514389:9375"
+		[Dyn.COPY_KEY]: "[crate]:9375"
 	};
 }, {
 	size: 1,
@@ -2523,6 +2523,6 @@ Island.registerObject("1743228593190514389:9375", Island.u8, () => {
 	copy: true,
 	freeze: true,
 	name: "u8",
-	identity: "cfb1622e7734f8af272d8d182905dc25",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });

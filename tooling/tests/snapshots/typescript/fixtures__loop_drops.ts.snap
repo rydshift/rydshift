@@ -45,7 +45,7 @@ function noisy(base: number, count: number): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::loop_drops::Noisy",
-		identity: "2193fcfdbd66410a3ee256ce73dcfecd",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -142,7 +142,7 @@ function keepOdd(values: Noisy[]): Noisy[] {
 				copy: false,
 				freeze: true,
 				name: "fixtures::loop_drops::Noisy",
-				identity: "2193fcfdbd66410a3ee256ce73dcfecd",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Noisy[];
 			let live2 = true;

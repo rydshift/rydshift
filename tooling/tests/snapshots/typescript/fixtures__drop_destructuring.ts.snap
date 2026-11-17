@@ -229,7 +229,7 @@ function pairs(start: number): [Noisy, Noisy][] {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::drop_destructuring::Noisy, fixtures::drop_destructuring::Noisy)",
-		identity: "de84de8e2d0a6e17fd5cb2b02a990a2c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -862,7 +862,7 @@ function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
 				copy: false,
 				freeze: true,
 				name: "fixtures::drop_destructuring::Noisy",
-				identity: "65824affe27cef8c45ac0d53a7e5ce83",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Noisy[];
 			let live2 = true;
@@ -2765,7 +2765,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_destructuring::Noisy",
-		identity: "65824affe27cef8c45ac0d53a7e5ce83",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	print(Fmt.compose(["until\n"], [], []));
@@ -3498,7 +3498,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::drop_destructuring::Noisy",
-										identity: "65824affe27cef8c45ac0d53a7e5ce83",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live25 = true;

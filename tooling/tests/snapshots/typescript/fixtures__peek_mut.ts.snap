@@ -166,7 +166,7 @@ function heap(ranks: [number, string][] | SliceMut<[number, string]>): BinaryHea
 		copy: false,
 		freeze: true,
 		name: "fixtures::peek_mut::Ranked",
-		identity: "d4c3523ed135ac129bb4fefd3026ad8e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 }
@@ -193,7 +193,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 						copy: false,
 						freeze: true,
 						name: "fixtures::peek_mut::Ranked",
-						identity: "d4c3523ed135ac129bb4fefd3026ad8e",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					let live3 = true;
@@ -496,7 +496,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::peek_mut::Ranked",
-		identity: "d4c3523ed135ac129bb4fefd3026ad8e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let live5 = true;
@@ -559,7 +559,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [number[]];
 					const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -618,7 +618,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [number[]];
 					const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -714,7 +714,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [number[]];
 					const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -823,7 +823,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::peek_mut::Ranked",
-								identity: "d4c3523ed135ac129bb4fefd3026ad8e",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies BinaryHeap<Ranked>;
 							{
@@ -872,7 +872,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let greatest5!: PeekMut<number>;
@@ -1124,4 +1124,4 @@ export const impl4 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) 
 export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked) => {
 	return cmp(arg0, arg1);
 } };
-Island.registerValue("14629720482148429004:4580", PANICKING());
+Island.registerValue("[crate]:4580", PANICKING());

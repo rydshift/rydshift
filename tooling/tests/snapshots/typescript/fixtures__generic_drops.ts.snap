@@ -916,7 +916,7 @@ function callLater<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void)
 			}["call"] => {
 				const value3: T = value2;
 				let owned = true;
-				return Island.closureMade("14629720482148429004:84204:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
+				return Island.closureMade("[crate]:84204:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
 					owned = false;
 					const _held: T = value3;
 					{
@@ -2148,7 +2148,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::generic_drops::Noisy",
-								identity: "fbbb330f36a8818cd08375bddb10683b",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), dropGlue4);
 							print(Fmt.compose(["after consume_all\n"], [], []));
@@ -2189,7 +2189,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::generic_drops::Noisy",
-								identity: "fbbb330f36a8818cd08375bddb10683b",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							{
@@ -2533,7 +2533,7 @@ export function main(): undefined {
 																												copy: false,
 																												freeze: true,
 																												name: "fixtures::generic_drops::Noisy",
-																												identity: "fbbb330f36a8818cd08375bddb10683b",
+																												identity: "[identity]",
 																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																											}, dropGlue4);
 																											let live10 = true;
@@ -2575,7 +2575,7 @@ export function main(): undefined {
 																														copy: false,
 																														freeze: true,
 																														name: "fixtures::generic_drops::Noisy",
-																														identity: "fbbb330f36a8818cd08375bddb10683b",
+																														identity: "[identity]",
 																														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																													}, dropGlue4);
 																													let live11 = true;
@@ -2658,13 +2658,13 @@ export function main(): undefined {
 																																	feed<Quiet>({} satisfies Quiet, impl5);
 																																	accept<Noisy>({} satisfies Quiet, { 0: "y4" } satisfies Noisy, dropGlue4);
 																																	acceptTwice<Quiet, number>({} satisfies Quiet, 1, 2, impl5);
-																																	apply<Noisy>({ 0: "z1" } satisfies Noisy, pointed$14629720482148429004_85246, dropGlue4);
+																																	apply<Noisy>({ 0: "z1" } satisfies Noisy, pointed$[crate]_85246, dropGlue4);
 																																	applyOnce<Noisy, {
 																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
-																																	}["call"]>({ 0: "z2" } satisfies Noisy, pointed$14629720482148429004_85251, dropGlue4);
+																																	}["call"]>({ 0: "z2" } satisfies Noisy, pointed$[crate]_85251, dropGlue4);
 																																	const named: {
 																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
-																																	}["call"] = pointed$14629720482148429004_85253;
+																																	}["call"] = pointed$[crate]_85253;
 																																	named({ 0: "z3" } satisfies Noisy);
 																																	const s10: unknown = Vec.new() satisfies unknown;
 																																	const held7: Noisy = { 0: "z4" } satisfies Noisy;
@@ -2703,10 +2703,10 @@ export function main(): undefined {
 																																		copy: false,
 																																		freeze: true,
 																																		name: "fixtures::generic_drops::Noisy",
-																																		identity: "fbbb330f36a8818cd08375bddb10683b",
+																																		identity: "[identity]",
 																																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																																	}), dropGlue4), pointed$14629720482148429004_85270);
-																																	applyTo<Quiet, Noisy>({} satisfies Quiet, { 0: "z6" } satisfies Noisy, pointed$14629720482148429004_85278, void 0, dropGlue4);
+																																	}), dropGlue4), pointed$[crate]_85270);
+																																	applyTo<Quiet, Noisy>({} satisfies Quiet, { 0: "z6" } satisfies Noisy, pointed$[crate]_85278, void 0, dropGlue4);
 																																	const held8: Noisy = { 0: "z7" } satisfies Noisy;
 																																	let s12!: {
 																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
@@ -2760,7 +2760,7 @@ export function main(): undefined {
 																																	applyOnce<Noisy, {
 																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 																																	}["call"]>(held8, s12, dropGlue4);
-																																	apply<number>(5, pointed$14629720482148429004_85292);
+																																	apply<number>(5, pointed$[crate]_85292);
 																																	makeAndDrop({ 0: "made-1" } satisfies NoisyMaker, impl6);
 																																	makeAndDrop({} satisfies NumberMaker, impl7);
 																																	const kept2: Noisy = makePair<NoisyMaker, Noisy>({ 0: "made-2" } satisfies NoisyMaker, impl6);
@@ -2835,7 +2835,7 @@ export function main(): undefined {
 																																				copy: false,
 																																				freeze: true,
 																																				name: "fixtures::generic_drops::Noisy",
-																																				identity: "fbbb330f36a8818cd08375bddb10683b",
+																																				identity: "[identity]",
 																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																			}), dropGlue4), {
 																																				next: (iterator: ArrayIter<Noisy>) => {
@@ -2981,7 +2981,7 @@ export function main(): undefined {
 																																				copy: false,
 																																				freeze: true,
 																																				name: "fixtures::generic_drops::Noisy",
-																																				identity: "fbbb330f36a8818cd08375bddb10683b",
+																																				identity: "[identity]",
 																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																			}), dropGlue4), {
 																																				next: (iterator: ArrayIter<Noisy>) => {
@@ -3357,7 +3357,7 @@ export const impl10 = {
 	}["call"] => {
 		const value3: T = value2;
 		let owned = true;
-		return Island.closureMade("14629720482148429004:84204:" + Browser.instanceKey(["fbbb330f36a8818cd08375bddb10683b"], []), [value2], Closure.owning((): undefined => {
+		return Island.closureMade("[crate]:84204:" + Browser.instanceKey(["[identity]"], []), [value2], Closure.owning((): undefined => {
 			owned = false;
 			const _held: T = value3;
 			{
@@ -3389,7 +3389,7 @@ export const impl10 = {
 			}
 		}));
 	};
-	return Island.registerClosure("14629720482148429004:84204:" + Browser.instanceKey(["fbbb330f36a8818cd08375bddb10683b"], []), Island.of<[Noisy]>({
+	return Island.registerClosure("[crate]:84204:" + Browser.instanceKey(["[identity]"], []), Island.of<[Noisy]>({
 		encode: (writer, value4) => {
 			Island.of<Noisy>({
 				encode: (writer2, value5) => {
@@ -3423,16 +3423,16 @@ export const impl10 = {
 	copy: false,
 	freeze: true,
 	name: "fixtures::generic_drops::Noisy",
-	identity: "fbbb330f36a8818cd08375bddb10683b",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, dropGlue4);
-Island.registerMaker("14629720482148429004:84204", function<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+Island.registerMaker("[crate]:84204", function<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	const closureOf = (value2: T): {
 		"call"(caller0?: Location, traitCaller?: Location): undefined;
 	}["call"] => {
 		const value3: T = value2;
 		let owned = true;
-		return Island.closureMade("14629720482148429004:84204:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
+		return Island.closureMade("[crate]:84204:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
 			owned = false;
 			const _held: T = value3;
 			{
@@ -3464,41 +3464,41 @@ Island.registerMaker("14629720482148429004:84204", function<T>(value: T, layout0
 			}
 		}));
 	};
-	return ["14629720482148429004:84204:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:84204:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
-const pointed$14629720482148429004_85246: {
+const pointed$[crate]_85246: {
 	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Noisy): undefined => {
 	return consume<Noisy>(argument0, dropGlue4);
 };
-Island.registerValue("14629720482148429004:85246", pointed$14629720482148429004_85246);
-const pointed$14629720482148429004_85251: {
+Island.registerValue("[crate]:85246", pointed$[crate]_85246);
+const pointed$[crate]_85251: {
 	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Noisy): undefined => {
 	return consume<Noisy>(argument0, dropGlue4);
 };
-Island.registerValue("14629720482148429004:85251", pointed$14629720482148429004_85251);
-const pointed$14629720482148429004_85253: {
+Island.registerValue("[crate]:85251", pointed$[crate]_85251);
+const pointed$[crate]_85253: {
 	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Noisy): undefined => {
 	return consume<Noisy>(argument0, dropGlue4);
 };
-Island.registerValue("14629720482148429004:85253", pointed$14629720482148429004_85253);
-const pointed$14629720482148429004_85270: {
+Island.registerValue("[crate]:85253", pointed$[crate]_85253);
+const pointed$[crate]_85270: {
 	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Noisy): undefined => {
 	return consume<Noisy>(argument0, dropGlue4);
 };
-Island.registerValue("14629720482148429004:85270", pointed$14629720482148429004_85270);
-const pointed$14629720482148429004_85278: {
+Island.registerValue("[crate]:85270", pointed$[crate]_85270);
+const pointed$[crate]_85278: {
 	"call"(arg0: Quiet, arg1: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Quiet, argument1: Noisy): undefined => {
 	return impl5.accept(argument0, argument1, dropGlue4);
 };
-Island.registerValue("14629720482148429004:85278", pointed$14629720482148429004_85278);
-const pointed$14629720482148429004_85292: {
+Island.registerValue("[crate]:85278", pointed$[crate]_85278);
+const pointed$[crate]_85292: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: number): undefined => {
 	return consume<number>(argument0);
 };
-Island.registerValue("14629720482148429004:85292", pointed$14629720482148429004_85292);
+Island.registerValue("[crate]:85292", pointed$[crate]_85292);

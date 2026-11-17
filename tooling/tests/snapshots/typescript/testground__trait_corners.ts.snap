@@ -581,7 +581,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const fromDeque: number[] = convert<VecDeque<number>, number[]>(deque, { from: (value: VecDeque<number>) => {
@@ -597,7 +597,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), { from: (value: BinaryHeap<number>) => {
 		return BinaryHeap.intoVec(value);
@@ -608,7 +608,7 @@ function witnesses(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const error: IoError = convert<ErrorKind, IoError>("NotFound", { from: (value: ErrorKind) => {
@@ -855,7 +855,7 @@ function traits(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_corners::Holder<u8>",
-			identity: "becbefcfcc247a2bd7f472ecfcb0dcda",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -964,7 +964,7 @@ function traits(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 8,
@@ -972,7 +972,7 @@ function traits(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
@@ -998,7 +998,7 @@ function traits(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), sorted<number>(Vec.made([
 		3,
@@ -1010,7 +1010,7 @@ function traits(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), U8.Ord, U8.PartialOrd, {
 		...U8.PartialEq,
@@ -1021,7 +1021,7 @@ function traits(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string, number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -1070,7 +1070,7 @@ function traits(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::rcs::rc::Rc<u32>",
-					identity: "f33ab22a8836ba7d6ef138af9e8292f9",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1131,7 +1131,7 @@ function traits(): undefined {
 									copy: true,
 									freeze: true,
 									name: "u32",
-									identity: "79f19461b401588885a89e43144b08f1",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1156,7 +1156,7 @@ function traits(): undefined {
 													copy: true,
 													freeze: true,
 													name: "u32",
-													identity: "79f19461b401588885a89e43144b08f1",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -1397,7 +1397,7 @@ function trackedObjects(): undefined {
 						copy: true,
 						freeze: true,
 						name: "testground::trait_corners::tracked_objects::{{closure}}",
-						identity: "5130a0743dd61c106bc5123f544afb79",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					tmp = t;
@@ -1451,7 +1451,7 @@ function trackedObjects(): undefined {
 						copy: true,
 						freeze: true,
 						name: "testground::trait_corners::tracked_objects::{{closure}}",
-						identity: "9f8ec06e61d5868723515188fc3449bd",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					tmp2 = t2;
@@ -1480,7 +1480,7 @@ function trackedObjects(): undefined {
 				copy: true,
 				freeze: true,
 				name: "testground::trait_corners::tracked_objects::{{closure}}",
-				identity: "5130a0743dd61c106bc5123f544afb79",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			calledThrough<{
@@ -1508,7 +1508,7 @@ function trackedObjects(): undefined {
 				copy: true,
 				freeze: true,
 				name: "testground::trait_corners::tracked_objects::{{closure}}",
-				identity: "ea411953d93da234a82376233982e7c6",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;

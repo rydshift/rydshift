@@ -246,7 +246,7 @@ export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("14629720482148429004:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -381,7 +381,7 @@ export function produceAll<
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("14629720482148429004:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -477,7 +477,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::library_api::Shape",
-		identity: "b9699931aad069b993f75a3b6e7aaca2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Circle",
@@ -582,7 +582,7 @@ export function main(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [number[]];
 			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -662,7 +662,7 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("14629720482148429004:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -681,7 +681,7 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	copy: true,
 	freeze: true,
 	name: "fixtures::library_api::Shape",
-	identity: "b9699931aad069b993f75a3b6e7aaca2",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([
 		{
 			name: "Circle",
@@ -697,11 +697,11 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 		}
 	], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:14629720482148429004:3828", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+Island.registerMaker("values:[crate]:3828", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("14629720482148429004:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
 		};
@@ -709,14 +709,14 @@ Island.registerMaker("values:14629720482148429004:3828", function<T>(items: T[] 
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
 	}["call"]];
 } as never);
-Island.registerMaker("values:14629720482148429004:3839", function<
+Island.registerMaker("values:[crate]:3839", function<
 	T,
 	Associated0
 >(items: T[] | SliceMut<T>, dictionary1: {
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("14629720482148429004:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
 		};

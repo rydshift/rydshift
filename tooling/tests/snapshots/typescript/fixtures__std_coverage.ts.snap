@@ -35,7 +35,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const back: VecDeque<number> = VecDeque.splitOff(deque, IntegerCrossing.narrowHybrid(4));
@@ -45,7 +45,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.append(deque, other);
@@ -290,7 +290,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	const built: RustString[] = v5;
@@ -305,7 +305,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[];
 		return v7;
@@ -376,7 +376,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "e2025010f9d1e3e51635386d12e0b4bf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -396,7 +396,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "e2025010f9d1e3e51635386d12e0b4bf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -445,7 +445,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::result::Result<core::time::Duration, alloc::string::String>",
-		identity: "166f077d55d14631411c956f7c8f6e7c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "Ok",
 			value: 0
@@ -465,7 +465,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::result::Result<core::time::Duration, alloc::string::String>",
-		identity: "166f077d55d14631411c956f7c8f6e7c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "Ok",
 			value: 0
@@ -519,7 +519,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	};
@@ -560,7 +560,7 @@ export function panicCaseSplitPastTheEnd(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.splitOff(deque, IntegerCrossing.narrowHybrid(3));
@@ -579,7 +579,7 @@ export function panicCaseDurationSumOverflow(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "e2025010f9d1e3e51635386d12e0b4bf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0

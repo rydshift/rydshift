@@ -223,7 +223,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([3] satisfies number[], {
 		size: 4,
@@ -231,7 +231,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][], {
 		size: 24,
@@ -245,7 +245,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let copied: number[][] = Vec.made(Vec.toVec(original, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
@@ -260,7 +260,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(Vec.index(copied, 0, panicSite2), 9);
@@ -300,7 +300,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::clone_panics::Point",
-		identity: "2efc0df5b3596b9f076f0ba72dffa8ab",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(moved, 1, panicSite3).x = 7;
@@ -369,7 +369,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::clone_panics::Fragile",
-		identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -598,7 +598,7 @@ export function panicCaseVecClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::clone_panics::Fragile",
-		identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -707,7 +707,7 @@ export function panicCaseToVec(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::clone_panics::Fragile",
-				identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -782,7 +782,7 @@ export function panicCaseFromElem(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::clone_panics::Fragile",
-				identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -826,7 +826,7 @@ export function panicCaseFromElem(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::clone_panics::Fragile",
-						identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -1093,7 +1093,7 @@ export function panicCaseHashMapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::clone_panics::Fragile)",
-		identity: "ec0774ade70d9f94d6b530ffade97215",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, Fragile, RandomState>;
 	{
@@ -1170,7 +1170,7 @@ export function panicCaseBtreeMapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::clone_panics::Fragile)",
-		identity: "4e52aa275aec8b05e08fccba958f9579",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
@@ -1274,7 +1274,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::clone_panics::Fragile",
-		identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
@@ -1324,7 +1324,7 @@ export function panicCaseConcat(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::clone_panics::Fragile",
-		identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let s3!: Fragile[];
@@ -1369,7 +1369,7 @@ export function panicCaseConcat(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::clone_panics::Fragile",
-				identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			live2 = false;
@@ -1406,7 +1406,7 @@ export function panicCaseConcat(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::clone_panics::Fragile",
-				identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -1451,7 +1451,7 @@ export function panicCaseJoin(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::clone_panics::Fragile",
-		identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let s3!: Fragile[];
@@ -1496,7 +1496,7 @@ export function panicCaseJoin(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::clone_panics::Fragile",
-				identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			live2 = false;
@@ -1537,7 +1537,7 @@ export function panicCaseJoin(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::clone_panics::Fragile",
-						identity: "2ce73e5140b9e3c16027b7010d1dec7b",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{

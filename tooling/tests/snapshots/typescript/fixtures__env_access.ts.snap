@@ -100,7 +100,7 @@ function variables(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::string::String)",
-		identity: "f64c986491949d6563ff70454fa59d1e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -141,7 +141,7 @@ function variables(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(std::ffi::os_str::OsString, std::ffi::os_str::OsString)",
-		identity: "b56014916e9f57a3fcef32bbe40d2327",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -332,7 +332,7 @@ function errors(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$14629720482148429004_67826)] satisfies [Option<number[]>];
+	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_67826)] satisfies [Option<number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -362,7 +362,7 @@ function listedPaths(): undefined {
 		copy: false,
 		freeze: true,
 		name: "std::path::PathBuf",
-		identity: "91a5948412bdf2f49090ca242b57321e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -557,7 +557,7 @@ function iterators(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -596,7 +596,7 @@ function iterators(): undefined {
 		copy: false,
 		freeze: true,
 		name: "std::ffi::os_str::OsString",
-		identity: "6c01faf5cef2eae5baa7c0200a9b4a5b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -654,9 +654,9 @@ export function panicCaseSetVarValueWithNul(): undefined {
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("a\0b"));
 	return;
 }
-const pointed$14629720482148429004_67826: {
+const pointed$[crate]_67826: {
 	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[]): number[] => {
 	return argument0_;
 };
-Island.registerValue("14629720482148429004:67826", pointed$14629720482148429004_67826);
+Island.registerValue("[crate]:67826", pointed$[crate]_67826);

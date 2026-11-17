@@ -66,7 +66,7 @@ function throughFnMut<F extends {
 function answered(): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] {
-	return closureOf$14629720482148429004_270617();
+	return closureOf$[crate]_270617();
 }
 type Holder<F> = {
 	held: F;
@@ -172,10 +172,10 @@ export function panicCaseTrackCallerMap(): undefined {
 	const _value: Option<number> = Iter.next(Iter.mapTracked(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"), tracked));
 	return;
 }
-const closureOf$14629720482148429004_270617 = (): {
+const closureOf$[crate]_270617 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] => {
-	return Island.closureMade("14629720482148429004:270617", [], (value: number, caller0: Location, traitCaller: Location): undefined => {
+	return Island.closureMade("[crate]:270617", [], (value: number, caller0: Location, traitCaller: Location): undefined => {
 		let v!: Arguments;
 		const args: [Location, number] = [caller0, value] satisfies [Location, number];
 		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
@@ -208,9 +208,9 @@ const closureOf$14629720482148429004_270617 = (): {
 		return;
 	});
 };
-Island.registerClosure("14629720482148429004:270617", Island.of<[]>({
+Island.registerClosure("[crate]:270617", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$14629720482148429004_270617);
+}), closureOf$[crate]_270617);

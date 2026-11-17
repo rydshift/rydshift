@@ -131,7 +131,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, number | bigint, RandomState>;
 	loop: for (const item of words) {
@@ -165,7 +165,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(sorted, Tuple.PartialOrd<[string, number | bigint]>([RefRecord.sharedPartialOrd(Str.PartialOrd), Usize.PartialOrd]), {
@@ -180,7 +180,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return sorted;
@@ -201,7 +201,7 @@ function hashEntries(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::standard_patterns::Key, alloc::string::String)",
-		identity: "8b33699861d7a8e691e029a89107da62",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, RustString, RandomState>;
 	{
@@ -1068,7 +1068,7 @@ function sortedTail(held: number[]): number {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const slice2: number[] = tail;
@@ -1615,7 +1615,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), firstByte(Vec.made(Vec.new(), {
 		size: 1,
@@ -1623,7 +1623,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[])] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
@@ -1717,7 +1717,7 @@ function derefs(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		derefAlternativeBindings(Vec.made([
@@ -1731,7 +1731,7 @@ function derefs(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		derefAlternativeBindings(Vec.made([
@@ -1744,7 +1744,7 @@ function derefs(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))
 	] satisfies [number, number, number];
@@ -1862,7 +1862,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Stack;
 	let v7!: Arguments;
@@ -1900,7 +1900,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[] } satisfies Stack;
 	let v8!: Arguments;

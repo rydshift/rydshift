@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_dependent.std-locations.ts";
 import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, SortLayout, ArrayIter } from "@rydshift/mirror";
-import { byKey } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import { byKey } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 const panicSite0 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 15, 18);
 const panicSite1 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 42, 49);
 function dropGlue0<T>(value: [T, {
@@ -110,7 +110,7 @@ function callbacks<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>",
-		identity: "6d7d4ca13bd5c9288d8e4c9add70b3a6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}]));
 }
@@ -304,7 +304,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}]));
 	{
@@ -409,7 +409,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(i32, alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>)",
-						identity: "9a3307ad4c198b182dd8abcd65e63049",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), I32.Ord, I32.PartialOrd, {
 						...I32.PartialEq,
@@ -420,7 +420,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -442,7 +442,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "(i32, u8)",
-								identity: "414f4f4784557e8bf436616181daf519",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let v!: Arguments;
@@ -475,7 +475,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u8",
-								identity: "cfb1622e7734f8af272d8d182905dc25",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							called<string>(Vec.map([
@@ -483,7 +483,7 @@ export function main(): undefined {
 								"fig",
 								"pear",
 								"apple"
-							] satisfies string[], pointed$15204295166631945114_1995), Str.Ord, Str.PartialOrd, {
+							] satisfies string[], pointed$[crate]_1995), Str.Ord, Str.PartialOrd, {
 								...Str.PartialEq,
 								isEq: true
 							}, Str.Clone, Str.Debug, {
@@ -498,7 +498,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::string::String",
-								identity: "bfabbf69c127423b5f0a6b59740603b4",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							called<[bigint, string]>([
@@ -526,7 +526,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "(u64, char)",
-								identity: "4ade186365c0b8bd627fa59ee2a48e2d",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							const many: number[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (value: number): number => {
@@ -537,7 +537,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							called<number>(many, U32.Ord, U32.PartialOrd, {
@@ -549,7 +549,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							return;
@@ -598,9 +598,9 @@ export function main(): undefined {
 		}
 	}
 }
-const pointed$15204295166631945114_1995: {
+const pointed$[crate]_1995: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("15204295166631945114:1995", pointed$15204295166631945114_1995);
+Island.registerValue("[crate]:1995", pointed$[crate]_1995);

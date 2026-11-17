@@ -198,7 +198,7 @@ function copies(): undefined {
 	true && (first = patternValue[0], true) && (second = patternValue[1], true);
 	const pointer: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$1743228593190514389_28322;
+	}["call"] = pointed$[crate]_28322;
 	let third!: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"];
@@ -317,7 +317,7 @@ function collections(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -403,7 +403,7 @@ function collections(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Cloned",
-								identity: "e16f0925347eeae0b01b4fd0839da786",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let live6 = true;
@@ -440,7 +440,7 @@ function collections(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Cloned",
-										identity: "e16f0925347eeae0b01b4fd0839da786",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
@@ -459,7 +459,7 @@ function collections(): undefined {
 														copy: false,
 														freeze: true,
 														name: "testground::kit::Cloned",
-														identity: "e16f0925347eeae0b01b4fd0839da786",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 												} catch (thrown4) {
@@ -545,7 +545,7 @@ function collections(): undefined {
 														copy: true,
 														freeze: true,
 														name: "i32",
-														identity: "a77070c6165673104bf2e9da707ee6e0",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}), Vec.made([3] satisfies number[], {
 														size: 4,
@@ -553,7 +553,7 @@ function collections(): undefined {
 														copy: true,
 														freeze: true,
 														name: "i32",
-														identity: "a77070c6165673104bf2e9da707ee6e0",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													})] satisfies number[][], {
 														size: 24,
@@ -567,7 +567,7 @@ function collections(): undefined {
 														copy: false,
 														freeze: true,
 														name: "alloc::vec::Vec<i32>",
-														identity: "b4369f64ac86b6a674d36c01d8640c4c",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													let nestedCopy: number[][] = Vec.made(Vec.toVec(nested, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
@@ -582,7 +582,7 @@ function collections(): undefined {
 														copy: false,
 														freeze: true,
 														name: "alloc::vec::Vec<i32>",
-														identity: "b4369f64ac86b6a674d36c01d8640c4c",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													Vec.push(Vec.index(nestedCopy, 0, panicSite3), 9);
@@ -593,7 +593,7 @@ function collections(): undefined {
 														copy: false,
 														freeze: true,
 														name: "testground::clones::Point",
-														identity: "66feffb1c2e3dd43c79655d338cbd418",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													Vec.index(moved, 1, panicSite4).x = 7;
@@ -891,7 +891,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(copied, 4);
@@ -902,7 +902,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1016,7 +1016,7 @@ function conversions(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1029,7 +1029,7 @@ function conversions(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -1041,7 +1041,7 @@ function conversions(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Cloned",
-						identity: "e16f0925347eeae0b01b4fd0839da786",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -1106,7 +1106,7 @@ function conversions(): undefined {
 								copy: true,
 								freeze: true,
 								name: "i32",
-								identity: "a77070c6165673104bf2e9da707ee6e0",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							Vec.push(fromMut, 7);
@@ -1116,7 +1116,7 @@ function conversions(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u8",
-								identity: "cfb1622e7734f8af272d8d182905dc25",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let v3!: Arguments;
@@ -1207,7 +1207,7 @@ function conversions(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Cloned",
-												identity: "e16f0925347eeae0b01b4fd0839da786",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											{
@@ -1221,7 +1221,7 @@ function conversions(): undefined {
 															copy: true,
 															freeze: true,
 															name: "i32",
-															identity: "a77070c6165673104bf2e9da707ee6e0",
+															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 														})
 													};
@@ -1232,7 +1232,7 @@ function conversions(): undefined {
 														copy: true,
 														freeze: true,
 														name: "i32",
-														identity: "a77070c6165673104bf2e9da707ee6e0",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													let v4!: Cloned[];
@@ -1275,7 +1275,7 @@ function conversions(): undefined {
 																	copy: true,
 																	freeze: true,
 																	name: "i32",
-																	identity: "a77070c6165673104bf2e9da707ee6e0",
+																	identity: "[identity]",
 																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																})
 															};
@@ -1607,7 +1607,7 @@ function conversions(): undefined {
 																												copy: true,
 																												freeze: true,
 																												name: "i32",
-																												identity: "a77070c6165673104bf2e9da707ee6e0",
+																												identity: "[identity]",
 																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																											}));
 																											{
@@ -1837,7 +1837,7 @@ function conversions(): undefined {
 																																								copy: true,
 																																								freeze: true,
 																																								name: "i32",
-																																								identity: "a77070c6165673104bf2e9da707ee6e0",
+																																								identity: "[identity]",
 																																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																							}));
 																																							let lent!: number[];
@@ -2213,7 +2213,7 @@ export function panicCaseVecClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2331,7 +2331,7 @@ export function panicCaseGenericVecClone(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			tmp = t;
@@ -2401,7 +2401,7 @@ export function panicCaseRepeat(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2443,7 +2443,7 @@ export function panicCaseStepByZero(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue0);
 	let s!: number;
@@ -2574,7 +2574,7 @@ export function panicCaseToVec(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -2642,7 +2642,7 @@ export function panicCaseFromElem(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -2680,7 +2680,7 @@ export function panicCaseFromElem(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Cloned",
-						identity: "e16f0925347eeae0b01b4fd0839da786",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -2836,7 +2836,7 @@ export function panicCaseHashMapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, testground::kit::Cloned)",
-		identity: "5d30773a5b1e649b18217780bd675131",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue0 });
 	{
@@ -2885,7 +2885,7 @@ export function panicCaseBtreeMapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u32, testground::kit::Cloned)",
-		identity: "382c80572b328799838271a2c77e1430",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
@@ -2983,7 +2983,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
@@ -3027,7 +3027,7 @@ export function panicCaseConcat(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let s3!: Cloned[];
@@ -3066,7 +3066,7 @@ export function panicCaseConcat(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			live2 = false;
@@ -3097,7 +3097,7 @@ export function panicCaseConcat(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -3136,7 +3136,7 @@ export function panicCaseJoin(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let s3!: Cloned[];
@@ -3175,7 +3175,7 @@ export function panicCaseJoin(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Cloned",
-				identity: "e16f0925347eeae0b01b4fd0839da786",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			live2 = false;
@@ -3210,7 +3210,7 @@ export function panicCaseJoin(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Cloned",
-						identity: "e16f0925347eeae0b01b4fd0839da786",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -3323,7 +3323,7 @@ export function panicCaseVectorFromArray(): undefined {
 				copy: false,
 				freeze: false,
 				name: "core::cell::RefCell<i32>",
-				identity: "b9a21c5e1c7c0cf99c8a00e6264520da",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
@@ -3346,9 +3346,9 @@ export const impl0 = { clone: (arg0: Point, _at?: Location) => {
 export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
-const pointed$1743228593190514389_28322: {
+const pointed$[crate]_28322: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value2: number): number => {
 	return U32.Mul.mul(value2, 3, panicSite2);
 };
-Island.registerValue("1743228593190514389:28322", pointed$1743228593190514389_28322);
+Island.registerValue("[crate]:28322", pointed$[crate]_28322);

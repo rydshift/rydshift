@@ -865,7 +865,7 @@ function stores(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(testground::drop_bounds::Key, testground::kit::Loud)",
-								identity: "353396d06828a1ec5ba39c6a581032f6",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE, {
 								key: dropGlue4,
@@ -1434,13 +1434,13 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$1743228593190514389_46351), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_46351), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "testground::drop_bounds::Guard<u32>",
-		identity: "ad1f0658658da7e33563b0df6f284a0e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live = true;
@@ -1470,7 +1470,7 @@ function bounded(): undefined {
 							copy: true,
 							freeze: true,
 							name: "i32",
-							identity: "a77070c6165673104bf2e9da707ee6e0",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}),
 						[Destructor.RECORDS]: [Vec.Debug(I32.Debug)]
@@ -2199,8 +2199,8 @@ export function impl6(supertrait0: {
 export const impl8 = { describe: (arg0: number) => {
 	return describe(arg0);
 } };
-Island.registerValue("1743228593190514389:1000", LOCAL());
-const pointed$1743228593190514389_46351: {
+Island.registerValue("[crate]:1000", LOCAL());
+const pointed$[crate]_46351: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2208,4 +2208,4 @@ const pointed$1743228593190514389_46351: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("1743228593190514389:46351", pointed$1743228593190514389_46351);
+Island.registerValue("[crate]:46351", pointed$[crate]_46351);

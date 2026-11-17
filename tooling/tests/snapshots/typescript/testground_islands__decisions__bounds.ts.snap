@@ -41,7 +41,7 @@ function picked(index: number | bigint): [number, number, number, number | bigin
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([
 		3,
@@ -53,7 +53,7 @@ function picked(index: number | bigint): [number, number, number, number | bigin
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][];
 	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2);

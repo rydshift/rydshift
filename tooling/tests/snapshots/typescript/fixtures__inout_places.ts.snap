@@ -321,7 +321,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		boxed: 5
@@ -861,7 +861,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::inout_places::Number",
-			identity: "7121309b26c1a2c53fd75467aa9f9fa9",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -991,7 +991,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let runtimeText: RustString = RustString.from("runtime");
@@ -1004,7 +1004,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
 	changeRuntimeObjects(runtimeValues, ref(() => {
@@ -1122,7 +1122,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::inout_places::Doubling",
-			identity: "ae7d9d02f61d67e76bfa17ade61aa8d6",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1256,5 +1256,5 @@ export const impl2 = {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };
-Island.registerValue("14629720482148429004:3096", plusOne);
-Island.registerValue("14629720482148429004:3097", plusTwo);
+Island.registerValue("[crate]:3096", plusOne);
+Island.registerValue("[crate]:3097", plusTwo);

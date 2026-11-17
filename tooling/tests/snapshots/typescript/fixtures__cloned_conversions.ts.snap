@@ -63,7 +63,7 @@ function vectors(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(copied, 4);
@@ -126,7 +126,7 @@ function vectors(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -164,7 +164,7 @@ function vectors(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::cloned_conversions::Noisy",
-		identity: "add323fe1effa961917fee1c30049c72",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const slice: Noisy[] | SliceMut<Noisy> = source;
@@ -174,7 +174,7 @@ function vectors(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::cloned_conversions::Noisy",
-		identity: "add323fe1effa961917fee1c30049c72",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -235,7 +235,7 @@ function vectors(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::cloned_conversions::Noisy",
-		identity: "add323fe1effa961917fee1c30049c72",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -260,7 +260,7 @@ function vectors(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(fromMut, 7);
@@ -299,7 +299,7 @@ function vectors(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -345,7 +345,7 @@ function cows(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::cloned_conversions::Noisy",
-		identity: "add323fe1effa961917fee1c30049c72",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const variant2: Cow<number[] | SliceMut<number>, number[]> = {
@@ -356,7 +356,7 @@ function cows(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	};
@@ -367,7 +367,7 @@ function cows(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -412,7 +412,7 @@ function cows(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	};
@@ -799,7 +799,7 @@ function sharedSlices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	{
@@ -811,7 +811,7 @@ function sharedSlices(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::cloned_conversions::Noisy",
-				identity: "add323fe1effa961917fee1c30049c72",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const borrowed: Rc<Noisy[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite4), impl1, void 0, Location.std().collections.clonedIteratorElement));
@@ -1116,7 +1116,7 @@ function options(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let lent!: number[];
@@ -1241,7 +1241,7 @@ export function panicCaseVectorClone(): undefined {
 				copy: false,
 				freeze: false,
 				name: "core::cell::RefCell<i32>",
-				identity: "b9a21c5e1c7c0cf99c8a00e6264520da",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;

@@ -229,7 +229,7 @@ function values(): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -546,7 +546,7 @@ export function main(): undefined {
 			productIdentity: I32.productIdentity,
 			mul: I32.wrappingMul
 		}),
-		Iter.sum(Iter.map(RangeInclusive.new<number>(1, 200, U8), pointed$15283553828997879344_526), {
+		Iter.sum(Iter.map(RangeInclusive.new<number>(1, 200, U8), pointed$[crate]_526), {
 			sumIdentity: U32.sumIdentity,
 			add: U32.wrappingAdd
 		}),
@@ -719,9 +719,9 @@ export function panicCaseMinimumOverNegativeOneStillPanics(): undefined {
 	print(v);
 	return;
 }
-const pointed$15283553828997879344_526: {
+const pointed$[crate]_526: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("15283553828997879344:526", pointed$15283553828997879344_526);
+Island.registerValue("[crate]:526", pointed$[crate]_526);

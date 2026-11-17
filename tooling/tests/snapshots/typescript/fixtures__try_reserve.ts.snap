@@ -97,7 +97,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	report("vec small", Vec.tryReserve(values, 10, {
@@ -106,7 +106,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v!: Arguments;
@@ -130,7 +130,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	report("vec huge", Vec.tryReserve(values, 18446744073709551615n, {
@@ -139,7 +139,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	report("vec overflow bytes", Vec.tryReserve(values, Usize.div(18446744073709551615n, 2, panicSite0), {
@@ -148,7 +148,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let text: RustString = RustString.from("ab");
@@ -173,7 +173,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies VecDeque<number>;
 	report("deque", VecDeque.tryReserve(deque, 4, {
@@ -182,7 +182,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	report("deque huge", VecDeque.tryReserve(deque, 18446744073709551615n, {
@@ -191,7 +191,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let map: HashMap<number, number, RandomState> = HashMap.new(U8.Hash, {
@@ -203,7 +203,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, u8)",
-		identity: "7d311253455a5117c9570c9455e07dcc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
 	report("map", HashMap.tryReserve(map, 4));
@@ -217,7 +217,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<number, RandomState>;
 	report("set huge", HashSet.tryReserve(set, 18446744073709551615n));
@@ -227,7 +227,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies BinaryHeap<number>;
 	report("heap", BinaryHeap.tryReserve(heap, 3, {
@@ -236,7 +236,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	report("heap exact huge", BinaryHeap.tryReserveExact(heap, 18446744073709551615n, {
@@ -245,7 +245,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const zero: undefined[] = Vec.made(Vec.new(), {
@@ -254,7 +254,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies undefined[];
 	let zero2: undefined[] = zero;
@@ -264,7 +264,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const error: TryReserveError = Result.unwrapErr(Vec.tryReserve(Vec.made(Vec.new(), {
@@ -273,7 +273,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies bigint[], 18446744073709551615n, {
 		size: 8,
@@ -281,7 +281,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Unit.Debug, panicSite2);
 	const cloned: TryReserveError = TryReserveError.Clone.clone(error);
@@ -315,7 +315,7 @@ export function panicCaseMapReserveOverflow(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u64, u64)",
-		identity: "306d468460d1fadd7f686dc9df234713",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<bigint, bigint, RandomState>;
 	HashMap.reserve(map, Usize.div(18446744073709551615n, 4, panicSite3));
@@ -341,7 +341,7 @@ export function panicCaseMapWithCapacityOverflow(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u64, u64)",
-		identity: "306d468460d1fadd7f686dc9df234713",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v!: Arguments;

@@ -249,7 +249,7 @@ function grown<
 								copy: true,
 								freeze: true,
 								name: "u8",
-								identity: "cfb1622e7734f8af272d8d182905dc25",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
 								repr: {},
@@ -271,7 +271,7 @@ function grown<
 										copy: true,
 										freeze: true,
 										name: "(usize, usize, usize)",
-										identity: "2468475b65b2c2091e70a201f8072ef0",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}) satisfies [number | bigint, number | bigint, number | bigint][];
 									loop: for (const item of keys) {
@@ -554,7 +554,7 @@ export function default_<K>(dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}]), HashMap.WIDE).default() satisfies HashMap<K, undefined, RandomState> } satisfies Index<K>;
 }
@@ -585,7 +585,7 @@ function indexed<K>(keys: K[] | SliceMut<K>, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown) {
@@ -802,7 +802,7 @@ export function tallied<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]), HashMap.WIDE) satisfies HashMap<Associated0, number | bigint, RandomState>;
 			let live2 = true;
@@ -1046,7 +1046,7 @@ export function talliedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: MapIter<[number, Associated0], [number | bigint, Associated0]>): void => {
 				Iter.drop(value);
@@ -1065,7 +1065,7 @@ export function talliedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: MapIter<[number, Associated0], [number | bigint, Associated0]>): void => {
 				Iter.drop(value);
@@ -1098,7 +1098,7 @@ export function talliedPositions<
 						copy: true,
 						freeze: true,
 						name: "usize",
-						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, layout0]), {
 						size: 8,
@@ -1106,7 +1106,7 @@ export function talliedPositions<
 						copy: true,
 						freeze: true,
 						name: "usize",
-						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}]));
 					let live3 = true;
@@ -1119,7 +1119,7 @@ export function talliedPositions<
 								copy: true,
 								freeze: true,
 								name: "usize",
-								identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, layout0]), {
 								size: 8,
@@ -1127,7 +1127,7 @@ export function talliedPositions<
 								copy: true,
 								freeze: true,
 								name: "usize",
-								identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}]));
 							live3 = false;
@@ -1393,7 +1393,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const pairs: number[] = Iter.collectVec(Range.new<number>(0, 20), void 0, {
@@ -1402,7 +1402,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const wide: bigint[] = Iter.collectVec(Range.new<bigint>(0n, 20n), void 0, {
@@ -1411,7 +1411,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<number, undefined>(bytes, void 0, U8.Hash, {
@@ -1423,7 +1423,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -1431,7 +1431,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<number, number>(bytes, 7, U8.Hash, {
@@ -1443,7 +1443,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 1,
@@ -1451,7 +1451,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<number, undefined>(pairs, void 0, U16.Hash, {
@@ -1463,7 +1463,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -1471,7 +1471,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s: number[] | SliceMut<number> = pairs;
@@ -1487,7 +1487,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 2,
@@ -1495,7 +1495,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u8; 2]",
-		identity: "3c1d7f9cf4f754f7d1856e02dc7dfee0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<bigint, undefined>(wide, void 0, U64.Hash, {
@@ -1507,7 +1507,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -1515,7 +1515,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<bigint, RustString>(wide, RustString.from("value"), U64.Hash, {
@@ -1527,7 +1527,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 24,
@@ -1541,7 +1541,7 @@ function tables(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1555,7 +1555,7 @@ function tables(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		indexed<number>(pairs, U16.Hash, {
@@ -1567,7 +1567,7 @@ function tables(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u16",
-			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		indexed<bigint>(wide, U64.Hash, {
@@ -1579,7 +1579,7 @@ function tables(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u64",
-			identity: "9110c405939d5d41da31bd531a9a1255",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [(number | bigint)[], (number | bigint)[], (number | bigint)[]];
@@ -1638,7 +1638,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	talliedOne<number>(7, U8.Hash, {
@@ -1650,7 +1650,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	talliedOne<number>(7, U16.Hash, {
@@ -1662,7 +1662,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const repeat2: number = 7;
@@ -1680,7 +1680,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u8; 3]",
-		identity: "377f00859cdfb335d8e1966bc636b945",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	talliedOne<bigint>(7n, U64.Hash, {
@@ -1692,7 +1692,7 @@ function tables(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
@@ -1830,7 +1830,7 @@ export function ranked<
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]));
 			Vec.sortUnstable(pairs, Tuple.PartialOrd<[K, number]>([dictionary5, U32.PartialOrd]), Layouts.tuple([layout0, {
@@ -1839,7 +1839,7 @@ export function ranked<
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]));
 			print(Fmt.compose(["\n"], [], []));
@@ -1908,7 +1908,7 @@ export function ranked2<
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]));
 			Vec.sortBy(flipped, (left: [number, K], right: [number, K]): OrderingType => {
@@ -1919,7 +1919,7 @@ export function ranked2<
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]));
 			print(Fmt.compose(["\n"], [], []));
@@ -1946,7 +1946,7 @@ export function ranked2<
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]));
 		} catch (thrown) {
@@ -2003,7 +2003,7 @@ function throughBound<R>(ranking: R, dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -2119,7 +2119,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const plain: Plain = { 0: Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(values3) } satisfies Plain;
@@ -2137,7 +2137,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2188,7 +2188,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(testground::layout_generics::Logged, u8)",
-		identity: "6bdcc79e4b05d0b4d5af4ab974babf42",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[[Logged, number], number][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[[Logged, number], number]>([Tuple.Debug<[Logged, number]>([impl5, U8.Debug]), U32.Debug])).fmt)] satisfies Argument[];
@@ -2219,7 +2219,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2254,7 +2254,7 @@ function ranks(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
-	}["call"] = pointed$1743228593190514389_118399;
+	}["call"] = pointed$[crate]_118399;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2284,7 +2284,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2351,7 +2351,7 @@ function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 		"alloc::vec::Vec<",
 		layout0,
 		">"
-	]), "7727ea092a38f24647379daa73e3bfbe", [layout0]));
+	]), "[identity]", [layout0]));
 }
 function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 	return vectorIdentity<Option<T>>(Layouts.identified(Layouts.enumeration([[], [layout0]], [0n, 1n], {
@@ -2364,7 +2364,7 @@ function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 			layout0,
 			">"
 		]
-	}), "05baa0ec082e2e6d3d46e93a640660b7", [layout0]), (value: Option<T>): void => {
+	}), "[identity]", [layout0]), (value: Option<T>): void => {
 		dropGlue13(value, drop0);
 	});
 }
@@ -2382,7 +2382,7 @@ function pairIdentity<
 			layout1,
 			">"
 		]
-	})]), "62036285a8bbbf60ed4e8f661319adcb", [layout0, layout1]));
+	})]), "[identity]", [layout0, layout1]));
 }
 function holdsBoxed<T>(value: Dyn<{
 	readonly typeId: string;
@@ -2417,7 +2417,7 @@ function holdsBoxed<T>(value: Dyn<{
 		"alloc::boxed::Box<",
 		layout0,
 		">"
-	]), "eb878fd40cd6c757a83d420c356d78a5", [layout0]));
+	]), "[identity]", [layout0]));
 	return Option.isSome(Dyn.holds<T>(object_.data, object_.vtable, identity) ? some(object_.data) : null);
 }
 function identities(): undefined {
@@ -2432,9 +2432,9 @@ function identities(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "d11e34ceea00e717843db3986cc0db7f"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -2444,9 +2444,9 @@ function identities(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "b71770e4e66d299e9fb61fa7f0d906ff"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -2456,9 +2456,9 @@ function identities(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u16",
-			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "c0859a41f00a754f14e6f336abf6536d"),
+		}), "[identity]"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -2468,7 +2468,7 @@ function identities(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, {
 			size: 24,
@@ -2482,9 +2482,9 @@ function identities(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "3ab7f9c441c89b78eb658e953462d674")
+		}), "[identity]")
 	] satisfies [boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
@@ -2558,7 +2558,7 @@ function identities(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), nestedIdentity<bigint>({
 		size: 8,
@@ -2566,7 +2566,7 @@ function identities(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string, string];
 	const args4: Argument[] = [Fmt.arg(args3[0], TypeId.Debug.fmt), Fmt.arg(args3[1], TypeId.Debug.fmt)] satisfies Argument[];
@@ -2596,7 +2596,7 @@ function identities(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const vt = { typeId: "18c7e938243722d84b0bfdf58c47d418" };
+	const vt = { typeId: "[identity]" };
 	const boxed: Dyn<{
 		readonly typeId: string;
 	} & {
@@ -2620,7 +2620,7 @@ function identities(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::boxed::Box<u8>",
-			identity: "18c7e938243722d84b0bfdf58c47d418",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2638,7 +2638,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u8",
-				identity: "cfb1622e7734f8af272d8d182905dc25",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), holdsBoxed<number>(boxed, {
 				size: 2,
@@ -2646,7 +2646,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u16",
-				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [boolean, boolean];
 			const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
@@ -2677,15 +2677,15 @@ function identities(): undefined {
 			}]);
 			print(v3);
 			const identities2: string[] = [
-				"cfb1622e7734f8af272d8d182905dc25",
-				"c7c24df5a0dd2fff9becbbe2b5e5131e",
-				"e866b71937db8ff78d5e938f3bd33ce0",
-				"24c161f26c70c1f1b9f602dc5fe9f65c",
-				"bfabbf69c127423b5f0a6b59740603b4",
-				"d11e34ceea00e717843db3986cc0db7f",
-				"ab1f2ceb3661a36bee9642f488aef921",
-				"26c3b64253c6330b8f3488ea07d84e01",
-				"0e8103475a21d0a976e6b4c677a259f8"
+				"[identity]",
+				"[identity]",
+				"[identity]",
+				"[identity]",
+				"[identity]",
+				"[identity]",
+				"[identity]",
+				"[identity]",
+				"[identity]"
 			] satisfies string[];
 			loop: for (const item of identities2) {
 				const identity: string = item;
@@ -2750,10 +2750,10 @@ function identities(): undefined {
 			const args9: [boolean, boolean] = [{
 				...TypeId.PartialEq,
 				isEq: true
-			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "d8597f3c1538190a74762c99ec550fa0" }), "d8597f3c1538190a74762c99ec550fa0"), {
+			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "[identity]" }), "[identity]"), {
 				...TypeId.PartialEq,
 				isEq: true
-			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "d8597f3c1538190a74762c99ec550fa0" }), "e38f464934a2552140a881dfda65a272")] satisfies [boolean, boolean];
+			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "[identity]" }), "[identity]")] satisfies [boolean, boolean];
 			const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose([
 				"",
@@ -2782,9 +2782,9 @@ function identities(): undefined {
 			}]);
 			print(v5);
 			const own: string[] = [
-				"b871482c680e71cdad7fab0371525f4c",
-				"223df92f39981aa2a770d835a0e13f68",
-				"b62a5d6f0240ef60d34dd141c87b0b56"
+				"[identity]",
+				"[identity]",
+				"[identity]"
 			] satisfies string[];
 			loop2: for (const item2 of own) {
 				const identity2: string = item2;
@@ -2819,7 +2819,7 @@ function identities(): undefined {
 					{
 						...TypeId.PartialEq,
 						isEq: true
-					}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "b871482c680e71cdad7fab0371525f4c" }))
+					}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "[identity]" }))
 				] satisfies [number | bigint, number | bigint, boolean];
 				const args14: Argument[] = [
 					Fmt.arg(args13[0], Usize.Display.fmt),
@@ -2874,7 +2874,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "5004fa36f0606d66ae61623751d47d67",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			Vec.sort(sorted, TypeId.PartialOrd, {
@@ -2883,7 +2883,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "5004fa36f0606d66ae61623751d47d67",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v9!: Arguments;
@@ -2946,7 +2946,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "5004fa36f0606d66ae61623751d47d67",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const seen: HashSet<string, RandomState> = Iter.collectHashSet(Iter.copied(Iter.chain(Vec.iter(identities2), identities2, void 0, "coercible")), TypeId.Hash, {
@@ -2958,7 +2958,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "5004fa36f0606d66ae61623751d47d67",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 			let v11!: Arguments;
@@ -3028,8 +3028,8 @@ function identities(): undefined {
 			}>> = Result.err(Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["plain"], [], []), panicSite17);
 			}, {
-				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "bfabbf69c127423b5f0a6b59740603b4"
+				literal: "[identity]",
+				formatted: "[identity]"
 			}));
 			let live = true;
 			{
@@ -3047,8 +3047,8 @@ function identities(): undefined {
 					}>> = Result.err(Unwind.catchUnwind((): never => {
 						panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite18);
 					}, {
-						literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-						formatted: "bfabbf69c127423b5f0a6b59740603b4"
+						literal: "[identity]",
+						formatted: "[identity]"
 					}));
 					let live2 = true;
 					{
@@ -3144,11 +3144,11 @@ function identities(): undefined {
 													{
 														...TypeId.PartialEq,
 														isEq: true
-													}.eq(identity3, "24c161f26c70c1f1b9f602dc5fe9f65c"),
+													}.eq(identity3, "[identity]"),
 													{
 														...TypeId.PartialEq,
 														isEq: true
-													}.eq(identity3, "bfabbf69c127423b5f0a6b59740603b4"),
+													}.eq(identity3, "[identity]"),
 													identity3
 												] satisfies [boolean, boolean, string];
 												const args22: Argument[] = [
@@ -3290,7 +3290,7 @@ export function gather<
 				{
 					...TypeId.PartialEq,
 					isEq: true
-				}.eq(Layouts.identityOf(layout0), "7e3e497d5caacb771a701f53d37e4926"),
+				}.eq(Layouts.identityOf(layout0), "[identity]"),
 				IntegerCrossing.wideHybrid(Vec.capacity(grown2))
 			] satisfies [number | bigint, boolean, number | bigint];
 			const args2: Argument[] = [
@@ -3382,7 +3382,7 @@ function gatheredThrough<
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dictionary1.gather(gathered, dictionary3, {
 		size: 1,
@@ -3390,7 +3390,7 @@ function gatheredThrough<
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString, RustString];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
@@ -3458,7 +3458,7 @@ function laned<
 		copy: true,
 		freeze: true,
 		name: "[(); 3]",
-		identity: "fdb8a90020b981f4e94d6f9977c5cef1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dictionary1.lanes(laned2, 5, dictionary3, {
 		size: 0,
@@ -3466,7 +3466,7 @@ function laned<
 		copy: true,
 		freeze: true,
 		name: "[(); 5]",
-		identity: "da02a6d6c8bcbf95908eb86e20628227",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
@@ -3506,7 +3506,7 @@ function tabled(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u16, u32, u64)",
-		identity: "a2fcd787d637c9d0c6c8c0fe372f0d26",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -3529,7 +3529,7 @@ function tabled(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl13<number>(), impl13<number>())] satisfies [RustString];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
@@ -3552,7 +3552,7 @@ function tabled(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl14<number>(), impl14<number>())] satisfies [RustString];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
@@ -3575,7 +3575,7 @@ function tabled(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl16(3), impl16(5)), laned({ 0: 2 } satisfies Holder<number>, impl18<number>({
 		size: 1,
@@ -3583,7 +3583,7 @@ function tabled(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl17(3), impl17(5))] satisfies [RustString, RustString];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
@@ -3880,7 +3880,7 @@ export function impl15<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 		}, {
 			readonly Out_drop?: ((value: never) => void) | undefined;
 		}>, required0: SortLayout, drop1?: (value: U) => void): RustString => {
-			return gather(arg0, dictionary2, Layouts.tabled("baed2780acddf63459afb567c379c533", [layout0, required0]), drop0, drop1);
+			return gather(arg0, dictionary2, Layouts.tabled("[identity]", [layout0, required0]), drop0, drop1);
 		},
 		Inner_drop: drop0
 	};
@@ -3912,14 +3912,14 @@ export function impl18<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 		}, {
 			readonly Out_drop?: ((value: never) => void) | undefined;
 		}>, required0: SortLayout) => {
-			return lanes<T, never>(arg0, N, dictionary1, Layouts.tabled("e63b44e00eaae4c338ab840d8492058e", [layout0, required0]), drop0);
+			return lanes<T, never>(arg0, N, dictionary1, Layouts.tabled("[identity]", [layout0, required0]), drop0);
 		},
 		Inner_drop: drop0
 	};
 	return record8;
 }
-Island.registerValue("1743228593190514389:2695", bySix);
-const pointed$1743228593190514389_118399: {
+Island.registerValue("[crate]:2695", bySix);
+const pointed$[crate]_118399: {
 	"call"(arg0: Plain, arg1: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
@@ -3935,8 +3935,8 @@ const pointed$1743228593190514389_118399: {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("1743228593190514389:118399", pointed$1743228593190514389_118399);
+Island.registerValue("[crate]:118399", pointed$[crate]_118399);

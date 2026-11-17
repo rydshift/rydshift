@@ -426,7 +426,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		reversed(Vec.made(Vec.new(), {
@@ -435,7 +435,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[]),
 		filled(10, 7),
@@ -686,7 +686,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		reversedNumbers(Vec.made(Vec.new(), {
@@ -695,7 +695,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies number[])
 	] satisfies [number[], number[], number[]];
@@ -757,7 +757,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		widest(Vec.made(Vec.new(), {
@@ -766,7 +766,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies bigint[]),
 		spread([
@@ -866,7 +866,7 @@ function bytes(): undefined {
 			copy: true,
 			freeze: true,
 			name: "f64",
-			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		lengths([
@@ -932,7 +932,7 @@ function bytes(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u16",
-				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}),
 			Vec.made(Vec.new(), {
@@ -941,7 +941,7 @@ function bytes(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u16",
-				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies number[],
 			Vec.made([3] satisfies number[], {
@@ -950,7 +950,7 @@ function bytes(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u16",
-				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		] satisfies number[][], {
@@ -965,7 +965,7 @@ function bytes(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u16>",
-			identity: "b71770e4e66d299e9fb61fa7f0d906ff",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})),
 		chunked([
@@ -1160,7 +1160,7 @@ function bytes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), "held")] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
@@ -1640,7 +1640,7 @@ function slices(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	scale(numbers, 3);
@@ -1798,7 +1798,7 @@ export function panicCaseWhatASliceHadChangedBeforeAPanicStaysChanged(): undefin
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Holder;
 	{

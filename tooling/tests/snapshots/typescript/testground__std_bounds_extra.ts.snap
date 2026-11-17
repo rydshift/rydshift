@@ -754,7 +754,7 @@ export function source(self: Failure): Option<Dyn<ErrorVtable>> {
 				copy: false,
 				freeze: true,
 				name: "testground::std_bounds_extra::Failure",
-				identity: "853a568584b0ac920fca892c189abf27",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -796,7 +796,7 @@ function chain<E>(error: E, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let current: Option<Dyn<ErrorVtable>> = dictionary1.source(error);
@@ -904,7 +904,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), { deref: (value: number[]) => {
 		return value;
@@ -1002,7 +1002,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Counter;
 	touchDeref(counter, impl2, impl1);
@@ -1041,7 +1041,7 @@ function derefs(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -1233,7 +1233,7 @@ function indexes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	touchIndex(values, 0, { indexMut: (left: number[], right: number | bigint, at?: Location) => {
@@ -1252,7 +1252,7 @@ function indexes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.made([3] satisfies number[], {
 		size: 4,
@@ -1260,7 +1260,7 @@ function indexes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][], {
 		size: 24,
@@ -1274,7 +1274,7 @@ function indexes(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	appended<number[][]>(nested, 1, { indexMut: (left: number[][], right: number | bigint, at?: Location) => {
@@ -1323,7 +1323,7 @@ function indexes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const before: number = VecDeque.index(deque, 1, panicSite19);
@@ -1535,7 +1535,7 @@ function indexes(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u8)",
-		identity: "e076d07b1b8013c389416e6efe2cffa1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const ordered: BTreeMap<RustString, number> = BTreeMap.from([[RustString.from("two"), 2] satisfies [RustString, number]] satisfies [RustString, number][], RustString.Ord, {
@@ -1553,7 +1553,7 @@ function indexes(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u8)",
-		identity: "e076d07b1b8013c389416e6efe2cffa1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -1823,7 +1823,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -1849,7 +1849,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -1875,7 +1875,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, HashMap.WIDE);
 	} })), void 0, {
@@ -1884,7 +1884,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(hashed, U8.PartialOrd, {
@@ -1893,7 +1893,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const queued: VecDeque<number> = built<VecDeque<number>>(Vec.made([9, 8] satisfies number[], {
@@ -1902,7 +1902,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), { fromIter: <
 		Taken,
@@ -1923,7 +1923,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -1939,7 +1939,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1966,7 +1966,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -1982,7 +1982,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -2012,7 +2012,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -2117,7 +2117,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), {
 		intoIter: (value: number[]) => {
@@ -2144,7 +2144,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), {
 		intoIter: (value: ArrayIter<number>) => {
@@ -2175,7 +2175,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl5);
 	let small!: Tally;
@@ -2220,7 +2220,7 @@ function conversions(): undefined {
 			copy: true,
 			freeze: true,
 			name: "(u8, char)",
-			identity: "0e8103475a21d0a976e6b4c677a259f8",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -2368,7 +2368,7 @@ function errors(): undefined {
 	const args: [RustString[], RustString[], Option<RustString>] = [
 		chain<Failure>(chained, impl12, impl11, impl10),
 		chain<Plain>({} satisfies Plain, impl15, impl14, impl13),
-		Option.map(source(chained), pointed$1743228593190514389_195057)
+		Option.map(source(chained), pointed$[crate]_195057)
 	] satisfies [RustString[], RustString[], Option<RustString>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt),
@@ -2426,7 +2426,7 @@ function errors(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_bounds_extra::Failure",
-			identity: "853a568584b0ac920fca892c189abf27",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2445,7 +2445,7 @@ function errors(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_bounds_extra::Plain",
-			identity: "202786aca537ecae56d2a8f555d7b1bd",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2486,7 +2486,7 @@ function errors(): undefined {
 	let v3!: Arguments;
 	const args5: [Option<RustString>] = [Option.map({ source: (value: Failure) => {
 		return impl12.source(value);
-	} }.source(boxedSource), pointed$1743228593190514389_195143)] satisfies [Option<RustString>];
+	} }.source(boxedSource), pointed$[crate]_195143)] satisfies [Option<RustString>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["forwarded ", "\n"], args6, [{
 		arg: 0,
@@ -2509,7 +2509,7 @@ function errors(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_bounds_extra::Failure",
-			identity: "853a568584b0ac920fca892c189abf27",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2527,7 +2527,7 @@ function errors(): undefined {
 				return { source: (value: Dyn<ErrorVtable>) => {
 					return value.vtable.Error.source(value.data);
 				} }.source(Dyn.unwrapRc(value));
-			} }.source(sharedSource), pointed$1743228593190514389_195181)] satisfies [Option<RustString>];
+			} }.source(sharedSource), pointed$[crate]_195181)] satisfies [Option<RustString>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["shared ", "\n"], args8, [{
 				arg: 0,
@@ -2596,7 +2596,7 @@ function errors(): undefined {
 					copy: false,
 					freeze: true,
 					name: "core::num::error::ParseIntError",
-					identity: "11763fab497f8c985c4edb5ba352c3ad",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2679,7 +2679,7 @@ function errors(): undefined {
 						copy: false,
 						freeze: true,
 						name: "core::num::error::ParseIntError",
-						identity: "11763fab497f8c985c4edb5ba352c3ad",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					},
 					vtable: {
@@ -2819,7 +2819,7 @@ function errors(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::std_bounds_extra::Failure",
-					identity: "853a568584b0ac920fca892c189abf27",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2841,7 +2841,7 @@ function errors(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::std_bounds_extra::Plain",
-							identity: "202786aca537ecae56d2a8f555d7b1bd",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -3157,27 +3157,27 @@ export const impl14 = { fmt: (arg0: Plain, arg1: Formatter) => {
 export const impl15 = { source: (value: Plain) => {
 	return null;
 } };
-const pointed$1743228593190514389_195057: {
+const pointed$[crate]_195057: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("1743228593190514389:195057", pointed$1743228593190514389_195057);
-const pointed$1743228593190514389_195143: {
+Island.registerValue("[crate]:195057", pointed$[crate]_195057);
+const pointed$[crate]_195143: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("1743228593190514389:195143", pointed$1743228593190514389_195143);
-const pointed$1743228593190514389_195181: {
+Island.registerValue("[crate]:195143", pointed$[crate]_195143);
+const pointed$[crate]_195181: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_3, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("1743228593190514389:195181", pointed$1743228593190514389_195181);
+Island.registerValue("[crate]:195181", pointed$[crate]_195181);

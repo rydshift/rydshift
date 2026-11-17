@@ -1311,7 +1311,7 @@ function options(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))
 	] satisfies [string, number[] | SliceMut<number>, RustString[]];
@@ -1807,7 +1807,7 @@ function options(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), 9), lengthOr<number>(null, 9)] satisfies [number | bigint, number | bigint];
 	const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1845,7 +1845,7 @@ function options(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)),
 		clonedOut<Option<number>>(some(null), Option.Clone(I32.Clone)),
@@ -2085,7 +2085,7 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("1743228593190514389:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: number): number => {
 							return U32.cast(argument0_, "u8");
 						};
@@ -2495,7 +2495,7 @@ function items(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), Vec.Debug(I32.Debug), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)),
 		total<ArrayIter<number>>(Vec.intoIter<number>(Vec.made([
@@ -2508,7 +2508,7 @@ function items(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), void 0, "positional"), {
 			next: (iterator: ArrayIter<number>) => {
@@ -2535,7 +2535,7 @@ function items(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::into_iter::IntoIter<u8>",
-			identity: "a0b6ccfbbc93ad662d3c7580ff295975",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [RustString, RustString, RustString, number];
@@ -2686,7 +2686,7 @@ function items(): undefined {
 			copy: true,
 			freeze: true,
 			name: "f64",
-			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2703,7 +2703,7 @@ function items(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::generic_values::Crab",
-			identity: "693e7dd0ac6ac1ea4d2d7cf9e8e5a4a9",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2778,7 +2778,7 @@ function items(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const second: number[] = EMPTY<number>({
@@ -2787,7 +2787,7 @@ function items(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(first, 1);
@@ -3142,7 +3142,7 @@ function items(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::generic_values::Large",
-				identity: "b5a1923444faaf181442e562edf1cf8c",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3365,7 +3365,7 @@ export function impl15(F: number, supertrait0: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -3397,10 +3397,10 @@ export function impl15(F: number, supertrait0: {
 	copy: false,
 	freeze: true,
 	name: "alloc::vec::into_iter::IntoIter<u8>",
-	identity: "a0b6ccfbbc93ad662d3c7580ff295975",
+	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:1743228593190514389:1668", function<Parameter0>(bytes: Parameter0, dictionary2: {
+Island.registerMaker("values:[crate]:1668", function<Parameter0>(bytes: Parameter0, dictionary2: {
 	readonly next: (iterator: Parameter0) => Option<number>;
 	readonly sizeHint?: ((iterator: Parameter0) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: Parameter0) => number | bigint) | undefined;
@@ -3422,7 +3422,7 @@ Island.registerMaker("values:1743228593190514389:1668", function<Parameter0>(byt
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
-	return [(Island.instanceValue("1743228593190514389:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};

@@ -39,13 +39,13 @@ function main(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const values: Guard[] = Iter.collectVec(Iter.map(Range.new<number>(2, 5), pointed$15897773017992385265_37), dropGlue0, {
+			const values: Guard[] = Iter.collectVec(Iter.map(Range.new<number>(2, 5), pointed$[crate]_37), dropGlue0, {
 				size: 4,
 				align: 4,
 				copy: false,
 				freeze: true,
 				name: "abort_quiet::Guard",
-				identity: "a35216392b67a053521cccccd5555452",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live = true;
@@ -116,10 +116,10 @@ function main(): undefined {
 		}
 	}
 }
-const pointed$15897773017992385265_37: {
+const pointed$[crate]_37: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("15897773017992385265:37", pointed$15897773017992385265_37);
+Island.registerValue("[crate]:37", pointed$[crate]_37);
 Process.run(main);

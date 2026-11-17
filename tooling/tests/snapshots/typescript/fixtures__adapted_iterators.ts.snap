@@ -192,7 +192,7 @@ function boxed(value: number): Dyn<{
 			copy: false,
 			freeze: true,
 			name: "fixtures::adapted_iterators::boxed::{{closure}}",
-			identity: "c95a6039ef86372d67e706a9c3c6b8c6",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -219,9 +219,9 @@ function held(threshold: number): Held<{
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), void 0, "positional"), closureOf$14629720482148429004_7571(threshold)) } satisfies Held<{
+	}), void 0, "positional"), closureOf$[crate]_7571(threshold)) } satisfies Held<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"]>;
 }
@@ -237,7 +237,7 @@ function heldAdapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -292,7 +292,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, u8)",
-		identity: "7d311253455a5117c9570c9455e07dcc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s2: Countdown = { 0: 1 } satisfies Countdown;
@@ -330,7 +330,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -372,7 +372,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let countdown: Countdown = { 0: 3 } satisfies Countdown;
@@ -583,7 +583,7 @@ export function main(): undefined {
 							copy: false,
 							freeze: true,
 							name: "fixtures::adapted_iterators::main::{{closure}}",
-							identity: "dc9ec6cbc39f85b136eca79555836087",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -638,7 +638,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = u8>>>",
-				identity: "9dab9545dbaacf9d2c56f95fc1a80fb7",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -708,7 +708,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "core::task::poll::Poll<u8>",
-						identity: "486fbba1ac7bbc8f75732670b43f9afe",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([{
 							name: "Ready",
 							value: 0
@@ -886,7 +886,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "(u8, char)",
-						identity: "0e8103475a21d0a976e6b4c677a259f8",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					const s5: BTreeMap<number, string> = tree;
@@ -909,7 +909,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "(&u8, &char)",
-						identity: "943b71424aab041464b2395e14d4a042",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					const s7: BTreeMap<number, string> = tree;
@@ -937,7 +937,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "(&u8, &char)",
-						identity: "943b71424aab041464b2395e14d4a042",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v5!: Arguments;
@@ -980,7 +980,7 @@ export function main(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					const variant4: Bound<number | bigint> = {
@@ -1089,7 +1089,7 @@ export function main(): undefined {
 							copy: false,
 							freeze: true,
 							name: "alloc::string::String",
-							identity: "bfabbf69c127423b5f0a6b59740603b4",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1211,19 +1211,19 @@ export const impl1 = { nextBack: (arg0: Countdown | Ref<Countdown>) => {
 	return nextBack(deref(arg0));
 } };
 export const impl2 = {};
-const closureOf$14629720482148429004_7571 = (threshold2: number): {
+const closureOf$[crate]_7571 = (threshold2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
 	const threshold3: number = threshold2;
-	return Island.closureMade("14629720482148429004:7571", [threshold2], (value: number): boolean => {
+	return Island.closureMade("[crate]:7571", [threshold2], (value: number): boolean => {
 		return Cmp.gt(U32.PartialOrd, value, threshold3);
 	});
 };
-Island.registerClosure("14629720482148429004:7571", Island.of<[number]>({
+Island.registerClosure("[crate]:7571", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$14629720482148429004_7571);
+}), closureOf$[crate]_7571);

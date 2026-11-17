@@ -125,7 +125,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::vec_slices::Point",
-		identity: "5ab6a13c69d7323ff51411bceb19c66c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop: for (const item of Vec.iterMutObjects(points)) {
@@ -197,7 +197,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([2] satisfies number[], {
@@ -206,7 +206,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([3, 4] satisfies number[], {
@@ -215,7 +215,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies number[][], {
@@ -230,7 +230,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.dedupByKeyObjects(nested, (value: number[]): number | bigint => {
@@ -376,7 +376,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop2: for (const item2 of Vec.iterMut(numbers)) {
@@ -391,7 +391,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
@@ -514,7 +514,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], number[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args29[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -574,7 +574,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v17!: Arguments;
@@ -702,7 +702,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::vec_slices::Noisy",
-		identity: "62e6eeebd17d3ded387cc2e5c6b7b7b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -857,7 +857,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::vec_slices::Noisy",
-						identity: "62e6eeebd17d3ded387cc2e5c6b7b7b4",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{

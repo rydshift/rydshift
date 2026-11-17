@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./testground_dependent.std-locations.ts";
 import { Str, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { GREETING } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import { GREETING } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [string] = [GREETING()] satisfies [string];

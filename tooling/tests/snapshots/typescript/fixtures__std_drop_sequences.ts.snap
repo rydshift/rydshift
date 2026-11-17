@@ -260,7 +260,7 @@ function repeats(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_drop_sequences::Noisy",
-		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -320,7 +320,7 @@ function repeats(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::std_drop_sequences::Noisy",
-				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -377,7 +377,7 @@ function repeats(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::std_drop_sequences::Noisy",
-						identity: "9e050142effd9389bef8b5a7e3e43c12",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let live5 = true;
@@ -829,7 +829,7 @@ function iterators(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_drop_sequences::Noisy",
-		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue0);
 	let live3 = true;
@@ -878,7 +878,7 @@ function iterators(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(i32, fixtures::std_drop_sequences::Noisy)",
-						identity: "4887bd66549ae2f6c865bcc7dd02594b",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
 					let live5 = true;
@@ -931,7 +931,7 @@ function iterators(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::std_drop_sequences::Noisy",
-										identity: "9e050142effd9389bef8b5a7e3e43c12",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
 									let live7 = true;
@@ -984,7 +984,7 @@ function iterators(): undefined {
 																copy: false,
 																freeze: true,
 																name: "(i32, fixtures::std_drop_sequences::Noisy)",
-																identity: "4887bd66549ae2f6c865bcc7dd02594b",
+																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
 															let live10 = true;
@@ -1178,7 +1178,7 @@ function items(stopAt: number | bigint): MapIter<[number | bigint, string], Opti
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$14629720482148429004_250301(stopAt));
+	}), closureOf$[crate]_250301(stopAt));
 }
 function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Noisy, Noisy>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
@@ -1189,14 +1189,14 @@ function results(stopAt: number | bigint): MapIter<[number | bigint, string], Re
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$14629720482148429004_250333(stopAt));
+	}), closureOf$[crate]_250333(stopAt));
 }
 function keyed(stopAt: number): MapIter<[number, string], Option<[number, Noisy]>> {
 	return Iter.map(Vec.intoIter<[number, string]>([
 		[0, "gathered first"] satisfies [number, string],
 		[1, "gathered second"] satisfies [number, string],
 		[2, "never reached"] satisfies [number, string]
-	] satisfies [number, string][], void 0, "positional"), closureOf$14629720482148429004_250374(stopAt));
+	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_250374(stopAt));
 }
 function collections(): undefined {
 	const stopped: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(items(2), {
@@ -1211,7 +1211,7 @@ function collections(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_drop_sequences::Noisy",
-		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
@@ -1244,7 +1244,7 @@ function collections(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::std_drop_sequences::Noisy",
-				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
 			{
@@ -1280,7 +1280,7 @@ function collections(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::std_drop_sequences::Noisy",
-						identity: "9e050142effd9389bef8b5a7e3e43c12",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					{
@@ -1316,7 +1316,7 @@ function collections(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(u8, fixtures::std_drop_sequences::Noisy)",
-								identity: "41ede79e36573e92f9451d0fb20a9573",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, { value: dropGlue0 });
 							{
@@ -1352,7 +1352,7 @@ function collections(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::std_drop_sequences::Noisy",
-										identity: "9e050142effd9389bef8b5a7e3e43c12",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, dropGlue0);
 									{
@@ -1388,7 +1388,7 @@ function collections(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(u8, fixtures::std_drop_sequences::Noisy)",
-												identity: "41ede79e36573e92f9451d0fb20a9573",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, { value: dropGlue0 });
 											{
@@ -1421,7 +1421,7 @@ function collections(): undefined {
 														copy: false,
 														freeze: true,
 														name: "fixtures::std_drop_sequences::Noisy",
-														identity: "9e050142effd9389bef8b5a7e3e43c12",
+														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, dropGlue0);
 													let live = true;
@@ -1429,7 +1429,7 @@ function collections(): undefined {
 														let unwound5 = false;
 														try {
 															let v7!: Arguments;
-															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$14629720482148429004_250575)] satisfies [number | bigint];
+															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_250575)] satisfies [number | bigint];
 															const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["deque gathered ", "\n"], args14, [{
 																arg: 0,
@@ -1457,7 +1457,7 @@ function collections(): undefined {
 																copy: false,
 																freeze: true,
 																name: "fixtures::std_drop_sequences::Noisy",
-																identity: "9e050142effd9389bef8b5a7e3e43c12",
+																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, dropGlue0);
 															let live2 = true;
@@ -1496,7 +1496,7 @@ function collections(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "fixtures::std_drop_sequences::Noisy",
-																		identity: "9e050142effd9389bef8b5a7e3e43c12",
+																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, dropGlue0);
 																	let live3 = true;
@@ -1535,7 +1535,7 @@ function collections(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "fixtures::std_drop_sequences::Noisy",
-																				identity: "9e050142effd9389bef8b5a7e3e43c12",
+																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}, HashMap.WIDE, dropGlue0);
 																			let live4 = true;
@@ -1571,7 +1571,7 @@ function collections(): undefined {
 																						copy: false,
 																						freeze: true,
 																						name: "fixtures::std_drop_sequences::Noisy",
-																						identity: "9e050142effd9389bef8b5a7e3e43c12",
+																						identity: "[identity]",
 																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																					}, dropGlue0);
 																					let live5 = true;
@@ -1579,7 +1579,7 @@ function collections(): undefined {
 																						let unwound = false;
 																						try {
 																							let v11!: Arguments;
-																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$14629720482148429004_250701)] satisfies [number | bigint];
+																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_250701)] satisfies [number | bigint];
 																							const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																							v11 = Fmt.compose(["heap result gathered ", "\n"], args22, [{
 																								arg: 0,
@@ -1792,7 +1792,7 @@ export function panicCaseRepeatNOfNoneDropPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_drop_sequences::Noisy",
-		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1849,7 +1849,7 @@ export function panicCaseRepeatDroppedValuePanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_drop_sequences::Noisy",
-		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1952,7 +1952,7 @@ export function panicCaseVecIteratorRestDropPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::std_drop_sequences::Noisy",
-		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue0);
 	let live3 = true;
@@ -2011,7 +2011,7 @@ export function panicCaseMapIteratorRestDropPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::std_drop_sequences::Noisy)",
-		identity: "4887bd66549ae2f6c865bcc7dd02594b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
 	let live = true;
@@ -2129,7 +2129,7 @@ export function panicCaseOptionCollectGatheredDropPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::std_drop_sequences::Noisy",
-				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
 			{
@@ -2198,7 +2198,7 @@ export function panicCaseResultCollectIteratorPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::std_drop_sequences::Noisy",
-				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
 			{
@@ -2271,11 +2271,11 @@ export const impl7 = { cmp: (arg0: Noisy, arg1: Noisy) => {
 export const impl8 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const closureOf$14629720482148429004_250301 = (stopAt2: number | bigint): {
+const closureOf$[crate]_250301 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("14629720482148429004:250301", [stopAt2], (parameter: [number | bigint, string]): Option<Noisy> => {
+	return Island.closureMade("[crate]:250301", [stopAt2], (parameter: [number | bigint, string]): Option<Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2290,19 +2290,19 @@ const closureOf$14629720482148429004_250301 = (stopAt2: number | bigint): {
 		});
 	});
 };
-Island.registerClosure("14629720482148429004:250301", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:250301", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$14629720482148429004_250301);
-const closureOf$14629720482148429004_250333 = (stopAt2: number | bigint): {
+}), closureOf$[crate]_250301);
+const closureOf$[crate]_250333 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Noisy, Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("14629720482148429004:250333", [stopAt2], (parameter: [number | bigint, string]): Result<Noisy, Noisy> => {
+	return Island.closureMade("[crate]:250333", [stopAt2], (parameter: [number | bigint, string]): Result<Noisy, Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2317,19 +2317,19 @@ const closureOf$14629720482148429004_250333 = (stopAt2: number | bigint): {
 		}
 	});
 };
-Island.registerClosure("14629720482148429004:250333", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:250333", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$14629720482148429004_250333);
-const closureOf$14629720482148429004_250374 = (stopAt2: number): {
+}), closureOf$[crate]_250333);
+const closureOf$[crate]_250374 = (stopAt2: number): {
 	"call"(arg0: [number, string], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
 }["call"] => {
 	const stopAt3: number = stopAt2;
-	return Island.closureMade("14629720482148429004:250374", [stopAt2], (parameter: [number, string]): Option<[number, Noisy]> => {
+	return Island.closureMade("[crate]:250374", [stopAt2], (parameter: [number, string]): Option<[number, Noisy]> => {
 		let index!: number;
 		let name!: string;
 		const patternValue = parameter;
@@ -2344,23 +2344,23 @@ const closureOf$14629720482148429004_250374 = (stopAt2: number): {
 		});
 	});
 };
-Island.registerClosure("14629720482148429004:250374", Island.of<[number]>({
+Island.registerClosure("[crate]:250374", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$14629720482148429004_250374);
-const pointed$14629720482148429004_250575: {
+}), closureOf$[crate]_250374);
+const pointed$[crate]_250575: {
 	"call"(arg0: VecDeque<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: VecDeque<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
 };
-Island.registerValue("14629720482148429004:250575", pointed$14629720482148429004_250575);
-const pointed$14629720482148429004_250701: {
+Island.registerValue("[crate]:250575", pointed$[crate]_250575);
+const pointed$[crate]_250701: {
 	"call"(arg0: BinaryHeap<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_2: BinaryHeap<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
 };
-Island.registerValue("14629720482148429004:250701", pointed$14629720482148429004_250701);
+Island.registerValue("[crate]:250701", pointed$[crate]_250701);

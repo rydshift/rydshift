@@ -27,7 +27,7 @@ export function total(parts: Meters[] | SliceMut<Meters>): Meters {
 	return Iter.fold(Iter.copied(Vec.iter(parts), (value: Meters): Meters => {
 		const copy: Meters = value;
 		return { 0: copy[0] } satisfies Meters;
-	}), { 0: 0 } satisfies Meters, pointed$2414108653448251980_488);
+	}), { 0: 0 } satisfies Meters, pointed$[crate]_488);
 }
 export function negated(value: number): number {
 	return I8.neg(value, panicSite2);
@@ -147,9 +147,9 @@ export const impl3 = { fmt: (arg0: Meters, arg1: Formatter) => {
 export const impl4 = { add: (arg0: Meters, arg1: Meters) => {
 	return add(arg0, arg1);
 } };
-const pointed$2414108653448251980_488: {
+const pointed$[crate]_488: {
 	"call"(arg0: Meters, arg1: Meters, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0_: Meters, argument1_: Meters): Meters => {
 	return add(argument0_, argument1_);
 };
-Island.registerValue("2414108653448251980:488", pointed$2414108653448251980_488);
+Island.registerValue("[crate]:488", pointed$[crate]_488);

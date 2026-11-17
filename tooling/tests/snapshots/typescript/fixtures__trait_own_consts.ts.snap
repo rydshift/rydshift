@@ -196,7 +196,7 @@ export function main(): undefined {
 	print(v3);
 	const taken: {
 		"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$14629720482148429004_272970;
+	}["call"] = pointed$[crate]_272970;
 	let v4!: Arguments;
 	const args7: [number] = [taken(plain)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
@@ -310,9 +310,9 @@ export const impl7 = {
 		return stepped<Plain>(arg0, 5, TIMES, impl7);
 	}
 };
-const pointed$14629720482148429004_272970: {
+const pointed$[crate]_272970: {
 	"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: Plain): number => {
 	return impl5.scaled(argument0, 4);
 };
-Island.registerValue("14629720482148429004:272970", pointed$14629720482148429004_272970);
+Island.registerValue("[crate]:272970", pointed$[crate]_272970);

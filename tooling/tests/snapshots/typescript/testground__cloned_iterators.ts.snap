@@ -240,7 +240,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let count: number = 0;
@@ -266,7 +266,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const held: CycleIter<number> = Iter.cycle(Iter.fromRecordHybrid({
@@ -304,7 +304,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s4: unknown = Vec.new() satisfies unknown;
@@ -338,7 +338,7 @@ function cycles(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue2), Iter.cloneVecArray<Cloned>(impl28));
 	let s5!: number;
@@ -413,7 +413,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -497,7 +497,7 @@ function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustString[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustString[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$1743228593190514389_26541), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_26541), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -509,7 +509,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const repeated: RustString[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<RustString>(Vec.made([RustString.from("x"), RustString.from("y")] satisfies RustString[], {
@@ -524,7 +524,7 @@ function cycles(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), Iter.cloneVecArray<RustString>(RustString.Clone)), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 24,
@@ -538,7 +538,7 @@ function cycles(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<Point>(Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
@@ -547,7 +547,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), Iter.cloneVecArray<Point>(impl1)), IntegerCrossing.narrowHybrid(3)), void 0, {
 		size: 4,
@@ -555,7 +555,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(moved, 0, panicSite4).x = 9;
@@ -572,7 +572,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, char)",
-		identity: "b9aa413f4eadb673b378f46a6f1334a5",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const chained: number[] = Iter.collectVec(Iter.take(Iter.stepBy(Iter.skip(Iter.cycle(Iter.chain(Range.new<number>(0, 2), Range.new<number>(5, 6)), Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone))), IntegerCrossing.narrowHybrid(1)), IntegerCrossing.narrowHybrid(2)), IntegerCrossing.narrowHybrid(4)), void 0, {
@@ -581,7 +581,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let empty: CycleIter<number> = Iter.cycle(Vec.intoIter<number>(Vec.made(Vec.new(), {
@@ -590,7 +590,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], void 0, "positional"), Iter.cloneVecArray<number>(I32.Clone));
 	let v3!: Arguments;
@@ -795,7 +795,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -845,7 +845,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -891,7 +891,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -931,7 +931,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number[], number[]]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
@@ -969,7 +969,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -996,7 +996,7 @@ function adapters(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([4] satisfies number[], {
@@ -1005,7 +1005,7 @@ function adapters(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([5, 6] satisfies number[], {
@@ -1014,7 +1014,7 @@ function adapters(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies number[][], {
@@ -1029,7 +1029,7 @@ function adapters(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), "keeps");
 	Iter.next(flat);
@@ -1053,7 +1053,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number[], number[]]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
@@ -1096,7 +1096,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -1141,7 +1141,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -1187,7 +1187,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -1244,7 +1244,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -1288,7 +1288,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), halves<RepeatNIter<number>, number>(repeated, {
 		next: (iterator: RepeatNIter<number>) => {
@@ -1309,7 +1309,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number[], number[]], [number[], number[]]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt), Fmt.arg(args23[1], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
@@ -1359,7 +1359,7 @@ function adapters(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number[], number[]]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
@@ -1407,7 +1407,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string[], string[]]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[string[], string[]]>([Vec.Debug(Char.Debug), Vec.Debug(Char.Debug)]).fmt)] satisfies Argument[];
@@ -1472,7 +1472,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), halves<ToLowercase, string>(Char.toLowercase("İ"), {
 		next: (iterator: ToLowercase) => {
@@ -1499,7 +1499,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string[], string[]], [string[], string[]]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[string[], string[]]>([Vec.Debug(Str.Debug), Vec.Debug(Str.Debug)]).fmt), Fmt.arg(args5[1], Tuple.Debug<[string[], string[]]>([Vec.Debug(Char.Debug), Vec.Debug(Char.Debug)]).fmt)] satisfies Argument[];
@@ -1548,7 +1548,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, &str)",
-		identity: "1c73d9b6082ef1da2486731788e6f7a8",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let range: UncountedIter<[number, string]> = BTreeMap.range(map, RangeFrom.new<number>(1, U32.MAX), U32.PartialOrd, {
@@ -1582,7 +1582,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&u32, &&str)",
-		identity: "cc5c7e79225f041d0e14e56aa052af95",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[[number, string][], [number, string][]]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[[number, string][], [number, string][]]>([Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Str.Debug])), Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Str.Debug]))]).fmt)] satisfies Argument[];
@@ -1607,7 +1607,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v5!: Arguments;
@@ -1637,7 +1637,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let first!: Point[];
@@ -1661,7 +1661,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (first = patternValue2[0], true) && (second = patternValue2[1], true);
@@ -1701,7 +1701,7 @@ function sources(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "e16f0925347eeae0b01b4fd0839da786",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue2);
 	let live = true;
@@ -1729,7 +1729,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), Iter.next(Iter.cloneArray<number>().clone(Result.iter(result)))] satisfies [number[], Option<number>];
 					const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args13[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -1768,7 +1768,7 @@ function sources(): undefined {
 					] satisfies number[];
 					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite13);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$1743228593190514389_27651, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_27651, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -1787,7 +1787,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "&[i32]",
-						identity: "a9b565aeb8b50632686f6efad1f46042",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), Iter.collectVec(Str.cloneCrossedMatchIndices<[number | bigint, string]>().clone(pieces), void 0, {
 						size: 24,
@@ -1801,7 +1801,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "(usize, &str)",
-						identity: "099fea17d9290e468395a673e2400f27",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [(number[] | SliceMut<number>)[], [number | bigint, string][]];
 					const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args15[1], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug])).fmt)] satisfies Argument[];
@@ -1844,7 +1844,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE);
 					const right: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
@@ -1860,7 +1860,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE);
 					const sorted: {
@@ -1873,7 +1873,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u8",
-							identity: "cfb1622e7734f8af272d8d182905dc25",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						});
 						return values3;
@@ -1886,7 +1886,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u8",
-							identity: "cfb1622e7734f8af272d8d182905dc25",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						})),
 						sorted(Iter.collectVec(Iter.copied(HashSet.cloneDifference<number>().clone(HashSet.intersection(left, right))), void 0, {
@@ -1895,7 +1895,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u8",
-							identity: "cfb1622e7734f8af272d8d182905dc25",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						})),
 						sorted(Iter.collectVec(Iter.copied(HashSet.cloneUnion<number>().clone(HashSet.union(left, right))), void 0, {
@@ -1904,7 +1904,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u8",
-							identity: "cfb1622e7734f8af272d8d182905dc25",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						})),
 						sorted(Iter.collectVec(Iter.copied(HashSet.cloneSymmetricDifference<number>().clone(HashSet.symmetricDifference(left, right))), void 0, {
@@ -1913,7 +1913,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u8",
-							identity: "cfb1622e7734f8af272d8d182905dc25",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}))
 					] satisfies [number[], number[], number[], number[]];
@@ -1989,7 +1989,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					const right2: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
@@ -2005,7 +2005,7 @@ function sources(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u8",
-						identity: "cfb1622e7734f8af272d8d182905dc25",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v10!: Arguments;
@@ -2022,7 +2022,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "&u8",
-							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}),
 						Iter.collectVec(BTreeSet.cloneIntersection<number>().clone(BTreeSet.intersection(left2, right2)), void 0, {
@@ -2037,7 +2037,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "&u8",
-							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}),
 						Iter.collectVec(BTreeSet.cloneUnion<number>().clone(BTreeSet.union(left2, right2)), void 0, {
@@ -2052,7 +2052,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "&u8",
-							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}),
 						Iter.collectVec(BTreeSet.cloneSymmetricDifference<number>().clone(BTreeSet.symmetricDifference(left2, right2)), void 0, {
@@ -2067,7 +2067,7 @@ function sources(): undefined {
 							copy: true,
 							freeze: true,
 							name: "&u8",
-							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						})
 					] satisfies [number[], number[], number[], number[]];
@@ -2171,7 +2171,7 @@ function ends(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let copied: Point[] = Iter.collectVec(Iter.take(Iter.copied(Vec.iter(points), (value: Point): Point => {
@@ -2183,7 +2183,7 @@ function ends(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(copied, 0, panicSite14).x = 9;
@@ -2604,15 +2604,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
-const pointed$1743228593190514389_26541: {
+const pointed$[crate]_26541: {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: RustString): string => {
 	return argument0_.text;
 };
-Island.registerValue("1743228593190514389:26541", pointed$1743228593190514389_26541);
-const pointed$1743228593190514389_27651: {
+Island.registerValue("[crate]:26541", pointed$[crate]_26541);
+const pointed$[crate]_27651: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("1743228593190514389:27651", pointed$1743228593190514389_27651);
+Island.registerValue("[crate]:27651", pointed$[crate]_27651);

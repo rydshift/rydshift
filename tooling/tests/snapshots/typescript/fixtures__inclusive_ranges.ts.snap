@@ -29,7 +29,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -53,7 +53,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i8",
-		identity: "07e35eb04f39eff3fc138e9e3f8f5322",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -78,7 +78,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -156,7 +156,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite1), 2147483647, I32), pointed$14629720482148429004_105830), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite1), 2147483647, I32), pointed$[crate]_105830), I64);
 	let v7!: Arguments;
 	const args13: [bigint] = [wide] satisfies [bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], I64.Display.fmt)] satisfies Argument[];
@@ -260,7 +260,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [bigint[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -293,9 +293,9 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
-const pointed$14629720482148429004_105830: {
+const pointed$[crate]_105830: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };
-Island.registerValue("14629720482148429004:105830", pointed$14629720482148429004_105830);
+Island.registerValue("[crate]:105830", pointed$[crate]_105830);

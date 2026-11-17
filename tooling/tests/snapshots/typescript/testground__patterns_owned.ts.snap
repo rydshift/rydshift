@@ -287,7 +287,7 @@ function ticked(start: number): [Tick, Tick][] {
 		copy: false,
 		freeze: true,
 		name: "(testground::kit::Tick, testground::kit::Tick)",
-		identity: "58821bcf7f8fcfd5a01ea937e0b14963",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -2816,7 +2816,7 @@ function loops(): Option<number> {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	const held2: Pair = pair("for left one", "for right one");
@@ -2934,7 +2934,7 @@ function loops(): Option<number> {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Tick[];
 	let live3 = true;
@@ -3731,7 +3731,7 @@ function loops(): Option<number> {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "7e692ca8ef05ac5065efccea18810208",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live8 = true;
@@ -5254,7 +5254,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {

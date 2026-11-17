@@ -186,7 +186,7 @@ function derived(): undefined {
 		copy: true,
 		freeze: true,
 		name: "((i32, i32), char)",
-		identity: "1f5849b517cae0d954d49ccc911c9608",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
 	HashMap.insert(grid, [0, 0] satisfies [number, number], "a");
@@ -291,7 +291,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "((i32, alloc::string::String), i32)",
-		identity: "0a282f4a2d308504b8a941d46584fb6b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -352,7 +352,7 @@ function derived(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const hand: BTreeSet<Card> = BTreeSet.from([
@@ -383,7 +383,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Card",
-		identity: "97d9cf9bc81746d8f95ae31c45166169",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -430,7 +430,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Card",
-		identity: "97d9cf9bc81746d8f95ae31c45166169",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v4!: Arguments;
@@ -487,7 +487,7 @@ function derived(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})), card.rank);
 	}
@@ -506,7 +506,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, usize)",
-		identity: "5b938f9bc992cdacf138bbe9437b4a5c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
 	loop2: for (const item2 of Str.split("a b a c b a", " ", "char")) {
@@ -526,7 +526,7 @@ function derived(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, &usize)",
-		identity: "62c1532613afbc277072bcc2feefaf2b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(counted, Tuple.PartialOrd<[RustString, number | bigint]>([RefRecord.sharedPartialOrd(RustString.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
@@ -541,7 +541,7 @@ function derived(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, &usize)",
-		identity: "62c1532613afbc277072bcc2feefaf2b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -593,7 +593,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::keys::Name, i32)",
-		identity: "8145896cf8b1144fbde5203c3cdb24da",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<Name, number, BuildHasherDefault>;
 	HashMap.insert(hashMap, { 0: RustString.from("alpha") } satisfies Name, 10);
@@ -683,7 +683,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Name",
-		identity: "933fe7bb541a38f7c4bf30db6fcfcb61",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashSet<Name, BuildHasherDefault>;
 	HashSet.insert(hashSet, { 0: RustString.from("beta") } satisfies Name);
@@ -761,7 +761,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::keys::Name, i32)",
-		identity: "8145896cf8b1144fbde5203c3cdb24da",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let value2!: Ref<number>;
@@ -828,7 +828,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Name",
-		identity: "933fe7bb541a38f7c4bf30db6fcfcb61",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -893,7 +893,7 @@ function sides(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::keys::Sided, i32)",
-		identity: "204947ab641473593c9eceb7a09c228a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Sided, number, RandomState>;
 	HashMap.insert(map, { 0: "stored" } satisfies Sided, 10);
@@ -989,7 +989,7 @@ function sides(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Sided",
-		identity: "e5e2b02c806a01a1ebe57683b16d983d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v5!: Arguments;
@@ -1047,7 +1047,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, core::option::Option<u32>)",
-		identity: "9e7c2b0cec8de54e361e48f16490b9e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v!: Arguments;
@@ -1164,7 +1164,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::option::Option<u8>>",
-		identity: "cf9ff12df4b6268321b125b9c287f811",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1223,7 +1223,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<()>",
-		identity: "e87eb605418405852337465eb15964e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1319,7 +1319,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, core::option::Option<core::option::Option<&str>>)",
-		identity: "bc7f3573d3ebc0210773a9931c662c63",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -1365,7 +1365,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<i8>",
-		identity: "57a6cdea36c5ded537a0b8dcf75a9f41",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1508,7 +1508,7 @@ function operators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const hashRight: HashSet<number, RandomState> = HashSet.from([
@@ -1524,7 +1524,7 @@ function operators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	loop: for (const item of [
@@ -1538,7 +1538,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitand(hashLeft, hashRight),
@@ -1552,7 +1552,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitor(hashLeft, hashRight),
@@ -1566,7 +1566,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitxor(hashLeft, hashRight),
@@ -1580,7 +1580,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.sub(hashLeft, hashRight)
@@ -1592,7 +1592,7 @@ function operators(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		Vec.sort(values, I32.PartialOrd, {
@@ -1601,7 +1601,7 @@ function operators(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		let v!: Arguments;
@@ -1633,7 +1633,7 @@ function operators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const treeRight: BTreeSet<number> = BTreeSet.from([
@@ -1649,7 +1649,7 @@ function operators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -1664,7 +1664,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} }.bitand(treeLeft, treeRight),
@@ -1678,7 +1678,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} }.bitor(treeLeft, treeRight),
@@ -1692,7 +1692,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} }.bitxor(treeLeft, treeRight),
@@ -1706,7 +1706,7 @@ function operators(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} }.sub(treeLeft, treeRight)

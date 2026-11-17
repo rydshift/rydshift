@@ -86,7 +86,7 @@ function output(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const try_3: Result<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
@@ -247,7 +247,7 @@ function input(): Result<undefined, IoError> {
 		return locked;
 	}, (value2: undefined) => {
 		locked = value2;
-	})), pointed$14629720482148429004_234013)] satisfies [Result<number | bigint, IoError>];
+	})), pointed$[crate]_234013)] satisfies [Result<number | bigint, IoError>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -267,7 +267,7 @@ function input(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	const try_2: Result<number | bigint, IoError> = Result.map(Io.StdinBufRead.readUntil(ref(() => {
@@ -329,7 +329,7 @@ function input(): Result<undefined, IoError> {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	if (!try_3.ok) {
@@ -357,7 +357,7 @@ function input(): Result<undefined, IoError> {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let v5!: Arguments;
@@ -466,9 +466,9 @@ export function main(): undefined {
 	print(v2);
 	return;
 }
-const pointed$14629720482148429004_234013: {
+const pointed$[crate]_234013: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: number[] | SliceMut<number>): number | bigint => {
 	return IntegerCrossing.wideHybrid(Vec.len(argument0_));
 };
-Island.registerValue("14629720482148429004:234013", pointed$14629720482148429004_234013);
+Island.registerValue("[crate]:234013", pointed$[crate]_234013);

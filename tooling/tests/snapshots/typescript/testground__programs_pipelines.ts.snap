@@ -123,7 +123,7 @@ function tokenize(expression: string): RustString[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	loop: while (true) {
@@ -135,7 +135,7 @@ function tokenize(expression: string): RustString[] {
 			}
 			let token: RustString = RustString.fromChar(character);
 			loop2: while (true) {
-				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$1743228593190514389_173500)) {
+				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_173500)) {
 					const extended: Ref<RustString> = ref(() => {
 						return token;
 					}, (value: RustString) => {
@@ -162,7 +162,7 @@ function parseAll(fields: string[] | SliceMut<string>): Result<number[], ParseIn
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -185,7 +185,7 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 		copy: true,
 		freeze: true,
 		name: "(&str, (i32, usize))",
-		identity: "77e4423ec8736aa3a92a4cb74a6a658f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, [number, number | bigint], RandomState>, (groups: HashMap<string, [number, number | bigint], RandomState>, reading: Reading): HashMap<string, [number, number | bigint], RandomState> => {
 		const entry: Ref<[number, number | bigint]> = HashMap.orDefault(HashMap.entry(groups, reading.station), Tuple.Default<[number, number | bigint]>([I32.Default, Usize.Default]));
@@ -209,7 +209,7 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 		copy: true,
 		freeze: true,
 		name: "(&str, (i32, usize))",
-		identity: "77e4423ec8736aa3a92a4cb74a6a658f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(sorted, (parameter: [string, [number, number | bigint]]): string => {
@@ -229,7 +229,7 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 		copy: true,
 		freeze: true,
 		name: "(&str, (i32, usize))",
-		identity: "77e4423ec8736aa3a92a4cb74a6a658f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return sorted;
@@ -241,7 +241,7 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies VecDeque<number>;
 	let sum: number = 0;
@@ -251,7 +251,7 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: for (const item of values) {
@@ -282,7 +282,7 @@ function rollingAverages(values: number[] | SliceMut<number>, width: number | bi
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -303,7 +303,7 @@ function runQueue(): string[] {
 		copy: true,
 		freeze: true,
 		name: "(&str, u8)",
-		identity: "466fd65cd6f880c32781eb3a150f1283",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.pushFront(queue, ["boot", 9] satisfies [string, number]);
@@ -321,7 +321,7 @@ function runQueue(): string[] {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop: while (true) {
@@ -346,7 +346,7 @@ function topK(values: number[] | SliceMut<number>, count: number | bigint): numb
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), I32.PartialOrd, {
 		size: 4,
@@ -354,7 +354,7 @@ function topK(values: number[] | SliceMut<number>, count: number | bigint): numb
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return Iter.collectVec(Iter.filterMap(Range.new<number | bigint>(0, count), (_: number | bigint): Option<number> => {
@@ -365,7 +365,7 @@ function topK(values: number[] | SliceMut<number>, count: number | bigint): numb
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -399,7 +399,7 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 		copy: true,
 		freeze: true,
 		name: "core::cmp::Reverse<(i32, usize, usize)>",
-		identity: "fc7d60c9e600c68a58bb32fb083f3e3d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let merged: number[] = Vec.made(Vec.new(), {
@@ -408,7 +408,7 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: while (true) {
@@ -440,7 +440,7 @@ function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, 
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: for (const item of [
@@ -557,7 +557,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 						copy: true,
 						freeze: true,
 						name: "(char, usize)",
-						identity: "ad5d7edf824f5b7fca145670dc4c0f5f",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE) satisfies HashMap<string, number | bigint, RandomState>;
 					s3 = (counts: HashMap<string, number | bigint, RandomState>, initial: string): HashMap<string, number | bigint, RandomState> => {
@@ -595,7 +595,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "(char, usize)",
-				identity: "ad5d7edf824f5b7fca145670dc4c0f5f",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			Vec.sortByKey(sorted, (parameter: [string, number | bigint]): string => {
@@ -615,7 +615,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "(char, usize)",
-				identity: "ad5d7edf824f5b7fca145670dc4c0f5f",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return sorted;
@@ -695,7 +695,7 @@ function chained<J>(other: J, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown) {
@@ -761,7 +761,7 @@ function zipped<J>(other: J, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "(u32, u32)",
-				identity: "92de6572f8073b9fca574f34de45756d",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown) {
@@ -846,7 +846,7 @@ function cycled<I>(iterator: I, dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		} catch (thrown2) {
@@ -884,7 +884,7 @@ function stations(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Reading,
@@ -896,7 +896,7 @@ function stations(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Reading,
@@ -908,7 +908,7 @@ function stations(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Reading,
@@ -920,7 +920,7 @@ function stations(): undefined {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Reading
@@ -936,7 +936,7 @@ function stations(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::programs_pipelines::Reading",
-		identity: "d61de44e0c488d5182a002c829e350a6",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const flattened: [string, number][] = Iter.collectVec(Iter.flatMap<Reading, MapIter<number, [string, number]>, [string, number]>(Vec.iter(readings), (reading: Reading): MapIter<number, [string, number]> => {
@@ -957,7 +957,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1068,7 +1068,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number[], number[], [number, number][]];
@@ -1166,7 +1166,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([
@@ -1179,7 +1179,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([
@@ -1192,7 +1192,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies number[][])] satisfies [number[]];
@@ -1220,7 +1220,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([
@@ -1233,7 +1233,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Vec.made([
@@ -1246,7 +1246,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies number[][], {
@@ -1261,7 +1261,7 @@ function stations(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -1317,7 +1317,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -1345,7 +1345,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string, number][]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -1409,7 +1409,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	loop: for (const item of [
@@ -1449,7 +1449,7 @@ function stations(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})), word2);
 	}
@@ -1472,7 +1472,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), grouped] satisfies [BTreeMap<string, number>, BTreeMap<string, string[]>];
 	const args18: Argument[] = [Fmt.arg(args17[0], BTreeMap.Debug(Str.Debug, I32.Debug).fmt), Fmt.arg(args17[1], BTreeMap.Debug(Char.Debug, Vec.Debug(Str.Debug)).fmt)] satisfies Argument[];
@@ -1568,7 +1568,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let rows: [string, number | bigint][] = Iter.collectVec(HashMap.intoIter(lookup), void 0, {
@@ -1583,7 +1583,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(rows, (parameter3: [string, number | bigint]): string => {
@@ -1603,7 +1603,7 @@ function stations(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
@@ -1640,7 +1640,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.retain(numbers, (value: number): boolean => {
@@ -1657,7 +1657,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.reverse(numbers);
@@ -1675,7 +1675,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const tail: number[] = Vec.splitOff(numbers, IntegerCrossing.narrowHybrid(1), panicSite14);
@@ -1737,7 +1737,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.rotateLeft(sequence, IntegerCrossing.narrowHybrid(3));
@@ -1755,7 +1755,7 @@ function sequences(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&[i32]",
-			identity: "a9b565aeb8b50632686f6efad1f46042",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Iter.collectVec(Iter.take(Vec.windows(sequence, IntegerCrossing.narrowHybrid(3), panicSite16), IntegerCrossing.narrowHybrid(4)), void 0, {
@@ -1770,7 +1770,7 @@ function sequences(): undefined {
 			copy: true,
 			freeze: true,
 			name: "&[i32]",
-			identity: "a9b565aeb8b50632686f6efad1f46042",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		sequence
@@ -1829,7 +1829,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -1871,7 +1871,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), {
 		size: 16,
@@ -1885,7 +1885,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -1893,7 +1893,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (letters = patternValue[0], true) && (values = patternValue[1], true);
@@ -1907,7 +1907,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (small = patternValue2[0], true) && (large = patternValue2[1], true);
@@ -1971,7 +1971,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -1985,7 +1985,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), firstTwelve] satisfies [bigint[], bigint[]];
 	const args10: Argument[] = [Fmt.arg(args9[1], Vec.Debug(U64.Debug).fmt), Fmt.arg(args9[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -2036,7 +2036,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(char, u64)",
-		identity: "b061854d8a047f7f1e62a18bf9e82fc9",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string, bigint][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, bigint]>([Char.Debug, U64.Debug])).fmt)] satisfies Argument[];
@@ -2059,7 +2059,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2091,7 +2091,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2116,7 +2116,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2168,7 +2168,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2195,7 +2195,7 @@ function sequences(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}), void 0, {
@@ -2210,7 +2210,7 @@ function sequences(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "b4369f64ac86b6a674d36c01d8640c4c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v12!: Arguments;
@@ -2225,7 +2225,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), pages] satisfies [number[], number[][]];
 	const args24: Argument[] = [Fmt.arg(args23[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2279,7 +2279,7 @@ function sequences(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2380,7 +2380,7 @@ function crateIterators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s2: Range<number> = Range.new<number>(0, 9);
@@ -2399,7 +2399,7 @@ function crateIterators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, u32)",
-		identity: "a720790d53fc65bc6a257c1fd1f7636a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], [number, number][]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U32.Debug])).fmt)] satisfies Argument[];
@@ -2448,7 +2448,7 @@ function crateIterators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s5: unknown = Vec.new() satisfies unknown;
@@ -2491,7 +2491,7 @@ function crateIterators(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::programs_pipelines::Countdown",
-		identity: "12155dfb4e8504f7b432b629f1d2d189",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue0), "keeps", (value: Countdown) => {
 		return Iter.fromRecordHybrid(iterable4.intoIter(value), iterable4.intoIter_0, dropGlue0);
@@ -2501,7 +2501,7 @@ function crateIterators(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -2581,7 +2581,7 @@ function crateIterators(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					live3 = false;
@@ -2591,7 +2591,7 @@ function crateIterators(): undefined {
 						copy: true,
 						freeze: true,
 						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [number[], number[]];
 					const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args9[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -2724,9 +2724,9 @@ export const impl5 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next2(deref(arg0));
 } };
-const pointed$1743228593190514389_173500: {
+const pointed$[crate]_173500: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("1743228593190514389:173500", pointed$1743228593190514389_173500);
+Island.registerValue("[crate]:173500", pointed$[crate]_173500);

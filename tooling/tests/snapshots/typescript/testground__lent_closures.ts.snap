@@ -176,7 +176,7 @@ export function drop_2(self: Tagged): undefined {
 	return;
 }
 function tagged(pairs: [number, number][] | SliceMut<[number, number]>): MapIter<[number, number], Tagged> {
-	return Iter.map(Vec.iter(pairs), closureOf$1743228593190514389_122031());
+	return Iter.map(Vec.iter(pairs), closureOf$[crate]_122031());
 }
 export function main(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
@@ -324,7 +324,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::lent_closures::Tagged",
-								identity: "80a78b3bdb5efb68842768e1141367cf",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue4);
 							let live6 = true;
@@ -357,7 +357,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::lent_closures::Tagged",
-										identity: "80a78b3bdb5efb68842768e1141367cf",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, dropGlue4);
 									let live7 = true;
@@ -797,7 +797,7 @@ export function panicCaseVecDedupBy(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1034,7 +1034,7 @@ export function panicCaseVecResizeWith(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Tick[];
 	{
@@ -1134,7 +1134,7 @@ export function panicCaseDequeRetain(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "7e692ca8ef05ac5065efccea18810208",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
@@ -1253,7 +1253,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, testground::kit::Tick)",
-		identity: "44e917b00c89ed0313d3e21a1e7813aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
@@ -1370,7 +1370,7 @@ export function panicCaseHashMapRetain(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, testground::kit::Tick)",
-		identity: "44e917b00c89ed0313d3e21a1e7813aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue0 });
 	{
@@ -1490,7 +1490,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::lent_closures::Tagged",
-		identity: "80a78b3bdb5efb68842768e1141367cf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	{
@@ -1614,7 +1614,7 @@ export function panicCaseHashSetRetain(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::lent_closures::Tagged",
-		identity: "80a78b3bdb5efb68842768e1141367cf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, dropGlue4);
 	{
@@ -1731,7 +1731,7 @@ export function panicCaseHeapRetain(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::lent_closures::Tagged",
-		identity: "80a78b3bdb5efb68842768e1141367cf",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	{
@@ -1846,7 +1846,7 @@ export function panicCaseHashEntry(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, testground::kit::Tick)",
-		identity: "44e917b00c89ed0313d3e21a1e7813aa",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, Tick, RandomState>;
 	{
@@ -2226,10 +2226,10 @@ export const impl9 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 export const impl10 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const closureOf$1743228593190514389_122031 = (): {
+const closureOf$[crate]_122031 = (): {
 	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Tagged;
 }["call"] => {
-	return Island.closureMade("1743228593190514389:122031", [], (parameter: [number, number]): Tagged => {
+	return Island.closureMade("[crate]:122031", [], (parameter: [number, number]): Tagged => {
 		let value!: number;
 		let tag!: number;
 		const patternValue = parameter;
@@ -2240,9 +2240,9 @@ const closureOf$1743228593190514389_122031 = (): {
 		} satisfies Tagged;
 	});
 };
-Island.registerClosure("1743228593190514389:122031", Island.of<[]>({
+Island.registerClosure("[crate]:122031", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$1743228593190514389_122031);
+}), closureOf$[crate]_122031);

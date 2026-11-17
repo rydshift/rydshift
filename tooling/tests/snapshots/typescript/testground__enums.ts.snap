@@ -376,7 +376,7 @@ function references(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::enums::Direction",
-		identity: "10e445709e7e36f4f1a32792c00e1d1d",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "North",
@@ -472,7 +472,7 @@ function references(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::enums::Direction",
-			identity: "10e445709e7e36f4f1a32792c00e1d1d",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "North",
@@ -1322,7 +1322,7 @@ export function indexedCopies(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::enums::Slot",
-		identity: "07c3147391cf4245d831006f74a4e9bc",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Empty",
@@ -1766,7 +1766,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1787,7 +1787,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1808,7 +1808,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::result::Result<u8, u8>",
-			identity: "961857f91dda5a80661380aba6e42584",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "Ok",
 				value: 0
@@ -1829,7 +1829,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::cmp::Ordering",
-			identity: "ac6755d55b0abcc9c0d2eff5e0e3673a",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([
 				{
 					name: "Less",
@@ -1922,7 +1922,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1942,7 +1942,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1966,7 +1966,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1986,7 +1986,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -2001,7 +2001,7 @@ function discriminants(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u32",
-			identity: "79f19461b401588885a89e43144b08f1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [boolean, boolean, DiscriminantObject];
@@ -2055,7 +2055,7 @@ function discriminants(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies Option<number>[]), pointed$1743228593190514389_51351), Discriminant.Hash, {
+	] satisfies Option<number>[]), pointed$[crate]_51351), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2064,7 +2064,7 @@ function discriminants(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::mem::Discriminant<core::option::Option<u8>>",
-		identity: "8a522e22e636e3b77ea41b9f40e89c39",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v3!: Arguments;
@@ -2173,7 +2173,7 @@ function discriminants(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::enums::Level",
-		identity: "76bcf6832e557a46dd83c1254a0d000f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Low",
@@ -2494,7 +2494,7 @@ function discriminants(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$1743228593190514389_51742), Discriminant.Hash, {
+	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_51742), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2503,7 +2503,7 @@ function discriminants(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::mem::Discriminant<testground::enums::Shape>",
-		identity: "555e4358050d43d5886a3d62510aa64b",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v12!: Arguments;
@@ -2785,7 +2785,7 @@ function tagField(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::enums::Event",
-		identity: "45164f9685c28633c0d95220fb920667",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([
 			{
 				name: "Click",
@@ -3053,7 +3053,7 @@ export const impl51 = { clone: (arg0: Event, _at?: Location) => {
 export const impl53 = { eq: (arg0: Event, arg1: Event, _at?: Location) => {
 	return eq6(arg0, arg1);
 } };
-const pointed$1743228593190514389_51351: {
+const pointed$[crate]_51351: {
 	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): DiscriminantObject;
 }["call"] = (argument0: Option<number>): DiscriminantObject => {
 	return genericDiscriminant<Option<number>>(argument0, {
@@ -3068,7 +3068,7 @@ const pointed$1743228593190514389_51351: {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -3078,11 +3078,11 @@ const pointed$1743228593190514389_51351: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("1743228593190514389:51351", pointed$1743228593190514389_51351);
-const pointed$1743228593190514389_51742: {
+Island.registerValue("[crate]:51351", pointed$[crate]_51351);
+const pointed$[crate]_51742: {
 	"call"(arg0: Shape, caller0?: Location, traitCaller?: Location): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("1743228593190514389:51742", pointed$1743228593190514389_51742);
+Island.registerValue("[crate]:51742", pointed$[crate]_51742);

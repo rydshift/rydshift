@@ -195,7 +195,7 @@ function items(stop: number): MapIter<[number | bigint, number], Option<[number,
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$14629720482148429004_32218(stop));
+	}), closureOf$[crate]_32218(stop));
 }
 export function main(): undefined {
 	const found: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
@@ -207,7 +207,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::collect_fallible::Noisy)",
-		identity: "28c41bd4cddd9d5c32dc0c0161a7272f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	let live = true;
@@ -240,7 +240,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u32, fixtures::collect_fallible::Noisy)",
-				identity: "28c41bd4cddd9d5c32dc0c0161a7272f",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, { value: dropGlue0 });
 			{
@@ -270,7 +270,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(u32, fixtures::collect_fallible::Noisy)",
-						identity: "28c41bd4cddd9d5c32dc0c0161a7272f",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue0 });
 					{
@@ -304,7 +304,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let v4!: Arguments;
@@ -331,7 +331,7 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE);
 							let v5!: Arguments;
@@ -409,7 +409,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::collect_fallible::Noisy",
-								identity: "17f5524056983833e4e61c0e00eabd2b",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
@@ -440,7 +440,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v7!: Arguments;
@@ -471,7 +471,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v8!: Arguments;
@@ -549,7 +549,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::collect_fallible::Noisy",
-										identity: "17f5524056983833e4e61c0e00eabd2b",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
@@ -662,7 +662,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(fixtures::collect_fallible::Loud, u32)",
-												identity: "a058f8b437b0f568d020c5a09d3ab9df",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v14!: Arguments;
@@ -695,7 +695,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(fixtures::collect_fallible::Loud, char)",
-												identity: "f957a08651c5e0a6395536085e100a17",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v15!: Arguments;
@@ -726,7 +726,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "fixtures::collect_fallible::Loud",
-												identity: "c3e99c8e9c1fb931619b4c69fd25ba17",
+												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v16!: Arguments;
@@ -1053,11 +1053,11 @@ export const impl5 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
 export const impl6 = { cmp: (arg0: Loud, arg1: Loud) => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$14629720482148429004_32218 = (stop2: number): {
+const closureOf$[crate]_32218 = (stop2: number): {
 	"call"(arg0: [number | bigint, number], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
 }["call"] => {
 	const stop3: number = stop2;
-	return Island.closureMade("14629720482148429004:32218", [stop2], (parameter: [number | bigint, number]): Option<[number, Noisy]> => {
+	return Island.closureMade("[crate]:32218", [stop2], (parameter: [number | bigint, number]): Option<[number, Noisy]> => {
 		let index!: number | bigint;
 		let key!: number;
 		const patternValue = parameter;
@@ -1071,11 +1071,11 @@ const closureOf$14629720482148429004_32218 = (stop2: number): {
 		});
 	});
 };
-Island.registerClosure("14629720482148429004:32218", Island.of<[number]>({
+Island.registerClosure("[crate]:32218", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$14629720482148429004_32218);
+}), closureOf$[crate]_32218);

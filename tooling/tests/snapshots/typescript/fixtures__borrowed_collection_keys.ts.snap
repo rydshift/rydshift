@@ -52,7 +52,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::borrowed_collection_keys::Key, i32)",
-		identity: "9672bf24098182622fe2ec2987978b1a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<Key, number, BuildHasherDefault>;
 	HashMap.insert(hashMap, { 0: RustString.toString("alpha", Str.Display) } satisfies Key, 10);
@@ -142,7 +142,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::borrowed_collection_keys::Key",
-		identity: "822268bb1c0556a5dc26eff71439e107",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashSet<Key, BuildHasherDefault>;
 	HashSet.insert(hashSet, { 0: RustString.toString("beta", Str.Display) } satisfies Key);

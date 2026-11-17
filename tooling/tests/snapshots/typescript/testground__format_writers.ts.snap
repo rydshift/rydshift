@@ -73,7 +73,7 @@ export function default_(): Pieces {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies RustString[],
 		failAfter: Option.Default<number | bigint>().default() satisfies Option<number | bigint>
@@ -449,7 +449,7 @@ function writers(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies RustString[],
 		failAfter: some(2)
@@ -590,7 +590,7 @@ export function fmt3(self: Point, formatter: Formatter): Result<undefined, FmtEr
 			copy: true,
 			freeze: true,
 			name: "f64",
-			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -607,7 +607,7 @@ export function fmt3(self: Point, formatter: Formatter): Result<undefined, FmtEr
 			copy: true,
 			freeze: true,
 			name: "f64",
-			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -631,7 +631,7 @@ export function fmt4(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -654,7 +654,7 @@ export function fmt4(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 			copy: true,
 			freeze: true,
 			name: "&str",
-			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -701,7 +701,7 @@ export function fmt8(self: Secret, formatter: Formatter): Result<undefined, FmtE
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -875,7 +875,7 @@ function builders(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Bag, { 0: Vec.made(Vec.new(), {
 		size: 1,
@@ -883,7 +883,7 @@ function builders(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[] } satisfies Bag] satisfies [Bag, Bag];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl7.fmt), Fmt.arg(args9[1], impl7.fmt)] satisfies Argument[];
@@ -926,7 +926,7 @@ function builders(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Table, { 0: Vec.made([["a", 1] satisfies [string, number]] satisfies [string, number][], {
 		size: 24,
@@ -940,7 +940,7 @@ function builders(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Table] satisfies [Table, Table];
 	const args12: Argument[] = [Fmt.arg(args11[0], impl8.fmt), Fmt.arg(args11[1], impl8.fmt)] satisfies Argument[];
@@ -983,7 +983,7 @@ function builders(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Tags, { shown: 3 } satisfies Secret] satisfies [Tags, Secret];
 	const args14: Argument[] = [Fmt.arg(args13[0], impl9.fmt), Fmt.arg(args13[1], impl10.fmt)] satisfies Argument[];
@@ -1023,7 +1023,7 @@ function builders(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Bag] satisfies [Pair, Bag];
 	const args16: Argument[] = [Fmt.arg(args15[0], impl6.fmt), Fmt.arg(args15[1], impl7.fmt)] satisfies Argument[];
@@ -1118,7 +1118,7 @@ function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), " ", { borrow: (value: RustString) => {
 		return value.text;
@@ -1157,7 +1157,7 @@ function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), " ", { borrow: (value: RustString) => {
 		return value.text;

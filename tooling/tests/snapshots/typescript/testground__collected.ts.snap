@@ -520,7 +520,7 @@ function louds(names: string[] | SliceMut<string>): Loud[] {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Loud",
-		identity: "73a8d1d3932ea33c67876ac8048cb031",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -538,7 +538,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$1743228593190514389_32496();
+					s = closureOf$[crate]_32496();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -724,7 +724,7 @@ function collections(): undefined {
 			copy: true,
 			freeze: true,
 			name: "usize",
-			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	} });
@@ -1019,7 +1019,7 @@ function keepOdd(values: Tick[]): Tick[] {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "7e692ca8ef05ac5065efccea18810208",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Tick[];
 			let live2 = true;
@@ -1887,10 +1887,10 @@ export const impl9 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl7
 };
-const closureOf$1743228593190514389_32496 = (): {
+const closureOf$[crate]_32496 = (): {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] => {
-	return Island.closureMade("1743228593190514389:32496", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:32496", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1909,9 +1909,9 @@ const closureOf$1743228593190514389_32496 = (): {
 		}
 	});
 };
-Island.registerClosure("1743228593190514389:32496", Island.of<[]>({
+Island.registerClosure("[crate]:32496", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$1743228593190514389_32496);
+}), closureOf$[crate]_32496);

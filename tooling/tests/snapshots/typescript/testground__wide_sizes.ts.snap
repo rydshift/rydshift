@@ -329,7 +329,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, &str)",
-		identity: "099fea17d9290e468395a673e2400f27",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let keys: (number | bigint)[] = Iter.collectVec(Iter.copied(HashMap.keys(counts)), void 0, {
@@ -338,7 +338,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortUnstable(keys, Usize.PartialOrd, {
@@ -347,7 +347,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const ordered: BTreeMap<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Range.new<number | bigint>(0, 4), (step: number | bigint): [number | bigint, number | bigint] => {
@@ -361,7 +361,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize)",
-		identity: "ce3c4d08e54167fc7110ce89ed266335",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -427,7 +427,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(values, 0);
@@ -529,7 +529,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByKey(keyed, (text: string): number | bigint => {
@@ -546,7 +546,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -557,7 +557,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "usize",
-			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Iter.collectVec(IntegerCrossing.iterator(Str.charIndices("aé€"), (crossed) => {
@@ -576,7 +576,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "(usize, char)",
-			identity: "2bc8edfae49e534b248c2b283918dd7c",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		keyed
@@ -634,7 +634,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})))] satisfies [number | bigint];
 	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
@@ -695,7 +695,7 @@ export function panicCaseVectorReserveByBytes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies bigint[];
 	Vec.reserve(huge, Usize.div(18446744073709551615n, 4, panicSite9), {
@@ -704,7 +704,7 @@ export function panicCaseVectorReserveByBytes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
@@ -716,7 +716,7 @@ export function panicCaseDequeWithCapacityByBytes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;

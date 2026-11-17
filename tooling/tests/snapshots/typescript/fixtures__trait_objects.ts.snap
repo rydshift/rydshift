@@ -306,7 +306,7 @@ function upcasts(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::trait_objects::Person",
-			identity: "a7242faf0a3d9923e7de387ad7ed4f73",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -593,7 +593,7 @@ function countedUpcasts(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::trait_objects::Person",
-			identity: "a7242faf0a3d9923e7de387ad7ed4f73",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -931,7 +931,7 @@ function transitiveFormatting(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::trait_objects::Steps",
-					identity: "be79082343c3bd3fc44896addb4ab6ab",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1074,7 +1074,7 @@ function iteratorSupertrait(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::trait_objects::Countdown",
-			identity: "256f0962abf8ce7d5231c4b8ec260acb",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1325,7 +1325,7 @@ function sharedTraitObjects(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::trait_objects::Steps",
-					identity: "be79082343c3bd3fc44896addb4ab6ab",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2141,7 +2141,7 @@ function boxedDropOrder(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::trait_objects::Steps",
-			identity: "be79082343c3bd3fc44896addb4ab6ab",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2190,7 +2190,7 @@ function boxedDropOrder(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::trait_objects::Steps",
-					identity: "be79082343c3bd3fc44896addb4ab6ab",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2261,7 +2261,7 @@ function boxedDropOrder(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn fixtures::trait_objects::Counter>",
-		identity: "5164b16f7cb03a9592cf4ec2e9d77f15",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2308,7 +2308,7 @@ function boxedDropOrder(): undefined {
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v!: Arguments;
@@ -2364,7 +2364,7 @@ function boxedDropOrder(): undefined {
 							copy: false,
 							freeze: true,
 							name: "fixtures::trait_objects::Steps",
-							identity: "be79082343c3bd3fc44896addb4ab6ab",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -2435,7 +2435,7 @@ function boxedDropOrder(): undefined {
 							copy: false,
 							freeze: true,
 							name: "fixtures::trait_objects::Steps",
-							identity: "be79082343c3bd3fc44896addb4ab6ab",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -2595,7 +2595,7 @@ function boxedFunction(): undefined {
 			copy: true,
 			freeze: true,
 			name: "fn() -> i32",
-			identity: "42a600dd924c31b8173a6267f358a86e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2670,7 +2670,7 @@ function check(value: number): Result<number, Dyn<ErrorVtable>> {
 				copy: false,
 				freeze: true,
 				name: "fixtures::trait_objects::Rejected",
-				identity: "62874164f1691e24249b5aa6a1e40a00",
+				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3058,4 +3058,4 @@ export const impl14 = { description: (arg0: {
 }["call"]) => {
 	return description(arg0);
 } };
-Island.registerValue("14629720482148429004:6873", answer);
+Island.registerValue("[crate]:6873", answer);

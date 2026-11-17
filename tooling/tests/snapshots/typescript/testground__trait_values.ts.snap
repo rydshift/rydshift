@@ -260,7 +260,7 @@ function phantoms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::trait_values::Marker",
-		identity: "df4bb60b3b7a567b69278c898cf9ea54",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt), Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
@@ -297,7 +297,7 @@ function phantoms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::trait_values::Marker",
-		identity: "df4bb60b3b7a567b69278c898cf9ea54",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -353,7 +353,7 @@ function phantoms(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		marked<RustString>(void 0, {
@@ -368,7 +368,7 @@ function phantoms(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		marked<Option<[number, string]>>(void 0, {
@@ -377,7 +377,7 @@ function phantoms(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<(u8, &str)>",
-			identity: "19293f8e81b816b006c275a97572b3db",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -447,7 +447,7 @@ function phantoms(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u16",
-			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		three
@@ -459,7 +459,7 @@ function phantoms(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i64",
-			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).fmt),
 		Fmt.arg(args13[0], U8.Display.fmt),
@@ -475,7 +475,7 @@ function phantoms(): undefined {
 			copy: true,
 			freeze: true,
 			name: "char",
-			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).fmt),
 		Fmt.arg(args13[2], RustString.Display.fmt)
@@ -1113,7 +1113,7 @@ function runtimeValues(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_values::Counter",
-			identity: "8b6e6a4b92613e063fcf5363dc36d72e",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1212,7 +1212,7 @@ function runtimeValues(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::trait_values::Counter",
-							identity: "8b6e6a4b92613e063fcf5363dc36d72e",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1611,7 +1611,7 @@ function ownedAndSelected(): undefined {
 			copy: true,
 			freeze: true,
 			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1631,7 +1631,7 @@ function ownedAndSelected(): undefined {
 					copy: true,
 					freeze: true,
 					name: "u8",
-					identity: "cfb1622e7734f8af272d8d182905dc25",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1651,7 +1651,7 @@ function ownedAndSelected(): undefined {
 							copy: true,
 							freeze: true,
 							name: "u8",
-							identity: "cfb1622e7734f8af272d8d182905dc25",
+							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1671,7 +1671,7 @@ function ownedAndSelected(): undefined {
 									copy: true,
 									freeze: true,
 									name: "u8",
-									identity: "cfb1622e7734f8af272d8d182905dc25",
+									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1691,7 +1691,7 @@ function ownedAndSelected(): undefined {
 											copy: true,
 											freeze: true,
 											name: "f64",
-											identity: "ac4203ffdec97ce4180c889da671fbaf",
+											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -1711,7 +1711,7 @@ function ownedAndSelected(): undefined {
 													copy: true,
 													freeze: true,
 													name: "f64",
-													identity: "ac4203ffdec97ce4180c889da671fbaf",
+													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -2185,4 +2185,4 @@ export const impl14 = {
 	},
 	owned_0: impl13
 };
-Island.registerValue("1743228593190514389:5483", Selected.incremented);
+Island.registerValue("[crate]:5483", Selected.incremented);

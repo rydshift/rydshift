@@ -638,7 +638,7 @@ export function partialCmp3(self: Priority, other: Priority): Option<OrderingTyp
 function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$1743228593190514389_76935(amount);
+	return closureOf$[crate]_76935(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -739,7 +739,7 @@ export function moreBasics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "i32",
-			identity: "a77070c6165673104bf2e9da707ee6e0",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) } satisfies Bag, 1, panicSite13),
 		scalar
@@ -894,7 +894,7 @@ export function moreBasics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::generic_values::basics::Ranked",
-		identity: "99a5bd3672c17095c77ab4a9f8ff792f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(ranked, impl29, {
@@ -909,7 +909,7 @@ export function moreBasics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::generic_values::basics::Ranked",
-		identity: "99a5bd3672c17095c77ab4a9f8ff792f",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -948,7 +948,7 @@ export function moreBasics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::generic_values::basics::Scalar",
-			identity: "d0520b6ddff909eb7d735dabd6e53145",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -981,7 +981,7 @@ export function moreBasics(): undefined {
 					copy: true,
 					freeze: true,
 					name: "testground::generic_values::basics::Scalar",
-					identity: "d0520b6ddff909eb7d735dabd6e53145",
+					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1040,7 +1040,7 @@ export function moreBasics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn testground::generic_values::basics::Describe>",
-		identity: "4a6456f33982b592086f04e77fafc073",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -1452,7 +1452,7 @@ export function basics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::generic_values::basics::Scalar",
-			identity: "d0520b6ddff909eb7d735dabd6e53145",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1480,7 +1480,7 @@ export function basics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::generic_values::basics::Scalar",
-			identity: "d0520b6ddff909eb7d735dabd6e53145",
+			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1779,19 +1779,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$1743228593190514389_76935 = (amount2: number): {
+const closureOf$[crate]_76935 = (amount2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("1743228593190514389:76935", [amount2], (value2: number): number => {
+	return Island.closureMade("[crate]:76935", [amount2], (value2: number): number => {
 		return I32.Add.add(value2, amount3, panicSite12);
 	});
 };
-Island.registerClosure("1743228593190514389:76935", Island.of<[number]>({
+Island.registerClosure("[crate]:76935", Island.of<[number]>({
 	encode: (writer, value3) => {
 		Island.i32.encode(writer, value3[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$1743228593190514389_76935);
+}), closureOf$[crate]_76935);

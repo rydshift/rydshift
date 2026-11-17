@@ -5,9 +5,9 @@ import "@rydshift/mirror/held";
 import "./fixtures_browser.std-locations.ts";
 import { U8, U32, Closure, Island, Tuple, Discriminant, Location, Browser } from "@rydshift/mirror";
 import type { WorkerScope, Remade } from "@rydshift/mirror";
-import { EventListener } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/events.ts";
-import { onMessage2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker.ts";
-import { impl1 as impl1_2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker/sides.ts";
+import { EventListener } from "./deps/rydshift-0.1.0-[crate]/web/events.ts";
+import { onMessage2 } from "./deps/rydshift-0.1.0-[crate]/web/worker.ts";
+import { impl1 as impl1_2 } from "./deps/rydshift-0.1.0-[crate]/web/worker/sides.ts";
 import "./fixtures_browser.registrations.ts";
 Browser.serveWorker((worker: WorkerScope<number, number>): undefined => {
 	const replying: WorkerScope<number, number> = worker;
@@ -32,7 +32,7 @@ Browser.serveWorker((worker: WorkerScope<number, number>): undefined => {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -40,7 +40,7 @@ Browser.serveWorker((worker: WorkerScope<number, number>): undefined => {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
@@ -49,7 +49,7 @@ Browser.serveWorker((worker: WorkerScope<number, number>): undefined => {
 		copy: false,
 		freeze: true,
 		name: "fixtures_browser::workers::ask_closure::{{closure}}::{{closure}}",
-		identity: "09bbaa0ef791659690d513ef9c4d4c4a",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	return;

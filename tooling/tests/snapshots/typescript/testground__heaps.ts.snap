@@ -247,7 +247,7 @@ function tagged(): Tagged[] {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Tagged",
-		identity: "1354f9c75ddda7c94630dab00a7dbb47",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -273,7 +273,7 @@ function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHe
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Ranked",
-		identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 }
@@ -286,7 +286,7 @@ function ranks(heap2: BinaryHeap<Ranked>): number[] {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -313,7 +313,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 						copy: false,
 						freeze: true,
 						name: "testground::heaps::Ranked",
-						identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					let live3 = true;
@@ -488,7 +488,7 @@ function order(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), I32.PartialOrd, {
 		size: 4,
@@ -496,7 +496,7 @@ function order(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let collected: BinaryHeap<number> = Iter.collectBinaryHeap(Vec.intoIter<number>([
@@ -511,7 +511,7 @@ function order(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -610,7 +610,7 @@ function order(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), U32.PartialOrd, {
 		size: 4,
@@ -618,7 +618,7 @@ function order(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BinaryHeap.append(collected, other);
@@ -715,7 +715,7 @@ function order(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Tagged",
-		identity: "1354f9c75ddda7c94630dab00a7dbb47",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -760,7 +760,7 @@ function order(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Tagged",
-		identity: "1354f9c75ddda7c94630dab00a7dbb47",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -780,7 +780,7 @@ function order(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
@@ -808,7 +808,7 @@ function order(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Ranked",
-		identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies BinaryHeap<Ranked>;
 	{
@@ -958,7 +958,7 @@ function order(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::heaps::Ranked",
-						identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), impl4, {
 						size: 24,
@@ -972,7 +972,7 @@ function order(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::heaps::Ranked",
-						identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0), dropGlue0);
 					tmp2 = t2;
@@ -1163,7 +1163,7 @@ function guards(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Ranked",
-		identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let live5 = true;
@@ -1460,7 +1460,7 @@ function guards(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::heaps::Ranked",
-								identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
+								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies BinaryHeap<Ranked>;
 							{
@@ -1509,7 +1509,7 @@ function guards(): undefined {
 										copy: true,
 										freeze: true,
 										name: "u32",
-										identity: "79f19461b401588885a89e43144b08f1",
+										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let greatest5!: PeekMut<number>;
@@ -1944,5 +1944,5 @@ export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) 
 export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 	return cmp2(arg0, arg1);
 } };
-Island.registerValue("1743228593190514389:1937", PANICKING());
-Island.registerValue("1743228593190514389:1938", BUDGET());
+Island.registerValue("[crate]:1937", PANICKING());
+Island.registerValue("[crate]:1938", BUDGET());

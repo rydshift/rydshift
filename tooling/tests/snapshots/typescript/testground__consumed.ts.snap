@@ -270,7 +270,7 @@ function louds(names: string[] | SliceMut<string>): Loud[] {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Loud",
-		identity: "73a8d1d3932ea33c67876ac8048cb031",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -288,7 +288,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$1743228593190514389_40098();
+					s = closureOf$[crate]_40098();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -553,7 +553,7 @@ function sums(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Names;
 	let s!: {
@@ -2848,7 +2848,7 @@ export function panicCaseProductHoldingIterator(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&str",
-		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Names;
 	let s!: {
@@ -3253,10 +3253,10 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 export const impl5 = { consume: (arg0: Loud) => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
-const closureOf$1743228593190514389_40098 = (): {
+const closureOf$[crate]_40098 = (): {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] => {
-	return Island.closureMade("1743228593190514389:40098", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:40098", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -3275,9 +3275,9 @@ const closureOf$1743228593190514389_40098 = (): {
 		}
 	});
 };
-Island.registerClosure("1743228593190514389:40098", Island.of<[]>({
+Island.registerClosure("[crate]:40098", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$1743228593190514389_40098);
+}), closureOf$[crate]_40098);
