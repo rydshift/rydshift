@@ -175,7 +175,8 @@ extension Box {
         }
     }
 
-    /// `impl DoubleEndedIterator for Box<I>`: `next_back` and `nth_back` are `Held`'s.
+    /// `impl DoubleEndedIterator for Box<I>`: `next_back` and `nth_back` are `Held`'s, and `rfold`
+    /// and `try_rfold` Rust's defaults over them.
     public enum DoubleEndedIterator<Held: DoubleEndedIteratorWitness, ItemGlue: DropGlue>:
         DoubleEndedIteratorWitness
     where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {

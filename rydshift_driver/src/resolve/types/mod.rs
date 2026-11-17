@@ -332,7 +332,7 @@ impl<'tcx> Resolver<'tcx> {
                 let Some(trait_def) = self.tcx.trait_of_assoc(associated_def) else {
                     return self.unresolved_type(ty, span);
                 };
-                if self.resolving_iterator_try_fold()
+                if self.resolving_short_circuiting_fold()
                     && !self.is_user(trait_def)
                     && super::paths::std_path(self.tcx, trait_def) == "core::ops::try_trait::Try"
                     && let Ok(normalized) = self.tcx.try_normalize_erasing_regions(

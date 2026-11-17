@@ -41,6 +41,21 @@ public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.nthBack(place, index)
     }
+    /// Rust's `rfold` of `&mut I`, its `try_rfold`, which is what the borrow reaches.
+    override func rfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try Witness.tryRfold(place, initial) {
+            (accumulated: Accumulated, item: Witness.Bound0.Item) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        })
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryRfold(place, initial, folder)
+    }
 }
 
 /// An exact-size iterator behind `&mut`.
@@ -59,6 +74,21 @@ where Back.Value == Exact.Value, Back.Bound0 == Exact.Bound0 {
     }
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Back.Bound0.Item? {
         try Back.nthBack(place, index)
+    }
+    /// Rust's `rfold` of `&mut I`, its `try_rfold`, which is what the borrow reaches.
+    override func rfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try Back.tryRfold(place, initial) {
+            (accumulated: Accumulated, item: Back.Bound0.Item) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        })
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Back.tryRfold(place, initial, folder)
     }
     override func lenImpl() throws(Panic) -> Swift.UInt { try Exact.len(place.value) }
 }

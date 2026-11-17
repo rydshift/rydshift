@@ -125,6 +125,7 @@ impl<'ir> Lowering<'ir, '_> {
                 own: &adt.generics,
                 params: declared_fields,
                 output: &made.ty,
+                folds: None,
             };
             self.handed_callables(
                 &mut values,
@@ -243,6 +244,7 @@ impl<'ir> Lowering<'ir, '_> {
             own: &adt.generics,
             params: Vec::new(),
             output: &declared_field.ty,
+            folds: None,
         };
         let handed = self.handed_callables(&mut [], &[], &callee, type_arguments, span, out)?;
         self.given_back(read, handed.given, span, out)

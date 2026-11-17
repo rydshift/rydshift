@@ -20,6 +20,7 @@ use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
+use crate::items::folds::{Fold, fit_folders};
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -39,6 +40,9 @@ pub(crate) struct Callee<'callee> {
     /// The declared type of each parameter, the receiver's first.
     pub(crate) params: Vec<Cow<'callee, Type>>,
     pub(crate) output: &'callee Type,
+    /// The fold of the iterator traits it is an impl's own of, whose folder it takes as the
+    /// runtime's witnesses hand it.
+    pub(crate) folds: Option<Fold>,
 }
 
 /// The parameter of `owning` that `ty` is, where it is one.
@@ -206,6 +210,9 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|generics| erased(generics, ErasedOf::Parent))
             .unwrap_or_default();
         functions.extend(erased(callee.own, ErasedOf::Function));
+        if let Some(fold) = callee.folds {
+            fit_folders(fold, &mut functions);
+        }
         // A closure handed where the callee holds a generic type is held in a constant first,
         // as `closure_held` says; one handed as a function it erases crosses as its `Owning`.
         let erased_params: Vec<&GenericParamId> =

@@ -129,6 +129,7 @@ impl<'ir> Lowering<'ir, '_> {
             own: &function.generics,
             params: function.parameter_types(),
             output: &function.output,
+            folds: None,
         };
         let argument_types: Vec<&Type> = instantiated.iter().collect();
         let handed = self.handed_callables(
@@ -323,6 +324,7 @@ impl<'ir> Lowering<'ir, '_> {
             own: &declared.generics,
             params: declared.params.iter().map(Cow::Borrowed).collect(),
             output: &declared.output,
+            folds: None,
         };
         let argument_types: Vec<&Type> = params.iter().collect();
         let handed = self.handed_callables(

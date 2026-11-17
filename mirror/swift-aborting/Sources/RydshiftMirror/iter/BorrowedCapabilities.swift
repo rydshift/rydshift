@@ -42,6 +42,21 @@ public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
     override func nthBackImpl(_ index: Swift.UInt) -> Witness.Bound0.Item? {
         Witness.nthBack(place, index)
     }
+    /// Rust's `rfold` of `&mut I`, its `try_rfold`, which is what the borrow reaches.
+    override func rfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
+    ) -> Accumulated {
+        folded(Witness.tryRfold(place, initial) {
+            (accumulated: Accumulated, item: Witness.Bound0.Item) -> Flow<Accumulated, Never> in
+            .proceed(folder(accumulated, item))
+        })
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.tryRfold(place, initial, folder)
+    }
 }
 
 /// An exact-size iterator behind `&mut`.
@@ -60,6 +75,21 @@ where Back.Value == Exact.Value, Back.Bound0 == Exact.Bound0 {
     }
     override func nthBackImpl(_ index: Swift.UInt) -> Back.Bound0.Item? {
         Back.nthBack(place, index)
+    }
+    /// Rust's `rfold` of `&mut I`, its `try_rfold`, which is what the borrow reaches.
+    override func rfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Back.Bound0.Item) -> Accumulated
+    ) -> Accumulated {
+        folded(Back.tryRfold(place, initial) {
+            (accumulated: Accumulated, item: Back.Bound0.Item) -> Flow<Accumulated, Never> in
+            .proceed(folder(accumulated, item))
+        })
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Back.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Back.tryRfold(place, initial, folder)
     }
     override func lenImpl() -> Swift.UInt { Exact.len(place.value) }
 }

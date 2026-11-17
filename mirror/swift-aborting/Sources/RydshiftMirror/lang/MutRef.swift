@@ -278,7 +278,8 @@ extension MutRef {
         public static func _dropValue(_ iterator: MutRef<T>) {}
     }
 
-    /// `impl DoubleEndedIterator for &mut I`: `next_back` and `nth_back` are `Held`'s.
+    /// `impl DoubleEndedIterator for &mut I`: `next_back`, `nth_back` and `try_rfold` are `Held`'s,
+    /// and `rfold` its `try_rfold`.
     public enum DoubleEndedIterator<Held: DoubleEndedIteratorWitness, ItemGlue: DropGlue>:
         DoubleEndedIteratorWitness
     where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
@@ -291,6 +292,23 @@ extension MutRef {
 
         public static func nthBack(_ iterator: MutRef<MutRef<T>>, _ index: Swift.UInt) -> Held.Bound0.Item? {
             Held.nthBack(iterator.value, index)
+        }
+
+        public static func rfold<Accumulated>(
+            _ iterator: MutRef<T>, _ initial: Accumulated,
+            _ folder: Owning<Accumulated, Held.Bound0.Item, Accumulated>
+        ) -> Accumulated {
+            folded(Held.tryRfold(iterator, initial) {
+                (accumulated: Accumulated, item: Held.Bound0.Item) -> Flow<Accumulated, Never> in
+                .proceed(folder.call(accumulated, item))
+            })
+        }
+
+        public static func tryRfold<Accumulated, Stop>(
+            _ iterator: MutRef<MutRef<T>>, _ initial: Accumulated,
+            _ folder: (Accumulated, Held.Bound0.Item) -> Flow<Accumulated, Stop>
+        ) -> Flow<Accumulated, Stop> {
+            Held.tryRfold(iterator.value, initial, folder)
         }
     }
 

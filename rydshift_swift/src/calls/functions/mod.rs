@@ -21,6 +21,7 @@ use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
 use crate::generics::{own_bound, type_params};
 use crate::index::Owner;
+use crate::items::folds;
 use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
@@ -278,6 +279,13 @@ impl<'ir> Lowering<'ir, '_> {
             own: &function.generics,
             params: function.parameter_types(),
             output: &function.output,
+            folds: match owner {
+                Owner::TraitImpl(implementation) => implementation
+                    .trait_ref
+                    .as_ref()
+                    .and_then(|trait_ref| folds::overridden(trait_ref.trait_id, &name)),
+                Owner::Module | Owner::Inherent(_) | Owner::Trait(_) => None,
+            },
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(

@@ -4,6 +4,7 @@ pub(crate) mod adts;
 mod constants;
 pub(crate) mod consts;
 mod defaults;
+pub(crate) mod folds;
 mod impls;
 mod inherent;
 pub(crate) mod inout;
@@ -21,9 +22,7 @@ pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::item::{Code, Function, Trait};
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::Type;
 
 use self::inout::{member_place, passed_directly};
 use self::names::{laid_default, method_name};
@@ -33,7 +32,7 @@ use crate::body::owned::Layer;
 use crate::body::references::mut_ref;
 use crate::body::{Dest, Lowering, MachineScope};
 use crate::drops::glues::drop_glue_parameter;
-use crate::generics::callables::{ErasedAs, ErasedOf, erased};
+use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::type_params;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
@@ -89,53 +88,8 @@ impl<'ir> SwiftCodegen<'ir> {
             .map(|generics| erased(generics, ErasedOf::Parent))
             .unwrap_or_default();
         functions.extend(erased(&function.generics, ErasedOf::Function));
-        // The runtime's iterator witness owns ordinary two-argument fold and try-fold folders.
-        let iterator_method = matches!(
-            member,
-            Member::TraitImpl {
-                trait_id: TraitId::Std(StdTrait::Iterator),
-                ..
-            }
-        );
-        let method_name = self.symbol_name(function.symbol);
-        if matches!(method_name.as_deref(), Some("fold" | "try_fold")) && iterator_method {
-            for erased in &mut functions {
-                erased.located = false;
-                if method_name.as_deref() == Some("try_fold") {
-                    erased.held = ErasedAs::Function;
-                }
-            }
-        }
-        let try_fold = if iterator_method && method_name.as_deref() == Some("try_fold") {
-            match (&function.output, &function.code) {
-                (Type::Parameter(result), Code::Body { params, .. }) => params
-                    .get(1)
-                    .map(|initial| (result.clone(), initial.ty.clone())),
-                (
-                    Type::Unit
-                    | Type::Never
-                    | Type::Bool
-                    | Type::Char
-                    | Type::Str
-                    | Type::Int(_)
-                    | Type::Float(_)
-                    | Type::Projection { .. }
-                    | Type::Reference { .. }
-                    | Type::Tuple(_)
-                    | Type::Array { .. }
-                    | Type::Slice(_)
-                    | Type::Function { .. }
-                    | Type::TraitObject(_)
-                    | Type::Host(_)
-                    | Type::Adt(..)
-                    | Type::Std(_, _),
-                    _,
-                )
-                | (_, Code::Island(_)) => None,
-            }
-        } else {
-            None
-        };
+        let name = self.symbol_name(function.symbol);
+        let try_fold = folds::fitted_fold(&member, name.as_deref(), function, &mut functions);
         let previous_try_fold = self.try_fold.replace(try_fold);
         let previous = self.erased.replace(functions);
         // Each bound's witness is named by its index, the parent's bounds first.
