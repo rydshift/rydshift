@@ -142,6 +142,22 @@ pub fn families_through(scope: &Global) {
     Holder::<Boxes>(std::marker::PhantomData).send::<u8>(scope);
 }
 
+/// Spawns a worker whose messages are of the type a generic caller hands it.
+pub fn spawning_for<Value: 'static>(scope: &Global, _value: Value) {
+    let _ = Worker::spawn(scope, held::<Value>);
+}
+
+/// Hands on a closure written in generic code, which reaches a worker's message only as the type
+/// another generic function spawns for.
+pub fn closing_over<Captured: Copy + 'static>(scope: &Global, captured: Captured) {
+    spawning_for(scope, move || captured);
+}
+
+/// Closes over a byte, through generic code that spawns a worker for the closure's type.
+pub fn closed_through(scope: &Global) {
+    closing_over(scope, 7_u8);
+}
+
 /// What spawns a worker for the hasher it is hashed into, which the runtime's own hashing hands
 /// as a handle.
 pub struct Keyed<'scope> {

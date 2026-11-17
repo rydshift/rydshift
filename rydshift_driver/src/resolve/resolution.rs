@@ -98,9 +98,8 @@ pub fn resolve_crate<'tcx>(
     };
     // Before the layouts settle, as the call of each instance a closure is registered for
     // demands the layouts it hands.
-    let closure_instances = resolver.closure_instances();
+    let (closure_instances, linked_closure_instances) = resolver.crossing_instances();
     let value_instances = resolver.value_instances();
-    let linked_closure_instances = resolver.linked_closure_instances();
     let linked_value_instances = resolver.linked_value_instances();
     let settled = resolver.settle_layouts();
     resolver.refuse_late_closures(&closure_instances, &linked_closure_instances);

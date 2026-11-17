@@ -108,6 +108,20 @@ type Needs<'tcx> = FxHashMap<DefId, Vec<LayoutNeed<'tcx>>>;
 
 impl<'tcx> Resolver<'tcx> {
     /// Settles what each item needs and each site hands on.
+    /// Runs the codec pass over the demands as they are, for the closures of generic code it
+    /// reaches a message through, which it records; what it settles is settled again with the
+    /// layouts.
+    pub(in crate::resolve) fn walk_codecs(&self) {
+        let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);
+        let spawns = self.layout_demands.borrow().codecs.clone();
+        // Only the closures the pass records are kept: the layouts settle every codec again.
+        let _reached = self.codec_needs(&demands, spawns);
+        let mut held = self.layout_demands.borrow_mut();
+        let added = std::mem::take(&mut held.demands);
+        held.demands = demands;
+        held.demands.extend(added);
+    }
+
     pub(super) fn settle_layouts(&self) -> Settled {
         let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);
         let codec_demands = std::mem::take(&mut self.layout_demands.borrow_mut().codecs);

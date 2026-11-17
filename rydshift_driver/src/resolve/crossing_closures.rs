@@ -84,7 +84,7 @@ impl Resolver<'_> {
 
     /// Each closure written in a generic function that a worker's message may hold, with the
     /// instances rustc makes of the function, which its module registers it for.
-    pub(in crate::resolve) fn closure_instances(&self) -> Vec<ClosureInstances> {
+    fn closure_instances(&self, listed: &[ClosureInstances]) -> Vec<ClosureInstances> {
         let tcx = self.tcx;
         let closures: Vec<LocalDefId> = self.crossing_closures.borrow().iter().copied().collect();
         let mut found = Vec::new();
@@ -94,6 +94,9 @@ impl Resolver<'_> {
             let Some(span_id) = span_id else {
                 continue;
             };
+            if listed.iter().any(|known| known.span == span_id) {
+                continue;
+            }
             let Some((keyed_by, consts, instances)) =
                 self.enclosing_instances(owner, tcx.def_span(closure))
             else {
@@ -107,17 +110,56 @@ impl Resolver<'_> {
                 instances,
             });
         }
-        found.sort_by_key(|closure| closure.span.index);
         found
+    }
+
+    /// The instances of each closure of generic code a worker's message may hold, of this crate
+    /// and of the crates it links, listed until a pass of the codecs over the demands those
+    /// instances add reaches no closure more: one the codecs reach is listed as one a message's
+    /// type names is.
+    pub(in crate::resolve) fn crossing_instances(
+        &self,
+    ) -> (Vec<ClosureInstances>, Vec<LinkedClosureInstances>) {
+        let mut listed = Vec::new();
+        let mut linked = Vec::new();
+        loop {
+            let found = self.closure_instances(&listed);
+            let found_linked = self.linked_closure_instances(&linked);
+            listed.extend(found);
+            linked.extend(found_linked);
+            let known = (
+                self.crossing_closures.borrow().len(),
+                self.linked_crossing.borrow().len(),
+            );
+            self.walk_codecs();
+            let reached = (
+                self.crossing_closures.borrow().len(),
+                self.linked_crossing.borrow().len(),
+            );
+            if reached == known {
+                break;
+            }
+        }
+        listed.sort_by_key(|closure| closure.span.index);
+        (listed, linked)
     }
 
     /// Each closure of a linked crate's generic function that a worker's message may hold, with
     /// the instances of the function this crate makes, resolved in the body that found it.
-    pub(in crate::resolve) fn linked_closure_instances(&self) -> Vec<LinkedClosureInstances> {
+    fn linked_closure_instances(
+        &self,
+        listed: &[LinkedClosureInstances],
+    ) -> Vec<LinkedClosureInstances> {
         let tcx = self.tcx;
         let linked: Vec<(DefId, LocalDefId)> = self.linked_crossing.borrow().clone();
         let mut found = Vec::new();
         for (closure, found_in) in linked {
+            if listed
+                .iter()
+                .any(|known| known.key == super::item_path(tcx, closure))
+            {
+                continue;
+            }
             let owner = tcx.typeck_root_def_id(closure);
             if !tcx.generics_of(owner).requires_monomorphization(tcx) {
                 continue;

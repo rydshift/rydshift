@@ -132,22 +132,3 @@ pub fn reading(scope: &Global) {
 pub fn run_reading(scope: WorkerScope<std::fs::File, u8>) {
     let _ = scope;
 }
-
-pub fn run_generic<Message>(scope: WorkerScope<Message, u8>) {
-    let _ = scope;
-}
-
-// A closure written in generic code that reaches a message only as the type another generic
-// function's spawn chooses, which the instances it is registered for are taken before.
-pub fn spawning<T: 'static>(scope: &Global, _value: T) {
-    let _ = Worker::spawn(scope, run_generic::<T>);
-}
-
-pub fn closing<U: Copy + 'static>(scope: &Global, captured: U) {
-    spawning(scope, move || captured);
-    //~^ ERROR rydshift: a closure written in generic code reaches a worker's message only through a type another generic function chooses, which is known too late to register it
-}
-
-pub fn closing_bytes(scope: &Global) {
-    closing(scope, 3_u8);
-}
