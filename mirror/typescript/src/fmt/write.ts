@@ -1,6 +1,7 @@
 // `fmt::Write` of a writer the runtime does not model: the record of its impl, whose `write_char`
 // and `write_fmt`, where the impl writes none of its own, are Rust's defaults made of its
 // `write_str`, and the records of `String`'s and `Formatter`'s impls.
+import { LITERAL, panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import { pushStr } from "../string/basics.ts";
 import { RustString } from "../string/rust-string.ts";
@@ -35,9 +36,12 @@ export function defaultWriteFmt<W>(record: WriteRecord<W>, writer: W, argumentsV
 	);
 }
 
-type StringWriter = Ref<string> | RustString | Ref<RustString>;
+/** What a `&mut String` is: a place of the text, or the string object itself; generic code types it as either the value or its place. */
+type StringWriter = string | Ref<string> | RustString | Ref<RustString>;
 
 function appendString(writer: StringWriter, text: string): undefined {
+	// A `&mut String` of text is always its place: text itself cannot be written to.
+	if (typeof writer === "string") return panic("rydshift: a string written to through no place", LITERAL);
 	if (writer instanceof RustString) {
 		const updated = pushStr(writer, text);
 		writer.text = updated.text;
