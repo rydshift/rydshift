@@ -36,6 +36,8 @@ pub(in crate::resolve) struct Template<'tcx> {
     template: TypeIdentity,
     /// Whether generic code is handed the layout of its instances from the table.
     laid_out: bool,
+    /// Whether generic code is handed the codec of its instances from the table.
+    coded: bool,
 }
 
 /// The entries of the program's table, by what each is looked up by.
@@ -48,6 +50,9 @@ pub(in crate::resolve) fn add_entry(entries: &mut Entries, entry: IdentityEntry)
         Some(known) => {
             if known.layout.is_none() {
                 known.layout = entry.layout;
+            }
+            if known.codec.is_none() {
+                known.codec = entry.codec;
             }
         }
         None => {
@@ -110,19 +115,35 @@ impl<'tcx> Resolver<'tcx> {
         atoms: Vec<Ty<'tcx>>,
         laid_out: bool,
     ) -> TypeIdentity {
+        self.marked_template(owner, ty, atoms, laid_out, false)
+    }
+
+    /// The template of `ty`, as `template`, its codecs too where `coded` says.
+    pub(super) fn marked_template(
+        &self,
+        owner: DefId,
+        ty: Ty<'tcx>,
+        atoms: Vec<Ty<'tcx>>,
+        laid_out: bool,
+        coded: bool,
+    ) -> TypeIdentity {
         let template = TypeIdentity(self.tcx.type_id_hash(ty).as_u128());
         let mut templates = self.identity_templates.borrow_mut();
         match templates
             .iter_mut()
             .find(|known| known.owner == owner && known.ty == ty && known.atoms == atoms)
         {
-            Some(known) => known.laid_out |= laid_out,
+            Some(known) => {
+                known.laid_out |= laid_out;
+                known.coded |= coded;
+            }
             None => templates.push(Template {
                 owner,
                 ty,
                 atoms,
                 template,
                 laid_out,
+                coded,
             }),
         }
         template
@@ -145,6 +166,7 @@ impl<'tcx> Resolver<'tcx> {
                         .map(|atom| portable::portable(self.tcx, *atom))
                         .collect(),
                     laid_out: template.laid_out,
+                    coded: template.coded,
                 })
             })
             .collect();
@@ -235,6 +257,7 @@ impl<'tcx> Resolver<'tcx> {
                     ty: template.ty,
                     atoms: &template.atoms,
                     laid_out: template.laid_out,
+                    coded: template.coded,
                 },
                 arguments,
                 entries,
@@ -267,6 +290,7 @@ impl<'tcx> Resolver<'tcx> {
                         ty,
                         atoms: &atoms,
                         laid_out: template.laid_out,
+                        coded: template.coded,
                     },
                     arguments,
                     entries,
@@ -295,6 +319,7 @@ impl<'tcx> Resolver<'tcx> {
             ty,
             atoms,
             laid_out,
+            coded,
         } = tabulated;
         let tcx = self.tcx;
         let instance = |written: Ty<'tcx>| {
@@ -339,6 +364,14 @@ impl<'tcx> Resolver<'tcx> {
         } else {
             None
         };
+        let codec = if coded {
+            let Some(codec) = self.tabled_codec(owner, concrete, tcx.def_span(owner)) else {
+                return;
+            };
+            Some(codec)
+        } else {
+            None
+        };
         add_entry(
             entries,
             IdentityEntry {
@@ -346,6 +379,7 @@ impl<'tcx> Resolver<'tcx> {
                 atoms,
                 identity: identity(concrete),
                 layout,
+                codec,
             },
         );
     }
@@ -357,4 +391,5 @@ struct Tabulated<'atoms, 'tcx> {
     ty: Ty<'tcx>,
     atoms: &'atoms [Ty<'tcx>],
     laid_out: bool,
+    coded: bool,
 }

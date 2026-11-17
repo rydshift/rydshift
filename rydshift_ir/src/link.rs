@@ -184,6 +184,9 @@ pub struct PortableTemplate {
     pub atoms: Vec<PortableType>,
     /// Whether generic code is handed its layout from the table, beside its identity.
     pub laid_out: bool,
+    /// Whether generic code is handed its codec from the table.
+    #[serde(default)]
+    pub coded: bool,
 }
 
 /// A type an item needs the layout of, and how its callers hand it.

@@ -115,6 +115,22 @@ impl<'tcx> Resolver<'tcx> {
         let mut needs: Needs<'tcx> = FxHashMap::default();
         let mut requirements: Needs<'tcx>;
         let mut overgrown: Vec<DefId> = Vec::new();
+        // A method that looks a codec up in the program's table is handed the layouts of what
+        // keys it, whose identities it reads.
+        let settled_codecs = self.codec_needs(&demands, codec_demands);
+        for (owner, ty) in &settled_codecs.tabled {
+            for atom in Self::tabled_atoms(*ty) {
+                add_need(
+                    &mut needs,
+                    &mut overgrown,
+                    *owner,
+                    LayoutNeed {
+                        ty: atom,
+                        kind: NeedKind::Whole,
+                    },
+                );
+            }
+        }
         loop {
             let mut changed = false;
             requirements = self.settled_requirements(&needs);
@@ -178,7 +194,7 @@ impl<'tcx> Resolver<'tcx> {
             self.member_sites(record, &needs, &requirements, &mut layouts);
         }
         self.reject_unhanded(&records, &needs, &requirements);
-        let codec_needs = self.settle_codecs(&demands, codec_demands, &mut layouts);
+        let codec_needs = self.settle_codecs(&demands, settled_codecs, &needs, &mut layouts);
         let mut portable = Vec::new();
         for (owner, types) in &needs {
             if types.is_empty() {

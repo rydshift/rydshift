@@ -98,7 +98,11 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `layout` as the code it is handed on in holds it.
-    fn layout_value(&self, layout: &ArgumentLayout, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(crate) fn layout_value(
+        &self,
+        layout: &ArgumentLayout,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
         Some(match layout {
             ArgumentLayout::Known(known) => self.known_layout(known, span)?,
             ArgumentLayout::Need(index) => self.js.ident(&Positional::Layout.name(*index)),

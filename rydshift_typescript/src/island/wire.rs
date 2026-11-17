@@ -136,10 +136,11 @@ impl<'a> TsCodegen<'_, 'a> {
             },
             // A type the item is handed the codec of, for the messages of a worker it spawns.
             Type::Parameter(_) | Type::Projection { .. }
-                if matches!(crossing, Crossing::Message(_)) && self.handed_codec(ty).is_some() =>
+                if matches!(crossing, Crossing::Message(_))
+                    && self.handed_codec(ty, span).is_some() =>
             {
-                match self.handed_codec(ty) {
-                    Some(codec) => self.js.member(self.js.ident(&codec), "wire"),
+                match self.handed_codec(ty, span) {
+                    Some(codec) => self.js.member(codec, "wire"),
                     None => self.uncrossed(span, crossing, "a type parameter with no codec"),
                 }
             }

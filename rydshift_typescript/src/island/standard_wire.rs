@@ -150,7 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 proof.trait_ref.trait_id == TraitId::Std(trait_id) && proof.trait_ref.self_ty == *ty
             })
             .and_then(|proof| self.trait_record(proof, span))
-            .or_else(|| self.codec_record(ty, trait_id))
+            .or_else(|| self.codec_record(ty, trait_id, span))
             .unwrap_or_else(|| self.js.undefined())
     }
 

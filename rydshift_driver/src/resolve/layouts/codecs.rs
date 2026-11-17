@@ -83,6 +83,12 @@ pub(in crate::resolve) fn hands_codecs(path: &str) -> bool {
     )
 }
 
+/// What each function needs the codecs of, and the types methods look up in the table.
+pub(super) struct SettledCodecs<'tcx> {
+    needs: CodecNeeds<'tcx>,
+    pub(super) tabled: Vec<(DefId, Ty<'tcx>)>,
+}
+
 fn add_need<'tcx>(needs: &mut CodecNeeds<'tcx>, owner: DefId, need: Ty<'tcx>) -> bool {
     let owned = needs.entry(owner).or_default();
     if owned.contains(&need) {
@@ -111,13 +117,14 @@ impl<'tcx> Resolver<'tcx> {
         .unwrap_or(instantiated)
     }
 
-    /// Settles what each function is handed the codecs of, and what each call of one hands.
-    pub(super) fn settle_codecs(
+    /// What each function needs the codecs of, as what spawns a worker and what calls one
+    /// demand them, and the types of both an impl's parameters and its method's own that a
+    /// method looks the codec of up in the program's table, which no one hands it whole.
+    pub(super) fn codec_needs(
         &self,
         demands: &[Demand<'tcx>],
         spawns: Vec<(DefId, Vec<Ty<'tcx>>)>,
-        layouts: &mut Layouts,
-    ) -> Vec<(SymbolId, Vec<PortableType>)> {
+    ) -> SettledCodecs<'tcx> {
         let mut needs: CodecNeeds<'tcx> = FxHashMap::default();
         for (owner, types) in spawns {
             for ty in types {
@@ -149,6 +156,21 @@ impl<'tcx> Resolver<'tcx> {
                 break;
             }
         }
+        // A type of both an impl's parameters and its method's own is looked up in the table.
+        let mut tabled = Vec::new();
+        for (owner, owned) in &mut needs {
+            let Some(_) = self.trait_impl_of(*owner) else {
+                continue;
+            };
+            let parent = tcx.generics_of(*owner).parent_count;
+            owned.retain(|need| {
+                let mixed = self.mixed_codec(*owner, *need, parent);
+                if mixed {
+                    tabled.push((*owner, *need));
+                }
+                !mixed
+            });
+        }
         // Each impl's method is handed what any call of the trait's method hands, in the method's
         // order, then what its impl's record is built with, which the record's member forwards
         // as it is handed them.
@@ -169,6 +191,102 @@ impl<'tcx> Resolver<'tcx> {
                 .chain(built)
                 .collect();
             needs.insert(*function, met);
+        }
+        SettledCodecs { needs, tabled }
+    }
+
+    /// Whether `need`, of `owner`, a method of an impl whose parameters are the first `parent`,
+    /// is built of both the impl's parameters and the method's own where no call of the trait's
+    /// method can name it.
+    fn mixed_codec(&self, owner: DefId, need: Ty<'tcx>, parent: usize) -> bool {
+        let indices: Vec<u32> = need
+            .walk()
+            .filter_map(|part| part.as_type())
+            .filter_map(|part| match part.kind() {
+                TyKind::Param(parameter) => Some(parameter.index),
+                _ => None,
+            })
+            .collect();
+        let impl_part = indices.iter().any(|index| usize::try_from(*index).is_ok_and(|index| index < parent));
+        let own_part = indices.iter().any(|index| usize::try_from(*index).is_ok_and(|index| index >= parent));
+        impl_part
+            && own_part
+            && self
+                .requirement_of(
+                    owner,
+                    LayoutNeed {
+                        ty: need,
+                        kind: NeedKind::Hard,
+                    },
+                )
+                .is_none_or(|(required_of, _)| Some(required_of) != self.met_method(owner))
+    }
+
+    /// The type parameters `ty` is built of, which key its instances in the program's table.
+    pub(super) fn tabled_atoms(ty: Ty<'tcx>) -> Vec<Ty<'tcx>> {
+        let mut atoms = Vec::new();
+        for part in ty.walk().filter_map(|part| part.as_type()) {
+            if matches!(part.kind(), TyKind::Param(_)) && !atoms.contains(&part) {
+                atoms.push(part);
+            }
+        }
+        atoms
+    }
+
+    /// The codec of `ty`, a type of no parameters the program's table holds for `owner`, with
+    /// the proofs of what a decoded value of it keeps.
+    pub(super) fn tabled_codec(&self, owner: DefId, ty: Ty<'tcx>, span: rustc_span::Span) -> Option<CodecArgument> {
+        let messages = MessageCx {
+            resolver: self,
+            typing_env: TypingEnv::fully_monomorphized(),
+            owner,
+            handed: Handed::No,
+        };
+        let mut walk = Messages::new();
+        if let Some(uncopied) = messages.uncopied(ty, &mut walk, span) {
+            self.error_in(owner, span, uncopied_message(uncopied, ty));
+            return None;
+        }
+        let mut proofs = walk.proofs;
+        proofs.extend(KEPT.iter().filter_map(|kept| self.try_prove_in(owner, *kept, ty, span)));
+        Some(CodecArgument {
+            ty: self.resolve_type(ty, span),
+            proofs,
+        })
+    }
+
+    /// Settles what each function is handed the codecs of, what each call of one hands, and
+    /// what each method looks up in the program's table by the layouts `layout_needs` hands it.
+    pub(super) fn settle_codecs(
+        &self,
+        demands: &[Demand<'tcx>],
+        settled: SettledCodecs<'tcx>,
+        layout_needs: &super::Needs<'tcx>,
+        layouts: &mut Layouts,
+    ) -> Vec<(SymbolId, Vec<PortableType>)> {
+        let tcx = self.tcx;
+        let SettledCodecs { needs, tabled } = settled;
+        for (owner, ty) in tabled {
+            let span = tcx.def_span(owner);
+            let Some(symbol) = self.symbol_of(owner) else {
+                continue;
+            };
+            let atoms = Self::tabled_atoms(ty);
+            let Some(keyed) = atoms
+                .iter()
+                .map(|atom| self.atom_need(owner, *atom, layout_needs, span))
+                .collect::<Option<Vec<_>>>()
+            else {
+                continue;
+            };
+            let template = self.marked_template(owner, ty, atoms, false, true);
+            layouts.tabled_codecs.entry(symbol).or_default().push((
+                self.resolve_type(ty, span),
+                rydshift_ir::layout::ComposedIdentity {
+                    template,
+                    atoms: keyed,
+                },
+            ));
         }
         let mut portable = Vec::new();
         for (owner, types) in &needs {

@@ -11,14 +11,15 @@ use super::paths::tabled_layouts_file;
 use super::std_locations::has_std_locations;
 use super::{CrateContext, TsCodegen};
 
-/// Whether the crate sets the table: the program's crate, where any instance is laid out in it.
+/// Whether the crate sets the table: the program's crate, where any instance is laid out in it
+/// or has its codec there.
 pub(super) fn has_tabled_layouts(context: &CrateContext<'_>) -> bool {
     has_std_locations(context.krate)
         && context
             .krate
             .composed_identities
             .iter()
-            .any(|entry| entry.layout.is_some())
+            .any(|entry| entry.layout.is_some() || entry.codec.is_some())
 }
 
 /// The module that sets the table, where the crate sets one.
@@ -38,9 +39,11 @@ pub(super) fn tabled_layouts_module(context: &CrateContext<'_>) -> Option<Output
     let allocator = Allocator::default();
     let codegen = TsCodegen::new(context, module, &allocator);
     let set = codegen.set_tabled_layouts(&krate.composed_identities, span)?;
+    let codecs = codegen.set_tabled_codecs(&krate.composed_identities, span);
     let js = &codegen.js;
     let mut statements = codegen.import_statements();
     statements.push(js.expr_stmt(set));
+    statements.push(js.expr_stmt(codecs));
     let program = Program::new(
         SPAN,
         SourceType::ts(),

@@ -5,6 +5,8 @@
 
 import { of, type Reader, readU32, text, type Wire, type Writer, writeU32 } from "./wire.ts";
 import { codecOf, type MessageCodec } from "./messages.ts";
+import { identityOf } from "../slice/sort/compose.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 
 /** This side of a worker's messages, which no other side shares. */
 const SIDE = crypto.randomUUID();
@@ -52,4 +54,25 @@ export const HANDLED: MessageCodec<unknown> = codecOf(handled, undefined, undefi
  */
 export function foldCodec(codecs: unknown, index: number): unknown {
 	return Array.isArray(codecs) && codecs[index] !== undefined ? codecs[index] : HANDLED;
+}
+
+/** An entry of the program's table of codecs: the template, its atoms' identities, and the instance's codec. */
+export type TabledCodecEntry = readonly [string, readonly string[], MessageCodec<unknown>];
+
+let tabledCodecs: ReadonlyMap<string, MessageCodec<unknown>> = new Map();
+
+/** Sets the codec of each instance generic code looks one up of, which the program's build tabulates. */
+export function setTabledCodecs(entries: readonly TabledCodecEntry[]): undefined {
+	tabledCodecs = new Map(entries.map(([template, atoms, codec]) => [`${template}:${atoms.join(",")}`, codec]));
+}
+
+/**
+ * The codec of an instance of a type built of an impl's parameters and its method's own, which no
+ * one site hands whole: the program's table's, of the type as its item writes it, `template`, and
+ * of the identities of the layouts of what it is built of.
+ */
+export function tabledCodec(template: string, atoms: readonly SortLayout[]): MessageCodec<unknown> {
+	const codec = tabledCodecs.get(`${template}:${atoms.map(identityOf).join(",")}`);
+	if (codec === undefined) throw new Error("rydshift: an instance of a type whose codec the program's build did not tabulate");
+	return codec;
 }

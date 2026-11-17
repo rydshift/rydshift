@@ -83,12 +83,16 @@ pub struct ComposedIdentity {
 /// rustc's identity of one instance of a composed type the program's code reads the identity
 /// of: the instance's template and its atoms' identities, which key it, and its own, with its
 /// layout where generic code is handed that from the table (`ArgumentLayout::Tabled`).
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct IdentityEntry {
     pub template: super::call::TypeIdentity,
     pub atoms: Vec<super::call::TypeIdentity>,
     pub identity: super::call::TypeIdentity,
     pub layout: Option<TypeLayout>,
+    /// The instance's codec, where generic code is handed it from the table: a type of both an
+    /// impl's parameters and its method's own that a worker's message of the method names.
+    #[serde(default)]
+    pub codec: Option<CodecArgument>,
 }
 
 impl IdentityEntry {
@@ -131,6 +135,11 @@ pub struct Layouts {
     /// What each call of a function that is handed codecs hands it, by the call's site.
     #[serde(with = "pairs")]
     pub codec_sites: BTreeMap<usize, Vec<CodecArgument>>,
+    /// The types each method of an impl looks the codec of up in the program's table, by the
+    /// identity they compose: each built of the impl's parameters and the method's own, which
+    /// neither the impl's record nor a call of the trait's method hands whole.
+    #[serde(with = "pairs", default)]
+    pub tabled_codecs: BTreeMap<SymbolId, Vec<(super::types::Type, ComposedIdentity)>>,
 }
 
 /// The codec a call hands its callee for one of its type parameters: of the type the call puts
@@ -147,6 +156,11 @@ impl Layouts {
     /// The types `symbol` is handed the codecs of.
     pub fn codecs(&self, symbol: SymbolId) -> &[super::types::Type] {
         self.codecs.get(&symbol).map_or(&[], Vec::as_slice)
+    }
+
+    /// The types `symbol` looks the codec of up in the program's table, by what keys each.
+    pub fn tabled_codecs(&self, symbol: SymbolId) -> &[(super::types::Type, ComposedIdentity)] {
+        self.tabled_codecs.get(&symbol).map_or(&[], Vec::as_slice)
     }
 
     /// What the call of the site `index` hands for its callee's codecs.
