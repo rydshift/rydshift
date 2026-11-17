@@ -11,7 +11,7 @@ use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 use super::dependencies::dependencies;
 use super::islands::{Islands, binary_archive, library_archive, link};
 use super::platform::Checked;
-use super::toolchain::{Compilation, RuntimePackage, runtime, swiftc};
+use super::toolchain::{Compilation, RUNTIME_PRODUCTS, RuntimePackage, runtime, swiftc};
 use super::{build_directory, description};
 use crate::entry::STD_LOCATIONS;
 use crate::paths::{EXTENSION, ROOT};
@@ -91,8 +91,12 @@ fn entries_source(krate: &str, cases: &[(String, String)], package: RuntimePacka
         RuntimePackage::Unwinding => "() throws(Panic) in try Entries.awaited(try",
         RuntimePackage::Aborting => "() in Entries.awaited(",
     };
+    let imports: String = RUNTIME_PRODUCTS
+        .iter()
+        .map(|product| format!("import {product}\n"))
+        .collect();
     let mut source = format!(
-        "import RydshiftApple\nimport RydshiftMirror\nimport {krate}\n\n@main\nenum ConformanceEntries {{\n    \
+        "{imports}import {krate}\n\n@main\nenum ConformanceEntries {{\n    \
          static func main() {{\n        StdLocations.set({}.{}.{})\n        let arguments = CommandLine.arguments\n        \
          guard arguments.count == 4 else {{\n            \
          Io.writeStderr(Array(\"usage: entries <module> <entry> <panic file>\\n\".utf8))\n            \
@@ -311,7 +315,13 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg(&modules_directory)
             .arg("-L")
             .arg(&build)
-            .args(["-lRydshiftApple", "-lRydshiftMirror", &format!("-l{krate}")])
+            .args(
+                RUNTIME_PRODUCTS
+                    .iter()
+                    .rev()
+                    .map(|product| format!("-l{product}")),
+            )
+            .arg(format!("-l{krate}"))
             .args(&linked)
             .arg(&source)
             .arg("-o")

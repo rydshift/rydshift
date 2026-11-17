@@ -130,10 +130,18 @@ pub(super) fn runtime(root: &Path, package: RuntimePackage) -> Result<PathBuf, S
     Ok(PathBuf::from(text.trim()))
 }
 
+/// The runtime's libraries this machine builds, as its package declares them: `RydshiftApple`
+/// stands between Apple's frameworks and the runtime, which only an Apple platform has.
+pub(super) const RUNTIME_PRODUCTS: &[&str] = if cfg!(target_vendor = "apple") {
+    &["RydshiftMirror", "RydshiftApple"]
+} else {
+    &["RydshiftMirror"]
+};
+
 /// Builds each runtime, optimized, as every program compiled from the output links one.
 pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
     for package in RuntimePackage::ALL {
-        for product in ["RydshiftMirror", "RydshiftApple"] {
+        for product in RUNTIME_PRODUCTS {
             let output = swift_build(root, package)
                 .args(["--product", product])
                 .output()
