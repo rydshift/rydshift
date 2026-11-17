@@ -12,9 +12,9 @@ use rydshift_ir::host::web::workers::{
     ClosureInstances, EnclosingInstance, LinkedClosureInstances, LinkedValueInstances,
     ValueInstances,
 };
-use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::SymbolId;
 
 use super::Resolver;
 use super::body::BodyResolver;
@@ -22,7 +22,11 @@ use super::body::BodyResolver;
 impl Resolver<'_> {
     /// Records that a worker's message may hold a value of the closure `closure`, which the body
     /// of `found_in`, where there is one, found.
-    pub(in crate::resolve) fn record_crossing_closure(&self, closure: DefId, found_in: Option<DefId>) {
+    pub(in crate::resolve) fn record_crossing_closure(
+        &self,
+        closure: DefId,
+        found_in: Option<DefId>,
+    ) {
         if let Some(local) = closure.as_local() {
             self.crossing_closures.borrow_mut().insert(local);
             return;
@@ -40,13 +44,13 @@ impl Resolver<'_> {
         self.closure_spans.borrow_mut().insert(closure, span);
     }
 
-    /// Where each closure a worker's message may hold is written, in order.
-    pub(in crate::resolve) fn crossing_closure_spans(&self) -> Vec<SpanId> {
+    /// Records each closure an `impl Trait` of the crate hides, which code of another crate may
+    /// send: before the instances of the closures that cross are listed, as each is one of them.
+    pub(in crate::resolve) fn record_hidden_closures(&self) {
         let tcx = self.tcx;
-        // What an `impl Trait` of the crate hides may be sent by code of another crate.
+        // Every definition of the crate, as the `impl Trait` a function returns is no item of it.
         for opaque in tcx
-            .hir_crate_items(())
-            .definitions()
+            .iter_local_def_id()
             .filter(|def_id| tcx.def_kind(*def_id) == DefKind::OpaqueTy)
         {
             let hidden = tcx
@@ -59,6 +63,10 @@ impl Resolver<'_> {
                 }
             }
         }
+    }
+
+    /// Where each closure a worker's message may hold is written, in order.
+    pub(in crate::resolve) fn crossing_closure_spans(&self) -> Vec<SpanId> {
         let spans = self.closure_spans.borrow();
         let mut crossing: Vec<SpanId> = self
             .crossing_closures
@@ -242,7 +250,11 @@ impl Resolver<'_> {
                     continue;
                 };
                 let root = tcx.typeck_root_def_id(instance.def_id());
-                if root.is_local() || !self.symbol_of(root).is_some_and(|symbol| valued.contains(&symbol)) {
+                if root.is_local()
+                    || !self
+                        .symbol_of(root)
+                        .is_some_and(|symbol| valued.contains(&symbol))
+                {
                     continue;
                 }
                 let count = tcx.generics_of(root).count();
