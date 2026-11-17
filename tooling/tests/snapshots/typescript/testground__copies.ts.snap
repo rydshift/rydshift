@@ -1278,7 +1278,7 @@ function generic(): undefined {
 	const args33: [[[Tally<number>, number], [Tally<number>, number]], [Tally<Tally<number>>, Tally<Tally<number>>]] = [copied<[Tally<number>, number]>([{
 		0: 6,
 		1: 6
-	} satisfies Tally<number>, 7] satisfies [Tally<number>, number], Tuple.Clone<[Tally<number>, number]>([]), Tuple.Clone<[Tally<number>, number]>([impl10<number>(I32.Clone), I32.Clone])), copied<Tally<Tally<number>>>({
+	} satisfies Tally<number>, 7] satisfies [Tally<number>, number], Tuple.Clone<[Tally<number>, number]>([impl11<number>(I32.Clone, I32.Clone), I32.Clone]), Tuple.Clone<[Tally<number>, number]>([impl10<number>(I32.Clone), I32.Clone])), copied<Tally<Tally<number>>>({
 		0: {
 			0: 15,
 			1: 15
@@ -1406,7 +1406,7 @@ function concrete(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::copies::Count",
-		identity: "160e0fc7b05dcc919bac71462537e8e4",
+		identity: "a1a32d1619da117617b2c8f9d5f702dc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(points, 0, panicSite18)[0] = 7;
@@ -1757,7 +1757,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), RandomState.Clone).clone(originalMap);
@@ -1792,7 +1792,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(originalPairs, Tuple.PartialOrd<[RustString, number[]]>([RustString.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
@@ -1807,7 +1807,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let clonedPairs: [RustString, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap), void 0, {
@@ -1822,7 +1822,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(clonedPairs, Tuple.PartialOrd<[RustString, number[]]>([RustString.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
@@ -1837,7 +1837,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -1897,7 +1897,7 @@ function concrete(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(nestedOriginal);

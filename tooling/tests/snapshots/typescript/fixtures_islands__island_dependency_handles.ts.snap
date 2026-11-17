@@ -1,0 +1,148 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { Str, Fmt, print, Island, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-e159bbd3ee2d7a60/index.ts";
+import { island } from "./fixtures_islands.island.ts";
+function dropGlue0(value: IslandValue): void {
+	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:0", value);
+}
+function moved(value: IslandValue): IslandValue {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["moving value\n"], [], []));
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	print(Fmt.compose(["starting\n"], [], []));
+	let first: IslandValue = IslandValue.make("first");
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [IslandValue.label(first)] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["made ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			IslandValue.rename(first, "renamed");
+			live = false;
+			const second: IslandValue = moved(first);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [string] = [IslandValue.label(second)] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["moved ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live2 = false;
+					dropGlue0(second);
+					print(Fmt.compose(["dropped moved value\n"], [], []));
+					const last: IslandValue = IslandValue.make("last");
+					{
+						let unwound = false;
+						try {
+							let v3!: Arguments;
+							const args5: [string] = [IslandValue.label(last)] satisfies [string];
+							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["leaving ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(last);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(last);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(second);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(second);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(first);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(first);
+				}
+			}
+		}
+	}
+}

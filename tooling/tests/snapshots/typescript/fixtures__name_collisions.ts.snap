@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Str, Fmt, format as mirrorFormat, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ParseIntError, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ParseIntError, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
 const panicSite0 = Location.at("fixtures/src/name_collisions.rs", 23, 9);
 const panicSite1 = Location.at("fixtures/src/name_collisions.rs", 44, 17);
@@ -25,26 +25,23 @@ export const Range = { width: function(self: Range): number {
 export function fmt(self: Range, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Range", ["low", "high"], [self.low, self.high], [I32.Debug, I32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Range, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Range): Range {
 	return {
 		low: I32.Clone.clone(self.low),
 		high: I32.Clone.clone(self.high)
 	} satisfies Range;
 }
-export const impl1 = { clone: (arg0: Range) => {
-	return clone(arg0);
-} };
 export function eq(self: Range, other: Range): boolean {
-	return I32.PartialEq.eq(self.low, other.low) && I32.PartialEq.eq(self.high, other.high);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.low, other.low) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.high, other.high);
 }
-export const impl3 = { eq: (arg0: Range, arg1: Range) => {
-	return eq(arg0, arg1);
-} };
-function format(value: number): string {
-	let v!: string;
+function format(value: number): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -59,17 +56,19 @@ function format(value: number): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = mirrorFormat(v2);
-	const rendered: string = v;
+	v = RustString.format(v2);
+	const rendered: RustString = v;
 	return rendered;
 }
-function runtimeNamesAsLocals(input: string): Result<number, string> {
-	const ok2: number = Str.len(input);
+function runtimeNamesAsLocals(input: string): Result<number, RustString> {
+	const ok2: number | bigint = IntegerCrossing.wideHybrid(Str.len(input));
 	const err2: string = "no digits";
-	const some2: Option<number> = some(ok2);
+	const some2: Option<number | bigint> = some(ok2);
 	const panic: number = 2;
-	const try_: Result<number, string> = Result.mapErr(I32.fromStr(input), (_: ParseIntError): string => {
-		return Fmt.display(err2, Str.Display.fmt);
+	const s: Result<number, ParseIntError> = I32.fromStr(input);
+	const err3: string = err2;
+	const try_: Result<number, RustString> = Result.mapErr(s, (_: ParseIntError): RustString => {
+		return RustString.toString(err3, Str.Display);
 	});
 	if (!try_.ok) {
 		return err(try_.error);
@@ -114,9 +113,9 @@ function compilerShapedNames(): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 var NCell: {
-	v: number;
+	v: number | bigint;
 } | undefined;
-function N(): number {
+function N(): number | bigint {
 	if (NCell === void 0) {
 		NCell = { v: 2 };
 	}
@@ -126,37 +125,42 @@ type Row = {
 	cells: number[];
 };
 const Row = {
-	filled: function(value: number, N_: number): Row {
+	filled: function(value: number, N_: number | bigint): Row {
 		const repeat: number = value;
-		return { cells: Array.from({ length: N_ }, () => {
+		return { cells: Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
 			return repeat;
 		}) } satisfies Row;
 	},
-	width: function(self: Row, N_: number): number {
+	width: function(self: Row, N_: number | bigint): number | bigint {
 		return N_;
 	}
 };
-function repeated(value: number, N_: number): [number[], number] {
+function repeated(value: number, N_: number | bigint): [number[], number | bigint] {
 	const repeat: number = value;
-	return [Array.from({ length: N_ }, () => {
+	return [Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
 		return repeat;
-	}), Usize.Mul.mul(N_, 2, panicSite7)] satisfies [number[], number];
+	}), Usize.Mul.mul(N_, 2, panicSite7)] satisfies [number[], number | bigint];
 }
-function firstOf<Parameter0>(values: Parameter0[], dictionary1: {
+function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
 	readonly clone: (value: Parameter0, at?: Location) => Parameter0;
+} & {
+	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: Location): undefined;
 }, drop0?: (value: Parameter0) => void): Option<Parameter0> {
 	return Option.cloned(Vec.first(values), dictionary1);
 }
 function labels(): number {
 	let total: number = 0;
-	loop: for (const item of MirrorRange.new(0, 4)) {
+	loop: for (const item of MirrorRange.new<number>(0, 4)) {
 		const row: number = item;
-		loop2: for (const item2 of MirrorRange.new(0, 4)) {
+		loop2: for (const item2 of MirrorRange.new<number>(0, 4)) {
 			const column: number = item2;
 			if (Cmp.gt(I32.PartialOrd, column, row)) {
 				continue loop;
 			}
-			if (I32.PartialEq.eq(row, 3)) {
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(row, 3)) {
 				break loop;
 			}
 			total = I32.add(total, I32.Add.add(I32.Mul.mul(row, 10, panicSite8), column, panicSite8), panicSite9);
@@ -198,7 +202,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const builtin: number[] = Iter.collectVec(MirrorRange.new(0, 3), void 0, {
+	const builtin: number[] = Iter.collectVec(MirrorRange.new<number>(0, 3), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -223,8 +227,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [format(5)] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [format(5)] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["format ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -238,8 +242,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<number, string>] = [runtimeNamesAsLocals("40")] satisfies [Result<number, string>];
-	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args7: [Result<number, RustString>] = [runtimeNamesAsLocals("40")] satisfies [Result<number, RustString>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["locals ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -253,8 +257,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Result<number, string>] = [runtimeNamesAsLocals("x")] satisfies [Result<number, string>];
-	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args9: [Result<number, RustString>] = [runtimeNamesAsLocals("x")] satisfies [Result<number, RustString>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["locals ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -314,13 +318,13 @@ export function main(): undefined {
 	const three: Row = Row.filled(4, 3);
 	const two: Row = Row.filled(1, 2);
 	let v8!: Arguments;
-	const args15: [number[], number, number[], number, number] = [
+	const args15: [number[], number | bigint, number[], number | bigint, number | bigint] = [
 		three.cells,
 		Row.width(three, 3),
 		two.cells,
 		Row.width(two, 2),
 		N()
-	] satisfies [number[], number, number[], number, number];
+	] satisfies [number[], number | bigint, number[], number | bigint, number | bigint];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args15[1], Usize.Display.fmt),
@@ -394,8 +398,8 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [[number[], number], [number[], number]] = [repeated(4, 3), repeated(1, 2)] satisfies [[number[], number], [number[], number]];
-	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt), Fmt.arg(args17[1], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt)] satisfies Argument[];
+	const args17: [[number[], number | bigint], [number[], number | bigint]] = [repeated(4, 3), repeated(1, 2)] satisfies [[number[], number | bigint], [number[], number | bigint]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number[], number | bigint]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt), Fmt.arg(args17[1], Tuple.Debug<[number[], number | bigint]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"const fn ",
 		" ",
@@ -422,10 +426,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const inferred: [number[], number] = repeated(9, 4);
+	const inferred: [number[], number | bigint] = repeated(9, 4);
 	let v10!: Arguments;
-	const args19: [[number[], number]] = [inferred] satisfies [[number[], number]];
-	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt)] satisfies Argument[];
+	const args19: [[number[], number | bigint]] = [inferred] satisfies [[number[], number | bigint]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number[], number | bigint]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["const fn inferred ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -439,8 +443,8 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>, Option<string>] = [firstOf<number>([7, 8] satisfies number[], I32.Clone), firstOf<string>([] satisfies string[], Str.Clone)] satisfies [Option<number>, Option<string>];
-	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args21[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args21: [Option<number>, Option<RustString>] = [firstOf<number>([7, 8] satisfies number[], I32.Clone), firstOf<RustString>([] satisfies RustString[], RustString.Clone)] satisfies [Option<number>, Option<RustString>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args21[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"type ",
 		" ",
@@ -484,3 +488,12 @@ export function main(): undefined {
 	print(v12);
 	return;
 }
+export const impl0 = { fmt: (arg0: Range, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Range, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
+	return eq(arg0, arg1);
+} };

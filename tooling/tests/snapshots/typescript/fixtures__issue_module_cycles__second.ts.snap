@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { U32, Fmt, format, Vec, Iter, Location } from "@rydshift/mirror";
+import { U32, RustString, Fmt, Vec, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { BASE, DOUBLED } from "./first.ts";
 const panicSite0 = Location.at("fixtures/src/issue_module_cycles.rs", 19, 29);
@@ -28,8 +28,8 @@ export function TABLE(): number[] {
 	}
 	return TABLECell.v;
 }
-export function describeShort(): string {
-	let v!: string;
+export function describeShort(): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [OFFSET()] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -44,7 +44,7 @@ export function describeShort(): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function total(): number {

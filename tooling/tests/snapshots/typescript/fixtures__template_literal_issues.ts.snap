@@ -2,17 +2,17 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, F64, Bool, Str, Fmt, format, print, Cmp } from "@rydshift/mirror";
+import { I32, U32, F64, Bool, Str, RustString, Fmt, print, Cmp } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export type TestUser = {
-	userName: string;
+	userName: RustString;
 	userId: number;
-	emailAddress: string;
+	emailAddress: RustString;
 	isActive: boolean;
 	accountBalance: number;
 };
 export const TestUser = {
-	make: function(userName: string, userId: number, emailAddress: string): TestUser {
+	make: function(userName: RustString, userId: number, emailAddress: RustString): TestUser {
 		return {
 			userName,
 			userId,
@@ -21,11 +21,11 @@ export const TestUser = {
 			accountBalance: 0
 		} satisfies TestUser;
 	},
-	getDisplayName: function(self: TestUser): string {
-		let v!: string;
+	getDisplayName: function(self: TestUser): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string] = [self.userName] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [self.userName] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["User: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -37,7 +37,7 @@ export const TestUser = {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
 	getUserId: function(self: TestUser): number {
@@ -52,14 +52,14 @@ export const TestUser = {
 	}
 };
 export function testTemplateLiteralIssues(): undefined {
-	let testUser: TestUser = TestUser.make(Fmt.display("john_doe", Str.Display.fmt), 12345, Fmt.display("john@example.com", Str.Display.fmt));
+	let testUser: TestUser = TestUser.make(RustString.toString("john_doe", Str.Display), 12345, RustString.toString("john@example.com", Str.Display));
 	TestUser.updateBalance(testUser, 250.75);
-	const userDisplayName: string = TestUser.getDisplayName(testUser);
+	const userDisplayName: RustString = TestUser.getDisplayName(testUser);
 	const currentUserId: number = TestUser.getUserId(testUser);
 	const isPremium: boolean = TestUser.isPremiumUser(testUser);
 	let v!: Arguments;
-	const args: [string] = [userDisplayName] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [userDisplayName] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["User Info: ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -103,8 +103,8 @@ export function testTemplateLiteralIssues(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string, number] = [testUser.userName, testUser.userId] satisfies [string, number];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
+	const args7: [RustString, number] = [testUser.userName, testUser.userId] satisfies [RustString, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"User: ",
 		" (ID: ",
@@ -132,8 +132,8 @@ export function testTemplateLiteralIssues(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [testUser.emailAddress] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [testUser.emailAddress] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["Email: ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -177,8 +177,8 @@ export function testTemplateLiteralIssues(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [string] = [TestUser.getDisplayName(testUser)] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	const args15: [RustString] = [TestUser.getDisplayName(testUser)] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["Display: ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -260,7 +260,7 @@ export function testTemplateLiteralIssues(): undefined {
 	}]);
 	print(v11);
 	let v16!: Arguments;
-	const s: string = TestUser.getDisplayName(testUser);
+	const s: RustString = TestUser.getDisplayName(testUser);
 	const s2: number = testUser.userId;
 	const s3: number = testUser.accountBalance;
 	const c2: boolean = TestUser.isPremiumUser(testUser);
@@ -272,14 +272,14 @@ export function testTemplateLiteralIssues(): undefined {
 		v20 = "standard";
 		v19 = v20;
 	}
-	const args23: [string, number, number, string] = [
+	const args23: [RustString, number, number, string] = [
 		s,
 		s2,
 		s3,
 		v19
-	] satisfies [string, number, number, string];
+	] satisfies [RustString, number, number, string];
 	const args24: Argument[] = [
-		Fmt.arg(args23[0], Str.Display.fmt),
+		Fmt.arg(args23[0], RustString.Display.fmt),
 		Fmt.arg(args23[1], U32.Display.fmt),
 		Fmt.arg(args23[2], F64.Display.fmt),
 		Fmt.arg(args23[3], Str.Display.fmt)
@@ -340,11 +340,11 @@ export function testTemplateLiteralIssues(): undefined {
 	return;
 }
 export function testConstructorParameters(): undefined {
-	const userOne: TestUser = TestUser.make(Fmt.display("alice_smith", Str.Display.fmt), 1001, Fmt.display("alice@test.com", Str.Display.fmt));
-	const userTwo: TestUser = TestUser.make(Fmt.display("bob_jones", Str.Display.fmt), 1002, Fmt.display("bob@test.com", Str.Display.fmt));
+	const userOne: TestUser = TestUser.make(RustString.toString("alice_smith", Str.Display), 1001, RustString.toString("alice@test.com", Str.Display));
+	const userTwo: TestUser = TestUser.make(RustString.toString("bob_jones", Str.Display), 1002, RustString.toString("bob@test.com", Str.Display));
 	let v!: Arguments;
-	const args: [string, string] = [userOne.userName, userTwo.userName] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, RustString] = [userOne.userName, userTwo.userName] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"Created users: ",
 		" and ",

@@ -24,7 +24,8 @@ function dropGlue1(value: Result<number, Dyn<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -59,15 +60,16 @@ export function droppedPayload(): boolean {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>> = Unwind.catchUnwind((): number => {
-		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "2498040de01b30e66896237cddbea645", {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}, panicSite0, dropGlue0);
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	});
 	let live = true;
 	{
@@ -104,15 +106,16 @@ export function downcastPayload(): number {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-		return Unwind.panicAny({ 0: 2 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+		return Unwind.panicAny({ 0: 2 } satisfies Noisy, "2498040de01b30e66896237cddbea645", {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}, panicSite1, dropGlue0);
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}), U32.Debug, panicSite2);
 	let live = true;
 	{
@@ -127,9 +130,10 @@ export function downcastPayload(): number {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = payload;
-			const identity = "d064b7412f570bd09b85c50b6de94463";
+			const identity = "2498040de01b30e66896237cddbea645";
 			let patternValue: Result<Noisy, Dyn<{
 				readonly typeId: string;
 			} & {
@@ -137,7 +141,8 @@ export function downcastPayload(): number {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
 			let matched: boolean = false;
 			let noisy!: Noisy;
@@ -182,7 +187,8 @@ export function downcastPayload(): number {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			if (!matched && true && !patternValue.ok && (other = patternValue.error, true)) {
 				{
@@ -197,9 +203,10 @@ export function downcastPayload(): number {
 								readonly typeId: string;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = other;
-						const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+						const identity2 = "bfabbf69c127423b5f0a6b59740603b4";
 						const args3: [boolean] = [Dyn.holds<string>(object_2.data, object_2.vtable, identity2)] satisfies [boolean];
 						const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 						v3 = Fmt.compose(["not a noisy, a string ", "\n"], args4, [{
@@ -259,15 +266,16 @@ export function failedDowncast(): boolean {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-		return Unwind.panicAny({ 0: 3 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+		return Unwind.panicAny({ 0: 3 } satisfies Noisy, "2498040de01b30e66896237cddbea645", {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}, panicSite3, dropGlue0);
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}), U32.Debug, panicSite4);
 	let live = true;
 	{
@@ -281,9 +289,10 @@ export function failedDowncast(): boolean {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = payload;
-			const identity = "90c70f3e06d18d6052b04a255d7175ff";
+			const identity = "bfabbf69c127423b5f0a6b59740603b4";
 			let patternValue: Result<string, Dyn<{
 				readonly typeId: string;
 			} & {
@@ -291,7 +300,8 @@ export function failedDowncast(): boolean {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>> = Dyn.holds<string>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
 			let matched: boolean = false;
 			let text!: string;
@@ -321,7 +331,8 @@ export function failedDowncast(): boolean {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let live2 = false;
 			if (!matched && true && !patternValue.ok && (payload2 = patternValue.error, live2 = true, true)) {
@@ -336,9 +347,10 @@ export function failedDowncast(): boolean {
 								readonly typeId: string;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = payload2;
-						const identity2 = "d064b7412f570bd09b85c50b6de94463";
+						const identity2 = "2498040de01b30e66896237cddbea645";
 						const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null, (noisy: Noisy): number => {
 							return noisy[0];
 						});
@@ -404,7 +416,8 @@ export function resumed(): Option<number> {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
 		const first: Dyn<{
 			readonly typeId: string;
@@ -413,15 +426,16 @@ export function resumed(): Option<number> {
 				readonly typeId: string;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "2498040de01b30e66896237cddbea645", {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				formatted: "bfabbf69c127423b5f0a6b59740603b4"
 			}, panicSite5, dropGlue0);
 		}, {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}), U32.Debug, panicSite6);
 		let live = true;
 		{
@@ -431,7 +445,7 @@ export function resumed(): Option<number> {
 				live = false;
 				return Unwind.resumeUnwind(first, {
 					literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-					formatted: "90c70f3e06d18d6052b04a255d7175ff"
+					formatted: "bfabbf69c127423b5f0a6b59740603b4"
 				});
 			} catch (thrown) {
 				unwound = true;
@@ -451,7 +465,7 @@ export function resumed(): Option<number> {
 		}
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}), U32.Debug, panicSite7);
 	let live2 = true;
 	{
@@ -464,9 +478,10 @@ export function resumed(): Option<number> {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = second;
-			const identity = "d064b7412f570bd09b85c50b6de94463";
+			const identity = "2498040de01b30e66896237cddbea645";
 			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
 				return noisy[0];
 			});
@@ -493,10 +508,10 @@ export function resumed(): Option<number> {
 	}
 }
 export function joinedPayload(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:71"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:84"));
 }
 export function unjoinedPayloads(): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:72"));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:85"));
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -593,8 +608,8 @@ export function main(): undefined {
 }
 export function panicCaseUncaught(): undefined {
 	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
-	Unwind.panicAny({ 0: 8 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+	Unwind.panicAny({ 0: 8 } satisfies Noisy, "2498040de01b30e66896237cddbea645", {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}, panicSite8, dropGlue0);
 }

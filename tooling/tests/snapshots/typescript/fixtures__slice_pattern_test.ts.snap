@@ -2,21 +2,21 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Str, Fmt, format, print, Vec, panicLiteral, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-export function testSlicePatterns(arr: number[]): string {
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, panicLiteral, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+export function testSlicePatterns(arr: number[] | SliceMut<number>): RustString {
 	let matched: boolean = false;
 	if (!matched && true && arr.length === 0) {
 		matched = true;
-		return Fmt.display("empty", Str.Display.fmt);
+		return RustString.toString("empty", Str.Display);
 	}
 	let first!: number;
 	if (!matched && true && arr.length === 1 && (first = Vec.index(arr, 0), true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [first] satisfies [number];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["single: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -28,17 +28,17 @@ export function testSlicePatterns(arr: number[]): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	let first2!: number;
 	let second!: number;
 	if (!matched && true && arr.length === 2 && (first2 = Vec.index(arr, 0), true) && (second = Vec.index(arr, 1), true)) {
 		matched = true;
-		let v3!: string;
+		let v3!: RustString;
 		let v4!: Arguments;
 		const args3: [number, number] = [first2, second] satisfies [number, number];
-		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"pair: ",
 			", ",
@@ -64,18 +64,18 @@ export function testSlicePatterns(arr: number[]): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	}
 	let first3!: number;
-	let rest!: number[];
+	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
 	if (!matched && true && arr.length >= 1 && (first3 = Vec.index(arr, 0), true) && (rest2 = Vec.slice(arr, 1, arr.length - 0), true) && true && (rest = rest2, true) && true) {
 		matched = true;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
-		const args5: [number, number] = [first3, Vec.len(rest)] satisfies [number, number];
-		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+		const args5: [number, number | bigint] = [first3, IntegerCrossing.wideHybrid(Vec.len(rest))] satisfies [number, number | bigint];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"first ",
 			" with ",
@@ -101,21 +101,21 @@ export function testSlicePatterns(arr: number[]): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testSliceFirstLast(arr: number[]): string {
+export function testSliceFirstLast(arr: number[] | SliceMut<number>): RustString {
 	let matched: boolean = false;
 	let first!: number;
 	let last!: number;
 	if (!matched && true && arr.length >= 2 && (first = Vec.index(arr, 0), true) && (last = Vec.index(arr, arr.length - 1), true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number] = [first, last] satisfies [number, number];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"first: ",
 			", last: ",
@@ -141,16 +141,16 @@ export function testSliceFirstLast(arr: number[]): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	let single!: number;
 	if (!matched && true && arr.length === 1 && (single = Vec.index(arr, 0), true)) {
 		matched = true;
-		let v3!: string;
+		let v3!: RustString;
 		let v4!: Arguments;
 		const args3: [number] = [single] satisfies [number];
-		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["single: ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -162,12 +162,12 @@ export function testSliceFirstLast(arr: number[]): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	}
 	if (!matched && true && arr.length === 0) {
 		matched = true;
-		return Fmt.display("empty", Str.Display.fmt);
+		return RustString.toString("empty", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -215,8 +215,8 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let v!: Arguments;
-	const args: [string] = [testSlicePatterns(a)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [testSlicePatterns(a)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -230,8 +230,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [testSlicePatterns(b)] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [testSlicePatterns(b)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -245,8 +245,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [testSlicePatterns(pair)] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+	const args5: [RustString] = [testSlicePatterns(pair)] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["test_slice_patterns(pair) = ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -260,8 +260,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [testSlicePatterns(c)] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [testSlicePatterns(c)] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -275,8 +275,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [testSliceFirstLast(a)] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [testSliceFirstLast(a)] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -290,8 +290,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [testSliceFirstLast(b)] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [testSliceFirstLast(b)] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -305,8 +305,8 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string] = [testSliceFirstLast(pair)] satisfies [string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+	const args13: [RustString] = [testSliceFirstLast(pair)] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["test_slice_first_last(pair) = ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -320,8 +320,8 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [string] = [testSliceFirstLast(c)] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	const args15: [RustString] = [testSliceFirstLast(c)] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",

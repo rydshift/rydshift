@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Str, Fmt, print, Vec, Cmp, some, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_debug.rs", 42, 51);
 const panicSite1 = Location.at("fixtures/src/iterator_debug.rs", 55, 30);
 const panicSite2 = Location.at("fixtures/src/iterator_debug.rs", 81, 36);
@@ -12,26 +12,20 @@ export type Holder<I> = {
 	items: I;
 };
 export function fmt<I>(self: Holder<I>, f: Formatter, dictionary1: {
-	readonly fmt: (value: I, formatter: Formatter) => unknown;
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly fmt: (value: I, formatter: Formatter) => unknown;
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", ["items"], [self.items], [dictionary1]);
 }
-export function impl0<I>(dictionary1: {
-	readonly fmt: (value: I, formatter: Formatter) => unknown;
-}, dictionary2: {
-	readonly fmt: (value: I, formatter: Formatter) => unknown;
-}, drop0?: (value: I) => void): {
-	readonly fmt: (value: Holder<I>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Holder<I>, arg1: Formatter) => {
-		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
-	} };
-	return record;
-}
 function show<I>(name: string, value: I, dictionary1: {
-	readonly fmt: (value: I, formatter: Formatter) => unknown;
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): undefined {
 	let v!: Arguments;
 	const args: [string, I] = [name, value] satisfies [string, I];
@@ -100,16 +94,28 @@ export function main(): undefined {
 		3
 	] satisfies number[];
 	let iter: ArrayIter<number> = Vec.iter(values);
-	show<ArrayIter<number>>("slice", iter, IterDebug.sliceIter(I32.Debug));
+	show<ArrayIter<number>>("slice", iter, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	});
 	Iter.next(iter);
-	show<ArrayIter<number>>("slice stepped", iter, IterDebug.sliceIter(I32.Debug));
+	show<ArrayIter<number>>("slice stepped", iter, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	});
 	let mutableValues: number[] = [4, 5] satisfies number[];
 	const slice: number[] = mutableValues;
 	let mutable: ArrayIter<Ref<number>> = Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice)));
-	show<ArrayIter<Ref<number>>>("slice mut", mutable, IterDebug.sliceIterMut(I32.Debug));
+	show<ArrayIter<Ref<number>>>("slice mut", mutable, {
+		...IterDebug.sliceIterMut(I32.Debug),
+		trustedRandomAccess: true
+	});
 	Iter.next(mutable);
-	show<ArrayIter<Ref<number>>>("slice mut stepped", mutable, IterDebug.sliceIterMut(I32.Debug));
-	let owned: ArrayIter<string> = Vec.intoIter(Vec.made(["one", "two"] satisfies string[], {
+	show<ArrayIter<Ref<number>>>("slice mut stepped", mutable, {
+		...IterDebug.sliceIterMut(I32.Debug),
+		trustedRandomAccess: true
+	});
+	let owned: ArrayIter<string> = Vec.intoIter<string>(Vec.made(["one", "two"] satisfies string[], {
 		size: 16,
 		align: 8,
 		niche: {
@@ -127,7 +133,13 @@ export function main(): undefined {
 	Iter.next(owned);
 	let v!: Arguments;
 	const args: [Holder<ArrayIter<string>>] = [{ items: owned } satisfies Holder<ArrayIter<string>>] satisfies [Holder<ArrayIter<string>>];
-	const args2: Argument[] = [Fmt.arg(args[0], impl0<ArrayIter<string>>(IterDebug.vecIntoIter(Str.Debug), IterDebug.vecIntoIter(Str.Debug)).fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0<ArrayIter<string>>({
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -140,7 +152,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let prettyOwned: ArrayIter<string> = Vec.intoIter(Vec.made(["one", "two"] satisfies string[], {
+	let prettyOwned: ArrayIter<string> = Vec.intoIter<string>(Vec.made(["one", "two"] satisfies string[], {
 		size: 16,
 		align: 8,
 		niche: {
@@ -158,7 +170,13 @@ export function main(): undefined {
 	Iter.next(prettyOwned);
 	let v2!: Arguments;
 	const args3: [Holder<ArrayIter<string>>] = [{ items: prettyOwned } satisfies Holder<ArrayIter<string>>] satisfies [Holder<ArrayIter<string>>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl0<ArrayIter<string>>(IterDebug.vecIntoIter(Str.Debug), IterDebug.vecIntoIter(Str.Debug)).fmt)] satisfies Argument[];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0<ArrayIter<string>>({
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -178,9 +196,21 @@ export function main(): undefined {
 	] satisfies number[]), (value: number): number => {
 		return I32.mul(value, 2, panicSite0);
 	});
-	show<MapIter<number, number>>("map", mapped, IterDebug.map(IterDebug.sliceIter(I32.Debug)));
+	show<MapIter<number, number>>("map", mapped, {
+		...IterDebug.map({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	Iter.next(mapped);
-	show<MapIter<number, number>>("map stepped", mapped, IterDebug.map(IterDebug.sliceIter(I32.Debug)));
+	show<MapIter<number, number>>("map stepped", mapped, {
+		...IterDebug.map({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	show<MapIter<string, string>>("map chars", Iter.map(Str.chars("ab"), (character: string): string => {
 		return character;
 	}), IterDebug.map(IterDebug.chars));
@@ -191,39 +221,84 @@ export function main(): undefined {
 	] satisfies number[]), (value2: number): boolean => {
 		return Cmp.gt(I32.PartialOrd, value2, 1);
 	});
-	show<FilterIter<number>>("filter", filtered, IterDebug.filter(IterDebug.sliceIter(I32.Debug)));
+	show<FilterIter<number>>("filter", filtered, IterDebug.filter({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(filtered);
-	show<FilterIter<number>>("filter stepped", filtered, IterDebug.filter(IterDebug.sliceIter(I32.Debug)));
+	show<FilterIter<number>>("filter stepped", filtered, IterDebug.filter({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let filteredMap: FilterMapIter<number, number> = Iter.filterMap(Vec.iter([
 		1,
 		2,
 		3
 	] satisfies number[]), (value3: number): Option<number> => {
-		return I32.PartialEq.eq(I32.rem(value3, 2, panicSite1), 0) ? some(value3) : null;
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(value3, 2, panicSite1), 0) ? some(value3) : null;
 	});
-	show<FilterMapIter<number, number>>("filter_map", filteredMap, IterDebug.filterMap(IterDebug.sliceIter(I32.Debug)));
+	show<FilterMapIter<number, number>>("filter_map", filteredMap, IterDebug.filterMap({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(filteredMap);
-	show<FilterMapIter<number, number>>("filter_map stepped", filteredMap, IterDebug.filterMap(IterDebug.sliceIter(I32.Debug)));
+	show<FilterMapIter<number, number>>("filter_map stepped", filteredMap, IterDebug.filterMap({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let chars: TextIter<string> = Str.chars("aé");
 	show<TextIter<string>>("chars", chars, IterDebug.chars);
 	Iter.next(chars);
 	show<TextIter<string>>("chars stepped", chars, IterDebug.chars);
 	let bytes: ArrayIter<number> = Str.bytes("aé");
-	show<ArrayIter<number>>("bytes", bytes, IterDebug.bytes);
+	show<ArrayIter<number>>("bytes", bytes, {
+		...IterDebug.bytes,
+		trustedRandomAccess: true
+	});
 	Iter.next(bytes);
-	show<ArrayIter<number>>("bytes stepped", bytes, IterDebug.bytes);
-	let indices: TextIter<[number, string]> = Str.charIndices("aé");
-	show<TextIter<[number, string]>>("indices", indices, IterDebug.charIndices);
+	show<ArrayIter<number>>("bytes stepped", bytes, {
+		...IterDebug.bytes,
+		trustedRandomAccess: true
+	});
+	let indices: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.charIndices("aé"), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	});
+	show<MapIter<[number, string], [number | bigint, string]>>("indices", indices, IterDebug.crossed(IterDebug.charIndices));
 	Iter.next(indices);
-	show<TextIter<[number, string]>>("indices stepped", indices, IterDebug.charIndices);
-	let enumerated: EnumerateIter<string> = Iter.enumerate(Str.chars("ab"));
-	show<EnumerateIter<string>>("enumerate", enumerated, IterDebug.enumerate(IterDebug.chars));
+	show<MapIter<[number, string], [number | bigint, string]>>("indices stepped", indices, IterDebug.crossed(IterDebug.charIndices));
+	let enumerated: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Iter.enumerate(Str.chars("ab")), (crossed3) => {
+		return IntegerCrossing.pair(crossed3, (crossed4) => {
+			return IntegerCrossing.wideHybrid(crossed4);
+		}, IntegerCrossing.same);
+	});
+	show<MapIter<[number, string], [number | bigint, string]>>("enumerate", enumerated, IterDebug.crossed(IterDebug.enumerate(IterDebug.chars)));
 	Iter.next(enumerated);
-	show<EnumerateIter<string>>("enumerate stepped", enumerated, IterDebug.enumerate(IterDebug.chars));
-	show<EnumerateIter<number>>("enumerate map", Iter.enumerate(Iter.map(Vec.iter([1, 2] satisfies number[]), (value4: number): number => {
+	show<MapIter<[number, string], [number | bigint, string]>>("enumerate stepped", enumerated, IterDebug.crossed(IterDebug.enumerate(IterDebug.chars)));
+	show<MapIter<[number, number], [number | bigint, number]>>("enumerate map", IntegerCrossing.iterator(Iter.enumerate(Iter.map(Vec.iter([1, 2] satisfies number[]), (value4: number): number => {
 		return I32.mul(value4, 2, panicSite2);
-	})), IterDebug.enumerate(IterDebug.map(IterDebug.sliceIter(I32.Debug))));
-	show<ArrayIter<number>>("array", Vec.intoIter([1, 2] satisfies number[], void 0, "positional"), IterDebug.arrayIntoIter(I32.Debug));
+	})), (crossed5) => {
+		return IntegerCrossing.pair(crossed5, (crossed6) => {
+			return IntegerCrossing.wideHybrid(crossed6);
+		}, IntegerCrossing.same);
+	}), {
+		...IterDebug.crossed(IterDebug.enumerate({
+			...IterDebug.map({
+				...IterDebug.sliceIter(I32.Debug),
+				trustedRandomAccess: true
+			}),
+			trustedRandomAccess: true
+		})),
+		trustedRandomAccess: true
+	});
+	show<ArrayIter<number>>("array", Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), {
+		...IterDebug.arrayIntoIter(I32.Debug),
+		trustedRandomAccess: true
+	});
 	show<ArrayIter<number>>("option", Option.intoIter<number>(some(4)), IterDebug.optionIntoIter(I32.Debug));
 	show<ArrayIter<number>>("option iter", Option.iter<number>(some(4)), IterDebug.optionIter(I32.Debug));
 	show<ArrayIter<number>>("once", Iter.once(5), IterDebug.once(I32.Debug));
@@ -232,18 +307,36 @@ export function main(): undefined {
 		1,
 		2,
 		3
-	] satisfies number[]), 2);
-	show<TakeIter<number>>("take", taken, IterDebug.take(IterDebug.sliceIter(I32.Debug)));
+	] satisfies number[]), IntegerCrossing.narrowHybrid(2));
+	show<TakeIter<number>>("take", taken, IterDebug.take({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(taken);
-	show<TakeIter<number>>("take stepped", taken, IterDebug.take(IterDebug.sliceIter(I32.Debug)));
+	show<TakeIter<number>>("take stepped", taken, IterDebug.take({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let skipped: SkipIter<number> = Iter.skip(Vec.iter([
 		1,
 		2,
 		3
-	] satisfies number[]), 2);
-	show<SkipIter<number>>("skip", skipped, IterDebug.skip(IterDebug.sliceIter(I32.Debug)));
+	] satisfies number[]), IntegerCrossing.narrowHybrid(2));
+	show<SkipIter<number>>("skip", skipped, {
+		...IterDebug.skip({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	Iter.next(skipped);
-	show<SkipIter<number>>("skip stepped", skipped, IterDebug.skip(IterDebug.sliceIter(I32.Debug)));
+	show<SkipIter<number>>("skip stepped", skipped, {
+		...IterDebug.skip({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	let takeWhile: TakeWhileIter<number> = Iter.takeWhile(Vec.iter([
 		1,
 		2,
@@ -251,10 +344,16 @@ export function main(): undefined {
 	] satisfies number[]), (value5: number): boolean => {
 		return Cmp.lt(I32.PartialOrd, value5, 2);
 	});
-	show<TakeWhileIter<number>>("take_while", takeWhile, IterDebug.takeWhile(IterDebug.sliceIter(I32.Debug)));
+	show<TakeWhileIter<number>>("take_while", takeWhile, IterDebug.takeWhile({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(takeWhile);
 	Iter.next(takeWhile);
-	show<TakeWhileIter<number>>("take_while stopped", takeWhile, IterDebug.takeWhile(IterDebug.sliceIter(I32.Debug)));
+	show<TakeWhileIter<number>>("take_while stopped", takeWhile, IterDebug.takeWhile({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let skipWhile: SkipWhileIter<number> = Iter.skipWhile(Vec.iter([
 		1,
 		2,
@@ -262,72 +361,189 @@ export function main(): undefined {
 	] satisfies number[]), (value6: number): boolean => {
 		return Cmp.lt(I32.PartialOrd, value6, 2);
 	});
-	show<SkipWhileIter<number>>("skip_while", skipWhile, IterDebug.skipWhile(IterDebug.sliceIter(I32.Debug)));
+	show<SkipWhileIter<number>>("skip_while", skipWhile, IterDebug.skipWhile({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(skipWhile);
-	show<SkipWhileIter<number>>("skip_while stepped", skipWhile, IterDebug.skipWhile(IterDebug.sliceIter(I32.Debug)));
+	show<SkipWhileIter<number>>("skip_while stepped", skipWhile, IterDebug.skipWhile({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let reversed: RevIter<number> = Iter.rev(Vec.iter([
 		1,
 		2,
 		3
 	] satisfies number[]));
-	show<RevIter<number>>("rev", reversed, IterDebug.rev(IterDebug.sliceIter(I32.Debug)));
+	show<RevIter<number>>("rev", reversed, IterDebug.rev({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(reversed);
-	show<RevIter<number>>("rev stepped", reversed, IterDebug.rev(IterDebug.sliceIter(I32.Debug)));
+	show<RevIter<number>>("rev stepped", reversed, IterDebug.rev({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let stepBy: StepByIter<number> = Iter.stepBy(Vec.iter([
 		1,
 		2,
 		3,
 		4
-	] satisfies number[]), 2);
-	show<StepByIter<number>>("step_by", stepBy, IterDebug.stepBy(IterDebug.sliceIter(I32.Debug)));
+	] satisfies number[]), IntegerCrossing.narrowHybrid(2));
+	show<StepByIter<number>>("step_by", stepBy, IterDebug.stepBy({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(stepBy);
-	show<StepByIter<number>>("step_by stepped", stepBy, IterDebug.stepBy(IterDebug.sliceIter(I32.Debug)));
+	show<StepByIter<number>>("step_by stepped", stepBy, IterDebug.stepBy({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	show<RepeatIter<number>>("repeat", Iter.repeat(8, I32.Clone), IterDebug.repeat(I32.Debug));
-	let repeatN: RepeatNIter<number> = Iter.repeatN(9, 2, I32.Clone);
+	let repeatN: RepeatNIter<number> = Iter.repeatN(9, IntegerCrossing.narrowHybrid(2), I32.Clone);
 	show<RepeatNIter<number>>("repeat_n", repeatN, IterDebug.repeatN(I32.Debug));
 	Iter.next(repeatN);
 	show<RepeatNIter<number>>("repeat_n stepped", repeatN, IterDebug.repeatN(I32.Debug));
 	show<InspectIter<number>>("inspect", Iter.inspect(Vec.iter([1, 2] satisfies number[]), (_: number): undefined => {
 		return;
-	}), IterDebug.inspect(IterDebug.sliceIter(I32.Debug)));
+	}), IterDebug.inspect({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let zipped: ZipIter<number, number> = Iter.zip(Vec.iter([1, 2] satisfies number[]), Vec.iter([3, 4] satisfies number[]));
-	show<ZipIter<number, number>>("zip", zipped, IterDebug.opaqueZip);
+	show<ZipIter<number, number>>("zip", zipped, {
+		...IterDebug.opaqueZip,
+		trustedRandomAccess: true
+	});
 	Iter.next(zipped);
-	show<ZipIter<number, number>>("zip stepped", zipped, IterDebug.opaqueZip);
+	show<ZipIter<number, number>>("zip stepped", zipped, {
+		...IterDebug.opaqueZip,
+		trustedRandomAccess: true
+	});
 	let zippedChars: ZipIter<string, number> = Iter.zip(Str.chars("ab"), Vec.iter([3, 4] satisfies number[]));
-	show<ZipIter<string, number>>("zip of chars", zippedChars, IterDebug.zip(IterDebug.chars, IterDebug.sliceIter(I32.Debug)));
+	show<ZipIter<string, number>>("zip of chars", zippedChars, IterDebug.zip(IterDebug.chars, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(zippedChars);
-	show<ZipIter<string, number>>("zip of chars stepped", zippedChars, IterDebug.zip(IterDebug.chars, IterDebug.sliceIter(I32.Debug)));
+	show<ZipIter<string, number>>("zip of chars stepped", zippedChars, IterDebug.zip(IterDebug.chars, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	show<ZipIter<number, number>>("zip of maps", Iter.zip(Iter.map(Vec.iter([1, 2] satisfies number[]), (value7: number): number => {
 		return I32.add(value7, 1, panicSite3);
-	}), Range.new(0, 2)), IterDebug.opaqueZip);
+	}), Range.new<number>(0, 2)), {
+		...IterDebug.opaqueZip,
+		trustedRandomAccess: true
+	});
 	let chained: ChainIter<number> = Iter.chain(Vec.iter([1] satisfies number[]), Vec.iter([2] satisfies number[]));
-	show<ChainIter<number>>("chain", chained, IterDebug.chain(IterDebug.sliceIter(I32.Debug), IterDebug.sliceIter(I32.Debug)));
+	show<ChainIter<number>>("chain", chained, IterDebug.chain({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(chained);
-	show<ChainIter<number>>("chain first ended", chained, IterDebug.chain(IterDebug.sliceIter(I32.Debug), IterDebug.sliceIter(I32.Debug)));
+	show<ChainIter<number>>("chain first ended", chained, IterDebug.chain({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	Iter.next(chained);
 	Iter.next(chained);
-	show<ChainIter<number>>("chain ended", chained, IterDebug.chain(IterDebug.sliceIter(I32.Debug), IterDebug.sliceIter(I32.Debug)));
+	show<ChainIter<number>>("chain ended", chained, IterDebug.chain({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
 	let peekable: Peekable<number> = Iter.peekable(Vec.iter([1] satisfies number[]));
-	show<Peekable<number>>("peekable", peekable, IterDebug.peekable(IterDebug.sliceIter(I32.Debug), I32.Debug));
+	show<Peekable<number>>("peekable", peekable, IterDebug.peekable({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, I32.Debug));
 	Iter.peek(peekable);
-	show<Peekable<number>>("peekable peeked", peekable, IterDebug.peekable(IterDebug.sliceIter(I32.Debug), I32.Debug));
+	show<Peekable<number>>("peekable peeked", peekable, IterDebug.peekable({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, I32.Debug));
 	Iter.next(peekable);
 	Iter.next(peekable);
-	show<Peekable<number>>("peekable ended", peekable, IterDebug.peekable(IterDebug.sliceIter(I32.Debug), I32.Debug));
+	show<Peekable<number>>("peekable ended", peekable, IterDebug.peekable({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, I32.Debug));
 	let fused: FuseIter<number> = Iter.fuseFused(Vec.iter([1] satisfies number[]));
-	show<FuseIter<number>>("fuse", fused, IterDebug.fuse(IterDebug.sliceIter(I32.Debug)));
+	show<FuseIter<number>>("fuse", fused, {
+		...IterDebug.fuse({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	Iter.next(fused);
 	Iter.next(fused);
-	show<FuseIter<number>>("fuse ended", fused, IterDebug.fuse(IterDebug.sliceIter(I32.Debug)));
+	show<FuseIter<number>>("fuse ended", fused, {
+		...IterDebug.fuse({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	let copied: MapIter<number, number> = Iter.copied(Vec.iter([1, 2] satisfies number[]));
-	show<MapIter<number, number>>("copied", copied, IterDebug.copied(IterDebug.sliceIter(I32.Debug)));
+	show<MapIter<number, number>>("copied", copied, {
+		...IterDebug.copied({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	Iter.next(copied);
-	show<MapIter<number, number>>("copied stepped", copied, IterDebug.copied(IterDebug.sliceIter(I32.Debug)));
-	const strings: string[] = ["one", "two"] satisfies string[];
-	let cloned: MapIter<string, string> = Iter.cloned(Vec.iter(strings), Str.Clone);
-	show<MapIter<string, string>>("cloned", cloned, IterDebug.cloned(IterDebug.sliceIter(Str.Debug)));
+	show<MapIter<number, number>>("copied stepped", copied, {
+		...IterDebug.copied({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
+	const strings: RustString[] = [RustString.from("one"), RustString.from("two")] satisfies RustString[];
+	let cloned: MapIter<RustString, RustString> = Iter.cloned(Vec.iter(strings), RustString.Clone);
+	show<MapIter<RustString, RustString>>("cloned", cloned, {
+		...IterDebug.cloned({
+			...IterDebug.sliceIter(RustString.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	Iter.next(cloned);
-	show<MapIter<string, string>>("cloned stepped", cloned, IterDebug.cloned(IterDebug.sliceIter(Str.Debug)));
+	show<MapIter<RustString, RustString>>("cloned stepped", cloned, {
+		...IterDebug.cloned({
+			...IterDebug.sliceIter(RustString.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
 	return;
+}
+export function impl0<I>(dictionary1: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): {
+	"fmt"(value: Holder<I>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Holder<I>, arg1: Formatter) => {
+		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
+	} };
+	return record;
 }

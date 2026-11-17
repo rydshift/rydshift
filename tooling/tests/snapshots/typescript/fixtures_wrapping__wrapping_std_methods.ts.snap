@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_wrapping.std-locations.ts";
-import { I32, I64, U8, U32, Bool, Fmt, print, Vec, Option, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U32, Bool, Fmt, print, Island, Vec, Option, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 17, 29);
 const panicSite1 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 18, 29);
@@ -117,9 +117,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [Iter.sum(Iter.map(RangeInclusive.new(1, 200, U8), (argument0_: number): number => {
-		return U32.cast(argument0_, "u8");
-	}), {
+	const args9: [number] = [Iter.sum(Iter.map(RangeInclusive.new<number>(1, 200, U8), pointed$7035146896770655408_473), {
 		sumIdentity: U32.sumIdentity,
 		add: U32.wrappingAdd
 	})] satisfies [number];
@@ -137,7 +135,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number] = [Iter.sum(RangeInclusive.new(250, 255, U8), {
+	const args11: [number] = [Iter.sum(RangeInclusive.new<number>(250, 255, U8), {
 		sumIdentity: U8.sumIdentity,
 		add: U8.wrappingAdd
 	})] satisfies [number];
@@ -230,3 +228,9 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
+const pointed$7035146896770655408_473: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number): number => {
+	return U32.cast(argument0_, "u8");
+};
+Island.registerValue("7035146896770655408:473", pointed$7035146896770655408_473);

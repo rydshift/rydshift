@@ -1,0 +1,9 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import { readLine as readLine2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(readLine2, Island.bufReader(Island.cursor(Island.ownedVec(Island.u8))), Island.string);

@@ -3,17 +3,17 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_translation.std-locations.ts";
 import { I16, U8, U32, Fmt, print, Vec, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/translation/src/by_item.rs", 22, 13);
 export function power(base: number, exponent: number): number {
 	return U32.pow(base, exponent);
 }
-export function summed(values: number[]): number {
+export function summed(values: number[] | SliceMut<number>): number {
 	return Iter.sum(Vec.iter(values), U8);
 }
-export function stepped(start: number, step: number, count: number): number[] {
+export function stepped(start: number, step: number, count: number | bigint): number[] {
 	let current: number = start;
-	return Iter.collectVec(Iter.map(Range.new(0, count), (_: number): number => {
+	return Iter.collectVec(Iter.map(Range.new<number | bigint>(0, count), (_: number | bigint): number => {
 		const value: number = current;
 		current = I16.add(current, step, panicSite0);
 		return value;

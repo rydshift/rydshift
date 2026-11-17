@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, Fmt, print } from "@rydshift/mirror";
+import { U32, Str, RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { area as area3, Counter } from "./module_visibility/naming.ts";
 import { area, UNIT, reveal } from "./module_visibility/shapes.ts";
@@ -55,8 +55,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [describe()] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [describe()] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",

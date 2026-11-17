@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, Discriminant, RangeTo, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, Discriminant, RangeTo, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/rest_patterns.rs", 6, 17);
 const panicSite1 = Location.at("fixtures/src/rest_patterns.rs", 6, 9);
@@ -27,7 +27,7 @@ function sharedRest(held: Option<number[]>): number {
 	let rest!: number[];
 	let rest2!: number[];
 	if (true && held !== null && true && held.length >= 2 && (first = Vec.index(held, 0), true) && (last = Vec.index(held, held.length - 1), true) && (rest2 = Vec.slice(held, 1, held.length - 1), true) && true && (rest = rest2, true) && true) {
-		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, 0, panicSite0), 10, panicSite0), panicSite1), I32.Mul.mul(Vec.index(rest, 1, panicSite2), 100, panicSite2), panicSite1), I32.mul(last, 1e3, panicSite3), panicSite1);
+		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite0), 10, panicSite0), panicSite1), I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(1), panicSite2), 100, panicSite2), panicSite1), I32.mul(last, 1e3, panicSite3), panicSite1);
 	} else {
 		return -1;
 	}
@@ -55,7 +55,7 @@ function vecRest(held: Ref<Option<number[]>>): number {
 			value3.v = I32.mul(value3.v, 2, panicSite5);
 		}
 		last.v = I32.add(last.v, 1, panicSite6);
-		return Result.unwrapOr(I32.tryCast(Vec.len(rest), "usize"), -1);
+		return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(rest)), "usize"), -1);
 	}
 	let only!: Ref<number>;
 	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = ref(() => {
@@ -78,17 +78,17 @@ function vecRest(held: Ref<Option<number[]>>): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function sharedRestOfMutable(values: number[] | SliceMut<number>): number {
+function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
 	let first!: number;
-	let rest!: number[];
+	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
 	if (true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
-		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), Vec.len(rest), panicSite8);
+		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), IntegerCrossing.wideHybrid(Vec.len(rest)), panicSite8);
 	} else {
 		return 0;
 	}
 }
-function mutableRestOfMutable(values: number[] | SliceMut<number>): number {
+function mutableRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
 	let first!: Ref<number>;
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[] | SliceMut<number>;
@@ -106,7 +106,7 @@ function mutableRestOfMutable(values: number[] | SliceMut<number>): number {
 		}), true)) {
 			inner.v = I32.add(inner.v, 50, panicSite10);
 		}
-		return Vec.len(rest);
+		return IntegerCrossing.wideHybrid(Vec.len(rest));
 	} else {
 		return 0;
 	}
@@ -126,7 +126,7 @@ function tailOfTail(values: number[] | SliceMut<number>): number {
 				const value: Ref<number> = item;
 				value.v = I32.add(value.v, 1e3, panicSite11);
 			}
-			return Result.unwrapOr(I32.tryCast(Vec.len(inner), "usize"), -1);
+			return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(inner)), "usize"), -1);
 		}
 		if (!matched2 && true && middle.length === 0) {
 			matched2 = true;
@@ -156,11 +156,11 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [number, number, number] = [
-		sharedRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX), panicSite12)),
-		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX), panicSite13)),
-		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(4, Usize.MAX), panicSite14))
-	] satisfies [number, number, number];
+	const args: [number | bigint, number | bigint, number | bigint] = [
+		sharedRestOfMutable(Vec.indexMutRange(whole, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite12)),
+		mutableRestOfMutable(Vec.indexMutRange(whole, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite13)),
+		mutableRestOfMutable(Vec.indexMutRange(whole, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(4, Usize.MAX)), panicSite14))
+	] satisfies [number | bigint, number | bigint, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -451,8 +451,8 @@ export function main(): undefined {
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	const args11: [number, number, number] = [
 		tailOfTail(Vec.sliceMut(slice2, 0, Vec.len(slice2))),
-		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(2), panicSite15)),
-		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(1), panicSite16))
+		tailOfTail(Vec.indexMutRange(wide, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite15)),
+		tailOfTail(Vec.indexMutRange(wide, IntegerCrossing.narrowRangeHybrid(RangeTo.new(1)), panicSite16))
 	] satisfies [number, number, number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], I32.Display.fmt),

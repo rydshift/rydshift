@@ -28,7 +28,10 @@ export function drop(self: Bomb): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if (U32.PartialEq.eq(self[0], 2)) {
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], 2)) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];

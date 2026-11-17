@@ -1,0 +1,478 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Str, Fmt, Closure, print, panicArguments, unwinding, ref, Cell, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_cells.rs", 21, 13);
+const panicSite1 = Location.at("fixtures/src/std_drop_cells.rs", 34, 26);
+const panicSite2 = Location.at("fixtures/src/std_drop_cells.rs", 38, 51);
+const panicSite3 = Location.at("fixtures/src/std_drop_cells.rs", 42, 36);
+const panicSite4 = Location.at("fixtures/src/std_drop_cells.rs", 60, 9);
+const panicSite5 = Location.at("fixtures/src/std_drop_cells.rs", 58, 27);
+const panicSite6 = Location.at("fixtures/src/std_drop_cells.rs", 67, 53);
+const panicSite7 = Location.at("fixtures/src/std_drop_cells.rs", 69, 9);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Cell<Loud>): void {
+	dropGlue0(Cell.intoInner(value));
+}
+type Loud = {
+	name: string;
+	panics: boolean;
+};
+const Loud = { make: function(name: string, panics: boolean): Loud {
+	return {
+		name,
+		panics
+	} satisfies Loud;
+} };
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panics) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+export function main(): undefined {
+	const value: Cell<Loud> = Cell.new(Loud.make("old", false));
+	{
+		let unwound8 = false;
+		try {
+			print(Fmt.compose(["set\n"], [], []));
+			Cell.set(value, Loud.make("new", false), dropGlue0);
+			print(Fmt.compose(["set done\n"], [], []));
+			const value2: RefCell<number> = RefCell.new(3);
+			const capture: Loud = Loud.make("replace_with closure", false);
+			let live = true;
+			{
+				let unwound7 = false;
+				try {
+					const s: RefCell<number> = value2;
+					live = false;
+					const capture2: Loud = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = Closure.owning((held: Ref<number>): number => {
+						return U8.saturatingAdd(held.v, 1);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v!: number;
+					{
+						let unwound = false;
+						try {
+							v = RefCell.replaceWithRef(s, closure, panicSite1);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					const previous: number = v;
+					let tmp!: BorrowRef<number> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							let v2!: Arguments;
+							const t: BorrowRef<number> = RefCell.borrow(value2, panicSite2);
+							tmp = t;
+							const args: [BorrowRef<number>, number] = [t, previous] satisfies [BorrowRef<number>, number];
+							const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], BorrowRef.Display(U8.Display).fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"replaced ",
+								" with ",
+								"\n"
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp !== void 0) {
+									BorrowRef.drop(tmp);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp !== void 0) {
+									BorrowRef.drop(tmp);
+								}
+							}
+						}
+					}
+					const value3: RefCell<[number, number]> = RefCell.new([5, 6] satisfies [number, number]);
+					const capture3: Loud = Loud.make("ref mut map closure", false);
+					let live2 = true;
+					{
+						let unwound6 = false;
+						try {
+							const held3: BorrowRefMut<[number, number]> = RefCell.borrowMut(value3, panicSite3);
+							let s2!: {
+								"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+							}["call"];
+							let live3 = true;
+							{
+								let unwound3 = false;
+								try {
+									live2 = false;
+									const capture4: Loud = capture3;
+									let owned2 = true;
+									s2 = Closure.owning((held2: Ref<[number, number]>): Ref<number> => {
+										let v3!: Ref<number>;
+										const place: [number, number] = held2.v;
+										v3 = ref(() => {
+											return place[1];
+										}, (value4: number) => {
+											place[1] = value4;
+										});
+										return v3;
+									}, (): void => {
+										if (owned2) {
+											dropGlue0(capture4);
+										}
+									});
+									live3 = false;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (live3) {
+											BorrowRefMut.drop(held3);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (live3) {
+											BorrowRefMut.drop(held3);
+										}
+									}
+								}
+							}
+							const closure2: {
+								"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+							}["call"] = s2;
+							let v4!: BorrowRefMut<number>;
+							{
+								let unwound4 = false;
+								try {
+									v4 = BorrowRefMut.mapRef(held3, closure2);
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							const mapped: BorrowRefMut<number> = v4;
+							{
+								let unwound5 = false;
+								try {
+									let v5!: Arguments;
+									const args3: [BorrowRefMut<number>] = [mapped] satisfies [BorrowRefMut<number>];
+									const args4: Argument[] = [Fmt.arg(args3[0], BorrowRefMut.Display(U8.Display).fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["mapped ", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									return;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										BorrowRefMut.drop(mapped);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										BorrowRefMut.drop(mapped);
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live2) {
+									dropGlue0(capture3);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live2) {
+									dropGlue0(capture3);
+								}
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				dropGlue1(value);
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				dropGlue1(value);
+			}
+		}
+	}
+}
+export function panicCaseCellSetDropsReplacementAsOldUnwinds(): undefined {
+	const value: Cell<Loud> = Cell.new(Loud.make("old panic", true));
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["set panic\n"], [], []));
+			Cell.set(value, Loud.make("new unwind", false), dropGlue0);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(value);
+			}
+		}
+	}
+}
+export function panicCaseRefcellReplaceWithDropsClosure(): undefined {
+	const value: RefCell<number> = RefCell.new(7);
+	const capture: Loud = Loud.make("replace_with panic closure", false);
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: RefCell<number> = value;
+			live = false;
+			const capture2: Loud = capture;
+			let owned = true;
+			const closure: {
+				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = Closure.owning((_held: Ref<number>): never => {
+				panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite4);
+			}, (): void => {
+				if (owned) {
+					dropGlue0(capture2);
+				}
+			});
+			let v!: number;
+			{
+				let unwound = false;
+				try {
+					v = RefCell.replaceWithRef(s, closure, panicSite5);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const _previous: number = v;
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(capture);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(capture);
+				}
+			}
+		}
+	}
+}
+export function panicCaseRefMutMapDropsClosure(): undefined {
+	const value: RefCell<[number, number]> = RefCell.new([8, 9] satisfies [number, number]);
+	const capture: Loud = Loud.make("ref mut map panic closure", false);
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const held: BorrowRefMut<[number, number]> = RefCell.borrowMut(value, panicSite6);
+			let s!: {
+				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const capture2: Loud = capture;
+					let owned = true;
+					s = Closure.owning((_held: Ref<[number, number]>): never => {
+						panicArguments(Fmt.compose(["ref mut map closure panics"], [], []), panicSite7);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							BorrowRefMut.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							BorrowRefMut.drop(held);
+						}
+					}
+				}
+			}
+			const closure: {
+				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+			}["call"] = s;
+			let v!: BorrowRefMut<number>;
+			{
+				let unwound2 = false;
+				try {
+					v = BorrowRefMut.mapRef(held, closure);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Closure.drop(closure);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const _mapped: BorrowRefMut<number> = v;
+			{
+				let unwound3 = false;
+				try {
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						BorrowRefMut.drop(_mapped);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						BorrowRefMut.drop(_mapped);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue0(capture);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue0(capture);
+				}
+			}
+		}
+	}
+}

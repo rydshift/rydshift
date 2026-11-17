@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_edition2021.std-locations.ts";
-import { Usize, Str, Fmt, print, Cmp, some, panicLiteral, unwinding, Option } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, Fmt, print, Cmp, some, panicLiteral, unwinding, Option } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -10,8 +10,8 @@ function dropGlue0(value: Noisy): void {
 type Noisy = {
 	0: string;
 };
-const Noisy = { len: function(self: Noisy): number {
-	return Str.len(self[0]);
+const Noisy = { len: function(self: Noisy): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(self[0]));
 } };
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
@@ -49,7 +49,7 @@ function make(name: string): Noisy {
 	print(v);
 	return { 0: name } satisfies Noisy;
 }
-function tail(): number {
+function tail(): number | bigint {
 	let tmp!: Noisy | undefined;
 	{
 		let unwound2 = false;
@@ -92,7 +92,7 @@ function tail(): number {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number] = [tail()] satisfies [number];
+	const args: [number | bigint] = [tail()] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["tail ", "\n"], args2, [{
 		arg: 0,
@@ -106,12 +106,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let v3!: number;
+	let v3!: number | bigint;
 	let tmp!: Noisy | undefined;
 	{
 		let unwound2 = false;
 		try {
-			let v2!: number;
+			let v2!: number | bigint;
 			const _inner: Noisy = make("inner");
 			{
 				let unwound = false;
@@ -148,9 +148,9 @@ export function main(): undefined {
 			}
 		}
 	}
-	const value: number = v3;
+	const value: number | bigint = v3;
 	let v4!: Arguments;
-	const args3: [number] = [value] satisfies [number];
+	const args3: [number | bigint] = [value] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["block ", "\n"], args4, [{
 		arg: 0,
@@ -168,15 +168,15 @@ export function main(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			let length!: number;
+			let length!: number | bigint;
 			const t2: Noisy = make("scrutinee");
 			tmp2 = t2;
-			let patternValue: Option<number> = Option.filter(some(Noisy.len(t2)), (length2: number): boolean => {
+			let patternValue: Option<number | bigint> = Option.filter(some(Noisy.len(t2)), (length2: number | bigint): boolean => {
 				return Cmp.gt(Usize.PartialOrd, length2, 100);
 			});
 			if (true && patternValue !== null && (length = patternValue, true)) {
 				let v5!: Arguments;
-				const args5: [number] = [length] satisfies [number];
+				const args5: [number | bigint] = [length] satisfies [number | bigint];
 				const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 				v5 = Fmt.compose(["long ", "\n"], args6, [{
 					arg: 0,
@@ -215,17 +215,17 @@ export function main(): undefined {
 		try {
 			const t3: Noisy = make("matched");
 			tmp3 = t3;
-			let patternValue2: number = Noisy.len(t3);
+			let patternValue2: number | bigint = Noisy.len(t3);
 			let matched: boolean = false;
 			if (!matched && patternValue2 === 7) {
 				matched = true;
 				print(Fmt.compose(["seven\n"], [], []));
 			}
-			let other!: number;
+			let other!: number | bigint;
 			if (!matched && (other = patternValue2, true)) {
 				matched = true;
 				let v6!: Arguments;
-				const args7: [number] = [other] satisfies [number];
+				const args7: [number | bigint] = [other] satisfies [number | bigint];
 				const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 				v6 = Fmt.compose(["other ", "\n"], args8, [{
 					arg: 0,

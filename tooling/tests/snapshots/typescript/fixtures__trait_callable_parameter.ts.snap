@@ -1,0 +1,173 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Str, Fmt, Closure, print, unwinding, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_callable_parameter.rs", 8, 9);
+const panicSite1 = Location.at("fixtures/src/trait_callable_parameter.rs", 29, 52);
+const panicSite2 = Location.at("fixtures/src/trait_callable_parameter.rs", 35, 13);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+export function apply<
+	Self,
+	Function extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(function_: Function, dictionary3: DynBound<Self, {
+	"apply"(arg0: Function): number;
+}, {
+	"apply"(arg0: Function): number;
+}>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(1, panicSite0, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(function_);
+				}
+			}
+		}
+	}
+}
+type Noisy = {
+	0: string;
+};
+const Noisy = { label: function(self: Noisy): string {
+	return self[0];
+} };
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [apply<undefined, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((value: number): number => {
+		return I32.Add.add(value, 2, panicSite1);
+	}, impl0<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const noisy: Noisy = { 0: "capture" } satisfies Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			live = false;
+			const noisy2: Noisy = noisy;
+			let owned = true;
+			const args5: [number] = [apply<undefined, {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(Closure.owning((value2: number): number => {
+				let v3!: Arguments;
+				const args3: [string] = [Noisy.label(noisy2)] satisfies [string];
+				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+				v3 = Fmt.compose(["call ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v3);
+				return I32.Add.add(value2, 3, panicSite2);
+			}, (): void => {
+				if (owned) {
+					dropGlue0(noisy2);
+				}
+			}), impl0<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>((value: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]): void => {
+				Closure.drop(value);
+			}), void 0, (value: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]): void => {
+				Closure.drop(value);
+			})] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(noisy);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(noisy);
+				}
+			}
+		}
+	}
+}
+export function impl0<Function extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: Function) => void): {
+	"apply"(arg0: Function): number;
+} {
+	const record = { apply: (arg0: Function) => {
+		return apply<undefined, Function>(arg0, record, void 0, drop0);
+	} };
+	return record;
+}

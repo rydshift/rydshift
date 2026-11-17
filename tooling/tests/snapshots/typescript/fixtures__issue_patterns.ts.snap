@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, Bool, Str, Fmt, Formatter, print, Vec, Cmp, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_patterns.rs", 26, 9);
 const panicSite1 = Location.at("fixtures/src/issue_patterns.rs", 34, 34);
@@ -41,14 +41,14 @@ export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
-	const s: number = enum_.tag === "Circle" ? 0 : enum_.tag === "Rectangle" ? 1 : 2;
+	const s: number | bigint = enum_.tag === "Circle" ? 0 : enum_.tag === "Rectangle" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Circle" ? 0 : enum_2.tag === "Rectangle" ? 1 : 2);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Circle" ? 0 : enum_2.tag === "Rectangle" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -61,11 +61,29 @@ export function eq(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(I32.PartialEq).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -78,9 +96,6 @@ export function eq(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-export const impl2 = { eq: (arg0: Shape, arg1: Shape) => {
-	return eq(arg0, arg1);
-} };
 type Color = "Red" | "Blue";
 export function fmt2(self: Color, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -99,18 +114,15 @@ export function fmt2(self: Color, f: Formatter): Result<undefined, FmtError> {
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl3 = { fmt: (arg0: Color, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function eq2(self: Color, other: Color): boolean {
 	const enum_: Color = self;
-	const s: number = enum_ === "Red" ? 0 : 1;
+	const s: number | bigint = enum_ === "Red" ? 0 : 1;
 	const enum_2: Color = other;
-	return Isize.PartialEq.eq(s, enum_2 === "Red" ? 0 : 1);
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "Red" ? 0 : 1);
 }
-export const impl5 = { eq: (arg0: Color, arg1: Color) => {
-	return eq2(arg0, arg1);
-} };
 function optionMatch(value: Option<number>): number {
 	let matched: boolean = false;
 	if (!matched && true && value === null) {
@@ -119,7 +131,10 @@ function optionMatch(value: Option<number>): number {
 	}
 	let number_!: number;
 	if (!matched && true && value !== null && (number_ = value, true)) {
-		if (I32.PartialEq.eq(number_, 0)) {
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(number_, 0)) {
 			matched = true;
 			return number_;
 		}
@@ -514,7 +529,10 @@ export function main(): undefined {
 		print(v12);
 		let v13!: Arguments;
 		const args25: [Option<number>, Option<number>] = [Option.filter(value4, (number_3: number): boolean => {
-			return I32.PartialEq.eq(I32.rem(number_3, 2, panicSite5), 0);
+			return {
+				...I32.PartialEq,
+				isEq: true
+			}.eq(I32.rem(number_3, 2, panicSite5), 0);
 		}), value4] satisfies [Option<number>, Option<number>];
 		const args26: Argument[] = [Fmt.arg(args25[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args25[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v13 = Fmt.compose([
@@ -575,10 +593,10 @@ export function main(): undefined {
 		}]);
 		print(v14);
 		let v15!: Arguments;
-		const args29: [Result<number, string>, Option<number>] = [Option.okOrElse(value4, (): string => {
-			return Fmt.display("missing", Str.Display.fmt);
-		}), value4] satisfies [Result<number, string>, Option<number>];
-		const args30: Argument[] = [Fmt.arg(args29[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args29[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+		const args29: [Result<number, RustString>, Option<number>] = [Option.okOrElse(value4, (): RustString => {
+			return RustString.toString("missing", Str.Display);
+		}), value4] satisfies [Result<number, RustString>, Option<number>];
+		const args30: Argument[] = [Fmt.arg(args29[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args29[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v15 = Fmt.compose([
 			"ok_or_else ",
 			" = ",
@@ -635,13 +653,13 @@ export function main(): undefined {
 		}]);
 		print(v16);
 	}
-	loop6: for (const item6 of [some(Fmt.display("rust", Str.Display.fmt)), null] satisfies Option<string>[]) {
-		const value5: Option<string> = item6;
+	loop6: for (const item6 of [some(RustString.toString("rust", Str.Display)), null] satisfies Option<RustString>[]) {
+		const value5: Option<RustString> = item6;
 		let v17!: Arguments;
-		const args33: [Option<string>, Option<string>] = [Option.map(Option.Clone(Str.Clone).clone(value5), (text: string): string => {
-			return Str.toUppercase(text);
-		}), value5] satisfies [Option<string>, Option<string>];
-		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args33[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+		const args33: [Option<RustString>, Option<RustString>] = [Option.map(Option.Clone(RustString.Clone).clone(value5), (text: RustString): RustString => {
+			return RustString.toUppercase(text.text);
+		}), value5] satisfies [Option<RustString>, Option<RustString>];
+		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args33[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v17 = Fmt.compose([
 			"string map ",
 			" = ",
@@ -669,12 +687,10 @@ export function main(): undefined {
 		}]);
 		print(v17);
 		let v18!: Arguments;
-		const args35: [Option<string>, Option<string>] = [Option.andThen(Option.Clone(Str.Clone).clone(value5), (text2: string): Option<string> => {
-			return Option.map(Str.stripPrefix(text2, "r"), (argument0_: string): string => {
-				return Fmt.display(argument0_, Str.Display.fmt);
-			});
-		}), value5] satisfies [Option<string>, Option<string>];
-		const args36: Argument[] = [Fmt.arg(args35[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args35[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+		const args35: [Option<RustString>, Option<RustString>] = [Option.andThen(Option.Clone(RustString.Clone).clone(value5), (text2: RustString): Option<RustString> => {
+			return Option.map(Str.stripPrefix(text2.text, "r"), pointed$14629720482148429004_130158);
+		}), value5] satisfies [Option<RustString>, Option<RustString>];
+		const args36: Argument[] = [Fmt.arg(args35[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args35[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v18 = Fmt.compose([
 			"string and_then ",
 			" = ",
@@ -702,10 +718,13 @@ export function main(): undefined {
 		}]);
 		print(v18);
 		let v19!: Arguments;
-		const args37: [Option<string>, Option<string>] = [Option.filter(Option.Clone(Str.Clone).clone(value5), (text3: string): boolean => {
-			return Usize.PartialEq.eq(Str.len(text3), 4);
-		}), value5] satisfies [Option<string>, Option<string>];
-		const args38: Argument[] = [Fmt.arg(args37[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args37[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+		const args37: [Option<RustString>, Option<RustString>] = [Option.filter(Option.Clone(RustString.Clone).clone(value5), (text3: RustString): boolean => {
+			return {
+				...Usize.PartialEq,
+				isEq: true
+			}.eq(IntegerCrossing.wideHybrid(RustString.len(text3)), 4);
+		}), value5] satisfies [Option<RustString>, Option<RustString>];
+		const args38: Argument[] = [Fmt.arg(args37[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args37[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v19 = Fmt.compose([
 			"string filter ",
 			" = ",
@@ -733,10 +752,10 @@ export function main(): undefined {
 		}]);
 		print(v19);
 		let v20!: Arguments;
-		const args39: [string, Option<string>] = [Option.unwrapOrElse(Option.Clone(Str.Clone).clone(value5), (): string => {
-			return Fmt.display("fallback", Str.Display.fmt);
-		}, panicSite7), value5] satisfies [string, Option<string>];
-		const args40: Argument[] = [Fmt.arg(args39[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args39[0], Str.Debug.fmt)] satisfies Argument[];
+		const args39: [RustString, Option<RustString>] = [Option.unwrapOrElse(Option.Clone(RustString.Clone).clone(value5), (): RustString => {
+			return RustString.toString("fallback", Str.Display);
+		}, panicSite7), value5] satisfies [RustString, Option<RustString>];
+		const args40: Argument[] = [Fmt.arg(args39[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
 		v20 = Fmt.compose([
 			"string fallback ",
 			" = ",
@@ -764,10 +783,10 @@ export function main(): undefined {
 		}]);
 		print(v20);
 		let v21!: Arguments;
-		const args41: [Result<string, string>, Option<string>] = [Option.okOrElse(Option.Clone(Str.Clone).clone(value5), (): string => {
-			return Fmt.display("missing string", Str.Display.fmt);
-		}), value5] satisfies [Result<string, string>, Option<string>];
-		const args42: Argument[] = [Fmt.arg(args41[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args41[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
+		const args41: [Result<RustString, RustString>, Option<RustString>] = [Option.okOrElse(Option.Clone(RustString.Clone).clone(value5), (): RustString => {
+			return RustString.toString("missing string", Str.Display);
+		}), value5] satisfies [Result<RustString, RustString>, Option<RustString>];
+		const args42: Argument[] = [Fmt.arg(args41[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args41[0], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v21 = Fmt.compose([
 			"string ok_or_else ",
 			" = ",
@@ -795,8 +814,8 @@ export function main(): undefined {
 		}]);
 		print(v21);
 		let v22!: Arguments;
-		const args43: [Option<string>, Option<string>] = [Option.asRef(value5), value5] satisfies [Option<string>, Option<string>];
-		const args44: Argument[] = [Fmt.arg(args43[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args43[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+		const args43: [Option<RustString>, Option<RustString>] = [Option.asRef(value5), value5] satisfies [Option<RustString>, Option<RustString>];
+		const args44: Argument[] = [Fmt.arg(args43[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args43[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v22 = Fmt.compose([
 			"string as_ref ",
 			" = ",
@@ -835,9 +854,9 @@ export function main(): undefined {
 	})), null] satisfies Option<number[]>[]) {
 		const value6: Option<number[]> = item7;
 		let v23!: Arguments;
-		const args45: [Option<number>, Option<number[]>] = [Option.map(Option.Clone(Vec.Clone(I32.Clone)).clone(value6), (items: number[]): number => {
-			return Vec.len(items);
-		}), value6] satisfies [Option<number>, Option<number[]>];
+		const args45: [Option<number | bigint>, Option<number[]>] = [Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value6), (items: number[]): number | bigint => {
+			return IntegerCrossing.wideHybrid(Vec.len(items));
+		}), value6] satisfies [Option<number | bigint>, Option<number[]>];
 		const args46: Argument[] = [Fmt.arg(args45[1], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args45[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 		v23 = Fmt.compose([
 			"vec map ",
@@ -866,7 +885,7 @@ export function main(): undefined {
 		}]);
 		print(v23);
 		let v24!: Arguments;
-		const args47: [Option<number>, Option<number[]>] = [Option.andThen(Option.Clone(Vec.Clone(I32.Clone)).clone(value6), (items2: number[]): Option<number> => {
+		const args47: [Option<number>, Option<number[]>] = [Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value6), (items2: number[]): Option<number> => {
 			return Option.copied(Vec.first(items2));
 		}), value6] satisfies [Option<number>, Option<number[]>];
 		const args48: Argument[] = [Fmt.arg(args47[1], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args47[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -897,7 +916,7 @@ export function main(): undefined {
 		}]);
 		print(v24);
 		let v25!: Arguments;
-		const args49: [Option<number[]>, Option<number[]>] = [Option.filter(Option.Clone(Vec.Clone(I32.Clone)).clone(value6), (items3: number[]): boolean => {
+		const args49: [Option<number[]>, Option<number[]>] = [Option.filter(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value6), (items3: number[]): boolean => {
 			return !Vec.isEmpty(items3);
 		}), value6] satisfies [Option<number[]>, Option<number[]>];
 		const args50: Argument[] = [Fmt.arg(args49[1], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args49[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -992,14 +1011,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v28);
-	let text4: Option<string> = some(Fmt.display("rust", Str.Display.fmt));
+	let text4: Option<RustString> = some(RustString.toString("rust", Str.Display));
 	let v29!: Arguments;
-	const args57: [Option<string>] = [Option.take(ref(() => {
+	const args57: [Option<RustString>] = [Option.take(ref(() => {
 		return text4;
-	}, (value8: Option<string>) => {
+	}, (value8: Option<RustString>) => {
 		text4 = value8;
-	}))] satisfies [Option<string>];
-	const args58: Argument[] = [Fmt.arg(args57[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	}))] satisfies [Option<RustString>];
+	const args58: Argument[] = [Fmt.arg(args57[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v29 = Fmt.compose(["take string = ", "\n"], args58, [{
 		arg: 0,
 		fill: " ",
@@ -1013,8 +1032,8 @@ export function main(): undefined {
 	}]);
 	print(v29);
 	let v30!: Arguments;
-	const args59: [Option<string>] = [text4] satisfies [Option<string>];
-	const args60: Argument[] = [Fmt.arg(args59[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args59: [Option<RustString>] = [text4] satisfies [Option<RustString>];
+	const args60: Argument[] = [Fmt.arg(args59[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v30 = Fmt.compose(["after take string = ", "\n"], args60, [{
 		arg: 0,
 		fill: " ",
@@ -1086,8 +1105,8 @@ export function main(): undefined {
 	}]);
 	print(v33);
 	let v34!: Arguments;
-	const args67: [string] = [Option.unwrapOr(null, "")] satisfies [string];
-	const args68: Argument[] = [Fmt.arg(args67[0], Str.Debug.fmt)] satisfies Argument[];
+	const args67: [RustString] = [Option.unwrapOr(null, RustString.new())] satisfies [RustString];
+	const args68: Argument[] = [Fmt.arg(args67[0], RustString.Debug.fmt)] satisfies Argument[];
 	v34 = Fmt.compose(["default string = ", "\n"], args68, [{
 		arg: 0,
 		fill: " ",
@@ -1164,3 +1183,21 @@ export function main(): undefined {
 	}
 	return;
 }
+export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Color, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { eq: (arg0: Color, arg1: Color, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+const pointed$14629720482148429004_130158: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: string): RustString => {
+	return RustString.toString(argument0_, Str.Display);
+};
+Island.registerValue("14629720482148429004:130158", pointed$14629720482148429004_130158);

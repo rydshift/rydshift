@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, Cmp, some, panicLiteral } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, RustString, Fmt, print, Cmp, some, panicLiteral } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 function classify(word: string): string {
 	let matched: boolean = false;
@@ -31,7 +31,7 @@ function classify(word: string): string {
 	}
 	let other2!: string;
 	if (!matched && (other2 = word, true)) {
-		if (Cmp.gt(Usize.PartialOrd, Str.len(other2), 5)) {
+		if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(other2)), 5)) {
 			matched = true;
 			return "long";
 		}
@@ -85,9 +85,9 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	const owned: string = "yes";
+	const owned: RustString = RustString.from("yes");
 	let v2!: Arguments;
-	const args3: [string] = [classify(owned)] satisfies [string];
+	const args3: [string] = [classify(owned.text)] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,

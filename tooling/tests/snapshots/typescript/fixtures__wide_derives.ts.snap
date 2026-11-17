@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, U8, U16, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, Discriminant } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import { I8, I16, I32, Isize, U8, U16, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 export type Celsius = {
 	0: number;
 };
@@ -25,11 +25,8 @@ export function fmt(self: Celsius, formatter: Formatter): Result<undefined, FmtE
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl0 = { fmt: (arg0: Celsius, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export type Reading = {
-	station: string;
+	station: RustString;
 	hour: number;
 	temperature: Celsius;
 	humidity: number;
@@ -47,9 +44,24 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		"note",
 		"calibrated"
 	] satisfies string[];
-	const vt = Str.Debug;
+	const vt = RustString.Debug;
 	const s: unknown = {
 		data: self.station,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Debug: vt
@@ -59,6 +71,15 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 	const s2: unknown = s;
 	const s3: unknown = {
 		data: self.hour,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Debug: vt2
@@ -69,6 +90,15 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 	const s5: unknown = s3;
 	const s6: unknown = {
 		data: self.temperature,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::wide_derives::Celsius",
+			identity: "fc9e7e30cb483f34c661c4b2cbb6c54d",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt3,
 			Debug: vt3
@@ -80,6 +110,15 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 	const s9: unknown = s6;
 	const s10: unknown = {
 		data: self.humidity,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt4,
 			Debug: vt4
@@ -92,6 +131,21 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 	const s14: unknown = s10;
 	const s15: unknown = {
 		data: self.gusts,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<u16>",
+			identity: "b71770e4e66d299e9fb61fa7f0d906ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt5,
 			Debug: vt5
@@ -105,13 +159,28 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 	const s20: unknown = s15;
 	const s21: unknown = {
 		data: self.note,
+		layout: {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<&str>",
+			identity: "acac4f3cc1e07b124637f1221e2de589",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		},
 		vtable: {
 			...vt6,
 			Debug: vt6
 		}
 	};
 	const vt7 = Bool.Debug;
-	const values: unknown[] = [
+	const values: unknown[] | SliceMut<unknown> = [
 		s16,
 		s17,
 		s18,
@@ -120,6 +189,21 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		s21,
 		{
 			data: self.calibrated,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&bool",
+				identity: "8ba633cc607cd0fe90f2ecba3914cfe0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt7,
 				Debug: vt7
@@ -128,9 +212,6 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 	] satisfies unknown[];
 	return Formatter.debugStructFieldsFinish(f, "Reading", names, values);
 }
-export const impl1 = { fmt: (arg0: Reading, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export type Six = {
 	0: number;
 	1: number;
@@ -143,6 +224,15 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 	const vt = U8.Debug;
 	const s: unknown = {
 		data: self[0],
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Debug: vt
@@ -152,6 +242,15 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 	const s2: unknown = s;
 	const s3: unknown = {
 		data: self[1],
+		layout: {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "i16",
+			identity: "1b80297ea72f839f33ba72221f9a393f",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Debug: vt2
@@ -162,6 +261,21 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 	const s5: unknown = s3;
 	const s6: unknown = {
 		data: self[2],
+		layout: {
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "char",
+			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt3,
 			Debug: vt3
@@ -173,6 +287,21 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 	const s9: unknown = s6;
 	const s10: unknown = {
 		data: self[3],
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt4,
 			Debug: vt4
@@ -185,13 +314,22 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 	const s14: unknown = s10;
 	const s15: unknown = {
 		data: self[4],
+		layout: {
+			size: 2,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "(u8, u8)",
+			identity: "7d311253455a5117c9570c9455e07dcc",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt5,
 			Debug: vt5
 		}
 	};
 	const vt6 = Vec.Debug(U8.Debug);
-	const values: unknown[] = [
+	const values: unknown[] | SliceMut<unknown> = [
 		s11,
 		s12,
 		s13,
@@ -199,6 +337,21 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 		s15,
 		{
 			data: self[5],
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&[u8; 2]",
+				identity: "cc3d52e1716f99a9d9246406f73c00ce",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt6,
 				Debug: vt6
@@ -207,14 +360,11 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 	] satisfies unknown[];
 	return Formatter.debugTupleFieldsFinish(f, "Six", values);
 }
-export const impl2 = { fmt: (arg0: Six, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export type Event = {
 	readonly tag: "Quiet";
 } | {
 	readonly tag: "Storm";
-	name: string;
+	name: RustString;
 	level: number;
 	wind: number;
 	rain: number;
@@ -235,7 +385,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Quiet");
 	}
-	let __self0!: string;
+	let __self0!: RustString;
 	let __self1!: number;
 	let __self2!: number;
 	let __self3!: number;
@@ -251,9 +401,24 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			"cells",
 			"warned"
 		] satisfies string[];
-		const vt = Str.Debug;
+		const vt = RustString.Debug;
 		const s: unknown = {
 			data: __self0,
+			layout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt,
 				Debug: vt
@@ -263,6 +428,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s2: unknown = s;
 		const s3: unknown = {
 			data: __self1,
+			layout: {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt2,
 				Debug: vt2
@@ -273,6 +447,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s5: unknown = s3;
 		const s6: unknown = {
 			data: __self2,
+			layout: {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				name: "u16",
+				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt3,
 				Debug: vt3
@@ -284,6 +467,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s9: unknown = s6;
 		const s10: unknown = {
 			data: __self3,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "f32",
+				identity: "1f814bf16f812452b283244dea52bee6",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt4,
 				Debug: vt4
@@ -296,13 +488,28 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s14: unknown = s10;
 		const s15: unknown = {
 			data: __self4,
+			layout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::vec::Vec<i8>",
+				identity: "445a918d5cf5ff3b113887cbe4b986cb",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt5,
 				Debug: vt5
 			}
 		};
 		const vt6 = Bool.Debug;
-		const values: unknown[] = [
+		const values: unknown[] | SliceMut<unknown> = [
 			s11,
 			s12,
 			s13,
@@ -310,6 +517,21 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			s15,
 			{
 				data: __self5,
+				layout: {
+					size: 8,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&bool",
+					identity: "8ba633cc607cd0fe90f2ecba3914cfe0",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt6,
 					Debug: vt6
@@ -329,6 +551,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const vt7 = U8.Debug;
 		const s16: unknown = {
 			data: __self0_2,
+			layout: {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt7,
 				Debug: vt7
@@ -338,6 +569,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s17: unknown = s16;
 		const s18: unknown = {
 			data: __self1_2,
+			layout: {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt8,
 				Debug: vt8
@@ -348,6 +588,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s20: unknown = s18;
 		const s21: unknown = {
 			data: __self2_2,
+			layout: {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt9,
 				Debug: vt9
@@ -359,6 +608,15 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s24: unknown = s21;
 		const s25: unknown = {
 			data: __self3_2,
+			layout: {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt10,
 				Debug: vt10
@@ -371,13 +629,22 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		const s29: unknown = s25;
 		const s30: unknown = {
 			data: __self4_2,
+			layout: {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt11,
 				Debug: vt11
 			}
 		};
 		const vt12 = impl0;
-		const values2: unknown[] = [
+		const values2: unknown[] | SliceMut<unknown> = [
 			s26,
 			s27,
 			s28,
@@ -385,6 +652,21 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			s30,
 			{
 				data: __self5_2,
+				layout: {
+					size: 8,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&fixtures::wide_derives::Celsius",
+					identity: "652097d8f44ca62d86c6c2c734235844",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt12,
 					Debug: vt12
@@ -395,9 +677,6 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl3 = { fmt: (arg0: Event, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 export type Wide<T> = {
 	first: T;
 	second: T;
@@ -407,8 +686,10 @@ export type Wide<T> = {
 	sixth: number;
 };
 export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	const names: string[] = [
 		"first",
 		"second",
@@ -420,6 +701,7 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 	const vt = dictionary1;
 	const s: unknown = {
 		data: self.first,
+		layout: layout0,
 		vtable: {
 			...vt,
 			Debug: vt
@@ -429,6 +711,7 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 	const s2: unknown = s;
 	const s3: unknown = {
 		data: self.second,
+		layout: layout0,
 		vtable: {
 			...vt2,
 			Debug: vt2
@@ -439,6 +722,17 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 	const s5: unknown = s3;
 	const s6: unknown = {
 		data: self.third,
+		layout: Layouts.enumeration([[], [layout0]], [0n, 1n], {
+			repr: {},
+			hidesNiche: false,
+			copy: [layout0],
+			freeze: [layout0],
+			name: [
+				"core::option::Option<",
+				layout0,
+				">"
+			]
+		}),
 		vtable: {
 			...vt3,
 			Debug: vt3
@@ -450,6 +744,20 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 	const s9: unknown = s6;
 	const s10: unknown = {
 		data: self.fourth,
+		layout: Layouts.laid({
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			}
+		}, false, true, [
+			"alloc::vec::Vec<",
+			layout0,
+			">"
+		]),
 		vtable: {
 			...vt4,
 			Debug: vt4
@@ -462,13 +770,22 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 	const s14: unknown = s10;
 	const s15: unknown = {
 		data: self.fifth,
+		layout: Layouts.tuple([layout0, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}]),
 		vtable: {
 			...vt5,
 			Debug: vt5
 		}
 	};
 	const vt6 = U8.Debug;
-	const values: unknown[] = [
+	const values: unknown[] | SliceMut<unknown> = [
 		s11,
 		s12,
 		s13,
@@ -476,6 +793,21 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		s15,
 		{
 			data: self.sixth,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&u8",
+				identity: "a865e2ba391359b1fad3c3dfc785e56b",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt6,
 				Debug: vt6
@@ -484,19 +816,9 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 	] satisfies unknown[];
 	return Formatter.debugStructFieldsFinish(f, "Wide", names, values);
 }
-export function impl4<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: Wide<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Wide<T>, arg1: Formatter) => {
-		return fmt5<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
-}
 export function main(): undefined {
 	const reading: Reading = {
-		station: "north",
+		station: RustString.from("north"),
 		hour: 7,
 		temperature: { 0: -3 } satisfies Celsius,
 		humidity: .5,
@@ -584,7 +906,7 @@ export function main(): undefined {
 		({ tag: "Quiet" } satisfies Event) as Event,
 		({
 			tag: "Storm",
-			name: "ana",
+			name: RustString.from("ana"),
 			level: 3,
 			wind: 90,
 			rain: 1.25,
@@ -636,7 +958,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::wide_derives::Celsius",
-			identity: "424af1c0f1c6ba2d812d5787f4245a41",
+			identity: "fc9e7e30cb483f34c661c4b2cbb6c54d",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		fifth: [{ 0: 5 } satisfies Celsius, 5] satisfies [Celsius, number],
@@ -644,7 +966,15 @@ export function main(): undefined {
 	} satisfies Wide<Celsius>;
 	let v6!: Arguments;
 	const args11: [Wide<Celsius>] = [wide] satisfies [Wide<Celsius>];
-	const args12: Argument[] = [Fmt.arg(args11[0], impl4<Celsius>(impl0).fmt)] satisfies Argument[];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl4<Celsius>(impl0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::wide_derives::Celsius",
+		identity: "fc9e7e30cb483f34c661c4b2cbb6c54d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -674,7 +1004,15 @@ export function main(): undefined {
 		fifth: [5, 5] satisfies [number, number],
 		sixth: 6
 	} satisfies Wide<number>] satisfies [Wide<number>];
-	const args14: Argument[] = [Fmt.arg(args13[0], impl4<number>(U8.Debug).fmt)] satisfies Argument[];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl4<number>(U8.Debug, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -688,4 +1026,30 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	return;
+}
+export const impl0 = { fmt: (arg0: Celsius, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Reading, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Six, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Event, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export function impl4<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"fmt"(value: Wide<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Wide<T>, arg1: Formatter) => {
+		return fmt5<T>(arg0, arg1, dictionary1, layout0, drop0);
+	} };
+	return record;
 }

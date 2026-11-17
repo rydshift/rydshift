@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_structures.rs", 22, 9);
 const panicSite1 = Location.at("fixtures/src/program_structures.rs", 28, 13);
@@ -89,12 +89,9 @@ type ListNode = {
 export function fmt(self: ListNode, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "ListNode", ["value", "next"], [self.value, self.next], [I32.Debug, Option.Debug(impl0)]);
 }
-export const impl0 = { fmt: (arg0: ListNode, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type List = {
 	head: Option<ListNode>;
-	len: number;
+	len: number | bigint;
 };
 const List = {
 	push: function(self: List, value: number): undefined {
@@ -160,18 +157,12 @@ const List = {
 export function fmt2(self: List, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "List", ["head", "len"], [self.head, self.len], [Option.Debug(impl0), Usize.Debug]);
 }
-export const impl1 = { fmt: (arg0: List, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function default_(): List {
 	return {
 		head: Option.Default<ListNode>().default() satisfies Option<ListNode>,
 		len: Usize.Default.default()
 	} satisfies List;
 }
-export const impl2 = { default: () => {
-	return default_();
-} };
 type ListIter = {
 	next: Option<ListNode>;
 };
@@ -182,9 +173,6 @@ export function next(self: ListIter): Option<number> {
 		return node.value;
 	});
 }
-export const impl4 = { next: (arg0: ListIter | Ref<ListIter>) => {
-	return next(deref(arg0));
-} };
 type ListIterMut = {
 	next: Option<ListNode>;
 };
@@ -212,27 +200,15 @@ export function next2(self: ListIterMut): Option<Ref<number>> {
 		return v;
 	});
 }
-export const impl5 = { next: (arg0: ListIterMut | Ref<ListIterMut>) => {
-	return next2(deref(arg0));
-} };
 type ListIntoIter = {
 	0: List;
 };
 export function next3(self: ListIntoIter): Option<number> {
 	return List.pop(self[0]);
 }
-export const impl6 = { next: (arg0: ListIntoIter | Ref<ListIntoIter>) => {
-	return next3(deref(arg0));
-} };
 export function intoIter(self: List): ListIter {
 	return { next: Option.asDeref(self.head) } satisfies ListIter;
 }
-export const impl7 = {
-	intoIter: (arg0: List) => {
-		return intoIter(arg0);
-	},
-	intoIter_0: impl4
-};
 export function intoIter2(self: List): ListIterMut {
 	const place: List = self;
 	return { next: Option.asMut(ref(() => {
@@ -241,28 +217,18 @@ export function intoIter2(self: List): ListIterMut {
 		place.head = value;
 	}), false) } satisfies ListIterMut;
 }
-export const impl8 = {
-	intoIter: (arg0: List) => {
-		return intoIter2(arg0);
-	},
-	intoIter_0: impl5
-};
 export function intoIter3(self: List): ListIntoIter {
 	return { 0: self } satisfies ListIntoIter;
 }
-export const impl9 = {
-	intoIter: (arg0: List) => {
-		return intoIter3(arg0);
-	},
-	intoIter_0: impl6
-};
 type TreeNode<T> = {
 	value: T;
 	left: Option<TreeNode<T>>;
 	right: Option<TreeNode<T>>;
 };
 export function fmt3<T>(self: TreeNode<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "TreeNode", [
 		"value",
@@ -278,16 +244,6 @@ export function fmt3<T>(self: TreeNode<T>, f: Formatter, dictionary1: {
 		Option.Debug(impl10<T>(dictionary1, drop0))
 	]);
 }
-export function impl10<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: TreeNode<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: TreeNode<T>, arg1: Formatter) => {
-		return fmt3<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
-}
 type SearchTree<T> = {
 	root: Option<TreeNode<T>>;
 };
@@ -298,6 +254,8 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: T) => void): boolean {
 		let live = true;
 		{
@@ -386,6 +344,8 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: T) => void): boolean {
 		let link: Option<TreeNode<T>> = Option.asDeref(self.root);
 		loop: while (true) {
@@ -410,6 +370,8 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 		let values: T[] = Vec.made(Vec.new(), Layouts.laid({
 			size: 8,
@@ -430,7 +392,9 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
-	}, drop0?: (value: T) => void): number {
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, drop0?: (value: T) => void): number | bigint {
 		return height<T>(Option.asDeref(self.root), drop0);
 	},
 	min: function<T>(self: SearchTree<T>, dictionary1: {
@@ -439,6 +403,8 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: T) => void): Option<T> {
 		const try_: Option<TreeNode<T>> = Option.asDeref(self.root);
 		if (try_ === null) {
@@ -462,6 +428,8 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: T) => void): Option<T> {
 		const try_: Option<TreeNode<T>> = Option.asDeref(self.root);
 		if (try_ === null) {
@@ -485,44 +453,31 @@ const SearchTree = {
 		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
 		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: T) => void): boolean {
 		const place: SearchTree<T> = self;
 		return removeNode<T>(ref(() => {
 			return place.root;
 		}, (value2: Option<TreeNode<T>>) => {
 			place.root = value2;
-		}), value, dictionary1, dictionary2, dictionary3, drop0);
+		}), value, dictionary1, dictionary2, {
+			...dictionary3,
+			isEq: true
+		}, drop0);
 	}
 };
 export function fmt4<T>(self: SearchTree<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "SearchTree", ["root"], [self.root], [Option.Debug(impl10<T>(dictionary1, drop0))]);
-}
-export function impl11<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: SearchTree<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: SearchTree<T>, arg1: Formatter) => {
-		return fmt4<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
 }
 export function default_2<T>(dictionary1: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): SearchTree<T> {
 	return { root: Option.Default<TreeNode<T>>().default() satisfies Option<TreeNode<T>> } satisfies SearchTree<T>;
-}
-export function impl12<T>(dictionary1: {
-	readonly default: () => T;
-}, drop0?: (value: T) => void): {
-	readonly default: () => SearchTree<T>;
-} {
-	const record = { default: () => {
-		return default_2<T>(dictionary1, drop0);
-	} };
-	return record;
 }
 function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => void): undefined {
 	let node2!: TreeNode<T>;
@@ -533,8 +488,8 @@ function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => v
 		return;
 	}
 }
-function height<T>(node: Option<TreeNode<T>>, drop0?: (value: T) => void): number {
-	return Option.mapOr(node, 0, (node2: TreeNode<T>): number => {
+function height<T>(node: Option<TreeNode<T>>, drop0?: (value: T) => void): number | bigint {
+	return Option.mapOr(node, 0, (node2: TreeNode<T>): number | bigint => {
 		return Usize.Add.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)), panicSite2);
 	});
 }
@@ -601,6 +556,8 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	let node!: TreeNode<T>;
 	if (!(true && link.v !== null && (node = link.v, true))) {
@@ -612,7 +569,10 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 			return place.left;
 		}, (value2: Option<TreeNode<T>>) => {
 			place.left = value2;
-		}), value, dictionary1, dictionary2, dictionary3, drop0);
+		}), value, dictionary1, dictionary2, {
+			...dictionary3,
+			isEq: true
+		}, drop0);
 	}
 	if (Cmp.gt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
 		const place2: TreeNode<T> = node;
@@ -620,7 +580,10 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 			return place2.right;
 		}, (value3: Option<TreeNode<T>>) => {
 			place2.right = value3;
-		}), value, dictionary1, dictionary2, dictionary3, drop0);
+		}), value, dictionary1, dictionary2, {
+			...dictionary3,
+			isEq: true
+		}, drop0);
 	}
 	let removed: TreeNode<T> = Option.expect(Option.take(link), "matched node exists", panicSite5);
 	let live = true;
@@ -821,7 +784,7 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 	}
 }
 type FamilyNode = {
-	name: string;
+	name: RustString;
 	parent: Weak<RefCell<FamilyNode>>;
 	children: Rc<RefCell<FamilyNode>>[];
 };
@@ -835,16 +798,13 @@ export function fmt5(self: FamilyNode, f: Formatter): Result<undefined, FmtError
 		self.parent,
 		self.children
 	], [
-		Str.Debug,
+		RustString.Debug,
 		Weak.Debug,
 		Vec.Debug(Rc.Debug(RefCell.Debug(impl14)))
 	]);
 }
-export const impl14 = { fmt: (arg0: FamilyNode, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 function familyNode(name: string): Rc<RefCell<FamilyNode>> {
-	const s: string = name;
+	const s: RustString = RustString.from(name);
 	const held: Weak<RefCell<FamilyNode>> = Weak.new() satisfies Weak<RefCell<FamilyNode>>;
 	let s2!: Rc<RefCell<FamilyNode>>[];
 	let live = true;
@@ -863,7 +823,7 @@ function familyNode(name: string): Rc<RefCell<FamilyNode>> {
 				copy: false,
 				freeze: true,
 				name: "alloc::rcs::rc::Rc<core::cell::RefCell<fixtures::program_structures::FamilyNode>>",
-				identity: "bfc7fd7a9db7c792a8290cba02254371",
+				identity: "a27b200b675287f674eaab6ad0744133",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Rc<RefCell<FamilyNode>>[];
 			live = false;
@@ -985,8 +945,8 @@ function addChild(parent: Rc<RefCell<FamilyNode>>, child: Rc<RefCell<FamilyNode>
 		}
 	}
 }
-function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
-	let path: string[] = Vec.made(Vec.new(), {
+function pathToRoot(start: Rc<RefCell<FamilyNode>>): RustString[] {
+	let path: RustString[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -998,9 +958,9 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies string[];
+	}) satisfies RustString[];
 	let current: Option<Rc<RefCell<FamilyNode>>> = some(Rc.Clone<RefCell<FamilyNode>>().clone(start));
 	let moved = false;
 	{
@@ -1017,10 +977,10 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
 							{
 								let unwound = false;
 								try {
-									const s: string[] = path;
+									const s: RustString[] = path;
 									const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value, panicSite8);
 									tmp = t;
-									Vec.push(s, Str.Clone.clone(t.v.name));
+									Vec.push(s, RustString.Clone.clone(t.v.name));
 								} catch (thrown) {
 									unwound = true;
 									unwinding(thrown, () => {
@@ -1125,7 +1085,7 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
 		}
 	}
 }
-function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
+function siblingCount(node: Rc<RefCell<FamilyNode>>): number | bigint {
 	let tmp!: BorrowRef<FamilyNode> | undefined;
 	{
 		let unwound4 = false;
@@ -1133,12 +1093,14 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
 			const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value, panicSite10);
 			tmp = t;
 			const held: Option<Rc<RefCell<FamilyNode>>> = Weak.upgrade(t.v.parent);
-			let s!: (arg0: Rc<RefCell<FamilyNode>>) => number;
+			let s!: {
+				"call"(arg0: Rc<RefCell<FamilyNode>>, caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"];
 			let live = true;
 			{
 				let unwound3 = false;
 				try {
-					s = (parent: Rc<RefCell<FamilyNode>>): number => {
+					s = (parent: Rc<RefCell<FamilyNode>>): number | bigint => {
 						{
 							let unwound2 = false;
 							try {
@@ -1148,7 +1110,7 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
 									try {
 										const t2: BorrowRef<FamilyNode> = RefCell.borrow(parent.value, panicSite11);
 										tmp2 = t2;
-										return Usize.saturatingSub(Vec.len(t2.v.children), 1);
+										return Usize.saturatingSub(IntegerCrossing.wideHybrid(Vec.len(t2.v.children)), 1);
 									} catch (thrown) {
 										unwound = true;
 										unwinding(thrown, () => {
@@ -1215,12 +1177,12 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
 }
 export function main(): undefined {
 	let list: List = impl2.default();
-	loop: for (const item of RangeInclusive.new(1, 5, I32)) {
+	loop: for (const item of RangeInclusive.new<number>(1, 5, I32)) {
 		const value: number = item;
 		List.push(list, value);
 	}
 	let v!: Arguments;
-	const args: [number[], number] = [Iter.collectVec(Iter.copied(Iter.fromRecord(intoIter(list), { next: (iterator: ListIter) => {
+	const args: [number[], number | bigint] = [Iter.collectVec(Iter.copied(Iter.fromRecordHybrid(intoIter(list), { next: (iterator: ListIter) => {
 		return next(iterator);
 	} })), void 0, {
 		size: 4,
@@ -1230,7 +1192,7 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), list.len] satisfies [number[], number];
+	}), list.len] satisfies [number[], number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"list ",
@@ -1259,7 +1221,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const iterator: ListIterMut = intoIter2(list);
-	loop2: for (const item2 of Iter.fromRecord(iterator, { next: (iterator: ListIterMut) => {
+	loop2: for (const item2 of Iter.fromRecordHybrid(iterator, { next: (iterator: ListIterMut) => {
 		return next2(iterator);
 	} })) {
 		const value3: Ref<number> = item2;
@@ -1267,7 +1229,7 @@ export function main(): undefined {
 	}
 	List.reverse(list);
 	let v2!: Arguments;
-	const args3: [number[]] = [Iter.collectVec(Iter.copied(Iter.fromRecord(intoIter(list), { next: (iterator: ListIter) => {
+	const args3: [number[]] = [Iter.collectVec(Iter.copied(Iter.fromRecordHybrid(intoIter(list), { next: (iterator: ListIter) => {
 		return next(iterator);
 	} })), void 0, {
 		size: 4,
@@ -1292,7 +1254,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<number>, number] = [List.pop(list), list.len] satisfies [Option<number>, number];
+	const args5: [Option<number>, number | bigint] = [List.pop(list), list.len] satisfies [Option<number>, number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"pop ",
@@ -1321,7 +1283,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number[]] = [Iter.collectVec(Iter.fromRecord(intoIter3(list), { next: (iterator: ListIntoIter) => {
+	const args7: [number[]] = [Iter.collectVec(Iter.fromRecordHybrid(intoIter3(list), { next: (iterator: ListIntoIter) => {
 		return next3(iterator);
 	} }), void 0, {
 		size: 4,
@@ -1359,7 +1321,10 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value5: number = item3;
 		let v5!: Arguments;
-		const args9: [boolean, number] = [SearchTree.insert<number>(tree, value5, I32.Ord, I32.PartialOrd, I32.PartialEq), value5] satisfies [boolean, number];
+		const args9: [boolean, number] = [SearchTree.insert<number>(tree, value5, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}), value5] satisfies [boolean, number];
 		const args10: Argument[] = [Fmt.arg(args9[1], I32.Display.fmt), Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
 		v5 = Fmt.compose([
 			"insert ",
@@ -1389,7 +1354,10 @@ export function main(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [boolean] = [SearchTree.insert<number>(tree, 6, I32.Ord, I32.PartialOrd, I32.PartialEq)] satisfies [boolean];
+	const args11: [boolean] = [SearchTree.insert<number>(tree, 6, I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	})] satisfies [boolean];
 	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["duplicate ", "\n"], args12, [{
 		arg: 0,
@@ -1404,7 +1372,10 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number[]] = [SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq, {
+	const args13: [number[]] = [SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1427,7 +1398,13 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [boolean, boolean] = [SearchTree.contains<number>(tree, 7, I32.Ord, I32.PartialOrd, I32.PartialEq), SearchTree.contains<number>(tree, 9, I32.Ord, I32.PartialOrd, I32.PartialEq)] satisfies [boolean, boolean];
+	const args15: [boolean, boolean] = [SearchTree.contains<number>(tree, 7, I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}), SearchTree.contains<number>(tree, 9, I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	})] satisfies [boolean, boolean];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"contains ",
@@ -1456,11 +1433,20 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Option<number>, Option<number>, number] = [
-		SearchTree.min<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq),
-		SearchTree.max<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq),
-		SearchTree.height<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq)
-	] satisfies [Option<number>, Option<number>, number];
+	const args17: [Option<number>, Option<number>, number | bigint] = [
+		SearchTree.min<number>(tree, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		SearchTree.max<number>(tree, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		SearchTree.height<number>(tree, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		})
+	] satisfies [Option<number>, Option<number>, number | bigint];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt),
@@ -1516,8 +1502,14 @@ export function main(): undefined {
 		const value6: number = item4;
 		let v10!: Arguments;
 		const args19: [boolean, number[], number] = [
-			SearchTree.remove<number>(tree, value6, I32.Ord, I32.PartialOrd, I32.PartialEq),
-			SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq, {
+			SearchTree.remove<number>(tree, value6, I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}),
+			SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}, {
 				size: 4,
 				align: 4,
 				copy: true,
@@ -1596,8 +1588,8 @@ export function main(): undefined {
 									addChild(root, Rc.Clone<RefCell<FamilyNode>>().clone(right));
 									addChild(left, Rc.Clone<RefCell<FamilyNode>>().clone(leaf));
 									let v11!: Arguments;
-									const args21: [string[], number] = [pathToRoot(leaf), siblingCount(left)] satisfies [string[], number];
-									const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Str.Debug).fmt), Fmt.arg(args21[1], Usize.Display.fmt)] satisfies Argument[];
+									const args21: [RustString[], number | bigint] = [pathToRoot(leaf), siblingCount(left)] satisfies [RustString[], number | bigint];
+									const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args21[1], Usize.Display.fmt)] satisfies Argument[];
 									v11 = Fmt.compose([
 										"path ",
 										" siblings ",
@@ -1625,7 +1617,7 @@ export function main(): undefined {
 									}]);
 									print(v11);
 									let v12!: Arguments;
-									const args23: [number, number] = [Rc.strongCount(root), Rc.weakCount(root)] satisfies [number, number];
+									const args23: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(root)), IntegerCrossing.wideHybrid(Rc.weakCount(root))] satisfies [number | bigint, number | bigint];
 									const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt), Fmt.arg(args23[1], Usize.Display.fmt)] satisfies Argument[];
 									v12 = Fmt.compose([
 										"counts root ",
@@ -1654,7 +1646,7 @@ export function main(): undefined {
 									}]);
 									print(v12);
 									let v13!: Arguments;
-									const args25: [number, number] = [Rc.strongCount(left), Rc.weakCount(left)] satisfies [number, number];
+									const args25: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(left)), IntegerCrossing.wideHybrid(Rc.weakCount(left))] satisfies [number | bigint, number | bigint];
 									const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Usize.Display.fmt)] satisfies Argument[];
 									v13 = Fmt.compose([
 										"counts left ",
@@ -1689,7 +1681,7 @@ export function main(): undefined {
 										try {
 											const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(root.value, panicSite13);
 											tmp = t;
-											const t2: Rc<RefCell<FamilyNode>> = Vec.remove(t.v.children, 0, panicSite14);
+											const t2: Rc<RefCell<FamilyNode>> = Vec.remove(t.v.children, IntegerCrossing.narrowHybrid(0), panicSite14);
 											tmp2 = t2;
 										} catch (thrown) {
 											unwound = true;
@@ -1749,8 +1741,8 @@ export function main(): undefined {
 											tmp3 = t3;
 											const t4: Option<Rc<RefCell<FamilyNode>>> = Weak.upgrade(t3.v.parent);
 											tmp4 = t4;
-											const args27: [boolean, string[]] = [Option.isSome(t4), pathToRoot(leaf)] satisfies [boolean, string[]];
-											const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt), Fmt.arg(args27[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+											const args27: [boolean, RustString[]] = [Option.isSome(t4), pathToRoot(leaf)] satisfies [boolean, RustString[]];
+											const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt), Fmt.arg(args27[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 											v14 = Fmt.compose([
 												"detached parent ",
 												" path ",
@@ -1877,3 +1869,80 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: ListNode, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: List, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { default: () => {
+	return default_();
+} };
+export const impl4 = { next: (arg0: ListIter | Ref<ListIter>) => {
+	return next(deref(arg0));
+} };
+export const impl5 = { next: (arg0: ListIterMut | Ref<ListIterMut>) => {
+	return next2(deref(arg0));
+} };
+export const impl6 = { next: (arg0: ListIntoIter | Ref<ListIntoIter>) => {
+	return next3(deref(arg0));
+} };
+export const impl7 = {
+	intoIter: (arg0: List) => {
+		return intoIter(arg0);
+	},
+	intoIter_0: impl4
+};
+export const impl8 = {
+	intoIter: (arg0: List) => {
+		return intoIter2(arg0);
+	},
+	intoIter_0: impl5
+};
+export const impl9 = {
+	intoIter: (arg0: List) => {
+		return intoIter3(arg0);
+	},
+	intoIter_0: impl6
+};
+export function impl10<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: TreeNode<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: TreeNode<T>, arg1: Formatter) => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl11<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: SearchTree<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record2 = { fmt: (arg0: SearchTree<T>, arg1: Formatter) => {
+		return fmt4<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl12<T>(dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): {
+	readonly default: () => SearchTree<T>;
+} {
+	const record3 = { default: () => {
+		return default_2<T>(dictionary1, drop0);
+	} };
+	return record3;
+}
+export const impl14 = { fmt: (arg0: FamilyNode, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };

@@ -2,22 +2,34 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, Discriminant, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { Isize, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, Discriminant, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_coverage.rs", 51, 5);
-function bytes(cow: Cow<number[], number[]>): [number, number[]] {
-	return [Vec.len(Cow.deref(cow)), Cow.intoOwned(cow, { toOwned: (value: number[]) => {
-		return Vec.toVec(value, U8.Clone);
-	} })] satisfies [number, number[]];
+function bytes(cow: Cow<number[] | SliceMut<number>, number[]>): [number | bigint, number[]] {
+	return [IntegerCrossing.wideHybrid(Vec.len(Cow.deref(cow, {
+		toOwned: (value: number[] | SliceMut<number>) => {
+			return Vec.toVec(value, U8.Clone);
+		},
+		owned_0: { borrow: (value: number[]) => {
+			return value;
+		} }
+	}))), Cow.intoOwned(cow, {
+		toOwned: (value: number[] | SliceMut<number>) => {
+			return Vec.toVec(value, U8.Clone);
+		},
+		owned_0: { borrow: (value: number[]) => {
+			return value;
+		} }
+	})] satisfies [number | bigint, number[]];
 }
 function total(durations: Option<Duration>[]): Option<Duration> {
-	return Duration.sumSome(Vec.intoIter(durations));
+	return Duration.sumSome(Vec.intoIter<Option<Duration>>(durations));
 }
-function totalResults(durations: Result<Duration, string>[]): Result<Duration, string> {
-	return Duration.sumOk(Vec.intoIter(durations));
+function totalResults(durations: Result<Duration, RustString>[]): Result<Duration, RustString> {
+	return Duration.sumOk(Vec.intoIter<Result<Duration, RustString>>(durations));
 }
 export function main(): undefined {
-	let deque: VecDeque<number> = Iter.collectVecDeque(RangeInclusive.new(1, 6, U8), {
+	let deque: VecDeque<number> = Iter.collectVecDeque(RangeInclusive.new<number>(1, 6, U8), {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -26,7 +38,7 @@ export function main(): undefined {
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const back: VecDeque<number> = VecDeque.splitOff(deque, 4);
+	const back: VecDeque<number> = VecDeque.splitOff(deque, IntegerCrossing.narrowHybrid(4));
 	let other: VecDeque<number> = VecDeque.from([9, 8] satisfies number[], {
 		size: 1,
 		align: 1,
@@ -39,7 +51,7 @@ export function main(): undefined {
 	VecDeque.append(deque, other);
 	let v!: Arguments;
 	const args: [VecDeque<number>, VecDeque<number>, VecDeque<number>, VecDeque<number>] = [
-		VecDeque.splitOff(deque, 6),
+		VecDeque.splitOff(deque, IntegerCrossing.narrowHybrid(6)),
 		deque,
 		back,
 		other
@@ -155,10 +167,10 @@ export function main(): undefined {
 		}
 	]);
 	print(v2);
-	const parsed: Result<string, never> = Str.FromStr.fromStr("text");
+	const parsed: Result<RustString, never> = RustString.FromStr.fromStr("text");
 	let v3!: Arguments;
-	const args5: [Result<string, never>] = [parsed] satisfies [Result<string, never>];
-	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Str.Debug, Never.Debug).fmt)] satisfies Argument[];
+	const args5: [Result<RustString, never>] = [parsed] satisfies [Result<RustString, never>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, Never.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -173,10 +185,10 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [string, string, string, string, string, string] = [
-		"macos",
+		"linux",
 		"unix",
 		"x86_64",
-		"dylib",
+		"so",
 		"",
 		"lib"
 	] satisfies [string, string, string, string, string, string];
@@ -265,7 +277,7 @@ export function main(): undefined {
 		}
 	]);
 	print(v4);
-	let v5!: string[];
+	let v5!: RustString[];
 	v5 = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
@@ -278,13 +290,13 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies string[];
-	const built: string[] = v5;
-	let v6!: string;
-	v6 = "";
-	const named: string = v6;
+	}) satisfies RustString[];
+	const built: RustString[] = v5;
+	let v6!: RustString;
+	v6 = RustString.new();
+	const named: RustString = v6;
 	let cleared: number[][] = Array.from({ length: 3 }, (): number[] => {
 		let v7!: number[];
 		v7 = Vec.made(Vec.new(), {
@@ -298,16 +310,16 @@ export function main(): undefined {
 		}) satisfies number[];
 		return v7;
 	});
-	Vec.push(Vec.index(cleared, 1, panicSite0), 7);
+	Vec.push(Vec.index(cleared, IntegerCrossing.narrowHybrid(1), panicSite0), 7);
 	let v8!: Arguments;
-	const args9: [string[], string, number[][]] = [
+	const args9: [RustString[], RustString, number[][]] = [
 		built,
 		named,
 		cleared
-	] satisfies [string[], string, number[][]];
+	] satisfies [RustString[], RustString, number[][]];
 	const args10: Argument[] = [
-		Fmt.arg(args9[0], Vec.Debug(Str.Debug).fmt),
-		Fmt.arg(args9[1], Str.Debug.fmt),
+		Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt),
+		Fmt.arg(args9[1], RustString.Debug.fmt),
 		Fmt.arg(args9[2], Vec.Debug(Vec.Debug(U8.Debug)).fmt)
 	] satisfies Argument[];
 	v8 = Fmt.compose([
@@ -364,7 +376,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "a8f16deeaf098d64587778a7863d926f",
+		identity: "e2025010f9d1e3e51635386d12e0b4bf",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -384,7 +396,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "a8f16deeaf098d64587778a7863d926f",
+		identity: "e2025010f9d1e3e51635386d12e0b4bf",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -421,7 +433,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args13: [Result<Duration, string>, Result<Duration, string>] = [totalResults(Vec.made([ok(Duration.fromNanos(5n)), ok(Duration.fromNanos(7n))] satisfies Result<Duration, string>[], {
+	const args13: [Result<Duration, RustString>, Result<Duration, RustString>] = [totalResults(Vec.made([ok(Duration.fromNanos(5n)), ok(Duration.fromNanos(7n))] satisfies Result<Duration, RustString>[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -433,7 +445,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::result::Result<core::time::Duration, alloc::string::String>",
-		identity: "78b381c98d6cb407780c5af15adf5f02",
+		identity: "166f077d55d14631411c956f7c8f6e7c",
 		discriminant: Discriminant.reader([{
 			name: "Ok",
 			value: 0
@@ -441,7 +453,7 @@ export function main(): undefined {
 			name: "Err",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	})), totalResults(Vec.made([ok(Duration.ZERO), err("late")] satisfies Result<Duration, string>[], {
+	})), totalResults(Vec.made([ok(Duration.ZERO), err(RustString.from("late"))] satisfies Result<Duration, RustString>[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -453,7 +465,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::result::Result<core::time::Duration, alloc::string::String>",
-		identity: "78b381c98d6cb407780c5af15adf5f02",
+		identity: "166f077d55d14631411c956f7c8f6e7c",
 		discriminant: Discriminant.reader([{
 			name: "Ok",
 			value: 0
@@ -461,8 +473,8 @@ export function main(): undefined {
 			name: "Err",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	}))] satisfies [Result<Duration, string>, Result<Duration, string>];
-	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Duration.Debug, Str.Debug).fmt), Fmt.arg(args13[1], Result.Debug(Duration.Debug, Str.Debug).fmt)] satisfies Argument[];
+	}))] satisfies [Result<Duration, RustString>, Result<Duration, RustString>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Duration.Debug, RustString.Debug).fmt), Fmt.arg(args13[1], Result.Debug(Duration.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
 		" ",
@@ -490,14 +502,16 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args15: [[number, number[]], [number, number[]]] = [bytes({
+	const variant: Cow<number[] | SliceMut<number>, number[]> = {
 		tag: "Borrowed",
 		0: [
 			1,
 			2,
 			3
 		] satisfies number[]
-	}), bytes({
+	};
+	const s: [number | bigint, number[]] = bytes(variant);
+	const variant2: Cow<number[] | SliceMut<number>, number[]> = {
 		tag: "Owned",
 		0: Vec.made([4, 5] satisfies number[], {
 			size: 1,
@@ -508,8 +522,9 @@ export function main(): undefined {
 			identity: "cfb1622e7734f8af272d8d182905dc25",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	})] satisfies [[number, number[]], [number, number[]]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt), Fmt.arg(args15[1], Tuple.Debug<[number, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	};
+	const args15: [[number | bigint, number[]], [number | bigint, number[]]] = [s, bytes(variant2)] satisfies [[number | bigint, number[]], [number | bigint, number[]]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number | bigint, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt), Fmt.arg(args15[1], Tuple.Debug<[number | bigint, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
 		" ",
@@ -548,7 +563,7 @@ export function panicCaseSplitPastTheEnd(): undefined {
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	VecDeque.splitOff(deque, 3);
+	VecDeque.splitOff(deque, IntegerCrossing.narrowHybrid(3));
 	return;
 }
 export function panicCaseDurationSumOverflow(): undefined {
@@ -564,7 +579,7 @@ export function panicCaseDurationSumOverflow(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "a8f16deeaf098d64587778a7863d926f",
+		identity: "e2025010f9d1e3e51635386d12e0b4bf",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0

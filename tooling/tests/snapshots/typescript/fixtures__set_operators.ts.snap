@@ -1,0 +1,373 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Fmt, print, Vec, unwinding, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/set_operators.rs", 8, 5);
+function added<T>(left: T, right: T, dictionary1: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.add(s, right, panicSite0);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function wrappingWitness(): number {
+	return added<number>(20, 22, { add: U8.wrappingAdd });
+}
+function checkedWitness(): number {
+	return Iter.sum(Vec.intoIter<number>([40, 2] satisfies number[], void 0, "positional"), U8);
+}
+export function main(): undefined {
+	const hashLeft: HashSet<number, RandomState> = HashSet.from([
+		1,
+		2,
+		3
+	] satisfies number[], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const hashRight: HashSet<number, RandomState> = HashSet.from([
+		2,
+		3,
+		4
+	] satisfies number[], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const hashResults: HashSet<number, RandomState>[] = [
+		{ bitand: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.intersection(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.bitand(hashLeft, hashRight),
+		{ bitor: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.union(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.bitor(hashLeft, hashRight),
+		{ bitxor: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.symmetricDifference(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.bitxor(hashLeft, hashRight),
+		{ sub: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.difference(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.sub(hashLeft, hashRight)
+	] satisfies HashSet<number, RandomState>[];
+	loop: for (const item of hashResults) {
+		const result: HashSet<number, RandomState> = item;
+		let values: number[] = Iter.collectVec(HashSet.iter(result), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Vec.sort(values, I32.PartialOrd, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let v!: Arguments;
+		const args: [number[]] = [values] satisfies [number[]];
+		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const treeLeft: BTreeSet<number> = BTreeSet.from([
+		1,
+		2,
+		3
+	] satisfies number[], I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const treeRight: BTreeSet<number> = BTreeSet.from([
+		2,
+		3,
+		4
+	] satisfies number[], I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [BTreeSet<number>] = [{ bitand: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.intersection(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} }.bitand(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [BTreeSet<number>] = [{ bitor: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.union(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} }.bitor(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [BTreeSet<number>] = [{ bitxor: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.symmetricDifference(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} }.bitxor(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [BTreeSet<number>] = [{ sub: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.difference(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} }.sub(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, number] = [wrappingWitness(), checkedWitness()] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt), Fmt.arg(args11[1], U8.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

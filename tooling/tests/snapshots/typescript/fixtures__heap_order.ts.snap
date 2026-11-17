@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Char, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, Discriminant, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, Discriminant, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/heap_order.rs", 58, 17);
 const panicSite1 = Location.at("fixtures/src/heap_order.rs", 59, 28);
 const panicSite2 = Location.at("fixtures/src/heap_order.rs", 76, 25);
@@ -49,15 +49,12 @@ type Loud = {
 export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Loud, other: Loud): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Loud, arg1: Loud) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
@@ -96,14 +93,6 @@ export function le(self: Loud, other: Loud): boolean {
 	print(v);
 	return Cmp.le(U32.PartialOrd, self[0], other[0]);
 }
-export const impl4 = {
-	partialCmp: (arg0: Loud, arg1: Loud) => {
-		return partialCmp(arg0, arg1);
-	},
-	le: (arg0: Loud, arg1: Loud) => {
-		return le(arg0, arg1);
-	}
-};
 export function cmp(self: Loud, other: Loud): OrderingType {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -136,9 +125,6 @@ export function cmp(self: Loud, other: Loud): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
-	return cmp(arg0, arg1);
-} };
 type Tagged = {
 	0: number;
 	1: string;
@@ -146,29 +132,20 @@ type Tagged = {
 export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Tagged", [self[0], self[1]], [U32.Debug, Char.Debug]);
 }
-export const impl6 = { fmt: (arg0: Tagged, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function eq2(self: Tagged, other: Tagged): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl7 = { eq: (arg0: Tagged, arg1: Tagged) => {
-	return eq2(arg0, arg1);
-} };
 export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
 	return some(cmp2(self, other));
 }
-export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged) => {
-	return partialCmp2(arg0, arg1);
-} };
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
-	return cmp2(arg0, arg1);
-} };
 function tagged(): Tagged[] {
-	return Iter.collectVec(Iter.map(Range.new(0, 12), (index: number): Tagged => {
+	return Iter.collectVec(Iter.map(Range.new<number>(0, 12), (index: number): Tagged => {
 		return {
 			0: U32.rem(index, 3, panicSite0),
 			1: Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite1))
@@ -185,7 +162,7 @@ function tagged(): Tagged[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Tagged",
-		identity: "5f7c71f88598bfb6a555de4f94dd5b4e",
+		identity: "9696fe4c923a48cc89f4036fa998f292",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -230,7 +207,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let heap2: BinaryHeap<number> = Iter.collectBinaryHeap(Vec.intoIter([
+	let heap2: BinaryHeap<number> = Iter.collectBinaryHeap(Vec.intoIter<number>([
 		7,
 		3,
 		9,
@@ -327,7 +304,10 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	BinaryHeap.retain(heap2, (value: number): boolean => {
-		return U32.PartialEq.eq(U32.rem(value, 2, panicSite2), 0);
+		return {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(U32.rem(value, 2, panicSite2), 0);
 	});
 	let v6!: Arguments;
 	const args11: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
@@ -461,7 +441,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Tagged",
-		identity: "5f7c71f88598bfb6a555de4f94dd5b4e",
+		identity: "9696fe4c923a48cc89f4036fa998f292",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
@@ -506,7 +486,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Tagged",
-		identity: "5f7c71f88598bfb6a555de4f94dd5b4e",
+		identity: "9696fe4c923a48cc89f4036fa998f292",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const popped: string[] = Iter.collectVec(Iter.map(Iter.fromFn((): Option<Tagged> => {
@@ -549,7 +529,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Loud",
-		identity: "5dc3cd214d4ee9956f5d72b36408c7f4",
+		identity: "cd9f70721e9d1be76640e2a056361c28",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies BinaryHeap<Loud>;
 	loop: for (const item of [
@@ -601,7 +581,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Loud",
-		identity: "5dc3cd214d4ee9956f5d72b36408c7f4",
+		identity: "cd9f70721e9d1be76640e2a056361c28",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl4, {
 		size: 4,
@@ -609,7 +589,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Loud",
-		identity: "5dc3cd214d4ee9956f5d72b36408c7f4",
+		identity: "cd9f70721e9d1be76640e2a056361c28",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
@@ -634,28 +614,25 @@ type Counted = {
 	budget: Rc<Cell<number>>;
 };
 export function eq3(self: Counted, other: Counted): boolean {
-	return U32.PartialEq.eq(self.value, other.value);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.value, other.value);
 }
-export const impl11 = { eq: (arg0: Counted, arg1: Counted) => {
-	return eq3(arg0, arg1);
-} };
 export function partialCmp3(self: Counted, other: Counted): Option<OrderingType> {
 	return some(cmp3(self, other));
 }
-export const impl13 = { partialCmp: (arg0: Counted, arg1: Counted) => {
-	return partialCmp3(arg0, arg1);
-} };
 export function cmp3(self: Counted, other: Counted): OrderingType {
 	const left: number = Cell.get(self.budget.value);
-	if (U32.PartialEq.eq(left, 0)) {
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(left, 0)) {
 		panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite3);
 	}
 	Cell.set(self.budget.value, U32.sub(left, 1, panicSite4));
 	return U32.Ord.cmp(self.value, other.value);
 }
-export const impl14 = { cmp: (arg0: Counted, arg1: Counted) => {
-	return cmp3(arg0, arg1);
-} };
 export function drop(self: Counted): undefined {
 	let v!: Arguments;
 	const args: [number] = [self.value] satisfies [number];
@@ -674,11 +651,13 @@ export function drop(self: Counted): undefined {
 	print(v);
 	return;
 }
-function counted(values: number[], budget: Rc<Cell<number>>): Counted[] {
-	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): Counted => {
+function counted(values: number[] | SliceMut<number>, budget: Rc<Cell<number>>): Counted[] {
+	const s: ArrayIter<number> = Vec.iter(values);
+	const budget2: Rc<Cell<number>> = budget;
+	return Iter.collectVec(Iter.map(s, (value: number): Counted => {
 		return {
 			value,
-			budget: Rc.Clone<Cell<number>>().clone(budget)
+			budget: Rc.Clone<Cell<number>>().clone(budget2)
 		} satisfies Counted;
 	}), dropGlue0, {
 		size: 16,
@@ -692,7 +671,7 @@ function counted(values: number[], budget: Rc<Cell<number>>): Counted[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::heap_order::Counted",
-		identity: "52b362ded621c118944f58424c942d5d",
+		identity: "33acaa2afe4922a663bc9d27b4d6bd7a",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -720,7 +699,7 @@ export function panicCasePopComparisonPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::heap_order::Counted",
-				identity: "52b362ded621c118944f58424c942d5d",
+				identity: "33acaa2afe4922a663bc9d27b4d6bd7a",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
 			{
@@ -780,7 +759,7 @@ export function panicCaseBuildPanics(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const heap: BinaryHeap<Counted> = Iter.collectBinaryHeap(Vec.intoIter(counted([
+			const heap: BinaryHeap<Counted> = Iter.collectBinaryHeap(Vec.intoIter<Counted>(counted([
 				4,
 				1,
 				8,
@@ -799,14 +778,14 @@ export function panicCaseBuildPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::heap_order::Counted",
-				identity: "52b362ded621c118944f58424c942d5d",
+				identity: "33acaa2afe4922a663bc9d27b4d6bd7a",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
 			{
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const args: [number] = [BinaryHeap.len(heap)] satisfies [number];
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(heap))] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,
@@ -870,7 +849,7 @@ export function panicCaseIntoSortedVecPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::heap_order::Counted",
-				identity: "52b362ded621c118944f58424c942d5d",
+				identity: "33acaa2afe4922a663bc9d27b4d6bd7a",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
 			let live = true;
@@ -886,7 +865,7 @@ export function panicCaseIntoSortedVecPanics(): undefined {
 							live = false;
 							const t: Counted[] = BinaryHeap.intoSortedVec(heap, dropGlue0);
 							tmp = t;
-							const args: [number] = [Vec.len(t)] satisfies [number];
+							const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(t))] satisfies [number | bigint];
 							const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 							v = Fmt.compose(["", "\n"], args2, [{
 								arg: 0,
@@ -946,3 +925,41 @@ export function panicCaseIntoSortedVecPanics(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = {
+	partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+		return partialCmp(arg0, arg1);
+	},
+	le: (arg0: Loud, arg1: Loud, _at?: Location) => {
+		return le(arg0, arg1);
+	}
+};
+export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Tagged, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl7 = { eq: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
+	return cmp2(arg0, arg1);
+} };
+export const impl11 = { eq: (arg0: Counted, arg1: Counted, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl13 = { partialCmp: (arg0: Counted, arg1: Counted, _at?: Location) => {
+	return partialCmp3(arg0, arg1);
+} };
+export const impl14 = { cmp: (arg0: Counted, arg1: Counted) => {
+	return cmp3(arg0, arg1);
+} };

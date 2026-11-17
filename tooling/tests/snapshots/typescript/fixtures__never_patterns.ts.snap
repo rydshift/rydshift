@@ -1,0 +1,37 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Fmt, print, ok, panicLiteral } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+function value(result: Result<number, never>): number {
+	let matched: boolean = false;
+	let value2!: number;
+	if (!matched && true && result.ok && (value2 = result.value, true)) {
+		matched = true;
+		return value2;
+	}
+	if (!matched && true && !result.ok && false) {
+		matched = true;
+		loop: while (true) {}
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [value(ok(7))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

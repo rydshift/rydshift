@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, print, ref, Location } from "@rydshift/mirror";
+import { I32, Usize, IntegerCrossing, RustString, Fmt, print, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/operand_order.rs", 11, 5);
 const panicSite1 = Location.at("fixtures/src/operand_order.rs", 16, 5);
@@ -47,9 +47,9 @@ function pair(left: number, right: number): number {
 	print(v);
 	return I32.Add.add(I32.Mul.mul(left, 10, panicSite0), right, panicSite0);
 }
-function lengths(before: number, after: number): number {
+function lengths(before: number | bigint, after: number | bigint): number | bigint {
 	let v!: Arguments;
-	const args: [number, number] = [before, after] satisfies [number, number];
+	const args: [number | bigint, number | bigint] = [before, after] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"lengths ",
@@ -154,20 +154,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let text: string = "a";
-	const s2: number = Str.len(text);
-	let v4!: number;
-	const string_: Ref<string> = ref(() => {
+	let text: RustString = RustString.from("a");
+	const s2 = IntegerCrossing.wideHybrid(RustString.len(text));
+	let v4!: number | bigint;
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
 	});
-	string_.v = Str.push(string_.v, "b");
-	v4 = Str.len(text);
-	const grown: number = lengths(s2, v4);
+	string_.v = RustString.push(string_.v, "b");
+	v4 = IntegerCrossing.wideHybrid(RustString.len(text));
+	const grown: number | bigint = lengths(s2, v4);
 	let v5!: Arguments;
-	const args5: [number, string] = [grown, text] satisfies [number, string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
+	const args5: [number | bigint, RustString] = [grown, text] satisfies [number | bigint, RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
 		" ",

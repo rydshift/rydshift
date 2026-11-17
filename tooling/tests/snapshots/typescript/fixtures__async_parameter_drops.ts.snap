@@ -74,18 +74,16 @@ type Yield = {
 };
 export function poll(self: Yield, context: Context): Poll<undefined> {
 	if (self[0]) {
-		return {
+		const variant: Poll<undefined> = {
 			tag: "Ready",
 			0: void 0
 		};
+		return variant;
 	}
 	self[0] = true;
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-export const impl1 = { poll: (arg0: Yield, arg1: Context) => {
-	return poll(arg0, arg1);
-} };
 function yielded(): Future<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
 		let patternValue: Yield = { 0: false } satisfies Yield;
@@ -821,7 +819,11 @@ export function mainFuture(): Future<undefined> {
 								let context: Context = Context.fromWaker(Waker.noop());
 								const polled3: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 									return Future.Future.poll(value, deref(right), at);
-								} }.poll(future2, context, panicSite4);
+								} }.poll(ref(() => {
+									return future2;
+								}, (value3: Future<number>) => {
+									future2 = value3;
+								}), context, panicSite4);
 								let v6!: Arguments;
 								let v7!: boolean;
 								let matched3: boolean = false;
@@ -907,3 +909,6 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
+export const impl1 = { poll: (arg0: Yield, arg1: Context) => {
+	return poll(arg0, arg1);
+} };

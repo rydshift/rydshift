@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, I128, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref as mirrorDeref, asRef, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Discriminant, HashMap, HashSet, VecDeque, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, I64, I128, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref as mirrorDeref, asRef, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Discriminant, HashMap, HashSet, VecDeque, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, FilterIter } from "@rydshift/mirror";
 import { add, isEven } from "./programs_generics/math_utils.ts";
 const panicSite0 = Location.at("tooling/testground/src/programs_generics.rs", 98, 50);
@@ -834,7 +834,7 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), ", ", { borrow: (value: RustString) => {
 		return value.text;
@@ -883,20 +883,10 @@ function longest(first: string, second: string): string {
 	}
 }
 function evenStrings(values: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(values), (value: RustString): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5), 0);
-	});
+	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$1743228593190514389_169476());
 }
 function evenNumbers(values: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), (value: number): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6), 0);
-	});
+	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$1743228593190514389_169496());
 }
 type Tracker = {
 	label: string;
@@ -1966,7 +1956,7 @@ function generics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), void 0, {
 		size: 24,
@@ -1980,7 +1970,7 @@ function generics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Iter.collectVec(evenNumbers(Vec.made([
 		1,
@@ -2112,7 +2102,7 @@ function generics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[]));
 	{
@@ -2583,3 +2573,35 @@ export function impl15<T>(dictionary0: {
 	} };
 	return record11;
 }
+const closureOf$1743228593190514389_169476 = (): {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] => {
+	return Island.closureMade("1743228593190514389:169476", [], (value: RustString): boolean => {
+		return {
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5), 0);
+	});
+};
+Island.registerClosure("1743228593190514389:169476", Island.of<[]>({
+	encode: (writer, value2) => {},
+	decode: (reader) => {
+		return [];
+	}
+}), closureOf$1743228593190514389_169476);
+const closureOf$1743228593190514389_169496 = (): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] => {
+	return Island.closureMade("1743228593190514389:169496", [], (value: number): boolean => {
+		return {
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6), 0);
+	});
+};
+Island.registerClosure("1743228593190514389:169496", Island.of<[]>({
+	encode: (writer, value2) => {},
+	decode: (reader) => {
+		return [];
+	}
+}), closureOf$1743228593190514389_169496);

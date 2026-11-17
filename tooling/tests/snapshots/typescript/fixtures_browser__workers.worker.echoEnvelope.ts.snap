@@ -1,10 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "@rydshift/mirror/held";
 import "./fixtures_browser.std-locations.ts";
 import { Island, Browser } from "@rydshift/mirror";
 import { echoEnvelope as echoEnvelope2 } from "./workers.ts";
 import type { Envelope as Envelope2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
 Browser.serveWorker(echoEnvelope2, Island.of<Envelope2<string>>({
 	encode: (writer, value) => {
 		Island.string.encode(writer, value.value);

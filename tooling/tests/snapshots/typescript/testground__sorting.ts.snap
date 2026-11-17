@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, Destructor, print, Vec, Cmp, some, unwrapSome, panicArguments, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, Cell, Ordering, Discriminant, BTreeSet, Reverse, RangeTo, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, Destructor, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, Cell, Ordering, Discriminant, BTreeSet, Reverse, RangeTo, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -99,6 +99,7 @@ function dropGlue10(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -335,15 +336,13 @@ function scrambled(count: number, modulus: number): number[] {
 	});
 }
 function compared(count: number, modulus: number): Compared[] {
-	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), (argument0) => {
-		return { 0: argument0 };
-	}), void 0, {
+	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$1743228593190514389_191271), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -374,7 +373,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -399,7 +398,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -636,15 +635,13 @@ function orders(): undefined {
 		identity: "84c870bcf69b814282c93ae1482de7aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), (argument0_: number): Cell<number> => {
-		return Cell.new(argument0_);
-	}), void 0, {
+	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$1743228593190514389_191641), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: false,
 		name: "core::cell::Cell<u32>",
-		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		identity: "6315b99090b481c0aaf1bb58415fbbbc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let cellCalls: number = 0;
@@ -657,7 +654,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: false,
 		name: "core::cell::Cell<u32>",
-		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		identity: "6315b99090b481c0aaf1bb58415fbbbc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -724,7 +721,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Nothing",
-		identity: "19c283b493261d0c2ce9258232759b50",
+		identity: "df4ad606003f9be854885bc1d4bc529f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const slice2: Nothing[] = nothing;
@@ -734,7 +731,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Nothing",
-		identity: "19c283b493261d0c2ce9258232759b50",
+		identity: "df4ad606003f9be854885bc1d4bc529f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let keyed: number[] = Vec.made([
@@ -783,7 +780,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::sorting::Key, u32)",
-		identity: "6bdbf51576146acf767512edb3a8c5fe",
+		identity: "c61192f74380b6817d89edbf92cca669",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
@@ -791,7 +788,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::sorting::Key, usize)",
-		identity: "9a720f946687778e076f0e3d93b96869",
+		identity: "9463a17617a7b113b85e82430a8a3d77",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	let v7!: Arguments;
@@ -941,15 +938,13 @@ function orders(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), (argument0) => {
-		return { 0: argument0 };
-	}), void 0, {
+	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$1743228593190514389_191933), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.selectNthUnstableByObjects(values3, IntegerCrossing.narrowHybrid(1), (left6: Compared, right6: Compared): OrderingType => {
@@ -960,7 +955,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
@@ -996,7 +991,7 @@ function orders(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
@@ -1935,7 +1930,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], Compared[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -2099,7 +2094,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -2152,7 +2147,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), sortedThrough<Compared>(compared(5, 37), impl5, impl4, {
 		...impl3,
@@ -2163,7 +2158,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Compared[], [Compared, number | bigint][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(impl0).fmt), Fmt.arg(args9[1], Vec.Debug(Tuple.Debug<[Compared, number | bigint]>([impl0, Usize.Debug])).fmt)] satisfies Argument[];
@@ -2208,7 +2203,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<testground::sorting::Compared>",
-		identity: "bf888599d3d7a1f0df4649181a2e3eac",
+		identity: "6fb3e1e68bc5cc4d3616209d5b49ac4f",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -2225,7 +2220,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Option<Compared>[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Option.Debug(impl0)).fmt)] satisfies Argument[];
@@ -2252,7 +2247,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Compared[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -2285,7 +2280,7 @@ function generic(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::cmp::Reverse<u32>",
-		identity: "d7b5be1eb993546ddcc2343c1fc79520",
+		identity: "563aa689754df472627803f420358dc9",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
@@ -2308,7 +2303,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], BTreeSet<Compared>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args15[1], BTreeSet.Debug(impl0).fmt)] satisfies Argument[];
@@ -2361,7 +2356,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v9!: Arguments;
@@ -2401,7 +2396,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::sorting::Compared, u32)",
-		identity: "6f7b8ba035ffbecc817600e565a4f897",
+		identity: "eb09ff85dbd2cba6ed42f75d5be3294b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], [Compared, number][]];
 	arrangeTwice<[number[], [Compared, number][]]>(ref(() => {
@@ -2428,7 +2423,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v10!: Arguments;
@@ -2470,7 +2465,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::sorting::Compared",
-		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		identity: "6e500791723660169b63783ff7b68ba7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const held: Dyn<{
@@ -2481,6 +2476,7 @@ function generic(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: compared(4, 37),
 		layout: {
@@ -2495,7 +2491,7 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<testground::sorting::Compared>",
-			identity: "2d1e15a4c903f7517944beea10e8a6bc",
+			identity: "45174569df5d5a5299818524fa133e96",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2511,6 +2507,7 @@ function generic(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let live = true;
 	{
@@ -2542,7 +2539,7 @@ function generic(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::vec::Vec<u32>",
-					identity: "83e79a45cd0fadff37636fa4bd7c3f9b",
+					identity: "283e9fce021f51e7b2f2331ad2a75dca",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2575,6 +2572,7 @@ function generic(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"arrange"(arg0: unknown): undefined;
 	} & {
@@ -2583,6 +2581,7 @@ function generic(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -2595,7 +2594,7 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn testground::sorting::Arrange>",
-		identity: "63226e2d206b541425bb884a5f84ab48",
+		identity: "eba814b09871da6f8e8723c230781cd9",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2610,6 +2609,7 @@ function generic(): undefined {
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}> = item;
 				const dyn: Dyn<{
 					"arrange"(arg0: unknown): undefined;
@@ -2619,6 +2619,7 @@ function generic(): undefined {
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}> = deref(object_);
 				dyn.vtable.arrange(dyn.data);
 			}
@@ -2639,7 +2640,7 @@ function generic(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::option::Option<i32>",
-				identity: "58007e93074af5c9c2186a3e395e9fab",
+				identity: "3b9f6df7a79ac307d69f3471613839de",
 				discriminant: Discriminant.reader([{
 					name: "None",
 					value: 0
@@ -2688,26 +2689,7 @@ function generic(): undefined {
 			print(v11);
 			const sort: {
 				"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
-			}["call"] = (argument0: [Compared, number][]): [Compared, number][] => {
-				return sorted<[Compared, number]>(argument0, Tuple.Ord<[Compared, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Compared, number]>([impl4, U8.PartialOrd]), {
-					...Tuple.PartialEq<[Compared, number]>([{
-						...impl3,
-						isEq: true
-					}, {
-						...U8.PartialEq,
-						isEq: true
-					}]),
-					isEq: true
-				}, {
-					size: 8,
-					align: 4,
-					copy: false,
-					freeze: true,
-					name: "(testground::sorting::Compared, u8)",
-					identity: "cc20058271d9ac3a08d77a13a1359e00",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				});
-			};
+			}["call"] = pointed$1743228593190514389_193007;
 			let v12!: Arguments;
 			const args23: [[Compared, number][]] = [sort(Vec.made([
 				[{ 0: 2 } satisfies Compared, 1] satisfies [Compared, number],
@@ -2719,7 +2701,7 @@ function generic(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(testground::sorting::Compared, u8)",
-				identity: "cc20058271d9ac3a08d77a13a1359e00",
+				identity: "96d07bf4b538a948cf0dc3eb14c0c10d",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}))] satisfies [[Compared, number][]];
 			const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Tuple.Debug<[Compared, number]>([impl0, U8.Debug])).fmt)] satisfies Argument[];
@@ -2736,20 +2718,7 @@ function generic(): undefined {
 			}]);
 			print(v12);
 			let v13!: Arguments;
-			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), (argument0: number[]): number[] => {
-				return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
-					...U32.PartialEq,
-					isEq: true
-				}, {
-					size: 4,
-					align: 4,
-					copy: true,
-					freeze: true,
-					name: "u32",
-					identity: "79f19461b401588885a89e43144b08f1",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				});
-			}), void 0, {
+			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$1743228593190514389_193059), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2761,7 +2730,7 @@ function generic(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::vec::Vec<u32>",
-				identity: "83e79a45cd0fadff37636fa4bd7c3f9b",
+				identity: "283e9fce021f51e7b2f2331ad2a75dca",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [number[][]];
 			const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
@@ -2853,7 +2822,7 @@ export function panicCaseStableComparison(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2889,7 +2858,7 @@ export function panicCaseStableComparison(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "0bfd127cc32dd230684238183f76b188",
+				identity: "7e692ca8ef05ac5065efccea18810208",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
@@ -2915,7 +2884,7 @@ export function panicCaseUnstableComparison(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2951,7 +2920,7 @@ export function panicCaseUnstableComparison(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "0bfd127cc32dd230684238183f76b188",
+				identity: "7e692ca8ef05ac5065efccea18810208",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
@@ -3051,7 +3020,7 @@ export function panicCaseCachedKey(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::sorting::Key, u32)",
-		identity: "6bdbf51576146acf767512edb3a8c5fe",
+		identity: "c61192f74380b6817d89edbf92cca669",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
@@ -3059,7 +3028,7 @@ export function panicCaseCachedKey(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::sorting::Key, usize)",
-		identity: "9a720f946687778e076f0e3d93b96869",
+		identity: "9463a17617a7b113b85e82430a8a3d77",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	return;
@@ -3164,7 +3133,7 @@ export function impl21(supertrait0: {
 				copy: false,
 				freeze: true,
 				name: "testground::sorting::Compared",
-				identity: "0de7e7cb3cff99ed8a93df94256e444a",
+				identity: "6e500791723660169b63783ff7b68ba7",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		},
@@ -3214,3 +3183,61 @@ export function impl22<T>(dictionary1: {
 	};
 	return record4;
 }
+const pointed$1743228593190514389_191271: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Compared;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:191271", pointed$1743228593190514389_191271);
+const pointed$1743228593190514389_191641: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Cell<number>;
+}["call"] = (argument0_: number): Cell<number> => {
+	return Cell.new(argument0_);
+};
+Island.registerValue("1743228593190514389:191641", pointed$1743228593190514389_191641);
+const pointed$1743228593190514389_191933: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Compared;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:191933", pointed$1743228593190514389_191933);
+const pointed$1743228593190514389_193007: {
+	"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
+}["call"] = (argument0: [Compared, number][]): [Compared, number][] => {
+	return sorted<[Compared, number]>(argument0, Tuple.Ord<[Compared, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Compared, number]>([impl4, U8.PartialOrd]), {
+		...Tuple.PartialEq<[Compared, number]>([{
+			...impl3,
+			isEq: true
+		}, {
+			...U8.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "(testground::sorting::Compared, u8)",
+		identity: "96d07bf4b538a948cf0dc3eb14c0c10d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+};
+Island.registerValue("1743228593190514389:193007", pointed$1743228593190514389_193007);
+const pointed$1743228593190514389_193059: {
+	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
+}["call"] = (argument0: number[]): number[] => {
+	return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+};
+Island.registerValue("1743228593190514389:193059", pointed$1743228593190514389_193059);

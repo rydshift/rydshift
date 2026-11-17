@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/comparisons.rs", 351, 15);
 function dropGlue0(value: Noisy): void {
@@ -665,9 +665,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), (argument0_: string): number | bigint => {
-		return IntegerCrossing.wideHybrid(Str.len(argument0_));
-	})] satisfies [Option<number | bigint>];
+	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$1743228593190514389_36762)] satisfies [Option<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -1233,7 +1231,7 @@ function userEquality(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::comparisons::Tag",
-		identity: "57fe216cbd8b737b54078504e7be5d67",
+		identity: "e2e5f2022c4a437b097c34809642f656",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s7: unknown = Vec.new() satisfies unknown;
@@ -1258,7 +1256,7 @@ function userEquality(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::comparisons::Tag",
-		identity: "57fe216cbd8b737b54078504e7be5d67",
+		identity: "e2e5f2022c4a437b097c34809642f656",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1398,7 +1396,7 @@ function derivedOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::comparisons::Level",
-		identity: "e762502eaf5d0f009c912556127983b6",
+		identity: "121c4c9c8736815b6cf1f83b26d8c755",
 		discriminant: Discriminant.reader([
 			{
 				name: "Low",
@@ -3510,7 +3508,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3547,7 +3545,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "testground::comparisons::Celsius",
-			identity: "f549db4817f8f1922d624cf73b9448b6",
+			identity: "d578774933563dc355e009f5ba9ab2b9",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3594,7 +3592,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u16>",
-			identity: "f06af62fb683f192917bc3adbe475ed7",
+			identity: "b71770e4e66d299e9fb61fa7f0d906ff",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3616,7 +3614,7 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<&str>",
-			identity: "199bea197a40ec9b9555b94adba140a9",
+			identity: "acac4f3cc1e07b124637f1221e2de589",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -3867,7 +3865,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3951,7 +3949,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				copy: false,
 				freeze: true,
 				name: "alloc::vec::Vec<i8>",
-				identity: "aa6d90201727467bc08506bc4935a259",
+				identity: "445a918d5cf5ff3b113887cbe4b986cb",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -4115,7 +4113,7 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 					copy: true,
 					freeze: true,
 					name: "&testground::comparisons::Celsius",
-					identity: "eab9a368e1d91654ca5b30056fa92b08",
+					identity: "6d937a5f6efb6ecb50be48870458013b",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -4409,7 +4407,7 @@ function derives(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::comparisons::Celsius",
-			identity: "f549db4817f8f1922d624cf73b9448b6",
+			identity: "d578774933563dc355e009f5ba9ab2b9",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		fifth: [{ 0: 5 } satisfies Celsius, 5] satisfies [Celsius, number],
@@ -4423,7 +4421,7 @@ function derives(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::comparisons::Celsius",
-		identity: "f549db4817f8f1922d624cf73b9448b6",
+		identity: "d578774933563dc355e009f5ba9ab2b9",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
@@ -4616,3 +4614,9 @@ export function impl43<T>(dictionary1: {
 	} };
 	return record;
 }
+const pointed$1743228593190514389_36762: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_: string): number | bigint => {
+	return IntegerCrossing.wideHybrid(Str.len(argument0_));
+};
+Island.registerValue("1743228593190514389:36762", pointed$1743228593190514389_36762);

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -71,6 +71,18 @@ export function sum<I>(iter: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): First {
@@ -118,6 +130,18 @@ export function sum2<I>(iter: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Loud>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Loud>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Loud) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Loud>;
+	"rfind"?(iterator: I, value: unknown): Option<Loud>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Loud>;
+	"maxBy"?(iterator: I, value: unknown): Option<Loud>;
+	"minBy"?(iterator: I, value: unknown): Option<Loud>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Loud>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Loud) => void) | undefined;
 }, drop0?: (value: I) => void): First {
@@ -158,6 +182,18 @@ export function product<I>(iter: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): Checked {
@@ -234,7 +270,7 @@ function louds(names: string[] | SliceMut<string>): Loud[] {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Loud",
-		identity: "9a9c959339e2d14ff422fa11ae43a275",
+		identity: "73a8d1d3932ea33c67876ac8048cb031",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -252,24 +288,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = (loud: Loud): number | bigint => {
-						{
-							let unwound = false;
-							try {
-								return IntegerCrossing.wideHybrid(Str.len(loud[0]));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									dropGlue0(loud);
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									dropGlue0(loud);
-								}
-							}
-						}
-					};
+					s = closureOf$1743228593190514389_40098();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -3166,6 +3185,18 @@ export const impl2 = { sum: <I>(arg0: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): First => {
@@ -3178,6 +3209,18 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Loud>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Loud>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Loud) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Loud>;
+	"rfind"?(iterator: I, value: unknown): Option<Loud>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Loud>;
+	"maxBy"?(iterator: I, value: unknown): Option<Loud>;
+	"minBy"?(iterator: I, value: unknown): Option<Loud>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Loud>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Loud) => void) | undefined;
 }, drop0?: (value: I) => void): First => {
@@ -3190,6 +3233,18 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): Checked => {
@@ -3198,3 +3253,31 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 export const impl5 = { consume: (arg0: Loud) => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
+const closureOf$1743228593190514389_40098 = (): {
+	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] => {
+	return Island.closureMade("1743228593190514389:40098", [], (loud: Loud): number | bigint => {
+		{
+			let unwound = false;
+			try {
+				return IntegerCrossing.wideHybrid(Str.len(loud[0]));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(loud);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(loud);
+				}
+			}
+		}
+	});
+};
+Island.registerClosure("1743228593190514389:40098", Island.of<[]>({
+	encode: (writer, value) => {},
+	decode: (reader) => {
+		return [];
+	}
+}), closureOf$1743228593190514389_40098);

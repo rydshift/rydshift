@@ -1,0 +1,128 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Str, RustString, Fmt, print, panicArguments, Location, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/to_owned_associated_bound.rs", 13, 13);
+const panicSite1 = Location.at("fixtures/src/to_owned_associated_bound.rs", 23, 24);
+type Borrowed = {
+	0: number;
+};
+type Owned = {
+	0: Borrowed;
+};
+export function borrow(self: Owned): Borrowed {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0][0], 0)) {
+		panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite0);
+	}
+	return self[0];
+}
+export function toOwned(self: Borrowed): Owned {
+	return { 0: { 0: U8.Add.add(self[0], 1, panicSite1) } satisfies Borrowed } satisfies Owned;
+}
+function borrowed<
+	Value,
+	Associated0
+>(owned: Associated0, dictionary1: ({
+	readonly toOwned: (value: Value) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): Value;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Value) => void): Value {
+	return dictionary1.owned_0.borrow(owned);
+}
+function made<
+	Value,
+	Associated0
+>(value: Value, dictionary1: ({
+	readonly toOwned: (value: Value) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): Value;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Value) => void): Associated0 {
+	return dictionary1.toOwned(value);
+}
+export function main(): undefined {
+	const owned: RustString = RustString.from("owned");
+	let v!: Arguments;
+	const args: [string] = [borrowed<string, RustString>(owned, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	})] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const local: Owned = made<Borrowed, Owned>({ 0: 4 } satisfies Borrowed, impl1);
+	let v2!: Arguments;
+	const args3: [number, number] = [local[0][0], borrowed<Borrowed, Owned>(local, impl1)[0]] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function panicCaseLocalBorrow(): undefined {
+	const variant: Cow<Borrowed, Owned> = {
+		tag: "Owned",
+		0: { 0: { 0: 0 } satisfies Borrowed } satisfies Owned
+	};
+	const cow: Cow<Borrowed, Owned> = variant;
+	Cow.deref(cow, impl1);
+	return;
+}
+export const impl0 = { borrow: (arg0: Owned) => {
+	return borrow(arg0);
+} };
+export const impl1 = {
+	toOwned: (arg0: Borrowed) => {
+		return toOwned(arg0);
+	},
+	owned_0: impl0
+};

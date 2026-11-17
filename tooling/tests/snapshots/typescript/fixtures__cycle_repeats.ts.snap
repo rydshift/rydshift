@@ -2,42 +2,29 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Char, Str, Fmt, print, Vec, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, CycleIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/cycle_repeats.rs", 35, 10);
 type Player = {
-	name: string;
+	name: RustString;
 };
 export function fmt(self: Player, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Player", ["name"], [self.name], [Str.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Player", ["name"], [self.name], [RustString.Debug]);
 }
-export const impl0 = { fmt: (arg0: Player, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type Point = {
 	x: number;
 };
 export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
 }
-export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone(self: Point): Point {
 	const copy: Point = self;
 	return { x: copy.x } satisfies Point;
 }
-export const impl3 = { clone: (arg0: Point) => {
-	return clone(arg0);
-} };
-export const impl4 = { clone: (value: Point): Point => {
-	const copy2: Point = value;
-	return { x: copy2.x } satisfies Point;
-} };
 export function main(): undefined {
-	const players: Player[] = [{ name: "ann" } satisfies Player, { name: "bo" } satisfies Player] satisfies Player[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(players), Iter.cloneArray<Player>()), 5), (player: Player): string => {
-		return player.name;
+	const players: Player[] = [{ name: RustString.from("ann") } satisfies Player, { name: RustString.from("bo") } satisfies Player] satisfies Player[];
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(players), Iter.cloneArray<Player>()), IntegerCrossing.narrowHybrid(5)), (player: Player): string => {
+		return player.name.text;
 	}), void 0, {
 		size: 16,
 		align: 8,
@@ -68,7 +55,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const words: string[] = Vec.made(["x", "y"] satisfies string[], {
+	const words: RustString[] = Vec.made([RustString.from("x"), RustString.from("y")] satisfies RustString[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -80,10 +67,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const repeated: string[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(words), Iter.cloneArray<string>(Str.Clone)), 5), void 0, {
+	const repeated: RustString[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<RustString>(words), Iter.cloneVecArray<RustString>(RustString.Clone)), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -95,12 +82,12 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
-	const args3: [string[]] = [repeated] satisfies [string[]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args3: [RustString[]] = [repeated] satisfies [RustString[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -119,16 +106,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::cycle_repeats::Point",
-		identity: "9a87cdcdf84454ef66d6c3ba08bc11f5",
+		identity: "67f4b59601941d0892492e657d472804",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(points, void 0, "positional"), Iter.cloneArray<Point>(impl3)), 3), void 0, {
+	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<Point>(points, void 0, "positional"), Iter.cloneVecArray<Point>(impl3)), IntegerCrossing.narrowHybrid(3)), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::cycle_repeats::Point",
-		identity: "9a87cdcdf84454ef66d6c3ba08bc11f5",
+		identity: "67f4b59601941d0892492e657d472804",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(moved, 0, panicSite0).x = 9;
@@ -147,10 +134,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const letters: string = Iter.collectString(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), 5));
+	const letters: RustString = RustString.collectChars(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), IntegerCrossing.narrowHybrid(5)));
 	let v4!: Arguments;
-	const args7: [string] = [letters] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [letters] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -163,7 +150,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const paired: [number, string][] = Iter.collectVec(Iter.take(Iter.cycle(Iter.zip(Range.new(1, 3), Str.chars("xyz")), Iter.cloneZip<number, string>(Range.Clone(I32.Clone), Iter.cloneText<string>())), 5), void 0, {
+	const paired: [number, string][] = Iter.collectVec(Iter.take(Iter.cycle(Iter.zip(Range.new<number>(1, 3), Str.chars("xyz")), Iter.cloneZip<number, string>(Range.Clone(I32.Clone), Iter.cloneText<string>())), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -193,7 +180,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const chained: number[] = Iter.collectVec(Iter.take(Iter.stepBy(Iter.skip(Iter.cycle(Iter.chain(Range.new(0, 2), Range.new(5, 6)), Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone))), 1), 2), 4), void 0, {
+	const chained: number[] = Iter.collectVec(Iter.take(Iter.stepBy(Iter.skip(Iter.cycle(Iter.chain(Range.new<number>(0, 2), Range.new<number>(5, 6)), Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone))), IntegerCrossing.narrowHybrid(1)), IntegerCrossing.narrowHybrid(2)), IntegerCrossing.narrowHybrid(4)), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -217,7 +204,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let empty: CycleIter<number> = Iter.cycle(Vec.intoIter(Vec.made(Vec.new(), {
+	let empty: CycleIter<number> = Iter.cycle(Vec.intoIter<number>(Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -225,10 +212,16 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies number[], void 0, "positional"), Iter.cloneArray<number>(I32.Clone));
+	}) satisfies number[], void 0, "positional"), Iter.cloneVecArray<number>(I32.Clone));
 	let v7!: Arguments;
-	const args13: [Option<number>, [number, Option<number>]] = [Iter.next(empty), Iter.sizeHint(empty)] satisfies [Option<number>, [number, Option<number>]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[1], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	const args13: [Option<number>, [number | bigint, Option<number | bigint>]] = [Iter.next(empty), IntegerCrossing.pair(Iter.sizeHint(empty), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	})] satisfies [Option<number>, [number | bigint, Option<number | bigint>]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -256,8 +249,14 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [[number, Option<number>]] = [Iter.sizeHint(Iter.cycle(Range.new(0, 3), Range.Clone(I32.Clone)))] satisfies [[number, Option<number>]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	const args15: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.cycle(Range.new<number>(0, 3), Range.Clone(I32.Clone))), (crossed4) => {
+		return IntegerCrossing.wideHybrid(crossed4);
+	}, (crossed5) => {
+		return Option.map(crossed5, (crossed6) => {
+			return IntegerCrossing.wideHybrid(crossed6);
+		});
+	})] satisfies [[number | bigint, Option<number | bigint>]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -272,3 +271,16 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
+export const impl0 = { fmt: (arg0: Player, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { clone: (arg0: Point, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl4 = { clone: (value: Point): Point => {
+	const copy: Point = value;
+	return { x: copy.x } satisfies Point;
+} };

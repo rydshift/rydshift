@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, ok, panicLiteral, Result, Unit, Range, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
+import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, ok, panicLiteral, Result, Unit, Range, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/floats.rs", 211, 46);
 const panicSite1 = Location.at("tooling/testground/src/floats.rs", 211, 58);
@@ -143,9 +143,7 @@ function bits(): undefined {
 		identity: "ac4203ffdec97ce4180c889da671fbaf",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, (argument0_: number, argument1_: number): OrderingType => {
-		return F64.totalCmp(argument0_, argument1_);
-	}, {
+	Vec.sortBy(values, pointed$1743228593190514389_58214, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -528,7 +526,7 @@ export function default_(): Calls {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies RustString[] } satisfies Calls;
 }
@@ -3339,3 +3337,9 @@ export const impl1 = {
 		return Fmt.defaultWriteFmt(impl1, writer, argumentsValue);
 	}
 };
+const pointed$1743228593190514389_58214: {
+	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
+}["call"] = (argument0_: number, argument1_: number): OrderingType => {
+	return F64.totalCmp(argument0_, argument1_);
+};
+Island.registerValue("1743228593190514389:58214", pointed$1743228593190514389_58214);

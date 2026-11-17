@@ -1,0 +1,392 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, RangeFull, Location, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/bound_views.rs", 33, 20);
+const panicSite1 = Location.at("fixtures/src/bound_views.rs", 41, 46);
+function dropGlue0(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function shown<
+	D,
+	Associated0
+>(value: D, dictionary1: {
+	"deref"(value: D): Associated0;
+} & {
+	readonly Target_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"fmt"(value: Associated0, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: D) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [Associated0] = [dictionary1.deref(value)] satisfies [Associated0];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function asBytesLen<T>(value: T, dictionary1: {
+	"asRef"(value: T): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asRef(value)));
+}
+function asStrLen<T>(value: T, dictionary1: {
+	"asRef"(value: T): string;
+}, drop0?: (value: T) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(dictionary1.asRef(value)));
+}
+function upper<T>(value: T, dictionary1: {
+	"borrow"(value: T): string;
+}, drop0?: (value: T) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			return RustString.toUppercase(dictionary1.borrow(value));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const cell2: RefCell<number> = RefCell.new(5);
+	let v!: Arguments;
+	const s: RustString = shown(RefCell.borrow(cell2, panicSite0), { deref: (value: BorrowRef<number>) => {
+		return value.v;
+	} }, U8.Debug, (value: BorrowRef<number>): void => {
+		BorrowRef.drop(value);
+	});
+	const s2: RustString = shown(7, { deref: (value: number) => {
+		return value;
+	} }, U8.Debug);
+	const s3: RustString = shown(8, { deref: (value: number) => {
+		return value;
+	} }, U8.Debug);
+	const variant: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "cow"
+	};
+	const args: [RustString, RustString, RustString, RustString, RustString] = [
+		s,
+		s2,
+		s3,
+		shown(variant, { deref: (value: Cow<string, RustString>) => {
+			return value[0];
+		} }, Str.Debug),
+		shown(Rc.new("r"), { deref: (value: Rc<string>) => {
+			return value.value;
+		} }, Char.Debug, dropGlue0)
+	] satisfies [RustString, RustString, RustString, RustString, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[3], RustString.Display.fmt),
+		Fmt.arg(args[4], RustString.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let tmp!: Rc<string> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const variant2: Cow<number[] | SliceMut<number>, number[]> = {
+				tag: "Borrowed",
+				0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite1)
+			};
+			const s4: number | bigint = asBytesLen<Cow<number[] | SliceMut<number>, number[]>>(variant2, { asRef: (value: Cow<number[] | SliceMut<number>, number[]>) => {
+				return Cow.deref(value, {
+					toOwned: (value: number[] | SliceMut<number>) => {
+						return Vec.toVec(value, U8.Clone);
+					},
+					owned_0: { borrow: (value: number[]) => {
+						return value;
+					} }
+				});
+			} });
+			const s5: number | bigint = asBytesLen<number[]>([1] satisfies number[], { asRef: (value: number[]) => {
+				return value;
+			} });
+			const t: Rc<string> = Rc.new("rc");
+			tmp = t;
+			const s6: number | bigint = s4;
+			const s7: number | bigint = s5;
+			const s8: number | bigint = asStrLen<Rc<string>>(t, { asRef: (value: Rc<string>) => {
+				return value.value;
+			} }, dropGlue1);
+			const variant3: Cow<string, RustString> = {
+				tag: "Owned",
+				0: RustString.from("owned")
+			};
+			const args3: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+				s6,
+				s7,
+				s8,
+				asStrLen<Cow<string, RustString>>(variant3, { asRef: (value: Cow<string, RustString>) => {
+					return Cow.deref(value, {
+						toOwned: (value: string) => {
+							return RustString.from(value);
+						},
+						owned_0: { borrow: (value: RustString) => {
+							return value.text;
+						} }
+					});
+				} })
+			] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+			const args4: Argument[] = [
+				Fmt.arg(args3[0], Usize.Display.fmt),
+				Fmt.arg(args3[1], Usize.Display.fmt),
+				Fmt.arg(args3[2], Usize.Display.fmt),
+				Fmt.arg(args3[3], Usize.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const variant4: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "c"
+	};
+	const args5: [RustString, RustString, RustString] = [
+		upper<Cow<string, RustString>>(variant4, { borrow: (value: Cow<string, RustString>) => {
+			return Cow.deref(value, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			});
+		} }),
+		upper<string>("b", { borrow: (value: string) => {
+			return value;
+		} }),
+		upper<Rc<string>>(Rc.new("r"), { borrow: (value: Rc<string>) => {
+			return value.value;
+		} }, dropGlue1)
+	] satisfies [RustString, RustString, RustString];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], RustString.Display.fmt),
+		Fmt.arg(args5[1], RustString.Display.fmt),
+		Fmt.arg(args5[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}

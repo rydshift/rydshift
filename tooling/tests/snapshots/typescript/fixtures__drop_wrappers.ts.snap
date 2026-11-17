@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Fmt, Dyn, print, unwinding, Reverse } from "@rydshift/mirror";
+import { U8, Fmt, Dyn, print, unwinding, deref, Discriminant, Reverse } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -34,9 +34,6 @@ export function drop(self: Noisy): undefined {
 export function get(self: Noisy): number {
 	return self[0];
 }
-export const impl1 = { get: (arg0: Noisy) => {
-	return get(arg0);
-} };
 function later(): number {
 	print(Fmt.compose(["later\n"], [], []));
 	return 3;
@@ -150,9 +147,19 @@ export function main(): undefined {
 					"get"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: { 0: 5 } satisfies Noisy,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "fixtures::drop_wrappers::Noisy",
+					identity: "707635e2b1cbcfe5e347f93a21794d00",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt,
 					drop_glue: vt,
@@ -171,8 +178,9 @@ export function main(): undefined {
 							"get"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}> = boxed;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(boxed);
 					const args5: [number] = [dyn.vtable.get(dyn.data)] satisfies [number];
 					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 					v3 = Fmt.compose(["boxed ", "\n"], args6, [{
@@ -224,3 +232,6 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl1 = { get: (arg0: Noisy) => {
+	return get(arg0);
+} };

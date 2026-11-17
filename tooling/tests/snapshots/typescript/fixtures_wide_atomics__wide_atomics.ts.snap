@@ -1,0 +1,30 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_wide_atomics.std-locations.ts";
+import { I64, U32, Island } from "@rydshift/mirror";
+import type { AtomicType } from "@rydshift/mirror";
+import { island } from "./fixtures_wide_atomics.island.ts";
+type Counter<T> = {
+	value: AtomicType<T>;
+};
+type AtomicPair<T> = {
+	readonly tag: "Split";
+	first: AtomicType<T>;
+	second: AtomicType<T>;
+};
+type Unsigned = {};
+type Signed = {};
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_wide_atomics:island:12");
+}
+export const impl0 = {
+	held_0: U32.Clone,
+	held_1: U32.Clone,
+	held_2: U32.Debug
+};
+export const impl1 = {
+	held_0: I64.Clone,
+	held_1: I64.Clone,
+	held_2: I64.Debug
+};

@@ -2,9 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Bool, Str, Fmt, print, Vec, Mem, unwinding, ref, Discriminant } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
-function dropGlue0(value: Noisy): void {
+import { I32, U8, U32, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, ref, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Future } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Ref, Formatter, FmtError, Context, AtomicType, Location } from "@rydshift/mirror";
+function dropGlue0(value: Rc<RustString>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: PoisonError<RwLockReadGuard<RustString>>): void {
+	RwLockReadGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue2(value: Option<PeekMut<number>>): void {
+	if (value !== null) {
+		PeekMut.drop(value);
+	}
+}
+function dropGlue3(value: Noisy): void {
 	drop(value);
 }
 type Pair = {
@@ -14,33 +25,27 @@ type Pair = {
 export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [self.left, self.right], [I32.Debug, I32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Pair, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function default_(): Pair {
 	return {
 		left: I32.Default.default(),
 		right: I32.Default.default()
 	} satisfies Pair;
 }
-export const impl1 = { default: () => {
-	return default_();
-} };
 export function clone(self: Pair): Pair {
 	return {
 		left: I32.Clone.clone(self.left),
 		right: I32.Clone.clone(self.right)
 	} satisfies Pair;
 }
-export const impl2 = { clone: (arg0: Pair) => {
-	return clone(arg0);
-} };
 export function eq(self: Pair, other: Pair): boolean {
-	return I32.PartialEq.eq(self.left, other.left) && I32.PartialEq.eq(self.right, other.right);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.left, other.left) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.right, other.right);
 }
-export const impl4 = { eq: (arg0: Pair, arg1: Pair) => {
-	return eq(arg0, arg1);
-} };
 type Noisy = {
 	0: string;
 };
@@ -65,9 +70,10 @@ export function drop(self: Noisy): undefined {
 function reset(count: Ref<number>): number {
 	return Mem.replace(count, 0);
 }
-function set(text: Ref<string>, values: number[], boxed: Ref<number>, replacement: number): undefined {
-	text.v = "set";
-	const value: number[] = Vec.made([4, 5] satisfies number[], {
+function set(text: Ref<RustString>, values: number[], boxed: Ref<number>, replacement: number): undefined {
+	const value: RustString = RustString.from("set");
+	text.v = value;
+	const value2: number[] = Vec.made([4, 5] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -76,7 +82,7 @@ function set(text: Ref<string>, values: number[], boxed: Ref<number>, replacemen
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Mem.replaceArray(values, value);
+	Mem.replaceArray(values, value2);
 	boxed.v = replacement;
 	return;
 }
@@ -94,6 +100,13 @@ function swapEnds(pair: Pair): undefined {
 		place2.right = value2;
 	}));
 	return;
+}
+function numbered(value: number): Future<number> {
+	const value2: number = value;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		const value3: number = value2;
+		return value3;
+	});
 }
 export function main(): undefined {
 	let count: number = 7;
@@ -354,34 +367,34 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let text: string = "before";
-	const was: string = Mem.replace(ref(() => {
+	let text: RustString = RustString.from("before");
+	const was: RustString = Mem.replace(ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
-	}), "after");
-	const string_: Ref<string> = ref(() => {
+	}), RustString.from("after"));
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
 	});
-	string_.v = Str.push(string_.v, "!");
-	const target: Ref<string> = ref(() => {
+	string_.v = RustString.push(string_.v, "!");
+	const target: Ref<RustString> = ref(() => {
 		return text;
-	}, (value4: string) => {
+	}, (value4: RustString) => {
 		text = value4;
 	});
-	target.v = Str.pushStr(target.v, "?");
-	const suffix: string = "…";
-	const target2: Ref<string> = ref(() => {
+	target.v = RustString.pushStr(target.v, "?");
+	const suffix: RustString = RustString.from("…");
+	const target2: Ref<RustString> = ref(() => {
 		return text;
-	}, (value5: string) => {
+	}, (value5: RustString) => {
 		text = value5;
 	});
-	target2.v = Str.pushStr(target2.v, suffix);
+	target2.v = RustString.pushStr(target2.v, suffix.text);
 	let v7!: Arguments;
-	const args13: [string, string] = [was, text] satisfies [string, string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+	const args13: [RustString, RustString] = [was, text] satisfies [RustString, RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -408,20 +421,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let left: string = "l";
-	let right: string = "r";
+	let left: RustString = RustString.from("l");
+	let right: RustString = RustString.from("r");
 	Mem.swap(ref(() => {
 		return left;
-	}, (value6: string) => {
+	}, (value6: RustString) => {
 		left = value6;
 	}), ref(() => {
 		return right;
-	}, (value7: string) => {
+	}, (value7: RustString) => {
 		right = value7;
 	}));
 	let v8!: Arguments;
-	const args15: [string, string] = [left, right] satisfies [string, string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt), Fmt.arg(args15[1], Str.Display.fmt)] satisfies Argument[];
+	const args15: [RustString, RustString] = [left, right] satisfies [RustString, RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt), Fmt.arg(args15[1], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
 		" ",
@@ -448,14 +461,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const takenText: string = Mem.replace(ref(() => {
+	const takenText: RustString = Mem.replace(ref(() => {
 		return left;
-	}, (value8: string) => {
+	}, (value8: RustString) => {
 		left = value8;
-	}), "");
+	}), RustString.new());
 	let v9!: Arguments;
-	const args17: [string, string] = [takenText, left] satisfies [string, string];
-	const args18: Argument[] = [Fmt.arg(args17[0], Str.Debug.fmt), Fmt.arg(args17[1], Str.Debug.fmt)] satisfies Argument[];
+	const args17: [RustString, RustString] = [takenText, left] satisfies [RustString, RustString];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt), Fmt.arg(args17[1], RustString.Debug.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
 		" ",
@@ -517,7 +530,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let assignedText: string = "unset";
+	let assignedText: RustString = RustString.from("unset");
 	let assignedValues: number[] = Vec.made([1] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -530,7 +543,7 @@ export function main(): undefined {
 	let assignedBox: number = 0;
 	set(ref(() => {
 		return assignedText;
-	}, (value10: string) => {
+	}, (value10: RustString) => {
 		assignedText = value10;
 	}), assignedValues, ref(() => {
 		return assignedBox;
@@ -538,13 +551,13 @@ export function main(): undefined {
 		assignedBox = value11;
 	}), 6);
 	let v11!: Arguments;
-	const args21: [string, number[], number] = [
+	const args21: [RustString, number[], number] = [
 		assignedText,
 		assignedValues,
 		assignedBox
-	] satisfies [string, number[], number];
+	] satisfies [RustString, number[], number];
 	const args22: Argument[] = [
-		Fmt.arg(args21[0], Str.Display.fmt),
+		Fmt.arg(args21[0], RustString.Display.fmt),
 		Fmt.arg(args21[1], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args21[2], I32.Display.fmt)
 	] satisfies Argument[];
@@ -589,32 +602,508 @@ export function main(): undefined {
 		}
 	]);
 	print(v11);
-	({ 0: "forgotten" }) satisfies Noisy;
-	const dropped: Noisy = { 0: "dropped" } satisfies Noisy;
+	let cell2: Cell<RustString> = Cell.new(RustString.from("old cell"));
+	const cellRef: Ref<Cell<RustString>> = ref(() => {
+		return cell2;
+	}, (value12: Cell<RustString>) => {
+		cell2 = value12;
+	});
+	const value13: Cell<RustString> = Cell.new(RustString.from("new cell"));
+	cellRef.v = value13;
+	let v12!: Arguments;
+	const args23: [RustString] = [Cell.intoInner(cell2)] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let refCell: RefCell<RustString> = RefCell.new(RustString.from("old ref cell"));
+	const refCellRef: RefCell<RustString> = refCell;
+	const value14: RefCell<RustString> = RefCell.new(RustString.from("new ref cell"));
+	Mem.replaceObject(refCellRef, value14);
+	let v13!: Arguments;
+	const args25: [RustString] = [RefCell.intoInner(refCell)] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const oldRc: Rc<RustString> = Rc.new(RustString.from("old rc"));
 	let live = true;
 	{
-		let unwound = false;
+		let unwound11 = false;
 		try {
-			print(Fmt.compose(["before drop\n"], [], []));
-			live = false;
-			dropGlue0(dropped);
-			print(Fmt.compose(["after drop\n"], [], []));
-			print(Fmt.compose(["main ends\n"], [], []));
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			const retainedRc: Rc<RustString> = Rc.Clone<RustString>().clone(oldRc);
+			{
+				let unwound10 = false;
+				try {
+					live = false;
+					let rc: Rc<RustString> = oldRc;
+					{
+						let unwound9 = false;
+						try {
+							const rcRef: Rc<RustString> = rc;
+							const value15: Rc<RustString> = Rc.new(RustString.from("new rc"));
+							{
+								let unwound = false;
+								try {
+									dropGlue0(rcRef);
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Mem.replaceObject(rcRef, value15);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Mem.replaceObject(rcRef, value15);
+									}
+								}
+							}
+							let v14!: Arguments;
+							const args27: [Rc<RustString>, Rc<RustString>] = [retainedRc, rc] satisfies [Rc<RustString>, Rc<RustString>];
+							const args28: Argument[] = [Fmt.arg(args27[0], Rc.Display(RustString.Display).fmt), Fmt.arg(args27[1], Rc.Display(RustString.Display).fmt)] satisfies Argument[];
+							v14 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args28, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v14);
+							let mutex: Mutex<RustString> = Mutex.new(RustString.from("old mutex"));
+							const mutexRef: Mutex<RustString> = mutex;
+							const value16: Mutex<RustString> = Mutex.new(RustString.from("new mutex"));
+							Mem.replaceObject(mutexRef, value16);
+							let patternValue: Result<RustString, PoisonError<RustString>> = Mutex.intoInner(mutex);
+							let matched: boolean = false;
+							let value17!: RustString;
+							if (!matched && true && patternValue.ok && (value17 = patternValue.value, true)) {
+								matched = true;
+								let v15!: Arguments;
+								const args29: [RustString] = [value17] satisfies [RustString];
+								const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
+								v15 = Fmt.compose(["", "\n"], args30, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v15);
+							}
+							let poisoned!: PoisonError<RustString>;
+							if (!matched && true && !patternValue.ok && (poisoned = patternValue.error, true)) {
+								matched = true;
+								let v16!: Arguments;
+								const args31: [RustString] = [PoisonError.intoInner(poisoned)] satisfies [RustString];
+								const args32: Argument[] = [Fmt.arg(args31[0], RustString.Display.fmt)] satisfies Argument[];
+								v16 = Fmt.compose(["", "\n"], args32, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v16);
+							}
+							if (!matched) {
+								panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							let lock: RwLock<RustString> = RwLock.new(RustString.from("old lock"));
+							const lockRef: RwLock<RustString> = lock;
+							const value18: RwLock<RustString> = RwLock.new(RustString.from("new lock"));
+							Mem.replaceObject(lockRef, value18);
+							let patternValue2: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(lock);
+							let matched2: boolean = false;
+							let value19!: RwLockReadGuard<RustString>;
+							if (!matched2 && true && patternValue2.ok && (value19 = patternValue2.value, true)) {
+								{
+									let unwound2 = false;
+									try {
+										matched2 = true;
+										let v17!: Arguments;
+										const args33: [RustString] = [value19.v] satisfies [RustString];
+										const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt)] satisfies Argument[];
+										v17 = Fmt.compose(["", "\n"], args34, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v17);
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											RwLockReadGuard.drop(value19);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											RwLockReadGuard.drop(value19);
+										}
+									}
+								}
+							}
+							let poisoned2!: PoisonError<RwLockReadGuard<RustString>>;
+							let live2 = false;
+							if (!matched2 && true && !patternValue2.ok && (poisoned2 = patternValue2.error, live2 = true, true)) {
+								{
+									let unwound4 = false;
+									try {
+										matched2 = true;
+										let tmp!: RwLockReadGuard<RustString> | undefined;
+										{
+											let unwound3 = false;
+											try {
+												let v18!: Arguments;
+												live2 = false;
+												const t: RwLockReadGuard<RustString> = PoisonError.intoInner(poisoned2);
+												tmp = t;
+												const args35: [RustString] = [t.v] satisfies [RustString];
+												const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
+												v18 = Fmt.compose(["", "\n"], args36, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v18);
+											} catch (thrown3) {
+												unwound3 = true;
+												unwinding(thrown3, () => {
+													if (tmp !== void 0) {
+														RwLockReadGuard.drop(tmp);
+													}
+												});
+												throw thrown3;
+											} finally {
+												if (!unwound3) {
+													if (tmp !== void 0) {
+														RwLockReadGuard.drop(tmp);
+													}
+												}
+											}
+										}
+									} catch (thrown4) {
+										unwound4 = true;
+										unwinding(thrown4, () => {
+											if (live2) {
+												dropGlue1(poisoned2);
+											}
+										});
+										throw thrown4;
+									} finally {
+										if (!unwound4) {
+											if (live2) {
+												dropGlue1(poisoned2);
+											}
+										}
+									}
+								}
+							}
+							if (!matched2) {
+								panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							let atomic: AtomicType<number> = Atomic.new(1, U32);
+							const atomicRef: AtomicType<number> = atomic;
+							const value20: AtomicType<number> = Atomic.new(2, U32);
+							Mem.replaceObject(atomicRef, value20);
+							let v19!: Arguments;
+							const args37: [number] = [Atomic.load(atomic, AtomicOrdering.Relaxed)] satisfies [number];
+							const args38: Argument[] = [Fmt.arg(args37[0], U32.Display.fmt)] satisfies Argument[];
+							v19 = Fmt.compose(["", "\n"], args38, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v19);
+							let firstHeap: BinaryHeap<number> = BinaryHeap.from([1, 3] satisfies number[], I32.PartialOrd, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "a77070c6165673104bf2e9da707ee6e0",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let secondHeap: BinaryHeap<number> = BinaryHeap.from([2, 4] satisfies number[], I32.PartialOrd, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "a77070c6165673104bf2e9da707ee6e0",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let first2!: PeekMut<number>;
+							let second2!: PeekMut<number>;
+							let live3 = false;
+							const held: Option<PeekMut<number>> = BinaryHeap.peekMut(firstHeap);
+							let s!: Option<PeekMut<number>>;
+							let live4 = true;
+							{
+								let unwound5 = false;
+								try {
+									s = BinaryHeap.peekMut(secondHeap);
+									live4 = false;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live4) {
+											dropGlue2(held);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live4) {
+											dropGlue2(held);
+										}
+									}
+								}
+							}
+							let patternValue3: [Option<PeekMut<number>>, Option<PeekMut<number>>] = [held, s] satisfies [Option<PeekMut<number>>, Option<PeekMut<number>>];
+							if (true && true && patternValue3[0] !== null && (first2 = unwrapSome<PeekMut<number>>(patternValue3[0]), true) && true && patternValue3[1] !== null && (second2 = unwrapSome<PeekMut<number>>(patternValue3[1]), live3 = true, true)) {
+								{
+									let unwound7 = false;
+									try {
+										const firstRef: PeekMut<number> = first2;
+										live3 = false;
+										{
+											let unwound6 = false;
+											try {
+												PeekMut.drop(firstRef);
+											} catch (thrown6) {
+												unwound6 = true;
+												unwinding(thrown6, () => {
+													Mem.replaceObject(firstRef, second2);
+												});
+												throw thrown6;
+											} finally {
+												if (!unwound6) {
+													Mem.replaceObject(firstRef, second2);
+												}
+											}
+										}
+										PeekMut.place(first2).v = 9;
+									} catch (thrown7) {
+										unwound7 = true;
+										unwinding(thrown7, () => {
+											let failure!: unknown;
+											try {
+												if (live3) {
+													PeekMut.drop(second2);
+												}
+											} catch (error) {
+												failure = continued(failure, error);
+											}
+											try {
+												PeekMut.drop(first2);
+											} catch (error2) {
+												failure = continued(failure, error2);
+											}
+											if (failure !== void 0) {
+												throw continueUnwinding(failure);
+											}
+										});
+										throw thrown7;
+									} finally {
+										if (!unwound7) {
+											let failure!: unknown;
+											try {
+												if (live3) {
+													PeekMut.drop(second2);
+												}
+											} catch (error) {
+												failure = continued(failure, error);
+											}
+											try {
+												PeekMut.drop(first2);
+											} catch (error2) {
+												failure = continued(failure, error2);
+											}
+											if (failure !== void 0) {
+												throw continueUnwinding(failure);
+											}
+										}
+									}
+								}
+							}
+							let v20!: Arguments;
+							const args39: [number[], number[]] = [BinaryHeap.intoSortedVec(firstHeap), BinaryHeap.intoSortedVec(secondHeap)] satisfies [number[], number[]];
+							const args40: Argument[] = [Fmt.arg(args39[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args39[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+							v20 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args40, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v20);
+							let future: Future<number> = numbered(1);
+							const futureRef: Ref<Future<number>> = ref(() => {
+								return future;
+							}, (value21: Future<number>) => {
+								future = value21;
+							});
+							const value22: Future<number> = numbered(2);
+							futureRef.v = value22;
+							const _future: Future<number> = future;
+							({ 0: "forgotten" }) satisfies Noisy;
+							const dropped: Noisy = { 0: "dropped" } satisfies Noisy;
+							let live5 = true;
+							{
+								let unwound8 = false;
+								try {
+									print(Fmt.compose(["before drop\n"], [], []));
+									live5 = false;
+									dropGlue3(dropped);
+									print(Fmt.compose(["after drop\n"], [], []));
+									print(Fmt.compose(["main ends\n"], [], []));
+									return;
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										if (live5) {
+											dropGlue3(dropped);
+										}
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										if (live5) {
+											dropGlue3(dropped);
+										}
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue0(rc);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue0(rc);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						dropGlue0(retainedRc);
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						dropGlue0(retainedRc);
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
 				if (live) {
-					dropGlue0(dropped);
+					dropGlue0(oldRc);
 				}
 			});
-			throw thrown;
+			throw thrown11;
 		} finally {
-			if (!unwound) {
+			if (!unwound11) {
 				if (live) {
-					dropGlue0(dropped);
+					dropGlue0(oldRc);
 				}
 			}
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { default: () => {
+	return default_();
+} };
+export const impl2 = { clone: (arg0: Pair, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl4 = { eq: (arg0: Pair, arg1: Pair, _at?: Location) => {
+	return eq(arg0, arg1);
+} };

@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/patterns.rs", 43, 34);
 const panicSite1 = Location.at("fixtures/src/patterns.rs", 44, 47);
 const panicSite2 = Location.at("fixtures/src/patterns.rs", 59, 27);
@@ -50,14 +50,14 @@ export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
-	const s: number = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : 2;
+	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : 2);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -70,11 +70,29 @@ export function eq(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(I32.PartialEq).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -87,9 +105,6 @@ export function eq(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-export const impl2 = { eq: (arg0: Shape, arg1: Shape) => {
-	return eq(arg0, arg1);
-} };
 export type Token = {
 	readonly tag: "Number";
 	0: number;
@@ -119,11 +134,8 @@ export function fmt2(self: Token, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl3 = { fmt: (arg0: Token, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export type Person = {
-	name: string;
+	name: RustString;
 	age: number;
 	active: boolean;
 };
@@ -137,14 +149,11 @@ export function fmt3(self: Person, f: Formatter): Result<undefined, FmtError> {
 		self.age,
 		self.active
 	], [
-		Str.Debug,
+		RustString.Debug,
 		U8.Debug,
 		Bool.Debug
 	]);
 }
-export const impl4 = { fmt: (arg0: Person, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function optionValue(value: Option<number>): number {
 	let patternValue: Option<number> = value;
 	let matched: boolean = false;
@@ -154,7 +163,10 @@ export function optionValue(value: Option<number>): number {
 	}
 	let number_!: number;
 	if (!matched && true && patternValue !== null && (number_ = patternValue, true)) {
-		if (I32.PartialEq.eq(number_, 0)) {
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(number_, 0)) {
 			matched = true;
 			return number_;
 		}
@@ -230,7 +242,10 @@ export function classifyNumber(value: number): string {
 	}
 	let number_!: number;
 	if (!matched && true && (number_ = value, true) && true && 6 <= value && value <= 9) {
-		if (I32.PartialEq.eq(I32.rem(number_, 2, panicSite2), 0)) {
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(number_, 2, panicSite2), 0)) {
 			matched = true;
 			return "even digit";
 		}
@@ -289,15 +304,15 @@ export function nested(token: Token): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function personSummary(person: Person): string {
-	let name!: string;
+export function personSummary(person: Person): RustString {
+	let name!: RustString;
 	let age!: number;
 	const patternValue = person;
 	true && (name = patternValue.name, true) && (age = patternValue.age, true);
-	let v!: string;
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, number] = [name, age] satisfies [string, number];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	const args: [RustString, number] = [name, age] satisfies [RustString, number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		":",
@@ -323,10 +338,10 @@ export function personSummary(person: Person): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export function sliceEnds(values: number[]): Option<[number, number]> {
+export function sliceEnds(values: number[] | SliceMut<number>): Option<[number, number]> {
 	let matched: boolean = false;
 	let first!: number;
 	let last!: number;
@@ -340,10 +355,10 @@ export function sliceEnds(values: number[]): Option<[number, number]> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function sliceRest(values: number[]): [number, number[]] {
+export function sliceRest(values: number[] | SliceMut<number>): [number, number[]] {
 	let matched: boolean = false;
 	let first!: number;
-	let rest!: number[];
+	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
 	if (!matched && true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
 		matched = true;
@@ -392,7 +407,10 @@ export function guarded(value: number): string {
 	}
 	let number_2!: number;
 	if (!matched && (number_2 = value, true)) {
-		if (I32.PartialEq.eq(I32.rem(number_2, 2, panicSite4), 0)) {
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(number_2, 2, panicSite4), 0)) {
 			matched = true;
 			return "even";
 		}
@@ -457,13 +475,13 @@ export function referencePair(parameter: [number, number]): number {
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	return I32.Add.add(left, right, panicSite7);
 }
-export function refBindings(value: Option<string>): [number, string] {
-	let v!: number;
+export function refBindings(value: Option<RustString>): [number | bigint, RustString] {
+	let v!: number | bigint;
 	let matched: boolean = false;
-	let text!: string;
+	let text!: RustString;
 	if (!matched && true && value !== null && (text = value, true)) {
 		matched = true;
-		v = Str.len(text);
+		v = IntegerCrossing.wideHybrid(RustString.len(text));
 	}
 	if (!matched && true && value === null) {
 		matched = true;
@@ -472,17 +490,17 @@ export function refBindings(value: Option<string>): [number, string] {
 	if (!matched) {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const length: number = v;
-	let text2!: Ref<string>;
+	const length: number | bigint = v;
+	let text2!: Ref<RustString>;
 	if (true && value !== null && (text2 = ref(() => {
-		return unwrapSome<string>(value);
-	}, (value2: string) => {
+		return unwrapSome<RustString>(value);
+	}, (value2: RustString) => {
 		return value = some(value2);
 	}), true)) {
-		const string_: Ref<string> = text2;
-		string_.v = Str.push(string_.v, "!");
+		const string_: Ref<RustString> = text2;
+		string_.v = RustString.push(string_.v, "!");
 	}
-	return [length, Option.unwrapOr(value, "")] satisfies [number, string];
+	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustString];
 }
 export function main(): undefined {
 	loop: for (const item of [
@@ -556,7 +574,7 @@ export function main(): undefined {
 	] satisfies number[][]) {
 		const values: number[] = item2;
 		let v2!: Arguments;
-		const args3: [number[], number[]] = [popAll(Vec.Clone(I32.Clone).clone(values)), values] satisfies [number[], number[]];
+		const args3: [number[], number[]] = [popAll(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(values)), values] satisfies [number[], number[]];
 		const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"pop_all(",
@@ -852,12 +870,12 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [string] = [personSummary({
-		name: Fmt.display("Ada", Str.Display.fmt),
+	const args25: [RustString] = [personSummary({
+		name: RustString.toString("Ada", Str.Display),
 		age: 37,
 		active: true
-	} satisfies Person)] satisfies [string];
-	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	} satisfies Person)] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["person_summary = ", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -1187,8 +1205,8 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args43: [[number, string]] = [refBindings(some(Fmt.display("hi", Str.Display.fmt)))] satisfies [[number, string]];
-	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[number, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	const args43: [[number | bigint, RustString]] = [refBindings(some(RustString.toString("hi", Str.Display)))] satisfies [[number | bigint, RustString]];
+	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[number | bigint, RustString]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["ref_bindings some = ", "\n"], args44, [{
 		arg: 0,
 		fill: " ",
@@ -1202,8 +1220,8 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args45: [[number, string]] = [refBindings(null)] satisfies [[number, string]];
-	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	const args45: [[number | bigint, RustString]] = [refBindings(null)] satisfies [[number | bigint, RustString]];
+	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number | bigint, RustString]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["ref_bindings none = ", "\n"], args46, [{
 		arg: 0,
 		fill: " ",
@@ -1218,3 +1236,15 @@ export function main(): undefined {
 	print(v25);
 	return;
 }
+export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Token, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Person, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };

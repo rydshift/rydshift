@@ -21,6 +21,7 @@ type Shared = Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>;
 export function main(): undefined {
 	Island.call(island, "rydshift:lib:testground_islands:island:600");

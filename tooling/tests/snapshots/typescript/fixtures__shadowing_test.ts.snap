@@ -38,7 +38,9 @@ export function nestedShadow(): number {
 }
 export function closureShadow(): number {
 	const x: number = 5;
-	const getX: () => number = (): number => {
+	const getX: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (): number => {
 		return x;
 	};
 	const x2: number = 100;

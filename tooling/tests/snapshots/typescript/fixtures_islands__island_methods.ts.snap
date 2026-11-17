@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I64, U8, U32, F64, Bool, RustString, Fmt, Dyn, print, Island } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+import { I64, U8, U32, F64, Bool, RustString, Fmt, Dyn, print, Island, deref, Discriminant } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Formatter, FmtError, Location } from "@rydshift/mirror";
 import { Meter } from "./island_methods/inner.ts";
 import { impl1 as impl1_2 } from "./island_methods/inner/deeper.ts";
 import { island } from "./fixtures_islands.island.ts";
@@ -21,7 +21,7 @@ const Counter = {
 	startingAt: function(count: number): Counter {
 		const call = Island.begin();
 		Island.u32.encode(call, count);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:163", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:166", call);
 		const value = Island.of<Counter>({
 			encode: (writer, value2) => {
 				Island.u32.encode(writer, value2.count);
@@ -38,7 +38,15 @@ const Counter = {
 		return value;
 	},
 	width: function(): number {
-		return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:164"));
+		return U32.cast({
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size, "usize");
 	},
 	peek: function(self: Counter): number {
 		const call = Island.begin();
@@ -54,7 +62,7 @@ const Counter = {
 				};
 			}
 		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:165", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:168", call);
 		const value2 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -74,7 +82,7 @@ const Counter = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, times);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:166", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:169", call);
 		const value2 = Island.of<Counter>({
 			encode: (writer2, value3) => {
 				Island.u32.encode(writer2, value3.count);
@@ -116,7 +124,7 @@ const Counter = {
 				};
 			}
 		}).encode(call, other);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:167", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:170", call);
 		const value3 = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -136,7 +144,7 @@ const Counter = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, type);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:168", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:171", call);
 		const value2 = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -178,24 +186,23 @@ const Counter = {
 export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "step"], [self.count, self.step], [U32.Debug, U8.Debug]);
 }
-export const impl0 = { fmt: (arg0: Counter, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Counter): Counter {
 	return {
 		count: U32.Clone.clone(self.count),
 		step: U8.Clone.clone(self.step)
 	} satisfies Counter;
 }
-export const impl1 = { clone: (arg0: Counter) => {
-	return clone(arg0);
-} };
-export function described<Self>(self: Self, dictionary1: {
+export function described<Self>(self: Self, dictionary1: DynBound<Self, {
 	"area"(arg0: Self): number;
 	"name"(arg0: Self): RustString;
 	"sides"(): number;
 	"described"(arg0: Self): RustString;
-}, drop0?: (value: Self) => void): RustString {
+}, {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): RustString;
+	"sides"(): number;
+	"described"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
 	const args: [RustString, number] = [dictionary1.name(self), dictionary1.area(self)] satisfies [RustString, number];
@@ -234,18 +241,12 @@ type Square = {
 export function fmt2(self: Square, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Square", [self[0]], [F64.Debug]);
 }
-export const impl3 = { fmt: (arg0: Square, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 type Circle = {
 	radius: number;
 };
 export function fmt3(self: Circle, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Circle", ["radius"], [self.radius], [F64.Debug]);
 }
-export const impl4 = { fmt: (arg0: Circle, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function area(self: Square): number {
 	const call = Island.begin();
 	Island.of<Square>({
@@ -256,7 +257,7 @@ export function area(self: Square): number {
 			return { 0: Island.f64.decode(reader) };
 		}
 	}).encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:182", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:185", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -265,22 +266,8 @@ export function name(self: Square): RustString {
 	return RustString.from("square");
 }
 export function sides(): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:184"));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:187"));
 }
-export const impl5 = {
-	area: (arg0: Square) => {
-		return area(arg0);
-	},
-	name: (arg0: Square) => {
-		return name(arg0);
-	},
-	sides: () => {
-		return sides();
-	},
-	described: (arg0: Square) => {
-		return described<Square>(arg0, impl5);
-	}
-};
 export function area2(self: Circle): number {
 	return F64.Mul.mul(F64.Mul.mul(self.radius, self.radius), 3);
 }
@@ -294,7 +281,7 @@ export function name2(self: Circle): RustString {
 			return { radius: Island.f64.decode(reader) };
 		}
 	}).encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:187", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:190", call);
 	const value2 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -302,20 +289,6 @@ export function name2(self: Circle): RustString {
 export function sides2(): number {
 	return 0;
 }
-export const impl6 = {
-	area: (arg0: Circle) => {
-		return area2(arg0);
-	},
-	name: (arg0: Circle) => {
-		return name2(arg0);
-	},
-	sides: () => {
-		return sides2();
-	},
-	described: (arg0: Circle) => {
-		return described<Circle>(arg0, impl6);
-	}
-};
 function measured<Measured>(shape: Measured, dictionary1: {
 	"area"(arg0: Measured): number;
 	"name"(arg0: Measured): RustString;
@@ -615,9 +588,19 @@ export function main(): undefined {
 			"described"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 2 } satisfies Square,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_methods::Square",
+			identity: "5f2a108025238fb8457a8fd690a68059",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Shape: vt
@@ -637,9 +620,19 @@ export function main(): undefined {
 			"described"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = [s, {
 		data: { radius: 1 } satisfies Circle,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_methods::Circle",
+			identity: "4d4c7383403a564a9a881087536af2ba",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Shape: vt2
@@ -657,7 +650,8 @@ export function main(): undefined {
 			"described"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[];
 	loop: for (const item of shapes.slice()) {
 		const shape: Dyn<{
@@ -673,7 +667,8 @@ export function main(): undefined {
 				"described"(arg0: unknown): RustString;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = item;
 		let v11!: Arguments;
 		const dyn: Dyn<{
@@ -689,8 +684,9 @@ export function main(): undefined {
 				"described"(arg0: unknown): RustString;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
-		}> = shape;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}> = deref(shape);
 		const s2: RustString = dyn.vtable.name(dyn.data);
 		const dyn2: Dyn<{
 			"area"(arg0: unknown): number;
@@ -705,8 +701,9 @@ export function main(): undefined {
 				"described"(arg0: unknown): RustString;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
-		}> = shape;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}> = deref(shape);
 		const args21: [RustString, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [RustString, number];
 		const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt), Fmt.arg(args21[1], F64.Display.fmt)] satisfies Argument[];
 		v11 = Fmt.compose([
@@ -742,3 +739,43 @@ export function panicCaseOverflowInAMethod(): undefined {
 	Counter.advanced(Counter.startingAt(4294967295), 1);
 	return;
 }
+export const impl0 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Counter, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { fmt: (arg0: Square, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Circle, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl5 = {
+	area: (arg0: Square) => {
+		return area(arg0);
+	},
+	name: (arg0: Square) => {
+		return name(arg0);
+	},
+	sides: () => {
+		return sides();
+	},
+	described: (arg0: Square) => {
+		return described<Square>(arg0, impl5);
+	}
+};
+export const impl6 = {
+	area: (arg0: Circle) => {
+		return area2(arg0);
+	},
+	name: (arg0: Circle) => {
+		return name2(arg0);
+	},
+	sides: () => {
+		return sides2();
+	},
+	described: (arg0: Circle) => {
+		return described<Circle>(arg0, impl6);
+	}
+};

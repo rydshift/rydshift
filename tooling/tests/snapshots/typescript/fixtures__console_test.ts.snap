@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, F64, Bool, Str, Fmt, print, eprint, Vec, Cmp, some, ok, Option, Result, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, Cmp, some, ok, Option, Result, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/console_test.rs", 23, 28);
 const panicSite1 = Location.at("fixtures/src/console_test.rs", 24, 28);
@@ -255,26 +255,26 @@ export function testComplexFormatting(): undefined {
 	return;
 }
 export type User = {
-	name: string;
+	name: RustString;
 	age: number;
-	email: string;
+	email: RustString;
 };
 export function testPrintlnWithStructs(): undefined {
 	const user: User = {
-		name: Fmt.display("Charlie", Str.Display.fmt),
+		name: RustString.toString("Charlie", Str.Display),
 		age: 25,
-		email: Fmt.display("charlie@example.com", Str.Display.fmt)
+		email: RustString.toString("charlie@example.com", Str.Display)
 	} satisfies User;
 	let v!: Arguments;
-	const args: [string, number, string] = [
+	const args: [RustString, number, RustString] = [
 		user.name,
 		user.age,
 		user.email
-	] satisfies [string, number, string];
+	] satisfies [RustString, number, RustString];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
-		Fmt.arg(args[2], Str.Display.fmt)
+		Fmt.arg(args[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
 		"User: ",
@@ -376,14 +376,18 @@ export function testPrintlnWithArraysAndVectors(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop: for (const item of Iter.enumerate(Vec.iter(names))) {
-		const item2: [number, string] = item;
-		let i!: number;
+	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(names)), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	})) {
+		const item2: [number | bigint, string] = item;
+		let i!: number | bigint;
 		let name!: string;
 		const patternValue = item2;
 		true && (i = patternValue[0], true) && (name = patternValue[1], true);
 		let v3!: Arguments;
-		const args5: [number, string] = [i, name] satisfies [number, string];
+		const args5: [number | bigint, string] = [i, name] satisfies [number | bigint, string];
 		const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"  ",
@@ -417,7 +421,7 @@ export function testPrintlnWithArraysAndVectors(): undefined {
 export function testDebugOutput(): undefined {
 	const point: [number, number] = [10, 20] satisfies [number, number];
 	const maybeValue: Option<number> = some(42);
-	const result: Result<string, string> = ok(Fmt.display("success", Str.Display.fmt));
+	const result: Result<RustString, RustString> = ok(RustString.toString("success", Str.Display));
 	let v!: Arguments;
 	const args: [[number, number]] = [point] satisfies [[number, number]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -449,8 +453,8 @@ export function testDebugOutput(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<string, string>] = [result] satisfies [Result<string, string>];
-	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args5: [Result<RustString, RustString>] = [result] satisfies [Result<RustString, RustString>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["Result: ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -468,7 +472,7 @@ export function testDebugOutput(): undefined {
 export function testMixedConsoleMethods(): undefined {
 	print(Fmt.compose(["Starting process...\n"], [], []));
 	print(Fmt.compose(["Loading"], [], []));
-	loop: for (const item of RangeInclusive.new(1, 3, I32)) {
+	loop: for (const item of RangeInclusive.new<number>(1, 3, I32)) {
 		const i: number = item;
 		print(Fmt.compose(["."], [], []));
 		let v!: Arguments;

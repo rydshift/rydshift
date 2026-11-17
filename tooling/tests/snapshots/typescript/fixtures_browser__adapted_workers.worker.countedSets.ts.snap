@@ -1,0 +1,24 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { U32, Island, HashMap, RandomState, Browser } from "@rydshift/mirror";
+import type { Wire, ChainIter, BTreeSetDifference } from "@rydshift/mirror";
+import { countedSets as countedSets2 } from "./adapted_workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(countedSets2, Island.of<[BTreeSetDifference<number>, ChainIter<number>]>({
+	encode: (writer, value) => {
+		(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.btreeDifference(Island.u32, Island.btreeSet(Island.u32, U32.Ord))])) as Wire<BTreeSetDifference<number>>).encode(writer, value[0]);
+		(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.hashSetOperation(Island.u32, Island.copiedHashSet(Island.u32, Island.randomState, U32.Hash, {
+			...U32.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher, HashMap.WIDE))])) as Wire<ChainIter<number>>).encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.btreeDifference(Island.u32, Island.btreeSet(Island.u32, U32.Ord))])) as Wire<BTreeSetDifference<number>>).decode(reader), (Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.hashSetOperation(Island.u32, Island.copiedHashSet(Island.u32, Island.randomState, U32.Hash, {
+			...U32.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher, HashMap.WIDE))])) as Wire<ChainIter<number>>).decode(reader)];
+	}
+}), Island.u32);

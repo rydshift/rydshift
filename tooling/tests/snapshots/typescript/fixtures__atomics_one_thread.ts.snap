@@ -7,9 +7,9 @@ import type { Option, Arguments, Argument, AtomicType, AtomicOrderingType } from
 const panicSite0 = Location.at("fixtures/src/atomics_one_thread.rs", 63, 80);
 const panicSite1 = Location.at("fixtures/src/atomics_one_thread.rs", 67, 70);
 var COUNTERCell: {
-	v: AtomicType<number>;
+	v: AtomicType<number | bigint>;
 } | undefined;
-function COUNTER(): AtomicType<number> {
+function COUNTER(): AtomicType<number | bigint> {
 	if (COUNTERCell === void 0) {
 		COUNTERCell = { v: Atomic.new(10, Usize) };
 	}
@@ -433,7 +433,7 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [number, number] = [Atomic.fetchAdd(COUNTER(), 5, AtomicOrdering.Relaxed), Atomic.load(COUNTER(), AtomicOrdering.SeqCst)] satisfies [number, number];
+	const args27: [number | bigint, number | bigint] = [Atomic.fetchAdd(COUNTER(), 5, AtomicOrdering.Relaxed), Atomic.load(COUNTER(), AtomicOrdering.SeqCst)] satisfies [number | bigint, number | bigint];
 	const args28: Argument[] = [Fmt.arg(args27[0], Usize.Display.fmt), Fmt.arg(args27[1], Usize.Display.fmt)] satisfies Argument[];
 	v14 = Fmt.compose([
 		"",

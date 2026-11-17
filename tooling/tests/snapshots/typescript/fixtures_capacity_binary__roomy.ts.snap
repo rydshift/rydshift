@@ -14,10 +14,10 @@ export function roomy(): RustString {
 	string_.v = RustString.pushStr(string_.v, "ab");
 	return text;
 }
-export function grown(count: number): RustString {
+export function grown(count: number | bigint): RustString {
 	let text: RustString = RustString.new();
-	loop: for (const item of Range.new(0, count)) {
-		const _: number = item;
+	loop: for (const item of Range.new<number | bigint>(0, count)) {
+		const _: number | bigint = item;
 		const string_: Ref<RustString> = ref(() => {
 			return text;
 		}, (value: RustString) => {

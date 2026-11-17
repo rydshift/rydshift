@@ -1,0 +1,191 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Str, Fmt, print, Mem, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_clone_from.rs", 23, 13);
+function dropGlue1(value: Loud): void {
+	drop(value);
+}
+function dropGlue0(value: Holder): void {
+	dropGlue1(value[0]);
+}
+type Loud = {
+	name: string;
+	panics: boolean;
+};
+export function clone(self: Loud): Loud {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["clone ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return {
+		name: self.name,
+		panics: false
+	} satisfies Loud;
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panics) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+type Holder = {
+	0: Loud;
+};
+export function clone2(self: Holder): Holder {
+	return { 0: clone(self[0]) } satisfies Holder;
+}
+export function main(): undefined {
+	const source: Holder = { 0: {
+		name: "source",
+		panics: false
+	} satisfies Loud } satisfies Holder;
+	{
+		let unwound2 = false;
+		try {
+			let target: Holder = { 0: {
+				name: "old",
+				panics: false
+			} satisfies Loud } satisfies Holder;
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["clone_from\n"], [], []));
+					const cloneTarget = target;
+					const cloneSource = source;
+					const cloneRecord = impl2;
+					dropGlue0(Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource)));
+					let v!: Arguments;
+					const args: [string] = [target[0].name] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["clone_from done ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(target);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(target);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(source);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(source);
+			}
+		}
+	}
+}
+export function panicCaseCloneFromKeepsCloneInstalledAsOldUnwinds(): undefined {
+	const source: Holder = { 0: {
+		name: "source unwind",
+		panics: false
+	} satisfies Loud } satisfies Holder;
+	{
+		let unwound2 = false;
+		try {
+			let target: Holder = { 0: {
+				name: "old panic",
+				panics: true
+			} satisfies Loud } satisfies Holder;
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["clone_from panic\n"], [], []));
+					const cloneTarget = target;
+					const cloneSource = source;
+					const cloneRecord = impl2;
+					dropGlue0(Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource)));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(target);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(target);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(source);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(source);
+			}
+		}
+	}
+}
+export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (arg0: Holder, _at?: Location) => {
+	return clone2(arg0);
+} };

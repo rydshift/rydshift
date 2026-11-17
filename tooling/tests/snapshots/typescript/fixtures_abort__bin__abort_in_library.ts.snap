@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./abort_in_library.std-locations.ts";
-import { U8, U32, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
 const panicSite0 = Location.at("src/bin/abort_in_library.rs", 20, 13);
@@ -87,12 +87,12 @@ function main(): undefined {
 				1,
 				2,
 				3
-			] satisfies number[]), (index: number): number => {
+			] satisfies (number | bigint)[]), (index: number | bigint): number => {
 				const _held2: Guard = { 0: "a guard of the closure" } satisfies Guard;
 				{
 					let unwound2 = false;
 					try {
-						return Vec.index(values, index, panicSite1);
+						return Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite1);
 					} catch (thrown2) {
 						unwound2 = true;
 						unwinding(thrown2, () => {

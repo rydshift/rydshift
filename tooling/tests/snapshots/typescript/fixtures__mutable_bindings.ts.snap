@@ -2,18 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, RustString, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/mutable_bindings.rs", 16, 41);
 const panicSite1 = Location.at("fixtures/src/mutable_bindings.rs", 18, 17);
 const panicSite2 = Location.at("fixtures/src/mutable_bindings.rs", 19, 17);
 const panicSite3 = Location.at("fixtures/src/mutable_bindings.rs", 34, 9);
-const panicSite4 = Location.at("fixtures/src/mutable_bindings.rs", 41, 9);
-const panicSite5 = Location.at("fixtures/src/mutable_bindings.rs", 50, 46);
-const panicSite6 = Location.at("fixtures/src/mutable_bindings.rs", 51, 32);
-const panicSite7 = Location.at("fixtures/src/mutable_bindings.rs", 71, 5);
-const panicSite8 = Location.at("fixtures/src/mutable_bindings.rs", 88, 9);
-const panicSite9 = Location.at("fixtures/src/mutable_bindings.rs", 89, 9);
+const panicSite4 = Location.at("fixtures/src/mutable_bindings.rs", 49, 5);
+const panicSite5 = Location.at("fixtures/src/mutable_bindings.rs", 57, 5);
+const panicSite6 = Location.at("fixtures/src/mutable_bindings.rs", 62, 9);
+const panicSite7 = Location.at("fixtures/src/mutable_bindings.rs", 71, 46);
+const panicSite8 = Location.at("fixtures/src/mutable_bindings.rs", 72, 32);
+const panicSite9 = Location.at("fixtures/src/mutable_bindings.rs", 92, 5);
+const panicSite10 = Location.at("fixtures/src/mutable_bindings.rs", 109, 9);
+const panicSite11 = Location.at("fixtures/src/mutable_bindings.rs", 110, 9);
 type Shape = {
 	readonly tag: "Circle";
 	radius: number;
@@ -65,9 +67,6 @@ export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type Point = {
 	x: number;
 	y: number;
@@ -75,9 +74,6 @@ type Point = {
 export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl2 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 function bump(slot: Ref<Option<number>>): undefined {
 	let value!: Ref<number>;
 	if (true && slot.v !== null && (value = ref(() => {
@@ -90,39 +86,109 @@ function bump(slot: Ref<Option<number>>): undefined {
 	}
 }
 export function main(): undefined {
-	let count: Option<number> = some(1);
-	let value!: Ref<number>;
-	let patternValue: Ref<Option<number>> = ref(() => {
-		return count;
-	}, (value2: Option<number>) => {
-		count = value2;
-	});
-	if (true && patternValue.v !== null && (value = ref(() => {
-		return unwrapSome<number>(patternValue.v);
+	let direct: number = 4;
+	let directBorrow!: Ref<number>;
+	directBorrow = ref(() => {
+		return direct;
+	}, (value: number) => {
+		return direct = value;
+	}), true;
+	directBorrow.v = I32.add(directBorrow.v, 3, panicSite4);
+	let v!: Arguments;
+	const args: [number] = [direct] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let whole!: Ref<RustString>;
+	let patternValue: RustString = RustString.from("whole");
+	whole = ref(() => {
+		return patternValue;
+	}, (value2: RustString) => {
+		return patternValue = value2;
+	}), true;
+	const string_: Ref<RustString> = whole;
+	string_.v = RustString.push(string_.v, "!");
+	let v2!: Arguments;
+	const args3: [Ref<RustString>] = [whole] satisfies [Ref<RustString>];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let number_: number = 1;
+	let borrowed!: Ref<number>;
+	borrowed = ref(() => {
+		return number_;
 	}, (value3: number) => {
-		return patternValue.v = some(value3);
+		return number_ = value3;
+	}), true;
+	borrowed.v = I32.add(borrowed.v, 2, panicSite5);
+	let v3!: Arguments;
+	const args5: [number] = [number_] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let count: Option<number> = some(1);
+	let value4!: Ref<number>;
+	let patternValue2: Ref<Option<number>> = ref(() => {
+		return count;
+	}, (value5: Option<number>) => {
+		count = value5;
+	});
+	if (true && patternValue2.v !== null && (value4 = ref(() => {
+		return unwrapSome<number>(patternValue2.v);
+	}, (value6: number) => {
+		return patternValue2.v = some(value6);
 	}), true)) {
-		value.v = I32.add(value.v, 1, panicSite4);
+		value4.v = I32.add(value4.v, 1, panicSite6);
 	}
 	bump(ref(() => {
 		return count;
-	}, (value4: Option<number>) => {
-		count = value4;
+	}, (value7: Option<number>) => {
+		count = value7;
 	}));
 	let missing: Option<number> = null;
 	bump(ref(() => {
 		return missing;
-	}, (value5: Option<number>) => {
-		missing = value5;
+	}, (value8: Option<number>) => {
+		missing = value8;
 	}));
-	let v!: Arguments;
-	const args: [Option<number>, Option<number>] = [count, missing] satisfies [Option<number>, Option<number>];
-	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v = Fmt.compose([
+	let v4!: Arguments;
+	const args7: [Option<number>, Option<number>] = [count, missing] satisfies [Option<number>, Option<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args2, [{
+	], args8, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -143,28 +209,28 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v);
+	print(v4);
 	let owned: Option<number> = some(10);
 	let matched: boolean = false;
-	let value6!: Ref<number>;
-	if (!matched && true && owned !== null && (value6 = ref(() => {
+	let value9!: Ref<number>;
+	if (!matched && true && owned !== null && (value9 = ref(() => {
 		return unwrapSome<number>(owned);
-	}, (value7: number) => {
-		return owned = some(value7);
+	}, (value10: number) => {
+		return owned = some(value10);
 	}), true)) {
-		if (Cmp.gt(I32.PartialOrd, value6.v, 5)) {
+		if (Cmp.gt(I32.PartialOrd, value9.v, 5)) {
 			matched = true;
-			value6.v = I32.sub(value6.v, 5, panicSite5);
+			value9.v = I32.sub(value9.v, 5, panicSite7);
 		}
 	}
-	let value8!: Ref<number>;
-	if (!matched && true && owned !== null && (value8 = ref(() => {
+	let value11!: Ref<number>;
+	if (!matched && true && owned !== null && (value11 = ref(() => {
 		return unwrapSome<number>(owned);
-	}, (value9: number) => {
-		return owned = some(value9);
+	}, (value12: number) => {
+		return owned = some(value12);
 	}), true)) {
 		matched = true;
-		value8.v = I32.add(value8.v, 5, panicSite6);
+		value11.v = I32.add(value11.v, 5, panicSite8);
 	}
 	if (!matched && true && owned === null) {
 		matched = true;
@@ -172,10 +238,10 @@ export function main(): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let v2!: Arguments;
-	const args3: [Option<number>] = [owned] satisfies [Option<number>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
+	let v5!: Arguments;
+	const args9: [Option<number>] = [owned] satisfies [Option<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -186,7 +252,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v2);
+	print(v5);
 	let shapes: Shape[] = Vec.made([
 		({
 			tag: "Circle",
@@ -210,7 +276,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::mutable_bindings::Shape",
-		identity: "a336284228507843bec7ef47a328dba5",
+		identity: "0b344cc9fe5d3dffb986212f17d75f98",
 		discriminant: Discriminant.reader([
 			{
 				name: "Circle",
@@ -230,10 +296,10 @@ export function main(): undefined {
 		const shape: Shape = item;
 		Shape.grow(shape, 10);
 	}
-	let v3!: Arguments;
-	const args5: [Shape[]] = [shapes] satisfies [Shape[]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
-	v3 = Fmt.compose(["", "\n"], args6, [{
+	let v6!: Arguments;
+	const args11: [Shape[]] = [shapes] satisfies [Shape[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -244,30 +310,30 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v3);
+	print(v6);
 	let pair: [number, number] = [3, 4] satisfies [number, number];
 	let first!: Ref<number>;
 	let second!: Ref<number>;
-	let patternValue2: Ref<[number, number]> = ref(() => {
+	let patternValue3: Ref<[number, number]> = ref(() => {
 		return pair;
-	}, (value10: [number, number]) => {
-		pair = value10;
+	}, (value13: [number, number]) => {
+		pair = value13;
 	});
 	true && (first = ref(() => {
-		return patternValue2.v[0];
-	}, (value11: number) => {
-		return patternValue2.v[0] = value11;
+		return patternValue3.v[0];
+	}, (value14: number) => {
+		return patternValue3.v[0] = value14;
 	}), true) && (second = ref(() => {
-		return patternValue2.v[1];
-	}, (value12: number) => {
-		return patternValue2.v[1] = value12;
+		return patternValue3.v[1];
+	}, (value15: number) => {
+		return patternValue3.v[1] = value15;
 	}), true);
-	first.v = I32.add(first.v, second.v, panicSite7);
+	first.v = I32.add(first.v, second.v, panicSite9);
 	second.v = 0;
-	let v4!: Arguments;
-	const args7: [[number, number]] = [pair] satisfies [[number, number]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
-	v4 = Fmt.compose(["", "\n"], args8, [{
+	let v7!: Arguments;
+	const args13: [[number, number]] = [pair] satisfies [[number, number]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -278,23 +344,23 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v4);
+	print(v7);
 	let point: Point = {
 		x: 1,
 		y: 2
 	} satisfies Point;
 	let x!: Ref<number>;
-	let patternValue3: Point = point;
-	true && (x = fieldRef(patternValue3, "x"), true);
+	let patternValue4: Point = point;
+	true && (x = fieldRef(patternValue4, "x"), true);
 	x.v = -7;
-	let v5!: Arguments;
-	const args9: [Point, number] = [point, point.y] satisfies [Point, number];
-	const args10: Argument[] = [Fmt.arg(args9[0], impl2.fmt), Fmt.arg(args9[1], I32.Display.fmt)] satisfies Argument[];
-	v5 = Fmt.compose([
+	let v8!: Arguments;
+	const args15: [Point, number] = [point, point.y] satisfies [Point, number];
+	const args16: Argument[] = [Fmt.arg(args15[0], impl2.fmt), Fmt.arg(args15[1], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args10, [{
+	], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -315,7 +381,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v5);
+	print(v8);
 	let list: Option<number[]> = some(Vec.made([1] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -326,18 +392,18 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let values!: number[];
-	let patternValue4: Ref<Option<number[]>> = ref(() => {
+	let patternValue5: Ref<Option<number[]>> = ref(() => {
 		return list;
-	}, (value13: Option<number[]>) => {
-		list = value13;
+	}, (value16: Option<number[]>) => {
+		list = value16;
 	});
-	if (true && patternValue4.v !== null && (values = patternValue4.v, true)) {
+	if (true && patternValue5.v !== null && (values = patternValue5.v, true)) {
 		Vec.push(values, 2);
 	}
-	let v6!: Arguments;
-	const args11: [Option<number[]>] = [list] satisfies [Option<number[]>];
-	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
-	v6 = Fmt.compose(["", "\n"], args12, [{
+	let v9!: Arguments;
+	const args17: [Option<number[]>] = [list] satisfies [Option<number[]>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -348,31 +414,31 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v6);
+	print(v9);
 	let nested: Option<[number, Option<number>]> = some([1, some(2)] satisfies [number, Option<number>]);
 	let outer!: Ref<number>;
 	let inner!: Ref<number>;
-	let patternValue5: Ref<Option<[number, Option<number>]>> = ref(() => {
+	let patternValue6: Ref<Option<[number, Option<number>]>> = ref(() => {
 		return nested;
-	}, (value14: Option<[number, Option<number>]>) => {
-		nested = value14;
+	}, (value17: Option<[number, Option<number>]>) => {
+		nested = value17;
 	});
-	if (true && patternValue5.v !== null && true && (outer = ref(() => {
-		return unwrapSome<[number, Option<number>]>(patternValue5.v)[0];
-	}, (value15: number) => {
-		return unwrapSome<[number, Option<number>]>(patternValue5.v)[0] = value15;
-	}), true) && true && patternValue5.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, Option<number>]>(patternValue5.v)[1]);
-	}, (value16: number) => {
-		return unwrapSome<[number, Option<number>]>(patternValue5.v)[1] = some(value16);
+	if (true && patternValue6.v !== null && true && (outer = ref(() => {
+		return unwrapSome<[number, Option<number>]>(patternValue6.v)[0];
+	}, (value18: number) => {
+		return unwrapSome<[number, Option<number>]>(patternValue6.v)[0] = value18;
+	}), true) && true && patternValue6.v[1] !== null && (inner = ref(() => {
+		return unwrapSome<number>(unwrapSome<[number, Option<number>]>(patternValue6.v)[1]);
+	}, (value19: number) => {
+		return unwrapSome<[number, Option<number>]>(patternValue6.v)[1] = some(value19);
 	}), true)) {
-		outer.v = I32.mul(outer.v, 10, panicSite8);
-		inner.v = I32.mul(inner.v, 20, panicSite9);
+		outer.v = I32.mul(outer.v, 10, panicSite10);
+		inner.v = I32.mul(inner.v, 20, panicSite11);
 	}
-	let v7!: Arguments;
-	const args13: [Option<[number, Option<number>]>] = [nested] satisfies [Option<[number, Option<number>]>];
-	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
-	v7 = Fmt.compose(["", "\n"], args14, [{
+	let v10!: Arguments;
+	const args19: [Option<[number, Option<number>]>] = [nested] satisfies [Option<[number, Option<number>]>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -383,6 +449,12 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v7);
+	print(v10);
 	return;
 }
+export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };

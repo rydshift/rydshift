@@ -1,0 +1,973 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Bool, Str, Fmt, print, some, ok, err, panicArguments, unwinding, Option, Result, ref, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_options.rs", 24, 13);
+const panicSite1 = Location.at("fixtures/src/std_drop_options.rs", 40, 9);
+const panicSite2 = Location.at("fixtures/src/std_drop_options.rs", 114, 20);
+const panicSite3 = Location.at("fixtures/src/std_drop_options.rs", 119, 20);
+const panicSite4 = Location.at("fixtures/src/std_drop_options.rs", 124, 23);
+const panicSite5 = Location.at("fixtures/src/std_drop_options.rs", 129, 23);
+function dropGlue0<
+	Value,
+	Parameter1
+>(value: Result<Value, Parameter1>, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): void {
+	if (value.ok) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} else if (drop1 !== void 0) {
+		drop1(value.error);
+	}
+}
+function dropGlue1(value: Noisy): void {
+	drop(value);
+}
+function dropGlue2(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue3(value: Result<Noisy, Noisy>): void {
+	if (value.ok) {
+		dropGlue1(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue4(value: Result<PanickingDefault, Noisy>): void {
+	if (value.ok) {} else {
+		dropGlue1(value.error);
+	}
+}
+type Noisy = {
+	name: string;
+	panic: boolean;
+};
+const Noisy = {
+	quiet: function(name: string): Noisy {
+		return {
+			name,
+			panic: false
+		} satisfies Noisy;
+	},
+	panicking: function(name: string): Noisy {
+		return {
+			name,
+			panic: true
+		} satisfies Noisy;
+	}
+};
+export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "panic"], [self.name, self.panic], [Str.Debug, Bool.Debug]);
+}
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panic) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+export function default_(): Noisy {
+	print(Fmt.compose(["make default\n"], [], []));
+	return Noisy.quiet("default value");
+}
+type PanickingDefault = {};
+export function default_2(): PanickingDefault {
+	panicArguments(Fmt.compose(["making the default panics"], [], []), panicSite1);
+}
+function unwrapDefault<
+	Value,
+	Parameter1
+>(result: Result<Value, Parameter1>, dictionary2: {
+	readonly default: () => Value;
+}, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): Value {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const operand: Result<Value, Parameter1> = result;
+			let v!: Value;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrapOr(operand, dictionary2.default());
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							if (drop1 !== void 0) {
+								drop1(operand.error);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							if (drop1 !== void 0) {
+								drop1(operand.error);
+							}
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(result, drop0, drop1);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(result, drop0, drop1);
+				}
+			}
+		}
+	}
+}
+function failed(error: Noisy): Result<Noisy, Noisy> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return err(error);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(error);
+				}
+			}
+		}
+	}
+}
+function succeeded(value: Noisy): Result<Noisy, Noisy> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return ok(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(value);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let replaced: Option<Noisy> = some(Noisy.quiet("insert old"));
+	let live = true;
+	{
+		let unwound10 = false;
+		try {
+			const inserted: Noisy = Option.insert(ref(() => {
+				return replaced;
+			}, (value: Option<Noisy>) => {
+				replaced = value;
+			}), Noisy.quiet("insert replacement"), false, dropGlue1);
+			let v!: Arguments;
+			const args: [string] = [inserted.name] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["inserted ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			dropGlue2(replaced);
+			let occupied: Option<Noisy> = some(Noisy.quiet("held"));
+			let live2 = true;
+			{
+				let unwound9 = false;
+				try {
+					const existing: Noisy = Option.getOrInsert(ref(() => {
+						return occupied;
+					}, (value2: Option<Noisy>) => {
+						occupied = value2;
+					}), Noisy.quiet("unused"), false, dropGlue1);
+					let v2!: Arguments;
+					const args3: [string] = [existing.name] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["kept ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live2 = false;
+					dropGlue2(occupied);
+					let vacant: Option<Noisy> = null;
+					let live3 = true;
+					{
+						let unwound8 = false;
+						try {
+							const inserted2: Noisy = Option.getOrInsert(ref(() => {
+								return vacant;
+							}, (value3: Option<Noisy>) => {
+								vacant = value3;
+							}), Noisy.quiet("inserted"), false, dropGlue1);
+							let v3!: Arguments;
+							const args5: [string] = [inserted2.name] satisfies [string];
+							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["made ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live3 = false;
+							dropGlue2(vacant);
+							const failed2: Result<Noisy, Noisy> = err(Noisy.quiet("result error"));
+							let live4 = true;
+							{
+								let unwound7 = false;
+								try {
+									live4 = false;
+									const iterator: ArrayIter<Noisy> = Result.intoIter<Noisy, Noisy>(failed2, dropGlue1, dropGlue1);
+									let live5 = true;
+									{
+										let unwound6 = false;
+										try {
+											print(Fmt.compose(["result iterator made\n"], [], []));
+											live5 = false;
+											Iter.drop(iterator);
+											const succeeded2: Result<Noisy, Noisy> = ok(Noisy.quiet("result value"));
+											let live6 = true;
+											{
+												let unwound5 = false;
+												try {
+													live6 = false;
+													const iterator2: ArrayIter<Noisy> = Result.intoIter<Noisy, Noisy>(succeeded2, dropGlue1, dropGlue1);
+													let live7 = true;
+													{
+														let unwound4 = false;
+														try {
+															print(Fmt.compose(["result value iterator made\n"], [], []));
+															live7 = false;
+															Iter.drop(iterator2);
+															const iterator3: ArrayIter<Noisy> = Option.intoIter<Noisy>(some(Noisy.quiet("option iterator value")), dropGlue1);
+															let live8 = true;
+															{
+																let unwound3 = false;
+																try {
+																	print(Fmt.compose(["option iterator made\n"], [], []));
+																	live8 = false;
+																	Iter.drop(iterator3);
+																	const failed3: Result<Noisy, Noisy> = err(Noisy.quiet("unwrap default error"));
+																	let live9 = true;
+																	{
+																		let unwound2 = false;
+																		try {
+																			live9 = false;
+																			const value4: Noisy = unwrapDefault<Noisy, Noisy>(failed3, impl3, dropGlue1, dropGlue1);
+																			let live10 = true;
+																			{
+																				let unwound = false;
+																				try {
+																					print(Fmt.compose(["default returned\n"], [], []));
+																					live10 = false;
+																					dropGlue1(value4);
+																					return;
+																				} catch (thrown) {
+																					unwound = true;
+																					unwinding(thrown, () => {
+																						if (live10) {
+																							dropGlue1(value4);
+																						}
+																					});
+																					throw thrown;
+																				} finally {
+																					if (!unwound) {
+																						if (live10) {
+																							dropGlue1(value4);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown2) {
+																			unwound2 = true;
+																			unwinding(thrown2, () => {
+																				if (live9) {
+																					dropGlue3(failed3);
+																				}
+																			});
+																			throw thrown2;
+																		} finally {
+																			if (!unwound2) {
+																				if (live9) {
+																					dropGlue3(failed3);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown3) {
+																	unwound3 = true;
+																	unwinding(thrown3, () => {
+																		if (live8) {
+																			Iter.drop(iterator3);
+																		}
+																	});
+																	throw thrown3;
+																} finally {
+																	if (!unwound3) {
+																		if (live8) {
+																			Iter.drop(iterator3);
+																		}
+																	}
+																}
+															}
+														} catch (thrown4) {
+															unwound4 = true;
+															unwinding(thrown4, () => {
+																if (live7) {
+																	Iter.drop(iterator2);
+																}
+															});
+															throw thrown4;
+														} finally {
+															if (!unwound4) {
+																if (live7) {
+																	Iter.drop(iterator2);
+																}
+															}
+														}
+													}
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live6) {
+															dropGlue3(succeeded2);
+														}
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														if (live6) {
+															dropGlue3(succeeded2);
+														}
+													}
+												}
+											}
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												if (live5) {
+													Iter.drop(iterator);
+												}
+											});
+											throw thrown6;
+										} finally {
+											if (!unwound6) {
+												if (live5) {
+													Iter.drop(iterator);
+												}
+											}
+										}
+									}
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live4) {
+											dropGlue3(failed2);
+										}
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										if (live4) {
+											dropGlue3(failed2);
+										}
+									}
+								}
+							}
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								if (live3) {
+									dropGlue2(vacant);
+								}
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								if (live3) {
+									dropGlue2(vacant);
+								}
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live2) {
+							dropGlue2(occupied);
+						}
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						if (live2) {
+							dropGlue2(occupied);
+						}
+					}
+				}
+			}
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				if (live) {
+					dropGlue2(replaced);
+				}
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound10) {
+				if (live) {
+					dropGlue2(replaced);
+				}
+			}
+		}
+	}
+}
+export function panicCaseInsertOldDropPanics(): undefined {
+	let occupied: Option<Noisy> = some(Noisy.panicking("insert old panics"));
+	{
+		let unwound = false;
+		try {
+			Option.insert(ref(() => {
+				return occupied;
+			}, (value: Option<Noisy>) => {
+				occupied = value;
+			}), Noisy.quiet("insert replacement while unwinding"), false, dropGlue1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(occupied);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(occupied);
+			}
+		}
+	}
+}
+export function panicCaseGetOrInsertDropPanics(): undefined {
+	let occupied: Option<Noisy> = some(Noisy.quiet("held while unwinding"));
+	{
+		let unwound = false;
+		try {
+			Option.getOrInsert(ref(() => {
+				return occupied;
+			}, (value: Option<Noisy>) => {
+				occupied = value;
+			}), Noisy.panicking("unused panics"), false, dropGlue1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(occupied);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(occupied);
+			}
+		}
+	}
+}
+export function panicCaseResultIntoIterErrorDropPanics(): undefined {
+	const failed2: Result<Noisy, Noisy> = err(Noisy.panicking("result error panics"));
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const _iterator: ArrayIter<Noisy> = Result.intoIter<Noisy, Noisy>(failed2, dropGlue1, dropGlue1);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Iter.drop(_iterator);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Iter.drop(_iterator);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseOptionIntoIterPayloadDropPanics(): undefined {
+	const iterator: ArrayIter<Noisy> = Option.intoIter<Noisy>(some(Noisy.panicking("option iterator payload panics")), dropGlue1);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			Iter.drop(iterator);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(iterator);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(iterator);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultUnwrapDropsError(): undefined {
+	const failed2: Result<Noisy, Noisy> = failed(Noisy.quiet("unwrap error while unwinding"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Noisy | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const operand: Result<Noisy, Noisy> = failed2;
+					let v!: Noisy;
+					{
+						let unwound = false;
+						try {
+							v = Result.unwrap(operand, impl0, panicSite2);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (!operand.ok) {
+									dropGlue1(operand.error);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (!operand.ok) {
+									dropGlue1(operand.error);
+								}
+							}
+						}
+					}
+					const t: Noisy = v;
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultExpectDropsError(): undefined {
+	const failed2: Result<Noisy, Noisy> = failed(Noisy.quiet("expect error while unwinding"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Noisy | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const operand: Result<Noisy, Noisy> = failed2;
+					const operand2: string = "expected a value";
+					let v!: Noisy;
+					{
+						let unwound = false;
+						try {
+							v = Result.expect(operand, operand2, impl0, panicSite3);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (!operand.ok) {
+									dropGlue1(operand.error);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (!operand.ok) {
+									dropGlue1(operand.error);
+								}
+							}
+						}
+					}
+					const t: Noisy = v;
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultUnwrapErrDropsValue(): undefined {
+	const succeeded2: Result<Noisy, Noisy> = succeeded(Noisy.quiet("unwrap err value while unwinding"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Noisy | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const operand: Result<Noisy, Noisy> = succeeded2;
+					let v!: Noisy;
+					{
+						let unwound = false;
+						try {
+							v = Result.unwrapErr(operand, impl0, panicSite4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (operand.ok) {
+									dropGlue1(operand.value);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (operand.ok) {
+									dropGlue1(operand.value);
+								}
+							}
+						}
+					}
+					const t: Noisy = v;
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue3(succeeded2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue3(succeeded2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultExpectErrDropsValue(): undefined {
+	const succeeded2: Result<Noisy, Noisy> = succeeded(Noisy.quiet("expect err value while unwinding"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Noisy | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const operand: Result<Noisy, Noisy> = succeeded2;
+					const operand2: string = "expected an error";
+					let v!: Noisy;
+					{
+						let unwound = false;
+						try {
+							v = Result.expectErr(operand, operand2, impl0, panicSite5);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (operand.ok) {
+									dropGlue1(operand.value);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (operand.ok) {
+									dropGlue1(operand.value);
+								}
+							}
+						}
+					}
+					const t: Noisy = v;
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue3(succeeded2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue3(succeeded2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseUnwrapDefaultPanicsMakingValue(): undefined {
+	const failed2: Result<PanickingDefault, Noisy> = err(Noisy.quiet("error while making default"));
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const _value: PanickingDefault = unwrapDefault<PanickingDefault, Noisy>(failed2, impl4, void 0, dropGlue1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue4(failed2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue4(failed2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseUnwrapDefaultErrorDropPanics(): undefined {
+	const failed2: Result<Noisy, Noisy> = err(Noisy.panicking("unwrap default error panics"));
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const _value: Noisy = unwrapDefault<Noisy, Noisy>(failed2, impl3, dropGlue1, dropGlue1);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue1(_value);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue1(_value);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue3(failed2);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { default: () => {
+	return default_();
+} };
+export const impl4 = { default: () => {
+	return default_2();
+} };

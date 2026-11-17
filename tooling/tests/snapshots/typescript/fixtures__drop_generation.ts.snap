@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Bool, Str, Fmt, print, LocalKey, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, RefRecord, Cell, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, RefRecord, Cell, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_generation.rs", 53, 5);
 const panicSite1 = Location.at("fixtures/src/drop_generation.rs", 86, 26);
 const panicSite2 = Location.at("fixtures/src/drop_generation.rs", 193, 26);
@@ -74,9 +74,6 @@ type Noisy = {
 export function clone(self: Noisy): Noisy {
 	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Noisy;
 }
-export const impl0 = { clone: (arg0: Noisy) => {
-	return clone(arg0);
-} };
 function CONSTANT(): Noisy {
 	return { 0: "constant" } satisfies Noisy;
 }
@@ -102,18 +99,18 @@ type Key = {
 	0: string;
 };
 export function eq(self: Key, other: Key): boolean {
-	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Key, arg1: Key) => {
-	return eq(arg0, arg1);
-} };
 export function hash<State>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	Str.Hash.hash(self[0], state);
 	return;
 }
-export const impl4 = { hash: <State>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
-	return hash(arg0, arg1, drop0);
-} };
 export function drop_2(self: Key): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -137,7 +134,7 @@ var LOCALCell: {
 } | undefined;
 function LOCAL(): LocalKey<Cell<Option<Noisy>>> {
 	if (LOCALCell === void 0) {
-		LOCALCell = { v: LocalKey.new((): Cell<Option<Noisy>> => {
+		LOCALCell = { v: LocalKey.newConstant((): Cell<Option<Noisy>> => {
 			let v!: Cell<Option<Noisy>>;
 			v = Cell.new(null);
 			return v;
@@ -210,7 +207,7 @@ function take(value: Noisy, borrowed: Noisy): undefined {
 		}
 	}
 }
-function panickingIndex(): number {
+function panickingIndex(): number | bigint {
 	print(Fmt.compose(["index\n"], [], []));
 	panicArguments(Fmt.compose(["index"], [], []), panicSite0);
 }
@@ -391,7 +388,7 @@ function temporaryForms(flag: boolean): undefined {
 													let v12!: Arguments;
 													const t7: Noisy[] = [make("array")] satisfies Noisy[];
 													tmp7 = t7;
-													const args7: [string] = [Vec.index(t7, 0, panicSite1)[0]] satisfies [string];
+													const args7: [string] = [Vec.index(t7, IntegerCrossing.narrowHybrid(0), panicSite1)[0]] satisfies [string];
 													const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
 													v12 = Fmt.compose(["array ", "\n"], args8, [{
 														arg: 0,
@@ -594,7 +591,7 @@ function matchGuard(flag: boolean): undefined {
 			try {
 				const t: Noisy = make("guard temporary");
 				tmp = t;
-				v = Cmp.gt(Usize.PartialOrd, Str.len(t[0]), 2);
+				v = Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(t[0])), 2);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -705,38 +702,11 @@ export function choose<T>(self: Chooser, value: T, dictionary1: {
 		}
 	}
 }
-export const impl6 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: {
-	"child"(arg0: T): string;
-	readonly parentBound: {
-		"parent"(arg0: T): string;
-	};
-}, drop0?: (value: T) => void): string => {
-	return choose(arg0, arg1, dictionary1, dictionary1.parentBound, drop0);
-} };
 export function parent(self: Noisy): string {
 	return "parent";
 }
-export const impl7 = { parent: (arg0: Noisy) => {
-	return parent(arg0);
-} };
 export function child(self: Noisy): string {
 	return self[0];
-}
-export function impl8(supertrait0: {
-	"parent"(arg0: Noisy): string;
-}): {
-	"child"(arg0: Noisy): string;
-	readonly parentBound: {
-		"parent"(arg0: Noisy): string;
-	};
-} {
-	const record = {
-		child: (arg0: Noisy) => {
-			return child(arg0);
-		},
-		parentBound: supertrait0
-	};
-	return record;
 }
 export function main(): undefined {
 	let tmp!: Noisy | undefined;
@@ -856,11 +826,11 @@ export function main(): undefined {
 		}
 	}
 	print(Fmt.compose(["after statement\n"], [], []));
-	const cell: Cell<Noisy> = Cell.new(make("cell old"));
+	const cell2: Cell<Noisy> = Cell.new(make("cell old"));
 	{
 		let unwound14 = false;
 		try {
-			Cell.set(cell, make("cell new"), dropGlue2);
+			Cell.set(cell2, make("cell new"), dropGlue2);
 			print(Fmt.compose(["after cell set\n"], [], []));
 			let target: Noisy = make("clone target");
 			{
@@ -870,7 +840,10 @@ export function main(): undefined {
 					{
 						let unwound12 = false;
 						try {
-							dropGlue2(Mem.replaceObject(target, impl0.clone(source)));
+							const cloneTarget = target;
+							const cloneSource = source;
+							const cloneRecord = impl0;
+							dropGlue2(Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource)));
 							let v5!: Arguments;
 							const args7: [string] = [target[0]] satisfies [string];
 							const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
@@ -968,7 +941,10 @@ export function main(): undefined {
 											}
 										}
 									}
-									const map: HashMap<Key, Noisy, RandomState> = HashMap.from([held3, s3] satisfies [Key, Noisy][], impl4, impl2, {
+									const map: HashMap<Key, Noisy, RandomState> = HashMap.from([held3, s3] satisfies [Key, Noisy][], impl4, {
+										...impl2,
+										isEq: true
+									}, {
 										size: 32,
 										align: 8,
 										niche: {
@@ -980,7 +956,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "(fixtures::drop_generation::Key, fixtures::drop_generation::Noisy)",
-										identity: "022ae49eb251ee68ded45d7169579225",
+										identity: "e5a420a4bc8ed301443fc6beb4a27d42",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, {
 										key: dropGlue4,
@@ -990,7 +966,7 @@ export function main(): undefined {
 										let unwound10 = false;
 										try {
 											let v6!: Arguments;
-											const args9: [number] = [HashMap.len(map)] satisfies [number];
+											const args9: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(map))] satisfies [number | bigint];
 											const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 											v6 = Fmt.compose(["map length ", "\n"], args10, [{
 												arg: 0,
@@ -1164,12 +1140,12 @@ export function main(): undefined {
 		} catch (thrown14) {
 			unwound14 = true;
 			unwinding(thrown14, () => {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			});
 			throw thrown14;
 		} finally {
 			if (!unwound14) {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			}
 		}
 	}
@@ -1191,7 +1167,7 @@ export function panicCaseLaterTemporary(): undefined {
 						try {
 							const t: Noisy[] = [make("later")] satisfies Noisy[];
 							tmp = t;
-							s = Vec.index(t, panickingIndex(), panicSite2);
+							s = Vec.index(t, IntegerCrossing.narrowHybrid(panickingIndex()), panicSite2);
 							live = false;
 						} catch (thrown) {
 							unwound = true;
@@ -1343,21 +1319,21 @@ export function panicCaseScopeEnd(): undefined {
 	}
 }
 export function panicCaseStandardDrop(): undefined {
-	const cell: Cell<Noisy> = Cell.new(make("standard old"));
+	const cell2: Cell<Noisy> = Cell.new(make("standard old"));
 	{
 		let unwound = false;
 		try {
-			Cell.set(cell, make("standard new"), dropGlue2);
+			Cell.set(cell2, make("standard new"), dropGlue2);
 			panicArguments(Fmt.compose(["after standard drop"], [], []), panicSite5);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			}
 		}
 	}
@@ -1427,3 +1403,49 @@ export function panicCaseImpliedBounds(): undefined {
 	print(v);
 	panicArguments(Fmt.compose(["after bound"], [], []), panicSite7);
 }
+export const impl0 = { clone: (arg0: Noisy, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { hash: <State>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl6 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: DynBound<T, {
+	"child"(arg0: T): string;
+	readonly parentBound: DynBound<T, {
+		"parent"(arg0: T): string;
+	}, {
+		"parent"(arg0: T): string;
+	}>;
+}, {
+	"child"(arg0: T): string;
+	readonly parentBound: DynBound<T, {
+		"parent"(arg0: T): string;
+	}, {
+		"parent"(arg0: T): string;
+	}>;
+}>, drop0?: (value: T) => void): string => {
+	return choose(arg0, arg1, dictionary1, dictionary1.parentBound, drop0);
+} };
+export const impl7 = { parent: (arg0: Noisy) => {
+	return parent(arg0);
+} };
+export function impl8(supertrait0: {
+	"parent"(arg0: Noisy): string;
+}): {
+	"child"(arg0: Noisy): string;
+	readonly parentBound: {
+		"parent"(arg0: Noisy): string;
+	};
+} {
+	const record = {
+		child: (arg0: Noisy) => {
+			return child(arg0);
+		},
+		parentBound: supertrait0
+	};
+	return record;
+}
+Island.registerValue("14629720482148429004:1487", LOCAL());

@@ -2,18 +2,18 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_translation.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/translation/src/bounds.rs", 23, 31);
 const panicSite1 = Location.at("fixtures/translation/src/bounds.rs", 71, 5);
 function scaled(values: number[] | SliceMut<number>, factor: number): number {
 	let total: number = 0;
-	let index: number = 0;
+	let index: number | bigint = 0;
 	loop: while (true) {
-		if (Cmp.lt(Usize.PartialOrd, index, Vec.len(values))) {
-			const index2 = Vec.indexMutUnchecked(values, index);
+		if (Cmp.lt(Usize.PartialOrd, index, IntegerCrossing.wideHybrid(Vec.len(values)))) {
+			const index2 = Vec.indexMutUnchecked(values, IntegerCrossing.narrowHybrid(index));
 			index2.v = U32.wrappingMul(index2.v, factor);
-			total = U32.wrappingAdd(total, Vec.indexUnchecked(values, index));
+			total = U32.wrappingAdd(total, Vec.indexUnchecked(values, IntegerCrossing.narrowHybrid(index)));
 			index = Usize.wrappingAdd(index, 1);
 		} else {
 			break loop;
@@ -21,7 +21,7 @@ function scaled(values: number[] | SliceMut<number>, factor: number): number {
 	}
 	return total;
 }
-function picked(index: number): [number, number, number, number] {
+function picked(index: number | bigint): [number, number, number, number | bigint] {
 	const array: number[] = [
 		3,
 		5,
@@ -49,16 +49,16 @@ function picked(index: number): [number, number, number, number] {
 		identity: "79f19461b401588885a89e43144b08f1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][];
-	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, 1), 2);
+	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2);
 	place.v = U32.wrappingAdd(place.v, 10);
-	Vec.push(Vec.indexUnchecked(nested, index), 6);
-	const slice: number[] = Vec.indexRange(array, RangeFrom.new(1, Usize.MAX), panicSite0);
+	Vec.push(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index)), 6);
+	const slice: number[] | SliceMut<number> = Vec.indexRange(array, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite0);
 	return [
-		Vec.indexUnchecked(array, index),
-		Vec.indexUnchecked(Vec.indexUnchecked(nested, 1), 2),
-		Vec.indexUnchecked(slice, index),
-		Vec.len(Vec.indexUnchecked(nested, index))
-	] satisfies [number, number, number, number];
+		Vec.indexUnchecked(array, IntegerCrossing.narrowHybrid(index)),
+		Vec.indexUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2),
+		Vec.indexUnchecked(slice, IntegerCrossing.narrowHybrid(index)),
+		IntegerCrossing.wideHybrid(Vec.len(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index))))
+	] satisfies [number, number, number, number | bigint];
 }
 function unwrapped(nested: Option<Option<number>>, present: Option<number>, parsed: Result<number, string>, failed: Result<number, string>): [number, number, string, string, number, number] {
 	let asked: number = 0;
@@ -97,8 +97,8 @@ function unwrapped(nested: Option<Option<number>>, present: Option<number>, pars
 		asked
 	] satisfies [number, number, string, string, number, number];
 }
-function checkedAgain(values: number[], index: number): number {
-	return Vec.index(values, index, panicSite1);
+function checkedAgain(values: number[] | SliceMut<number>, index: number | bigint): number {
+	return Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite1);
 }
 export function main(): undefined {
 	let values: number[] = [
@@ -126,7 +126,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [scaled(Vec.indexMutRange(values, Range.new(1, 4)), 3)] satisfies [number];
+	const args3: [number] = [scaled(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 4))), 3)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -156,8 +156,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [[number, number, number, number]] = [picked(1)] satisfies [[number, number, number, number]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number, number, number]>([
+	const args7: [[number, number, number, number | bigint]] = [picked(1)] satisfies [[number, number, number, number | bigint]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number, number, number | bigint]>([
 		U32.Debug,
 		U32.Debug,
 		U32.Debug,

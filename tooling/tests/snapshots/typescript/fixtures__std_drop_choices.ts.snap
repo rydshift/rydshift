@@ -1,0 +1,2172 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Bool, Str, Fmt, Closure, print, Cmp, some, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_choices.rs", 37, 13);
+const panicSite1 = Location.at("fixtures/src/std_drop_choices.rs", 60, 13);
+const panicSite2 = Location.at("fixtures/src/std_drop_choices.rs", 218, 13);
+const panicSite3 = Location.at("fixtures/src/std_drop_choices.rs", 231, 17);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Held): void {
+	drop_2(value);
+}
+type Noisy = {
+	name: string;
+	rank: number;
+	panic: boolean;
+};
+const Noisy = {
+	quiet: function(name: string, rank: number): Noisy {
+		return {
+			name,
+			rank,
+			panic: false
+		} satisfies Noisy;
+	},
+	panicking: function(name: string, rank: number): Noisy {
+		return {
+			name,
+			rank,
+			panic: true
+		} satisfies Noisy;
+	}
+};
+export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Noisy", [
+		"name",
+		"rank",
+		"panic"
+	], [
+		self.name,
+		self.rank,
+		self.panic
+	], [
+		Str.Debug,
+		U8.Debug,
+		Bool.Debug
+	]);
+}
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panic) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+export function eq(self: Noisy, other: Noisy): boolean {
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.rank, other.rank);
+}
+export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Noisy, other: Noisy): OrderingType {
+	let v!: Arguments;
+	const args: [string, string] = [self.name, other.name] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"compare ",
+		" with ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.rank, 99) || {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(other.rank, 99)) {
+		let v2!: Arguments;
+		const args3: [string, string] = [self.name, other.name] satisfies [string, string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"comparing ",
+			" with ",
+			" panics"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite1);
+	}
+	return U8.Ord.cmp(self.rank, other.rank);
+}
+type Held = {
+	0: string;
+};
+export function drop_2(self: Held): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop held ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function plain(): undefined {
+	const held: Noisy = Noisy.quiet("max low", 1);
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Noisy.quiet("max high", 2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const larger: Noisy = Cmp.max(held, s, impl6, impl5, dropGlue0);
+	{
+		let unwound21 = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [larger.name] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["max gave ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const held2: Noisy = Noisy.quiet("max first", 1);
+			let s2!: Noisy;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = Noisy.quiet("max second", 1);
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const equal: Noisy = Cmp.max(held2, s2, impl6, impl5, dropGlue0);
+			{
+				let unwound20 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [string] = [equal.name] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["max of equals gave ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const held3: Noisy = Noisy.quiet("min low", 1);
+					let s3!: Noisy;
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							s3 = Noisy.quiet("min high", 2);
+							live3 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									dropGlue0(held3);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									dropGlue0(held3);
+								}
+							}
+						}
+					}
+					const smaller: Noisy = Cmp.min(held3, s3, impl6, impl5, dropGlue0);
+					{
+						let unwound19 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [string] = [smaller.name] satisfies [string];
+							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["min gave ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							const held4: Noisy = Noisy.quiet("min first", 1);
+							let s4!: Noisy;
+							let live4 = true;
+							{
+								let unwound4 = false;
+								try {
+									s4 = Noisy.quiet("min second", 1);
+									live4 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live4) {
+											dropGlue0(held4);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live4) {
+											dropGlue0(held4);
+										}
+									}
+								}
+							}
+							const equal2: Noisy = Cmp.min(held4, s4, impl6, impl5, dropGlue0);
+							{
+								let unwound18 = false;
+								try {
+									let v4!: Arguments;
+									const args7: [string] = [equal2.name] satisfies [string];
+									const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["min of equals gave ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									const held5: Noisy = Noisy.quiet("method max low", 1);
+									let s5!: Noisy;
+									let live5 = true;
+									{
+										let unwound5 = false;
+										try {
+											s5 = Noisy.quiet("method max high", 2);
+											live5 = false;
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												if (live5) {
+													dropGlue0(held5);
+												}
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												if (live5) {
+													dropGlue0(held5);
+												}
+											}
+										}
+									}
+									const larger2: Noisy = Cmp.max(held5, s5, impl6, impl5, dropGlue0);
+									{
+										let unwound17 = false;
+										try {
+											let v5!: Arguments;
+											const args9: [string] = [larger2.name] satisfies [string];
+											const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["method max gave ", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											const held6: Noisy = Noisy.quiet("method min high", 2);
+											let s6!: Noisy;
+											let live6 = true;
+											{
+												let unwound6 = false;
+												try {
+													s6 = Noisy.quiet("method min low", 1);
+													live6 = false;
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (live6) {
+															dropGlue0(held6);
+														}
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														if (live6) {
+															dropGlue0(held6);
+														}
+													}
+												}
+											}
+											const smaller2: Noisy = Cmp.min(held6, s6, impl6, impl5, dropGlue0);
+											{
+												let unwound16 = false;
+												try {
+													let v6!: Arguments;
+													const args11: [string] = [smaller2.name] satisfies [string];
+													const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["method min gave ", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													const held8: Noisy = Noisy.quiet("clamp inside", 2);
+													let s8!: Noisy;
+													let s9!: Noisy;
+													let live8 = true;
+													{
+														let unwound8 = false;
+														try {
+															const held7: Noisy = Noisy.quiet("clamp low bound", 1);
+															let s7!: Noisy;
+															let live7 = true;
+															{
+																let unwound7 = false;
+																try {
+																	s7 = Noisy.quiet("clamp high bound", 3);
+																	live7 = false;
+																} catch (thrown7) {
+																	unwound7 = true;
+																	unwinding(thrown7, () => {
+																		if (live7) {
+																			dropGlue0(held7);
+																		}
+																	});
+																	throw thrown7;
+																} finally {
+																	if (!unwound7) {
+																		if (live7) {
+																			dropGlue0(held7);
+																		}
+																	}
+																}
+															}
+															s8 = held7;
+															s9 = s7;
+															live8 = false;
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
+																if (live8) {
+																	dropGlue0(held8);
+																}
+															});
+															throw thrown8;
+														} finally {
+															if (!unwound8) {
+																if (live8) {
+																	dropGlue0(held8);
+																}
+															}
+														}
+													}
+													const kept: Noisy = Cmp.clamp(held8, s8, s9, impl6, impl5, dropGlue0);
+													{
+														let unwound15 = false;
+														try {
+															let v7!: Arguments;
+															const args13: [string] = [kept.name] satisfies [string];
+															const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+															v7 = Fmt.compose(["clamp gave ", "\n"], args14, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v7);
+															const held10: Noisy = Noisy.quiet("clamp under", 0);
+															let s11!: Noisy;
+															let s12!: Noisy;
+															let live10 = true;
+															{
+																let unwound10 = false;
+																try {
+																	const held9: Noisy = Noisy.quiet("clamp raising bound", 1);
+																	let s10!: Noisy;
+																	let live9 = true;
+																	{
+																		let unwound9 = false;
+																		try {
+																			s10 = Noisy.quiet("clamp unused high", 3);
+																			live9 = false;
+																		} catch (thrown9) {
+																			unwound9 = true;
+																			unwinding(thrown9, () => {
+																				if (live9) {
+																					dropGlue0(held9);
+																				}
+																			});
+																			throw thrown9;
+																		} finally {
+																			if (!unwound9) {
+																				if (live9) {
+																					dropGlue0(held9);
+																				}
+																			}
+																		}
+																	}
+																	s11 = held9;
+																	s12 = s10;
+																	live10 = false;
+																} catch (thrown10) {
+																	unwound10 = true;
+																	unwinding(thrown10, () => {
+																		if (live10) {
+																			dropGlue0(held10);
+																		}
+																	});
+																	throw thrown10;
+																} finally {
+																	if (!unwound10) {
+																		if (live10) {
+																			dropGlue0(held10);
+																		}
+																	}
+																}
+															}
+															const raised: Noisy = Cmp.clamp(held10, s11, s12, impl6, impl5, dropGlue0);
+															{
+																let unwound14 = false;
+																try {
+																	let v8!: Arguments;
+																	const args15: [string] = [raised.name] satisfies [string];
+																	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+																	v8 = Fmt.compose(["clamp gave ", "\n"], args16, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v8);
+																	const held12: Noisy = Noisy.quiet("clamp over", 5);
+																	let s14!: Noisy;
+																	let s15!: Noisy;
+																	let live12 = true;
+																	{
+																		let unwound12 = false;
+																		try {
+																			const held11: Noisy = Noisy.quiet("clamp unused low", 1);
+																			let s13!: Noisy;
+																			let live11 = true;
+																			{
+																				let unwound11 = false;
+																				try {
+																					s13 = Noisy.quiet("clamp lowering bound", 3);
+																					live11 = false;
+																				} catch (thrown11) {
+																					unwound11 = true;
+																					unwinding(thrown11, () => {
+																						if (live11) {
+																							dropGlue0(held11);
+																						}
+																					});
+																					throw thrown11;
+																				} finally {
+																					if (!unwound11) {
+																						if (live11) {
+																							dropGlue0(held11);
+																						}
+																					}
+																				}
+																			}
+																			s14 = held11;
+																			s15 = s13;
+																			live12 = false;
+																		} catch (thrown12) {
+																			unwound12 = true;
+																			unwinding(thrown12, () => {
+																				if (live12) {
+																					dropGlue0(held12);
+																				}
+																			});
+																			throw thrown12;
+																		} finally {
+																			if (!unwound12) {
+																				if (live12) {
+																					dropGlue0(held12);
+																				}
+																			}
+																		}
+																	}
+																	const lowered: Noisy = Cmp.clamp(held12, s14, s15, impl6, impl5, dropGlue0);
+																	{
+																		let unwound13 = false;
+																		try {
+																			let v9!: Arguments;
+																			const args17: [string] = [lowered.name] satisfies [string];
+																			const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+																			v9 = Fmt.compose(["clamp gave ", "\n"], args18, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v9);
+																			return;
+																		} catch (thrown13) {
+																			unwound13 = true;
+																			unwinding(thrown13, () => {
+																				dropGlue0(lowered);
+																			});
+																			throw thrown13;
+																		} finally {
+																			if (!unwound13) {
+																				dropGlue0(lowered);
+																			}
+																		}
+																	}
+																} catch (thrown14) {
+																	unwound14 = true;
+																	unwinding(thrown14, () => {
+																		dropGlue0(raised);
+																	});
+																	throw thrown14;
+																} finally {
+																	if (!unwound14) {
+																		dropGlue0(raised);
+																	}
+																}
+															}
+														} catch (thrown15) {
+															unwound15 = true;
+															unwinding(thrown15, () => {
+																dropGlue0(kept);
+															});
+															throw thrown15;
+														} finally {
+															if (!unwound15) {
+																dropGlue0(kept);
+															}
+														}
+													}
+												} catch (thrown16) {
+													unwound16 = true;
+													unwinding(thrown16, () => {
+														dropGlue0(smaller2);
+													});
+													throw thrown16;
+												} finally {
+													if (!unwound16) {
+														dropGlue0(smaller2);
+													}
+												}
+											}
+										} catch (thrown17) {
+											unwound17 = true;
+											unwinding(thrown17, () => {
+												dropGlue0(larger2);
+											});
+											throw thrown17;
+										} finally {
+											if (!unwound17) {
+												dropGlue0(larger2);
+											}
+										}
+									}
+								} catch (thrown18) {
+									unwound18 = true;
+									unwinding(thrown18, () => {
+										dropGlue0(equal2);
+									});
+									throw thrown18;
+								} finally {
+									if (!unwound18) {
+										dropGlue0(equal2);
+									}
+								}
+							}
+						} catch (thrown19) {
+							unwound19 = true;
+							unwinding(thrown19, () => {
+								dropGlue0(smaller);
+							});
+							throw thrown19;
+						} finally {
+							if (!unwound19) {
+								dropGlue0(smaller);
+							}
+						}
+					}
+				} catch (thrown20) {
+					unwound20 = true;
+					unwinding(thrown20, () => {
+						dropGlue0(equal);
+					});
+					throw thrown20;
+				} finally {
+					if (!unwound20) {
+						dropGlue0(equal);
+					}
+				}
+			}
+		} catch (thrown21) {
+			unwound21 = true;
+			unwinding(thrown21, () => {
+				dropGlue0(larger);
+			});
+			throw thrown21;
+		} finally {
+			if (!unwound21) {
+				dropGlue0(larger);
+			}
+		}
+	}
+}
+function byClosures(): undefined {
+	const held: Held = { 0: "max_by" } satisfies Held;
+	let live = true;
+	{
+		let unwound23 = false;
+		try {
+			const held4: Noisy = Noisy.quiet("max_by low", 1);
+			let s2!: Noisy;
+			let s3!: {
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held3: Noisy = Noisy.quiet("max_by high", 2);
+					let s!: {
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const held2: Held = held;
+							let owned = true;
+							s = Closure.owning((left: Noisy, right: Noisy): OrderingType => {
+								return U8.Ord.cmp(left.rank, right.rank);
+							}, (): void => {
+								if (owned) {
+									dropGlue1(held2);
+								}
+							});
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							}
+						}
+					}
+					s2 = held3;
+					s3 = s;
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					}
+				}
+			}
+			const closure: {
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"] = s3;
+			let v!: Noisy;
+			{
+				let unwound3 = false;
+				try {
+					v = Cmp.maxBy(held4, s2, closure, dropGlue0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Closure.drop(closure);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const larger: Noisy = v;
+			{
+				let unwound22 = false;
+				try {
+					let v2!: Arguments;
+					const args: [string] = [larger.name] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["max_by gave ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const held5: Held = { 0: "min_by" } satisfies Held;
+					let live4 = true;
+					{
+						let unwound21 = false;
+						try {
+							const held8: Noisy = Noisy.quiet("min_by low", 1);
+							let s5!: Noisy;
+							let s6!: {
+								"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+							}["call"];
+							let live6 = true;
+							{
+								let unwound5 = false;
+								try {
+									const held7: Noisy = Noisy.quiet("min_by high", 2);
+									let s4!: {
+										"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+									}["call"];
+									let live5 = true;
+									{
+										let unwound4 = false;
+										try {
+											live4 = false;
+											const held6: Held = held5;
+											let owned2 = true;
+											s4 = Closure.owning((left2: Noisy, right2: Noisy): OrderingType => {
+												return U8.Ord.cmp(left2.rank, right2.rank);
+											}, (): void => {
+												if (owned2) {
+													dropGlue1(held6);
+												}
+											});
+											live5 = false;
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live5) {
+													dropGlue0(held7);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (live5) {
+													dropGlue0(held7);
+												}
+											}
+										}
+									}
+									s5 = held7;
+									s6 = s4;
+									live6 = false;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live6) {
+											dropGlue0(held8);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live6) {
+											dropGlue0(held8);
+										}
+									}
+								}
+							}
+							const closure2: {
+								"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+							}["call"] = s6;
+							let v3!: Noisy;
+							{
+								let unwound6 = false;
+								try {
+									v3 = Cmp.minBy(held8, s5, closure2, dropGlue0);
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							const smaller: Noisy = v3;
+							{
+								let unwound20 = false;
+								try {
+									let v4!: Arguments;
+									const args3: [string] = [smaller.name] satisfies [string];
+									const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["min_by gave ", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									const held9: Held = { 0: "max_by_key" } satisfies Held;
+									let live7 = true;
+									{
+										let unwound19 = false;
+										try {
+											const held12: Noisy = Noisy.quiet("max_by_key low", 1);
+											let s8!: Noisy;
+											let s9!: {
+												"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+											}["call"];
+											let live9 = true;
+											{
+												let unwound8 = false;
+												try {
+													const held11: Noisy = Noisy.quiet("max_by_key high", 2);
+													let s7!: {
+														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+													}["call"];
+													let live8 = true;
+													{
+														let unwound7 = false;
+														try {
+															live7 = false;
+															const held10: Held = held9;
+															let owned3 = true;
+															s7 = Closure.owning((value: Noisy): number => {
+																return value.rank;
+															}, (): void => {
+																if (owned3) {
+																	dropGlue1(held10);
+																}
+															});
+															live8 = false;
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (live8) {
+																	dropGlue0(held11);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (live8) {
+																	dropGlue0(held11);
+																}
+															}
+														}
+													}
+													s8 = held11;
+													s9 = s7;
+													live9 = false;
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														if (live9) {
+															dropGlue0(held12);
+														}
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														if (live9) {
+															dropGlue0(held12);
+														}
+													}
+												}
+											}
+											const closure3: {
+												"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+											}["call"] = s9;
+											let v5!: Noisy;
+											{
+												let unwound9 = false;
+												try {
+													v5 = Cmp.maxByKey(held12, s8, closure3, U8.PartialOrd, dropGlue0);
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
+														Closure.drop(closure3);
+													});
+													throw thrown9;
+												} finally {
+													if (!unwound9) {
+														Closure.drop(closure3);
+													}
+												}
+											}
+											const larger2: Noisy = v5;
+											{
+												let unwound18 = false;
+												try {
+													let v6!: Arguments;
+													const args5: [string] = [larger2.name] satisfies [string];
+													const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["max_by_key gave ", "\n"], args6, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													const held13: Held = { 0: "min_by_key" } satisfies Held;
+													let live10 = true;
+													{
+														let unwound17 = false;
+														try {
+															const held16: Noisy = Noisy.quiet("min_by_key low", 1);
+															let s11!: Noisy;
+															let s12!: {
+																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+															}["call"];
+															let live12 = true;
+															{
+																let unwound11 = false;
+																try {
+																	const held15: Noisy = Noisy.quiet("min_by_key high", 2);
+																	let s10!: {
+																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+																	}["call"];
+																	let live11 = true;
+																	{
+																		let unwound10 = false;
+																		try {
+																			live10 = false;
+																			const held14: Held = held13;
+																			let owned4 = true;
+																			s10 = Closure.owning((value2: Noisy): number => {
+																				return value2.rank;
+																			}, (): void => {
+																				if (owned4) {
+																					dropGlue1(held14);
+																				}
+																			});
+																			live11 = false;
+																		} catch (thrown10) {
+																			unwound10 = true;
+																			unwinding(thrown10, () => {
+																				if (live11) {
+																					dropGlue0(held15);
+																				}
+																			});
+																			throw thrown10;
+																		} finally {
+																			if (!unwound10) {
+																				if (live11) {
+																					dropGlue0(held15);
+																				}
+																			}
+																		}
+																	}
+																	s11 = held15;
+																	s12 = s10;
+																	live12 = false;
+																} catch (thrown11) {
+																	unwound11 = true;
+																	unwinding(thrown11, () => {
+																		if (live12) {
+																			dropGlue0(held16);
+																		}
+																	});
+																	throw thrown11;
+																} finally {
+																	if (!unwound11) {
+																		if (live12) {
+																			dropGlue0(held16);
+																		}
+																	}
+																}
+															}
+															const closure4: {
+																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+															}["call"] = s12;
+															let v7!: Noisy;
+															{
+																let unwound12 = false;
+																try {
+																	v7 = Cmp.minByKey(held16, s11, closure4, U8.PartialOrd, dropGlue0);
+																} catch (thrown12) {
+																	unwound12 = true;
+																	unwinding(thrown12, () => {
+																		Closure.drop(closure4);
+																	});
+																	throw thrown12;
+																} finally {
+																	if (!unwound12) {
+																		Closure.drop(closure4);
+																	}
+																}
+															}
+															const smaller2: Noisy = v7;
+															{
+																let unwound16 = false;
+																try {
+																	let v8!: Arguments;
+																	const args7: [string] = [smaller2.name] satisfies [string];
+																	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+																	v8 = Fmt.compose(["min_by_key gave ", "\n"], args8, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v8);
+																	const held18: Noisy = Noisy.quiet("keyed by value low", 1);
+																	let s14!: Noisy;
+																	let s15!: {
+																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																	}["call"];
+																	let live14 = true;
+																	{
+																		let unwound14 = false;
+																		try {
+																			const held17: Noisy = Noisy.quiet("keyed by value high", 2);
+																			let s13!: {
+																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																			}["call"];
+																			let live13 = true;
+																			{
+																				let unwound13 = false;
+																				try {
+																					s13 = (value3: Noisy): Noisy => {
+																						const c: boolean = {
+																							...U8.PartialEq,
+																							isEq: true
+																						}.eq(value3.rank, 1);
+																						let v11!: string;
+																						if (c) {
+																							v11 = "key one";
+																						} else {
+																							v11 = "key two";
+																						}
+																						return Noisy.quiet(v11, value3.rank);
+																					};
+																					live13 = false;
+																				} catch (thrown13) {
+																					unwound13 = true;
+																					unwinding(thrown13, () => {
+																						if (live13) {
+																							dropGlue0(held17);
+																						}
+																					});
+																					throw thrown13;
+																				} finally {
+																					if (!unwound13) {
+																						if (live13) {
+																							dropGlue0(held17);
+																						}
+																					}
+																				}
+																			}
+																			s14 = held17;
+																			s15 = s13;
+																			live14 = false;
+																		} catch (thrown14) {
+																			unwound14 = true;
+																			unwinding(thrown14, () => {
+																				if (live14) {
+																					dropGlue0(held18);
+																				}
+																			});
+																			throw thrown14;
+																		} finally {
+																			if (!unwound14) {
+																				if (live14) {
+																					dropGlue0(held18);
+																				}
+																			}
+																		}
+																	}
+																	const larger3: Noisy = Cmp.maxByKey(held18, s14, s15, impl5, dropGlue0, dropGlue0);
+																	{
+																		let unwound15 = false;
+																		try {
+																			let v12!: Arguments;
+																			const args9: [string] = [larger3.name] satisfies [string];
+																			const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+																			v12 = Fmt.compose(["max_by_key by value gave ", "\n"], args10, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v12);
+																			return;
+																		} catch (thrown15) {
+																			unwound15 = true;
+																			unwinding(thrown15, () => {
+																				dropGlue0(larger3);
+																			});
+																			throw thrown15;
+																		} finally {
+																			if (!unwound15) {
+																				dropGlue0(larger3);
+																			}
+																		}
+																	}
+																} catch (thrown16) {
+																	unwound16 = true;
+																	unwinding(thrown16, () => {
+																		dropGlue0(smaller2);
+																	});
+																	throw thrown16;
+																} finally {
+																	if (!unwound16) {
+																		dropGlue0(smaller2);
+																	}
+																}
+															}
+														} catch (thrown17) {
+															unwound17 = true;
+															unwinding(thrown17, () => {
+																if (live10) {
+																	dropGlue1(held13);
+																}
+															});
+															throw thrown17;
+														} finally {
+															if (!unwound17) {
+																if (live10) {
+																	dropGlue1(held13);
+																}
+															}
+														}
+													}
+												} catch (thrown18) {
+													unwound18 = true;
+													unwinding(thrown18, () => {
+														dropGlue0(larger2);
+													});
+													throw thrown18;
+												} finally {
+													if (!unwound18) {
+														dropGlue0(larger2);
+													}
+												}
+											}
+										} catch (thrown19) {
+											unwound19 = true;
+											unwinding(thrown19, () => {
+												if (live7) {
+													dropGlue1(held9);
+												}
+											});
+											throw thrown19;
+										} finally {
+											if (!unwound19) {
+												if (live7) {
+													dropGlue1(held9);
+												}
+											}
+										}
+									}
+								} catch (thrown20) {
+									unwound20 = true;
+									unwinding(thrown20, () => {
+										dropGlue0(smaller);
+									});
+									throw thrown20;
+								} finally {
+									if (!unwound20) {
+										dropGlue0(smaller);
+									}
+								}
+							}
+						} catch (thrown21) {
+							unwound21 = true;
+							unwinding(thrown21, () => {
+								if (live4) {
+									dropGlue1(held5);
+								}
+							});
+							throw thrown21;
+						} finally {
+							if (!unwound21) {
+								if (live4) {
+									dropGlue1(held5);
+								}
+							}
+						}
+					}
+				} catch (thrown22) {
+					unwound22 = true;
+					unwinding(thrown22, () => {
+						dropGlue0(larger);
+					});
+					throw thrown22;
+				} finally {
+					if (!unwound22) {
+						dropGlue0(larger);
+					}
+				}
+			}
+		} catch (thrown23) {
+			unwound23 = true;
+			unwinding(thrown23, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown23;
+		} finally {
+			if (!unwound23) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	plain();
+	byClosures();
+	return;
+}
+export function panicCaseMaxUnreturnedDropPanics(): undefined {
+	const held: Noisy = Noisy.panicking("max low panics", 1);
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Noisy.quiet("max high returned", 2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _larger: Noisy = Cmp.max(held, s, impl6, impl5, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_larger);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_larger);
+			}
+		}
+	}
+}
+export function panicCaseMinUnreturnedDropPanics(): undefined {
+	const held: Noisy = Noisy.quiet("min low returned", 1);
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Noisy.panicking("min high panics", 2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _smaller: Noisy = Cmp.min(held, s, impl6, impl5, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_smaller);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_smaller);
+			}
+		}
+	}
+}
+export function panicCaseMaxComparisonPanics(): undefined {
+	const held: Noisy = Noisy.quiet("max left", 1);
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Noisy.quiet("max right", 99);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _larger: Noisy = Cmp.max(held, s, impl6, impl5, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_larger);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_larger);
+			}
+		}
+	}
+}
+export function panicCaseMethodMinComparisonPanics(): undefined {
+	const held: Noisy = Noisy.quiet("method min left", 99);
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Noisy.quiet("method min right", 1);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _smaller: Noisy = Cmp.min(held, s, impl6, impl5, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_smaller);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_smaller);
+			}
+		}
+	}
+}
+export function panicCaseClampBoundsOutOfOrder(): undefined {
+	const held2: Noisy = Noisy.quiet("clamp value", 2);
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = Noisy.quiet("clamp high first", 3);
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Noisy.quiet("clamp low second", 1);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _kept: Noisy = Cmp.clamp(held2, s2, s3, impl6, impl5, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_kept);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_kept);
+			}
+		}
+	}
+}
+export function panicCaseClampUnreturnedDropPanics(): undefined {
+	const held2: Noisy = Noisy.quiet("clamp value kept", 2);
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = Noisy.panicking("clamp low panics", 1);
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Noisy.quiet("clamp high dropped", 3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _kept: Noisy = Cmp.clamp(held2, s2, s3, impl6, impl5, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_kept);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_kept);
+			}
+		}
+	}
+}
+export function panicCaseClampComparisonPanics(): undefined {
+	const held2: Noisy = Noisy.quiet("clamp compared", 99);
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = Noisy.quiet("clamp low held", 1);
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Noisy.quiet("clamp high held", 3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _kept: Noisy = Cmp.clamp(held2, s2, s3, impl6, impl5, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_kept);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_kept);
+			}
+		}
+	}
+}
+export function panicCaseMaxByClosurePanics(): undefined {
+	const held: Held = { 0: "max_by panicking" } satisfies Held;
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const held4: Noisy = Noisy.quiet("max_by left", 1);
+			let s2!: Noisy;
+			let s3!: {
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held3: Noisy = Noisy.quiet("max_by right", 2);
+					let s!: {
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const held2: Held = held;
+							let owned = true;
+							s = Closure.owning((_: Noisy, _2: Noisy): OrderingType => {
+								panicArguments(Fmt.compose(["max_by compare panics"], [], []), panicSite2);
+							}, (): void => {
+								if (owned) {
+									dropGlue1(held2);
+								}
+							});
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							}
+						}
+					}
+					s2 = held3;
+					s3 = s;
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					}
+				}
+			}
+			const closure: {
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"] = s3;
+			let v!: Noisy;
+			{
+				let unwound3 = false;
+				try {
+					v = Cmp.maxBy(held4, s2, closure, dropGlue0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Closure.drop(closure);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const _larger: Noisy = v;
+			{
+				let unwound4 = false;
+				try {
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue0(_larger);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						dropGlue0(_larger);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+}
+export function panicCaseMinByKeyKeyPanics(): undefined {
+	const held: Held = { 0: "min_by_key panicking" } satisfies Held;
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const held4: Noisy = Noisy.quiet("min_by_key left", 1);
+			let s2!: Noisy;
+			let s3!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held3: Noisy = Noisy.quiet("min_by_key right", 2);
+					let s!: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const held2: Held = held;
+							let owned = true;
+							s = Closure.owning((value: Noisy): number => {
+								if ({
+									...U8.PartialEq,
+									isEq: true
+								}.eq(value.rank, 2)) {
+									panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite3);
+								}
+								return value.rank;
+							}, (): void => {
+								if (owned) {
+									dropGlue1(held2);
+								}
+							});
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							}
+						}
+					}
+					s2 = held3;
+					s3 = s;
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					}
+				}
+			}
+			const closure: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = s3;
+			let v!: Noisy;
+			{
+				let unwound3 = false;
+				try {
+					v = Cmp.minByKey(held4, s2, closure, U8.PartialOrd, dropGlue0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Closure.drop(closure);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const _smaller: Noisy = v;
+			{
+				let unwound4 = false;
+				try {
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue0(_smaller);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						dropGlue0(_smaller);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+}
+export function panicCaseMaxByUnreturnedDropPanics(): undefined {
+	const held: Held = { 0: "max_by dropping" } satisfies Held;
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const held4: Noisy = Noisy.panicking("max_by low panics", 1);
+			let s2!: Noisy;
+			let s3!: {
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held3: Noisy = Noisy.quiet("max_by high returned", 2);
+					let s!: {
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const held2: Held = held;
+							let owned = true;
+							s = Closure.owning((left: Noisy, right: Noisy): OrderingType => {
+								return U8.Ord.cmp(left.rank, right.rank);
+							}, (): void => {
+								if (owned) {
+									dropGlue1(held2);
+								}
+							});
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(held3);
+								}
+							}
+						}
+					}
+					s2 = held3;
+					s3 = s;
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held4);
+						}
+					}
+				}
+			}
+			const closure: {
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"] = s3;
+			let v!: Noisy;
+			{
+				let unwound3 = false;
+				try {
+					v = Cmp.maxBy(held4, s2, closure, dropGlue0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Closure.drop(closure);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const _larger: Noisy = v;
+			{
+				let unwound4 = false;
+				try {
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue0(_larger);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						dropGlue0(_larger);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl6 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+	return cmp(arg0, arg1);
+} };

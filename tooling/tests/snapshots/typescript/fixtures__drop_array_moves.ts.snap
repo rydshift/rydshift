@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_array_moves.rs", 72, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -659,11 +660,11 @@ function rest(): undefined {
 				let unwound4 = false;
 				try {
 					let v!: Arguments;
-					const args: [number, number, number] = [
+					const args: [number, number | bigint, number] = [
 						first[0],
-						Vec.len(middle),
+						IntegerCrossing.wideHybrid(Vec.len(middle)),
 						last[0]
-					] satisfies [number, number, number];
+					] satisfies [number, number | bigint, number];
 					const args2: Argument[] = [
 						Fmt.arg(args[0], U8.Display.fmt),
 						Fmt.arg(args[1], Usize.Display.fmt),
@@ -1189,6 +1190,152 @@ export function main(): undefined {
 	alternatives();
 	print(Fmt.compose(["end of main\n"], [], []));
 	return;
+}
+export function panicCaseArrayPartialMove(): undefined {
+	const held2: Noisy = { 0: 26 } satisfies Noisy;
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = { 0: 27 } satisfies Noisy;
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 28 } satisfies Noisy;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const array: Noisy[] = [
+		held2,
+		s2,
+		s3
+	] satisfies Noisy[];
+	let moved = false;
+	{
+		let unwound4 = false;
+		try {
+			moved = true;
+			let first!: Noisy;
+			const patternValue = array;
+			true && patternValue.length >= 1 && (first = Vec.index(patternValue, 0), true);
+			{
+				let unwound3 = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [first[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["panicking with ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					panicArguments(Fmt.compose(["panic after array partial move"], [], []), panicSite0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue0(first);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue0(first);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				{
+					let failure!: unknown;
+					try {
+						Vec.dropEach(array.slice(1, 3), (element) => {
+							dropGlue0(element);
+						});
+					} catch (error) {
+						failure = continued(failure, error);
+					}
+					try {
+						if (!moved) {
+							dropGlue0(Vec.index(array, 0));
+						}
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				{
+					let failure!: unknown;
+					try {
+						Vec.dropEach(array.slice(1, 3), (element) => {
+							dropGlue0(element);
+						});
+					} catch (error) {
+						failure = continued(failure, error);
+					}
+					try {
+						if (!moved) {
+							dropGlue0(Vec.index(array, 0));
+						}
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
+					}
+				}
+			}
+		}
+	}
 }
 function either(pair: [Option<Noisy>, Option<Noisy>]): undefined {
 	let moved = false;

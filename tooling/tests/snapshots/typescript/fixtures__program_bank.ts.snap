@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, Isize, U8, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+import { I64, Isize, U8, U64, Usize, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_bank.rs", 16, 73);
 const panicSite1 = Location.at("fixtures/src/program_bank.rs", 178, 9);
 const panicSite2 = Location.at("fixtures/src/program_bank.rs", 266, 32);
@@ -35,7 +35,7 @@ function dropGlue2(value: Dyn<{
 	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: unknown): bigint;
-	"summary"(arg0: unknown): string;
+	"summary"(arg0: unknown): RustString;
 } & {
 	readonly Account: {
 		"ledger"(arg0: unknown): Ledger;
@@ -46,10 +46,11 @@ function dropGlue2(value: Dyn<{
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -58,11 +59,11 @@ function dropGlue2(value: Dyn<{
 type Transaction = {
 	readonly tag: "Deposit";
 	cents: bigint;
-	note: string;
+	note: RustString;
 } | {
 	readonly tag: "Withdrawal";
 	cents: bigint;
-	note: string;
+	note: RustString;
 } | {
 	readonly tag: "Interest";
 	cents: bigint;
@@ -70,7 +71,7 @@ type Transaction = {
 } | {
 	readonly tag: "Fee";
 	cents: bigint;
-	reason: string;
+	reason: RustString;
 };
 const Transaction = {
 	signedCents: function(self: Transaction): bigint {
@@ -90,19 +91,19 @@ const Transaction = {
 	label: function(self: Transaction): string {
 		let v!: string;
 		let matched: boolean = false;
-		let note!: string;
+		let note!: RustString;
 		if (!matched && (false || true && self.tag === "Deposit" && (note = self.note, true) || true && self.tag === "Withdrawal" && (note = self.note, true))) {
 			matched = true;
-			v = note;
+			v = note.text;
 		}
 		if (!matched && true && self.tag === "Interest") {
 			matched = true;
 			v = "interest";
 		}
-		let reason!: string;
+		let reason!: RustString;
 		if (!matched && true && self.tag === "Fee" && (reason = self.reason, true)) {
 			matched = true;
-			v = reason;
+			v = reason.text;
 		}
 		if (!matched) {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
@@ -113,16 +114,16 @@ const Transaction = {
 export function fmt(self: Transaction, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
 	let __self0!: bigint;
-	let __self1!: string;
+	let __self1!: RustString;
 	if (!matched && true && self.tag === "Deposit" && (__self0 = self.cents, true) && (__self1 = self.note, true)) {
 		matched = true;
-		return Fmt.debugStructFieldsFinish(f, "Deposit", ["cents", "note"], [__self0, __self1], [I64.Debug, Str.Debug]);
+		return Fmt.debugStructFieldsFinish(f, "Deposit", ["cents", "note"], [__self0, __self1], [I64.Debug, RustString.Debug]);
 	}
 	let __self0_2!: bigint;
-	let __self1_2!: string;
+	let __self1_2!: RustString;
 	if (!matched && true && self.tag === "Withdrawal" && (__self0_2 = self.cents, true) && (__self1_2 = self.note, true)) {
 		matched = true;
-		return Fmt.debugStructFieldsFinish(f, "Withdrawal", ["cents", "note"], [__self0_2, __self1_2], [I64.Debug, Str.Debug]);
+		return Fmt.debugStructFieldsFinish(f, "Withdrawal", ["cents", "note"], [__self0_2, __self1_2], [I64.Debug, RustString.Debug]);
 	}
 	let __self0_3!: bigint;
 	let __self1_3!: number;
@@ -131,36 +132,33 @@ export function fmt(self: Transaction, f: Formatter): Result<undefined, FmtError
 		return Fmt.debugStructFieldsFinish(f, "Interest", ["cents", "rate"], [__self0_3, __self1_3], [I64.Debug, F64.Debug]);
 	}
 	let __self0_4!: bigint;
-	let __self1_4!: string;
+	let __self1_4!: RustString;
 	if (!matched && true && self.tag === "Fee" && (__self0_4 = self.cents, true) && (__self1_4 = self.reason, true)) {
 		matched = true;
-		return Fmt.debugStructFieldsFinish(f, "Fee", ["cents", "reason"], [__self0_4, __self1_4], [I64.Debug, Str.Debug]);
+		return Fmt.debugStructFieldsFinish(f, "Fee", ["cents", "reason"], [__self0_4, __self1_4], [I64.Debug, RustString.Debug]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Transaction, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Transaction): Transaction {
 	let matched: boolean = false;
 	let __self0!: bigint;
-	let __self1!: string;
+	let __self1!: RustString;
 	if (!matched && true && self.tag === "Deposit" && (__self0 = self.cents, true) && (__self1 = self.note, true)) {
 		matched = true;
 		return ({
 			tag: "Deposit",
 			cents: I64.Clone.clone(__self0),
-			note: Str.Clone.clone(__self1)
+			note: RustString.Clone.clone(__self1)
 		} satisfies Transaction) as Transaction;
 	}
 	let __self0_2!: bigint;
-	let __self1_2!: string;
+	let __self1_2!: RustString;
 	if (!matched && true && self.tag === "Withdrawal" && (__self0_2 = self.cents, true) && (__self1_2 = self.note, true)) {
 		matched = true;
 		return ({
 			tag: "Withdrawal",
 			cents: I64.Clone.clone(__self0_2),
-			note: Str.Clone.clone(__self1_2)
+			note: RustString.Clone.clone(__self1_2)
 		} satisfies Transaction) as Transaction;
 	}
 	let __self0_3!: bigint;
@@ -174,20 +172,17 @@ export function clone(self: Transaction): Transaction {
 		} satisfies Transaction) as Transaction;
 	}
 	let __self0_4!: bigint;
-	let __self1_4!: string;
+	let __self1_4!: RustString;
 	if (!matched && true && self.tag === "Fee" && (__self0_4 = self.cents, true) && (__self1_4 = self.reason, true)) {
 		matched = true;
 		return ({
 			tag: "Fee",
 			cents: I64.Clone.clone(__self0_4),
-			reason: Str.Clone.clone(__self1_4)
+			reason: RustString.Clone.clone(__self1_4)
 		} satisfies Transaction) as Transaction;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl1 = { clone: (arg0: Transaction) => {
-	return clone(arg0);
-} };
 type BankError = {
 	readonly tag: "InvalidAmount";
 	0: bigint;
@@ -217,9 +212,6 @@ export function fmt2(self: BankError, f: Formatter): Result<undefined, FmtError>
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl3 = { fmt: (arg0: BankError, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: BankError): BankError {
 	let matched: boolean = false;
 	let __self0!: bigint;
@@ -246,14 +238,14 @@ export function clone2(self: BankError): BankError {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl4 = { clone: (arg0: BankError) => {
-	return clone2(arg0);
-} };
 export function eq(self: BankError, other: BankError): boolean {
 	const enum_: BankError = self;
-	const s: number = enum_.tag === "InvalidAmount" ? 0 : enum_.tag === "InsufficientFunds" ? 1 : 2;
+	const s: number | bigint = enum_.tag === "InvalidAmount" ? 0 : enum_.tag === "InsufficientFunds" ? 1 : 2;
 	const enum_2: BankError = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "InvalidAmount" ? 0 : enum_2.tag === "InsufficientFunds" ? 1 : 2);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "InvalidAmount" ? 0 : enum_2.tag === "InsufficientFunds" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: bigint;
 	let __arg10!: bigint;
@@ -266,11 +258,29 @@ export function eq(self: BankError, other: BankError): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "InvalidAmount" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "InvalidAmount" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I64.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "InsufficientFunds" && (__self0_2 = patternValue[0].available, true) && (__self1 = patternValue[0].requested, true) && true && patternValue[1].tag === "InsufficientFunds" && (__arg10_2 = patternValue[1].available, true) && (__arg11 = patternValue[1].requested, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(I64.PartialEq).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I64.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...I64.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -283,9 +293,6 @@ export function eq(self: BankError, other: BankError): boolean {
 	}
 	return b;
 }
-export const impl6 = { eq: (arg0: BankError, arg1: BankError) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: BankError): undefined {
 	return;
 }
@@ -297,7 +304,7 @@ export function fmt3(self: BankError, formatter: Formatter): Result<undefined, F
 		const s: Formatter = formatter;
 		let v!: Arguments;
 		const args: [bigint] = [cents] satisfies [bigint];
-		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
 		v = Fmt.compose(["invalid amount: ", " cents"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -318,7 +325,7 @@ export function fmt3(self: BankError, formatter: Formatter): Result<undefined, F
 		const s2: Formatter = formatter;
 		let v2!: Arguments;
 		const args3: [bigint, bigint] = [available, requested] satisfies [bigint, bigint];
-		const args4: Argument[] = [Fmt.arg(args3[0], I64.Display.fmt), Fmt.arg(args3[1], I64.Display.fmt)] satisfies Argument[];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I64.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"insufficient funds: ",
 			" available, ",
@@ -352,14 +359,8 @@ export function fmt3(self: BankError, formatter: Formatter): Result<undefined, F
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl8 = { fmt: (arg0: BankError, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
-export const impl9 = { source: (value: BankError) => {
-	return null;
-} };
 type Ledger = {
-	owner: string;
+	owner: RustString;
 	balanceCents: bigint;
 	transactions: Transaction[];
 };
@@ -372,12 +373,12 @@ const Ledger = {
 			} satisfies BankError) as BankError);
 		}
 		return ok({
-			owner: owner2,
+			owner: RustString.from(owner2),
 			balanceCents: openingCents,
 			transactions: Vec.made([({
 				tag: "Deposit",
 				cents: openingCents,
-				note: "opening balance"
+				note: RustString.from("opening balance")
 			} satisfies Transaction) as Transaction] satisfies Transaction[], {
 				size: 40,
 				align: 8,
@@ -390,7 +391,7 @@ const Ledger = {
 				copy: false,
 				freeze: true,
 				name: "fixtures::program_bank::Transaction",
-				identity: "ae1b6c3dc530b72531a1df7fff7fecd4",
+				identity: "94908a900b740c8d52aab86fe1a68637",
 				discriminant: Discriminant.reader([
 					{
 						name: "Deposit",
@@ -461,15 +462,12 @@ export function fmt4(self: Ledger, f: Formatter): Result<undefined, FmtError> {
 		self.balanceCents,
 		self.transactions
 	], [
-		Str.Debug,
+		RustString.Debug,
 		I64.Debug,
 		Vec.Debug(impl0)
 	]);
 }
-export const impl10 = { fmt: (arg0: Ledger, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
-export function owner<Self>(self: Self, dictionary1: {
+export function owner<Self>(self: Self, dictionary1: DynBound<Self, {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"accountType"(arg0: Self): string;
@@ -478,11 +476,21 @@ export function owner<Self>(self: Self, dictionary1: {
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: Self): bigint;
-	"summary"(arg0: Self): string;
-}, drop0?: (value: Self) => void): string {
-	return dictionary1.ledger(self).owner;
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): string {
+	return dictionary1.ledger(self).owner.text;
 }
-export function balanceCents<Self>(self: Self, dictionary1: {
+export function balanceCents<Self>(self: Self, dictionary1: DynBound<Self, {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"accountType"(arg0: Self): string;
@@ -491,11 +499,21 @@ export function balanceCents<Self>(self: Self, dictionary1: {
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: Self): bigint;
-	"summary"(arg0: Self): string;
-}, drop0?: (value: Self) => void): bigint {
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): bigint {
 	return dictionary1.ledger(self).balanceCents;
 }
-export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: {
+export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"accountType"(arg0: Self): string;
@@ -504,15 +522,25 @@ export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: strin
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: Self): bigint;
-	"summary"(arg0: Self): string;
-}, drop0?: (value: Self) => void): Result<undefined, BankError> {
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): Result<undefined, BankError> {
 	return Ledger.credit(dictionary1.ledgerMut(self), cents, ({
 		tag: "Deposit",
 		cents,
-		note
+		note: RustString.from(note)
 	} satisfies Transaction) as Transaction);
 }
-export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: {
+export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"accountType"(arg0: Self): string;
@@ -521,15 +549,25 @@ export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: stri
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: Self): bigint;
-	"summary"(arg0: Self): string;
-}, drop0?: (value: Self) => void): Result<undefined, BankError> {
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): Result<undefined, BankError> {
 	return Ledger.debit(dictionary1.ledgerMut(self), cents, ({
 		tag: "Withdrawal",
 		cents,
-		note
+		note: RustString.from(note)
 	} satisfies Transaction) as Transaction);
 }
-export function transactionTotal<Self>(self: Self, dictionary1: {
+export function transactionTotal<Self>(self: Self, dictionary1: DynBound<Self, {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"accountType"(arg0: Self): string;
@@ -538,13 +576,26 @@ export function transactionTotal<Self>(self: Self, dictionary1: {
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: Self): bigint;
-	"summary"(arg0: Self): string;
-}, drop0?: (value: Self) => void): bigint {
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): RustString;
+}>, layout0: SortLayout, drop0?: (value: Self) => void): bigint {
 	return Iter.sum(Iter.map(Iter.filter(Vec.iter(dictionary1.ledger(self).transactions), (transaction: Transaction): boolean => {
-		return Cmp.ne(I64.PartialEq, Transaction.signedCents(transaction), 0n);
+		return Cmp.ne({
+			...I64.PartialEq,
+			isEq: true
+		}, Transaction.signedCents(transaction), 0n);
 	}), Transaction.signedCents), I64);
 }
-export function summary<Self>(self: Self, dictionary1: {
+export function summary<Self>(self: Self, dictionary1: DynBound<Self, {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"accountType"(arg0: Self): string;
@@ -553,19 +604,29 @@ export function summary<Self>(self: Self, dictionary1: {
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: Self): bigint;
-	"summary"(arg0: Self): string;
-}, drop0?: (value: Self) => void): string {
-	let v!: string;
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string, string] = [
+	const args: [string, string, RustString] = [
 		dictionary1.accountType(self),
 		dictionary1.owner(self),
 		money(dictionary1.balanceCents(self))
-	] satisfies [string, string, string];
+	] satisfies [string, string, RustString];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
 		Fmt.arg(args[1], Str.Display.fmt),
-		Fmt.arg(args[2], Str.Display.fmt)
+		Fmt.arg(args[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -607,16 +668,16 @@ export function summary<Self>(self: Self, dictionary1: {
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type CheckingAccount = {
 	ledger: Ledger;
-	freeWithdrawals: number;
-	withdrawals: number;
+	freeWithdrawals: number | bigint;
+	withdrawals: number | bigint;
 };
 const CheckingAccount = {
-	make: function(owner2: string, openingCents: bigint, freeWithdrawals: number): Result<CheckingAccount, BankError> {
+	make: function(owner2: string, openingCents: bigint, freeWithdrawals: number | bigint): Result<CheckingAccount, BankError> {
 		const try_: Result<Ledger, BankError> = Ledger.make(owner2, openingCents);
 		if (!try_.ok) {
 			return err(try_.error);
@@ -638,7 +699,7 @@ const CheckingAccount = {
 			const try_2: Result<undefined, BankError> = Ledger.debit(self.ledger, 75n, ({
 				tag: "Fee",
 				cents: 75n,
-				reason: "transaction fee"
+				reason: RustString.from("transaction fee")
 			} satisfies Transaction) as Transaction);
 			if (!try_2.ok) {
 				return err(try_2.error);
@@ -663,9 +724,6 @@ export function fmt5(self: CheckingAccount, f: Formatter): Result<undefined, Fmt
 		Usize.Debug
 	]);
 }
-export const impl12 = { fmt: (arg0: CheckingAccount, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 export function ledger(self: CheckingAccount): Ledger {
 	return self.ledger;
 }
@@ -677,35 +735,6 @@ export function ledgerMut(self: CheckingAccount): Ledger {
 export function accountType(self: CheckingAccount): string {
 	return "checking";
 }
-export const impl14 = {
-	ledger: (arg0: CheckingAccount) => {
-		return ledger(arg0);
-	},
-	ledgerMut: (arg0: CheckingAccount | Ref<CheckingAccount>) => {
-		return ledgerMut(deref(arg0));
-	},
-	accountType: (arg0: CheckingAccount) => {
-		return accountType(arg0);
-	},
-	owner: (arg0: CheckingAccount) => {
-		return owner<CheckingAccount>(arg0, impl14);
-	},
-	balanceCents: (arg0: CheckingAccount) => {
-		return balanceCents<CheckingAccount>(arg0, impl14);
-	},
-	deposit: (arg0: CheckingAccount, arg1: bigint, arg2: string) => {
-		return deposit<CheckingAccount>(arg0, arg1, arg2, impl14);
-	},
-	withdraw: (arg0: CheckingAccount, arg1: bigint, arg2: string) => {
-		return withdraw<CheckingAccount>(arg0, arg1, arg2, impl14);
-	},
-	transactionTotal: (arg0: CheckingAccount) => {
-		return transactionTotal<CheckingAccount>(arg0, impl14);
-	},
-	summary: (arg0: CheckingAccount) => {
-		return summary<CheckingAccount>(arg0, impl14);
-	}
-};
 type SavingsAccount = {
 	ledger: Ledger;
 	annualRate: number;
@@ -740,9 +769,6 @@ const SavingsAccount = {
 export function fmt6(self: SavingsAccount, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "SavingsAccount", ["ledger", "annual_rate"], [self.ledger, self.annualRate], [impl10, F64.Debug]);
 }
-export const impl15 = { fmt: (arg0: SavingsAccount, arg1: Formatter) => {
-	return fmt6(arg0, arg1);
-} };
 export function ledger2(self: SavingsAccount): Ledger {
 	return self.ledger;
 }
@@ -754,47 +780,8 @@ export function ledgerMut2(self: SavingsAccount): Ledger {
 export function accountType2(self: SavingsAccount): string {
 	return "savings";
 }
-export const impl17 = {
-	ledger: (arg0: SavingsAccount) => {
-		return ledger2(arg0);
-	},
-	ledgerMut: (arg0: SavingsAccount | Ref<SavingsAccount>) => {
-		return ledgerMut2(deref(arg0));
-	},
-	accountType: (arg0: SavingsAccount) => {
-		return accountType2(arg0);
-	},
-	owner: (arg0: SavingsAccount) => {
-		return owner<SavingsAccount>(arg0, impl17);
-	},
-	balanceCents: (arg0: SavingsAccount) => {
-		return balanceCents<SavingsAccount>(arg0, impl17);
-	},
-	deposit: (arg0: SavingsAccount, arg1: bigint, arg2: string) => {
-		return deposit<SavingsAccount>(arg0, arg1, arg2, impl17);
-	},
-	withdraw: (arg0: SavingsAccount, arg1: bigint, arg2: string) => {
-		return withdraw<SavingsAccount>(arg0, arg1, arg2, impl17);
-	},
-	transactionTotal: (arg0: SavingsAccount) => {
-		return transactionTotal<SavingsAccount>(arg0, impl17);
-	},
-	summary: (arg0: SavingsAccount) => {
-		return summary<SavingsAccount>(arg0, impl17);
-	}
-};
-type AccountPredicate = (arg0: Dyn<{
-	"ledger"(arg0: unknown): Ledger;
-	"ledgerMut"(arg0: unknown): Ledger;
-	"accountType"(arg0: unknown): string;
-	"owner"(arg0: unknown): string;
-	"balanceCents"(arg0: unknown): bigint;
-	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-	"transactionTotal"(arg0: unknown): bigint;
-	"summary"(arg0: unknown): string;
-} & {
-	readonly Account: {
+type AccountPredicate = {
+	"call"(arg0: Dyn<{
 		"ledger"(arg0: unknown): Ledger;
 		"ledgerMut"(arg0: unknown): Ledger;
 		"accountType"(arg0: unknown): string;
@@ -803,23 +790,7 @@ type AccountPredicate = (arg0: Dyn<{
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
-	};
-} & {
-	[Dyn.DROP_GLUE]?(value: never): void;
-}>) => boolean;
-type AccountRule = {
-	name: string;
-	check: (arg0: Dyn<{
-		"ledger"(arg0: unknown): Ledger;
-		"ledgerMut"(arg0: unknown): Ledger;
-		"accountType"(arg0: unknown): string;
-		"owner"(arg0: unknown): string;
-		"balanceCents"(arg0: unknown): bigint;
-		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
@@ -830,11 +801,43 @@ type AccountRule = {
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
+			"summary"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}>) => boolean;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"];
+type AccountRule = {
+	name: RustString;
+	check: {
+		"call"(arg0: Dyn<{
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): RustString;
+		} & {
+			readonly Account: {
+				"ledger"(arg0: unknown): Ledger;
+				"ledgerMut"(arg0: unknown): Ledger;
+				"accountType"(arg0: unknown): string;
+				"owner"(arg0: unknown): string;
+				"balanceCents"(arg0: unknown): bigint;
+				"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+				"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+				"transactionTotal"(arg0: unknown): bigint;
+				"summary"(arg0: unknown): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
 };
 const AccountRule = { evaluate: function(self: AccountRule, account: Dyn<{
 	"ledger"(arg0: unknown): Ledger;
@@ -845,7 +848,7 @@ const AccountRule = { evaluate: function(self: AccountRule, account: Dyn<{
 	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 	"transactionTotal"(arg0: unknown): bigint;
-	"summary"(arg0: unknown): string;
+	"summary"(arg0: unknown): RustString;
 } & {
 	readonly Account: {
 		"ledger"(arg0: unknown): Ledger;
@@ -856,14 +859,15 @@ const AccountRule = { evaluate: function(self: AccountRule, account: Dyn<{
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): boolean {
-	return self.check(account);
+	return self.check(account, Location.std().library.fnCall, Location.std().library.fnCall);
 } };
-function money(cents: bigint): string {
+function money(cents: bigint): RustString {
 	const c: boolean = Cmp.lt(I64.PartialOrd, cents, 0n);
 	let v3!: string;
 	if (c) {
@@ -875,7 +879,7 @@ function money(cents: bigint): string {
 	}
 	const sign: string = v3;
 	const absolute: bigint = I64.unsignedAbs(cents);
-	let v5!: string;
+	let v5!: RustString;
 	let v6!: Arguments;
 	const args: [bigint, bigint, string] = [
 		U64.div(absolute, 100n, panicSite2),
@@ -927,7 +931,7 @@ function money(cents: bigint): string {
 			debugHex: null
 		}
 	]);
-	v5 = format(v6);
+	v5 = RustString.format(v6);
 	return v5;
 }
 export function main(): undefined {
@@ -954,8 +958,8 @@ export function main(): undefined {
 	Result.unwrap(deposit<SavingsAccount>(savings, 10000n, "transfer", impl17), impl3, panicSite9);
 	const interest: bigint = Result.unwrap(SavingsAccount.applyMonthlyInterest(savings), impl3, panicSite10);
 	let v2!: Arguments;
-	const args3: [string] = [money(interest)] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [money(interest)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["interest ", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -968,55 +972,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const s2: Dyn<{
-		"ledger"(arg0: unknown): Ledger;
-		"ledgerMut"(arg0: unknown): Ledger;
-		"accountType"(arg0: unknown): string;
-		"owner"(arg0: unknown): string;
-		"balanceCents"(arg0: unknown): bigint;
-		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
-	} & {
-		readonly Account: {
-			"ledger"(arg0: unknown): Ledger;
-			"ledgerMut"(arg0: unknown): Ledger;
-			"accountType"(arg0: unknown): string;
-			"owner"(arg0: unknown): string;
-			"balanceCents"(arg0: unknown): bigint;
-			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[] = Vec.new() satisfies Dyn<{
-		"ledger"(arg0: unknown): Ledger;
-		"ledgerMut"(arg0: unknown): Ledger;
-		"accountType"(arg0: unknown): string;
-		"owner"(arg0: unknown): string;
-		"balanceCents"(arg0: unknown): bigint;
-		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
-	} & {
-		readonly Account: {
-			"ledger"(arg0: unknown): Ledger;
-			"ledgerMut"(arg0: unknown): Ledger;
-			"accountType"(arg0: unknown): string;
-			"owner"(arg0: unknown): string;
-			"balanceCents"(arg0: unknown): bigint;
-			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
-			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[];
+	const s2: unknown = Vec.new() satisfies unknown;
 	const vt = impl14;
 	const held: Dyn<{
 		"ledger"(arg0: unknown): Ledger;
@@ -1027,7 +983,7 @@ export function main(): undefined {
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
@@ -1038,12 +994,28 @@ export function main(): undefined {
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
+			"summary"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: checking,
+		layout: {
+			size: 72,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::program_bank::CheckingAccount",
+			identity: "a694b0b033dd482466e61cf686d2efdc",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Account: vt
@@ -1058,7 +1030,7 @@ export function main(): undefined {
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
@@ -1069,10 +1041,11 @@ export function main(): undefined {
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
+			"summary"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let live = true;
 	{
@@ -1081,6 +1054,21 @@ export function main(): undefined {
 			const vt2 = impl17;
 			s = {
 				data: savings,
+				layout: {
+					size: 64,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::program_bank::SavingsAccount",
+					identity: "b61afc02e1fa56035e28c080d36316ef",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt2,
 					Account: vt2
@@ -1112,7 +1100,7 @@ export function main(): undefined {
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
@@ -1123,10 +1111,11 @@ export function main(): undefined {
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
+			"summary"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"ledger"(arg0: unknown): Ledger;
 		"ledgerMut"(arg0: unknown): Ledger;
@@ -1136,7 +1125,7 @@ export function main(): undefined {
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 		"transactionTotal"(arg0: unknown): bigint;
-		"summary"(arg0: unknown): string;
+		"summary"(arg0: unknown): RustString;
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
@@ -1147,10 +1136,11 @@ export function main(): undefined {
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 			"transactionTotal"(arg0: unknown): bigint;
-			"summary"(arg0: unknown): string;
+			"summary"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1163,14 +1153,14 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn fixtures::program_bank::Account>",
-		identity: "90efb90ef6a401fbe797584408baa1ca",
+		identity: "1d5edf7b01ac43e26e62ec3b0aa55b0e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
 		let unwound4 = false;
 		try {
 			const held2: AccountRule = {
-				name: "positive",
+				name: RustString.from("positive"),
 				check: (account: Dyn<{
 					"ledger"(arg0: unknown): Ledger;
 					"ledgerMut"(arg0: unknown): Ledger;
@@ -1180,7 +1170,7 @@ export function main(): undefined {
 					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 					"transactionTotal"(arg0: unknown): bigint;
-					"summary"(arg0: unknown): string;
+					"summary"(arg0: unknown): RustString;
 				} & {
 					readonly Account: {
 						"ledger"(arg0: unknown): Ledger;
@@ -1191,10 +1181,11 @@ export function main(): undefined {
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"transactionTotal"(arg0: unknown): bigint;
-						"summary"(arg0: unknown): string;
+						"summary"(arg0: unknown): RustString;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: never): void;
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>): boolean => {
 					const dyn: Dyn<{
 						"ledger"(arg0: unknown): Ledger;
@@ -1205,7 +1196,7 @@ export function main(): undefined {
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"transactionTotal"(arg0: unknown): bigint;
-						"summary"(arg0: unknown): string;
+						"summary"(arg0: unknown): RustString;
 					} & {
 						readonly Account: {
 							"ledger"(arg0: unknown): Ledger;
@@ -1216,11 +1207,12 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}> = account;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(account);
 					return Cmp.gt(I64.PartialOrd, dyn.vtable.balanceCents(dyn.data), 0n);
 				}
 			} satisfies AccountRule;
@@ -1230,7 +1222,7 @@ export function main(): undefined {
 				let unwound2 = false;
 				try {
 					s3 = {
-						name: "six-month cushion",
+						name: RustString.from("six-month cushion"),
 						check: (account2: Dyn<{
 							"ledger"(arg0: unknown): Ledger;
 							"ledgerMut"(arg0: unknown): Ledger;
@@ -1240,7 +1232,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1251,10 +1243,11 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}>): boolean => {
 							const dyn2: Dyn<{
 								"ledger"(arg0: unknown): Ledger;
@@ -1265,7 +1258,7 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							} & {
 								readonly Account: {
 									"ledger"(arg0: unknown): Ledger;
@@ -1276,11 +1269,12 @@ export function main(): undefined {
 									"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 									"transactionTotal"(arg0: unknown): bigint;
-									"summary"(arg0: unknown): string;
+									"summary"(arg0: unknown): RustString;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}> = account2;
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}> = deref(account2);
 							return Cmp.ge(I64.PartialOrd, dyn2.vtable.balanceCents(dyn2.data), 50000n);
 						}
 					} satisfies AccountRule;
@@ -1315,7 +1309,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1326,10 +1320,11 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = item;
 						let v3!: Arguments;
 						const dyn3: Dyn<{
@@ -1341,7 +1336,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1352,13 +1347,14 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = account3;
-						const args5: [string] = [dyn3.vtable.summary(dyn3.data)] satisfies [string];
-						const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(account3);
+						const args5: [RustString] = [dyn3.vtable.summary(dyn3.data)] satisfies [RustString];
+						const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 						v3 = Fmt.compose(["", "\n"], args6, [{
 							arg: 0,
 							fill: " ",
@@ -1381,7 +1377,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1392,13 +1388,14 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = account3;
-						const args7: [string] = [money(dyn4.vtable.transactionTotal(dyn4.data))] satisfies [string];
-						const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(account3);
+						const args7: [RustString] = [money(dyn4.vtable.transactionTotal(dyn4.data))] satisfies [RustString];
+						const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 						v4 = Fmt.compose(["transaction total ", "\n"], args8, [{
 							arg: 0,
 							fill: " ",
@@ -1411,8 +1408,35 @@ export function main(): undefined {
 							debugHex: null
 						}]);
 						print(v4);
-						const results: [string, boolean][] = Iter.collectVec(Iter.map(Vec.iter(rules), (rule: AccountRule): [string, boolean] => {
-							return [rule.name, AccountRule.evaluate(rule, account3)] satisfies [string, boolean];
+						const s4: ArrayIter<AccountRule> = Vec.iter(rules);
+						const account4: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = account3;
+						const results: [string, boolean][] = Iter.collectVec(Iter.map(s4, (rule: AccountRule): [string, boolean] => {
+							return [rule.name.text, AccountRule.evaluate(rule, account4)] satisfies [string, boolean];
 						}), void 0, {
 							size: 24,
 							align: 8,
@@ -1452,7 +1476,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1463,11 +1487,12 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = account3;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(account3);
 						loop2: for (const item2 of dyn5.vtable.ledger(dyn5.data).transactions) {
 							const transaction: Transaction = item2;
 							let matched: boolean = false;
@@ -1475,15 +1500,15 @@ export function main(): undefined {
 							if (!matched && true && transaction.tag === "Interest" && (rate = transaction.rate, true)) {
 								matched = true;
 								let v6!: Arguments;
-								const args11: [string, string, number] = [
+								const args11: [string, RustString, number] = [
 									Transaction.label(transaction),
 									money(Transaction.signedCents(transaction)),
 									rate
-								] satisfies [string, string, number];
+								] satisfies [string, RustString, number];
 								const args12: Argument[] = [
 									Fmt.arg(args11[0], Str.Display.fmt),
-									Fmt.arg(args11[1], Str.Display.fmt),
-									Fmt.arg(args11[2], F64.Display.fmt)
+									Fmt.arg(args11[1], RustString.Display.fmt),
+									Fmt.arg(args11[2], RustString.unspecialized(F64.Display).fmt)
 								] satisfies Argument[];
 								v6 = Fmt.compose([
 									"  ",
@@ -1530,8 +1555,8 @@ export function main(): undefined {
 							if (!matched && true) {
 								matched = true;
 								let v7!: Arguments;
-								const args13: [string, string] = [Transaction.label(transaction), money(Transaction.signedCents(transaction))] satisfies [string, string];
-								const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+								const args13: [string, RustString] = [Transaction.label(transaction), money(Transaction.signedCents(transaction))] satisfies [string, RustString];
+								const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 								v7 = Fmt.compose([
 									"  ",
 									" ",
@@ -1564,7 +1589,7 @@ export function main(): undefined {
 							}
 						}
 					}
-					const bankTotal: bigint = Iter.sum(Iter.map(Iter.filter(Vec.iter(accounts), (account4: Dyn<{
+					const bankTotal: bigint = Iter.sum(Iter.map(Iter.filter(Vec.iter(accounts), (account5: Dyn<{
 						"ledger"(arg0: unknown): Ledger;
 						"ledgerMut"(arg0: unknown): Ledger;
 						"accountType"(arg0: unknown): string;
@@ -1573,7 +1598,7 @@ export function main(): undefined {
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"transactionTotal"(arg0: unknown): bigint;
-						"summary"(arg0: unknown): string;
+						"summary"(arg0: unknown): RustString;
 					} & {
 						readonly Account: {
 							"ledger"(arg0: unknown): Ledger;
@@ -1584,10 +1609,11 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>): boolean => {
 						const dyn6: Dyn<{
 							"ledger"(arg0: unknown): Ledger;
@@ -1598,7 +1624,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1609,13 +1635,14 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = account4;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(account5);
 						return Cmp.gt(I64.PartialOrd, dyn6.vtable.balanceCents(dyn6.data), 0n);
-					}), (account5: Dyn<{
+					}), (account6: Dyn<{
 						"ledger"(arg0: unknown): Ledger;
 						"ledgerMut"(arg0: unknown): Ledger;
 						"accountType"(arg0: unknown): string;
@@ -1624,7 +1651,7 @@ export function main(): undefined {
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 						"transactionTotal"(arg0: unknown): bigint;
-						"summary"(arg0: unknown): string;
+						"summary"(arg0: unknown): RustString;
 					} & {
 						readonly Account: {
 							"ledger"(arg0: unknown): Ledger;
@@ -1635,10 +1662,11 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>): bigint => {
 						const dyn7: Dyn<{
 							"ledger"(arg0: unknown): Ledger;
@@ -1649,7 +1677,7 @@ export function main(): undefined {
 							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 							"transactionTotal"(arg0: unknown): bigint;
-							"summary"(arg0: unknown): string;
+							"summary"(arg0: unknown): RustString;
 						} & {
 							readonly Account: {
 								"ledger"(arg0: unknown): Ledger;
@@ -1660,16 +1688,17 @@ export function main(): undefined {
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
 								"transactionTotal"(arg0: unknown): bigint;
-								"summary"(arg0: unknown): string;
+								"summary"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = account5;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(account6);
 						return dyn7.vtable.balanceCents(dyn7.data);
 					}), I64);
 					let v8!: Arguments;
-					const args15: [string] = [money(bankTotal)] satisfies [string];
-					const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+					const args15: [RustString] = [money(bankTotal)] satisfies [RustString];
+					const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 					v8 = Fmt.compose(["bank total ", "\n"], args16, [{
 						arg: 0,
 						fill: " ",
@@ -1727,3 +1756,119 @@ export function panicCaseOverdraw(): undefined {
 	}]);
 	panicArguments(v, panicSite13);
 }
+export const impl0 = { fmt: (arg0: Transaction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Transaction, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { fmt: (arg0: BankError, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { clone: (arg0: BankError, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl6 = { eq: (arg0: BankError, arg1: BankError, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl8 = { fmt: (arg0: BankError, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl9 = { source: (value: BankError) => {
+	return null;
+} };
+export const impl10 = { fmt: (arg0: Ledger, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl12 = { fmt: (arg0: CheckingAccount, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl14 = {
+	ledger: (arg0: CheckingAccount) => {
+		return ledger(arg0);
+	},
+	ledgerMut: (arg0: CheckingAccount | Ref<CheckingAccount>) => {
+		return ledgerMut(deref(arg0));
+	},
+	accountType: (arg0: CheckingAccount) => {
+		return accountType(arg0);
+	},
+	owner: (arg0: CheckingAccount) => {
+		return owner<CheckingAccount>(arg0, impl14);
+	},
+	balanceCents: (arg0: CheckingAccount) => {
+		return balanceCents<CheckingAccount>(arg0, impl14);
+	},
+	deposit: (arg0: CheckingAccount, arg1: bigint, arg2: string) => {
+		return deposit<CheckingAccount>(arg0, arg1, arg2, impl14);
+	},
+	withdraw: (arg0: CheckingAccount, arg1: bigint, arg2: string) => {
+		return withdraw<CheckingAccount>(arg0, arg1, arg2, impl14);
+	},
+	transactionTotal: (arg0: CheckingAccount) => {
+		return transactionTotal<CheckingAccount>(arg0, impl14, {
+			size: 72,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::program_bank::CheckingAccount",
+			identity: "a694b0b033dd482466e61cf686d2efdc",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	},
+	summary: (arg0: CheckingAccount) => {
+		return summary<CheckingAccount>(arg0, impl14);
+	}
+};
+export const impl15 = { fmt: (arg0: SavingsAccount, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl17 = {
+	ledger: (arg0: SavingsAccount) => {
+		return ledger2(arg0);
+	},
+	ledgerMut: (arg0: SavingsAccount | Ref<SavingsAccount>) => {
+		return ledgerMut2(deref(arg0));
+	},
+	accountType: (arg0: SavingsAccount) => {
+		return accountType2(arg0);
+	},
+	owner: (arg0: SavingsAccount) => {
+		return owner<SavingsAccount>(arg0, impl17);
+	},
+	balanceCents: (arg0: SavingsAccount) => {
+		return balanceCents<SavingsAccount>(arg0, impl17);
+	},
+	deposit: (arg0: SavingsAccount, arg1: bigint, arg2: string) => {
+		return deposit<SavingsAccount>(arg0, arg1, arg2, impl17);
+	},
+	withdraw: (arg0: SavingsAccount, arg1: bigint, arg2: string) => {
+		return withdraw<SavingsAccount>(arg0, arg1, arg2, impl17);
+	},
+	transactionTotal: (arg0: SavingsAccount) => {
+		return transactionTotal<SavingsAccount>(arg0, impl17, {
+			size: 64,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::program_bank::SavingsAccount",
+			identity: "b61afc02e1fa56035e28c080d36316ef",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	},
+	summary: (arg0: SavingsAccount) => {
+		return summary<SavingsAccount>(arg0, impl17);
+	}
+};

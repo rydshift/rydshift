@@ -2,20 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Str, Fmt, format, print, Cmp, ok, err, panicLiteral, Location } from "@rydshift/mirror";
+import { I32, Str, RustString, Fmt, print, Cmp, ok, err, panicLiteral, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/constructor_fix_test.rs", 23, 9);
 const panicSite1 = Location.at("fixtures/src/constructor_fix_test.rs", 29, 9);
 const panicSite2 = Location.at("fixtures/src/constructor_fix_test.rs", 45, 16);
 export type TestClass = {
 	value: number;
-	name: string;
+	name: RustString;
 };
 export const TestClass = {
 	make: function(value: number): TestClass {
 		return {
 			value,
-			name: Fmt.display("Test", Str.Display.fmt)
+			name: RustString.toString("Test", Str.Display)
 		} satisfies TestClass;
 	},
 	createDefault: function(): TestClass {
@@ -33,29 +33,29 @@ export const TestClass = {
 		v = self;
 		return v;
 	},
-	validate: function(self: TestClass): Result<undefined, string> {
+	validate: function(self: TestClass): Result<undefined, RustString> {
 		if (Cmp.ge(I32.PartialOrd, self.value, 0)) {
 			return ok(void 0);
 		} else {
-			return err(Fmt.display("Value cannot be negative", Str.Display.fmt));
+			return err(RustString.toString("Value cannot be negative", Str.Display));
 		}
 	},
-	getDoubled: function(self: TestClass): Result<number, string> {
+	getDoubled: function(self: TestClass): Result<number, RustString> {
 		if (Cmp.le(I32.PartialOrd, self.value, 1e3)) {
 			return ok(I32.Mul.mul(self.value, 2, panicSite2));
 		} else {
-			return err(Fmt.display("Value too large to double", Str.Display.fmt));
+			return err(RustString.toString("Value too large to double", Str.Display));
 		}
 	},
-	resetIfValid: function(self: TestClass): Result<undefined, string> {
-		let patternValue: Result<undefined, string> = TestClass.validate(self);
+	resetIfValid: function(self: TestClass): Result<undefined, RustString> {
+		let patternValue: Result<undefined, RustString> = TestClass.validate(self);
 		let matched: boolean = false;
 		if (!matched && true && patternValue.ok) {
 			matched = true;
 			self.value = 0;
 			return ok(void 0);
 		}
-		let e!: string;
+		let e!: RustString;
 		if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
 			matched = true;
 			return err(e);
@@ -73,21 +73,21 @@ export function testMethodChaining(): number {
 	TestClass.increment(TestClass.multiply(TestClass.increment(instance), 3));
 	return instance.value;
 }
-export function testVoidResult(): string {
+export function testVoidResult(): RustString {
 	let instance: TestClass = TestClass.make(10);
-	let patternValue: Result<undefined, string> = TestClass.validate(instance);
+	let patternValue: Result<undefined, RustString> = TestClass.validate(instance);
 	let matched: boolean = false;
 	if (!matched && true && patternValue.ok) {
 		matched = true;
-		return Fmt.display("Validation passed", Str.Display.fmt);
+		return RustString.toString("Validation passed", Str.Display);
 	}
-	let e!: string;
+	let e!: RustString;
 	if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string] = [e] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [e] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Validation failed: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -99,19 +99,19 @@ export function testVoidResult(): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testValueResult(): string {
+export function testValueResult(): RustString {
 	const instance: TestClass = TestClass.make(25);
-	let patternValue: Result<number, string> = TestClass.getDoubled(instance);
+	let patternValue: Result<number, RustString> = TestClass.getDoubled(instance);
 	let matched: boolean = false;
 	let doubled!: number;
 	if (!matched && true && patternValue.ok && (doubled = patternValue.value, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [doubled] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -126,16 +126,16 @@ export function testValueResult(): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
-	let e!: string;
+	let e!: RustString;
 	if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
 		matched = true;
-		let v3!: string;
+		let v3!: RustString;
 		let v4!: Arguments;
-		const args3: [string] = [e] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [e] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Error: ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -147,26 +147,26 @@ export function testValueResult(): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultChain(): string {
+export function testResultChain(): RustString {
 	let instance: TestClass = TestClass.make(-5);
-	let patternValue: Result<undefined, string> = TestClass.resetIfValid(instance);
+	let patternValue: Result<undefined, RustString> = TestClass.resetIfValid(instance);
 	let matched: boolean = false;
 	if (!matched && true && patternValue.ok) {
 		matched = true;
-		return Fmt.display("Reset successful", Str.Display.fmt);
+		return RustString.toString("Reset successful", Str.Display);
 	}
-	let e!: string;
+	let e!: RustString;
 	if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string] = [e] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [e] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Reset failed: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -178,7 +178,7 @@ export function testResultChain(): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
@@ -216,10 +216,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const voidResult: string = testVoidResult();
+	const voidResult: RustString = testVoidResult();
 	let v3!: Arguments;
-	const args5: [string] = [voidResult] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [voidResult] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["Void Result test: ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -232,10 +232,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const valueResult: string = testValueResult();
+	const valueResult: RustString = testValueResult();
 	let v4!: Arguments;
-	const args7: [string] = [valueResult] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [valueResult] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["Value Result test: ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -248,10 +248,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const chainResult: string = testResultChain();
+	const chainResult: RustString = testResultChain();
 	let v5!: Arguments;
-	const args9: [string] = [chainResult] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [chainResult] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["Result chain test: ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",

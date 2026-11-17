@@ -1,0 +1,2366 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, Cmp, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_sequences.rs", 37, 13);
+const panicSite1 = Location.at("fixtures/src/std_drop_sequences.rs", 89, 76);
+const panicSite2 = Location.at("fixtures/src/std_drop_sequences.rs", 91, 70);
+const panicSite3 = Location.at("fixtures/src/std_drop_sequences.rs", 256, 21);
+const panicSite4 = Location.at("fixtures/src/std_drop_sequences.rs", 264, 69);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue4(value: [number, Noisy]): void {
+	dropGlue0(value[1]);
+}
+function dropGlue3(value: Option<[number, Noisy]>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+function dropGlue5(value: HashMap<number, Noisy, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+function dropGlue6(value: HashSet<Noisy, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry);
+	}
+}
+function dropGlue8(value: VecDeque<Noisy>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue7(value: Option<VecDeque<Noisy>>): void {
+	if (value !== null) {
+		dropGlue8(value);
+	}
+}
+function dropGlue9(value: Result<VecDeque<Noisy>, Noisy>): void {
+	if (value.ok) {
+		dropGlue8(value.value);
+	} else {
+		dropGlue0(value.error);
+	}
+}
+function dropGlue11(value: BTreeSet<Noisy>): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue10(value: Result<BTreeSet<Noisy>, Noisy>): void {
+	if (value.ok) {
+		dropGlue11(value.value);
+	} else {
+		dropGlue0(value.error);
+	}
+}
+function dropGlue12(value: Result<HashSet<Noisy, RandomState>, Noisy>): void {
+	if (value.ok) {
+		dropGlue6(value.value);
+	} else {
+		dropGlue0(value.error);
+	}
+}
+function dropGlue14(value: BinaryHeap<Noisy>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue13(value: Result<BinaryHeap<Noisy>, Noisy>): void {
+	if (value.ok) {
+		dropGlue14(value.value);
+	} else {
+		dropGlue0(value.error);
+	}
+}
+function dropGlue16(value: HashMap<number, Noisy, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+function dropGlue15(value: Option<HashMap<number, Noisy, RandomState>>): void {
+	if (value !== null) {
+		dropGlue16(value);
+	}
+}
+function dropGlue17(value: Option<HashSet<Noisy, RandomState>>): void {
+	if (value !== null) {
+		dropGlue6(value);
+	}
+}
+function dropGlue19(value: BTreeMap<number, Noisy>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue18(value: Option<BTreeMap<number, Noisy>>): void {
+	if (value !== null) {
+		dropGlue19(value);
+	}
+}
+function dropGlue20(value: Option<BTreeSet<Noisy>>): void {
+	if (value !== null) {
+		dropGlue11(value);
+	}
+}
+function dropGlue21(value: Option<BinaryHeap<Noisy>>): void {
+	if (value !== null) {
+		dropGlue14(value);
+	}
+}
+function dropGlue22(value: Option<Noisy>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element);
+	});
+}
+type Noisy = {
+	name: string;
+	panic: boolean;
+};
+const Noisy = {
+	quiet: function(name: string): Noisy {
+		return {
+			name,
+			panic: false
+		} satisfies Noisy;
+	},
+	panicking: function(name: string): Noisy {
+		return {
+			name,
+			panic: true
+		} satisfies Noisy;
+	}
+};
+export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "panic"], [self.name, self.panic], [Str.Debug, Bool.Debug]);
+}
+export function clone(self: Noisy): Noisy {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["clone ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return {
+		name: self.name,
+		panic: false
+	} satisfies Noisy;
+}
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panic) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+export function eq(self: Noisy, other: Noisy): boolean {
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self.name, other.name);
+}
+export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Noisy, other: Noisy): OrderingType {
+	return Str.Ord.cmp(self.name, other.name);
+}
+export function hash<H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	Str.Hash.hash(self.name, state);
+	return;
+}
+function repeats(): undefined {
+	const held: RepeatIter<Noisy> = Iter.repeat(Noisy.quiet("repeated"), impl2, dropGlue0);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const taken: Noisy[] = Iter.collectVec(Iter.take(held, s), dropGlue0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_drop_sequences::Noisy",
+		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let live2 = true;
+	{
+		let unwound17 = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(taken))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["repeat gave ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live2 = false;
+			dropGlue1(taken);
+			const held2: Noisy = Noisy.quiet("repeated none");
+			let s2!: number;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = IntegerCrossing.narrowHybrid(0);
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const none: Noisy[] = Iter.collectVec(Iter.repeatN(held2, s2, impl2, dropGlue0), dropGlue0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::std_drop_sequences::Noisy",
+				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound16 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(none))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["repeat_n of none gave ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const held3: Noisy = Noisy.quiet("repeated thrice");
+					let s3!: number;
+					let live4 = true;
+					{
+						let unwound3 = false;
+						try {
+							s3 = IntegerCrossing.narrowHybrid(3);
+							live4 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
+									dropGlue0(held3);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live4) {
+									dropGlue0(held3);
+								}
+							}
+						}
+					}
+					const all: Noisy[] = Iter.collectVec(Iter.repeatN(held3, s3, impl2, dropGlue0), dropGlue0, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 16,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::std_drop_sequences::Noisy",
+						identity: "9e050142effd9389bef8b5a7e3e43c12",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let live5 = true;
+					{
+						let unwound15 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(all))] satisfies [number | bigint];
+							const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["repeat_n gave ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live5 = false;
+							dropGlue1(all);
+							const held4: Noisy = Noisy.quiet("repeated partly");
+							let s4!: number;
+							let live6 = true;
+							{
+								let unwound4 = false;
+								try {
+									s4 = IntegerCrossing.narrowHybrid(3);
+									live6 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live6) {
+											dropGlue0(held4);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live6) {
+											dropGlue0(held4);
+										}
+									}
+								}
+							}
+							let some2: RepeatNIter<Noisy> = Iter.repeatN(held4, s4, impl2, dropGlue0);
+							let live7 = true;
+							{
+								let unwound14 = false;
+								try {
+									const first: Option<Noisy> = Iter.next(some2);
+									let live8 = true;
+									{
+										let unwound13 = false;
+										try {
+											let v4!: Arguments;
+											const args7: [boolean] = [Option.isSome(first)] satisfies [boolean];
+											const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["repeat_n began with ", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											live7 = false;
+											Iter.drop(some2);
+											print(Fmt.compose(["repeat_n dropped\n"], [], []));
+											live8 = false;
+											dropGlue2(first);
+											const held5: Noisy = Noisy.quiet("repeated counted");
+											let s5!: number;
+											let live9 = true;
+											{
+												let unwound5 = false;
+												try {
+													s5 = IntegerCrossing.narrowHybrid(3);
+													live9 = false;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live9) {
+															dropGlue0(held5);
+														}
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														if (live9) {
+															dropGlue0(held5);
+														}
+													}
+												}
+											}
+											const counted: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.repeatN(held5, s5, impl2, dropGlue0), dropGlue0, panicSite1));
+											let v5!: Arguments;
+											const args9: [number | bigint] = [counted] satisfies [number | bigint];
+											const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["repeat_n counted ", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											const held6: Noisy = Noisy.quiet("repeated last");
+											let s6!: number;
+											let live10 = true;
+											{
+												let unwound6 = false;
+												try {
+													s6 = IntegerCrossing.narrowHybrid(3);
+													live10 = false;
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (live10) {
+															dropGlue0(held6);
+														}
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														if (live10) {
+															dropGlue0(held6);
+														}
+													}
+												}
+											}
+											const last: Option<Noisy> = Iter.last(Iter.repeatN(held6, s6, impl2, dropGlue0), dropGlue0, panicSite2);
+											let live11 = true;
+											{
+												let unwound12 = false;
+												try {
+													let v6!: Arguments;
+													const args11: [boolean] = [Option.isSome(last)] satisfies [boolean];
+													const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["repeat_n last is ", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													live11 = false;
+													dropGlue2(last);
+													const held7: Noisy = Noisy.quiet("repeated skipped past");
+													let s7!: number;
+													let live12 = true;
+													{
+														let unwound7 = false;
+														try {
+															s7 = IntegerCrossing.narrowHybrid(2);
+															live12 = false;
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (live12) {
+																	dropGlue0(held7);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (live12) {
+																	dropGlue0(held7);
+																}
+															}
+														}
+													}
+													let skipped: RepeatNIter<Noisy> = Iter.repeatN(held7, s7, impl2, dropGlue0);
+													let live13 = true;
+													{
+														let unwound11 = false;
+														try {
+															const beyond: Option<Noisy> = Iter.nth(skipped, IntegerCrossing.narrowHybrid(5), dropGlue0);
+															{
+																let unwound10 = false;
+																try {
+																	let v7!: Arguments;
+																	const args13: [boolean] = [Option.isSome(beyond)] satisfies [boolean];
+																	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+																	v7 = Fmt.compose(["repeat_n past its end gave ", "\n"], args14, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v7);
+																	live13 = false;
+																	Iter.drop(skipped);
+																	const held8: RepeatIter<Noisy> = Iter.repeat(Noisy.quiet("repeated under take"), impl2, dropGlue0);
+																	let s8!: number;
+																	let live14 = true;
+																	{
+																		let unwound8 = false;
+																		try {
+																			s8 = IntegerCrossing.narrowHybrid(1);
+																			live14 = false;
+																		} catch (thrown8) {
+																			unwound8 = true;
+																			unwinding(thrown8, () => {
+																				if (live14) {
+																					Iter.drop(held8);
+																				}
+																			});
+																			throw thrown8;
+																		} finally {
+																			if (!unwound8) {
+																				if (live14) {
+																					Iter.drop(held8);
+																				}
+																			}
+																		}
+																	}
+																	const taken2: TakeIter<Noisy> = Iter.take(held8, s8);
+																	let live15 = true;
+																	{
+																		let unwound9 = false;
+																		try {
+																			print(Fmt.compose(["repeat taken\n"], [], []));
+																			live15 = false;
+																			Iter.drop(taken2);
+																			return;
+																		} catch (thrown9) {
+																			unwound9 = true;
+																			unwinding(thrown9, () => {
+																				if (live15) {
+																					Iter.drop(taken2);
+																				}
+																			});
+																			throw thrown9;
+																		} finally {
+																			if (!unwound9) {
+																				if (live15) {
+																					Iter.drop(taken2);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown10) {
+																	unwound10 = true;
+																	unwinding(thrown10, () => {
+																		dropGlue2(beyond);
+																	});
+																	throw thrown10;
+																} finally {
+																	if (!unwound10) {
+																		dropGlue2(beyond);
+																	}
+																}
+															}
+														} catch (thrown11) {
+															unwound11 = true;
+															unwinding(thrown11, () => {
+																if (live13) {
+																	Iter.drop(skipped);
+																}
+															});
+															throw thrown11;
+														} finally {
+															if (!unwound11) {
+																if (live13) {
+																	Iter.drop(skipped);
+																}
+															}
+														}
+													}
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
+														if (live11) {
+															dropGlue2(last);
+														}
+													});
+													throw thrown12;
+												} finally {
+													if (!unwound12) {
+														if (live11) {
+															dropGlue2(last);
+														}
+													}
+												}
+											}
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												if (live8) {
+													dropGlue2(first);
+												}
+											});
+											throw thrown13;
+										} finally {
+											if (!unwound13) {
+												if (live8) {
+													dropGlue2(first);
+												}
+											}
+										}
+									}
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
+										if (live7) {
+											Iter.drop(some2);
+										}
+									});
+									throw thrown14;
+								} finally {
+									if (!unwound14) {
+										if (live7) {
+											Iter.drop(some2);
+										}
+									}
+								}
+							}
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
+								if (live5) {
+									dropGlue1(all);
+								}
+							});
+							throw thrown15;
+						} finally {
+							if (!unwound15) {
+								if (live5) {
+									dropGlue1(all);
+								}
+							}
+						}
+					}
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						dropGlue1(none);
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						dropGlue1(none);
+					}
+				}
+			}
+		} catch (thrown17) {
+			unwound17 = true;
+			unwinding(thrown17, () => {
+				if (live2) {
+					dropGlue1(taken);
+				}
+			});
+			throw thrown17;
+		} finally {
+			if (!unwound17) {
+				if (live2) {
+					dropGlue1(taken);
+				}
+			}
+		}
+	}
+}
+function iterators(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Noisy = Noisy.quiet("vec first");
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = Noisy.quiet("vec second");
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Noisy.quiet("vec third");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	let values: ArrayIter<Noisy> = Vec.intoIter<Noisy>(Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Noisy[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_drop_sequences::Noisy",
+		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue0);
+	let live3 = true;
+	{
+		let unwound13 = false;
+		try {
+			const first: Option<Noisy> = Iter.next(values);
+			let live4 = true;
+			{
+				let unwound12 = false;
+				try {
+					let v!: Arguments;
+					const args: [string] = [Option.mapOr(Option.asRef(first), "none", (value: Noisy): string => {
+						return value.name;
+					})] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["vec iterator gave ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live3 = false;
+					Iter.drop(values);
+					print(Fmt.compose(["vec iterator dropped\n"], [], []));
+					live4 = false;
+					dropGlue2(first);
+					let map: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+						...I32.PartialEq,
+						isEq: true
+					}, {
+						size: 32,
+						align: 8,
+						niche: {
+							offset: 24,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "(i32, fixtures::std_drop_sequences::Noisy)",
+						identity: "4887bd66549ae2f6c865bcc7dd02594b",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+					let live5 = true;
+					{
+						let unwound11 = false;
+						try {
+							let tmp!: Option<Noisy> | undefined;
+							{
+								let unwound3 = false;
+								try {
+									const t: Option<Noisy> = HashMap.insert(map, 1, Noisy.quiet("map only value"), { value: dropGlue0 });
+									tmp = t;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (tmp !== void 0) {
+											dropGlue2(tmp);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (tmp !== void 0) {
+											dropGlue2(tmp);
+										}
+									}
+								}
+							}
+							live5 = false;
+							const iterator: ArrayIter<[number, Noisy]> = HashMap.intoIter(map, void 0, { value: dropGlue0 });
+							let live6 = true;
+							{
+								let unwound10 = false;
+								try {
+									print(Fmt.compose(["map iterator made\n"], [], []));
+									live6 = false;
+									Iter.drop(iterator);
+									let set: HashSet<Noisy, RandomState> = HashSet.new(impl8, {
+										...impl4,
+										isEq: true
+									}, {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 16,
+											bytes: 1,
+											start: 0n,
+											end: 1n
+										},
+										copy: false,
+										freeze: true,
+										name: "fixtures::std_drop_sequences::Noisy",
+										identity: "9e050142effd9389bef8b5a7e3e43c12",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
+									let live7 = true;
+									{
+										let unwound9 = false;
+										try {
+											HashSet.insert(set, Noisy.quiet("set only element"), dropGlue0);
+											live7 = false;
+											let iterator2: Iter<Noisy> = HashSet.iter(set);
+											let live8 = true;
+											{
+												let unwound8 = false;
+												try {
+													const taken: Option<Noisy> = Iter.next(iterator2);
+													let live9 = true;
+													{
+														let unwound7 = false;
+														try {
+															let v2!: Arguments;
+															const args3: [boolean] = [Option.isSome(taken)] satisfies [boolean];
+															const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+															v2 = Fmt.compose(["set iterator gave ", "\n"], args4, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v2);
+															live8 = false;
+															Iter.drop(iterator2);
+															live9 = false;
+															dropGlue2(taken);
+															let map2: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+																...I32.PartialEq,
+																isEq: true
+															}, {
+																size: 32,
+																align: 8,
+																niche: {
+																	offset: 24,
+																	bytes: 1,
+																	start: 0n,
+																	end: 1n
+																},
+																copy: false,
+																freeze: true,
+																name: "(i32, fixtures::std_drop_sequences::Noisy)",
+																identity: "4887bd66549ae2f6c865bcc7dd02594b",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+															let live10 = true;
+															{
+																let unwound6 = false;
+																try {
+																	let tmp2!: Option<Noisy> | undefined;
+																	{
+																		let unwound4 = false;
+																		try {
+																			const t2: Option<Noisy> = HashMap.insert(map2, 1, Noisy.quiet("map value left"), { value: dropGlue0 });
+																			tmp2 = t2;
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
+																				if (tmp2 !== void 0) {
+																					dropGlue2(tmp2);
+																				}
+																			});
+																			throw thrown4;
+																		} finally {
+																			if (!unwound4) {
+																				if (tmp2 !== void 0) {
+																					dropGlue2(tmp2);
+																				}
+																			}
+																		}
+																	}
+																	live10 = false;
+																	let iterator3: ArrayIter<[number, Noisy]> = HashMap.intoIter(map2, void 0, { value: dropGlue0 });
+																	let live11 = true;
+																	{
+																		let unwound5 = false;
+																		try {
+																			dropGlue3(Iter.next(iterator3));
+																			print(Fmt.compose(["map iterator emptied\n"], [], []));
+																			live11 = false;
+																			Iter.drop(iterator3);
+																			return;
+																		} catch (thrown5) {
+																			unwound5 = true;
+																			unwinding(thrown5, () => {
+																				if (live11) {
+																					Iter.drop(iterator3);
+																				}
+																			});
+																			throw thrown5;
+																		} finally {
+																			if (!unwound5) {
+																				if (live11) {
+																					Iter.drop(iterator3);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown6) {
+																	unwound6 = true;
+																	unwinding(thrown6, () => {
+																		if (live10) {
+																			dropGlue5(map2);
+																		}
+																	});
+																	throw thrown6;
+																} finally {
+																	if (!unwound6) {
+																		if (live10) {
+																			dropGlue5(map2);
+																		}
+																	}
+																}
+															}
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (live9) {
+																	dropGlue2(taken);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (live9) {
+																	dropGlue2(taken);
+																}
+															}
+														}
+													}
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														if (live8) {
+															Iter.drop(iterator2);
+														}
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														if (live8) {
+															Iter.drop(iterator2);
+														}
+													}
+												}
+											}
+										} catch (thrown9) {
+											unwound9 = true;
+											unwinding(thrown9, () => {
+												if (live7) {
+													dropGlue6(set);
+												}
+											});
+											throw thrown9;
+										} finally {
+											if (!unwound9) {
+												if (live7) {
+													dropGlue6(set);
+												}
+											}
+										}
+									}
+								} catch (thrown10) {
+									unwound10 = true;
+									unwinding(thrown10, () => {
+										if (live6) {
+											Iter.drop(iterator);
+										}
+									});
+									throw thrown10;
+								} finally {
+									if (!unwound10) {
+										if (live6) {
+											Iter.drop(iterator);
+										}
+									}
+								}
+							}
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
+								if (live5) {
+									dropGlue5(map);
+								}
+							});
+							throw thrown11;
+						} finally {
+							if (!unwound11) {
+								if (live5) {
+									dropGlue5(map);
+								}
+							}
+						}
+					}
+				} catch (thrown12) {
+					unwound12 = true;
+					unwinding(thrown12, () => {
+						if (live4) {
+							dropGlue2(first);
+						}
+					});
+					throw thrown12;
+				} finally {
+					if (!unwound12) {
+						if (live4) {
+							dropGlue2(first);
+						}
+					}
+				}
+			}
+		} catch (thrown13) {
+			unwound13 = true;
+			unwinding(thrown13, () => {
+				if (live3) {
+					Iter.drop(values);
+				}
+			});
+			throw thrown13;
+		} finally {
+			if (!unwound13) {
+				if (live3) {
+					Iter.drop(values);
+				}
+			}
+		}
+	}
+}
+function items(stopAt: number | bigint): MapIter<[number | bigint, string], Option<Noisy>> {
+	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
+		"gathered first",
+		"gathered second",
+		"never reached"
+	] satisfies string[], void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), closureOf$14629720482148429004_250301(stopAt));
+}
+function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Noisy, Noisy>> {
+	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
+		"gathered first",
+		"gathered second",
+		"never reached"
+	] satisfies string[], void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), closureOf$14629720482148429004_250333(stopAt));
+}
+function keyed(stopAt: number): MapIter<[number, string], Option<[number, Noisy]>> {
+	return Iter.map(Vec.intoIter<[number, string]>([
+		[0, "gathered first"] satisfies [number, string],
+		[1, "gathered second"] satisfies [number, string],
+		[2, "never reached"] satisfies [number, string]
+	] satisfies [number, string][], void 0, "positional"), closureOf$14629720482148429004_250374(stopAt));
+}
+function collections(): undefined {
+	const stopped: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(items(2), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_drop_sequences::Noisy",
+		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
+	{
+		let unwound11 = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [Option.isNone(stopped)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["deque stopped ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const stopped2: Option<BinaryHeap<Noisy>> = Iter.collectOptionBinaryHeap(items(2), impl6, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::std_drop_sequences::Noisy",
+				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
+			{
+				let unwound10 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [boolean] = [Option.isNone(stopped2)] satisfies [boolean];
+					const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["heap stopped ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const stopped3: Option<BTreeSet<Noisy>> = Iter.collectOptionBTreeSet(items(2), impl7, impl6, {
+						...impl4,
+						isEq: true
+					}, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 16,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::std_drop_sequences::Noisy",
+						identity: "9e050142effd9389bef8b5a7e3e43c12",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, dropGlue0);
+					{
+						let unwound9 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [boolean] = [Option.isNone(stopped3)] satisfies [boolean];
+							const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["tree set stopped ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							const stopped4: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(keyed(2), U8.Ord, {
+								...U8.PartialEq,
+								isEq: true
+							}, {
+								size: 32,
+								align: 8,
+								niche: {
+									offset: 24,
+									bytes: 1,
+									start: 0n,
+									end: 1n
+								},
+								copy: false,
+								freeze: true,
+								name: "(u8, fixtures::std_drop_sequences::Noisy)",
+								identity: "41ede79e36573e92f9451d0fb20a9573",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}, { value: dropGlue0 });
+							{
+								let unwound8 = false;
+								try {
+									let v4!: Arguments;
+									const args7: [boolean] = [Option.isNone(stopped4)] satisfies [boolean];
+									const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["tree map stopped ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									const stopped5: Option<HashSet<Noisy, RandomState>> = Iter.collectOptionHashSet(items(1), impl8, {
+										...impl4,
+										isEq: true
+									}, RandomState.Default, RandomState.BuildHasher, {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 16,
+											bytes: 1,
+											start: 0n,
+											end: 1n
+										},
+										copy: false,
+										freeze: true,
+										name: "fixtures::std_drop_sequences::Noisy",
+										identity: "9e050142effd9389bef8b5a7e3e43c12",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}, HashMap.WIDE, dropGlue0);
+									{
+										let unwound7 = false;
+										try {
+											let v5!: Arguments;
+											const args9: [boolean] = [Option.isNone(stopped5)] satisfies [boolean];
+											const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["hash set stopped ", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											const stopped6: Option<HashMap<number, Noisy, RandomState>> = Iter.collectOptionHashMap(keyed(1), U8.Hash, {
+												...U8.PartialEq,
+												isEq: true
+											}, RandomState.Default, RandomState.BuildHasher, {
+												size: 32,
+												align: 8,
+												niche: {
+													offset: 24,
+													bytes: 1,
+													start: 0n,
+													end: 1n
+												},
+												copy: false,
+												freeze: true,
+												name: "(u8, fixtures::std_drop_sequences::Noisy)",
+												identity: "41ede79e36573e92f9451d0fb20a9573",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}, HashMap.WIDE, { value: dropGlue0 });
+											{
+												let unwound6 = false;
+												try {
+													let v6!: Arguments;
+													const args11: [boolean] = [Option.isNone(stopped6)] satisfies [boolean];
+													const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["hash map stopped ", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													const full: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(items(3), {
+														size: 24,
+														align: 8,
+														niche: {
+															offset: 16,
+															bytes: 1,
+															start: 0n,
+															end: 1n
+														},
+														copy: false,
+														freeze: true,
+														name: "fixtures::std_drop_sequences::Noisy",
+														identity: "9e050142effd9389bef8b5a7e3e43c12",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}, dropGlue0);
+													let live = true;
+													{
+														let unwound5 = false;
+														try {
+															let v7!: Arguments;
+															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$14629720482148429004_250575)] satisfies [number | bigint];
+															const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+															v7 = Fmt.compose(["deque gathered ", "\n"], args14, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v7);
+															live = false;
+															dropGlue7(full);
+															const stopped7: Result<VecDeque<Noisy>, Noisy> = Iter.collectResultVecDeque(results(2), {
+																size: 24,
+																align: 8,
+																niche: {
+																	offset: 16,
+																	bytes: 1,
+																	start: 0n,
+																	end: 1n
+																},
+																copy: false,
+																freeze: true,
+																name: "fixtures::std_drop_sequences::Noisy",
+																identity: "9e050142effd9389bef8b5a7e3e43c12",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}, dropGlue0);
+															let live2 = true;
+															{
+																let unwound4 = false;
+																try {
+																	let v8!: Arguments;
+																	const args15: [boolean] = [Result.isErr(stopped7)] satisfies [boolean];
+																	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
+																	v8 = Fmt.compose(["deque result stopped ", "\n"], args16, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v8);
+																	live2 = false;
+																	dropGlue9(stopped7);
+																	const stopped8: Result<BTreeSet<Noisy>, Noisy> = Iter.collectResultBTreeSet(results(2), impl7, impl6, {
+																		...impl4,
+																		isEq: true
+																	}, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 16,
+																			bytes: 1,
+																			start: 0n,
+																			end: 1n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::std_drop_sequences::Noisy",
+																		identity: "9e050142effd9389bef8b5a7e3e43c12",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}, dropGlue0);
+																	let live3 = true;
+																	{
+																		let unwound3 = false;
+																		try {
+																			let v9!: Arguments;
+																			const args17: [boolean] = [Result.isErr(stopped8)] satisfies [boolean];
+																			const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+																			v9 = Fmt.compose(["tree set result stopped ", "\n"], args18, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v9);
+																			live3 = false;
+																			dropGlue10(stopped8);
+																			const stopped9: Result<HashSet<Noisy, RandomState>, Noisy> = Iter.collectResultHashSet(results(1), impl8, {
+																				...impl4,
+																				isEq: true
+																			}, RandomState.Default, RandomState.BuildHasher, {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 16,
+																					bytes: 1,
+																					start: 0n,
+																					end: 1n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "fixtures::std_drop_sequences::Noisy",
+																				identity: "9e050142effd9389bef8b5a7e3e43c12",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			}, HashMap.WIDE, dropGlue0);
+																			let live4 = true;
+																			{
+																				let unwound2 = false;
+																				try {
+																					let v10!: Arguments;
+																					const args19: [boolean] = [Result.isErr(stopped9)] satisfies [boolean];
+																					const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+																					v10 = Fmt.compose(["hash set result stopped ", "\n"], args20, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v10);
+																					live4 = false;
+																					dropGlue12(stopped9);
+																					const full2: Result<BinaryHeap<Noisy>, Noisy> = Iter.collectResultBinaryHeap(results(3), impl6, {
+																						size: 24,
+																						align: 8,
+																						niche: {
+																							offset: 16,
+																							bytes: 1,
+																							start: 0n,
+																							end: 1n
+																						},
+																						copy: false,
+																						freeze: true,
+																						name: "fixtures::std_drop_sequences::Noisy",
+																						identity: "9e050142effd9389bef8b5a7e3e43c12",
+																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																					}, dropGlue0);
+																					let live5 = true;
+																					{
+																						let unwound = false;
+																						try {
+																							let v11!: Arguments;
+																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$14629720482148429004_250701)] satisfies [number | bigint];
+																							const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
+																							v11 = Fmt.compose(["heap result gathered ", "\n"], args22, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v11);
+																							live5 = false;
+																							dropGlue13(full2);
+																							return;
+																						} catch (thrown) {
+																							unwound = true;
+																							unwinding(thrown, () => {
+																								if (live5) {
+																									dropGlue13(full2);
+																								}
+																							});
+																							throw thrown;
+																						} finally {
+																							if (!unwound) {
+																								if (live5) {
+																									dropGlue13(full2);
+																								}
+																							}
+																						}
+																					}
+																				} catch (thrown2) {
+																					unwound2 = true;
+																					unwinding(thrown2, () => {
+																						if (live4) {
+																							dropGlue12(stopped9);
+																						}
+																					});
+																					throw thrown2;
+																				} finally {
+																					if (!unwound2) {
+																						if (live4) {
+																							dropGlue12(stopped9);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
+																				if (live3) {
+																					dropGlue10(stopped8);
+																				}
+																			});
+																			throw thrown3;
+																		} finally {
+																			if (!unwound3) {
+																				if (live3) {
+																					dropGlue10(stopped8);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (live2) {
+																			dropGlue9(stopped7);
+																		}
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		if (live2) {
+																			dropGlue9(stopped7);
+																		}
+																	}
+																}
+															}
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																if (live) {
+																	dropGlue7(full);
+																}
+															});
+															throw thrown5;
+														} finally {
+															if (!unwound5) {
+																if (live) {
+																	dropGlue7(full);
+																}
+															}
+														}
+													}
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														dropGlue15(stopped6);
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														dropGlue15(stopped6);
+													}
+												}
+											}
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												dropGlue17(stopped5);
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												dropGlue17(stopped5);
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue18(stopped4);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue18(stopped4);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue20(stopped3);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue20(stopped3);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						dropGlue21(stopped2);
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						dropGlue21(stopped2);
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				dropGlue7(stopped);
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				dropGlue7(stopped);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	repeats();
+	iterators();
+	collections();
+	return;
+}
+export function panicCaseRepeatNOfNoneDropPanics(): undefined {
+	const held: Noisy = Noisy.panicking("repeated none panics");
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(0);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _none: Noisy[] = Iter.collectVec(Iter.repeatN(held, s, impl2, dropGlue0), dropGlue0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_drop_sequences::Noisy",
+		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(_none);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(_none);
+			}
+		}
+	}
+}
+export function panicCaseRepeatDroppedValuePanics(): undefined {
+	const held: RepeatIter<Noisy> = Iter.repeat(Noisy.panicking("repeated value panics"), impl2, dropGlue0);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(1);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const taken: Noisy[] = Iter.collectVec(Iter.take(held, s), dropGlue0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_drop_sequences::Noisy",
+		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(taken))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["took ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(taken);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(taken);
+			}
+		}
+	}
+}
+export function panicCaseVecIteratorRestDropPanics(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Noisy = Noisy.quiet("vec taken");
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = Noisy.panicking("vec left panics");
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Noisy.quiet("vec left after");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	let values: ArrayIter<Noisy> = Vec.intoIter<Noisy>(Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Noisy[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_drop_sequences::Noisy",
+		identity: "9e050142effd9389bef8b5a7e3e43c12",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue0);
+	let live3 = true;
+	{
+		let unwound4 = false;
+		try {
+			const _first: Option<Noisy> = Iter.next(values);
+			{
+				let unwound3 = false;
+				try {
+					live3 = false;
+					Iter.drop(values);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(_first);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(_first);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live3) {
+					Iter.drop(values);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live3) {
+					Iter.drop(values);
+				}
+			}
+		}
+	}
+}
+export function panicCaseMapIteratorRestDropPanics(): undefined {
+	let map: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 24,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "(i32, fixtures::std_drop_sequences::Noisy)",
+		identity: "4887bd66549ae2f6c865bcc7dd02594b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Option<Noisy> | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: Option<Noisy> = HashMap.insert(map, 1, Noisy.panicking("map left panics"), { value: dropGlue0 });
+					tmp = t;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue2(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue2(tmp);
+						}
+					}
+				}
+			}
+			live = false;
+			const iterator: ArrayIter<[number, Noisy]> = HashMap.intoIter(map, void 0, { value: dropGlue0 });
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					Iter.drop(iterator);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Iter.drop(iterator);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Iter.drop(iterator);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue5(map);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue5(map);
+				}
+			}
+		}
+	}
+}
+export function panicCaseOptionCollectGatheredDropPanics(): undefined {
+	const held: Option<Noisy> = some(Noisy.panicking("gathered panics"));
+	let s!: Option<Noisy>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = some(Noisy.quiet("gathered after"));
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue2(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue2(held);
+				}
+			}
+		}
+	}
+	const items2: Option<Noisy>[] = [
+		held,
+		s,
+		null
+	] satisfies Option<Noisy>[];
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			live2 = false;
+			const _stopped: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(Vec.intoIter<Option<Noisy>>(items2, dropGlue2), {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::std_drop_sequences::Noisy",
+				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
+			{
+				let unwound2 = false;
+				try {
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue7(_stopped);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue7(_stopped);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live2) {
+					dropGlue22(items2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live2) {
+					dropGlue22(items2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultCollectIteratorPanics(): undefined {
+	const items2: MapIter<string, Result<Noisy, Noisy>> = Iter.map(Vec.intoIter<string>(["gathered before", "panicking item"] satisfies string[], void 0, "positional"), (name: string): Result<Noisy, Noisy> => {
+		if ({
+			...RefRecord.sharedPartialEq({
+				...Str.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(name, "panicking item")) {
+			panicArguments(Fmt.compose(["the iterator panics"], [], []), panicSite3);
+		}
+		return ok(Noisy.quiet(name));
+	});
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const _stopped: Result<BTreeSet<Noisy>, Noisy> = Iter.collectResultBTreeSet(items2, impl7, impl6, {
+				...impl4,
+				isEq: true
+			}, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::std_drop_sequences::Noisy",
+				identity: "9e050142effd9389bef8b5a7e3e43c12",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue10(_stopped);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue10(_stopped);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(items2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(items2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseRepeatLastIsInfinite(): undefined {
+	const _last: Option<Noisy> = Iter.last(Iter.repeat(Noisy.quiet("repeated forever"), impl2, dropGlue0), dropGlue0, panicSite4);
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(_last);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(_last);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Noisy, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl4 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl7 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+	return cmp(arg0, arg1);
+} };
+export const impl8 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+const closureOf$14629720482148429004_250301 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Noisy>;
+}["call"] => {
+	const stopAt3: number | bigint = stopAt2;
+	return Island.closureMade("14629720482148429004:250301", [stopAt2], (parameter: [number | bigint, string]): Option<Noisy> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		const s: boolean = Cmp.ne({
+			...Usize.PartialEq,
+			isEq: true
+		}, index, stopAt3);
+		const name2: string = name;
+		return Option.boolThen(s, (): Noisy => {
+			return Noisy.quiet(name2);
+		});
+	});
+};
+Island.registerClosure("14629720482148429004:250301", Island.of<[number | bigint]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader)];
+	}
+}), closureOf$14629720482148429004_250301);
+const closureOf$14629720482148429004_250333 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Noisy, Noisy>;
+}["call"] => {
+	const stopAt3: number | bigint = stopAt2;
+	return Island.closureMade("14629720482148429004:250333", [stopAt2], (parameter: [number | bigint, string]): Result<Noisy, Noisy> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(index, stopAt3)) {
+			return err(Noisy.quiet("stopping error"));
+		} else {
+			return ok(Noisy.quiet(name));
+		}
+	});
+};
+Island.registerClosure("14629720482148429004:250333", Island.of<[number | bigint]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader)];
+	}
+}), closureOf$14629720482148429004_250333);
+const closureOf$14629720482148429004_250374 = (stopAt2: number): {
+	"call"(arg0: [number, string], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
+}["call"] => {
+	const stopAt3: number = stopAt2;
+	return Island.closureMade("14629720482148429004:250374", [stopAt2], (parameter: [number, string]): Option<[number, Noisy]> => {
+		let index!: number;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		const s: boolean = Cmp.ne({
+			...U8.PartialEq,
+			isEq: true
+		}, index, stopAt3);
+		const name2: string = name;
+		return Option.boolThen(s, (): [number, Noisy] => {
+			return [index, Noisy.quiet(name2)] satisfies [number, Noisy];
+		});
+	});
+};
+Island.registerClosure("14629720482148429004:250374", Island.of<[number]>({
+	encode: (writer, value) => {
+		Island.u8.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.u8.decode(reader)];
+	}
+}), closureOf$14629720482148429004_250374);
+const pointed$14629720482148429004_250575: {
+	"call"(arg0: VecDeque<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_: VecDeque<Noisy>): number | bigint => {
+	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
+};
+Island.registerValue("14629720482148429004:250575", pointed$14629720482148429004_250575);
+const pointed$14629720482148429004_250701: {
+	"call"(arg0: BinaryHeap<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_2: BinaryHeap<Noisy>): number | bigint => {
+	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
+};
+Island.registerValue("14629720482148429004:250701", pointed$14629720482148429004_250701);

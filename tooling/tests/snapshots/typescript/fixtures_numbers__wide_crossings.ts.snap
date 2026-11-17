@@ -44,10 +44,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const first: ArrayIter<number> = Vec.intoIter([1, 2] satisfies number[], void 0, "positional");
-	const second: ArrayIter<number> = Vec.intoIter([10, 20] satisfies number[], void 0, "positional");
-	const third: ArrayIter<number> = Vec.intoIter([100, 200] satisfies number[], void 0, "positional");
-	const fourth: ArrayIter<number> = Vec.intoIter([1e3, 2e3] satisfies number[], void 0, "positional");
+	const first: ArrayIter<number> = Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional");
+	const second: ArrayIter<number> = Vec.intoIter<number>([10, 20] satisfies number[], void 0, "positional");
+	const third: ArrayIter<number> = Vec.intoIter<number>([100, 200] satisfies number[], void 0, "positional");
+	const fourth: ArrayIter<number> = Vec.intoIter<number>([1e3, 2e3] satisfies number[], void 0, "positional");
 	const zipped: [[[number, number], number], number][] = Iter.collectVec(Iter.zip(Iter.zip(Iter.zip(first, second), third), fourth), void 0, {
 		size: 32,
 		align: 8,

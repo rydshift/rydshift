@@ -2,20 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { I32, Str, Fmt, format } from "@rydshift/mirror";
+import { I32, RustString, Fmt } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { impl0 as impl0_2 } from "./model.ts";
 import type { Level, Reading } from "./model.ts";
-export function summary(self: Reading): string {
-	let v!: string;
+export function summary(self: Reading): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, number, Level] = [
+	const args: [RustString, number, Level] = [
 		self.name,
 		self.value,
 		self.level
-	] satisfies [string, number, Level];
+	] satisfies [RustString, number, Level];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
 		Fmt.arg(args[2], impl0_2.fmt)
 	] satisfies Argument[];
@@ -59,7 +59,7 @@ export function summary(self: Reading): string {
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 var KINDCell: {

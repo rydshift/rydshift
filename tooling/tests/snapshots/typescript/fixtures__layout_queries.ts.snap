@@ -1,0 +1,545 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Isize, U8, Usize, Fmt, Dyn, print, some, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, RustLayout, SortLayout, Location } from "@rydshift/mirror";
+export function marker(self: bigint): number {
+	return 7;
+}
+export type Record = {
+	byte: number;
+	word: number;
+	tail: number;
+};
+export type GenericRecord<T> = {
+	byte: number;
+	value: T;
+};
+export type Choice = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Byte";
+	0: number;
+} | {
+	readonly tag: "Word";
+	0: number;
+};
+function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, number | bigint, number | bigint, number | bigint] {
+	return [
+		layout0.size,
+		layout0.align,
+		layout0.size,
+		layout0.align
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+}
+function dynamic(value: Dyn<{
+	"marker"(arg0: unknown): number;
+} & {
+	readonly Marker: {
+		"marker"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): [number | bigint, number | bigint] {
+	return [Dyn.layout(value).size, Dyn.layout(value).align] satisfies [number | bigint, number | bigint];
+}
+function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return Layouts.fieldOffset(Layouts.structure([{
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, layout0], false, {
+		repr: { c: true },
+		hidesNiche: false,
+		copy: false,
+		freeze: [layout0],
+		name: [
+			"fixtures::layout_queries::GenericRecord<",
+			layout0,
+			">"
+		]
+	}), 0, 1);
+}
+function throughNestedFunction(): number | bigint {
+	return inner();
+}
+function inner(): number | bigint {
+	return {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align;
+}
+type Meter = {};
+const Meter = { throughMethod: function(self: Meter): number | bigint {
+	return inner2();
+} };
+function inner2(): number | bigint {
+	return {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size;
+}
+export function main(): undefined {
+	const throughClosure: {
+		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"] = (): number | bigint => {
+		return {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	};
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint] = [{
+		size: 12,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::layout_queries::Record",
+		identity: "2231fe2d85927fb1471ba03b3e87c77e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, {
+		size: 12,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::layout_queries::Record",
+		identity: "2231fe2d85927fb1471ba03b3e87c77e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align] satisfies [number | bigint, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"record: ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint] = [4, 8] satisfies [number | bigint, number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"offsets: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint] = [{
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::layout_queries::Choice",
+		identity: "b44b74a9da0fcc6d242d06c263cfb4f0",
+		discriminant: Discriminant.reader([
+			{
+				name: "Empty",
+				value: 0
+			},
+			{
+				name: "Byte",
+				value: 1
+			},
+			{
+				name: "Word",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	}.size, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::layout_queries::Choice",
+		identity: "b44b74a9da0fcc6d242d06c263cfb4f0",
+		discriminant: Discriminant.reader([
+			{
+				name: "Empty",
+				value: 0
+			},
+			{
+				name: "Byte",
+				value: 1
+			},
+			{
+				name: "Word",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	}.align] satisfies [number | bigint, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"enum: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[number | bigint, number | bigint, number | bigint, number | bigint]] = [generic<[number, number, number]>([
+		1,
+		2,
+		3
+	] satisfies [number, number, number], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u8, u32, u16)",
+		identity: "86a4f6deb3ac9ee9bd0a53c55ae81a9f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number | bigint, number | bigint, number | bigint, number | bigint]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint, number | bigint]>([
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug
+	]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["tuple: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[number | bigint, number | bigint, number | bigint, number | bigint]] = [generic<number[]>([
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[], {
+		size: 10,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "[u16; 5]",
+		identity: "92d7b61364be8cd201d8f85a97ae5ba4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number | bigint, number | bigint, number | bigint, number | bigint]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint, number | bigint]>([
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug
+	]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["array: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[number | bigint, number | bigint, number | bigint, number | bigint]] = [generic<Option<number>>(some(9), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<&u8>",
+		identity: "ef61c93f2bfcb07c0d544b6ec46cc3f3",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	})] satisfies [[number | bigint, number | bigint, number | bigint, number | bigint]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint, number | bigint]>([
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug
+	]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["niche: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number | bigint, number | bigint] = [genericOffset<number>({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), genericOffset<bigint>({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number | bigint, number | bigint];
+	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"generic offsets: ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const layout: RustLayout = Layouts.queriedLayout({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<&u8>",
+		identity: "ef61c93f2bfcb07c0d544b6ec46cc3f3",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v8!: Arguments;
+	const args15: [number | bigint, number | bigint] = [layout.size, layout.align] satisfies [number | bigint, number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"layout: ",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const vt = impl0;
+	const args17: [[number | bigint, number | bigint]] = [dynamic({
+		data: 7n,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "u64",
+			identity: "9110c405939d5d41da31bd531a9a1255",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Marker: vt
+		}
+	})] satisfies [[number | bigint, number | bigint]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["dyn: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number | bigint, number | bigint, number | bigint] = [
+		throughNestedFunction(),
+		throughClosure(),
+		Meter.throughMethod({} satisfies Meter)
+	] satisfies [number | bigint, number | bigint, number | bigint];
+	const args20: Argument[] = [
+		Fmt.arg(args19[0], Usize.Display.fmt),
+		Fmt.arg(args19[1], Usize.Display.fmt),
+		Fmt.arg(args19[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"nested: ",
+		" ",
+		" ",
+		"\n"
+	], args20, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	return;
+}
+export const impl0 = { marker: (arg0: bigint, caller0?: Location) => {
+	return marker(arg0);
+} };

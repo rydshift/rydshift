@@ -157,13 +157,16 @@ function early(flag: boolean): number {
 }
 function looped(limit: number): number {
 	let total: number = 0;
-	loop: for (const item of Range.new(0, limit)) {
+	loop: for (const item of Range.new<number>(0, limit)) {
 		const index: number = item;
 		const each: Noisy = { 0: "each" } satisfies Noisy;
 		{
 			let unwound = false;
 			try {
-				if (I32.PartialEq.eq(index, 2)) {
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(index, 2)) {
 					let v!: Arguments;
 					const args: [string] = [each[0]] satisfies [string];
 					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -181,7 +184,10 @@ function looped(limit: number): number {
 					print(v);
 					break loop;
 				}
-				if (I32.PartialEq.eq(index, 0)) {
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(index, 0)) {
 					continue loop;
 				}
 				total = I32.add(total, index, panicSite0);

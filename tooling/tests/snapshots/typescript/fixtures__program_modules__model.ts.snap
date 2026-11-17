@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { I32, Str, Fmt, Formatter, panicLiteral } from "@rydshift/mirror";
-import type { Result, FmtError } from "@rydshift/mirror";
+import { I32, RustString, Fmt, Formatter, panicLiteral } from "@rydshift/mirror";
+import type { Result, FmtError, Location } from "@rydshift/mirror";
 import { normalized } from "./model/validation.ts";
 var DEFAULT_RATECell: {
 	v: number;
@@ -45,26 +45,17 @@ export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl0 = { fmt: (arg0: Level, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Level): Level {
 	return self;
 }
-export const impl2 = { clone: (arg0: Level) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Level): Level => {
-	return value;
-} };
 export type Reading = {
-	name: string;
+	name: RustString;
 	value: number;
 	level: Level;
 };
 export const Reading = { make: function(name: string, value: number, level: Level): Reading {
 	return {
-		name,
+		name: RustString.from(name),
 		value,
 		level
 	} satisfies Reading;
@@ -79,14 +70,11 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		self.value,
 		self.level
 	], [
-		Str.Debug,
+		RustString.Debug,
 		I32.Debug,
 		impl0
 	]);
 }
-export const impl4 = { fmt: (arg0: Reading, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 var ZEROCell: {
 	v: number;
 } | undefined;
@@ -99,3 +87,15 @@ export function ZERO(): number {
 export function capped(value: number): number {
 	return normalized(value);
 }
+export const impl0 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Level, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Level): Level => {
+	return value;
+} };
+export const impl4 = { fmt: (arg0: Reading, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };

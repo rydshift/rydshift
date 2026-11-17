@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Unit, Range, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Layouts, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Island, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Unit, Range, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Layouts, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter, MapIter, FlattenIter, Glue } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/layout_generics.rs", 23, 24);
 const panicSite1 = Location.at("tooling/testground/src/layout_generics.rs", 23, 39);
@@ -158,6 +158,7 @@ function dropGlue14(value: Option<Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>>): void {
 	if (value !== null) {
 		Dyn.drop(value);
@@ -610,6 +611,18 @@ export function distinct<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -645,6 +658,18 @@ export function distinct<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -695,6 +720,18 @@ export function tallied<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -730,6 +767,18 @@ export function tallied<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -861,6 +910,18 @@ export function talliedPositions<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -896,6 +957,18 @@ export function talliedPositions<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -1468,7 +1541,7 @@ function tables(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1601,7 +1674,7 @@ function tables(): undefined {
 			isEq: true
 		}, Location.std().slices.sliceNeElement),
 		isEq: true
-	}, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U8.Debug), {
+	}, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), Vec.Clone(U8.Clone), Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U8.Debug), {
 		size: 3,
 		align: 1,
 		copy: true,
@@ -1930,7 +2003,7 @@ function throughBound<R>(ranking: R, dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "7b0bdffcc16ccf576a6c16450b36faf3",
+		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -2064,7 +2137,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "7b0bdffcc16ccf576a6c16450b36faf3",
+		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2109,13 +2182,13 @@ function ranks(): undefined {
 			isEq: true
 		}]),
 		isEq: true
-	}, Tuple.Clone<[Logged, number]>([]), Tuple.Clone<[Logged, number]>([impl3, U8.Clone]), Tuple.Debug<[Logged, number]>([impl5, U8.Debug]), {
+	}, Tuple.Clone<[Logged, number]>([impl4, U8.Clone]), Tuple.Clone<[Logged, number]>([impl3, U8.Clone]), Tuple.Debug<[Logged, number]>([impl5, U8.Debug]), {
 		size: 8,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(testground::layout_generics::Logged, u8)",
-		identity: "f0a11550604825e2845a217cfeb6b6e3",
+		identity: "6bdcc79e4b05d0b4d5af4ab974babf42",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[[Logged, number], number][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[[Logged, number], number]>([Tuple.Debug<[Logged, number]>([impl5, U8.Debug]), U32.Debug])).fmt)] satisfies Argument[];
@@ -2146,7 +2219,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "7b0bdffcc16ccf576a6c16450b36faf3",
+		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2181,22 +2254,7 @@ function ranks(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
-	}["call"] = (argument0: Plain, argument1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
-	}["call"]): [Logged, number][] => {
-		return impl11.ranked(argument0, argument1, impl10, impl9, {
-			...impl8,
-			isEq: true
-		}, impl4, impl3, impl5, {
-			size: 4,
-			align: 4,
-			copy: true,
-			freeze: true,
-			name: "testground::layout_generics::Logged",
-			identity: "7b0bdffcc16ccf576a6c16450b36faf3",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		});
-	};
+	}["call"] = pointed$1743228593190514389_118399;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2226,7 +2284,7 @@ function ranks(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layout_generics::Logged",
-		identity: "7b0bdffcc16ccf576a6c16450b36faf3",
+		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2293,7 +2351,7 @@ function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 		"alloc::vec::Vec<",
 		layout0,
 		">"
-	]), "4cf78c41f410667c8d92ed70e74fbee3", [layout0]));
+	]), "7727ea092a38f24647379daa73e3bfbe", [layout0]));
 }
 function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 	return vectorIdentity<Option<T>>(Layouts.identified(Layouts.enumeration([[], [layout0]], [0n, 1n], {
@@ -2306,7 +2364,7 @@ function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 			layout0,
 			">"
 		]
-	}), "2bc4d092eab966bf1aa60dcaae91b24a", [layout0]), (value: Option<T>): void => {
+	}), "05baa0ec082e2e6d3d46e93a640660b7", [layout0]), (value: Option<T>): void => {
 		dropGlue13(value, drop0);
 	});
 }
@@ -2324,7 +2382,7 @@ function pairIdentity<
 			layout1,
 			">"
 		]
-	})]), "061af4c31667c603375c219bbacdeaec", [layout0, layout1]));
+	})]), "62036285a8bbbf60ed4e8f661319adcb", [layout0, layout1]));
 }
 function holdsBoxed<T>(value: Dyn<{
 	readonly typeId: string;
@@ -2334,6 +2392,7 @@ function holdsBoxed<T>(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>, layout0: SortLayout, drop0?: (value: T) => void): boolean {
 	const object_: Dyn<{
 		readonly typeId: string;
@@ -2343,6 +2402,7 @@ function holdsBoxed<T>(value: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = value;
 	const identity = Layouts.identityOf(Layouts.identified(Layouts.laid({
 		size: 8,
@@ -2357,7 +2417,7 @@ function holdsBoxed<T>(value: Dyn<{
 		"alloc::boxed::Box<",
 		layout0,
 		">"
-	]), "cff45524b5547eda46ca64f324c6a660", [layout0]));
+	]), "eb878fd40cd6c757a83d420c356d78a5", [layout0]));
 	return Option.isSome(Dyn.holds<T>(object_.data, object_.vtable, identity) ? some(object_.data) : null);
 }
 function identities(): undefined {
@@ -2374,7 +2434,7 @@ function identities(): undefined {
 			name: "u8",
 			identity: "cfb1622e7734f8af272d8d182905dc25",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "1170589a7b94fe4d059064e89904929e"),
+		}), "d11e34ceea00e717843db3986cc0db7f"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -2386,7 +2446,7 @@ function identities(): undefined {
 			name: "u8",
 			identity: "cfb1622e7734f8af272d8d182905dc25",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "f06af62fb683f192917bc3adbe475ed7"),
+		}), "b71770e4e66d299e9fb61fa7f0d906ff"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -2398,7 +2458,7 @@ function identities(): undefined {
 			name: "u16",
 			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "a09e7cfc3ae2b65bd72857f71af629e4"),
+		}), "c0859a41f00a754f14e6f336abf6536d"),
 		{
 			...TypeId.PartialEq,
 			isEq: true
@@ -2422,9 +2482,9 @@ function identities(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "67c5749552427549fdfe119358834959")
+		}), "3ab7f9c441c89b78eb658e953462d674")
 	] satisfies [boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
@@ -2498,7 +2558,7 @@ function identities(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), nestedIdentity<bigint>({
 		size: 8,
@@ -2536,7 +2596,7 @@ function identities(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const vt = { typeId: "6a813d43a02d18264074cce47c8a0ea3" };
+	const vt = { typeId: "18c7e938243722d84b0bfdf58c47d418" };
 	const boxed: Dyn<{
 		readonly typeId: string;
 	} & {
@@ -2545,6 +2605,7 @@ function identities(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: 3,
 		layout: {
@@ -2559,7 +2620,7 @@ function identities(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::boxed::Box<u8>",
-			identity: "6a813d43a02d18264074cce47c8a0ea3",
+			identity: "18c7e938243722d84b0bfdf58c47d418",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2620,9 +2681,9 @@ function identities(): undefined {
 				"c7c24df5a0dd2fff9becbbe2b5e5131e",
 				"e866b71937db8ff78d5e938f3bd33ce0",
 				"24c161f26c70c1f1b9f602dc5fe9f65c",
-				"90c70f3e06d18d6052b04a255d7175ff",
-				"1170589a7b94fe4d059064e89904929e",
-				"78ef3f6b39dcf181309310cee8cad0ef",
+				"bfabbf69c127423b5f0a6b59740603b4",
+				"d11e34ceea00e717843db3986cc0db7f",
+				"ab1f2ceb3661a36bee9642f488aef921",
 				"26c3b64253c6330b8f3488ea07d84e01",
 				"0e8103475a21d0a976e6b4c677a259f8"
 			] satisfies string[];
@@ -2689,10 +2750,10 @@ function identities(): undefined {
 			const args9: [boolean, boolean] = [{
 				...TypeId.PartialEq,
 				isEq: true
-			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "c3d439c999fb8f1f8a4483edd67ccf40" }), "c3d439c999fb8f1f8a4483edd67ccf40"), {
+			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "d8597f3c1538190a74762c99ec550fa0" }), "d8597f3c1538190a74762c99ec550fa0"), {
 				...TypeId.PartialEq,
 				isEq: true
-			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "c3d439c999fb8f1f8a4483edd67ccf40" }), "e99c92fad1b87a1e62c6c2e9ff680837")] satisfies [boolean, boolean];
+			}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "d8597f3c1538190a74762c99ec550fa0" }), "e38f464934a2552140a881dfda65a272")] satisfies [boolean, boolean];
 			const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose([
 				"",
@@ -2721,9 +2782,9 @@ function identities(): undefined {
 			}]);
 			print(v5);
 			const own: string[] = [
-				"8edf6ccc363d5f8b9514d87cd31ea428",
-				"3a8c27b3cac6776e2bedade8a8633ea3",
-				"6fe60538119f029c4064f5d87df59194"
+				"b871482c680e71cdad7fab0371525f4c",
+				"223df92f39981aa2a770d835a0e13f68",
+				"b62a5d6f0240ef60d34dd141c87b0b56"
 			] satisfies string[];
 			loop2: for (const item2 of own) {
 				const identity2: string = item2;
@@ -2758,7 +2819,7 @@ function identities(): undefined {
 					{
 						...TypeId.PartialEq,
 						isEq: true
-					}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "8edf6ccc363d5f8b9514d87cd31ea428" }))
+					}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "b871482c680e71cdad7fab0371525f4c" }))
 				] satisfies [number | bigint, number | bigint, boolean];
 				const args14: Argument[] = [
 					Fmt.arg(args13[0], Usize.Display.fmt),
@@ -2813,7 +2874,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+				identity: "5004fa36f0606d66ae61623751d47d67",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			Vec.sort(sorted, TypeId.PartialOrd, {
@@ -2822,7 +2883,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+				identity: "5004fa36f0606d66ae61623751d47d67",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v9!: Arguments;
@@ -2885,7 +2946,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+				identity: "5004fa36f0606d66ae61623751d47d67",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const seen: HashSet<string, RandomState> = Iter.collectHashSet(Iter.copied(Iter.chain(Vec.iter(identities2), identities2, void 0, "coercible")), TypeId.Hash, {
@@ -2897,7 +2958,7 @@ function identities(): undefined {
 				copy: true,
 				freeze: true,
 				name: "core::any::TypeId",
-				identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+				identity: "5004fa36f0606d66ae61623751d47d67",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 			let v11!: Arguments;
@@ -2963,11 +3024,12 @@ function identities(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["plain"], [], []), panicSite17);
 			}, {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				formatted: "bfabbf69c127423b5f0a6b59740603b4"
 			}));
 			let live = true;
 			{
@@ -2981,11 +3043,12 @@ function identities(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>> = Result.err(Unwind.catchUnwind((): never => {
 						panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite18);
 					}, {
 						literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-						formatted: "90c70f3e06d18d6052b04a255d7175ff"
+						formatted: "bfabbf69c127423b5f0a6b59740603b4"
 					}));
 					let live2 = true;
 					{
@@ -3000,6 +3063,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>> = literal;
 							live2 = false;
 							const iterator: FlattenIter<Option<Dyn<{
@@ -3010,6 +3074,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>>, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3018,6 +3083,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>> = Iter.flattenInto<Option<Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3026,6 +3092,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>>, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3034,6 +3101,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>>(Vec.intoIter<Option<Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3042,6 +3110,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>>>([s, formatted] satisfies Option<Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3050,6 +3119,7 @@ function identities(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>>[], dropGlue14), "keeps", Option.iter, { kind: "atMostOne" });
 							{
 								let unwound2 = false;
@@ -3063,6 +3133,7 @@ function identities(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}> = item4;
 										{
 											let unwound = false;
@@ -3077,7 +3148,7 @@ function identities(): undefined {
 													{
 														...TypeId.PartialEq,
 														isEq: true
-													}.eq(identity3, "90c70f3e06d18d6052b04a255d7175ff"),
+													}.eq(identity3, "bfabbf69c127423b5f0a6b59740603b4"),
 													identity3
 												] satisfies [boolean, boolean, string];
 												const args22: Argument[] = [
@@ -3219,7 +3290,7 @@ export function gather<
 				{
 					...TypeId.PartialEq,
 					isEq: true
-				}.eq(Layouts.identityOf(layout0), "7e5d2ab56c8b958740e739cdb826eb8b"),
+				}.eq(Layouts.identityOf(layout0), "7e3e497d5caacb771a701f53d37e4926"),
 				IntegerCrossing.wideHybrid(Vec.capacity(grown2))
 			] satisfies [number | bigint, boolean, number | bigint];
 			const args2: Argument[] = [
@@ -3575,6 +3646,18 @@ export function impl1<
 	readonly last?: ((iterator: T) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: T, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: T, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: T, value: unknown): boolean;
+	"all"?(iterator: T, value: unknown): boolean;
+	"find"?(iterator: T, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: T, value: unknown): Option<Associated0>;
+	"position"?(iterator: T, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: T, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: T, value: unknown): undefined;
+	"reduce"?(iterator: T, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: T, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: T, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: T, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: T, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, supertrait0: {
@@ -3584,6 +3667,18 @@ export function impl1<
 	readonly last?: ((iterator: T) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: T, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: T, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: T, value: unknown): boolean;
+	"all"?(iterator: T, value: unknown): boolean;
+	"find"?(iterator: T, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: T, value: unknown): Option<Associated0>;
+	"position"?(iterator: T, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: T, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: T, value: unknown): undefined;
+	"reduce"?(iterator: T, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: T, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: T, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: T, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: T, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
@@ -3619,6 +3714,18 @@ export function impl1<
 		readonly last?: ((iterator: T) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: T, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: T, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: T, value: unknown): boolean;
+		"all"?(iterator: T, value: unknown): boolean;
+		"find"?(iterator: T, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: T, value: unknown): Option<Associated0>;
+		"position"?(iterator: T, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: T, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: T, value: unknown): undefined;
+		"reduce"?(iterator: T, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: T, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: T, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: T, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: T, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -3773,7 +3880,7 @@ export function impl15<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 		}, {
 			readonly Out_drop?: ((value: never) => void) | undefined;
 		}>, required0: SortLayout, drop1?: (value: U) => void): RustString => {
-			return gather(arg0, dictionary2, Layouts.tabled("64dd71afa9de579ed593537e68a65eec", [layout0, required0]), drop0, drop1);
+			return gather(arg0, dictionary2, Layouts.tabled("baed2780acddf63459afb567c379c533", [layout0, required0]), drop0, drop1);
 		},
 		Inner_drop: drop0
 	};
@@ -3805,9 +3912,31 @@ export function impl18<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 		}, {
 			readonly Out_drop?: ((value: never) => void) | undefined;
 		}>, required0: SortLayout) => {
-			return lanes<T, never>(arg0, N, dictionary1, Layouts.tabled("b5cef1fcde1406a49109e7ae2d944bb6", [layout0, required0]), drop0);
+			return lanes<T, never>(arg0, N, dictionary1, Layouts.tabled("e63b44e00eaae4c338ab840d8492058e", [layout0, required0]), drop0);
 		},
 		Inner_drop: drop0
 	};
 	return record8;
 }
+Island.registerValue("1743228593190514389:2695", bySix);
+const pointed$1743228593190514389_118399: {
+	"call"(arg0: Plain, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
+}["call"] = (argument0: Plain, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+}["call"]): [Logged, number][] => {
+	return impl11.ranked(argument0, argument1, impl10, impl9, {
+		...impl8,
+		isEq: true
+	}, impl4, impl3, impl5, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::layout_generics::Logged",
+		identity: "3afa0103c59ae7037ee9be4b6455cfe2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+};
+Island.registerValue("1743228593190514389:118399", pointed$1743228593190514389_118399);

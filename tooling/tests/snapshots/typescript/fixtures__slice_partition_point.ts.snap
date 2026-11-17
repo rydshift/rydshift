@@ -1,0 +1,79 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function main(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies number[];
+	let compared: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const point: number | bigint = IntegerCrossing.wideHybrid(Vec.partitionPoint(values, (value: number): boolean => {
+		Vec.push(compared, value);
+		return Cmp.lt(I32.PartialOrd, value, 4);
+	}));
+	let v!: Arguments;
+	const args: [number | bigint, number[]] = [point, compared] satisfies [number | bigint, number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const repeat: number = 0;
+	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.partitionPoint(Array.from({ length: 0 }, () => {
+		return repeat;
+	}), (_: number): boolean => {
+		return true;
+	}))] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["empty ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

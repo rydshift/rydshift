@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, ref, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, Duration, ParseIntError, Never, TryFromIntError, CharTryFromError, Discriminant, VecDeque, BinaryHeap, PeekMut, Reverse, ExitCode, Iter, Location, Poll, Cow } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, ref, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, Duration, ParseIntError, Never, TryFromIntError, CharTryFromError, Discriminant, VecDeque, BinaryHeap, PeekMut, Reverse, ExitCode, Iter, Location, Poll, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/std_reach.rs", 32, 5);
 const panicSite1 = Location.at("tooling/testground/src/std_reach.rs", 63, 5);
@@ -227,10 +227,10 @@ function reached(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [string, string, string, string, string, string] = [
-		"macos",
+		"linux",
 		"unix",
 		"x86_64",
-		"dylib",
+		"so",
 		"",
 		"lib"
 	] satisfies [string, string, string, string, string, string];
@@ -332,7 +332,7 @@ function reached(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	const built: RustString[] = v4;
@@ -568,7 +568,7 @@ function reached(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::cmp::Reverse<i32>",
-		identity: "e6d057877828f5ed2e30172e19dd26b4",
+		identity: "ac3fce4304d694d8bbc449beb5c53731",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
@@ -698,24 +698,13 @@ function dereferenced(): undefined {
 		null
 	] satisfies Option<Cow<string, RustString>>[];
 	let v!: Arguments;
-	const args: [Option<string>[]] = [Iter.collectVec(Iter.map(Vec.iter(texts), (argument0_: Option<Cow<string, RustString>>): Option<string> => {
-		return Option.map(argument0_, (held: Cow<string, RustString>) => {
-			return Cow.deref(held, {
-				toOwned: (value: string) => {
-					return RustString.from(value);
-				},
-				owned_0: { borrow: (value: RustString) => {
-					return value.text;
-				} }
-			});
-		});
-	}), void 0, {
+	const args: [Option<string>[]] = [Iter.collectVec(Iter.map(Vec.iter(texts), pointed$1743228593190514389_202381), void 0, {
 		size: 16,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<&str>",
-		identity: "199bea197a40ec9b9555b94adba140a9",
+		identity: "acac4f3cc1e07b124637f1221e2de589",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -746,9 +735,7 @@ function dereferenced(): undefined {
 		}),
 		Option.mapOr(Option.map(name, (held3: Name) => {
 			return impl0.deref(held3);
-		}), 0, (argument0_2: string): number | bigint => {
-			return IntegerCrossing.wideHybrid(Str.len(argument0_2));
-		}),
+		}), 0, pointed$1743228593190514389_202424),
 		Option.map(missing, (held4: Name) => {
 			return impl0.deref(held4);
 		})
@@ -851,16 +838,12 @@ function dereferenced(): undefined {
 					let v4!: Arguments;
 					const s2: Option<string> = Option.map(Option.map(shared, (shared2: Rc<RustString>) => {
 						return shared2.value;
-					}), (argument0_3: RustString): string => {
-						return argument0_3.text;
-					});
+					}), pointed$1743228593190514389_202528);
 					const t: Option<BorrowRef<RustString>> = some(RefCell.borrow(cell2, panicSite4));
 					tmp = t;
 					const args7: [Option<string>, Option<string>] = [s2, Option.map(Option.map(t, (guard: BorrowRef<RustString>) => {
 						return guard.v;
-					}), (argument0_4: RustString): string => {
-						return argument0_4.text;
-					})] satisfies [Option<string>, Option<string>];
+					}), pointed$1743228593190514389_202541)] satisfies [Option<string>, Option<string>];
 					const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args7[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose([
 						"",
@@ -913,9 +896,7 @@ function dereferenced(): undefined {
 					tmp2 = t2;
 					const args9: [Option<string>] = [Option.map(Option.map(t2, (guard2: BorrowRefMut<RustString>) => {
 						return guard2.v;
-					}), (argument0_5: RustString): string => {
-						return argument0_5.text;
-					})] satisfies [Option<string>];
+					}), pointed$1743228593190514389_202579)] satisfies [Option<string>];
 					const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
 						arg: 0,
@@ -955,9 +936,7 @@ function dereferenced(): undefined {
 						let unwound9 = false;
 						try {
 							let v6!: Arguments;
-							const args11: [Option<number | bigint>, Option<number | bigint>] = [Option.map(Option.asDeref(some(counted)), (argument0_6: Rc<RustString>): number | bigint => {
-								return IntegerCrossing.wideHybrid(Rc.strongCount(argument0_6));
-							}), Option.map(Option.asDeref(some(guard3)), (held5: BorrowRef<RustString>): number | bigint => {
+							const args11: [Option<number | bigint>, Option<number | bigint>] = [Option.map(Option.asDeref(some(counted)), pointed$1743228593190514389_202618), Option.map(Option.asDeref(some(guard3)), (held5: BorrowRef<RustString>): number | bigint => {
 								return IntegerCrossing.wideHybrid(RustString.len(held5.v));
 							})] satisfies [Option<number | bigint>, Option<number | bigint>];
 							const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args11[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -1023,9 +1002,7 @@ function dereferenced(): undefined {
 									tmp3 = t3;
 									const s3: Option<string> = Option.map(Option.map(t3, (guard4: MutexGuard<RustString>) => {
 										return guard4.v;
-									}), (argument0_7: RustString): string => {
-										return argument0_7.text;
-									});
+									}), pointed$1743228593190514389_202683);
 									const operand2: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(lock);
 									let v9!: Option<RwLockReadGuard<RustString>>;
 									{
@@ -1052,9 +1029,7 @@ function dereferenced(): undefined {
 									tmp4 = t4;
 									const args13: [Option<string>, Option<string>] = [s3, Option.map(Option.map(t4, (guard5: RwLockReadGuard<RustString>) => {
 										return guard5.v;
-									}), (argument0_8: RustString): string => {
-										return argument0_8.text;
-									})] satisfies [Option<string>, Option<string>];
+									}), pointed$1743228593190514389_202696)] satisfies [Option<string>, Option<string>];
 									const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 									v7 = Fmt.compose([
 										"",
@@ -1159,9 +1134,7 @@ function dereferenced(): undefined {
 									tmp5 = t5;
 									const args15: [Option<string>] = [Option.map(Option.map(t5, (guard6: RwLockWriteGuard<RustString>) => {
 										return guard6.v;
-									}), (argument0_9: RustString): string => {
-										return argument0_9.text;
-									})] satisfies [Option<string>];
+									}), pointed$1743228593190514389_202734)] satisfies [Option<string>];
 									const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 									v10 = Fmt.compose(["", "\n"], args16, [{
 										arg: 0,
@@ -1468,7 +1441,7 @@ function sums(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<core::time::Duration>",
-			identity: "a8f16deeaf098d64587778a7863d926f",
+			identity: "e2025010f9d1e3e51635386d12e0b4bf",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1489,7 +1462,7 @@ function sums(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<core::time::Duration>",
-			identity: "a8f16deeaf098d64587778a7863d926f",
+			identity: "e2025010f9d1e3e51635386d12e0b4bf",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1663,7 +1636,7 @@ export function panicCaseDurationSumOverflow(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::time::Duration>",
-		identity: "a8f16deeaf098d64587778a7863d926f",
+		identity: "e2025010f9d1e3e51635386d12e0b4bf",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1700,3 +1673,66 @@ export function panicCaseOptionSumOverflows(): undefined {
 export const impl0 = { deref: (arg0: Name) => {
 	return deref(arg0);
 } };
+const pointed$1743228593190514389_202381: {
+	"call"(arg0: Option<Cow<string, RustString>>, caller0?: Location, traitCaller?: Location): Option<string>;
+}["call"] = (argument0_: Option<Cow<string, RustString>>): Option<string> => {
+	return Option.map(argument0_, (held: Cow<string, RustString>) => {
+		return Cow.deref(held, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		});
+	});
+};
+Island.registerValue("1743228593190514389:202381", pointed$1743228593190514389_202381);
+const pointed$1743228593190514389_202424: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_2: string): number | bigint => {
+	return IntegerCrossing.wideHybrid(Str.len(argument0_2));
+};
+Island.registerValue("1743228593190514389:202424", pointed$1743228593190514389_202424);
+const pointed$1743228593190514389_202528: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_3: RustString): string => {
+	return argument0_3.text;
+};
+Island.registerValue("1743228593190514389:202528", pointed$1743228593190514389_202528);
+const pointed$1743228593190514389_202541: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_4: RustString): string => {
+	return argument0_4.text;
+};
+Island.registerValue("1743228593190514389:202541", pointed$1743228593190514389_202541);
+const pointed$1743228593190514389_202579: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_5: RustString): string => {
+	return argument0_5.text;
+};
+Island.registerValue("1743228593190514389:202579", pointed$1743228593190514389_202579);
+const pointed$1743228593190514389_202618: {
+	"call"(arg0: Rc<RustString>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_6: Rc<RustString>): number | bigint => {
+	return IntegerCrossing.wideHybrid(Rc.strongCount(argument0_6));
+};
+Island.registerValue("1743228593190514389:202618", pointed$1743228593190514389_202618);
+const pointed$1743228593190514389_202683: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_7: RustString): string => {
+	return argument0_7.text;
+};
+Island.registerValue("1743228593190514389:202683", pointed$1743228593190514389_202683);
+const pointed$1743228593190514389_202696: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_8: RustString): string => {
+	return argument0_8.text;
+};
+Island.registerValue("1743228593190514389:202696", pointed$1743228593190514389_202696);
+const pointed$1743228593190514389_202734: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_9: RustString): string => {
+	return argument0_9.text;
+};
+Island.registerValue("1743228593190514389:202734", pointed$1743228593190514389_202734);

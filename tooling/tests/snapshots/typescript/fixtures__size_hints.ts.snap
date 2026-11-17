@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/size_hints.rs", 24, 54);
 const panicSite1 = Location.at("fixtures/src/size_hints.rs", 28, 29);
 const panicSite2 = Location.at("fixtures/src/size_hints.rs", 29, 28);
@@ -18,17 +18,35 @@ function show<
 	Associated0
 >(label: string, iterator: I, dictionary1: {
 	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
 	let v!: Arguments;
-	const args: [[number, Option<number>], string] = [Iter.sizeHint(Iter.fromRecord(iterator, dictionary1)), label] satisfies [[number, Option<number>], string];
-	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	const args: [[number | bigint, Option<number | bigint>], string] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(iterator, dictionary1)), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	}), label] satisfies [[number | bigint, Option<number | bigint>], string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
 		": ",
@@ -71,39 +89,69 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
 	});
-	show("range", Range.new(0, 10), {
+	show("range", Range.new<number>(0, 10), {
 		next: (iterator: Range<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: Range<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
 		}
 	});
-	show("range inclusive", RangeInclusive.new(0, 10, I32), {
+	show("range inclusive", RangeInclusive.new<number>(0, 10, I32), {
 		next: (iterator: RangeInclusive<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: RangeInclusive<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
 		}
 	});
-	show("range from", RangeFrom.new(5, I32.MAX), {
+	show("range from", RangeFrom.new<number>(5, I32.MAX), {
 		next: (iterator: RangeFrom<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: RangeFrom<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
 		}
 	});
-	show("empty range", Range.new(Vec.len(values), 2), {
-		next: (iterator: Range<number>) => {
+	show("empty range", Range.new<number | bigint>(IntegerCrossing.wideHybrid(Vec.len(values)), 2), {
+		next: (iterator: Range<number | bigint>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Range<number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: Range<number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
 		}
 	});
 	show("once", Iter.once(1), {
@@ -111,7 +159,13 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
 		}
 	});
 	show("empty", Iter.empty<number>() satisfies ArrayIter<number>, {
@@ -119,7 +173,13 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
 		}
 	});
 	show("repeat", Iter.repeat(1, I32.Clone), {
@@ -127,15 +187,27 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: RepeatIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+				return IntegerCrossing.wideHybrid(crossed22);
+			}, (crossed23) => {
+				return Option.map(crossed23, (crossed24) => {
+					return IntegerCrossing.wideHybrid(crossed24);
+				});
+			});
 		}
 	});
-	show("repeat n", Iter.repeatN(1, 4, I32.Clone), {
+	show("repeat n", Iter.repeatN(1, IntegerCrossing.narrowHybrid(4), I32.Clone), {
 		next: (iterator: RepeatNIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: RepeatNIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+				return IntegerCrossing.wideHybrid(crossed25);
+			}, (crossed26) => {
+				return Option.map(crossed26, (crossed27) => {
+					return IntegerCrossing.wideHybrid(crossed27);
+				});
+			});
 		}
 	});
 	show("from fn", Iter.fromFn((): Option<number> => {
@@ -145,7 +217,13 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FromFnIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+				return IntegerCrossing.wideHybrid(crossed28);
+			}, (crossed29) => {
+				return Option.map(crossed29, (crossed30) => {
+					return IntegerCrossing.wideHybrid(crossed30);
+				});
+			});
 		}
 	});
 	show("successors", Iter.successors(some(1), (value: number): Option<number> => {
@@ -155,7 +233,13 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: SuccessorsIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+				return IntegerCrossing.wideHybrid(crossed31);
+			}, (crossed32) => {
+				return Option.map(crossed32, (crossed33) => {
+					return IntegerCrossing.wideHybrid(crossed33);
+				});
+			});
 		}
 	});
 	show("option", Option.intoIter<number>(some(1)), {
@@ -163,7 +247,13 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+				return IntegerCrossing.wideHybrid(crossed34);
+			}, (crossed35) => {
+				return Option.map(crossed35, (crossed36) => {
+					return IntegerCrossing.wideHybrid(crossed36);
+				});
+			});
 		}
 	});
 	show("none", Option.intoIter<number>(null), {
@@ -171,31 +261,55 @@ function sources(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed37) => {
+				return IntegerCrossing.wideHybrid(crossed37);
+			}, (crossed38) => {
+				return Option.map(crossed38, (crossed39) => {
+					return IntegerCrossing.wideHybrid(crossed39);
+				});
+			});
 		}
 	});
-	show("windows", Vec.windows(values, 2, panicSite1), {
+	show("windows", Vec.windows(values, IntegerCrossing.narrowHybrid(2), panicSite1), {
 		next: (iterator: ArrayIter<number[]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number[]>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed40) => {
+				return IntegerCrossing.wideHybrid(crossed40);
+			}, (crossed41) => {
+				return Option.map(crossed41, (crossed42) => {
+					return IntegerCrossing.wideHybrid(crossed42);
+				});
+			});
 		}
 	});
-	show("chunks", Vec.chunks(values, 4, panicSite2), {
+	show("chunks", Vec.chunks(values, IntegerCrossing.narrowHybrid(4), panicSite2), {
 		next: (iterator: ArrayIter<number[]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number[]>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed43) => {
+				return IntegerCrossing.wideHybrid(crossed43);
+			}, (crossed44) => {
+				return Option.map(crossed44, (crossed45) => {
+					return IntegerCrossing.wideHybrid(crossed45);
+				});
+			});
 		}
 	});
-	show("chunks exact", Vec.chunksExact(values, Usize.sub(Vec.len(values), 2, panicSite3), panicSite4), {
-		next: (iterator: ArrayIter<number[]>) => {
+	show("chunks exact", Vec.chunksExact(values, IntegerCrossing.narrowHybrid(Usize.sub(IntegerCrossing.wideHybrid(Vec.len(values)), 2, panicSite3)), panicSite4), {
+		next: (iterator: ArrayIter<number[] | SliceMut<number>>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: ArrayIter<number[]>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: ArrayIter<number[] | SliceMut<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed46) => {
+				return IntegerCrossing.wideHybrid(crossed46);
+			}, (crossed47) => {
+				return Option.map(crossed47, (crossed48) => {
+					return IntegerCrossing.wideHybrid(crossed48);
+				});
+			});
 		}
 	});
 	return;
@@ -208,7 +322,13 @@ function text(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TextIter<string>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
 	});
 	Iter.next(characters);
@@ -218,15 +338,31 @@ function text(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TextIter<string>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
 		}
 	});
-	show("char indices", Str.charIndices(text2), {
-		next: (iterator: TextIter<[number, string]>) => {
+	show("char indices", IntegerCrossing.iterator(Str.charIndices(text2), (crossed7) => {
+		return IntegerCrossing.pair(crossed7, (crossed8) => {
+			return IntegerCrossing.wideHybrid(crossed8);
+		}, IntegerCrossing.same);
+	}), {
+		next: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: TextIter<[number, string]>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed9) => {
+				return IntegerCrossing.wideHybrid(crossed9);
+			}, (crossed10) => {
+				return Option.map(crossed10, (crossed11) => {
+					return IntegerCrossing.wideHybrid(crossed11);
+				});
+			});
 		}
 	});
 	show("bytes", Str.bytes(text2), {
@@ -234,39 +370,69 @@ function text(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed12) => {
+				return IntegerCrossing.wideHybrid(crossed12);
+			}, (crossed13) => {
+				return Option.map(crossed13, (crossed14) => {
+					return IntegerCrossing.wideHybrid(crossed14);
+				});
+			});
 		}
 	});
-	show("split", Str.split("a,b,c", ","), {
-		next: (iterator: UncountedIter<string>) => {
+	show("split", Str.split("a,b,c", ",", "char"), {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed15) => {
+				return IntegerCrossing.wideHybrid(crossed15);
+			}, (crossed16) => {
+				return Option.map(crossed16, (crossed17) => {
+					return IntegerCrossing.wideHybrid(crossed17);
+				});
+			});
 		}
 	});
 	show("split whitespace", Str.splitWhitespace("a b"), {
-		next: (iterator: UncountedIter<string>) => {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed18) => {
+				return IntegerCrossing.wideHybrid(crossed18);
+			}, (crossed19) => {
+				return Option.map(crossed19, (crossed20) => {
+					return IntegerCrossing.wideHybrid(crossed20);
+				});
+			});
 		}
 	});
 	show("lines", Str.lines("a\nb"), {
-		next: (iterator: UncountedIter<string>) => {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed21) => {
+				return IntegerCrossing.wideHybrid(crossed21);
+			}, (crossed22) => {
+				return Option.map(crossed22, (crossed23) => {
+					return IntegerCrossing.wideHybrid(crossed23);
+				});
+			});
 		}
 	});
-	show("matches", Str.matches("abab", "ab"), {
-		next: (iterator: UncountedIter<string>) => {
+	show("matches", Str.matches("abab", "ab", "str"), {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed24) => {
+				return IntegerCrossing.wideHybrid(crossed24);
+			}, (crossed25) => {
+				return Option.map(crossed25, (crossed26) => {
+					return IntegerCrossing.wideHybrid(crossed26);
+				});
+			});
 		}
 	});
 	let escaped: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\n");
@@ -275,7 +441,13 @@ function text(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed27) => {
+				return IntegerCrossing.wideHybrid(crossed27);
+			}, (crossed28) => {
+				return Option.map(crossed28, (crossed29) => {
+					return IntegerCrossing.wideHybrid(crossed29);
+				});
+			});
 		}
 	});
 	Iter.next(escaped);
@@ -285,31 +457,48 @@ function text(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed30) => {
+				return IntegerCrossing.wideHybrid(crossed30);
+			}, (crossed31) => {
+				return Option.map(crossed31, (crossed32) => {
+					return IntegerCrossing.wideHybrid(crossed32);
+				});
+			});
 		}
 	});
-	let owned: string = "héllo";
-	const string_: Ref<string> = ref(() => {
+	let owned: RustString = RustString.from("héllo");
+	const string_: Ref<RustString> = ref(() => {
 		return owned;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		owned = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 4), panicSite5);
+	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed33) => {
+		return IntegerCrossing.narrowHybrid(crossed33);
+	}), panicSite5);
 	string_.v = stringMutation[0];
 	show("drain", stringMutation[1], {
 		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: Iter<string>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+				return IntegerCrossing.wideHybrid(crossed34);
+			}, (crossed35) => {
+				return Option.map(crossed35, (crossed36) => {
+					return IntegerCrossing.wideHybrid(crossed36);
+				});
+			});
 		}
 	});
 	return;
 }
 function collections(): undefined {
-	const map: HashMap<number, number, RandomState> = Iter.collectHashMap(Iter.map(Range.new(0, 5), (key: number): [number, number] => {
+	const map: HashMap<number, number, RandomState> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 5), (key: number): [number, number] => {
 		return [key, key] satisfies [number, number];
-	}), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+	}), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
 		size: 8,
 		align: 4,
 		copy: true,
@@ -323,7 +512,13 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<[number, number]>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
 	});
 	show("hash map keys", HashMap.keys(map), {
@@ -331,10 +526,19 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
 		}
 	});
-	const set: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(0, 5), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+	const set: HashSet<number, RandomState> = Iter.collectHashSet(Range.new<number>(0, 5), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -343,7 +547,10 @@ function collections(): undefined {
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(3, 9), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new<number>(3, 9), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -357,7 +564,13 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
 		}
 	});
 	show("union", HashSet.union(set, other), {
@@ -365,7 +578,13 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ChainIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
 		}
 	});
 	show("intersection", HashSet.intersection(set, other), {
@@ -373,7 +592,13 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FilterIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
 		}
 	});
 	show("difference", HashSet.difference(set, other), {
@@ -381,7 +606,13 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FilterIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
 		}
 	});
 	show("symmetric difference", HashSet.symmetricDifference(set, other), {
@@ -389,12 +620,21 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ChainIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
 		}
 	});
-	const tree: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Range.new(0, 8), (key2: number): [number, number] => {
+	const tree: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 8), (key2: number): [number, number] => {
 		return [key2, key2] satisfies [number, number];
-	}), I32.Ord, I32.PartialEq, {
+	}), I32.Ord, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
 		size: 8,
 		align: 4,
 		copy: true,
@@ -408,18 +648,36 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<[number, number]>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+				return IntegerCrossing.wideHybrid(crossed22);
+			}, (crossed23) => {
+				return Option.map(crossed23, (crossed24) => {
+					return IntegerCrossing.wideHybrid(crossed24);
+				});
+			});
 		}
 	});
-	show("btree range", BTreeMap.range(tree, Range.new(2, 5), I32.PartialOrd, I32.PartialEq), {
+	show("btree range", BTreeMap.range(tree, Range.new<number>(2, 5), I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}), {
 		next: (iterator: UncountedIter<[number, number]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: UncountedIter<[number, number]>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+				return IntegerCrossing.wideHybrid(crossed25);
+			}, (crossed26) => {
+				return Option.map(crossed26, (crossed27) => {
+					return IntegerCrossing.wideHybrid(crossed27);
+				});
+			});
 		}
 	});
-	const ordered: BTreeSet<number> = Iter.collectBTreeSet(Range.new(0, 8), I32.Ord, I32.PartialOrd, I32.PartialEq, {
+	const ordered: BTreeSet<number> = Iter.collectBTreeSet(Range.new<number>(0, 8), I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -428,15 +686,24 @@ function collections(): undefined {
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	show("btree set range", BTreeSet.range(ordered, RangeFrom.new(1, I32.MAX), I32.PartialOrd, I32.PartialEq), {
+	show("btree set range", BTreeSet.range(ordered, RangeFrom.new<number>(1, I32.MAX), I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}), {
 		next: (iterator: UncountedIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: UncountedIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+				return IntegerCrossing.wideHybrid(crossed28);
+			}, (crossed29) => {
+				return Option.map(crossed29, (crossed30) => {
+					return IntegerCrossing.wideHybrid(crossed30);
+				});
+			});
 		}
 	});
-	const deque: VecDeque<number> = Iter.collectVecDeque(Range.new(0, 4), {
+	const deque: VecDeque<number> = Iter.collectVecDeque(Range.new<number>(0, 4), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -450,7 +717,13 @@ function collections(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+				return IntegerCrossing.wideHybrid(crossed31);
+			}, (crossed32) => {
+				return Option.map(crossed32, (crossed33) => {
+					return IntegerCrossing.wideHybrid(crossed33);
+				});
+			});
 		}
 	});
 	return;
@@ -473,7 +746,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
 	});
 	show("filter", Iter.filter(Vec.iter(values), (value2: number): boolean => {
@@ -483,7 +762,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FilterIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
 		}
 	});
 	show("filter map", Iter.filterMap(Vec.iter(values), (value3: number): Option<number> => {
@@ -493,55 +778,97 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FilterMapIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
 		}
 	});
-	show("take", Iter.take(Vec.iter(values), 3), {
+	show("take", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), {
 		next: (iterator: TakeIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TakeIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
 		}
 	});
-	show("take past", Iter.take(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4, panicSite7)), {
+	show("take past", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite7))), {
 		next: (iterator: TakeIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TakeIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
 		}
 	});
-	show("take of infinite", Iter.take(RangeFrom.new(0, I32.MAX), 5), {
+	show("take of infinite", Iter.take(RangeFrom.new<number>(0, I32.MAX), IntegerCrossing.narrowHybrid(5)), {
 		next: (iterator: TakeIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TakeIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
 		}
 	});
-	show("skip", Iter.skip(Vec.iter(values), 3), {
+	show("skip", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), {
 		next: (iterator: SkipIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: SkipIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
 		}
 	});
-	show("skip past", Iter.skip(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4, panicSite8)), {
+	show("skip past", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite8))), {
 		next: (iterator: SkipIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: SkipIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+				return IntegerCrossing.wideHybrid(crossed22);
+			}, (crossed23) => {
+				return Option.map(crossed23, (crossed24) => {
+					return IntegerCrossing.wideHybrid(crossed24);
+				});
+			});
 		}
 	});
-	show("step by", Iter.stepBy(Vec.iter(values), 3), {
+	show("step by", Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), {
 		next: (iterator: StepByIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: StepByIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+				return IntegerCrossing.wideHybrid(crossed25);
+			}, (crossed26) => {
+				return Option.map(crossed26, (crossed27) => {
+					return IntegerCrossing.wideHybrid(crossed27);
+				});
+			});
 		}
 	});
 	show("chain", Iter.chain(Vec.iter(values), Vec.iter(values)), {
@@ -549,39 +876,73 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ChainIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+				return IntegerCrossing.wideHybrid(crossed28);
+			}, (crossed29) => {
+				return Option.map(crossed29, (crossed30) => {
+					return IntegerCrossing.wideHybrid(crossed30);
+				});
+			});
 		}
 	});
-	show("chain of infinite", Iter.chain(RangeFrom.new(0, I32.MAX), Range.new(0, 3)), {
+	show("chain of infinite", Iter.chain(RangeFrom.new<number>(0, I32.MAX), Range.new<number>(0, 3)), {
 		next: (iterator: ChainIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ChainIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+				return IntegerCrossing.wideHybrid(crossed31);
+			}, (crossed32) => {
+				return Option.map(crossed32, (crossed33) => {
+					return IntegerCrossing.wideHybrid(crossed33);
+				});
+			});
 		}
 	});
-	show("zip", Iter.zip(Vec.iter(values), Range.new(0, 3)), {
+	show("zip", Iter.zip(Vec.iter(values), Range.new<number>(0, 3)), {
 		next: (iterator: ZipIter<number, number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ZipIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+				return IntegerCrossing.wideHybrid(crossed34);
+			}, (crossed35) => {
+				return Option.map(crossed35, (crossed36) => {
+					return IntegerCrossing.wideHybrid(crossed36);
+				});
+			});
 		}
 	});
-	show("zip of infinite", Iter.zip(RangeFrom.new(0, I32.MAX), RangeFrom.new(5, I32.MAX)), {
+	show("zip of infinite", Iter.zip(RangeFrom.new<number>(0, I32.MAX), RangeFrom.new<number>(5, I32.MAX)), {
 		next: (iterator: ZipIter<number, number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ZipIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed37) => {
+				return IntegerCrossing.wideHybrid(crossed37);
+			}, (crossed38) => {
+				return Option.map(crossed38, (crossed39) => {
+					return IntegerCrossing.wideHybrid(crossed39);
+				});
+			});
 		}
 	});
-	show("enumerate", Iter.enumerate(Vec.iter(values)), {
-		next: (iterator: EnumerateIter<number>) => {
+	show("enumerate", IntegerCrossing.iterator(Iter.enumerate(Vec.iter(values)), (crossed40) => {
+		return IntegerCrossing.pair(crossed40, (crossed41) => {
+			return IntegerCrossing.wideHybrid(crossed41);
+		}, IntegerCrossing.same);
+	}), {
+		next: (iterator: MapIter<[number, number], [number | bigint, number]>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: EnumerateIter<number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: MapIter<[number, number], [number | bigint, number]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed42) => {
+				return IntegerCrossing.wideHybrid(crossed42);
+			}, (crossed43) => {
+				return Option.map(crossed43, (crossed44) => {
+					return IntegerCrossing.wideHybrid(crossed44);
+				});
+			});
 		}
 	});
 	show("take while", Iter.takeWhile(Vec.iter(values), (value4: number): boolean => {
@@ -591,7 +952,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TakeWhileIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed45) => {
+				return IntegerCrossing.wideHybrid(crossed45);
+			}, (crossed46) => {
+				return Option.map(crossed46, (crossed47) => {
+					return IntegerCrossing.wideHybrid(crossed47);
+				});
+			});
 		}
 	});
 	show("skip while", Iter.skipWhile(Vec.iter(values), (value5: number): boolean => {
@@ -601,7 +968,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: SkipWhileIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed48) => {
+				return IntegerCrossing.wideHybrid(crossed48);
+			}, (crossed49) => {
+				return Option.map(crossed49, (crossed50) => {
+					return IntegerCrossing.wideHybrid(crossed50);
+				});
+			});
 		}
 	});
 	show("map while", Iter.mapWhile(Vec.iter(values), (value6: number): Option<number> => {
@@ -611,23 +984,35 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapWhileIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed51) => {
+				return IntegerCrossing.wideHybrid(crossed51);
+			}, (crossed52) => {
+				return Option.map(crossed52, (crossed53) => {
+					return IntegerCrossing.wideHybrid(crossed53);
+				});
+			});
 		}
 	});
-	show("scan", Iter.scan<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value7: number): Option<number> => {
+	show("scan", Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value7: number): Option<number> => {
 		const target: Ref<number> = total;
 		target.v = I32.add(target.v, value7);
 		return some(total.v);
 	}), {
-		next: (iterator: ScanIter<number, number, number>) => {
+		next: (iterator: ScanIter<number, number, number, Ref<number>>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: ScanIter<number, number, number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: ScanIter<number, number, number, Ref<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed54) => {
+				return IntegerCrossing.wideHybrid(crossed54);
+			}, (crossed55) => {
+				return Option.map(crossed55, (crossed56) => {
+					return IntegerCrossing.wideHybrid(crossed56);
+				});
+			});
 		}
 	});
 	show("flat map", Iter.flatMap<number, number[], number>(Vec.iter(values), (value8: number): number[] => {
-		return Vec.made(Vec.fromElem(value8, 2, I32.Clone), {
+		return Vec.made(Vec.fromElem(value8, IntegerCrossing.narrowHybrid(2), I32.Clone), {
 			size: 4,
 			align: 4,
 			copy: true,
@@ -641,10 +1026,16 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FlatMapIter<number, number[], number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed57) => {
+				return IntegerCrossing.wideHybrid(crossed57);
+			}, (crossed58) => {
+				return Option.map(crossed58, (crossed59) => {
+					return IntegerCrossing.wideHybrid(crossed59);
+				});
+			});
 		}
 	});
-	show("flatten of arrays", Iter.flatten<number[], number>(Vec.intoIter(Vec.made([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], {
+	show("flatten of arrays", Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.made([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], {
 		size: 8,
 		align: 4,
 		copy: true,
@@ -660,7 +1051,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FlattenIter<number[], number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed60) => {
+				return IntegerCrossing.wideHybrid(crossed60);
+			}, (crossed61) => {
+				return Option.map(crossed61, (crossed62) => {
+					return IntegerCrossing.wideHybrid(crossed62);
+				});
+			});
 		}
 	});
 	show("cycle", Iter.cycle(Vec.iter(values), Iter.cloneArray<number>()), {
@@ -668,7 +1065,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: CycleIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed63) => {
+				return IntegerCrossing.wideHybrid(crossed63);
+			}, (crossed64) => {
+				return Option.map(crossed64, (crossed65) => {
+					return IntegerCrossing.wideHybrid(crossed65);
+				});
+			});
 		}
 	});
 	show("cycle of empty", Iter.cycle(Vec.iter(Vec.made(Vec.new(), {
@@ -684,7 +1087,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: CycleIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed66) => {
+				return IntegerCrossing.wideHybrid(crossed66);
+			}, (crossed67) => {
+				return Option.map(crossed67, (crossed68) => {
+					return IntegerCrossing.wideHybrid(crossed68);
+				});
+			});
 		}
 	});
 	show("rev", Iter.rev(Vec.iter(values)), {
@@ -692,7 +1101,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: RevIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed69) => {
+				return IntegerCrossing.wideHybrid(crossed69);
+			}, (crossed70) => {
+				return Option.map(crossed70, (crossed71) => {
+					return IntegerCrossing.wideHybrid(crossed71);
+				});
+			});
 		}
 	});
 	show("fuse", Iter.fuseFused(Vec.iter(values)), {
@@ -700,7 +1115,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FuseIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed72) => {
+				return IntegerCrossing.wideHybrid(crossed72);
+			}, (crossed73) => {
+				return Option.map(crossed73, (crossed74) => {
+					return IntegerCrossing.wideHybrid(crossed74);
+				});
+			});
 		}
 	});
 	show("inspect", Iter.inspect(Vec.iter(values), (_: number): undefined => {
@@ -710,7 +1131,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: InspectIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed75) => {
+				return IntegerCrossing.wideHybrid(crossed75);
+			}, (crossed76) => {
+				return Option.map(crossed76, (crossed77) => {
+					return IntegerCrossing.wideHybrid(crossed77);
+				});
+			});
 		}
 	});
 	let peekable: Peekable<number> = Iter.peekable(Vec.iter(values));
@@ -720,10 +1147,16 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: Peekable<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed78) => {
+				return IntegerCrossing.wideHybrid(crossed78);
+			}, (crossed79) => {
+				return Option.map(crossed79, (crossed80) => {
+					return IntegerCrossing.wideHybrid(crossed80);
+				});
+			});
 		}
 	});
-	let flattened: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter(Vec.made([Vec.made([
+	let flattened: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.made([Vec.made([
 		1,
 		2,
 		3
@@ -755,7 +1188,7 @@ function adapters(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), "keeps");
 	Iter.next(flattened);
@@ -764,7 +1197,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: FlattenIter<number[], number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed81) => {
+				return IntegerCrossing.wideHybrid(crossed81);
+			}, (crossed82) => {
+				return Option.map(crossed82, (crossed83) => {
+					return IntegerCrossing.wideHybrid(crossed83);
+				});
+			});
 		}
 	});
 	let taken: TakeWhileIter<number> = Iter.takeWhile(Vec.iter(values), (value9: number): boolean => {
@@ -777,7 +1216,13 @@ function adapters(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: TakeWhileIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed84) => {
+				return IntegerCrossing.wideHybrid(crossed84);
+			}, (crossed85) => {
+				return Option.map(crossed85, (crossed86) => {
+					return IntegerCrossing.wideHybrid(crossed86);
+				});
+			});
 		}
 	});
 	return;

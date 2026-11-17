@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./abort_quiet.std-locations.ts";
-import { U8, U32, Usize, Fmt, print, Process, Vec, unwinding, abortOnPanic, Range, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Fmt, print, Process, Island, Vec, unwinding, abortOnPanic, Range, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Location } from "@rydshift/mirror";
 abortOnPanic();
 function dropGlue0(value: Guard): void {
 	drop(value);
@@ -39,15 +39,13 @@ function main(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const values: Guard[] = Iter.collectVec(Iter.map(Range.new(2, 5), (argument0) => {
-				return { 0: argument0 };
-			}), dropGlue0, {
+			const values: Guard[] = Iter.collectVec(Iter.map(Range.new<number>(2, 5), pointed$15897773017992385265_37), dropGlue0, {
 				size: 4,
 				align: 4,
 				copy: false,
 				freeze: true,
 				name: "abort_quiet::Guard",
-				identity: "58eee621c56fcd7f7c6245615aff8b23",
+				identity: "a35216392b67a053521cccccd5555452",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live = true;
@@ -55,7 +53,7 @@ function main(): undefined {
 				let unwound2 = false;
 				try {
 					let v!: Arguments;
-					const args: [number] = [Vec.len(values)] satisfies [number];
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["holding ", " guards\n"], args2, [{
 						arg: 0,
@@ -118,4 +116,10 @@ function main(): undefined {
 		}
 	}
 }
+const pointed$15897773017992385265_37: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("15897773017992385265:37", pointed$15897773017992385265_37);
 Process.run(main);

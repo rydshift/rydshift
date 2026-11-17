@@ -846,6 +846,7 @@ function traits(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 7 } satisfies Holder<number>,
 		layout: {
@@ -854,7 +855,7 @@ function traits(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_corners::Holder<u8>",
-			identity: "a43b5bdffad5d4a36b16ddef0b593a88",
+			identity: "becbefcfcc247a2bd7f472ecfcb0dcda",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -875,6 +876,7 @@ function traits(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(value3);
 	const args: [number, RustString, number, number, boolean] = [
 		s,
@@ -1068,7 +1070,7 @@ function traits(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::rcs::rc::Rc<u32>",
-					identity: "f77762e1f550945d9390367f253ec56a",
+					identity: "f33ab22a8836ba7d6ef138af9e8292f9",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1395,7 +1397,7 @@ function trackedObjects(): undefined {
 						copy: true,
 						freeze: true,
 						name: "testground::trait_corners::tracked_objects::{{closure}}",
-						identity: "30708b89517fdd102ef160c557bb0e74",
+						identity: "5130a0743dd61c106bc5123f544afb79",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					tmp = t;
@@ -1449,7 +1451,7 @@ function trackedObjects(): undefined {
 						copy: true,
 						freeze: true,
 						name: "testground::trait_corners::tracked_objects::{{closure}}",
-						identity: "c433812a481367423181954e429ae579",
+						identity: "9f8ec06e61d5868723515188fc3449bd",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					tmp2 = t2;
@@ -1478,7 +1480,7 @@ function trackedObjects(): undefined {
 				copy: true,
 				freeze: true,
 				name: "testground::trait_corners::tracked_objects::{{closure}}",
-				identity: "30708b89517fdd102ef160c557bb0e74",
+				identity: "5130a0743dd61c106bc5123f544afb79",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			calledThrough<{
@@ -1506,7 +1508,7 @@ function trackedObjects(): undefined {
 				copy: true,
 				freeze: true,
 				name: "testground::trait_corners::tracked_objects::{{closure}}",
-				identity: "32afac33e7a18b7550967c969f79f58d",
+				identity: "ea411953d93da234a82376233982e7c6",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;

@@ -2,35 +2,39 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, F64, Char, Str, Fmt, format, print, Cmp, unwinding, RefRecord } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, F64, Char, Str, RustString, Fmt, print, Cmp, unwinding, RefRecord } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, Location } from "@rydshift/mirror";
 export function twice<
 	Self,
 	T
 >(self: Self, detail: T, dictionary1: {
-	"name"(arg0: Self): string;
+	"name"(arg0: Self): RustString;
 	"describe"<T>(arg0: Self, arg1: T, dictionary3: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
-	}, drop1?: (value: T) => void): string;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	}, drop1?: (value: T) => void): RustString;
 	"pick"<T>(arg0: Self, arg1: T, arg2: T, drop1?: (value: T) => void): T;
 	"twice"<T>(arg0: Self, arg1: T, dictionary3: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
 	}, dictionary4: {
 		readonly clone: (value: T) => T;
 	}, dictionary5: {
 		readonly clone: (value: T, at?: Location) => T;
-	}): string;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}): RustString;
 }, dictionary3: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
 	readonly clone: (value: T, at?: Location) => T;
-}, drop0?: (value: Self) => void): string {
-	let v!: string;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string] = [dictionary1.describe(self, dictionary4.clone(detail), dictionary3), dictionary1.describe(self, dictionary4.clone(detail), dictionary3)] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, RustString] = [dictionary1.describe(self, dictionary4.clone(detail), dictionary3), dictionary1.describe(self, dictionary4.clone(detail), dictionary3)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" / ",
@@ -56,31 +60,31 @@ export function twice<
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type Cat = {
 	lives: number;
 };
 type Robot = {};
-export function name(self: Cat): string {
-	return "cat";
+export function name(self: Cat): RustString {
+	return RustString.from("cat");
 }
 export function describe<T>(self: Cat, detail: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
-			const args: [string, number, T] = [
+			const args: [RustString, number, T] = [
 				name(self),
 				self.lives,
 				detail
-			] satisfies [string, number, T];
+			] satisfies [RustString, number, T];
 			const args2: Argument[] = [
-				Fmt.arg(args[0], Str.Display.fmt),
+				Fmt.arg(args[0], RustString.Display.fmt),
 				Fmt.arg(args[1], U8.Display.fmt),
 				Fmt.arg(args[2], dictionary1.fmt)
 			] satisfies Argument[];
@@ -124,7 +128,7 @@ export function describe<T>(self: Cat, detail: T, dictionary1: {
 					debugHex: null
 				}
 			]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} catch (thrown) {
 			unwound = true;
@@ -200,41 +204,19 @@ export function pick<T>(self: Cat, first: T, second: T, drop0?: (value: T) => vo
 		}
 	}
 }
-export const impl0 = {
-	name: (arg0: Cat) => {
-		return name(arg0);
-	},
-	describe: <T>(arg0: Cat, arg1: T, dictionary1: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
-	}, drop0?: (value: T) => void): string => {
-		return describe(arg0, arg1, dictionary1, drop0);
-	},
-	pick: <T>(arg0: Cat, arg1: T, arg2: T, drop0?: (value: T) => void): T => {
-		return pick(arg0, arg1, arg2, drop0);
-	},
-	twice: <T>(arg0: Cat, arg1: T, dictionary1: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
-	}, dictionary2: {
-		readonly clone: (value: T) => T;
-	}, dictionary3: {
-		readonly clone: (value: T, at?: Location) => T;
-	}): string => {
-		return twice<Cat, T>(arg0, arg1, impl0, dictionary1, dictionary2, dictionary3);
-	}
-};
-export function name2(self: Robot): string {
-	return "robot";
+export function name2(self: Robot): RustString {
+	return RustString.from("robot");
 }
 export function describe2<T>(self: Robot, detail: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
-			const args: [string, T] = [name2(self), detail] satisfies [string, T];
-			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
+			const args: [RustString, T] = [name2(self), detail] satisfies [RustString, T];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"[",
 				"] ",
@@ -260,7 +242,7 @@ export function describe2<T>(self: Robot, detail: T, dictionary1: {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} catch (thrown) {
 			unwound = true;
@@ -327,13 +309,15 @@ export function pick2<T>(self: Robot, _first: T, second: T, drop0?: (value: T) =
 	}
 }
 export function twice2<T>(self: Robot, detail: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
 	readonly clone: (value: T, at?: Location) => T;
-}): string {
-	let v!: string;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [T] = [detail] satisfies [T];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -362,49 +346,29 @@ export function twice2<T>(self: Robot, detail: T, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export const impl1 = {
-	name: (arg0: Robot) => {
-		return name2(arg0);
-	},
-	describe: <T>(arg0: Robot, arg1: T, dictionary1: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
-	}, drop0?: (value: T) => void): string => {
-		return describe2(arg0, arg1, dictionary1, drop0);
-	},
-	pick: <T>(arg0: Robot, arg1: T, arg2: T, drop0?: (value: T) => void): T => {
-		return pick2(arg0, arg1, arg2, drop0);
-	},
-	twice: <T>(arg0: Robot, arg1: T, dictionary1: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
-	}, dictionary2: {
-		readonly clone: (value: T) => T;
-	}, dictionary3: {
-		readonly clone: (value: T, at?: Location) => T;
-	}): string => {
-		return twice2(arg0, arg1, dictionary1, dictionary2, dictionary3);
-	}
-};
 function show<D>(subject: D, number_: bigint, dictionary1: {
-	"name"(arg0: D): string;
+	"name"(arg0: D): RustString;
 	"describe"<T>(arg0: D, arg1: T, dictionary3: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
-	}, drop1?: (value: T) => void): string;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	}, drop1?: (value: T) => void): RustString;
 	"pick"<T>(arg0: D, arg1: T, arg2: T, drop1?: (value: T) => void): T;
 	"twice"<T>(arg0: D, arg1: T, dictionary3: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
 	}, dictionary4: {
 		readonly clone: (value: T) => T;
 	}, dictionary5: {
 		readonly clone: (value: T, at?: Location) => T;
-	}): string;
-}, drop0?: (value: D) => void): string {
-	let v!: string;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}): RustString;
+}, drop0?: (value: D) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string] = [dictionary1.describe(subject, number_, I64.Display), dictionary1.twice(subject, "x", Char.Display, Char.Clone, Char.Clone)] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, RustString] = [dictionary1.describe(subject, number_, I64.Display), dictionary1.twice(subject, "x", Char.Display, Char.Clone, Char.Clone)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" | ",
@@ -430,15 +394,15 @@ function show<D>(subject: D, number_: bigint, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function main(): undefined {
 	const cat: Cat = { lives: 9 } satisfies Cat;
 	const robot: Robot = {} satisfies Robot;
 	let v!: Arguments;
-	const args: [string] = [describe<string>(cat, "purrs", Str.Display)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [describe<string>(cat, "purrs", Str.Display)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -452,8 +416,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [describe2<number>(robot, 42, I32.Display)] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [describe2<number>(robot, 42, I32.Display)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -467,8 +431,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [twice<Cat, number>(cat, 1.5, impl0, F64.Display, F64.Clone, F64.Clone)] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [twice<Cat, number>(cat, 1.5, impl0, F64.Display, F64.Clone, F64.Clone)] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -482,8 +446,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [twice2<string>(robot, "ab", Str.Display, Str.Clone, RefRecord.cloneShared<string>())] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [twice2<string>(robot, "ab", Str.Display, Str.Clone, RefRecord.cloneShared<string>())] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -497,8 +461,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [show<Cat>(cat, -3n, impl0)] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [show<Cat>(cat, -3n, impl0)] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -512,8 +476,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [show<Robot>(robot, 7n, impl1)] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [show<Robot>(robot, 7n, impl1)] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -572,3 +536,51 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
+export const impl0 = {
+	name: (arg0: Cat) => {
+		return name(arg0);
+	},
+	describe: <T>(arg0: Cat, arg1: T, dictionary1: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	}, drop0?: (value: T) => void): RustString => {
+		return describe(arg0, arg1, dictionary1, drop0);
+	},
+	pick: <T>(arg0: Cat, arg1: T, arg2: T, drop0?: (value: T) => void): T => {
+		return pick(arg0, arg1, arg2, drop0);
+	},
+	twice: <T>(arg0: Cat, arg1: T, dictionary1: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}, dictionary3: {
+		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}): RustString => {
+		return twice<Cat, T>(arg0, arg1, impl0, dictionary1, dictionary2, dictionary3);
+	}
+};
+export const impl1 = {
+	name: (arg0: Robot) => {
+		return name2(arg0);
+	},
+	describe: <T>(arg0: Robot, arg1: T, dictionary1: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	}, drop0?: (value: T) => void): RustString => {
+		return describe2(arg0, arg1, dictionary1, drop0);
+	},
+	pick: <T>(arg0: Robot, arg1: T, arg2: T, drop0?: (value: T) => void): T => {
+		return pick2(arg0, arg1, arg2, drop0);
+	},
+	twice: <T>(arg0: Robot, arg1: T, dictionary1: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}, dictionary3: {
+		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}): RustString => {
+		return twice2(arg0, arg1, dictionary1, dictionary2, dictionary3);
+	}
+};

@@ -2,10 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./uses_library.std-locations.ts";
-import { Isize, U8, Discriminant, Layouts } from "@rydshift/mirror";
+import { Isize, U8, Island, Discriminant, Layouts } from "@rydshift/mirror";
 Layouts.setTabled([
 	[
-		"64dd71afa9de579ed593537e68a65eec",
+		"baed2780acddf63459afb567c379c533",
 		["20eff0baf1c4a6b94cfebd6565ec4c14", "79f19461b401588885a89e43144b08f1"],
 		{
 			size: 16,
@@ -18,7 +18,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"64dd71afa9de579ed593537e68a65eec",
+		"baed2780acddf63459afb567c379c533",
 		["20eff0baf1c4a6b94cfebd6565ec4c14", "cfb1622e7734f8af272d8d182905dc25"],
 		{
 			size: 16,
@@ -31,7 +31,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"64dd71afa9de579ed593537e68a65eec",
+		"baed2780acddf63459afb567c379c533",
 		["cfb1622e7734f8af272d8d182905dc25", "79f19461b401588885a89e43144b08f1"],
 		{
 			size: 8,
@@ -45,7 +45,7 @@ Layouts.setTabled([
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u32>",
-			identity: "7e5d2ab56c8b958740e739cdb826eb8b",
+			identity: "7e3e497d5caacb771a701f53d37e4926",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -56,7 +56,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"64dd71afa9de579ed593537e68a65eec",
+		"baed2780acddf63459afb567c379c533",
 		["cfb1622e7734f8af272d8d182905dc25", "cfb1622e7734f8af272d8d182905dc25"],
 		{
 			size: 2,
@@ -70,7 +70,7 @@ Layouts.setTabled([
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u8>",
-			identity: "d0dcaa86553186347735b7be082b5c89",
+			identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -81,7 +81,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"b5cef1fcde1406a49109e7ae2d944bb6",
+		"e63b44e00eaae4c338ab840d8492058e",
 		["20eff0baf1c4a6b94cfebd6565ec4c14", "da02a6d6c8bcbf95908eb86e20628227"],
 		{
 			size: 10,
@@ -94,7 +94,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"b5cef1fcde1406a49109e7ae2d944bb6",
+		"e63b44e00eaae4c338ab840d8492058e",
 		["20eff0baf1c4a6b94cfebd6565ec4c14", "fdb8a90020b981f4e94d6f9977c5cef1"],
 		{
 			size: 6,
@@ -107,7 +107,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"b5cef1fcde1406a49109e7ae2d944bb6",
+		"e63b44e00eaae4c338ab840d8492058e",
 		["cfb1622e7734f8af272d8d182905dc25", "da02a6d6c8bcbf95908eb86e20628227"],
 		{
 			size: 12,
@@ -120,7 +120,7 @@ Layouts.setTabled([
 		}
 	],
 	[
-		"b5cef1fcde1406a49109e7ae2d944bb6",
+		"e63b44e00eaae4c338ab840d8492058e",
 		["cfb1622e7734f8af272d8d182905dc25", "fdb8a90020b981f4e94d6f9977c5cef1"],
 		{
 			size: 8,
@@ -133,3 +133,4 @@ Layouts.setTabled([
 		}
 	]
 ]);
+Island.setTabledCodecs([]);

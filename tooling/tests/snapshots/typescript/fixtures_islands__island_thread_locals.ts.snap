@@ -1,0 +1,31 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { Str, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:476");
+}

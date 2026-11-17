@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_dependent.std-locations.ts";
 import { U32, Fmt, print, panicLiteral, ref, deref, Location, Future } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
-import { doubledFuture } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+import { doubledFuture } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
 const panicSite0 = Location.at("fixtures/dependent/src/awaited.rs", 6, 40);
 export function mainFuture(): Future<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {

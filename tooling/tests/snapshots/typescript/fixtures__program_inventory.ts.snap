@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+import { Isize, U8, U32, U64, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 147, 13);
 const panicSite1 = Location.at("fixtures/src/program_inventory.rs", 148, 34);
 const panicSite2 = Location.at("fixtures/src/program_inventory.rs", 149, 13);
@@ -31,8 +31,8 @@ function dropGlue2(value: Result<undefined, Dyn<ErrorVtable>>): void {
 	}
 }
 type Product = {
-	sku: string;
-	name: string;
+	sku: RustString;
+	name: RustString;
 	priceCents: bigint;
 	quantity: number;
 };
@@ -48,47 +48,35 @@ export function fmt(self: Product, f: Formatter): Result<undefined, FmtError> {
 		self.priceCents,
 		self.quantity
 	], [
-		Str.Debug,
-		Str.Debug,
+		RustString.Debug,
+		RustString.Debug,
 		U64.Debug,
 		U32.Debug
 	]);
 }
-export const impl0 = { fmt: (arg0: Product, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Product): Product {
 	return {
-		sku: Str.Clone.clone(self.sku),
-		name: Str.Clone.clone(self.name),
+		sku: RustString.Clone.clone(self.sku),
+		name: RustString.Clone.clone(self.name),
 		priceCents: U64.Clone.clone(self.priceCents),
 		quantity: U32.Clone.clone(self.quantity)
 	} satisfies Product;
 }
-export const impl1 = { clone: (arg0: Product) => {
-	return clone(arg0);
-} };
 type OrderLine = {
-	sku: string;
+	sku: RustString;
 	quantity: number;
 };
 export function fmt2(self: OrderLine, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "OrderLine", ["sku", "quantity"], [self.sku, self.quantity], [Str.Debug, U32.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "OrderLine", ["sku", "quantity"], [self.sku, self.quantity], [RustString.Debug, U32.Debug]);
 }
-export const impl2 = { fmt: (arg0: OrderLine, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: OrderLine): OrderLine {
 	return {
-		sku: Str.Clone.clone(self.sku),
+		sku: RustString.Clone.clone(self.sku),
 		quantity: U32.Clone.clone(self.quantity)
 	} satisfies OrderLine;
 }
-export const impl3 = { clone: (arg0: OrderLine) => {
-	return clone2(arg0);
-} };
 type ReceiptLine = {
-	name: string;
+	name: RustString;
 	quantity: number;
 	subtotalCents: bigint;
 };
@@ -102,14 +90,11 @@ export function fmt3(self: ReceiptLine, f: Formatter): Result<undefined, FmtErro
 		self.quantity,
 		self.subtotalCents
 	], [
-		Str.Debug,
+		RustString.Debug,
 		U32.Debug,
 		U64.Debug
 	]);
 }
-export const impl4 = { fmt: (arg0: ReceiptLine, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 type Receipt = {
 	number_: number;
 	lines: ReceiptLine[];
@@ -130,18 +115,15 @@ export function fmt4(self: Receipt, f: Formatter): Result<undefined, FmtError> {
 		U64.Debug
 	]);
 }
-export const impl5 = { fmt: (arg0: Receipt, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 type InventoryError = {
 	readonly tag: "DuplicateSku";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "UnknownSku";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "InsufficientStock";
-	sku: string;
+	sku: RustString;
 	requested: number;
 	available: number;
 } | {
@@ -149,17 +131,17 @@ type InventoryError = {
 };
 export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
-	let __self0!: string;
+	let __self0!: RustString;
 	if (!matched && true && self.tag === "DuplicateSku" && (__self0 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "DuplicateSku", [__self0], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "DuplicateSku", [__self0], [RustString.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "UnknownSku" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "UnknownSku", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "UnknownSku", [__self0_2], [RustString.Debug]);
 	}
-	let __self0_3!: string;
+	let __self0_3!: RustString;
 	let __self1!: number;
 	let __self2!: number;
 	if (!matched && true && self.tag === "InsufficientStock" && (__self0_3 = self.sku, true) && (__self1 = self.requested, true) && (__self2 = self.available, true)) {
@@ -173,7 +155,7 @@ export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtE
 			__self1,
 			__self2
 		], [
-			Str.Debug,
+			RustString.Debug,
 			U32.Debug,
 			U32.Debug
 		]);
@@ -184,35 +166,32 @@ export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtE
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl6 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 export function clone3(self: InventoryError): InventoryError {
 	let matched: boolean = false;
-	let __self0!: string;
+	let __self0!: RustString;
 	if (!matched && true && self.tag === "DuplicateSku" && (__self0 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "DuplicateSku",
-			0: Str.Clone.clone(__self0)
+			0: RustString.Clone.clone(__self0)
 		} satisfies InventoryError) as InventoryError;
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "UnknownSku" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "UnknownSku",
-			0: Str.Clone.clone(__self0_2)
+			0: RustString.Clone.clone(__self0_2)
 		} satisfies InventoryError) as InventoryError;
 	}
-	let __self0_3!: string;
+	let __self0_3!: RustString;
 	let __self1!: number;
 	let __self2!: number;
 	if (!matched && true && self.tag === "InsufficientStock" && (__self0_3 = self.sku, true) && (__self1 = self.requested, true) && (__self2 = self.available, true)) {
 		matched = true;
 		return ({
 			tag: "InsufficientStock",
-			sku: Str.Clone.clone(__self0_3),
+			sku: RustString.Clone.clone(__self0_3),
 			requested: U32.Clone.clone(__self1),
 			available: U32.Clone.clone(__self2)
 		} satisfies InventoryError) as InventoryError;
@@ -223,18 +202,15 @@ export function clone3(self: InventoryError): InventoryError {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl7 = { clone: (arg0: InventoryError) => {
-	return clone3(arg0);
-} };
 export function fmt6(self: InventoryError, formatter: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
-	let sku!: string;
+	let sku!: RustString;
 	if (!matched && true && self.tag === "DuplicateSku" && (sku = self[0], true)) {
 		matched = true;
 		const s: Formatter = formatter;
 		let v!: Arguments;
-		const args: [string] = [sku] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [sku] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v = Fmt.compose(["duplicate SKU ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -248,13 +224,13 @@ export function fmt6(self: InventoryError, formatter: Formatter): Result<undefin
 		}]);
 		return Formatter.writeFmt(s, v);
 	}
-	let sku2!: string;
+	let sku2!: RustString;
 	if (!matched && true && self.tag === "UnknownSku" && (sku2 = self[0], true)) {
 		matched = true;
 		const s2: Formatter = formatter;
 		let v2!: Arguments;
-		const args3: [string] = [sku2] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [sku2] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["unknown SKU ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -268,22 +244,22 @@ export function fmt6(self: InventoryError, formatter: Formatter): Result<undefin
 		}]);
 		return Formatter.writeFmt(s2, v2);
 	}
-	let sku3!: string;
+	let sku3!: RustString;
 	let requested!: number;
 	let available!: number;
 	if (!matched && true && self.tag === "InsufficientStock" && (sku3 = self.sku, true) && (requested = self.requested, true) && (available = self.available, true)) {
 		matched = true;
 		const s3: Formatter = formatter;
 		let v3!: Arguments;
-		const args5: [string, number, number] = [
+		const args5: [RustString, number, number] = [
 			sku3,
 			requested,
 			available
-		] satisfies [string, number, number];
+		] satisfies [RustString, number, number];
 		const args6: Argument[] = [
-			Fmt.arg(args5[0], Str.Display.fmt),
-			Fmt.arg(args5[1], U32.Display.fmt),
-			Fmt.arg(args5[2], U32.Display.fmt)
+			Fmt.arg(args5[0], RustString.unspecialized(RustString.Display).fmt),
+			Fmt.arg(args5[1], RustString.unspecialized(U32.Display).fmt),
+			Fmt.arg(args5[2], RustString.unspecialized(U32.Display).fmt)
 		] satisfies Argument[];
 		v3 = Fmt.compose([
 			"insufficient stock for ",
@@ -333,18 +309,12 @@ export function fmt6(self: InventoryError, formatter: Formatter): Result<undefin
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl8 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
-	return fmt6(arg0, arg1);
-} };
-export const impl9 = { source: (value: InventoryError) => {
-	return null;
-} };
 type AppError = {
 	readonly tag: "Inventory";
 	0: InventoryError;
 } | {
 	readonly tag: "InvalidInput";
-	0: string;
+	0: RustString;
 };
 export function fmt7(self: AppError, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
@@ -353,16 +323,13 @@ export function fmt7(self: AppError, f: Formatter): Result<undefined, FmtError> 
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Inventory", [__self0], [impl6]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "InvalidInput" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "InvalidInput", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "InvalidInput", [__self0_2], [RustString.Debug]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl10 = { fmt: (arg0: AppError, arg1: Formatter) => {
-	return fmt7(arg0, arg1);
-} };
 export function fmt8(self: AppError, formatter: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
 	let error!: InventoryError;
@@ -371,7 +338,7 @@ export function fmt8(self: AppError, formatter: Formatter): Result<undefined, Fm
 		const s: Formatter = formatter;
 		let v!: Arguments;
 		const args: [InventoryError] = [error] satisfies [InventoryError];
-		const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(impl8).fmt)] satisfies Argument[];
 		v = Fmt.compose(["inventory error: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -385,13 +352,13 @@ export function fmt8(self: AppError, formatter: Formatter): Result<undefined, Fm
 		}]);
 		return Formatter.writeFmt(s, v);
 	}
-	let message!: string;
+	let message!: RustString;
 	if (!matched && true && self.tag === "InvalidInput" && (message = self[0], true)) {
 		matched = true;
 		const s2: Formatter = formatter;
 		let v2!: Arguments;
-		const args3: [string] = [message] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [message] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["invalid input: ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -407,9 +374,6 @@ export function fmt8(self: AppError, formatter: Formatter): Result<undefined, Fm
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl11 = { fmt: (arg0: AppError, arg1: Formatter) => {
-	return fmt8(arg0, arg1);
-} };
 export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 	let matched: boolean = false;
 	let error!: InventoryError;
@@ -418,6 +382,38 @@ export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 		const vt = impl9;
 		return some({
 			data: error,
+			layout: {
+				size: 32,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775811n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::program_inventory::InventoryError",
+				identity: "307cb1cec7d9be0ba3272d2601e61015",
+				discriminant: Discriminant.reader([
+					{
+						name: "DuplicateSku",
+						value: 0
+					},
+					{
+						name: "UnknownSku",
+						value: 1
+					},
+					{
+						name: "InsufficientStock",
+						value: 2
+					},
+					{
+						name: "EmptyOrder",
+						value: 3
+					}
+				], Isize.Debug, Isize.Hash)
+			},
 			vtable: {
 				...vt,
 				Error: vt,
@@ -432,28 +428,25 @@ export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl12 = { source: (arg0: AppError) => {
-	return source(arg0);
-} };
 export function from(error: InventoryError): AppError {
 	return ({
 		tag: "Inventory",
 		0: error
 	} satisfies AppError) as AppError;
 }
-export const impl13 = { from: (arg0: InventoryError) => {
-	return from(arg0);
-} };
 type Inventory = {
-	products: HashMap<string, Product, RandomState>;
+	products: HashMap<RustString, Product, RandomState>;
 	orders: Receipt[];
-	unitsSold: BTreeMap<string, number>;
+	unitsSold: BTreeMap<RustString, number>;
 	nextOrder: number;
 };
 const Inventory = {
 	make: function(): Inventory {
 		return {
-			products: HashMap.new(Str.Hash, Str.PartialEq, {
+			products: HashMap.new(RustString.Hash, {
+				...RustString.PartialEq,
+				isEq: true
+			}, {
 				size: 88,
 				align: 8,
 				niche: {
@@ -465,9 +458,9 @@ const Inventory = {
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, fixtures::program_inventory::Product)",
-				identity: "06abd2c7998df183a4d887239ed3dc58",
+				identity: "e99971723a7cde643b802005fb17ab8e",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE) satisfies HashMap<string, Product, RandomState>,
+			}, HashMap.WIDE) satisfies HashMap<RustString, Product, RandomState>,
 			orders: Vec.made(Vec.new(), {
 				size: 40,
 				align: 8,
@@ -480,21 +473,26 @@ const Inventory = {
 				copy: false,
 				freeze: true,
 				name: "fixtures::program_inventory::Receipt",
-				identity: "3efd1733fdacddf68840f3c4709f925e",
+				identity: "1286de2160d8ec7d9635facce302c999",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Receipt[],
-			unitsSold: BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>,
+			unitsSold: BTreeMap.new(RustString.Ord) satisfies BTreeMap<RustString, number>,
 			nextOrder: 1001
 		} satisfies Inventory;
 	},
 	addProduct: function(self: Inventory, product: Product): Result<undefined, InventoryError> {
-		if (HashMap.containsKey(self.products, product.sku)) {
+		if (HashMap.containsKeyBorrowed(self.products, product.sku, { borrow: (value: RustString) => {
+			return value;
+		} }, RustString.Hash, {
+			...RustString.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher)) {
 			return err(({
 				tag: "DuplicateSku",
 				0: product.sku
 			} satisfies InventoryError) as InventoryError);
 		}
-		HashMap.insert(self.products, Str.Clone.clone(product.sku), product);
+		HashMap.insert(self.products, RustString.Clone.clone(product.sku), product);
 		return ok(void 0);
 	},
 	placeOrder: function(self: Inventory, lines: OrderLine[]): Result<Receipt, InventoryError> {
@@ -503,10 +501,17 @@ const Inventory = {
 		}
 		loop: for (const item of lines) {
 			const line: OrderLine = item;
-			const try_: Result<Product, InventoryError> = Option.okOrElse(HashMap.get(self.products, line.sku), (): InventoryError => {
+			const s: Option<Product> = HashMap.getBorrowed(self.products, line.sku, { borrow: (value: RustString) => {
+				return value;
+			} }, RustString.Hash, {
+				...RustString.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher);
+			const line2: OrderLine = line;
+			const try_: Result<Product, InventoryError> = Option.okOrElse(s, (): InventoryError => {
 				return ({
 					tag: "UnknownSku",
-					0: Str.Clone.clone(line.sku)
+					0: RustString.Clone.clone(line2.sku)
 				} satisfies InventoryError) as InventoryError;
 			});
 			if (!try_.ok) {
@@ -516,7 +521,7 @@ const Inventory = {
 			if (Cmp.lt(U32.PartialOrd, product.quantity, line.quantity)) {
 				return err(({
 					tag: "InsufficientStock",
-					sku: Str.Clone.clone(line.sku),
+					sku: RustString.Clone.clone(line.sku),
 					requested: line.quantity,
 					available: product.quantity
 				} satisfies InventoryError) as InventoryError);
@@ -534,36 +539,46 @@ const Inventory = {
 			copy: false,
 			freeze: true,
 			name: "fixtures::program_inventory::ReceiptLine",
-			identity: "8229b413a021db2e9db2f94bbe04881b",
+			identity: "9bc788a9dd0f698af86857f319a1fab2",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies ReceiptLine[];
 		let totalCents: bigint = 0n;
 		loop2: for (const item2 of lines) {
-			const line2: OrderLine = item2;
-			const try_2: Result<Product, InventoryError> = Option.okOrElse(HashMap.get(self.products, line2.sku), (): InventoryError => {
+			const line3: OrderLine = item2;
+			const s2: Option<Product> = HashMap.getBorrowed(self.products, line3.sku, { borrow: (value: RustString) => {
+				return value;
+			} }, RustString.Hash, {
+				...RustString.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher);
+			const line4: RustString = line3.sku;
+			const try_2: Result<Product, InventoryError> = Option.okOrElse(s2, (): InventoryError => {
 				return ({
 					tag: "UnknownSku",
-					0: Str.Clone.clone(line2.sku)
+					0: RustString.Clone.clone(line4)
 				} satisfies InventoryError) as InventoryError;
 			});
 			if (!try_2.ok) {
 				return err(try_2.error);
 			}
 			const product2: Product = try_2.value;
-			product2.quantity = U32.sub(product2.quantity, line2.quantity, panicSite0);
-			const subtotalCents: bigint = U64.Mul.mul(product2.priceCents, U64.cast(line2.quantity, "u32"), panicSite1);
+			product2.quantity = U32.sub(product2.quantity, line3.quantity, panicSite0);
+			const subtotalCents: bigint = U64.Mul.mul(product2.priceCents, U64.cast(line3.quantity, "u32"), panicSite1);
 			totalCents = U64.add(totalCents, subtotalCents, panicSite2);
-			const place: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.unitsSold, line2.sku), U32.Default);
-			place.v = U32.add(place.v, line2.quantity, panicSite3);
+			const place: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.unitsSold, line3.sku), U32.Default);
+			place.v = U32.add(place.v, line3.quantity, panicSite3);
 			Vec.push(receiptLines, {
-				name: Str.Clone.clone(product2.name),
-				quantity: line2.quantity,
+				name: RustString.Clone.clone(product2.name),
+				quantity: line3.quantity,
 				subtotalCents
 			} satisfies ReceiptLine);
 		}
 		Vec.sortBy(receiptLines, (left: ReceiptLine, right: ReceiptLine): OrderingType => {
-			return Ordering.thenWith(Str.Ord.cmp(left.name, right.name), (): OrderingType => {
-				return U32.Ord.cmp(left.quantity, right.quantity);
+			const s3: OrderingType = RustString.Ord.cmp(left.name, right.name);
+			const left2: ReceiptLine = left;
+			const right2: ReceiptLine = right;
+			return Ordering.thenWith(s3, (): OrderingType => {
+				return U32.Ord.cmp(left2.quantity, right2.quantity);
 			});
 		}, {
 			size: 40,
@@ -577,7 +592,7 @@ const Inventory = {
 			copy: false,
 			freeze: true,
 			name: "fixtures::program_inventory::ReceiptLine",
-			identity: "8229b413a021db2e9db2f94bbe04881b",
+			identity: "9bc788a9dd0f698af86857f319a1fab2",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		const receipt: Receipt = {
@@ -602,11 +617,11 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "&fixtures::program_inventory::Product",
-			identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+			identity: "967dcc3b308910d7b94f833fa10f163f",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		Vec.sortByKey(products, (product: Product): [number, string] => {
-			return [product.quantity, product.sku] satisfies [number, string];
+			return [product.quantity, product.sku.text] satisfies [number, string];
 		}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)]), {
 			size: 8,
 			align: 8,
@@ -619,18 +634,18 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "&fixtures::program_inventory::Product",
-			identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+			identity: "967dcc3b308910d7b94f833fa10f163f",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		return products;
 	},
 	bestSellers: function(self: Inventory): [string, number][] {
-		let sold: [string, number][] = Iter.collectVec(Iter.map(BTreeMap.iter(self.unitsSold), (parameter: [string, number]): [string, number] => {
-			let sku!: string;
+		let sold: [string, number][] = Iter.collectVec(Iter.map(BTreeMap.iter(self.unitsSold), (parameter: [RustString, number]): [string, number] => {
+			let sku!: RustString;
 			let quantity!: number;
 			const patternValue = parameter;
 			true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
-			return [sku, quantity] satisfies [string, number];
+			return [sku.text, quantity] satisfies [string, number];
 		}), void 0, {
 			size: 24,
 			align: 8,
@@ -682,15 +697,12 @@ export function fmt9(self: Inventory, f: Formatter): Result<undefined, FmtError>
 		self.unitsSold,
 		self.nextOrder
 	], [
-		HashMap.Debug(Str.Debug, impl0),
+		HashMap.Debug(RustString.Debug, impl0),
 		Vec.Debug(impl5),
-		BTreeMap.Debug(Str.Debug, U32.Debug),
+		BTreeMap.Debug(RustString.Debug, U32.Debug),
 		U32.Debug
 	]);
 }
-export const impl14 = { fmt: (arg0: Inventory, arg1: Formatter) => {
-	return fmt9(arg0, arg1);
-} };
 function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 	let lines: OrderLine[] = Vec.made(Vec.new(), {
 		size: 32,
@@ -704,17 +716,19 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_inventory::OrderLine",
-		identity: "146e7ac2b9a6161e021b2f65e943911a",
+		identity: "772948784d580e60fad5a67701d90235",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies OrderLine[];
-	loop: for (const item of Str.split(source2, ",")) {
+	loop: for (const item of Str.split(source2, ",", "char")) {
 		const field: string = item;
 		let sku!: string;
 		let quantity!: string;
-		const try_: Result<[string, string], AppError> = Option.okOrElse(Str.splitOnce(Str.trim(field), ":"), (): AppError => {
+		const s: Option<[string, string]> = Str.splitOnce(Str.trim(field), ":");
+		const field2: string = field;
+		const try_: Result<[string, string], AppError> = Option.okOrElse(s, (): AppError => {
 			return ({
 				tag: "InvalidInput",
-				0: Str.trim(field)
+				0: RustString.from(Str.trim(field2))
 			} satisfies AppError) as AppError;
 		});
 		const vt = impl12;
@@ -722,6 +736,7 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 			return err({ from: (value: AppError) => {
 				return {
 					data: value,
+					layout: void 0,
 					vtable: {
 						...vt,
 						Error: vt,
@@ -733,8 +748,8 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 		}
 		let patternValue: [string, string] = try_.value;
 		true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
-		const s2: OrderLine[] = lines;
-		const s: string = Str.trim(sku);
+		const s3: OrderLine[] = lines;
+		const s2: RustString = RustString.from(Str.trim(sku));
 		const try_2: Result<number, ParseIntError> = U32.fromStr(Str.trim(quantity));
 		const vt2 = { source: (value: ParseIntError) => {
 			return null;
@@ -743,6 +758,7 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 			return err({ from: (value: ParseIntError) => {
 				return {
 					data: value,
+					layout: void 0,
 					vtable: {
 						...vt2,
 						Error: vt2,
@@ -752,8 +768,8 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 				};
 			} }.from(try_2.error));
 		}
-		Vec.push(s2, {
-			sku: s,
+		Vec.push(s3, {
+			sku: s2,
 			quantity: try_2.value
 		} satisfies OrderLine);
 	}
@@ -765,14 +781,13 @@ function importAndPlace(inventory: Inventory, source2: string): Result<bigint, D
 		return err(try_.error);
 	}
 	const lines: OrderLine[] = try_.value;
-	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), (argument0_: InventoryError): AppError => {
-		return from(argument0_);
-	});
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$14629720482148429004_201838);
 	const vt = impl12;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
 			return {
 				data: value,
+				layout: void 0,
 				vtable: {
 					...vt,
 					Error: vt,
@@ -785,8 +800,8 @@ function importAndPlace(inventory: Inventory, source2: string): Result<bigint, D
 	const receipt: Receipt = try_2.value;
 	return ok(receipt.totalCents);
 }
-function dollars(cents: bigint): string {
-	let v!: string;
+function dollars(cents: bigint): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [bigint, bigint] = [U64.div(cents, 100n, panicSite6), U64.rem(cents, 100n, panicSite7)] satisfies [bigint, bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], U64.Display.fmt)] satisfies Argument[];
@@ -815,27 +830,27 @@ function dollars(cents: bigint): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function main(): undefined {
 	let inventory: Inventory = Inventory.make();
 	loop: for (const item of [
 		{
-			sku: "PEN",
-			name: "Blue pen",
+			sku: RustString.from("PEN"),
+			name: RustString.from("Blue pen"),
 			priceCents: 125n,
 			quantity: 20
 		} satisfies Product,
 		{
-			sku: "BOOK",
-			name: "Notebook",
+			sku: RustString.from("BOOK"),
+			name: RustString.from("Notebook"),
 			priceCents: 450n,
 			quantity: 8
 		} satisfies Product,
 		{
-			sku: "BAG",
-			name: "Canvas bag",
+			sku: RustString.from("BAG"),
+			name: RustString.from("Canvas bag"),
 			priceCents: 1299n,
 			quantity: 3
 		} satisfies Product
@@ -866,7 +881,9 @@ export function main(): undefined {
 			tmp = t;
 			const args3: [Result<bigint, Dyn<ErrorVtable>>] = [t] satisfies [Result<bigint, Dyn<ErrorVtable>>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U64.Debug, Dyn.Debug as {
-				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
 			}).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["first total ", "\n"], args4, [{
 				arg: 0,
@@ -905,7 +922,9 @@ export function main(): undefined {
 			tmp2 = t2;
 			const args5: [Result<bigint, Dyn<ErrorVtable>>] = [t2] satisfies [Result<bigint, Dyn<ErrorVtable>>];
 			const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U64.Debug, Dyn.Debug as {
-				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
 			}).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["second total ", "\n"], args6, [{
 				arg: 0,
@@ -941,7 +960,9 @@ export function main(): undefined {
 		try {
 			let v4!: Arguments;
 			const held: Result<OrderLine[], Dyn<ErrorVtable>> = parseOrder("PEN:many");
-			let s!: (arg0: OrderLine[]) => undefined;
+			let s!: {
+				"call"(arg0: OrderLine[], caller0?: Location, traitCaller?: Location): undefined;
+			}["call"];
 			let live = true;
 			{
 				let unwound3 = false;
@@ -970,7 +991,9 @@ export function main(): undefined {
 			tmp3 = t3;
 			const args7: [Result<undefined, Dyn<ErrorVtable>>] = [t3] satisfies [Result<undefined, Dyn<ErrorVtable>>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, Dyn.Debug as {
-				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
 			}).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["bad quantity ", "\n"], args8, [{
 				arg: 0,
@@ -1009,7 +1032,9 @@ export function main(): undefined {
 			tmp4 = t4;
 			const args9: [Result<bigint, Dyn<ErrorVtable>>] = [t4] satisfies [Result<bigint, Dyn<ErrorVtable>>];
 			const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U64.Debug, Dyn.Debug as {
-				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
 			}).fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["missing ", "\n"], args10, [{
 				arg: 0,
@@ -1048,7 +1073,9 @@ export function main(): undefined {
 			tmp5 = t5;
 			const args11: [Result<bigint, Dyn<ErrorVtable>>] = [t5] satisfies [Result<bigint, Dyn<ErrorVtable>>];
 			const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(U64.Debug, Dyn.Debug as {
-				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
 			}).fmt)] satisfies Argument[];
 			v6 = Fmt.compose(["too many ", "\n"], args12, [{
 				arg: 0,
@@ -1081,8 +1108,8 @@ export function main(): undefined {
 	loop2: for (const item2 of inventory.orders) {
 		const receipt: Receipt = item2;
 		let v7!: Arguments;
-		const args13: [number, string] = [receipt.number_, dollars(receipt.totalCents)] satisfies [number, string];
-		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+		const args13: [number, RustString] = [receipt.number_, dollars(receipt.totalCents)] satisfies [number, RustString];
+		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 		v7 = Fmt.compose([
 			"order ",
 			" total ",
@@ -1112,15 +1139,15 @@ export function main(): undefined {
 		loop3: for (const item3 of receipt.lines) {
 			const line: ReceiptLine = item3;
 			let v8!: Arguments;
-			const args15: [string, number, string] = [
+			const args15: [RustString, number, RustString] = [
 				line.name,
 				line.quantity,
 				dollars(line.subtotalCents)
-			] satisfies [string, number, string];
+			] satisfies [RustString, number, RustString];
 			const args16: Argument[] = [
-				Fmt.arg(args15[0], Str.Display.fmt),
+				Fmt.arg(args15[0], RustString.Display.fmt),
 				Fmt.arg(args15[1], U32.Display.fmt),
-				Fmt.arg(args15[2], Str.Display.fmt)
+				Fmt.arg(args15[2], RustString.Display.fmt)
 			] satisfies Argument[];
 			v8 = Fmt.compose([
 				"  ",
@@ -1168,8 +1195,8 @@ export function main(): undefined {
 	loop4: for (const item4 of Inventory.restockReport(inventory)) {
 		const product2: Product = item4;
 		let v9!: Arguments;
-		const args17: [string, number] = [product2.sku, product2.quantity] satisfies [string, number];
-		const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
+		const args17: [RustString, number] = [product2.sku, product2.quantity] satisfies [RustString, number];
+		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
 		v9 = Fmt.compose([
 			"stock ",
 			" ",
@@ -1212,9 +1239,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const byPrice: (arg0: Product, arg1: Product) => OrderingType = (left: Product, right: Product): OrderingType => {
-		return Ordering.thenWith(U64.Ord.cmp(left.priceCents, right.priceCents), (): OrderingType => {
-			return Str.Ord.cmp(left.sku, right.sku);
+	const byPrice: {
+		"call"(arg0: Product, arg1: Product, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"] = (left: Product, right: Product): OrderingType => {
+		const s2: OrderingType = U64.Ord.cmp(left.priceCents, right.priceCents);
+		const left2: Product = left;
+		const right2: Product = right;
+		return Ordering.thenWith(s2, (): OrderingType => {
+			return RustString.Ord.cmp(left2.sku, right2.sku);
 		});
 	};
 	let catalog: Product[] = Iter.collectVec(HashMap.values(inventory.products), void 0, {
@@ -1229,7 +1261,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&fixtures::program_inventory::Product",
-		identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+		identity: "967dcc3b308910d7b94f833fa10f163f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortBy(catalog, byPrice, {
@@ -1244,12 +1276,12 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&fixtures::program_inventory::Product",
-		identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+		identity: "967dcc3b308910d7b94f833fa10f163f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
-	const args21: [[string, bigint][]] = [Iter.collectVec(Iter.map(Vec.iter(catalog), (product3: Product): [string, bigint] => {
-		return [product3.sku, product3.priceCents] satisfies [string, bigint];
+	const args21: [[RustString, bigint][]] = [Iter.collectVec(Iter.map(Vec.iter(catalog), (product3: Product): [RustString, bigint] => {
+		return [product3.sku, product3.priceCents] satisfies [RustString, bigint];
 	}), void 0, {
 		size: 16,
 		align: 8,
@@ -1262,10 +1294,10 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, u64)",
-		identity: "99124d2f53b466e44e5c8a26864f307c",
+		identity: "265541111d33105531c064f95a6fa417",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [[string, bigint][]];
-	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[string, bigint]>([Str.Debug, U64.Debug])).fmt)] satisfies Argument[];
+	})] satisfies [[RustString, bigint][]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[RustString, bigint]>([RustString.Debug, U64.Debug])).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["prices ", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -1283,8 +1315,8 @@ export function main(): undefined {
 export function panicCaseDuplicateSku(): undefined {
 	let inventory: Inventory = Inventory.make();
 	const product: Product = {
-		sku: "ONE",
-		name: "First",
+		sku: RustString.from("ONE"),
+		name: RustString.from("First"),
 		priceCents: 100n,
 		quantity: 1
 	} satisfies Product;
@@ -1306,3 +1338,54 @@ export function panicCaseDuplicateSku(): undefined {
 	}]);
 	panicArguments(v, panicSite10);
 }
+export const impl0 = { fmt: (arg0: Product, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Product, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { fmt: (arg0: OrderLine, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { clone: (arg0: OrderLine, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl4 = { fmt: (arg0: ReceiptLine, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl5 = { fmt: (arg0: Receipt, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: InventoryError, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl8 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl9 = { source: (value: InventoryError) => {
+	return null;
+} };
+export const impl10 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export const impl11 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export const impl12 = { source: (arg0: AppError) => {
+	return source(arg0);
+} };
+export const impl13 = { from: (arg0: InventoryError, _at?: Location) => {
+	return from(arg0);
+} };
+export const impl14 = { fmt: (arg0: Inventory, arg1: Formatter) => {
+	return fmt9(arg0, arg1);
+} };
+const pointed$14629720482148429004_201838: {
+	"call"(arg0: InventoryError, caller0?: Location, traitCaller?: Location): AppError;
+}["call"] = (argument0_: InventoryError): AppError => {
+	return from(argument0_);
+};
+Island.registerValue("14629720482148429004:201838", pointed$14629720482148429004_201838);

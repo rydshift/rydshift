@@ -11,9 +11,6 @@ type Loud = {
 export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -72,3 +69,6 @@ export function main(): undefined {
 	inbox();
 	return;
 }
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

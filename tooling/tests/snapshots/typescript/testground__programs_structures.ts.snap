@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, Range, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter as MirrorIter, Location, RandomState } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, Range, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter as MirrorIter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Peekable } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_structures.rs", 31, 9);
 const panicSite1 = Location.at("tooling/testground/src/programs_structures.rs", 37, 13);
@@ -687,7 +687,7 @@ function family(name: string): Rc<RefCell<Family>> {
 				copy: false,
 				freeze: true,
 				name: "alloc::rcs::rc::Rc<core::cell::RefCell<testground::programs_structures::Family>>",
-				identity: "485f331e04c8afa72e2676223c1db9a0",
+				identity: "7bf62e94c2feb3522987d6c4d669eb31",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Rc<RefCell<Family>>[];
 			live = false;
@@ -800,7 +800,7 @@ function pathToRoot(start: Rc<RefCell<Family>>): RustString[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	let current: Option<Rc<RefCell<Family>>> = some(Rc.Clone<RefCell<Family>>().clone(start));
@@ -2059,7 +2059,7 @@ function lex(source: string): Result<Token[], ParseError> {
 		copy: false,
 		freeze: true,
 		name: "testground::programs_structures::Token",
-		identity: "59c3764365e8b378c64fac7e2fe7cd54",
+		identity: "f67cb8eddb8cdccc9e836df0cdc8bc3a",
 		discriminant: Discriminant.reader([
 			{
 				name: "Number",
@@ -2111,9 +2111,7 @@ function lex(source: string): Result<Token[], ParseError> {
 			if (!matched && true && Char.toU32("0") <= Char.toU32(character) && Char.toU32(character) <= Char.toU32("9")) {
 				matched = true;
 				loop2: while (true) {
-					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), (argument0_: string): boolean => {
-						return Char.isAsciiDigit(argument0_);
-					})) {
+					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$1743228593190514389_180417)) {
 						position = Usize.add(position, 1, panicSite14);
 					} else {
 						break loop2;
@@ -2382,15 +2380,17 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 	let name!: RustString;
 	if (!matched && true && expression.tag === "Variable" && (name = expression[0], true)) {
 		matched = true;
-		return Option.okOrElse(Option.copied(HashMap.getBorrowed(environment, name.text, { borrow: (value: string) => {
+		const s: Option<bigint> = Option.copied(HashMap.getBorrowed(environment, name.text, { borrow: (value: string) => {
 			return value;
 		} }, Str.Hash, {
 			...Str.PartialEq,
 			isEq: true
-		}, RandomState.BuildHasher)), (): ParseError => {
+		}, RandomState.BuildHasher));
+		const name2: RustString = name;
+		return Option.okOrElse(s, (): ParseError => {
 			return ({
 				tag: "Unknown",
-				0: RustString.Clone.clone(name)
+				0: RustString.Clone.clone(name2)
 			} satisfies ParseError) as ParseError;
 		});
 	}
@@ -2414,12 +2414,12 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		if (!try_2.ok) {
 			return err(try_2.error);
 		}
-		const s: bigint = try_2.value;
+		const s2: bigint = try_2.value;
 		const try_3: Result<bigint, ParseError> = evaluate(right, environment);
 		if (!try_3.ok) {
 			return err(try_3.error);
 		}
-		let patternValue: [bigint, bigint] = [s, try_3.value] satisfies [bigint, bigint];
+		let patternValue: [bigint, bigint] = [s2, try_3.value] satisfies [bigint, bigint];
 		true && (left2 = patternValue[0], true) && (right2 = patternValue[1], true);
 		let matched2: boolean = false;
 		if (!matched2 && true && operator.tag === "Plus") {
@@ -2649,3 +2649,11 @@ export const impl16 = { source: (value: ParseError) => {
 export const impl17 = { fmt: (arg0: Expr, arg1: Formatter) => {
 	return fmt4(arg0, arg1);
 } };
+Island.registerValue("1743228593190514389:4371", Parser.term);
+Island.registerValue("1743228593190514389:4372", Parser.unary);
+const pointed$1743228593190514389_180417: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_: string): boolean => {
+	return Char.isAsciiDigit(argument0_);
+};
+Island.registerValue("1743228593190514389:180417", pointed$1743228593190514389_180417);

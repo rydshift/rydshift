@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, Bool, Str, Fmt, Closure, print, LocalKey, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_4 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -763,3 +763,8 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 	}
 	return;
 }
+Island.registerValue("1743228593190514389:5255", FIRST());
+Island.registerValue("1743228593190514389:5256", SECOND());
+Island.registerValue("1743228593190514389:5257", MAKER());
+Island.registerValue("1743228593190514389:5258", LATE());
+Island.registerValue("1743228593190514389:5259", COUNT());

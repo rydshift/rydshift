@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Cmp, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
+import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Cmp, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Alignment, ArrayIter, FlatMapIter, Location } from "@rydshift/mirror";
 type Flags = {};
 export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
@@ -828,9 +828,7 @@ function floats(): undefined {
 		F64.fromStr("1e3"),
 		F64.fromStr(".5"),
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), (argument0_: number): boolean => {
-			return F64.isNan(argument0_);
-		}),
+		Result.map(F64.fromStr("NaN"), pointed$1743228593190514389_67340),
 		Result.isErr(F64.fromStr("1_0"))
 	] satisfies [Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean];
 	const args18: Argument[] = [
@@ -1794,3 +1792,9 @@ export const impl13 = { clone: (value: Named): Named => {
 export const impl14 = { fmt: (arg0: Named, arg1: Formatter) => {
 	return fmt6(arg0, arg1);
 } };
+const pointed$1743228593190514389_67340: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_: number): boolean => {
+	return F64.isNan(argument0_);
+};
+Island.registerValue("1743228593190514389:67340", pointed$1743228593190514389_67340);

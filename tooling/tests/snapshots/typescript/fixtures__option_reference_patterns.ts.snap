@@ -30,7 +30,7 @@ function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): unde
 		return;
 	}
 }
-function readFirst(pairs: [number, number][]): number {
+function readFirst(pairs: [number, number][] | SliceMut<[number, number]>): number {
 	let patternValue: Option<[number, number]> = Vec.first(pairs);
 	let matched: boolean = false;
 	let left!: number;
@@ -60,7 +60,10 @@ function drainStack(stack: [number, number][]): number {
 		}, (value2: number) => {
 			return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
 		}), true)) {
-			if (I32.PartialEq.eq(remaining.v, 0)) {
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(remaining.v, 0)) {
 				Vec.pop(stack);
 				continue loop;
 			}

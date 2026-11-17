@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Str, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/smart_pointers.rs", 13, 40);
 const panicSite1 = Location.at("fixtures/src/smart_pointers.rs", 29, 39);
@@ -67,9 +67,6 @@ export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export type Expression = {
 	readonly tag: "Value";
 	0: number;
@@ -124,18 +121,12 @@ export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl2 = { fmt: (arg0: Expression, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export type Name = {
-	0: string;
+	0: RustString;
 };
 export function deref(self: Name): string {
-	return self[0];
+	return self[0].text;
 }
-export const impl4 = { deref: (arg0: Name) => {
-	return deref(arg0);
-} };
 export type DropNote = {
 	0: string;
 };
@@ -214,7 +205,7 @@ export function sharedMutation(): [number, number] {
 						}
 					}
 					const value: number = v;
-					return [value, I32.cast(Rc.strongCount(shared), "usize")] satisfies [number, number];
+					return [value, I32.cast(IntegerCrossing.wideHybrid(Rc.strongCount(shared)), "usize")] satisfies [number, number];
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
@@ -432,7 +423,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const length: number = item;
 		let list: List = ({ tag: "Nil" } satisfies List) as List;
-		loop2: for (const item2 of Iter.rev(RangeInclusive.new(1, length, I32))) {
+		loop2: for (const item2 of Iter.rev(RangeInclusive.new<number>(1, length, I32))) {
 			const value: number = item2;
 			list = ({
 				tag: "Cons",
@@ -537,7 +528,7 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	loop4: for (const item4 of Range.new(0, 3)) {
+	loop4: for (const item4 of Range.new<number>(0, 3)) {
 		const _iteration: number = item4;
 		let v3!: Arguments;
 		const args5: [[number, number]] = [sharedMutation()] satisfies [[number, number]];
@@ -560,7 +551,7 @@ export function main(): undefined {
 		let unwound6 = false;
 		try {
 			let v4!: Arguments;
-			const args7: [number] = [Rc.strongCount(shared)] satisfies [number];
+			const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 			const args8: Argument[] = [Fmt.arg(args7[0], Usize.Debug.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["strong initial = ", "\n"], args8, [{
 				arg: 0,
@@ -580,7 +571,7 @@ export function main(): undefined {
 				let unwound5 = false;
 				try {
 					let v5!: Arguments;
-					const args9: [number] = [Rc.strongCount(shared)] satisfies [number];
+					const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 					const args10: Argument[] = [Fmt.arg(args9[0], Usize.Debug.fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["strong cloned = ", "\n"], args10, [{
 						arg: 0,
@@ -597,7 +588,7 @@ export function main(): undefined {
 					live = false;
 					dropGlue2(clone);
 					let v6!: Arguments;
-					const args11: [number] = [Rc.strongCount(shared)] satisfies [number];
+					const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 					const args12: Argument[] = [Fmt.arg(args11[0], Usize.Debug.fmt)] satisfies Argument[];
 					v6 = Fmt.compose(["strong dropped = ", "\n"], args12, [{
 						arg: 0,
@@ -626,9 +617,9 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v7);
-					const cell: Cell<number> = Cell.new(3);
+					const cell2: Cell<number> = Cell.new(3);
 					let v8!: Arguments;
-					const args15: [number] = [Cell.get(cell)] satisfies [number];
+					const args15: [number] = [Cell.get(cell2)] satisfies [number];
 					const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
 					v8 = Fmt.compose(["cell before = ", "\n"], args16, [{
 						arg: 0,
@@ -642,9 +633,9 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v8);
-					Cell.set(cell, 8);
+					Cell.set(cell2, 8);
 					let v9!: Arguments;
-					const args17: [number] = [Cell.get(cell)] satisfies [number];
+					const args17: [number] = [Cell.get(cell2)] satisfies [number];
 					const args18: Argument[] = [Fmt.arg(args17[0], I32.Debug.fmt)] satisfies Argument[];
 					v9 = Fmt.compose(["cell after = ", "\n"], args18, [{
 						arg: 0,
@@ -764,9 +755,9 @@ export function main(): undefined {
 							}
 						}
 					}
-					const boxed: string = "hello";
+					const boxed: RustString = RustString.from("hello");
 					let v12!: Arguments;
-					const args23: [number] = [Str.len(boxed)] satisfies [number];
+					const args23: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(boxed))] satisfies [number | bigint];
 					const args24: Argument[] = [Fmt.arg(args23[0], Usize.Debug.fmt)] satisfies Argument[];
 					v12 = Fmt.compose(["box string len = ", "\n"], args24, [{
 						arg: 0,
@@ -781,7 +772,7 @@ export function main(): undefined {
 					}]);
 					print(v12);
 					let v13!: Arguments;
-					const args25: [boolean] = [Str.startsWith(boxed, "h")] satisfies [boolean];
+					const args25: [boolean] = [Str.startsWith(boxed.text, "h")] satisfies [boolean];
 					const args26: Argument[] = [Fmt.arg(args25[0], Bool.Debug.fmt)] satisfies Argument[];
 					v13 = Fmt.compose(["box string starts = ", "\n"], args26, [{
 						arg: 0,
@@ -812,7 +803,7 @@ export function main(): undefined {
 						let unwound4 = false;
 						try {
 							let v14!: Arguments;
-							const args27: [number] = [Vec.len(vector.value)] satisfies [number];
+							const args27: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(vector.value))] satisfies [number | bigint];
 							const args28: Argument[] = [Fmt.arg(args27[0], Usize.Debug.fmt)] satisfies Argument[];
 							v14 = Fmt.compose(["rc vec len = ", "\n"], args28, [{
 								arg: 0,
@@ -827,7 +818,10 @@ export function main(): undefined {
 							}]);
 							print(v14);
 							let v15!: Arguments;
-							const args29: [boolean] = [Vec.contains(vector.value, 2, I32.PartialEq)] satisfies [boolean];
+							const args29: [boolean] = [Vec.contains(vector.value, 2, {
+								...I32.PartialEq,
+								isEq: true
+							})] satisfies [boolean];
 							const args30: Argument[] = [Fmt.arg(args29[0], Bool.Debug.fmt)] satisfies Argument[];
 							v15 = Fmt.compose(["rc vec contains = ", "\n"], args30, [{
 								arg: 0,
@@ -841,9 +835,9 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v15);
-							const name: Name = { 0: Fmt.display("Rydshift", Str.Display.fmt) } satisfies Name;
+							const name: Name = { 0: RustString.toString("Rydshift", Str.Display) } satisfies Name;
 							let v16!: Arguments;
-							const args31: [number] = [Str.len(deref(name))] satisfies [number];
+							const args31: [number | bigint] = [IntegerCrossing.wideHybrid(Str.len(deref(name)))] satisfies [number | bigint];
 							const args32: Argument[] = [Fmt.arg(args31[0], Usize.Debug.fmt)] satisfies Argument[];
 							v16 = Fmt.compose(["user deref len = ", "\n"], args32, [{
 								arg: 0,
@@ -858,8 +852,8 @@ export function main(): undefined {
 							}]);
 							print(v16);
 							let v17!: Arguments;
-							const args33: [string] = [Str.toUppercase(deref(name))] satisfies [string];
-							const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+							const args33: [RustString] = [RustString.toUppercase(deref(name))] satisfies [RustString];
+							const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt)] satisfies Argument[];
 							v17 = Fmt.compose(["user deref uppercase = ", "\n"], args34, [{
 								arg: 0,
 								fill: " ",
@@ -872,7 +866,7 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v17);
-							loop5: for (const item5 of Range.new(0, 12)) {
+							loop5: for (const item5 of Range.new<number>(0, 12)) {
 								const value2: number = item5;
 								const boxedValue: number = value2;
 								let v18!: Arguments;
@@ -948,3 +942,12 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Expression, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { deref: (arg0: Name) => {
+	return deref(arg0);
+} };

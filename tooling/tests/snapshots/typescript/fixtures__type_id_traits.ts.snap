@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, RandomState, SortLayout, FlattenIter } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Layouts, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, RandomState, SortLayout, FlattenIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/type_id_traits.rs", 105, 59);
 const panicSite1 = Location.at("fixtures/src/type_id_traits.rs", 115, 28);
 const panicSite2 = Location.at("fixtures/src/type_id_traits.rs", 130, 47);
@@ -22,7 +22,8 @@ function dropGlue1(value: Option<Dyn<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>>): void {
 	if (value !== null) {
 		Dyn.drop(value);
@@ -38,43 +39,80 @@ function identityOf<T>(_value: T, dictionary1: {
 	return dictionary1.typeId;
 }
 function hashed<T>(value: T, dictionary1: {
-	readonly hash: (value: T, right: Hasher) => undefined;
+	"hash"(value: T, right: Hasher): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasher = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function least<T>(values: T[], dictionary1: {
+function least<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): Option<T> {
 	return Iter.min(Iter.copied(Vec.iter(values), (value: T): T => {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
 function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
-	return layout0.identity;
+	return Layouts.identityOf(Layouts.identified(Layouts.laid({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		}
+	}, false, true, [
+		"alloc::vec::Vec<",
+		layout0,
+		">"
+	]), "7727ea092a38f24647379daa73e3bfbe", [layout0]));
 }
 function bareIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
-	return layout0.identity;
+	return Layouts.identityOf(layout0);
 }
 function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
-	return vectorIdentity<Option<T>>(layout0, (value: Option<T>): void => {
+	return vectorIdentity<Option<T>>(Layouts.identified(Layouts.enumeration([[], [layout0]], [0n, 1n], {
+		repr: {},
+		hidesNiche: false,
+		copy: [layout0],
+		freeze: [layout0],
+		name: [
+			"core::option::Option<",
+			layout0,
+			">"
+		]
+	}), "05baa0ec082e2e6d3d46e93a640660b7", [layout0]), (value: Option<T>): void => {
 		dropGlue0(value, drop0);
 	});
 }
 function pairIdentity<
 	T,
 	U
->(layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): string {
-	return layout0.identity;
+>(layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): string {
+	return Layouts.identityOf(Layouts.identified(Layouts.tuple([layout0, Layouts.enumeration([[], [layout1]], [0n, 1n], {
+		repr: {},
+		hidesNiche: false,
+		copy: [layout1],
+		freeze: [layout1],
+		name: [
+			"core::option::Option<",
+			layout1,
+			">"
+		]
+	})]), "62036285a8bbbf60ed4e8f661319adcb", [layout0, layout1]));
 }
 function holdsBoxed<T>(value: Dyn<{
 	readonly typeId: string;
@@ -83,7 +121,8 @@ function holdsBoxed<T>(value: Dyn<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>, layout0: SortLayout, drop0?: (value: T) => void): boolean {
 	const object_: Dyn<{
 		readonly typeId: string;
@@ -92,45 +131,56 @@ function holdsBoxed<T>(value: Dyn<{
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = value;
-	const identity = layout0.identity;
+	const identity = Layouts.identityOf(Layouts.identified(Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, false, true, [
+		"alloc::boxed::Box<",
+		layout0,
+		">"
+	]), "eb878fd40cd6c757a83d420c356d78a5", [layout0]));
 	return Option.isSome(Dyn.holds<T>(object_.data, object_.vtable, identity) ? some(object_.data) : null);
 }
 function generic(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean, boolean, boolean] = [
-		TypeId.PartialEq.eq(vectorIdentity<number>({
-			size: 24,
-			align: 8,
-			niche: {
-				offset: 0,
-				bytes: 8,
-				start: 0n,
-				end: 9223372036854775807n
-			},
-			copy: false,
+		{
+			...TypeId.PartialEq,
+			isEq: true
+		}.eq(vectorIdentity<number>({
+			size: 1,
+			align: 1,
+			copy: true,
 			freeze: true,
-			name: "alloc::vec::Vec<u8>",
-			identity: "1170589a7b94fe4d059064e89904929e",
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "1170589a7b94fe4d059064e89904929e"),
-		TypeId.PartialEq.eq(vectorIdentity<number>({
-			size: 24,
-			align: 8,
-			niche: {
-				offset: 0,
-				bytes: 8,
-				start: 0n,
-				end: 9223372036854775807n
-			},
-			copy: false,
+		}), "d11e34ceea00e717843db3986cc0db7f"),
+		{
+			...TypeId.PartialEq,
+			isEq: true
+		}.eq(vectorIdentity<number>({
+			size: 1,
+			align: 1,
+			copy: true,
 			freeze: true,
-			name: "alloc::vec::Vec<u8>",
-			identity: "1170589a7b94fe4d059064e89904929e",
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "f06af62fb683f192917bc3adbe475ed7"),
-		TypeId.PartialEq.eq(bareIdentity<string>({
+		}), "b71770e4e66d299e9fb61fa7f0d906ff"),
+		{
+			...TypeId.PartialEq,
+			isEq: true
+		}.eq(bareIdentity<string>({
 			size: 4,
 			align: 4,
 			niche: {
@@ -145,7 +195,30 @@ function generic(): undefined {
 			identity: "e866b71937db8ff78d5e938f3bd33ce0",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), "e866b71937db8ff78d5e938f3bd33ce0"),
-		TypeId.PartialEq.eq(nestedIdentity<number>({
+		{
+			...TypeId.PartialEq,
+			isEq: true
+		}.eq(nestedIdentity<number>({
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), "c0859a41f00a754f14e6f336abf6536d"),
+		{
+			...TypeId.PartialEq,
+			isEq: true
+		}.eq(pairIdentity<number, RustString>({
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, {
 			size: 24,
 			align: 8,
 			niche: {
@@ -156,25 +229,10 @@ function generic(): undefined {
 			},
 			copy: false,
 			freeze: true,
-			name: "alloc::vec::Vec<core::option::Option<u16>>",
-			identity: "a09e7cfc3ae2b65bd72857f71af629e4",
+			name: "alloc::string::String",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "a09e7cfc3ae2b65bd72857f71af629e4"),
-		TypeId.PartialEq.eq(pairIdentity<number, string>({
-			size: 32,
-			align: 8,
-			niche: {
-				offset: 8,
-				bytes: 8,
-				start: 18446744073709551615n,
-				end: 9223372036854775807n
-			},
-			copy: false,
-			freeze: true,
-			name: "(u8, core::option::Option<alloc::string::String>)",
-			identity: "67c5749552427549fdfe119358834959",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), "67c5749552427549fdfe119358834959")
+		}), "3ab7f9c441c89b78eb658e953462d674")
 	] satisfies [boolean, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
@@ -249,7 +307,7 @@ function generic(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [vectorIdentity<string>({
+	const args3: [string] = [vectorIdentity<RustString>({
 		size: 24,
 		align: 8,
 		niche: {
@@ -260,8 +318,8 @@ function generic(): undefined {
 		},
 		copy: false,
 		freeze: true,
-		name: "alloc::vec::Vec<alloc::string::String>",
-		identity: "5e2f3541fc39a562f6698812257c0d46",
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -279,18 +337,12 @@ function generic(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [string] = [nestedIdentity<bigint>({
-		size: 24,
+		size: 8,
 		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 0n,
-			end: 9223372036854775807n
-		},
-		copy: false,
+		copy: true,
 		freeze: true,
-		name: "alloc::vec::Vec<core::option::Option<i64>>",
-		identity: "a3f12a051addbc7d97e70ef587ec5377",
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args6: Argument[] = [Fmt.arg(args5[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -306,7 +358,7 @@ function generic(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const vt = { typeId: "6a813d43a02d18264074cce47c8a0ea3" };
+	const vt = { typeId: "18c7e938243722d84b0bfdf58c47d418" };
 	const boxed: Dyn<{
 		readonly typeId: string;
 	} & {
@@ -314,9 +366,25 @@ function generic(): undefined {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: 3,
+		layout: {
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::boxed::Box<u8>",
+			identity: "18c7e938243722d84b0bfdf58c47d418",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Any: vt
@@ -327,32 +395,20 @@ function generic(): undefined {
 		try {
 			let v4!: Arguments;
 			const args7: [boolean, boolean] = [holdsBoxed<number>(boxed, {
-				size: 8,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: false,
+				size: 1,
+				align: 1,
+				copy: true,
 				freeze: true,
-				name: "alloc::boxed::Box<u8>",
-				identity: "6a813d43a02d18264074cce47c8a0ea3",
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), holdsBoxed<number>(boxed, {
-				size: 8,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: false,
+				size: 2,
+				align: 2,
+				copy: true,
 				freeze: true,
-				name: "alloc::boxed::Box<u16>",
-				identity: "4d8f8ec09775926433e9fc7ab5a8a3e3",
+				name: "u16",
+				identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [boolean, boolean];
 			const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
@@ -403,9 +459,9 @@ export function main(): undefined {
 		"c7c24df5a0dd2fff9becbbe2b5e5131e",
 		"e866b71937db8ff78d5e938f3bd33ce0",
 		"24c161f26c70c1f1b9f602dc5fe9f65c",
-		"90c70f3e06d18d6052b04a255d7175ff",
-		"1170589a7b94fe4d059064e89904929e",
-		"78ef3f6b39dcf181309310cee8cad0ef",
+		"bfabbf69c127423b5f0a6b59740603b4",
+		"d11e34ceea00e717843db3986cc0db7f",
+		"ab1f2ceb3661a36bee9642f488aef921",
 		"26c3b64253c6330b8f3488ea07d84e01",
 		"0e8103475a21d0a976e6b4c677a259f8"
 	] satisfies string[];
@@ -469,7 +525,10 @@ export function main(): undefined {
 		print(v);
 	}
 	let v2!: Arguments;
-	const args3: [boolean] = [TypeId.PartialEq.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "73e52a8937e8cb31f648c48611a0a3f6" }), "73e52a8937e8cb31f648c48611a0a3f6")] satisfies [boolean];
+	const args3: [boolean] = [{
+		...TypeId.PartialEq,
+		isEq: true
+	}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "5b69f49c61310584aa59723058114b39" }), "5b69f49c61310584aa59723058114b39")] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -484,7 +543,10 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [boolean] = [TypeId.PartialEq.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "73e52a8937e8cb31f648c48611a0a3f6" }), "7f427944288a6e7aaa4efe8ac335dc91")] satisfies [boolean];
+	const args5: [boolean] = [{
+		...TypeId.PartialEq,
+		isEq: true
+	}.eq(identityOf<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, { typeId: "5b69f49c61310584aa59723058114b39" }), "f56ab846314d047350c160f8a657368c")] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -499,14 +561,14 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	const own: string[] = [
-		"d95ed63fd227b2a32440c2994366caea",
-		"178bee368193a321fb325da7aa0db31b",
-		"13dfd58bf0715c66229308c3118bea62"
+		"78873d32697dc8c511b445558ef1e7e6",
+		"0d77e216ae18a5730b058bac64b6c1fe",
+		"56e6a7fd36e305b63dc6af1ed4b79324"
 	] satisfies string[];
 	loop2: for (const item2 of own) {
 		const identity2: string = item2;
 		let v4!: Arguments;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
 		const args7: [string] = [identity2] satisfies [string];
 		const args8: Argument[] = [Fmt.arg(args7[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -521,14 +583,23 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		v5 = format(v6);
-		const args9: [number, number, boolean] = [
-			Str.len(v5),
-			Iter.count(Iter.filter(Vec.iter(own), (other: string): boolean => {
-				return RefRecord.sharedPartialEq(TypeId.PartialEq).eq(other, identity2);
-			}), void 0, panicSite0),
-			TypeId.PartialEq.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "d95ed63fd227b2a32440c2994366caea" }))
-		] satisfies [number, number, boolean];
+		v5 = RustString.format(v6);
+		const args9: [number | bigint, number | bigint, boolean] = [
+			IntegerCrossing.wideHybrid(RustString.len(v5)),
+			IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(own), (other: string): boolean => {
+				return {
+					...RefRecord.sharedPartialEq({
+						...TypeId.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}.eq(other, identity2);
+			}), void 0, panicSite0)),
+			{
+				...TypeId.PartialEq,
+				isEq: true
+			}.eq(identity2, identityOf<Marker>({} satisfies Marker, { typeId: "78873d32697dc8c511b445558ef1e7e6" }))
+		] satisfies [number | bigint, number | bigint, boolean];
 		const args10: Argument[] = [
 			Fmt.arg(args9[0], Usize.Display.fmt),
 			Fmt.arg(args9[1], Usize.Display.fmt),
@@ -582,7 +653,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		identity: "5004fa36f0606d66ae61623751d47d67",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(sorted, TypeId.PartialOrd, {
@@ -591,7 +662,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		identity: "5004fa36f0606d66ae61623751d47d67",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop3: for (const item3 of sorted) {
@@ -612,8 +683,8 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop4: for (const item4 of Vec.windows(identities, 2, panicSite1)) {
-		const pair: string[] = item4;
+	loop4: for (const item4 of Vec.windows(identities, IntegerCrossing.narrowHybrid(2), panicSite1)) {
+		const pair: string[] | SliceMut<string> = item4;
 		let first!: string;
 		let second!: string;
 		if (true && pair.length === 2 && (first = Vec.index(pair, 0), true) && (second = Vec.index(pair, 1), true)) {
@@ -649,7 +720,10 @@ export function main(): undefined {
 		}
 	}
 	let v9!: Arguments;
-	const args15: [Option<string>] = [least<string>(identities, TypeId.Ord, TypeId.PartialOrd, TypeId.PartialEq, TypeId.Clone, TypeId.Clone)] satisfies [Option<string>];
+	const args15: [Option<string>] = [least<string>(identities, TypeId.Ord, TypeId.PartialOrd, {
+		...TypeId.PartialEq,
+		isEq: true
+	}, TypeId.Clone, TypeId.Clone)] satisfies [Option<string>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(TypeId.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["least ", "\n"], args16, [{
 		arg: 0,
@@ -663,13 +737,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const ordered: BTreeSet<string> = Iter.collectBTreeSet(Iter.copied(Vec.iter(identities)), TypeId.Ord, TypeId.PartialOrd, TypeId.PartialEq, {
+	const ordered: BTreeSet<string> = Iter.collectBTreeSet(Iter.copied(Vec.iter(identities)), TypeId.Ord, TypeId.PartialOrd, {
+		...TypeId.PartialEq,
+		isEq: true
+	}, {
 		size: 16,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		identity: "5004fa36f0606d66ae61623751d47d67",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
@@ -687,13 +764,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let seen: HashSet<string, RandomState> = HashSet.new(TypeId.Hash, TypeId.PartialEq, {
+	let seen: HashSet<string, RandomState> = HashSet.new(TypeId.Hash, {
+		...TypeId.PartialEq,
+		isEq: true
+	}, {
 		size: 16,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		identity: "5004fa36f0606d66ae61623751d47d67",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<string, RandomState>;
 	loop5: for (const item5 of Iter.chain(Vec.iter(identities), identities, void 0, "coercible")) {
@@ -701,7 +781,7 @@ export function main(): undefined {
 		HashSet.insert(seen, identity4);
 	}
 	let v11!: Arguments;
-	const args19: [number] = [HashSet.len(seen)] satisfies [number];
+	const args19: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(seen))] satisfies [number | bigint];
 	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -722,12 +802,13 @@ export function main(): undefined {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>> = Result.err(Unwind.catchUnwind((): never => {
 		panicArguments(Fmt.compose(["plain"], [], []), panicSite2);
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}));
 	let live = true;
 	{
@@ -740,12 +821,13 @@ export function main(): undefined {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite3);
 			}, {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				formatted: "bfabbf69c127423b5f0a6b59740603b4"
 			}));
 			let live2 = true;
 			{
@@ -759,7 +841,8 @@ export function main(): undefined {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>> = literal;
 					live2 = false;
 					const iterator: FlattenIter<Option<Dyn<{
@@ -769,7 +852,8 @@ export function main(): undefined {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>>, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -777,7 +861,8 @@ export function main(): undefined {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>> = Iter.flattenInto<Option<Dyn<{
 						readonly typeId: string;
 					} & {
@@ -785,7 +870,8 @@ export function main(): undefined {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>>, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -793,15 +879,26 @@ export function main(): undefined {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}>>(Vec.intoIter([s, formatted] satisfies Option<Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>>(Vec.intoIter<Option<Dyn<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>>>([s, formatted] satisfies Option<Dyn<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>>[], dropGlue1), "keeps", Option.iter, { kind: "atMostOne" });
 					{
 						let unwound2 = false;
@@ -814,7 +911,8 @@ export function main(): undefined {
 										readonly typeId: string;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: never): void;
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
 								}> = item6;
 								{
 									let unwound = false;
@@ -822,8 +920,14 @@ export function main(): undefined {
 										const identity5: string = payload.vtable.typeId;
 										let v12!: Arguments;
 										const args21: [boolean, boolean, string] = [
-											TypeId.PartialEq.eq(identity5, "24c161f26c70c1f1b9f602dc5fe9f65c"),
-											TypeId.PartialEq.eq(identity5, "90c70f3e06d18d6052b04a255d7175ff"),
+											{
+												...TypeId.PartialEq,
+												isEq: true
+											}.eq(identity5, "24c161f26c70c1f1b9f602dc5fe9f65c"),
+											{
+												...TypeId.PartialEq,
+												isEq: true
+											}.eq(identity5, "bfabbf69c127423b5f0a6b59740603b4"),
 											identity5
 										] satisfies [boolean, boolean, string];
 										const args22: Argument[] = [

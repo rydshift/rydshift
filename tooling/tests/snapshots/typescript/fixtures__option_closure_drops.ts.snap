@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Bool, Str, Fmt, Closure, print, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
+import { U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_closure_drops.rs", 41, 5);
 const panicSite1 = Location.at("fixtures/src/option_closure_drops.rs", 52, 34);
@@ -76,7 +76,7 @@ function kept(noisy: Noisy, value: number): number {
 				debugHex: null
 			}]);
 			print(v);
-			const length: number = Result.unwrapOr(U32.tryCast(Str.len(name(noisy)), "usize"), 0);
+			const length: number = Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Str.len(name(noisy))), "usize"), 0);
 			live = false;
 			dropGlue0(noisy);
 			return U32.Add.add(value, length, panicSite0);
@@ -101,20 +101,46 @@ function options(): undefined {
 	const held: Noisy = { 0: "map called" } satisfies Noisy;
 	let live = true;
 	{
-		let unwound14 = false;
+		let unwound28 = false;
 		try {
 			let v!: Arguments;
 			const s: Option<number> = some(1);
 			live = false;
 			const held2: Noisy = held;
 			let owned = true;
-			const args: [Option<number>] = [Option.map(s, Closure.owning((value: number): number => {
-				return U32.Add.add(value, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held2), "x"), "bool"), panicSite1);
+			const closure: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = Closure.owning((value: number): number => {
+				return U32.Add.add(value, U32.cast({
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}.eq(name(held2), "x"), "bool"), panicSite1);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
 				}
-			}))] satisfies [Option<number>];
+			});
+			let v2!: Option<number>;
+			{
+				let unwound = false;
+				try {
+					v2 = Option.map(s, closure);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const args: [Option<number>] = [v2] satisfies [Option<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -131,22 +157,48 @@ function options(): undefined {
 			const held3: Noisy = { 0: "map uncalled" } satisfies Noisy;
 			let live2 = true;
 			{
-				let unwound13 = false;
+				let unwound27 = false;
 				try {
-					let v2!: Arguments;
+					let v3!: Arguments;
 					const s2: Option<number> = none();
 					live2 = false;
 					const held4: Noisy = held3;
 					let owned2 = true;
-					const args3: [Option<number>] = [Option.map(s2, Closure.owning((value2: number): number => {
-						return U32.Add.add(value2, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held4), "x"), "bool"), panicSite2);
+					const closure2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = Closure.owning((value2: number): number => {
+						return U32.Add.add(value2, U32.cast({
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}.eq(name(held4), "x"), "bool"), panicSite2);
 					}, (): void => {
 						if (owned2) {
 							dropGlue0(held4);
 						}
-					}))] satisfies [Option<number>];
+					});
+					let v4!: Option<number>;
+					{
+						let unwound2 = false;
+						try {
+							v4 = Option.map(s2, closure2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								Closure.drop(closure2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								Closure.drop(closure2);
+							}
+						}
+					}
+					const args3: [Option<number>] = [v4] satisfies [Option<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-					v2 = Fmt.compose(["", "\n"], args4, [{
+					v3 = Fmt.compose(["", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -157,27 +209,47 @@ function options(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					print(v2);
+					print(v3);
 					const held5: Noisy = { 0: "and_then moved" } satisfies Noisy;
 					let live3 = true;
 					{
-						let unwound12 = false;
+						let unwound26 = false;
 						try {
-							let v3!: Arguments;
+							let v5!: Arguments;
 							const s3: Option<number> = some(2);
 							live3 = false;
 							const held6: Noisy = held5;
 							let owned3 = true;
-							const args5: [Option<number>] = [Option.andThen(s3, Closure.owning((value3: number): Option<number> => {
+							const closure3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+							}["call"] = Closure.owning((value3: number): Option<number> => {
 								owned3 = false;
 								return mirrorSome(kept(held6, value3));
 							}, (): void => {
 								if (owned3) {
 									dropGlue0(held6);
 								}
-							}))] satisfies [Option<number>];
+							});
+							let v6!: Option<number>;
+							{
+								let unwound3 = false;
+								try {
+									v6 = Option.andThen(s3, closure3);
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Closure.drop(closure3);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Closure.drop(closure3);
+									}
+								}
+							}
+							const args5: [Option<number>] = [v6] satisfies [Option<number>];
 							const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-							v3 = Fmt.compose(["", "\n"], args6, [{
+							v5 = Fmt.compose(["", "\n"], args6, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -188,26 +260,52 @@ function options(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v3);
+							print(v5);
 							const held7: Noisy = { 0: "or_else called" } satisfies Noisy;
 							let live4 = true;
 							{
-								let unwound11 = false;
+								let unwound25 = false;
 								try {
-									let v4!: Arguments;
+									let v7!: Arguments;
 									const s4: Option<number> = none();
 									live4 = false;
 									const held8: Noisy = held7;
 									let owned4 = true;
-									const args7: [Option<number>] = [Option.orElse(s4, Closure.owning((): Option<number> => {
-										return mirrorSome(U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held8), "x"), "bool"));
+									const closure4: {
+										"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+									}["call"] = Closure.owning((): Option<number> => {
+										return mirrorSome(U32.cast({
+											...RefRecord.sharedPartialEq({
+												...Str.PartialEq,
+												isEq: true
+											}),
+											isEq: true
+										}.eq(name(held8), "x"), "bool"));
 									}, (): void => {
 										if (owned4) {
 											dropGlue0(held8);
 										}
-									}))] satisfies [Option<number>];
+									});
+									let v8!: Option<number>;
+									{
+										let unwound4 = false;
+										try {
+											v8 = Option.orElse(s4, closure4);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												Closure.drop(closure4);
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												Closure.drop(closure4);
+											}
+										}
+									}
+									const args7: [Option<number>] = [v8] satisfies [Option<number>];
 									const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-									v4 = Fmt.compose(["", "\n"], args8, [{
+									v7 = Fmt.compose(["", "\n"], args8, [{
 										arg: 0,
 										fill: " ",
 										align: null,
@@ -218,26 +316,52 @@ function options(): undefined {
 										precision: null,
 										debugHex: null
 									}]);
-									print(v4);
+									print(v7);
 									const held9: Noisy = { 0: "or_else uncalled" } satisfies Noisy;
 									let live5 = true;
 									{
-										let unwound10 = false;
+										let unwound24 = false;
 										try {
-											let v5!: Arguments;
+											let v9!: Arguments;
 											const s5: Option<number> = some(3);
 											live5 = false;
 											const held10: Noisy = held9;
 											let owned5 = true;
-											const args9: [Option<number>] = [Option.orElse(s5, Closure.owning((): Option<number> => {
-												return mirrorSome(U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held10), "x"), "bool"));
+											const closure5: {
+												"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+											}["call"] = Closure.owning((): Option<number> => {
+												return mirrorSome(U32.cast({
+													...RefRecord.sharedPartialEq({
+														...Str.PartialEq,
+														isEq: true
+													}),
+													isEq: true
+												}.eq(name(held10), "x"), "bool"));
 											}, (): void => {
 												if (owned5) {
 													dropGlue0(held10);
 												}
-											}))] satisfies [Option<number>];
+											});
+											let v10!: Option<number>;
+											{
+												let unwound5 = false;
+												try {
+													v10 = Option.orElse(s5, closure5);
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														Closure.drop(closure5);
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														Closure.drop(closure5);
+													}
+												}
+											}
+											const args9: [Option<number>] = [v10] satisfies [Option<number>];
 											const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-											v5 = Fmt.compose(["", "\n"], args10, [{
+											v9 = Fmt.compose(["", "\n"], args10, [{
 												arg: 0,
 												fill: " ",
 												align: null,
@@ -248,26 +372,46 @@ function options(): undefined {
 												precision: null,
 												debugHex: null
 											}]);
-											print(v5);
+											print(v9);
 											const held11: Noisy = { 0: "filter" } satisfies Noisy;
 											let live6 = true;
 											{
-												let unwound9 = false;
+												let unwound23 = false;
 												try {
-													let v6!: Arguments;
+													let v11!: Arguments;
 													const s6: Option<number> = some(4);
 													live6 = false;
 													const held12: Noisy = held11;
 													let owned6 = true;
-													const args11: [Option<number>] = [Option.filter(s6, Closure.owning((value4: number): boolean => {
+													const closure6: {
+														"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+													}["call"] = Closure.owning((value4: number): boolean => {
 														return Cmp.gt(U32.PartialOrd, value4, 1) && !Str.isEmpty(name(held12));
 													}, (): void => {
 														if (owned6) {
 															dropGlue0(held12);
 														}
-													}))] satisfies [Option<number>];
+													});
+													let v12!: Option<number>;
+													{
+														let unwound6 = false;
+														try {
+															v12 = Option.filter(s6, closure6);
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																Closure.drop(closure6);
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																Closure.drop(closure6);
+															}
+														}
+													}
+													const args11: [Option<number>] = [v12] satisfies [Option<number>];
 													const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-													v6 = Fmt.compose(["", "\n"], args12, [{
+													v11 = Fmt.compose(["", "\n"], args12, [{
 														arg: 0,
 														fill: " ",
 														align: null,
@@ -278,26 +422,46 @@ function options(): undefined {
 														precision: null,
 														debugHex: null
 													}]);
-													print(v6);
+													print(v11);
 													const held13: Noisy = { 0: "unwrap_or_else called" } satisfies Noisy;
 													let live7 = true;
 													{
-														let unwound8 = false;
+														let unwound22 = false;
 														try {
-															let v7!: Arguments;
+															let v13!: Arguments;
 															const s7: Option<number> = none();
 															live7 = false;
 															const held14: Noisy = held13;
 															let owned7 = true;
-															const args13: [number] = [Option.unwrapOrElse(s7, Closure.owning((): number => {
+															const closure7: {
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"] = Closure.owning((): number => {
 																return U32.cast(Str.isEmpty(name(held14)), "bool");
 															}, (): void => {
 																if (owned7) {
 																	dropGlue0(held14);
 																}
-															}), panicSite3)] satisfies [number];
+															});
+															let v14!: number;
+															{
+																let unwound7 = false;
+																try {
+																	v14 = Option.unwrapOrElse(s7, closure7, panicSite3);
+																} catch (thrown7) {
+																	unwound7 = true;
+																	unwinding(thrown7, () => {
+																		Closure.drop(closure7);
+																	});
+																	throw thrown7;
+																} finally {
+																	if (!unwound7) {
+																		Closure.drop(closure7);
+																	}
+																}
+															}
+															const args13: [number] = [v14] satisfies [number];
 															const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
-															v7 = Fmt.compose(["", "\n"], args14, [{
+															v13 = Fmt.compose(["", "\n"], args14, [{
 																arg: 0,
 																fill: " ",
 																align: null,
@@ -308,26 +472,46 @@ function options(): undefined {
 																precision: null,
 																debugHex: null
 															}]);
-															print(v7);
+															print(v13);
 															const held15: Noisy = { 0: "unwrap_or_else uncalled" } satisfies Noisy;
 															let live8 = true;
 															{
-																let unwound7 = false;
+																let unwound21 = false;
 																try {
-																	let v8!: Arguments;
+																	let v15!: Arguments;
 																	const s8: Option<number> = some(5);
 																	live8 = false;
 																	const held16: Noisy = held15;
 																	let owned8 = true;
-																	const args15: [number] = [Option.unwrapOrElse(s8, Closure.owning((): number => {
+																	const closure8: {
+																		"call"(caller0?: Location, traitCaller?: Location): number;
+																	}["call"] = Closure.owning((): number => {
 																		return U32.cast(Str.isEmpty(name(held16)), "bool");
 																	}, (): void => {
 																		if (owned8) {
 																			dropGlue0(held16);
 																		}
-																	}), panicSite4)] satisfies [number];
+																	});
+																	let v16!: number;
+																	{
+																		let unwound8 = false;
+																		try {
+																			v16 = Option.unwrapOrElse(s8, closure8, panicSite4);
+																		} catch (thrown8) {
+																			unwound8 = true;
+																			unwinding(thrown8, () => {
+																				Closure.drop(closure8);
+																			});
+																			throw thrown8;
+																		} finally {
+																			if (!unwound8) {
+																				Closure.drop(closure8);
+																			}
+																		}
+																	}
+																	const args15: [number] = [v16] satisfies [number];
 																	const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
-																	v8 = Fmt.compose(["", "\n"], args16, [{
+																	v15 = Fmt.compose(["", "\n"], args16, [{
 																		arg: 0,
 																		fill: " ",
 																		align: null,
@@ -338,26 +522,46 @@ function options(): undefined {
 																		precision: null,
 																		debugHex: null
 																	}]);
-																	print(v8);
+																	print(v15);
 																	const held17: Noisy = { 0: "ok_or_else" } satisfies Noisy;
 																	let live9 = true;
 																	{
-																		let unwound6 = false;
+																		let unwound20 = false;
 																		try {
-																			let v9!: Arguments;
+																			let v17!: Arguments;
 																			const s9: Option<number> = none();
 																			live9 = false;
 																			const held18: Noisy = held17;
 																			let owned9 = true;
-																			const args17: [Result<number, number>] = [Option.okOrElse(s9, Closure.owning((): number => {
-																				return Str.len(name(held18));
+																			const closure9: {
+																				"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																			}["call"] = Closure.owning((): number | bigint => {
+																				return IntegerCrossing.wideHybrid(Str.len(name(held18)));
 																			}, (): void => {
 																				if (owned9) {
 																					dropGlue0(held18);
 																				}
-																			}))] satisfies [Result<number, number>];
+																			});
+																			let v18!: Result<number, number | bigint>;
+																			{
+																				let unwound9 = false;
+																				try {
+																					v18 = Option.okOrElse(s9, closure9);
+																				} catch (thrown9) {
+																					unwound9 = true;
+																					unwinding(thrown9, () => {
+																						Closure.drop(closure9);
+																					});
+																					throw thrown9;
+																				} finally {
+																					if (!unwound9) {
+																						Closure.drop(closure9);
+																					}
+																				}
+																			}
+																			const args17: [Result<number, number | bigint>] = [v18] satisfies [Result<number, number | bigint>];
 																			const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(U32.Debug, Usize.Debug).fmt)] satisfies Argument[];
-																			v9 = Fmt.compose(["", "\n"], args18, [{
+																			v17 = Fmt.compose(["", "\n"], args18, [{
 																				arg: 0,
 																				fill: " ",
 																				align: null,
@@ -368,26 +572,52 @@ function options(): undefined {
 																				precision: null,
 																				debugHex: null
 																			}]);
-																			print(v9);
+																			print(v17);
 																			const held19: Noisy = { 0: "map_or" } satisfies Noisy;
 																			let live10 = true;
 																			{
-																				let unwound5 = false;
+																				let unwound19 = false;
 																				try {
-																					let v10!: Arguments;
+																					let v19!: Arguments;
 																					const s10: Option<number> = some(6);
 																					live10 = false;
 																					const held20: Noisy = held19;
 																					let owned10 = true;
-																					const args19: [number] = [Option.mapOr(s10, 0, Closure.owning((value5: number): number => {
-																						return U32.Add.add(value5, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held20), "x"), "bool"), panicSite5);
+																					const closure10: {
+																						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																					}["call"] = Closure.owning((value5: number): number => {
+																						return U32.Add.add(value5, U32.cast({
+																							...RefRecord.sharedPartialEq({
+																								...Str.PartialEq,
+																								isEq: true
+																							}),
+																							isEq: true
+																						}.eq(name(held20), "x"), "bool"), panicSite5);
 																					}, (): void => {
 																						if (owned10) {
 																							dropGlue0(held20);
 																						}
-																					}))] satisfies [number];
+																					});
+																					let v20!: number;
+																					{
+																						let unwound10 = false;
+																						try {
+																							v20 = Option.mapOr(s10, 0, closure10);
+																						} catch (thrown10) {
+																							unwound10 = true;
+																							unwinding(thrown10, () => {
+																								Closure.drop(closure10);
+																							});
+																							throw thrown10;
+																						} finally {
+																							if (!unwound10) {
+																								Closure.drop(closure10);
+																							}
+																						}
+																					}
+																					const args19: [number] = [v20] satisfies [number];
 																					const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
-																					v10 = Fmt.compose(["", "\n"], args20, [{
+																					v19 = Fmt.compose(["", "\n"], args20, [{
 																						arg: 0,
 																						fill: " ",
 																						align: null,
@@ -398,26 +628,46 @@ function options(): undefined {
 																						precision: null,
 																						debugHex: null
 																					}]);
-																					print(v10);
+																					print(v19);
 																					const held21: Noisy = { 0: "is_some_and" } satisfies Noisy;
 																					let live11 = true;
 																					{
-																						let unwound4 = false;
+																						let unwound18 = false;
 																						try {
-																							let v11!: Arguments;
+																							let v21!: Arguments;
 																							const s11: Option<number> = some(7);
 																							live11 = false;
 																							const held22: Noisy = held21;
 																							let owned11 = true;
-																							const args21: [boolean] = [Option.isSomeAnd(s11, Closure.owning((value6: number): boolean => {
+																							const closure11: {
+																								"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+																							}["call"] = Closure.owning((value6: number): boolean => {
 																								return Cmp.gt(U32.PartialOrd, value6, 1) && !Str.isEmpty(name(held22));
 																							}, (): void => {
 																								if (owned11) {
 																									dropGlue0(held22);
 																								}
-																							}))] satisfies [boolean];
+																							});
+																							let v22!: boolean;
+																							{
+																								let unwound11 = false;
+																								try {
+																									v22 = Option.isSomeAnd(s11, closure11);
+																								} catch (thrown11) {
+																									unwound11 = true;
+																									unwinding(thrown11, () => {
+																										Closure.drop(closure11);
+																									});
+																									throw thrown11;
+																								} finally {
+																									if (!unwound11) {
+																										Closure.drop(closure11);
+																									}
+																								}
+																							}
+																							const args21: [boolean] = [v22] satisfies [boolean];
 																							const args22: Argument[] = [Fmt.arg(args21[0], Bool.Display.fmt)] satisfies Argument[];
-																							v11 = Fmt.compose(["", "\n"], args22, [{
+																							v21 = Fmt.compose(["", "\n"], args22, [{
 																								arg: 0,
 																								fill: " ",
 																								align: null,
@@ -428,26 +678,46 @@ function options(): undefined {
 																								precision: null,
 																								debugHex: null
 																							}]);
-																							print(v11);
+																							print(v21);
 																							const held23: Noisy = { 0: "is_none_or" } satisfies Noisy;
 																							let live12 = true;
 																							{
-																								let unwound3 = false;
+																								let unwound17 = false;
 																								try {
-																									let v12!: Arguments;
+																									let v23!: Arguments;
 																									const s12: Option<number> = none();
 																									live12 = false;
 																									const held24: Noisy = held23;
 																									let owned12 = true;
-																									const args23: [boolean] = [Option.isNoneOr(s12, Closure.owning((value7: number): boolean => {
+																									const closure12: {
+																										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+																									}["call"] = Closure.owning((value7: number): boolean => {
 																										return Cmp.gt(U32.PartialOrd, value7, 1) && !Str.isEmpty(name(held24));
 																									}, (): void => {
 																										if (owned12) {
 																											dropGlue0(held24);
 																										}
-																									}))] satisfies [boolean];
+																									});
+																									let v24!: boolean;
+																									{
+																										let unwound12 = false;
+																										try {
+																											v24 = Option.isNoneOr(s12, closure12);
+																										} catch (thrown12) {
+																											unwound12 = true;
+																											unwinding(thrown12, () => {
+																												Closure.drop(closure12);
+																											});
+																											throw thrown12;
+																										} finally {
+																											if (!unwound12) {
+																												Closure.drop(closure12);
+																											}
+																										}
+																									}
+																									const args23: [boolean] = [v24] satisfies [boolean];
 																									const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt)] satisfies Argument[];
-																									v12 = Fmt.compose(["", "\n"], args24, [{
+																									v23 = Fmt.compose(["", "\n"], args24, [{
 																										arg: 0,
 																										fill: " ",
 																										align: null,
@@ -458,14 +728,14 @@ function options(): undefined {
 																										precision: null,
 																										debugHex: null
 																									}]);
-																									print(v12);
+																									print(v23);
 																									let slot: Option<number> = null;
 																									const held25: Noisy = { 0: "get_or_insert_with" } satisfies Noisy;
 																									let live13 = true;
 																									{
-																										let unwound2 = false;
+																										let unwound16 = false;
 																										try {
-																											let v13!: Arguments;
+																											let v25!: Arguments;
 																											const s13: Ref<Option<number>> = ref(() => {
 																												return slot;
 																											}, (value8: Option<number>) => {
@@ -474,15 +744,35 @@ function options(): undefined {
 																											live13 = false;
 																											const held26: Noisy = held25;
 																											let owned13 = true;
-																											const args25: [Ref<number>] = [Option.getOrInsertWith(s13, Closure.owning((): number => {
+																											const closure13: {
+																												"call"(caller0?: Location, traitCaller?: Location): number;
+																											}["call"] = Closure.owning((): number => {
 																												return U32.cast(Str.isEmpty(name(held26)), "bool");
 																											}, (): void => {
 																												if (owned13) {
 																													dropGlue0(held26);
 																												}
-																											}), true)] satisfies [Ref<number>];
-																											const args26: Argument[] = [Fmt.arg(args25[0], RefRecord.fmt(U32.Display).fmt)] satisfies Argument[];
-																											v13 = Fmt.compose(["", "\n"], args26, [{
+																											});
+																											let v26!: Ref<number>;
+																											{
+																												let unwound13 = false;
+																												try {
+																													v26 = Option.getOrInsertWith(s13, closure13, true);
+																												} catch (thrown13) {
+																													unwound13 = true;
+																													unwinding(thrown13, () => {
+																														Closure.drop(closure13);
+																													});
+																													throw thrown13;
+																												} finally {
+																													if (!unwound13) {
+																														Closure.drop(closure13);
+																													}
+																												}
+																											}
+																											const args25: [Ref<number>] = [v26] satisfies [Ref<number>];
+																											const args26: Argument[] = [Fmt.arg(args25[0], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt)] satisfies Argument[];
+																											v25 = Fmt.compose(["", "\n"], args26, [{
 																												arg: 0,
 																												fill: " ",
 																												align: null,
@@ -493,14 +783,14 @@ function options(): undefined {
 																												precision: null,
 																												debugHex: null
 																											}]);
-																											print(v13);
+																											print(v25);
 																											let slot2: Option<number> = mirrorSome(8);
 																											const held27: Noisy = { 0: "take_if" } satisfies Noisy;
 																											let live14 = true;
 																											{
-																												let unwound = false;
+																												let unwound15 = false;
 																												try {
-																													let v14!: Arguments;
+																													let v27!: Arguments;
 																													const s14: Ref<Option<number>> = ref(() => {
 																														return slot2;
 																													}, (value9: Option<number>) => {
@@ -509,15 +799,35 @@ function options(): undefined {
 																													live14 = false;
 																													const held28: Noisy = held27;
 																													let owned14 = true;
-																													const args27: [Option<number>] = [Option.takeIf(s14, Closure.owning((value10: Ref<number>): boolean => {
+																													const closure14: {
+																														"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+																													}["call"] = Closure.owning((value10: Ref<number>): boolean => {
 																														return Cmp.gt(U32.PartialOrd, value10.v, 1) && !Str.isEmpty(name(held28));
 																													}, (): void => {
 																														if (owned14) {
 																															dropGlue0(held28);
 																														}
-																													}), true)] satisfies [Option<number>];
+																													});
+																													let v28!: Option<number>;
+																													{
+																														let unwound14 = false;
+																														try {
+																															v28 = Option.takeIf(s14, closure14, true);
+																														} catch (thrown14) {
+																															unwound14 = true;
+																															unwinding(thrown14, () => {
+																																Closure.drop(closure14);
+																															});
+																															throw thrown14;
+																														} finally {
+																															if (!unwound14) {
+																																Closure.drop(closure14);
+																															}
+																														}
+																													}
+																													const args27: [Option<number>] = [v28] satisfies [Option<number>];
 																													const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-																													v14 = Fmt.compose(["", "\n"], args28, [{
+																													v27 = Fmt.compose(["", "\n"], args28, [{
 																														arg: 0,
 																														fill: " ",
 																														align: null,
@@ -528,120 +838,925 @@ function options(): undefined {
 																														precision: null,
 																														debugHex: null
 																													}]);
-																													print(v14);
+																													print(v27);
 																													return;
-																												} catch (thrown) {
-																													unwound = true;
-																													unwinding(thrown, () => {
+																												} catch (thrown15) {
+																													unwound15 = true;
+																													unwinding(thrown15, () => {
 																														if (live14) {
 																															dropGlue0(held27);
 																														}
 																													});
-																													throw thrown;
+																													throw thrown15;
 																												} finally {
-																													if (!unwound) {
+																													if (!unwound15) {
 																														if (live14) {
 																															dropGlue0(held27);
 																														}
 																													}
 																												}
 																											}
-																										} catch (thrown2) {
-																											unwound2 = true;
-																											unwinding(thrown2, () => {
+																										} catch (thrown16) {
+																											unwound16 = true;
+																											unwinding(thrown16, () => {
 																												if (live13) {
 																													dropGlue0(held25);
 																												}
 																											});
-																											throw thrown2;
+																											throw thrown16;
 																										} finally {
-																											if (!unwound2) {
+																											if (!unwound16) {
 																												if (live13) {
 																													dropGlue0(held25);
 																												}
 																											}
 																										}
 																									}
-																								} catch (thrown3) {
-																									unwound3 = true;
-																									unwinding(thrown3, () => {
+																								} catch (thrown17) {
+																									unwound17 = true;
+																									unwinding(thrown17, () => {
 																										if (live12) {
 																											dropGlue0(held23);
 																										}
 																									});
-																									throw thrown3;
+																									throw thrown17;
 																								} finally {
-																									if (!unwound3) {
+																									if (!unwound17) {
 																										if (live12) {
 																											dropGlue0(held23);
 																										}
 																									}
 																								}
 																							}
-																						} catch (thrown4) {
-																							unwound4 = true;
-																							unwinding(thrown4, () => {
+																						} catch (thrown18) {
+																							unwound18 = true;
+																							unwinding(thrown18, () => {
 																								if (live11) {
 																									dropGlue0(held21);
 																								}
 																							});
-																							throw thrown4;
+																							throw thrown18;
 																						} finally {
-																							if (!unwound4) {
+																							if (!unwound18) {
 																								if (live11) {
 																									dropGlue0(held21);
 																								}
 																							}
 																						}
 																					}
-																				} catch (thrown5) {
-																					unwound5 = true;
-																					unwinding(thrown5, () => {
+																				} catch (thrown19) {
+																					unwound19 = true;
+																					unwinding(thrown19, () => {
 																						if (live10) {
 																							dropGlue0(held19);
 																						}
 																					});
-																					throw thrown5;
+																					throw thrown19;
 																				} finally {
-																					if (!unwound5) {
+																					if (!unwound19) {
 																						if (live10) {
 																							dropGlue0(held19);
 																						}
 																					}
 																				}
 																			}
-																		} catch (thrown6) {
-																			unwound6 = true;
-																			unwinding(thrown6, () => {
+																		} catch (thrown20) {
+																			unwound20 = true;
+																			unwinding(thrown20, () => {
 																				if (live9) {
 																					dropGlue0(held17);
 																				}
 																			});
-																			throw thrown6;
+																			throw thrown20;
 																		} finally {
-																			if (!unwound6) {
+																			if (!unwound20) {
 																				if (live9) {
 																					dropGlue0(held17);
 																				}
 																			}
 																		}
 																	}
-																} catch (thrown7) {
-																	unwound7 = true;
-																	unwinding(thrown7, () => {
+																} catch (thrown21) {
+																	unwound21 = true;
+																	unwinding(thrown21, () => {
 																		if (live8) {
 																			dropGlue0(held15);
 																		}
 																	});
-																	throw thrown7;
+																	throw thrown21;
 																} finally {
-																	if (!unwound7) {
+																	if (!unwound21) {
 																		if (live8) {
 																			dropGlue0(held15);
 																		}
 																	}
 																}
 															}
+														} catch (thrown22) {
+															unwound22 = true;
+															unwinding(thrown22, () => {
+																if (live7) {
+																	dropGlue0(held13);
+																}
+															});
+															throw thrown22;
+														} finally {
+															if (!unwound22) {
+																if (live7) {
+																	dropGlue0(held13);
+																}
+															}
+														}
+													}
+												} catch (thrown23) {
+													unwound23 = true;
+													unwinding(thrown23, () => {
+														if (live6) {
+															dropGlue0(held11);
+														}
+													});
+													throw thrown23;
+												} finally {
+													if (!unwound23) {
+														if (live6) {
+															dropGlue0(held11);
+														}
+													}
+												}
+											}
+										} catch (thrown24) {
+											unwound24 = true;
+											unwinding(thrown24, () => {
+												if (live5) {
+													dropGlue0(held9);
+												}
+											});
+											throw thrown24;
+										} finally {
+											if (!unwound24) {
+												if (live5) {
+													dropGlue0(held9);
+												}
+											}
+										}
+									}
+								} catch (thrown25) {
+									unwound25 = true;
+									unwinding(thrown25, () => {
+										if (live4) {
+											dropGlue0(held7);
+										}
+									});
+									throw thrown25;
+								} finally {
+									if (!unwound25) {
+										if (live4) {
+											dropGlue0(held7);
+										}
+									}
+								}
+							}
+						} catch (thrown26) {
+							unwound26 = true;
+							unwinding(thrown26, () => {
+								if (live3) {
+									dropGlue0(held5);
+								}
+							});
+							throw thrown26;
+						} finally {
+							if (!unwound26) {
+								if (live3) {
+									dropGlue0(held5);
+								}
+							}
+						}
+					}
+				} catch (thrown27) {
+					unwound27 = true;
+					unwinding(thrown27, () => {
+						if (live2) {
+							dropGlue0(held3);
+						}
+					});
+					throw thrown27;
+				} finally {
+					if (!unwound27) {
+						if (live2) {
+							dropGlue0(held3);
+						}
+					}
+				}
+			}
+		} catch (thrown28) {
+			unwound28 = true;
+			unwinding(thrown28, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown28;
+		} finally {
+			if (!unwound28) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+}
+function eitherClosure(): undefined {
+	const default_: Noisy = { 0: "default" } satisfies Noisy;
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			const mapped: Noisy = { 0: "mapped" } satisfies Noisy;
+			let live2 = true;
+			{
+				let unwound7 = false;
+				try {
+					let v!: Arguments;
+					const s: Option<number> = some(9);
+					live = false;
+					const default_2: Noisy = default_;
+					let owned = true;
+					const s2: Option<number> = s;
+					const held: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"] = Closure.owning((): number => {
+						return U32.cast(Str.isEmpty(name(default_2)), "bool");
+					}, (): void => {
+						if (owned) {
+							dropGlue0(default_2);
+						}
+					});
+					let s3!: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							live2 = false;
+							const mapped2: Noisy = mapped;
+							let owned2 = true;
+							s3 = Closure.owning((value: number): number => {
+								return U32.Add.add(value, U32.cast({
+									...RefRecord.sharedPartialEq({
+										...Str.PartialEq,
+										isEq: true
+									}),
+									isEq: true
+								}.eq(name(mapped2), "x"), "bool"), panicSite6);
+							}, (): void => {
+								if (owned2) {
+									dropGlue0(mapped2);
+								}
+							});
+							live3 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									Closure.drop(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									Closure.drop(held);
+								}
+							}
+						}
+					}
+					const closure: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"] = held;
+					const closure2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = s3;
+					let v2!: number;
+					{
+						let unwound2 = false;
+						try {
+							v2 = Option.mapOrElse(s2, closure, closure2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								let failure!: unknown;
+								try {
+									Closure.drop(closure);
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									Closure.drop(closure2);
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								let failure!: unknown;
+								try {
+									Closure.drop(closure);
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									Closure.drop(closure2);
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							}
+						}
+					}
+					const args: [number] = [v2] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					const default_3: Noisy = { 0: "default called" } satisfies Noisy;
+					let live4 = true;
+					{
+						let unwound6 = false;
+						try {
+							const mapped3: Noisy = { 0: "mapped uncalled" } satisfies Noisy;
+							let live5 = true;
+							{
+								let unwound5 = false;
+								try {
+									let v3!: Arguments;
+									const s4: Option<number> = none();
+									live4 = false;
+									const default_4: Noisy = default_3;
+									let owned3 = true;
+									const s5: Option<number> = s4;
+									const held2: {
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"] = Closure.owning((): number => {
+										return U32.cast(Str.isEmpty(name(default_4)), "bool");
+									}, (): void => {
+										if (owned3) {
+											dropGlue0(default_4);
+										}
+									});
+									let s6!: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"];
+									let live6 = true;
+									{
+										let unwound3 = false;
+										try {
+											live5 = false;
+											const mapped4: Noisy = mapped3;
+											let owned4 = true;
+											s6 = Closure.owning((value2: number): number => {
+												return U32.Add.add(value2, U32.cast({
+													...RefRecord.sharedPartialEq({
+														...Str.PartialEq,
+														isEq: true
+													}),
+													isEq: true
+												}.eq(name(mapped4), "x"), "bool"), panicSite7);
+											}, (): void => {
+												if (owned4) {
+													dropGlue0(mapped4);
+												}
+											});
+											live6 = false;
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												if (live6) {
+													Closure.drop(held2);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												if (live6) {
+													Closure.drop(held2);
+												}
+											}
+										}
+									}
+									const closure3: {
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"] = held2;
+									const closure4: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"] = s6;
+									let v4!: number;
+									{
+										let unwound4 = false;
+										try {
+											v4 = Option.mapOrElse(s5, closure3, closure4);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												let failure2!: unknown;
+												try {
+													Closure.drop(closure3);
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													Closure.drop(closure4);
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												let failure2!: unknown;
+												try {
+													Closure.drop(closure3);
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													Closure.drop(closure4);
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											}
+										}
+									}
+									const args3: [number] = [v4] satisfies [number];
+									const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									return;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live5) {
+											dropGlue0(mapped3);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live5) {
+											dropGlue0(mapped3);
+										}
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live4) {
+									dropGlue0(default_3);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live4) {
+									dropGlue0(default_3);
+								}
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live2) {
+							dropGlue0(mapped);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live2) {
+							dropGlue0(mapped);
+						}
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					dropGlue0(default_);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					dropGlue0(default_);
+				}
+			}
+		}
+	}
+}
+function results(): undefined {
+	const held: Noisy = { 0: "result map" } satisfies Noisy;
+	let live = true;
+	{
+		let unwound14 = false;
+		try {
+			let v!: Arguments;
+			const s: Result<number, string> = ok(1);
+			live = false;
+			const held2: Noisy = held;
+			let owned = true;
+			const closure: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = Closure.owning((value: number): number => {
+				return U32.Add.add(value, U32.cast({
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}.eq(name(held2), "x"), "bool"), panicSite8);
+			}, (): void => {
+				if (owned) {
+					dropGlue0(held2);
+				}
+			});
+			let v2!: Result<number, string>;
+			{
+				let unwound = false;
+				try {
+					v2 = Result.map(s, closure);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const args: [Result<number, string>] = [v2] satisfies [Result<number, string>];
+			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const held3: Noisy = { 0: "result map uncalled" } satisfies Noisy;
+			let live2 = true;
+			{
+				let unwound13 = false;
+				try {
+					let v3!: Arguments;
+					const s2: Result<number, string> = err("e");
+					live2 = false;
+					const held4: Noisy = held3;
+					let owned2 = true;
+					const closure2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = Closure.owning((value2: number): number => {
+						return U32.Add.add(value2, U32.cast({
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}.eq(name(held4), "x"), "bool"), panicSite9);
+					}, (): void => {
+						if (owned2) {
+							dropGlue0(held4);
+						}
+					});
+					let v4!: Result<number, string>;
+					{
+						let unwound2 = false;
+						try {
+							v4 = Result.map(s2, closure2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								Closure.drop(closure2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								Closure.drop(closure2);
+							}
+						}
+					}
+					const args3: [Result<number, string>] = [v4] satisfies [Result<number, string>];
+					const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const held5: Noisy = { 0: "map_err" } satisfies Noisy;
+					let live3 = true;
+					{
+						let unwound12 = false;
+						try {
+							let v5!: Arguments;
+							const s3: Result<number, string> = err("e");
+							live3 = false;
+							const held6: Noisy = held5;
+							let owned3 = true;
+							const closure3: {
+								"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+							}["call"] = Closure.owning((error: string): number | bigint => {
+								return Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(error)), IntegerCrossing.wideHybrid(Str.len(name(held6))), panicSite10);
+							}, (): void => {
+								if (owned3) {
+									dropGlue0(held6);
+								}
+							});
+							let v6!: Result<number, number | bigint>;
+							{
+								let unwound3 = false;
+								try {
+									v6 = Result.mapErr(s3, closure3);
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Closure.drop(closure3);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Closure.drop(closure3);
+									}
+								}
+							}
+							const args5: [Result<number, number | bigint>] = [v6] satisfies [Result<number, number | bigint>];
+							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U32.Debug, Usize.Debug).fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							const held7: Noisy = { 0: "result and_then moved" } satisfies Noisy;
+							let live4 = true;
+							{
+								let unwound11 = false;
+								try {
+									let v7!: Arguments;
+									const s4: Result<number, string> = ok(2);
+									live4 = false;
+									const held8: Noisy = held7;
+									let owned4 = true;
+									const closure4: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+									}["call"] = Closure.owning((value3: number): Result<number, string> => {
+										owned4 = false;
+										return mirrorOk(kept(held8, value3));
+									}, (): void => {
+										if (owned4) {
+											dropGlue0(held8);
+										}
+									});
+									let v8!: Result<number, string>;
+									{
+										let unwound4 = false;
+										try {
+											v8 = Result.andThen(s4, closure4);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												Closure.drop(closure4);
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												Closure.drop(closure4);
+											}
+										}
+									}
+									const args7: [Result<number, string>] = [v8] satisfies [Result<number, string>];
+									const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+									v7 = Fmt.compose(["", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+									const held9: Noisy = { 0: "result or_else" } satisfies Noisy;
+									let live5 = true;
+									{
+										let unwound10 = false;
+										try {
+											let v9!: Arguments;
+											const s5: Result<number, string> = err("e");
+											live5 = false;
+											const held10: Noisy = held9;
+											let owned5 = true;
+											const closure5: {
+												"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+											}["call"] = Closure.owning((_: string): Result<number, string> => {
+												return mirrorOk(U32.cast({
+													...RefRecord.sharedPartialEq({
+														...Str.PartialEq,
+														isEq: true
+													}),
+													isEq: true
+												}.eq(name(held10), "x"), "bool"));
+											}, (): void => {
+												if (owned5) {
+													dropGlue0(held10);
+												}
+											});
+											let v10!: Result<number, string>;
+											{
+												let unwound5 = false;
+												try {
+													v10 = Result.orElse(s5, closure5);
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														Closure.drop(closure5);
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														Closure.drop(closure5);
+													}
+												}
+											}
+											const args9: [Result<number, string>] = [v10] satisfies [Result<number, string>];
+											const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+											v9 = Fmt.compose(["", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v9);
+											const held11: Noisy = { 0: "then" } satisfies Noisy;
+											let live6 = true;
+											{
+												let unwound9 = false;
+												try {
+													let v11!: Arguments;
+													live6 = false;
+													const held12: Noisy = held11;
+													let owned6 = true;
+													const closure6: {
+														"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+													}["call"] = Closure.owning((): number | bigint => {
+														return IntegerCrossing.wideHybrid(Str.len(name(held12)));
+													}, (): void => {
+														if (owned6) {
+															dropGlue0(held12);
+														}
+													});
+													let v12!: Option<number | bigint>;
+													{
+														let unwound6 = false;
+														try {
+															v12 = Option.boolThen(true, closure6);
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																Closure.drop(closure6);
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																Closure.drop(closure6);
+															}
+														}
+													}
+													const args11: [Option<number | bigint>] = [v12] satisfies [Option<number | bigint>];
+													const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+													v11 = Fmt.compose(["", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v11);
+													const held13: Noisy = { 0: "then uncalled" } satisfies Noisy;
+													let live7 = true;
+													{
+														let unwound8 = false;
+														try {
+															let v13!: Arguments;
+															live7 = false;
+															const held14: Noisy = held13;
+															let owned7 = true;
+															const closure7: {
+																"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+															}["call"] = Closure.owning((): number | bigint => {
+																return IntegerCrossing.wideHybrid(Str.len(name(held14)));
+															}, (): void => {
+																if (owned7) {
+																	dropGlue0(held14);
+																}
+															});
+															let v14!: Option<number | bigint>;
+															{
+																let unwound7 = false;
+																try {
+																	v14 = Option.boolThen(false, closure7);
+																} catch (thrown7) {
+																	unwound7 = true;
+																	unwinding(thrown7, () => {
+																		Closure.drop(closure7);
+																	});
+																	throw thrown7;
+																} finally {
+																	if (!unwound7) {
+																		Closure.drop(closure7);
+																	}
+																}
+															}
+															const args13: [Option<number | bigint>] = [v14] satisfies [Option<number | bigint>];
+															const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+															v13 = Fmt.compose(["", "\n"], args14, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v13);
+															return;
 														} catch (thrown8) {
 															unwound8 = true;
 															unwinding(thrown8, () => {
@@ -755,535 +1870,6 @@ function options(): undefined {
 		}
 	}
 }
-function eitherClosure(): undefined {
-	const default_: Noisy = { 0: "default" } satisfies Noisy;
-	let live = true;
-	{
-		let unwound6 = false;
-		try {
-			const mapped: Noisy = { 0: "mapped" } satisfies Noisy;
-			let live2 = true;
-			{
-				let unwound5 = false;
-				try {
-					let v!: Arguments;
-					const s: Option<number> = some(9);
-					live = false;
-					const default_2: Noisy = default_;
-					let owned = true;
-					const s2: Option<number> = s;
-					const held: () => number = Closure.owning((): number => {
-						return U32.cast(Str.isEmpty(name(default_2)), "bool");
-					}, (): void => {
-						if (owned) {
-							dropGlue0(default_2);
-						}
-					});
-					let s3!: (arg0: number) => number;
-					let live3 = true;
-					{
-						let unwound = false;
-						try {
-							live2 = false;
-							const mapped2: Noisy = mapped;
-							let owned2 = true;
-							s3 = Closure.owning((value: number): number => {
-								return U32.Add.add(value, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(mapped2), "x"), "bool"), panicSite6);
-							}, (): void => {
-								if (owned2) {
-									dropGlue0(mapped2);
-								}
-							});
-							live3 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live3) {
-									Closure.drop(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live3) {
-									Closure.drop(held);
-								}
-							}
-						}
-					}
-					const args: [number] = [Option.mapOrElse(s2, held, s3)] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["", "\n"], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v);
-					const default_3: Noisy = { 0: "default called" } satisfies Noisy;
-					let live4 = true;
-					{
-						let unwound4 = false;
-						try {
-							const mapped3: Noisy = { 0: "mapped uncalled" } satisfies Noisy;
-							let live5 = true;
-							{
-								let unwound3 = false;
-								try {
-									let v2!: Arguments;
-									const s4: Option<number> = none();
-									live4 = false;
-									const default_4: Noisy = default_3;
-									let owned3 = true;
-									const s5: Option<number> = s4;
-									const held2: () => number = Closure.owning((): number => {
-										return U32.cast(Str.isEmpty(name(default_4)), "bool");
-									}, (): void => {
-										if (owned3) {
-											dropGlue0(default_4);
-										}
-									});
-									let s6!: (arg0: number) => number;
-									let live6 = true;
-									{
-										let unwound2 = false;
-										try {
-											live5 = false;
-											const mapped4: Noisy = mapped3;
-											let owned4 = true;
-											s6 = Closure.owning((value2: number): number => {
-												return U32.Add.add(value2, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(mapped4), "x"), "bool"), panicSite7);
-											}, (): void => {
-												if (owned4) {
-													dropGlue0(mapped4);
-												}
-											});
-											live6 = false;
-										} catch (thrown2) {
-											unwound2 = true;
-											unwinding(thrown2, () => {
-												if (live6) {
-													Closure.drop(held2);
-												}
-											});
-											throw thrown2;
-										} finally {
-											if (!unwound2) {
-												if (live6) {
-													Closure.drop(held2);
-												}
-											}
-										}
-									}
-									const args3: [number] = [Option.mapOrElse(s5, held2, s6)] satisfies [number];
-									const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
-									v2 = Fmt.compose(["", "\n"], args4, [{
-										arg: 0,
-										fill: " ",
-										align: null,
-										sign: null,
-										alternate: false,
-										zeroPad: false,
-										width: null,
-										precision: null,
-										debugHex: null
-									}]);
-									print(v2);
-									return;
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										if (live5) {
-											dropGlue0(mapped3);
-										}
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										if (live5) {
-											dropGlue0(mapped3);
-										}
-									}
-								}
-							}
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
-								if (live4) {
-									dropGlue0(default_3);
-								}
-							});
-							throw thrown4;
-						} finally {
-							if (!unwound4) {
-								if (live4) {
-									dropGlue0(default_3);
-								}
-							}
-						}
-					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live2) {
-							dropGlue0(mapped);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live2) {
-							dropGlue0(mapped);
-						}
-					}
-				}
-			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
-				if (live) {
-					dropGlue0(default_);
-				}
-			});
-			throw thrown6;
-		} finally {
-			if (!unwound6) {
-				if (live) {
-					dropGlue0(default_);
-				}
-			}
-		}
-	}
-}
-function results(): undefined {
-	const held: Noisy = { 0: "result map" } satisfies Noisy;
-	let live = true;
-	{
-		let unwound7 = false;
-		try {
-			let v!: Arguments;
-			const s: Result<number, string> = ok(1);
-			live = false;
-			const held2: Noisy = held;
-			let owned = true;
-			const args: [Result<number, string>] = [Result.map(s, Closure.owning((value: number): number => {
-				return U32.Add.add(value, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held2), "x"), "bool"), panicSite8);
-			}, (): void => {
-				if (owned) {
-					dropGlue0(held2);
-				}
-			}))] satisfies [Result<number, string>];
-			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
-			v = Fmt.compose(["", "\n"], args2, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v);
-			const held3: Noisy = { 0: "result map uncalled" } satisfies Noisy;
-			let live2 = true;
-			{
-				let unwound6 = false;
-				try {
-					let v2!: Arguments;
-					const s2: Result<number, string> = err("e");
-					live2 = false;
-					const held4: Noisy = held3;
-					let owned2 = true;
-					const args3: [Result<number, string>] = [Result.map(s2, Closure.owning((value2: number): number => {
-						return U32.Add.add(value2, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held4), "x"), "bool"), panicSite9);
-					}, (): void => {
-						if (owned2) {
-							dropGlue0(held4);
-						}
-					}))] satisfies [Result<number, string>];
-					const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
-					v2 = Fmt.compose(["", "\n"], args4, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v2);
-					const held5: Noisy = { 0: "map_err" } satisfies Noisy;
-					let live3 = true;
-					{
-						let unwound5 = false;
-						try {
-							let v3!: Arguments;
-							const s3: Result<number, string> = err("e");
-							live3 = false;
-							const held6: Noisy = held5;
-							let owned3 = true;
-							const args5: [Result<number, number>] = [Result.mapErr(s3, Closure.owning((error: string): number => {
-								return Usize.Add.add(Str.len(error), Str.len(name(held6)), panicSite10);
-							}, (): void => {
-								if (owned3) {
-									dropGlue0(held6);
-								}
-							}))] satisfies [Result<number, number>];
-							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U32.Debug, Usize.Debug).fmt)] satisfies Argument[];
-							v3 = Fmt.compose(["", "\n"], args6, [{
-								arg: 0,
-								fill: " ",
-								align: null,
-								sign: null,
-								alternate: false,
-								zeroPad: false,
-								width: null,
-								precision: null,
-								debugHex: null
-							}]);
-							print(v3);
-							const held7: Noisy = { 0: "result and_then moved" } satisfies Noisy;
-							let live4 = true;
-							{
-								let unwound4 = false;
-								try {
-									let v4!: Arguments;
-									const s4: Result<number, string> = ok(2);
-									live4 = false;
-									const held8: Noisy = held7;
-									let owned4 = true;
-									const args7: [Result<number, string>] = [Result.andThen(s4, Closure.owning((value3: number): Result<number, string> => {
-										owned4 = false;
-										return mirrorOk(kept(held8, value3));
-									}, (): void => {
-										if (owned4) {
-											dropGlue0(held8);
-										}
-									}))] satisfies [Result<number, string>];
-									const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
-									v4 = Fmt.compose(["", "\n"], args8, [{
-										arg: 0,
-										fill: " ",
-										align: null,
-										sign: null,
-										alternate: false,
-										zeroPad: false,
-										width: null,
-										precision: null,
-										debugHex: null
-									}]);
-									print(v4);
-									const held9: Noisy = { 0: "result or_else" } satisfies Noisy;
-									let live5 = true;
-									{
-										let unwound3 = false;
-										try {
-											let v5!: Arguments;
-											const s5: Result<number, string> = err("e");
-											live5 = false;
-											const held10: Noisy = held9;
-											let owned5 = true;
-											const args9: [Result<number, string>] = [Result.orElse(s5, Closure.owning((_: string): Result<number, string> => {
-												return mirrorOk(U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held10), "x"), "bool"));
-											}, (): void => {
-												if (owned5) {
-													dropGlue0(held10);
-												}
-											}))] satisfies [Result<number, string>];
-											const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
-											v5 = Fmt.compose(["", "\n"], args10, [{
-												arg: 0,
-												fill: " ",
-												align: null,
-												sign: null,
-												alternate: false,
-												zeroPad: false,
-												width: null,
-												precision: null,
-												debugHex: null
-											}]);
-											print(v5);
-											const held11: Noisy = { 0: "then" } satisfies Noisy;
-											let live6 = true;
-											{
-												let unwound2 = false;
-												try {
-													let v6!: Arguments;
-													live6 = false;
-													const held12: Noisy = held11;
-													let owned6 = true;
-													const args11: [Option<number>] = [Option.boolThen(true, Closure.owning((): number => {
-														return Str.len(name(held12));
-													}, (): void => {
-														if (owned6) {
-															dropGlue0(held12);
-														}
-													}))] satisfies [Option<number>];
-													const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
-													v6 = Fmt.compose(["", "\n"], args12, [{
-														arg: 0,
-														fill: " ",
-														align: null,
-														sign: null,
-														alternate: false,
-														zeroPad: false,
-														width: null,
-														precision: null,
-														debugHex: null
-													}]);
-													print(v6);
-													const held13: Noisy = { 0: "then uncalled" } satisfies Noisy;
-													let live7 = true;
-													{
-														let unwound = false;
-														try {
-															let v7!: Arguments;
-															live7 = false;
-															const held14: Noisy = held13;
-															let owned7 = true;
-															const args13: [Option<number>] = [Option.boolThen(false, Closure.owning((): number => {
-																return Str.len(name(held14));
-															}, (): void => {
-																if (owned7) {
-																	dropGlue0(held14);
-																}
-															}))] satisfies [Option<number>];
-															const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
-															v7 = Fmt.compose(["", "\n"], args14, [{
-																arg: 0,
-																fill: " ",
-																align: null,
-																sign: null,
-																alternate: false,
-																zeroPad: false,
-																width: null,
-																precision: null,
-																debugHex: null
-															}]);
-															print(v7);
-															return;
-														} catch (thrown) {
-															unwound = true;
-															unwinding(thrown, () => {
-																if (live7) {
-																	dropGlue0(held13);
-																}
-															});
-															throw thrown;
-														} finally {
-															if (!unwound) {
-																if (live7) {
-																	dropGlue0(held13);
-																}
-															}
-														}
-													}
-												} catch (thrown2) {
-													unwound2 = true;
-													unwinding(thrown2, () => {
-														if (live6) {
-															dropGlue0(held11);
-														}
-													});
-													throw thrown2;
-												} finally {
-													if (!unwound2) {
-														if (live6) {
-															dropGlue0(held11);
-														}
-													}
-												}
-											}
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live5) {
-													dropGlue0(held9);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (live5) {
-													dropGlue0(held9);
-												}
-											}
-										}
-									}
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live4) {
-											dropGlue0(held7);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live4) {
-											dropGlue0(held7);
-										}
-									}
-								}
-							}
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
-								if (live3) {
-									dropGlue0(held5);
-								}
-							});
-							throw thrown5;
-						} finally {
-							if (!unwound5) {
-								if (live3) {
-									dropGlue0(held5);
-								}
-							}
-						}
-					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
-						if (live2) {
-							dropGlue0(held3);
-						}
-					});
-					throw thrown6;
-				} finally {
-					if (!unwound6) {
-						if (live2) {
-							dropGlue0(held3);
-						}
-					}
-				}
-			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown7;
-		} finally {
-			if (!unwound7) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-}
 export function main(): undefined {
 	options();
 	eitherClosure();
@@ -1294,13 +1880,15 @@ export function panicCaseMapPanics(): undefined {
 	const held: Noisy = { 0: "panicking map" } satisfies Noisy;
 	let live = true;
 	{
-		let unwound = false;
+		let unwound2 = false;
 		try {
 			const s: Option<number> = some(1);
 			live = false;
 			const held2: Noisy = held;
 			let owned = true;
-			Option.map(s, Closure.owning((value: number): number => {
+			const closure: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = Closure.owning((value: number): number => {
 				if (Cmp.gt(U32.PartialOrd, value, 0)) {
 					let v!: Arguments;
 					const args: [string] = [name(held2)] satisfies [string];
@@ -1323,18 +1911,35 @@ export function panicCaseMapPanics(): undefined {
 				if (owned) {
 					dropGlue0(held2);
 				}
-			}));
+			});
+			let v2!: Option<number>;
+			{
+				let unwound = false;
+				try {
+					v2 = Option.map(s, closure);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
 			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue0(held);
 				}
 			});
-			throw thrown;
+			throw thrown2;
 		} finally {
-			if (!unwound) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue0(held);
 				}
@@ -1346,26 +1951,30 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 	const default_: Noisy = { 0: "left uncalled" } satisfies Noisy;
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound4 = false;
 		try {
 			const mapped: Noisy = { 0: "panics" } satisfies Noisy;
 			let live2 = true;
 			{
-				let unwound2 = false;
+				let unwound3 = false;
 				try {
 					const s: Option<number> = some(1);
 					live = false;
 					const default_2: Noisy = default_;
 					let owned = true;
 					const s2: Option<number> = s;
-					const held: () => number = Closure.owning((): number => {
+					const held: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"] = Closure.owning((): number => {
 						return U32.cast(Str.isEmpty(name(default_2)), "bool");
 					}, (): void => {
 						if (owned) {
 							dropGlue0(default_2);
 						}
 					});
-					let s3!: (arg0: number) => number;
+					let s3!: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
 					let live3 = true;
 					{
 						let unwound = false;
@@ -1414,34 +2023,82 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 							}
 						}
 					}
-					Option.mapOrElse(s2, held, s3);
+					const closure: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"] = held;
+					const closure2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = s3;
+					let v2!: number;
+					{
+						let unwound2 = false;
+						try {
+							v2 = Option.mapOrElse(s2, closure, closure2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								let failure!: unknown;
+								try {
+									Closure.drop(closure);
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									Closure.drop(closure2);
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								let failure!: unknown;
+								try {
+									Closure.drop(closure);
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									Closure.drop(closure2);
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							}
+						}
+					}
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						if (live2) {
 							dropGlue0(mapped);
 						}
 					});
-					throw thrown2;
+					throw thrown3;
 				} finally {
-					if (!unwound2) {
+					if (!unwound3) {
 						if (live2) {
 							dropGlue0(mapped);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					dropGlue0(default_);
 				}
 			});
-			throw thrown3;
+			throw thrown4;
 		} finally {
-			if (!unwound3) {
+			if (!unwound4) {
 				if (live) {
 					dropGlue0(default_);
 				}

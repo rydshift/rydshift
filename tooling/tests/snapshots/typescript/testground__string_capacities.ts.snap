@@ -46,6 +46,18 @@ function extendedBy<
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
@@ -387,7 +399,7 @@ function gathered(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.extend(smallStrings, Iter.map(Range.new<number>(0, 10), (_4: number): RustString => {

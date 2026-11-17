@@ -2,9 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Fmt, print, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
+import { U8, Fmt, print, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_temporary_parts.rs", 19, 32);
+const panicSite1 = Location.at("fixtures/src/drop_temporary_parts.rs", 44, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -194,7 +195,7 @@ export function main(): undefined {
 	moved = true;
 	const first: Noisy = v;
 	{
-		let unwound8 = false;
+		let unwound10 = false;
 		try {
 			let v2!: Arguments;
 			const args: [number] = [first[0]] satisfies [number];
@@ -403,55 +404,186 @@ export function main(): undefined {
 					}
 				}
 			}
-			let tmp!: [Noisy, Noisy] | undefined;
+			const boxed: [Noisy, Noisy] = pair(9, 10);
+			let moved5 = false;
 			{
-				let unwound7 = false;
+				let unwound9 = false;
 				try {
-					let v6!: Arguments;
-					const t: [Noisy, Noisy] = pair(7, 8);
-					tmp = t;
-					const args9: [number] = [t[1][0]] satisfies [number];
-					const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
-					v6 = Fmt.compose(["", "\n"], args10, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v6);
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
-						if (tmp !== void 0) {
-							dropGlue2(tmp);
+					moved5 = true;
+					let boxedLeft!: Noisy;
+					const patternValue3 = boxed;
+					true && (boxedLeft = patternValue3[0], true) && true;
+					{
+						let unwound8 = false;
+						try {
+							let v6!: Arguments;
+							const args9: [number] = [boxedLeft[0]] satisfies [number];
+							const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["boxed left ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							let tmp!: [Noisy, Noisy] | undefined;
+							{
+								let unwound7 = false;
+								try {
+									let v7!: Arguments;
+									const t: [Noisy, Noisy] = pair(7, 8);
+									tmp = t;
+									const args11: [number] = [t[1][0]] satisfies [number];
+									const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];
+									v7 = Fmt.compose(["", "\n"], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (tmp !== void 0) {
+											dropGlue2(tmp);
+										}
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										if (tmp !== void 0) {
+											dropGlue2(tmp);
+										}
+									}
+								}
+							}
+							boxes();
+							print(Fmt.compose(["end of main\n"], [], []));
+							return;
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								dropGlue0(boxedLeft);
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								dropGlue0(boxedLeft);
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						{
+							if (!moved5) {
+								dropGlue0(boxed[0]);
+							}
+							dropGlue0(boxed[1]);
 						}
 					});
-					throw thrown7;
+					throw thrown9;
 				} finally {
-					if (!unwound7) {
-						if (tmp !== void 0) {
-							dropGlue2(tmp);
+					if (!unwound9) {
+						{
+							if (!moved5) {
+								dropGlue0(boxed[0]);
+							}
+							dropGlue0(boxed[1]);
 						}
 					}
 				}
 			}
-			boxes();
-			print(Fmt.compose(["end of main\n"], [], []));
-			return;
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				dropGlue0(first);
 			});
-			throw thrown8;
+			throw thrown10;
 		} finally {
-			if (!unwound8) {
+			if (!unwound10) {
 				dropGlue0(first);
+			}
+		}
+	}
+}
+export function panicCasePatternTemporary(): undefined {
+	let v!: [Noisy, Noisy];
+	let temporary!: [Noisy, Noisy];
+	let live = false;
+	let moved = false;
+	{
+		let unwound = false;
+		try {
+			temporary = pair(17, 18);
+			live = true;
+			moved = true;
+			v = temporary;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (!moved) {
+						dropGlue0(temporary[0]);
+					}
+					dropGlue0(temporary[1]);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (!moved) {
+						dropGlue0(temporary[0]);
+					}
+					dropGlue0(temporary[1]);
+				}
+			}
+		}
+	}
+	moved = true;
+	let left!: Noisy;
+	const patternValue = v;
+	true && (left = patternValue[0], true) && true;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args: [number] = [left[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["panicking with ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			panicArguments(Fmt.compose(["panic after temporary pattern"], [], []), panicSite1);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(left);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(left);
 			}
 		}
 	}
@@ -600,10 +732,11 @@ function boxes(): undefined {
 											}
 										}
 									}
-									const poll: Poll<[Noisy, Noisy]> = {
+									const variant: Poll<[Noisy, Noisy]> = {
 										tag: "Ready",
 										0: [held3, s3] satisfies [Noisy, Noisy]
 									};
+									const poll: Poll<[Noisy, Noisy]> = variant;
 									let moved3 = false;
 									{
 										let unwound5 = false;

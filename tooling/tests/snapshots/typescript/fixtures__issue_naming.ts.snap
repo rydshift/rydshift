@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, F64, Bool, Str, Fmt, print, Cmp, some, Option, Tuple, RefRecord, Discriminant, HashMap, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError, RandomState } from "@rydshift/mirror";
+import { I32, U8, F64, Bool, Str, Fmt, print, Cmp, some, Option, Tuple, RefRecord, Discriminant, HashMap, Location, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_naming.rs", 10, 9);
 const panicSite1 = Location.at("fixtures/src/issue_naming.rs", 24, 5);
 const panicSite2 = Location.at("fixtures/src/issue_naming.rs", 28, 5);
@@ -35,9 +35,6 @@ const Accumulator = {
 export function fmt(self: Accumulator, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Accumulator", ["total"], [self.total], [I32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Accumulator, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 function make(value: number): number {
 	return I32.Add.add(value, 1, panicSite1);
 }
@@ -83,7 +80,13 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args5: [boolean] = [Bool.PartialEq.eq(I32.PartialEq.eq(a, 1), c)] satisfies [boolean];
+	const args5: [boolean] = [{
+		...Bool.PartialEq,
+		isEq: true
+	}.eq({
+		...I32.PartialEq,
+		isEq: true
+	}.eq(a, 1), c)] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["comparison chain = ", "\n"], args6, [{
 		arg: 0,
@@ -97,7 +100,13 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 		debugHex: null
 	}]);
 	print(v6);
-	const map: HashMap<string, number, RandomState> = HashMap.from([["a", 4] satisfies [string, number]] satisfies [string, number][], Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
+	const map: HashMap<string, number, RandomState> = HashMap.from([["a", 4] satisfies [string, number]] satisfies [string, number][], Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -114,7 +123,12 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	}, HashMap.WIDE);
 	const total: number = 3;
 	let v7!: Arguments;
-	const args7: [number] = [I32.Add.add(total, Option.unwrapOr(Option.copied(HashMap.get(map, "a")), 0), panicSite5)] satisfies [number];
+	const args7: [number] = [I32.Add.add(total, Option.unwrapOr(Option.copied(HashMap.getBorrowed(map, "a", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)), 0), panicSite5)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["map operand = ", "\n"], args8, [{
 		arg: 0,
@@ -385,3 +399,6 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
+export const impl0 = { fmt: (arg0: Accumulator, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Mem, Cmp, panicArguments, unwinding, Range, ref, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, Cmp, panicArguments, unwinding, Range, ref, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/places_written.rs", 11, 5);
 const panicSite1 = Location.at("tooling/testground/src/places_written.rs", 16, 11);
@@ -190,7 +190,7 @@ function indexed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<u8>",
-		identity: "1170589a7b94fe4d059064e89904929e",
+		identity: "d11e34ceea00e717843db3986cc0db7f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.indexMut(Vec.index(grid, 1, panicSite8), 0, panicSite9).v = 4;
@@ -223,7 +223,7 @@ function indexed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const value: RustString = RustString.from("cy");
@@ -379,7 +379,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<u8>",
-		identity: "1170589a7b94fe4d059064e89904929e",
+		identity: "d11e34ceea00e717843db3986cc0db7f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.indexMut(Vec.index(grid, 1, panicSite20), 2, panicSite21).v = 4;
@@ -413,7 +413,7 @@ export function panicCaseEmptyVecStore(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	const value: RustString = RustString.from("first");
@@ -588,6 +588,7 @@ function changeObject(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): undefined {
 	const dyn: Dyn<{
 		"add"(arg0: unknown, arg1: number): undefined;
@@ -599,6 +600,7 @@ function changeObject(value: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(value);
 	dyn.vtable.add(dyn.data, 4);
 	return;
@@ -1254,7 +1256,7 @@ function inout(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::places_written::Number",
-			identity: "064f91604a2f84d8f367e77b58bc4098",
+			identity: "e51027413fcf5d09650c7ffcd9784d36",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1506,6 +1508,7 @@ function inout(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: {} satisfies Doubling,
 		layout: {
@@ -1514,7 +1517,7 @@ function inout(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::places_written::Doubling",
-			identity: "201caa3736d10f0de7956b26524629b7",
+			identity: "14cb8975d2e09b34a3a2905e38e0f979",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1532,6 +1535,7 @@ function inout(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(object_);
 	dyn.vtable.adjust(dyn.data, ref(() => {
 		return adjusted;
@@ -1886,3 +1890,5 @@ export const impl2 = {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };
+Island.registerValue("1743228593190514389:3750", plusOne);
+Island.registerValue("1743228593190514389:3751", plusTwo);

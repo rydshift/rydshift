@@ -1,0 +1,4476 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, Closure, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, Hasher, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/program_values.rs", 44, 14);
+const panicSite1 = Location.at("tooling/testground/src/program_values.rs", 44, 5);
+const panicSite2 = Location.at("tooling/testground/src/program_values.rs", 48, 17);
+const panicSite3 = Location.at("tooling/testground/src/program_values.rs", 49, 5);
+const panicSite4 = Location.at("tooling/testground/src/program_values.rs", 65, 42);
+const panicSite5 = Location.at("tooling/testground/src/program_values.rs", 69, 31);
+const panicSite6 = Location.at("tooling/testground/src/program_values.rs", 74, 28);
+const panicSite7 = Location.at("tooling/testground/src/program_values.rs", 74, 22);
+const panicSite8 = Location.at("tooling/testground/src/program_values.rs", 74, 54);
+const panicSite9 = Location.at("tooling/testground/src/program_values.rs", 78, 10);
+const panicSite10 = Location.at("tooling/testground/src/program_values.rs", 78, 5);
+const panicSite11 = Location.at("tooling/testground/src/program_values.rs", 140, 6);
+const panicSite12 = Location.at("tooling/testground/src/program_values.rs", 144, 19);
+const panicSite13 = Location.at("tooling/testground/src/program_values.rs", 144, 5);
+const panicSite14 = Location.at("tooling/testground/src/program_values.rs", 149, 32);
+const panicSite15 = Location.at("tooling/testground/src/program_values.rs", 150, 40);
+const panicSite16 = Location.at("tooling/testground/src/program_values.rs", 155, 42);
+const panicSite17 = Location.at("tooling/testground/src/program_values.rs", 161, 52);
+const panicSite18 = Location.at("tooling/testground/src/program_values.rs", 162, 50);
+const panicSite19 = Location.at("tooling/testground/src/program_values.rs", 166, 11);
+const panicSite20 = Location.at("tooling/testground/src/program_values.rs", 167, 36);
+const panicSite21 = Location.at("tooling/testground/src/program_values.rs", 171, 5);
+const panicSite22 = Location.at("tooling/testground/src/program_values.rs", 211, 19);
+const panicSite23 = Location.at("tooling/testground/src/program_values.rs", 223, 37);
+const panicSite24 = Location.at("tooling/testground/src/program_values.rs", 268, 5);
+const panicSite25 = Location.at("tooling/testground/src/program_values.rs", 272, 5);
+const panicSite26 = Location.at("tooling/testground/src/program_values.rs", 276, 12);
+const panicSite27 = Location.at("tooling/testground/src/program_values.rs", 276, 5);
+const panicSite28 = Location.at("tooling/testground/src/program_values.rs", 281, 21);
+const panicSite29 = Location.at("tooling/testground/src/program_values.rs", 287, 45);
+const panicSite30 = Location.at("tooling/testground/src/program_values.rs", 291, 44);
+const panicSite31 = Location.at("tooling/testground/src/program_values.rs", 299, 32);
+const panicSite32 = Location.at("tooling/testground/src/program_values.rs", 306, 47);
+const panicSite33 = Location.at("tooling/testground/src/program_values.rs", 310, 21);
+const panicSite34 = Location.at("tooling/testground/src/program_values.rs", 318, 21);
+const panicSite35 = Location.at("tooling/testground/src/program_values.rs", 319, 6);
+const panicSite36 = Location.at("tooling/testground/src/program_values.rs", 319, 33);
+const panicSite37 = Location.at("tooling/testground/src/program_values.rs", 331, 29);
+const panicSite38 = Location.at("tooling/testground/src/program_values.rs", 335, 29);
+const panicSite39 = Location.at("tooling/testground/src/program_values.rs", 347, 5);
+const panicSite40 = Location.at("tooling/testground/src/program_values.rs", 359, 56);
+const panicSite41 = Location.at("tooling/testground/src/program_values.rs", 407, 66);
+const panicSite42 = Location.at("tooling/testground/src/program_values.rs", 424, 10);
+const panicSite43 = Location.at("tooling/testground/src/program_values.rs", 428, 5);
+const panicSite44 = Location.at("tooling/testground/src/program_values.rs", 432, 5);
+const panicSite45 = Location.at("tooling/testground/src/program_values.rs", 438, 40);
+const panicSite46 = Location.at("tooling/testground/src/program_values.rs", 442, 25);
+function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as F);
+		}
+	}
+}
+function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue3<F>(value: [F, number], drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue4<F>(value: Holder<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.step);
+	}
+}
+function dropGlue6<F>(value: Option<Chain<F>>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		dropGlue5(value, drop0);
+	}
+}
+function dropGlue5<F>(value: Chain<F>, drop0?: (value: F) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value.step);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue6(value.rest, drop0);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue7<F>(value: Rc<F>, drop0?: (value: F) => void): void {
+	if (Dyn.isWrappedRc(value)) {
+		Dyn.dropWrappedRc(value);
+	} else if (Rc.drop(value)) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	}
+}
+function dropGlue9<F>(value: PoisonError<MutexGuard<F>>, drop0?: (value: F) => void): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue8<F>(value: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>>, drop0?: (value: F) => void): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue9(value.error, drop0);
+	}
+}
+function dropGlue10<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue11<F>(value: BTreeMap<number, F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		if (drop0 !== void 0) {
+			drop0(entry[1]);
+		}
+	});
+}
+function dropGlue12<F>(value: Result<F, number>, drop0?: (value: F) => void): void {
+	if (value.ok) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} else {}
+}
+function dropGlue13<F>(value: BinaryHeap<F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue14(value: Rc<Adder>): void {
+	Rc.drop(value);
+}
+function dropGlue15(value: Option<Rc<Adder>>): void {
+	if (value !== null) {
+		dropGlue14(value);
+	}
+}
+function dropGlue16(value: Loud): void {
+	drop(value);
+}
+export type Adder = {
+	step: number;
+	calls: number;
+};
+export function clone(self: Adder): Adder {
+	return {
+		step: U32.Clone.clone(self.step),
+		calls: U32.Clone.clone(self.calls)
+	} satisfies Adder;
+}
+export function fmt(self: Adder, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Adder", ["step", "calls"], [self.step, self.calls], [U32.Debug, U32.Debug]);
+}
+export function eq(self: Adder, other: Adder): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.step, other.step) && {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.calls, other.calls);
+}
+export function assertFieldsAreEq(self: Adder): undefined {
+	return;
+}
+export function hash<__H>(self: Adder, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	U32.Hash.hash(self.step, state);
+	return U32.Hash.hash(self.calls, state);
+}
+export function partialCmp(self: Adder, other: Adder): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Adder, other: Adder): OrderingType {
+	let patternValue: OrderingType = U32.Ord.cmp(self.step, other.step);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return U32.Ord.cmp(self.calls, other.calls);
+	}
+	let cmp2!: OrderingType;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function callOnce(self: Adder, arguments_: [number]): number {
+	return callMut(self, arguments_);
+}
+export function callMut(self: Adder, arguments_: [number]): number {
+	const value: number = U32.saturatingAdd(self.calls, 1);
+	self.calls = value;
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+export function call(self: Adder, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+function appliedTwice<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(function_(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function appliedCounting<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			const first: number = deref(ref(() => {
+				return function_;
+			}, (value2: F) => {
+				function_ = value2;
+			}))(value, panicSite2, Location.std().library.fnMutCallMut);
+			return deref(ref(() => {
+				return function_;
+			}, (value3: F) => {
+				function_ = value3;
+			}))(first, panicSite3, Location.std().library.fnMutCallMut);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+export function calledDirectly(): undefined {
+	let adder: Adder = {
+		step: 3,
+		calls: 0
+	} satisfies Adder;
+	let v!: Arguments;
+	const args: [number] = [call(adder, [4] satisfies [number])] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [callMut(adder, [5] satisfies [number])] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [adder.calls] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["calls ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function handedToGenericCode(): undefined {
+	let v!: Arguments;
+	const held2: Adder = {
+		step: 2,
+		calls: 0
+	} satisfies Adder;
+	const callable = Closure.callable((argument0: number) => {
+		return call(held2, [argument0]);
+	}, held2);
+	const args: [number] = [(((appliedTwice as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, 1) as unknown) as number] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const held3: Adder = {
+		step: 10,
+		calls: 0
+	} satisfies Adder;
+	const callable2 = Closure.callable((argument0: number) => {
+		return callMut(held3, [argument0]);
+	}, held3);
+	const args3: [number] = [(((appliedCounting as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable2, 1) as unknown) as number] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function appliedEach<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: F[], value: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return Iter.fold(Vec.iter(steps), value, (sum: number, step: F): number => {
+				return step(sum, panicSite4, Location.std().library.fnCall);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(steps, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(steps, drop0);
+			}
+		}
+	}
+}
+function appliedMaybe<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: Option<F>, value: number, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held2: Option<F> = step;
+			let s!: number;
+			let s2!: {
+				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = value;
+					s2 = (step2: F): number => {
+						{
+							let unwound = false;
+							try {
+								return step2(value, panicSite5, Location.std().library.fnCall);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(step2);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(step2);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue1(held2, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(held2, drop0);
+						}
+					}
+				}
+			}
+			return Option.mapOr(held2, s, s2);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue1(step, drop0);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue1(step, drop0);
+				}
+			}
+		}
+	}
+}
+function appliedPaired<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(paired: [F, number], boxed: F, both: F[], drop0?: (value: F) => void): number {
+	let moved = false;
+	{
+		let unwound4 = false;
+		try {
+			{
+				let unwound3 = false;
+				try {
+					{
+						let unwound2 = false;
+						try {
+							moved = true;
+							let step!: F;
+							let value!: number;
+							const patternValue = paired;
+							true && (step = patternValue[0], true) && (value = patternValue[1], true);
+							{
+								let unwound = false;
+								try {
+									return Iter.fold(Vec.iter(both), boxed(step(value, panicSite6, Location.std().library.fnCall), panicSite7, Location.std().library.fnCall), (sum: number, step2: F): number => {
+										return step2(sum, panicSite8, Location.std().library.fnCall);
+									});
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (drop0 !== void 0) {
+											drop0(step);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (drop0 !== void 0) {
+											drop0(step);
+										}
+									}
+								}
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue2(both, drop0);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue2(both, drop0);
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (drop0 !== void 0) {
+							drop0(boxed);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (drop0 !== void 0) {
+							drop0(boxed);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (!moved) {
+					if (drop0 !== void 0) {
+						drop0(paired[0]);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (!moved) {
+					if (drop0 !== void 0) {
+						drop0(paired[0]);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedBorrowed<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
+	return step(step(value, panicSite9, Location.std().library.fnCall), panicSite10, Location.std().library.fnCall);
+}
+export function handedInside(): undefined {
+	const steps: Adder[] = Vec.made([{
+		step: 1,
+		calls: 0
+	} satisfies Adder, {
+		step: 2,
+		calls: 0
+	} satisfies Adder] satisfies Adder[], {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::program_values::Adder",
+		identity: "a15f0fe35e53788a389e786b1606506f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number] = [(((appliedEach as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Closure.callablesOf(steps, (element: Adder) => {
+		const held2: Adder = element;
+		const callable = Closure.callable((argument0: number) => {
+			return call(held2, [argument0]);
+		}, held2);
+		return callable;
+	}), 10) as unknown) as number] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [(((appliedMaybe as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Option.map(some({
+		step: 5,
+		calls: 0
+	} satisfies Adder), (element2: Adder) => {
+		const held3: Adder = element2;
+		const callable2 = Closure.callable((argument0: number) => {
+			return call(held3, [argument0]);
+		}, held3);
+		return callable2;
+	}), 1) as unknown) as number] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [(((appliedMaybe as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Option.map(null, (element3: Adder) => {
+		const held4: Adder = element3;
+		const callable3 = Closure.callable((argument0: number) => {
+			return call(held4, [argument0]);
+		}, held4);
+		return callable3;
+	}), 1) as unknown) as number] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const tuple: [Adder, number] = [{
+		step: 1,
+		calls: 0
+	} satisfies Adder, 1] satisfies [Adder, number];
+	const held5: Adder = tuple[0];
+	const callable4 = Closure.callable((argument0: number) => {
+		return call(held5, [argument0]);
+	}, held5);
+	const held6: Adder = {
+		step: 10,
+		calls: 0
+	} satisfies Adder;
+	const callable5 = Closure.callable((argument0: number) => {
+		return call(held6, [argument0]);
+	}, held6);
+	const args7: [number] = [(((appliedPaired as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)([callable4, tuple[1]], callable5, Closure.callablesOf([{
+		step: 100,
+		calls: 0
+	} satisfies Adder, {
+		step: 1e3,
+		calls: 0
+	} satisfies Adder] satisfies Adder[], (element4: Adder) => {
+		const held7: Adder = element4;
+		const callable6 = Closure.callable((argument0: number) => {
+			return call(held7, [argument0]);
+		}, held7);
+		return callable6;
+	})) as unknown) as number] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const lent: Adder = {
+		step: 7,
+		calls: 0
+	} satisfies Adder;
+	let v5!: Arguments;
+	const held8: Adder = lent;
+	const callable7 = Closure.callable((argument0: number) => {
+		return call(held8, [argument0]);
+	}, held8);
+	const args9: [number, number] = [(((appliedBorrowed as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable7, 0) as unknown) as number, lent.step] satisfies [number, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function held<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): F {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return step;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function heldInside<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(first: F, second: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): [Option<F>, F[]] {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const held2: Option<F> = some(first);
+					let s2!: F[];
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							const s: unknown = Vec.new() satisfies unknown;
+							live2 = false;
+							s2 = Vec.made([second] satisfies F[], layout0);
+							live3 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue1(held2, drop0);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue1(held2, drop0);
+								}
+							}
+						}
+					}
+					return [held2, s2] satisfies [Option<F>, F[]];
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			}
+		}
+	}
+}
+export function givenBack(): undefined {
+	const held2: Adder = {
+		step: 4,
+		calls: 0
+	} satisfies Adder;
+	const callable = Closure.callable((argument0: number) => {
+		return call(held2, [argument0]);
+	}, held2);
+	const kept2: Adder = Closure.heldBy((((held as unknown) as (handed0: unknown) => unknown)(callable) as unknown) as Adder) as Adder;
+	let v!: Arguments;
+	const args: [number, number] = [kept2.step, call(kept2, [1] satisfies [number])] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [kept2.calls] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["calls ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const held3: Adder = {
+		step: 1,
+		calls: 0
+	} satisfies Adder;
+	const callable2 = Closure.callable((argument0: number) => {
+		return call(held3, [argument0]);
+	}, held3);
+	const held4: Adder = {
+		step: 2,
+		calls: 0
+	} satisfies Adder;
+	const callable3 = Closure.callable((argument0: number) => {
+		return call(held4, [argument0]);
+	}, held4);
+	const given: [Option<Adder>, Adder[]] = (((heldInside as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable2, callable3, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::program_values::Adder",
+		identity: "a15f0fe35e53788a389e786b1606506f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as [Option<Adder>, Adder[]];
+	let first!: Option<Adder>;
+	let rest!: Adder[];
+	const patternValue = [Option.map(given[0], (element) => {
+		return Closure.heldBy(element) as Adder;
+	}), Closure.callablesOf(given[1], (element2) => {
+		return Closure.heldBy(element2) as Adder;
+	})] as [Option<Adder>, Adder[]];
+	true && (first = patternValue[0], true) && (rest = patternValue[1], true);
+	const firstStep: number = Option.mapOr(first, 0, (adder: Adder): number => {
+		return adder.step;
+	});
+	let v3!: Arguments;
+	const args5: [number, number] = [firstStep, Iter.sum(Iter.map(Vec.iter(rest), (adder2: Adder): number => {
+		return adder2.step;
+	}), U32)] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export type Holder<F> = {
+	label: string;
+	step: F;
+};
+export type Either<F> = {
+	readonly tag: "First";
+	0: F;
+} | {
+	readonly tag: "Second";
+	0: number;
+	1: F;
+};
+function appliedHeld<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(holder: Holder<F>, value: number, drop0?: (value: F) => void): [number, Holder<F>] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: number = holder.step(value, panicSite11, Location.std().library.fnCall);
+			live = false;
+			return [s, holder] satisfies [number, Holder<F>];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue4(holder, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue4(holder, drop0);
+				}
+			}
+		}
+	}
+}
+function appliedLent<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(holder: Holder<F>, value: number, drop0?: (value: F) => void): number {
+	return holder.step(holder.step(value, panicSite12, Location.std().library.fnCall), panicSite13, Location.std().library.fnCall);
+}
+function appliedEither<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(either: Either<F>, drop0?: (value: F) => void): number {
+	let matched: boolean = false;
+	let step!: F;
+	if (!matched && true && either.tag === "First" && (step = either[0], true)) {
+		matched = true;
+		return step(1, panicSite14, Location.std().library.fnCall);
+	}
+	let value!: number;
+	let step2!: F;
+	if (!matched && true && either.tag === "Second" && (value = either[0], true) && (step2 = either[1], true)) {
+		matched = true;
+		return step2(value, panicSite15, Location.std().library.fnCall);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function appliedBorrowedEach<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: F[], value: number, drop0?: (value: F) => void): number {
+	return Iter.fold(Vec.iter(steps), value, (sum: number, step: F): number => {
+		return step(sum, panicSite16, Location.std().library.fnCall);
+	});
+}
+function reordered<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: F[], drop0?: (value: F) => void): number {
+	Vec.reverse(steps);
+	const last: Option<F> = Vec.pop(steps);
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const applied: number = Iter.fold(Vec.iter(steps), 0, (sum: number, step: F): number => {
+				return step(sum, panicSite17, Location.std().library.fnCall);
+			});
+			const s2: number = applied;
+			live = false;
+			const held2: Option<F> = last;
+			let s!: {
+				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (step2: F): number => {
+						{
+							let unwound = false;
+							try {
+								return step2(0, panicSite18, Location.std().library.fnCall);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(step2);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(step2);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue1(held2, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(held2, drop0);
+						}
+					}
+				}
+			}
+			return U32.saturatingAdd(s2, Option.mapOr(held2, 0, s));
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue1(last, drop0);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue1(last, drop0);
+				}
+			}
+		}
+	}
+}
+function appliedSlice<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: F[] | SliceMut<F>, drop0?: (value: F) => void): number {
+	Vec.swap(steps, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite19);
+	return Option.mapOr(Vec.first(steps), 0, (step: F): number => {
+		return step(0, panicSite20, Location.std().library.fnCall);
+	});
+}
+function appliedOnce<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const once: F = step;
+			let v!: number;
+			{
+				let unwound = false;
+				try {
+					v = once(5, panicSite21, Location.std().library.fnOnceCallOnce);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+export function heldInFields(): undefined {
+	const holder: Holder<Adder> = {
+		label: "plus three",
+		step: {
+			step: 3,
+			calls: 0
+		} satisfies Adder
+	} satisfies Holder<Adder>;
+	const moved: Holder<Adder> = holder;
+	const held2: Adder = moved.step;
+	const callable = Closure.callable((argument0: number) => {
+		return call(held2, [argument0]);
+	}, held2);
+	moved.step = (callable as unknown) as Adder;
+	const given: [number, Holder<Adder>] = (((appliedHeld as unknown) as (handed0: unknown, handed1: unknown) => unknown)(moved, 1) as unknown) as [number, Holder<Adder>];
+	const given2: Holder<Adder> = given[1];
+	given2.step = ((Closure.heldBy(given2.step) as Adder) as unknown) as Adder;
+	let applied!: number;
+	let holder2!: Holder<Adder>;
+	const patternValue = [given[0], given2 as Holder<Adder>] as [number, Holder<Adder>];
+	true && (applied = patternValue[0], true) && (holder2 = patternValue[1], true);
+	let v!: Arguments;
+	const args: [string, number, number] = [
+		holder2.label,
+		holder2.step.step,
+		applied
+	] satisfies [string, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const lent: Holder<Adder> = holder2;
+	const held3: Adder = lent.step;
+	const callable2 = Closure.callable((argument0: number) => {
+		return call(held3, [argument0]);
+	}, held3);
+	lent.step = (callable2 as unknown) as Adder;
+	let given3!: number;
+	{
+		let unwound = false;
+		try {
+			given3 = (((appliedLent as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent, 10) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				lent.step = ((Closure.heldBy(lent.step) as Adder) as unknown) as Adder;
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				lent.step = ((Closure.heldBy(lent.step) as Adder) as unknown) as Adder;
+			}
+		}
+	}
+	const args3: [number] = [given3] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const lent2: Either<Adder> = ({
+		tag: "First",
+		0: {
+			step: 2,
+			calls: 0
+		} satisfies Adder
+	} satisfies Either<Adder>) as Either<Adder>;
+	if (lent2.tag === "First") {
+		const held4: Adder = lent2[0];
+		const callable3 = Closure.callable((argument0: number) => {
+			return call(held4, [argument0]);
+		}, held4);
+		lent2[0] = (callable3 as unknown) as Adder;
+	}
+	if (lent2.tag === "Second") {
+		const held5: Adder = lent2[1];
+		const callable4 = Closure.callable((argument0: number) => {
+			return call(held5, [argument0]);
+		}, held5);
+		lent2[1] = (callable4 as unknown) as Adder;
+	}
+	let given4!: number;
+	{
+		let unwound2 = false;
+		try {
+			given4 = (((appliedEither as unknown) as (handed0: unknown) => unknown)(lent2) as unknown) as number;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				let failure!: unknown;
+				try {
+					if (lent2.tag === "First") {
+						lent2[0] = ((Closure.heldBy(lent2[0]) as Adder) as unknown) as Adder;
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (lent2.tag === "Second") {
+						lent2[1] = ((Closure.heldBy(lent2[1]) as Adder) as unknown) as Adder;
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				let failure!: unknown;
+				try {
+					if (lent2.tag === "First") {
+						lent2[0] = ((Closure.heldBy(lent2[0]) as Adder) as unknown) as Adder;
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (lent2.tag === "Second") {
+						lent2[1] = ((Closure.heldBy(lent2[1]) as Adder) as unknown) as Adder;
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	const args5: [number] = [given4] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const lent3: Either<Adder> = ({
+		tag: "Second",
+		0: 40,
+		1: {
+			step: 2,
+			calls: 0
+		} satisfies Adder
+	} satisfies Either<Adder>) as Either<Adder>;
+	if (lent3.tag === "First") {
+		const held6: Adder = lent3[0];
+		const callable5 = Closure.callable((argument0: number) => {
+			return call(held6, [argument0]);
+		}, held6);
+		lent3[0] = (callable5 as unknown) as Adder;
+	}
+	if (lent3.tag === "Second") {
+		const held7: Adder = lent3[1];
+		const callable6 = Closure.callable((argument0: number) => {
+			return call(held7, [argument0]);
+		}, held7);
+		lent3[1] = (callable6 as unknown) as Adder;
+	}
+	let given5!: number;
+	{
+		let unwound3 = false;
+		try {
+			given5 = (((appliedEither as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				let failure2!: unknown;
+				try {
+					if (lent3.tag === "First") {
+						lent3[0] = ((Closure.heldBy(lent3[0]) as Adder) as unknown) as Adder;
+					}
+				} catch (error3) {
+					failure2 = continued(failure2, error3);
+				}
+				try {
+					if (lent3.tag === "Second") {
+						lent3[1] = ((Closure.heldBy(lent3[1]) as Adder) as unknown) as Adder;
+					}
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				let failure2!: unknown;
+				try {
+					if (lent3.tag === "First") {
+						lent3[0] = ((Closure.heldBy(lent3[0]) as Adder) as unknown) as Adder;
+					}
+				} catch (error3) {
+					failure2 = continued(failure2, error3);
+				}
+				try {
+					if (lent3.tag === "Second") {
+						lent3[1] = ((Closure.heldBy(lent3[1]) as Adder) as unknown) as Adder;
+					}
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			}
+		}
+	}
+	const args7: [number] = [given5] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let steps: Adder[] = Vec.made([
+		{
+			step: 1,
+			calls: 0
+		} satisfies Adder,
+		{
+			step: 10,
+			calls: 0
+		} satisfies Adder,
+		{
+			step: 100,
+			calls: 0
+		} satisfies Adder
+	] satisfies Adder[], {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::program_values::Adder",
+		identity: "a15f0fe35e53788a389e786b1606506f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const lent4: Adder[] = steps;
+	Closure.mapInPlace(lent4, (element: Adder) => {
+		const held8: Adder = element;
+		const callable7 = Closure.callable((argument0: number) => {
+			return call(held8, [argument0]);
+		}, held8);
+		return callable7;
+	});
+	let given6!: number;
+	{
+		let unwound4 = false;
+		try {
+			given6 = (((appliedBorrowedEach as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent4, 0) as unknown) as number;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.mapInPlace(lent4, (element2) => {
+					return Closure.heldBy(element2) as Adder;
+				});
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.mapInPlace(lent4, (element2) => {
+					return Closure.heldBy(element2) as Adder;
+				});
+			}
+		}
+	}
+	const args9: [number] = [given6] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const lent5: Adder[] = steps;
+	Closure.mapInPlace(lent5, (element3: Adder) => {
+		const held9: Adder = element3;
+		const callable8 = Closure.callable((argument0: number) => {
+			return call(held9, [argument0]);
+		}, held9);
+		return callable8;
+	});
+	let given7!: number;
+	{
+		let unwound5 = false;
+		try {
+			given7 = (((reordered as unknown) as (handed0: unknown) => unknown)(lent5) as unknown) as number;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				Closure.mapInPlace(lent5, (element4) => {
+					return Closure.heldBy(element4) as Adder;
+				});
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				Closure.mapInPlace(lent5, (element4) => {
+					return Closure.heldBy(element4) as Adder;
+				});
+			}
+		}
+	}
+	const args11: [number, number | bigint] = [given7, IntegerCrossing.wideHybrid(Vec.len(steps))] satisfies [number, number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(steps), (adder: Adder): number => {
+		return adder.step;
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const lent6: Adder[] = steps;
+	Closure.mapSliceInPlace(lent6, (element5: Adder) => {
+		const held10: Adder = element5;
+		const callable9 = Closure.callable((argument0: number) => {
+			return call(held10, [argument0]);
+		}, held10);
+		return callable9;
+	});
+	let given8!: number;
+	{
+		let unwound6 = false;
+		try {
+			given8 = (((appliedSlice as unknown) as (handed0: unknown) => unknown)(lent6) as unknown) as number;
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				Closure.mapSliceInPlace(lent6, (element6) => {
+					return Closure.heldBy(element6) as Adder;
+				});
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				Closure.mapSliceInPlace(lent6, (element6) => {
+					return Closure.heldBy(element6) as Adder;
+				});
+			}
+		}
+	}
+	const args15: [number] = [given8] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(steps), (adder2: Adder): number => {
+		return adder2.step;
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export type Chain<F> = {
+	step: F;
+	rest: Option<Chain<F>>;
+};
+export type Labels = {
+	label: string;
+	rest: Option<Labels>;
+};
+function appliedChain<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(chain: Chain<F>, value: number, drop0?: (value: F) => void): number {
+	const applied: number = chain.step(value, panicSite22, Location.std().library.fnCall);
+	let patternValue: Option<Chain<F>> = chain.rest;
+	let matched: boolean = false;
+	let rest!: Chain<F>;
+	if (!matched && true && patternValue !== null && (rest = patternValue, true)) {
+		matched = true;
+		return appliedChain<F>(rest, applied, drop0);
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return applied;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function chainGivenBack<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(chain: Chain<F>, drop0?: (value: F) => void): Chain<F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return chain;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue5(chain, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue5(chain, drop0);
+				}
+			}
+		}
+	}
+}
+function labelled<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(labels: Labels, step: F, drop0?: (value: F) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [number] = [step(0, panicSite23, Location.std().library.fnCall)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			let written: RustString = v;
+			let next: Option<Labels> = some(labels);
+			loop: while (true) {
+				let label!: Labels;
+				if (true && next !== null && (label = next, true)) {
+					const string_: Ref<RustString> = ref(() => {
+						return written;
+					}, (value: RustString) => {
+						written = value;
+					});
+					string_.v = RustString.push(string_.v, " ");
+					const string_2: Ref<RustString> = ref(() => {
+						return written;
+					}, (value2: RustString) => {
+						written = value2;
+					});
+					string_2.v = RustString.pushStr(string_2.v, label.label);
+					next = Option.asDeref(label.rest);
+				} else {
+					break loop;
+				}
+			}
+			return written;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(step);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(step);
+				}
+			}
+		}
+	}
+}
+export function heldInChains(): undefined {
+	const chain: Chain<Adder> = {
+		step: {
+			step: 1,
+			calls: 0
+		} satisfies Adder,
+		rest: some({
+			step: {
+				step: 10,
+				calls: 0
+			} satisfies Adder,
+			rest: some({
+				step: {
+					step: 100,
+					calls: 0
+				} satisfies Adder,
+				rest: null
+			} satisfies Chain<Adder>)
+		} satisfies Chain<Adder>)
+	} satisfies Chain<Adder>;
+	let v!: Arguments;
+	const lent: Chain<Adder> = chain;
+	{
+		const converted = (value: Chain<Adder>): undefined => {
+			const held3: Adder = value.step;
+			const callable2 = Closure.callable((argument0: number) => {
+				return call(held3, [argument0]);
+			}, held3);
+			value.step = (callable2 as unknown) as Adder;
+			value.rest = (Option.map(value.rest, (element2: Chain<Adder>) => {
+				const moved2: Chain<Adder> = element2;
+				converted(moved2);
+				return moved2;
+			}) as unknown) as Option<Chain<Adder>>;
+		};
+		converted(lent);
+	}
+	let given3!: number;
+	{
+		let unwound = false;
+		try {
+			given3 = (((appliedChain as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent, 0) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const converted2 = (value2: Chain<Adder>): undefined => {
+						value2.step = ((Closure.heldBy(value2.step) as Adder) as unknown) as Adder;
+						value2.rest = (Option.map(value2.rest, (element4) => {
+							const given2: Chain<Adder> = element4;
+							converted2(given2);
+							return given2 as Chain<Adder>;
+						}) as unknown) as Option<Chain<Adder>>;
+					};
+					converted2(lent);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const converted2 = (value2: Chain<Adder>): undefined => {
+						value2.step = ((Closure.heldBy(value2.step) as Adder) as unknown) as Adder;
+						value2.rest = (Option.map(value2.rest, (element4) => {
+							const given2: Chain<Adder> = element4;
+							converted2(given2);
+							return given2 as Chain<Adder>;
+						}) as unknown) as Option<Chain<Adder>>;
+					};
+					converted2(lent);
+				}
+			}
+		}
+	}
+	const args: [number] = [given3] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const moved3: Chain<Adder> = chain;
+	{
+		const converted3 = (value3: Chain<Adder>): undefined => {
+			const held5: Adder = value3.step;
+			const callable4 = Closure.callable((argument0: number) => {
+				return call(held5, [argument0]);
+			}, held5);
+			value3.step = (callable4 as unknown) as Adder;
+			value3.rest = (Option.map(value3.rest, (element6: Chain<Adder>) => {
+				const moved5: Chain<Adder> = element6;
+				converted3(moved5);
+				return moved5;
+			}) as unknown) as Option<Chain<Adder>>;
+		};
+		converted3(moved3);
+	}
+	const given4: Chain<Adder> = (((chainGivenBack as unknown) as (handed0: unknown) => unknown)(moved3) as unknown) as Chain<Adder>;
+	{
+		const converted4 = (value4: Chain<Adder>): undefined => {
+			value4.step = ((Closure.heldBy(value4.step) as Adder) as unknown) as Adder;
+			value4.rest = (Option.map(value4.rest, (element8) => {
+				const given6: Chain<Adder> = element8;
+				converted4(given6);
+				return given6 as Chain<Adder>;
+			}) as unknown) as Option<Chain<Adder>>;
+		};
+		converted4(given4);
+	}
+	const chain2: Chain<Adder> = given4 as Chain<Adder>;
+	let steps: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	let next: Option<Chain<Adder>> = some(chain2);
+	loop: while (true) {
+		let link!: Chain<Adder>;
+		if (true && next !== null && (link = next, true)) {
+			Vec.push(steps, link.step.step);
+			next = Option.asDeref(link.rest);
+		} else {
+			break loop;
+		}
+	}
+	let v2!: Arguments;
+	const lent2: Chain<Adder> = chain2;
+	{
+		const converted5 = (value5: Chain<Adder>): undefined => {
+			const held7: Adder = value5.step;
+			const callable6 = Closure.callable((argument0: number) => {
+				return call(held7, [argument0]);
+			}, held7);
+			value5.step = (callable6 as unknown) as Adder;
+			value5.rest = (Option.map(value5.rest, (element10: Chain<Adder>) => {
+				const moved7: Chain<Adder> = element10;
+				converted5(moved7);
+				return moved7;
+			}) as unknown) as Option<Chain<Adder>>;
+		};
+		converted5(lent2);
+	}
+	let given9!: number;
+	{
+		let unwound2 = false;
+		try {
+			given9 = (((appliedChain as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent2, 5) as unknown) as number;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					const converted6 = (value6: Chain<Adder>): undefined => {
+						value6.step = ((Closure.heldBy(value6.step) as Adder) as unknown) as Adder;
+						value6.rest = (Option.map(value6.rest, (element12) => {
+							const given8: Chain<Adder> = element12;
+							converted6(given8);
+							return given8 as Chain<Adder>;
+						}) as unknown) as Option<Chain<Adder>>;
+					};
+					converted6(lent2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					const converted6 = (value6: Chain<Adder>): undefined => {
+						value6.step = ((Closure.heldBy(value6.step) as Adder) as unknown) as Adder;
+						value6.rest = (Option.map(value6.rest, (element12) => {
+							const given8: Chain<Adder> = element12;
+							converted6(given8);
+							return given8 as Chain<Adder>;
+						}) as unknown) as Option<Chain<Adder>>;
+					};
+					converted6(lent2);
+				}
+			}
+		}
+	}
+	const args3: [number, number[]] = [given9, steps] satisfies [number, number[]];
+	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(U32.Debug).fmt), Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const labels: Labels = {
+		label: "first",
+		rest: some({
+			label: "second",
+			rest: null
+		} satisfies Labels)
+	} satisfies Labels;
+	let v3!: Arguments;
+	const held8: Adder = {
+		step: 7,
+		calls: 0
+	} satisfies Adder;
+	const callable7 = Closure.callable((argument0: number) => {
+		return call(held8, [argument0]);
+	}, held8);
+	const args5: [RustString] = [(((labelled as unknown) as (handed0: unknown, handed1: unknown) => unknown)(labels, callable7) as unknown) as RustString] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+function kept<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): Rc<F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Rc.new(step);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedShared<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(shared: Rc<F>, value: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return shared.value(value, panicSite24, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue7(shared, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue7(shared, drop0);
+			}
+		}
+	}
+}
+function appliedAtomically<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(shared: Rc<F>, value: number, drop0?: (value: F) => void): number {
+	return shared.value(value, panicSite25, Location.std().library.fnCall);
+}
+function appliedInCell<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cell2: RefCell<F>, value: number, drop0?: (value: F) => void): number {
+	let tmp!: BorrowRef<F> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: BorrowRef<F> = RefCell.borrow(cell2, panicSite26);
+			tmp = t;
+			return t.v(value, panicSite27, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			}
+		}
+	}
+}
+function appliedLocked<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lock: Mutex<F>, value: number, drop0?: (value: F) => void): number {
+	let temporary!: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>>;
+	let live = false;
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			temporary = Mutex.lock(lock);
+			live = true;
+			let patternValue: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>> = temporary;
+			let matched: boolean = false;
+			let step!: MutexGuard<F>;
+			if (!matched && true && patternValue.ok && (step = patternValue.value, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						return step.v(value, panicSite28, Location.std().library.fnCall);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							MutexGuard.drop(step);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							MutexGuard.drop(step);
+						}
+					}
+				}
+			}
+			if (!matched && true && !patternValue.ok && true) {
+				matched = true;
+				return 0;
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (temporary.ok) {
+						if (!moved) {
+							MutexGuard.drop(temporary.value);
+						}
+					} else {
+						dropGlue8(temporary, drop0);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (temporary.ok) {
+						if (!moved) {
+							MutexGuard.drop(temporary.value);
+						}
+					} else {
+						dropGlue8(temporary, drop0);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedQueue<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: VecDeque<F>, value: number, drop0?: (value: F) => void): [number, VecDeque<F>] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: number = Iter.fold(VecDeque.iter(steps), value, (total: number, step: F): number => {
+				return step(total, panicSite29, Location.std().library.fnCall);
+			});
+			live = false;
+			return [s, steps] satisfies [number, VecDeque<F>];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue10(steps, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue10(steps, drop0);
+				}
+			}
+		}
+	}
+}
+function appliedList<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: LinkedList<F>, value: number, drop0?: (value: F) => void): number {
+	return Iter.fold(LinkedList.iter(steps), value, (total: number, step: F): number => {
+		return step(total, panicSite30, Location.std().library.fnCall);
+	});
+}
+function appliedNamed<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: HashMap<string, F, RandomState>, name: string, value: number, drop0?: (value: F) => void): Option<number> {
+	return Option.map(HashMap.getBorrowed(steps, name, { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher), (step: F): number => {
+		return step(value, panicSite31, Location.std().library.fnCall);
+	});
+}
+function appliedInOrder<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: BTreeMap<number, F>, value: number, drop0?: (value: F) => void): [number, BTreeMap<number, F>] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: number = Iter.fold(BTreeMap.values(steps), value, (total: number, step: F): number => {
+				return step(total, panicSite32, Location.std().library.fnCall);
+			});
+			live = false;
+			return [s, steps] satisfies [number, BTreeMap<number, F>];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue11(steps, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue11(steps, drop0);
+				}
+			}
+		}
+	}
+}
+function appliedResult<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: Result<F, number>, value: number, drop0?: (value: F) => void): Result<number, number> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held2: Result<F, number> = step;
+			let s!: {
+				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (step2: F): number => {
+						{
+							let unwound = false;
+							try {
+								return step2(value, panicSite33, Location.std().library.fnCall);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(step2);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(step2);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue12(held2, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue12(held2, drop0);
+						}
+					}
+				}
+			}
+			return Result.map(held2, s);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue12(step, drop0);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue12(step, drop0);
+				}
+			}
+		}
+	}
+}
+function succeeded<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): Result<F, number> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return ok(step);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedWithClone<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, value: number, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): [number, F] {
+	const copy: F = dictionary2.clone(step, panicSite34);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: number = U32.saturatingAdd(copy(value, panicSite35, Location.std().library.fnCall), step(value, panicSite36, Location.std().library.fnCall));
+			live = false;
+			return [s, copy] satisfies [number, F];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(copy);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(copy);
+					}
+				}
+			}
+		}
+	}
+}
+function shown<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, dictionary2: {
+	"fmt"(value: F, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: F) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [F] = [step] satisfies [F];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function unique<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: F[], dictionary2: {
+	"hash"(value: F, right: Hasher): undefined;
+}, dictionary4: {
+	readonly eq: (left: F, right: F, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: F) => void): HashSet<F, RandomState> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.collectHashSet(Vec.intoIter<F>(steps, drop0), dictionary2, {
+				...dictionary4,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, layout0, HashMap.WIDE, drop0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(steps, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(steps, drop0);
+				}
+			}
+		}
+	}
+}
+function appliedOrdered<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: BTreeSet<F>, value: number, dictionary2: {
+	readonly cmp: (left: F, right: F) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: F, right: F, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: F, right: F, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: F) => void): number[] {
+	return Iter.collectVec(Iter.map(BTreeSet.iter(steps), (step: F): number => {
+		return step(value, panicSite37, Location.std().library.fnCall);
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function largest<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: BinaryHeap<F>, dictionary2: {
+	readonly cmp: (left: F, right: F) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: F, right: F, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: F, right: F, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: F) => void): Option<number> {
+	{
+		let unwound = false;
+		try {
+			return Option.map(BinaryHeap.peek(steps), (step: F): number => {
+				return step(0, panicSite38, Location.std().library.fnCall);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue13(steps, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue13(steps, drop0);
+			}
+		}
+	}
+}
+function downgraded<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(shared: Rc<F>, drop0?: (value: F) => void): Weak<F> {
+	return Rc.downgrade(shared);
+}
+function reversed<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): Reverse<F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Reverse.new(step);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedUnwrapped<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
+	return step(value, panicSite39, Location.std().library.fnCall);
+}
+export function heldInStdContainers(): undefined {
+	const adder: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Adder;
+	}["call"] = (step: number): Adder => {
+		return {
+			step,
+			calls: 0
+		} satisfies Adder;
+	};
+	const held2: Adder = adder(1);
+	const callable = Closure.callable((argument0: number) => {
+		return call(held2, [argument0]);
+	}, held2);
+	const held3: Rc<Adder> = (((kept as unknown) as (handed0: unknown) => unknown)(callable) as unknown) as Rc<Adder>;
+	Closure.mapShared(held3, (element) => {
+		return Closure.heldBy(element) as Adder;
+	});
+	const shared: Rc<Adder> = held3;
+	{
+		let unwound18 = false;
+		try {
+			let v!: Arguments;
+			const s: number = shared.value.step;
+			const held4: Rc<Adder> = Rc.Clone<Adder>().clone(shared);
+			Closure.mapShared(held4, (element2: Adder) => {
+				const held5: Adder = element2;
+				const callable2 = Closure.callable((argument0: number) => {
+					return call(held5, [argument0]);
+				}, held5);
+				return callable2;
+			});
+			let given!: number;
+			{
+				let unwound = false;
+				try {
+					given = (((appliedShared as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held4, 10) as unknown) as number;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.mapShared(held4, (element3) => {
+							return Closure.heldBy(element3) as Adder;
+						});
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.mapShared(held4, (element3) => {
+							return Closure.heldBy(element3) as Adder;
+						});
+					}
+				}
+			}
+			const args: [number, number] = [s, given] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const args3: [number, number | bigint] = [shared.value.step, IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number, number | bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			const atomic: Rc<Adder> = Rc.new(adder(2));
+			{
+				let unwound17 = false;
+				try {
+					let v3!: Arguments;
+					const held6: Rc<Adder> = atomic;
+					Closure.mapShared(held6, (element4: Adder) => {
+						const held7: Adder = element4;
+						const callable3 = Closure.callable((argument0: number) => {
+							return call(held7, [argument0]);
+						}, held7);
+						return callable3;
+					});
+					let given2!: number;
+					{
+						let unwound2 = false;
+						try {
+							given2 = (((appliedAtomically as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held6, 10) as unknown) as number;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								Closure.mapShared(held6, (element5) => {
+									return Closure.heldBy(element5) as Adder;
+								});
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								Closure.mapShared(held6, (element5) => {
+									return Closure.heldBy(element5) as Adder;
+								});
+							}
+						}
+					}
+					const args5: [number, number] = [given2, atomic.value.step] satisfies [number, number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const cell2: RefCell<Adder> = RefCell.new(adder(3));
+					let tmp!: BorrowRef<Adder> | undefined;
+					{
+						let unwound4 = false;
+						try {
+							let v4!: Arguments;
+							const held8: RefCell<Adder> = cell2;
+							Closure.mapHeld(held8, (element6: Adder) => {
+								const held9: Adder = element6;
+								const callable4 = Closure.callable((argument0: number) => {
+									return call(held9, [argument0]);
+								}, held9);
+								return callable4;
+							});
+							let given3!: number;
+							{
+								let unwound3 = false;
+								try {
+									given3 = (((appliedInCell as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held8, 10) as unknown) as number;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Closure.mapHeld(held8, (element7) => {
+											return Closure.heldBy(element7) as Adder;
+										});
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Closure.mapHeld(held8, (element7) => {
+											return Closure.heldBy(element7) as Adder;
+										});
+									}
+								}
+							}
+							const s2: number = given3;
+							const t: BorrowRef<Adder> = RefCell.borrow(cell2, panicSite40);
+							tmp = t;
+							const args7: [number, number] = [s2, t.v.step] satisfies [number, number];
+							const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (tmp !== void 0) {
+									BorrowRef.drop(tmp);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (tmp !== void 0) {
+									BorrowRef.drop(tmp);
+								}
+							}
+						}
+					}
+					const lock: Mutex<Adder> = Mutex.new(adder(4));
+					let v5!: Arguments;
+					const held10: Mutex<Adder> = lock;
+					Closure.mapHeld(held10, (element8: Adder) => {
+						const held11: Adder = element8;
+						const callable5 = Closure.callable((argument0: number) => {
+							return call(held11, [argument0]);
+						}, held11);
+						return callable5;
+					});
+					let given4!: number;
+					{
+						let unwound5 = false;
+						try {
+							given4 = (((appliedLocked as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held10, 10) as unknown) as number;
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								Closure.mapHeld(held10, (element9) => {
+									return Closure.heldBy(element9) as Adder;
+								});
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								Closure.mapHeld(held10, (element9) => {
+									return Closure.heldBy(element9) as Adder;
+								});
+							}
+						}
+					}
+					const args9: [number] = [given4] satisfies [number];
+					const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					const held12: VecDeque<Adder> = VecDeque.from([adder(1), adder(10)] satisfies Adder[], {
+						size: 8,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "testground::program_values::Adder",
+						identity: "a15f0fe35e53788a389e786b1606506f",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Closure.mapDeque(held12, (element10: Adder) => {
+						const held13: Adder = element10;
+						const callable6 = Closure.callable((argument0: number) => {
+							return call(held13, [argument0]);
+						}, held13);
+						return callable6;
+					});
+					let given5!: [number, VecDeque<Adder>];
+					{
+						let unwound6 = false;
+						try {
+							given5 = (((appliedQueue as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held12, 0) as unknown) as [number, VecDeque<Adder>];
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								Closure.mapDeque(held12, (element11) => {
+									return Closure.heldBy(element11) as Adder;
+								});
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								Closure.mapDeque(held12, (element11) => {
+									return Closure.heldBy(element11) as Adder;
+								});
+							}
+						}
+					}
+					const given6: [number, VecDeque<Adder>] = given5;
+					const held14: VecDeque<Adder> = given6[1];
+					Closure.mapDeque(held14, (element12) => {
+						return Closure.heldBy(element12) as Adder;
+					});
+					let total!: number;
+					let queue!: VecDeque<Adder>;
+					const patternValue = [given6[0], held14] as [number, VecDeque<Adder>];
+					true && (total = patternValue[0], true) && (queue = patternValue[1], true);
+					let v6!: Arguments;
+					const args11: [number[], number] = [Iter.collectVec(Iter.map(VecDeque.iter(queue), (step2: Adder): number => {
+						return step2.step;
+					}), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), total] satisfies [number[], number];
+					const args12: Argument[] = [Fmt.arg(args11[1], U32.Display.fmt), Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v6 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					const list: LinkedList<Adder> = Iter.collectLinkedList(Vec.intoIter<Adder>([adder(5), adder(6)] satisfies Adder[]));
+					let v7!: Arguments;
+					const held15: LinkedList<Adder> = list;
+					Closure.mapList(held15, (element13: Adder) => {
+						const held16: Adder = element13;
+						const callable7 = Closure.callable((argument0: number) => {
+							return call(held16, [argument0]);
+						}, held16);
+						return callable7;
+					});
+					let given7!: number;
+					{
+						let unwound7 = false;
+						try {
+							given7 = (((appliedList as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held15, 0) as unknown) as number;
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								Closure.mapList(held15, (element14) => {
+									return Closure.heldBy(element14) as Adder;
+								});
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								Closure.mapList(held15, (element14) => {
+									return Closure.heldBy(element14) as Adder;
+								});
+							}
+						}
+					}
+					const args13: [number, number | bigint] = [given7, IntegerCrossing.wideHybrid(LinkedList.len(list))] satisfies [number, number | bigint];
+					const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
+					v7 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const named: HashMap<string, Adder, RandomState> = HashMap.from([["one", adder(1)] satisfies [string, Adder], ["two", adder(2)] satisfies [string, Adder]] satisfies [string, Adder][], Str.Hash, {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "(&str, testground::program_values::Adder)",
+						identity: "28be932a7376b2724e980d2e6eb6af81",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE);
+					let v8!: Arguments;
+					const held17: HashMap<string, Adder, RandomState> = named;
+					Closure.mapHashValues(held17, (element15: Adder) => {
+						const held18: Adder = element15;
+						const callable8 = Closure.callable((argument0: number) => {
+							return call(held18, [argument0]);
+						}, held18);
+						return callable8;
+					});
+					let given8!: Option<number>;
+					{
+						let unwound8 = false;
+						try {
+							given8 = (((appliedNamed as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held17, "two", 5) as unknown) as Option<number>;
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								Closure.mapHashValues(held17, (element16) => {
+									return Closure.heldBy(element16) as Adder;
+								});
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								Closure.mapHashValues(held17, (element16) => {
+									return Closure.heldBy(element16) as Adder;
+								});
+							}
+						}
+					}
+					const s3: Option<number> = given8;
+					const held19: HashMap<string, Adder, RandomState> = named;
+					Closure.mapHashValues(held19, (element17: Adder) => {
+						const held20: Adder = element17;
+						const callable9 = Closure.callable((argument0: number) => {
+							return call(held20, [argument0]);
+						}, held20);
+						return callable9;
+					});
+					let given9!: Option<number>;
+					{
+						let unwound9 = false;
+						try {
+							given9 = (((appliedNamed as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held19, "three", 5) as unknown) as Option<number>;
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								Closure.mapHashValues(held19, (element18) => {
+									return Closure.heldBy(element18) as Adder;
+								});
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								Closure.mapHashValues(held19, (element18) => {
+									return Closure.heldBy(element18) as Adder;
+								});
+							}
+						}
+					}
+					const args15: [Option<number>, Option<number>, Option<number>] = [
+						s3,
+						given9,
+						Option.map(HashMap.getBorrowed(named, "one", { borrow: (value: string) => {
+							return value;
+						} }, Str.Hash, {
+							...Str.PartialEq,
+							isEq: true
+						}, RandomState.BuildHasher), (step3: Adder): number => {
+							return step3.step;
+						})
+					] satisfies [Option<number>, Option<number>, Option<number>];
+					const args16: Argument[] = [
+						Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt),
+						Fmt.arg(args15[1], Option.Debug(U32.Debug).fmt),
+						Fmt.arg(args15[2], Option.Debug(U32.Debug).fmt)
+					] satisfies Argument[];
+					v8 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args16, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v8);
+					const held21: BTreeMap<number, Adder> = BTreeMap.from([[2, adder(20)] satisfies [number, Adder], [1, adder(10)] satisfies [number, Adder]] satisfies [number, Adder][], U32.Ord, {
+						...U32.PartialEq,
+						isEq: true
+					}, {
+						size: 12,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "(u32, testground::program_values::Adder)",
+						identity: "465d9f8822caaaaeea7078c8ee3c21f7",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Closure.mapTreeValues(held21, (element19: Adder) => {
+						const held22: Adder = element19;
+						const callable10 = Closure.callable((argument0: number) => {
+							return call(held22, [argument0]);
+						}, held22);
+						return callable10;
+					});
+					let given10!: [number, BTreeMap<number, Adder>];
+					{
+						let unwound10 = false;
+						try {
+							given10 = (((appliedInOrder as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held21, 1) as unknown) as [number, BTreeMap<number, Adder>];
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								Closure.mapTreeValues(held21, (element20) => {
+									return Closure.heldBy(element20) as Adder;
+								});
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								Closure.mapTreeValues(held21, (element20) => {
+									return Closure.heldBy(element20) as Adder;
+								});
+							}
+						}
+					}
+					const given11: [number, BTreeMap<number, Adder>] = given10;
+					const held23: BTreeMap<number, Adder> = given11[1];
+					Closure.mapTreeValues(held23, (element21) => {
+						return Closure.heldBy(element21) as Adder;
+					});
+					let total2!: number;
+					let ordered!: BTreeMap<number, Adder>;
+					const patternValue2 = [given11[0], held23] as [number, BTreeMap<number, Adder>];
+					true && (total2 = patternValue2[0], true) && (ordered = patternValue2[1], true);
+					let v9!: Arguments;
+					const args17: [number[], number] = [Iter.collectVec(BTreeMap.keys(ordered), void 0, {
+						size: 8,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "&u32",
+						identity: "7b3859c11a2c083c4cb21fc0134eef35",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), total2] satisfies [number[], number];
+					const args18: Argument[] = [Fmt.arg(args17[1], U32.Display.fmt), Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v9 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					let v10!: Arguments;
+					const args19: [Result<number, number>, Result<number, number>] = [(((appliedResult as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Result.map(ok(adder(7)), (element22: Adder) => {
+						const held24: Adder = element22;
+						const callable11 = Closure.callable((argument0: number) => {
+							return call(held24, [argument0]);
+						}, held24);
+						return callable11;
+					}), 1) as unknown) as Result<number, number>, (((appliedResult as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Result.map(err(9), (element23: Adder) => {
+						const held25: Adder = element23;
+						const callable12 = Closure.callable((argument0: number) => {
+							return call(held25, [argument0]);
+						}, held25);
+						return callable12;
+					}), 1) as unknown) as Result<number, number>] satisfies [Result<number, number>, Result<number, number>];
+					const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(U32.Debug, U32.Debug).fmt), Fmt.arg(args19[1], Result.Debug(U32.Debug, U32.Debug).fmt)] satisfies Argument[];
+					v10 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args20, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					const held26: Adder = adder(8);
+					const callable13 = Closure.callable((argument0: number) => {
+						return call(held26, [argument0]);
+					}, held26);
+					let patternValue3: Result<Adder, number> = Result.map((((succeeded as unknown) as (handed0: unknown) => unknown)(callable13) as unknown) as Result<Adder, number>, (element24) => {
+						return Closure.heldBy(element24) as Adder;
+					});
+					let matched: boolean = false;
+					let step4!: Adder;
+					if (!matched && true && patternValue3.ok && (step4 = patternValue3.value, true)) {
+						matched = true;
+						let v11!: Arguments;
+						const args21: [number] = [step4.step] satisfies [number];
+						const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+						v11 = Fmt.compose(["", "\n"], args22, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v11);
+					}
+					let code!: number;
+					if (!matched && true && !patternValue3.ok && (code = patternValue3.error, true)) {
+						matched = true;
+						let v12!: Arguments;
+						const args23: [number] = [code] satisfies [number];
+						const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt)] satisfies Argument[];
+						v12 = Fmt.compose(["", "\n"], args24, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v12);
+					}
+					if (!matched) {
+						panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					const held27: Adder = adder(3);
+					const callable14 = Closure.callable((argument0: number) => {
+						return call(held27, [argument0]);
+					}, held27);
+					const given12: [number, Adder] = (((appliedWithClone as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable14, 1, Closure.heldRecord(impl0, (value: unknown) => {
+						const held28: Adder = value as Adder;
+						const callable15 = Closure.callable((argument0: number) => {
+							return call(held28, [argument0]);
+						}, held28);
+						return callable15;
+					}, ["clone"])) as unknown) as [number, Adder];
+					let sum!: number;
+					let copy!: Adder;
+					const patternValue4 = [given12[0], Closure.heldBy(given12[1]) as Adder] as [number, Adder];
+					true && (sum = patternValue4[0], true) && (copy = patternValue4[1], true);
+					let v13!: Arguments;
+					const args25: [number, number] = [copy.step, sum] satisfies [number, number];
+					const args26: Argument[] = [Fmt.arg(args25[1], U32.Display.fmt), Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
+					v13 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args26, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v13);
+					let v14!: Arguments;
+					const held29: Adder = adder(4);
+					const callable16 = Closure.callable((argument0: number) => {
+						return call(held29, [argument0]);
+					}, held29);
+					const args27: [RustString] = [(((shown as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable16, Closure.heldRecord(impl1, (value2: unknown) => {
+						const held30: Adder = value2 as Adder;
+						const callable17 = Closure.callable((argument0: number) => {
+							return call(held30, [argument0]);
+						}, held30);
+						return callable17;
+					}, [])) as unknown) as RustString] satisfies [RustString];
+					const args28: Argument[] = [Fmt.arg(args27[0], RustString.Display.fmt)] satisfies Argument[];
+					v14 = Fmt.compose(["", "\n"], args28, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v14);
+					const held34: HashSet<Adder, RandomState> = (((unique as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown) => unknown)(Closure.callablesOf(Vec.made([
+						adder(1),
+						adder(2),
+						adder(1)
+					] satisfies Adder[], {
+						size: 8,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "testground::program_values::Adder",
+						identity: "a15f0fe35e53788a389e786b1606506f",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), (element25: Adder) => {
+						const held31: Adder = element25;
+						const callable18 = Closure.callable((argument0: number) => {
+							return call(held31, [argument0]);
+						}, held31);
+						return callable18;
+					}), Closure.heldRecord(impl5, (value3: unknown) => {
+						const held32: Adder = value3 as Adder;
+						const callable19 = Closure.callable((argument0: number) => {
+							return call(held32, [argument0]);
+						}, held32);
+						return callable19;
+					}, []), Closure.heldRecord({
+						...impl3,
+						isEq: true
+					}, (value4: unknown) => {
+						const held33: Adder = value4 as Adder;
+						const callable20 = Closure.callable((argument0: number) => {
+							return call(held33, [argument0]);
+						}, held33);
+						return callable20;
+					}, []), {
+						size: 8,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "testground::program_values::Adder",
+						identity: "a15f0fe35e53788a389e786b1606506f",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) as unknown) as HashSet<Adder, RandomState>;
+					Closure.mapHashSet(held34, (element26) => {
+						return Closure.heldBy(element26) as Adder;
+					}, (value5: unknown) => {
+						const held35: Adder = value5 as Adder;
+						const callable21 = Closure.callable((argument0: number) => {
+							return call(held35, [argument0]);
+						}, held35);
+						return callable21;
+					});
+					const set: HashSet<Adder, RandomState> = held34;
+					let steps: number[] = Iter.collectVec(Iter.map(HashSet.iter(set), (step5: Adder): number => {
+						return step5.step;
+					}), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Vec.sortUnstable(steps, U32.PartialOrd, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v15!: Arguments;
+					const args29: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashSet.len(set)), steps] satisfies [number | bigint, number[]];
+					const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt), Fmt.arg(args29[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v15 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args30, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v15);
+					const tree: BTreeSet<Adder> = BTreeSet.from([
+						adder(30),
+						adder(10),
+						adder(20)
+					] satisfies Adder[], impl7, impl6, {
+						...impl3,
+						isEq: true
+					}, {
+						size: 8,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "testground::program_values::Adder",
+						identity: "a15f0fe35e53788a389e786b1606506f",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v16!: Arguments;
+					const held36: BTreeSet<Adder> = tree;
+					Closure.mapTreeSet(held36, (element27: Adder) => {
+						const held37: Adder = element27;
+						const callable22 = Closure.callable((argument0: number) => {
+							return call(held37, [argument0]);
+						}, held37);
+						return callable22;
+					}, (value6: unknown) => {
+						const held38: Adder = value6 as Adder;
+						const callable23 = Closure.callable((argument0: number) => {
+							return call(held38, [argument0]);
+						}, held38);
+						return callable23;
+					});
+					let given13!: number[];
+					{
+						let unwound11 = false;
+						try {
+							given13 = (((appliedOrdered as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown, handed4: unknown) => unknown)(held36, 1, Closure.heldRecord(impl7, (value8: unknown) => {
+								const held40: Adder = value8 as Adder;
+								const callable25 = Closure.callable((argument0: number) => {
+									return call(held40, [argument0]);
+								}, held40);
+								return callable25;
+							}, []), Closure.heldRecord(impl6, (value9: unknown) => {
+								const held41: Adder = value9 as Adder;
+								const callable26 = Closure.callable((argument0: number) => {
+									return call(held41, [argument0]);
+								}, held41);
+								return callable26;
+							}, []), Closure.heldRecord({
+								...impl3,
+								isEq: true
+							}, (value10: unknown) => {
+								const held42: Adder = value10 as Adder;
+								const callable27 = Closure.callable((argument0: number) => {
+									return call(held42, [argument0]);
+								}, held42);
+								return callable27;
+							}, [])) as unknown) as number[];
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
+								Closure.mapTreeSet(held36, (element28) => {
+									return Closure.heldBy(element28) as Adder;
+								}, (value7: unknown) => {
+									const held39: Adder = value7 as Adder;
+									const callable24 = Closure.callable((argument0: number) => {
+										return call(held39, [argument0]);
+									}, held39);
+									return callable24;
+								});
+							});
+							throw thrown11;
+						} finally {
+							if (!unwound11) {
+								Closure.mapTreeSet(held36, (element28) => {
+									return Closure.heldBy(element28) as Adder;
+								}, (value7: unknown) => {
+									const held39: Adder = value7 as Adder;
+									const callable24 = Closure.callable((argument0: number) => {
+										return call(held39, [argument0]);
+									}, held39);
+									return callable24;
+								});
+							}
+						}
+					}
+					const args31: [number[], number | bigint] = [given13, IntegerCrossing.wideHybrid(BTreeSet.len(tree))] satisfies [number[], number | bigint];
+					const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args31[1], Usize.Display.fmt)] satisfies Argument[];
+					v16 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args32, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v16);
+					let v17!: Arguments;
+					const held43: BinaryHeap<Adder> = BinaryHeap.from([
+						adder(3),
+						adder(9),
+						adder(5)
+					] satisfies Adder[], impl6, {
+						size: 8,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "testground::program_values::Adder",
+						identity: "a15f0fe35e53788a389e786b1606506f",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Closure.mapHeap(held43, (element29: Adder) => {
+						const held44: Adder = element29;
+						const callable28 = Closure.callable((argument0: number) => {
+							return call(held44, [argument0]);
+						}, held44);
+						return callable28;
+					}, (value11: unknown) => {
+						const held45: Adder = value11 as Adder;
+						const callable29 = Closure.callable((argument0: number) => {
+							return call(held45, [argument0]);
+						}, held45);
+						return callable29;
+					});
+					let given14!: Option<number>;
+					{
+						let unwound12 = false;
+						try {
+							given14 = (((largest as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown) => unknown)(held43, Closure.heldRecord(impl7, (value13: unknown) => {
+								const held47: Adder = value13 as Adder;
+								const callable31 = Closure.callable((argument0: number) => {
+									return call(held47, [argument0]);
+								}, held47);
+								return callable31;
+							}, []), Closure.heldRecord(impl6, (value14: unknown) => {
+								const held48: Adder = value14 as Adder;
+								const callable32 = Closure.callable((argument0: number) => {
+									return call(held48, [argument0]);
+								}, held48);
+								return callable32;
+							}, []), Closure.heldRecord({
+								...impl3,
+								isEq: true
+							}, (value15: unknown) => {
+								const held49: Adder = value15 as Adder;
+								const callable33 = Closure.callable((argument0: number) => {
+									return call(held49, [argument0]);
+								}, held49);
+								return callable33;
+							}, [])) as unknown) as Option<number>;
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
+								Closure.mapHeap(held43, (element30) => {
+									return Closure.heldBy(element30) as Adder;
+								}, (value12: unknown) => {
+									const held46: Adder = value12 as Adder;
+									const callable30 = Closure.callable((argument0: number) => {
+										return call(held46, [argument0]);
+									}, held46);
+									return callable30;
+								});
+							});
+							throw thrown12;
+						} finally {
+							if (!unwound12) {
+								Closure.mapHeap(held43, (element30) => {
+									return Closure.heldBy(element30) as Adder;
+								}, (value12: unknown) => {
+									const held46: Adder = value12 as Adder;
+									const callable30 = Closure.callable((argument0: number) => {
+										return call(held46, [argument0]);
+									}, held46);
+									return callable30;
+								});
+							}
+						}
+					}
+					const args33: [Option<number>] = [given14] satisfies [Option<number>];
+					const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v17 = Fmt.compose(["", "\n"], args34, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v17);
+					const held50: Rc<Adder> = shared;
+					Closure.mapShared(held50, (element31: Adder) => {
+						const held51: Adder = element31;
+						const callable34 = Closure.callable((argument0: number) => {
+							return call(held51, [argument0]);
+						}, held51);
+						return callable34;
+					});
+					let given15!: Weak<Adder>;
+					{
+						let unwound13 = false;
+						try {
+							given15 = (((downgraded as unknown) as (handed0: unknown) => unknown)(held50) as unknown) as Weak<Adder>;
+						} catch (thrown13) {
+							unwound13 = true;
+							unwinding(thrown13, () => {
+								Closure.mapShared(held50, (element32) => {
+									return Closure.heldBy(element32) as Adder;
+								});
+							});
+							throw thrown13;
+						} finally {
+							if (!unwound13) {
+								Closure.mapShared(held50, (element32) => {
+									return Closure.heldBy(element32) as Adder;
+								});
+							}
+						}
+					}
+					const held52: Weak<Adder> = given15;
+					Closure.mapWeak(held52, (element33) => {
+						return Closure.heldBy(element33) as Adder;
+					});
+					const weak: Weak<Adder> = held52;
+					{
+						let unwound16 = false;
+						try {
+							let v18!: Arguments;
+							const held53: Option<Rc<Adder>> = Weak.upgrade(weak);
+							let s4!: {
+								"call"(arg0: Rc<Adder>, caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							let live = true;
+							{
+								let unwound15 = false;
+								try {
+									s4 = (step6: Rc<Adder>): number => {
+										{
+											let unwound14 = false;
+											try {
+												return step6.value.step;
+											} catch (thrown14) {
+												unwound14 = true;
+												unwinding(thrown14, () => {
+													dropGlue14(step6);
+												});
+												throw thrown14;
+											} finally {
+												if (!unwound14) {
+													dropGlue14(step6);
+												}
+											}
+										}
+									};
+									live = false;
+								} catch (thrown15) {
+									unwound15 = true;
+									unwinding(thrown15, () => {
+										if (live) {
+											dropGlue15(held53);
+										}
+									});
+									throw thrown15;
+								} finally {
+									if (!unwound15) {
+										if (live) {
+											dropGlue15(held53);
+										}
+									}
+								}
+							}
+							const args35: [Option<number>] = [Option.map(held53, s4)] satisfies [Option<number>];
+							const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v18 = Fmt.compose(["", "\n"], args36, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v18);
+							const held54: Adder = adder(11);
+							const callable35 = Closure.callable((argument0: number) => {
+								return call(held54, [argument0]);
+							}, held54);
+							const held55: Reverse<Adder> = (((reversed as unknown) as (handed0: unknown) => unknown)(callable35) as unknown) as Reverse<Adder>;
+							Closure.mapFirst(held55, (element34) => {
+								return Closure.heldBy(element34) as Adder;
+							});
+							let back!: Adder;
+							const patternValue5 = held55;
+							true && true && (back = patternValue5[0], true);
+							let v19!: Arguments;
+							const args37: [number] = [back.step] satisfies [number];
+							const args38: Argument[] = [Fmt.arg(args37[0], U32.Display.fmt)] satisfies Argument[];
+							v19 = Fmt.compose(["", "\n"], args38, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v19);
+							let v20!: Arguments;
+							const held56: Adder = adder(12);
+							const callable36 = Closure.callable((argument0: number) => {
+								return call(held56, [argument0]);
+							}, held56);
+							const args39: [number] = [(((appliedUnwrapped as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable36, 1) as unknown) as number] satisfies [number];
+							const args40: Argument[] = [Fmt.arg(args39[0], U32.Display.fmt)] satisfies Argument[];
+							v20 = Fmt.compose(["", "\n"], args40, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v20);
+							return;
+						} catch (thrown16) {
+							unwound16 = true;
+							unwinding(thrown16, () => {
+								Weak.drop(weak);
+							});
+							throw thrown16;
+						} finally {
+							if (!unwound16) {
+								Weak.drop(weak);
+							}
+						}
+					}
+				} catch (thrown17) {
+					unwound17 = true;
+					unwinding(thrown17, () => {
+						dropGlue14(atomic);
+					});
+					throw thrown17;
+				} finally {
+					if (!unwound17) {
+						dropGlue14(atomic);
+					}
+				}
+			}
+		} catch (thrown18) {
+			unwound18 = true;
+			unwinding(thrown18, () => {
+				dropGlue14(shared);
+			});
+			throw thrown18;
+		} finally {
+			if (!unwound18) {
+				dropGlue14(shared);
+			}
+		}
+	}
+}
+function entered<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: HashMap<number, F, RandomState>, drop0?: (value: F) => void): Entry<number, F> {
+	return HashMap.entry(steps, 1, { value: drop0 });
+}
+function appliedEntry<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(entry: Entry<number, F>, drop0?: (value: F) => void): number {
+	let matched: boolean = false;
+	let occupied!: Entry<number, F>;
+	if (!matched && true && HashMap.isOccupied(entry) && (occupied = entry, true)) {
+		matched = true;
+		return HashMap.occupiedGet(occupied)(1, panicSite41, Location.std().library.fnCall);
+	}
+	if (!matched && true && !HashMap.isOccupied(entry) && true) {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function heldInEntries(): undefined {
+	let steps: HashMap<number, Adder, RandomState> = HashMap.from([[1, {
+		step: 3,
+		calls: 0
+	} satisfies Adder] satisfies [number, Adder]] satisfies [number, Adder][], U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 12,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "(u32, testground::program_values::Adder)",
+		identity: "465d9f8822caaaaeea7078c8ee3c21f7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v!: Arguments;
+	const held2: Entry<number, Adder> = HashMap.entry(steps, 1);
+	Closure.mapHashEntry(held2, (element: Adder) => {
+		const held3: Adder = element;
+		const callable = Closure.callable((argument0: number) => {
+			return call(held3, [argument0]);
+		}, held3);
+		return callable;
+	});
+	let given!: number;
+	{
+		let unwound = false;
+		try {
+			given = (((appliedEntry as unknown) as (handed0: unknown) => unknown)(held2) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Closure.mapHashEntry(held2, (element2) => {
+					return Closure.heldBy(element2) as Adder;
+				});
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Closure.mapHashEntry(held2, (element2) => {
+					return Closure.heldBy(element2) as Adder;
+				});
+			}
+		}
+	}
+	const args: [number] = [given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const held4: HashMap<number, Adder, RandomState> = steps;
+	Closure.mapHashValues(held4, (element3: Adder) => {
+		const held5: Adder = element3;
+		const callable2 = Closure.callable((argument0: number) => {
+			return call(held5, [argument0]);
+		}, held5);
+		return callable2;
+	});
+	let given2!: Entry<number, Adder>;
+	{
+		let unwound2 = false;
+		try {
+			given2 = (((entered as unknown) as (handed0: unknown) => unknown)(held4) as unknown) as Entry<number, Adder>;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.mapHashValues(held4, (element4) => {
+					return Closure.heldBy(element4) as Adder;
+				});
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.mapHashValues(held4, (element4) => {
+					return Closure.heldBy(element4) as Adder;
+				});
+			}
+		}
+	}
+	const held6: Entry<number, Adder> = given2;
+	Closure.mapHashEntry(held6, (element5) => {
+		return Closure.heldBy(element5) as Adder;
+	});
+	let patternValue: Entry<number, Adder> = held6;
+	let matched: boolean = false;
+	let occupied!: Entry<number, Adder>;
+	if (!matched && true && HashMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [number] = [HashMap.occupiedGet(occupied).step] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	if (!matched && true && !HashMap.isOccupied(patternValue) && true) {
+		matched = true;
+		print(Fmt.compose(["vacant\n"], [], []));
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let v3!: Arguments;
+	const held7: Entry<number, Adder> = HashMap.entry(steps, 2);
+	Closure.mapHashEntry(held7, (element6: Adder) => {
+		const held8: Adder = element6;
+		const callable3 = Closure.callable((argument0: number) => {
+			return call(held8, [argument0]);
+		}, held8);
+		return callable3;
+	});
+	let given3!: number;
+	{
+		let unwound3 = false;
+		try {
+			given3 = (((appliedEntry as unknown) as (handed0: unknown) => unknown)(held7) as unknown) as number;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Closure.mapHashEntry(held7, (element7) => {
+					return Closure.heldBy(element7) as Adder;
+				});
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Closure.mapHashEntry(held7, (element7) => {
+					return Closure.heldBy(element7) as Adder;
+				});
+			}
+		}
+	}
+	const args5: [number] = [given3] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+function borrowed<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cell2: RefCell<F>, drop0?: (value: F) => void): BorrowRef<F> {
+	return RefCell.borrow(cell2, panicSite42);
+}
+function appliedBorrow<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: BorrowRef<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return step.v(1, panicSite43, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				BorrowRef.drop(step);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				BorrowRef.drop(step);
+			}
+		}
+	}
+}
+function appliedLock<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(guard: MutexGuard<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return guard.v(2, panicSite44, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				MutexGuard.drop(guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				MutexGuard.drop(guard);
+			}
+		}
+	}
+}
+export function heldInGuards(): undefined {
+	const cell2: RefCell<Adder> = RefCell.new({
+		step: 4,
+		calls: 0
+	} satisfies Adder);
+	let v!: Arguments;
+	const held2: BorrowRef<Adder> = RefCell.borrow(cell2, panicSite45);
+	Closure.mapBorrowed(held2, (element: Adder) => {
+		const held3: Adder = element;
+		const callable = Closure.callable((argument0: number) => {
+			return call(held3, [argument0]);
+		}, held3);
+		return callable;
+	});
+	let given!: number;
+	{
+		let unwound = false;
+		try {
+			given = (((appliedBorrow as unknown) as (handed0: unknown) => unknown)(held2) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Closure.mapBorrowed(held2, (element2) => {
+					return Closure.heldBy(element2) as Adder;
+				});
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Closure.mapBorrowed(held2, (element2) => {
+					return Closure.heldBy(element2) as Adder;
+				});
+			}
+		}
+	}
+	const args: [number] = [given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const held4: RefCell<Adder> = cell2;
+	Closure.mapHeld(held4, (element3: Adder) => {
+		const held5: Adder = element3;
+		const callable2 = Closure.callable((argument0: number) => {
+			return call(held5, [argument0]);
+		}, held5);
+		return callable2;
+	});
+	let given2!: BorrowRef<Adder>;
+	{
+		let unwound2 = false;
+		try {
+			given2 = (((borrowed as unknown) as (handed0: unknown) => unknown)(held4) as unknown) as BorrowRef<Adder>;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.mapHeld(held4, (element4) => {
+					return Closure.heldBy(element4) as Adder;
+				});
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.mapHeld(held4, (element4) => {
+					return Closure.heldBy(element4) as Adder;
+				});
+			}
+		}
+	}
+	const held6: BorrowRef<Adder> = given2;
+	Closure.mapBorrowed(held6, (element5) => {
+		return Closure.heldBy(element5) as Adder;
+	});
+	const step: BorrowRef<Adder> = held6;
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number] = [step.v.step] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			BorrowRef.drop(step);
+			let tmp!: BorrowRef<Adder> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					let v3!: Arguments;
+					const t: BorrowRef<Adder> = RefCell.borrow(cell2, panicSite46);
+					tmp = t;
+					const args5: [number] = [t.v.step] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							BorrowRef.drop(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							BorrowRef.drop(tmp);
+						}
+					}
+				}
+			}
+			const lock: Mutex<Adder> = Mutex.new({
+				step: 5,
+				calls: 0
+			} satisfies Adder);
+			let guard!: MutexGuard<Adder>;
+			let live2 = false;
+			let patternValue: Result<MutexGuard<Adder>, PoisonError<MutexGuard<Adder>>> = Mutex.lock(lock);
+			if (true && patternValue.ok && (guard = patternValue.value, live2 = true, true)) {
+				{
+					let unwound5 = false;
+					try {
+						let v4!: Arguments;
+						live2 = false;
+						const held7: MutexGuard<Adder> = guard;
+						Closure.mapGuarded(held7, (element6: Adder) => {
+							const held8: Adder = element6;
+							const callable3 = Closure.callable((argument0: number) => {
+								return call(held8, [argument0]);
+							}, held8);
+							return callable3;
+						});
+						let given3!: number;
+						{
+							let unwound4 = false;
+							try {
+								given3 = (((appliedLock as unknown) as (handed0: unknown) => unknown)(held7) as unknown) as number;
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									Closure.mapGuarded(held7, (element7) => {
+										return Closure.heldBy(element7) as Adder;
+									});
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									Closure.mapGuarded(held7, (element7) => {
+										return Closure.heldBy(element7) as Adder;
+									});
+								}
+							}
+						}
+						const args7: [number] = [given3] satisfies [number];
+						const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+						v4 = Fmt.compose(["", "\n"], args8, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v4);
+						return;
+					} catch (thrown5) {
+						unwound5 = true;
+						unwinding(thrown5, () => {
+							if (live2) {
+								MutexGuard.drop(guard);
+							}
+						});
+						throw thrown5;
+					} finally {
+						if (!unwound5) {
+							if (live2) {
+								MutexGuard.drop(guard);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					BorrowRef.drop(step);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					BorrowRef.drop(step);
+				}
+			}
+		}
+	}
+}
+export type Loud = {
+	name: string;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function callOnce2(self: Loud, arguments_: [number]): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [self.name] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["called once ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return arguments_[0];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue16(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue16(self);
+			}
+		}
+	}
+}
+export function callMut2(self: Loud, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], 1);
+}
+export function call2(self: Loud, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], 2);
+}
+export function droppedByGenericCode(): undefined {
+	let v!: Arguments;
+	const held2: Loud = { name: "once" } satisfies Loud;
+	const callable = Closure.callable((argument0: number) => {
+		return callOnce2(Closure.taken(callable, held2), [argument0]);
+	}, held2, () => {
+		return dropGlue16(held2);
+	});
+	const args: [number] = [(((appliedOnce as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldGlue(dropGlue16)) as unknown) as number] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const held3: Loud = { name: "twice" } satisfies Loud;
+	const callable2 = Closure.callable((argument0: number) => {
+		return call2(held3, [argument0]);
+	}, held3, () => {
+		return dropGlue16(held3);
+	});
+	const args3: [number] = [(((appliedTwice as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable2, 1, Closure.heldGlue(dropGlue16)) as unknown) as number] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}
+export function main(): undefined {
+	calledDirectly();
+	handedToGenericCode();
+	handedInside();
+	givenBack();
+	heldInFields();
+	heldInChains();
+	heldInStdContainers();
+	heldInEntries();
+	heldInGuards();
+	droppedByGenericCode();
+	return;
+}
+export const impl0 = { clone: (arg0: Adder, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Adder, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { eq: (arg0: Adder, arg1: Adder, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { hash: <__H>(arg0: Adder, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl6 = { partialCmp: (arg0: Adder, arg1: Adder, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl7 = { cmp: (arg0: Adder, arg1: Adder) => {
+	return cmp(arg0, arg1);
+} };

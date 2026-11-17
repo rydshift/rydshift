@@ -1,0 +1,115 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, IntegerCrossing, Fmt, print, Vec, unwinding, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/indexed_track_caller.rs", 7, 6);
+const panicSite1 = Location.at("fixtures/src/indexed_track_caller.rs", 7, 15);
+const panicSite2 = Location.at("fixtures/src/indexed_track_caller.rs", 7, 5);
+const panicSite3 = Location.at("fixtures/src/indexed_track_caller.rs", 8, 20);
+const panicSite4 = Location.at("fixtures/src/indexed_track_caller.rs", 8, 29);
+const panicSite5 = Location.at("fixtures/src/indexed_track_caller.rs", 13, 18);
+const panicSite6 = Location.at("fixtures/src/indexed_track_caller.rs", 13, 27);
+const panicSite7 = Location.at("fixtures/src/indexed_track_caller.rs", 14, 19);
+const panicSite8 = Location.at("fixtures/src/indexed_track_caller.rs", 14, 28);
+export function main(): undefined {
+	const cells: RefCell<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCell<number>[];
+	let tmp!: BorrowRefMut<number> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: BorrowRefMut<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite0), panicSite1);
+			tmp = t;
+			t.v = I32.add(t.v, 3, panicSite2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: BorrowRef<number> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const t2: BorrowRef<number> = RefCell.borrow(Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite3), panicSite4);
+			tmp2 = t2;
+			const args: [BorrowRef<number>] = [t2] satisfies [BorrowRef<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], BorrowRef.Display(I32.Display).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					BorrowRef.drop(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					BorrowRef.drop(tmp2);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseIndexedBorrowMut(): undefined {
+	const cells: RefCell<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCell<number>[];
+	const _first: BorrowRefMut<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite5), panicSite6);
+	{
+		let unwound2 = false;
+		try {
+			const _second: BorrowRefMut<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite7), panicSite8);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						BorrowRefMut.drop(_second);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						BorrowRefMut.drop(_second);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				BorrowRefMut.drop(_first);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				BorrowRefMut.drop(_first);
+			}
+		}
+	}
+}

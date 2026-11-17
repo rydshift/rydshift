@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Str, Fmt, print, Vec, Range, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Range, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/indexed_assignment.rs", 4, 5);
 const panicSite1 = Location.at("fixtures/src/indexed_assignment.rs", 9, 11);
@@ -27,8 +27,8 @@ const panicSite19 = Location.at("fixtures/src/indexed_assignment.rs", 54, 30);
 const panicSite20 = Location.at("fixtures/src/indexed_assignment.rs", 60, 9);
 const panicSite21 = Location.at("fixtures/src/indexed_assignment.rs", 60, 23);
 const panicSite22 = Location.at("fixtures/src/indexed_assignment.rs", 66, 11);
-function storeInSlice(values: number[] | SliceMut<number>, index: number, value: number): undefined {
-	Vec.indexMut(values, index, panicSite0).v = value;
+function storeInSlice(values: number[] | SliceMut<number>, index: number | bigint, value: number): undefined {
+	Vec.indexMut(values, IntegerCrossing.narrowHybrid(index), panicSite0).v = value;
 	return;
 }
 export function main(): undefined {
@@ -50,7 +50,7 @@ export function main(): undefined {
 	const place: Ref<number> = Vec.indexMut(values, 1, panicSite3);
 	place.v = I32.add(place.v, 5, panicSite4);
 	let v!: Arguments;
-	const args: [number, number[]] = [Vec.len(values), values] satisfies [number, number[]];
+	const args: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len(values)), values] satisfies [number | bigint, number[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"vec = ",
@@ -82,8 +82,8 @@ export function main(): undefined {
 	let fixed: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	Vec.indexMut(fixed, 3, panicSite5).v = 7;
-	const index = Vec.indexMut(fixed, 0, panicSite6);
+	Vec.indexMut(fixed, IntegerCrossing.narrowHybrid(3), panicSite5).v = 7;
+	const index = Vec.indexMut(fixed, IntegerCrossing.narrowHybrid(0), panicSite6);
 	index.v = I32.sub(index.v, 2, panicSite6);
 	let v2!: Arguments;
 	const args3: [number[]] = [fixed] satisfies [number[]];
@@ -100,7 +100,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	storeInSlice(Vec.indexMutRange(fixed, Range.new(1, 3), panicSite7), 1, 9);
+	storeInSlice(Vec.indexMutRange(fixed, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite7), 1, 9);
 	storeInSlice(values, 0, 11);
 	let v3!: Arguments;
 	const args5: [number[], number[]] = [fixed, values] satisfies [number[], number[]];
@@ -131,7 +131,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, 2, U8.Clone), {
+	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(2), U8.Clone), {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -139,7 +139,7 @@ export function main(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), 2, Vec.Clone(U8.Clone)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.std().collections.vecCloneElement)), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -151,7 +151,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<u8>",
-		identity: "1170589a7b94fe4d059064e89904929e",
+		identity: "d11e34ceea00e717843db3986cc0db7f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.indexMut(Vec.index(grid, 1, panicSite8), 0, panicSite9).v = 4;
@@ -172,7 +172,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let names: string[] = Vec.made(["ann", "bob"] satisfies string[], {
+	let names: RustString[] = Vec.made([RustString.from("ann"), RustString.from("bob")] satisfies RustString[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -184,15 +184,16 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.indexMut(names, 1, panicSite13).v = "cy";
-	const string_: Ref<string> = Vec.indexMut(names, 0, panicSite14);
-	string_.v = Str.push(string_.v, "e");
+	const value: RustString = RustString.from("cy");
+	Vec.indexMut(names, 1, panicSite13).v = value;
+	const string_: Ref<RustString> = Vec.indexMut(names, 0, panicSite14);
+	string_.v = RustString.push(string_.v, "e");
 	let v5!: Arguments;
-	const args9: [string[]] = [names] satisfies [string[]];
-	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args9: [RustString[]] = [names] satisfies [RustString[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["names = ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -277,7 +278,7 @@ export function panicCaseArrayStorePastTheEnd(): undefined {
 	let fixed: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	Vec.indexMut(fixed, 4, panicSite18).v = 1;
+	Vec.indexMut(fixed, IntegerCrossing.narrowHybrid(4), panicSite18).v = 1;
 	let v!: Arguments;
 	const args: [number[]] = [fixed] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -300,7 +301,7 @@ export function panicCaseSliceStorePastTheEnd(): undefined {
 	let fixed: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	storeInSlice(Vec.indexMutRange(fixed, Range.new(1, 3), panicSite19), 2, 9);
+	storeInSlice(Vec.indexMutRange(fixed, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite19), 2, 9);
 	let v!: Arguments;
 	const args: [number[]] = [fixed] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -319,7 +320,7 @@ export function panicCaseSliceStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseNestedStorePastTheEnd(): undefined {
-	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, 2, U8.Clone), {
+	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(2), U8.Clone), {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -327,7 +328,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), 2, Vec.Clone(U8.Clone)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.std().collections.vecCloneElement)), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -339,7 +340,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<u8>",
-		identity: "1170589a7b94fe4d059064e89904929e",
+		identity: "d11e34ceea00e717843db3986cc0db7f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.indexMut(Vec.index(grid, 1, panicSite20), 2, panicSite21).v = 4;
@@ -361,7 +362,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseEmptyVecStore(): undefined {
-	let values: string[] = Vec.made(Vec.new(), {
+	let values: RustString[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -373,13 +374,14 @@ export function panicCaseEmptyVecStore(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies string[];
-	Vec.indexMut(values, 0, panicSite22).v = "first";
+	}) satisfies RustString[];
+	const value: RustString = RustString.from("first");
+	Vec.indexMut(values, 0, panicSite22).v = value;
 	let v!: Arguments;
-	const args: [string[]] = [values] satisfies [string[]];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args: [RustString[]] = [values] satisfies [RustString[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreachable ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",

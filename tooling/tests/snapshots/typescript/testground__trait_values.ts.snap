@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, U16, U32, Usize, F64, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Vec, some, panicArguments, unwinding, Option, Tuple, ref, RefRecord, deref, Discriminant, Layouts, Location, Waker, Cow } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, U16, U32, Usize, F64, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, ref, RefRecord, deref, Discriminant, Layouts, Location, Waker, Cow } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, FmtError, SortLayout, Remade } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/trait_values.rs", 86, 9);
@@ -260,7 +260,7 @@ function phantoms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::trait_values::Marker",
-		identity: "caac8364c4b68e9a890a87f26075b2ac",
+		identity: "df4bb60b3b7a567b69278c898cf9ea54",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt), Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
@@ -297,7 +297,7 @@ function phantoms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::trait_values::Marker",
-		identity: "caac8364c4b68e9a890a87f26075b2ac",
+		identity: "df4bb60b3b7a567b69278c898cf9ea54",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -368,7 +368,7 @@ function phantoms(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		marked<Option<[number, string]>>(void 0, {
@@ -377,7 +377,7 @@ function phantoms(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<(u8, &str)>",
-			identity: "02beda352f30b90480a079a5fe87eae8",
+			identity: "19293f8e81b816b006c275a97572b3db",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -1104,6 +1104,7 @@ function runtimeValues(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 0 } satisfies Counter,
 		layout: {
@@ -1112,7 +1113,7 @@ function runtimeValues(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_values::Counter",
-			identity: "e9fa1dd98b977183dd6bad183e14ecb2",
+			identity: "8b6e6a4b92613e063fcf5363dc36d72e",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1138,6 +1139,7 @@ function runtimeValues(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(boxed);
 			const s: number = dyn.vtable.step(dyn.data);
 			const dyn2: Dyn<{
@@ -1152,6 +1154,7 @@ function runtimeValues(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(boxed);
 			const args: [number, number] = [s, dyn2.vtable.step(dyn2.data)] satisfies [number, number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -1200,6 +1203,7 @@ function runtimeValues(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: t,
 						layout: {
@@ -1208,7 +1212,7 @@ function runtimeValues(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::trait_values::Counter",
-							identity: "e9fa1dd98b977183dd6bad183e14ecb2",
+							identity: "8b6e6a4b92613e063fcf5363dc36d72e",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1229,6 +1233,7 @@ function runtimeValues(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(shared);
 					const s2: number = dyn3.vtable.peek(dyn3.data);
 					live = false;
@@ -1244,6 +1249,7 @@ function runtimeValues(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(boxed);
 					const args3: [number, number] = [s2, dyn4.vtable.finish(dyn4.data)] satisfies [number, number];
 					const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -2179,3 +2185,4 @@ export const impl14 = {
 	},
 	owned_0: impl13
 };
+Island.registerValue("1743228593190514389:5483", Selected.incremented);

@@ -2,16 +2,19 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, unwinding, Result, RefRecord, deref, Mutex, MutexGuard, PoisonError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, some, panicLiteral, unwinding, Result, RefRecord, deref, Mutex, MutexGuard, PoisonError, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, Option, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/library_api.rs", 22, 9);
-const panicSite1 = Location.at("fixtures/src/library_api.rs", 50, 41);
-const panicSite2 = Location.at("fixtures/src/library_api.rs", 51, 36);
-const panicSite3 = Location.at("fixtures/src/library_api.rs", 87, 10);
-const panicSite4 = Location.at("fixtures/src/library_api.rs", 88, 5);
-const panicSite5 = Location.at("fixtures/src/library_api.rs", 117, 13);
-const panicSite6 = Location.at("fixtures/src/library_api.rs", 131, 42);
-const panicSite7 = Location.at("fixtures/src/library_api.rs", 133, 40);
+const panicSite1 = Location.at("fixtures/src/library_api.rs", 43, 39);
+const panicSite2 = Location.at("fixtures/src/library_api.rs", 50, 41);
+const panicSite3 = Location.at("fixtures/src/library_api.rs", 51, 36);
+const panicSite4 = Location.at("fixtures/src/library_api.rs", 87, 10);
+const panicSite5 = Location.at("fixtures/src/library_api.rs", 88, 5);
+const panicSite6 = Location.at("fixtures/src/library_api.rs", 103, 14);
+const panicSite7 = Location.at("fixtures/src/library_api.rs", 103, 5);
+const panicSite8 = Location.at("fixtures/src/library_api.rs", 117, 13);
+const panicSite9 = Location.at("fixtures/src/library_api.rs", 131, 42);
+const panicSite10 = Location.at("fixtures/src/library_api.rs", 133, 40);
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -61,24 +64,21 @@ export const Point = {
 export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Point): Point {
 	return {
 		x: I32.Clone.clone(self.x),
 		y: I32.Clone.clone(self.y)
 	} satisfies Point;
 }
-export const impl1 = { clone: (arg0: Point) => {
-	return clone(arg0);
-} };
 export function eq(self: Point, other: Point): boolean {
-	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
 }
-export const impl3 = { eq: (arg0: Point, arg1: Point) => {
-	return eq(arg0, arg1);
-} };
 export function fmt2(self: Point, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
 	let v!: Arguments;
@@ -111,9 +111,6 @@ export function fmt2(self: Point, formatter: Formatter): Result<undefined, FmtEr
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl5 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export type Shape = {
 	readonly tag: "Circle";
 	radius: number;
@@ -141,9 +138,6 @@ export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function clone2(self: Shape): Shape {
 	const copyEnum: Shape = self;
 	return copyEnum.tag === "Circle" ? {
@@ -158,28 +152,14 @@ export function clone2(self: Shape): Shape {
 		})[0]
 	} satisfies Shape : { tag: "Empty" } satisfies Shape;
 }
-export const impl8 = { clone: (arg0: Shape) => {
-	return clone2(arg0);
-} };
-export const impl9 = { clone: (value: Shape): Shape => {
-	const copyEnum2: Shape = value;
-	return copyEnum2.tag === "Circle" ? {
-		tag: "Circle",
-		radius: (copyEnum2 as {
-			readonly radius: number;
-		}).radius
-	} satisfies Shape : copyEnum2.tag === "Square" ? {
-		tag: "Square",
-		0: (copyEnum2 as {
-			readonly 0: number;
-		})[0]
-	} satisfies Shape : { tag: "Empty" } satisfies Shape;
-} };
 export function eq2(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
-	const s: number = enum_.tag === "Circle" ? 0 : enum_.tag === "Square" ? 1 : 2;
+	const s: number | bigint = enum_.tag === "Circle" ? 0 : enum_.tag === "Square" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Circle" ? 0 : enum_2.tag === "Square" ? 1 : 2);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Circle" ? 0 : enum_2.tag === "Square" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -190,11 +170,23 @@ export function eq2(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0].radius, true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1].radius, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Square" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Square" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0_2, __arg10_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -207,16 +199,16 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-export const impl11 = { eq: (arg0: Shape, arg1: Shape) => {
-	return eq2(arg0, arg1);
-} };
-export function describe<Self>(self: Self, dictionary1: {
-	"area"(arg0: Self): number;
-	"describe"(arg0: Self): string;
-}, drop0?: (value: Self) => void): string {
-	let v!: string;
+export function describe<Self>(self: Self, dictionary1: DynBound<Self, {
+	"area"(arg0: Self, caller0?: Location): number;
+	"describe"(arg0: Self, caller0?: Location): RustString;
+}, {
+	"area"(arg0: Self, caller0?: Location): number;
+	"describe"(arg0: Self, caller0?: Location): RustString;
+}>, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [number] = [dictionary1.area(self)] satisfies [number];
+	const args: [number] = [dictionary1.area(self, panicSite1)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["an area of ", ""], args2, [{
 		arg: 0,
@@ -229,7 +221,7 @@ export function describe<Self>(self: Self, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function area(self: Shape): number {
@@ -237,12 +229,12 @@ export function area(self: Shape): number {
 	let radius!: number;
 	if (!matched && true && self.tag === "Circle" && (radius = self.radius, true)) {
 		matched = true;
-		return U32.mul(U32.mul(3, radius, panicSite1), radius, panicSite1);
+		return U32.mul(U32.mul(3, radius, panicSite2), radius, panicSite2);
 	}
 	let side!: number;
 	if (!matched && true && self.tag === "Square" && (side = self[0], true)) {
 		matched = true;
-		return U32.mul(side, side, panicSite2);
+		return U32.mul(side, side, panicSite3);
 	}
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -250,29 +242,25 @@ export function area(self: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl12 = {
-	area: (arg0: Shape) => {
-		return area(arg0);
-	},
-	describe: (arg0: Shape) => {
-		return describe<Shape>(arg0, impl12);
-	}
-};
-export function totalArea<T>(items: T[], dictionary1: {
-	"area"(arg0: T): number;
-	"describe"(arg0: T): string;
-}, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.map(Vec.iter(items), (argument0: T): number => {
-		return dictionary1.area(argument0);
-	}), U32);
+export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"area"(arg0: T, caller0?: Location): number;
+	"describe"(arg0: T, caller0?: Location): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): number {
+	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("14629720482148429004:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+	}["call"]), U32);
 }
 export type Logger = {
-	name: string;
+	name: RustString;
 };
 export function drop(self: Logger): undefined {
 	let v!: Arguments;
-	const args: [string] = [self.name] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [self.name] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["logger ", " closed\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -303,7 +291,7 @@ export function open(name: string): Logger {
 		debugHex: null
 	}]);
 	print(v);
-	return { name: Fmt.display(name, Str.Display.fmt) } satisfies Logger;
+	return { name: RustString.toString(name, Str.Display) } satisfies Logger;
 }
 export function clampToLimit(value: number): number {
 	return U32.min(value, LIMIT());
@@ -319,7 +307,9 @@ export function VISITS(): Mutex<number> {
 }
 export function visit(): number {
 	const held: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(VISITS());
-	let s!: (arg0: PoisonError<MutexGuard<number>>) => MutexGuard<number>;
+	let s!: {
+		"call"(arg0: PoisonError<MutexGuard<number>>, caller0?: Location, traitCaller?: Location): MutexGuard<number>;
+	}["call"];
 	let live2 = true;
 	{
 		let unwound2 = false;
@@ -365,11 +355,11 @@ export function visit(): number {
 			}
 		}
 	}
-	let visits: MutexGuard<number> = Result.unwrapOrElse(held, s, panicSite3);
+	let visits: MutexGuard<number> = Result.unwrapOrElse(held, s, panicSite4);
 	{
 		let unwound3 = false;
 		try {
-			visits.v = U32.add(visits.v, 1, panicSite4);
+			visits.v = U32.add(visits.v, 1, panicSite5);
 			return visits.v;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -387,19 +377,25 @@ export function visit(): number {
 export function produceAll<
 	T,
 	Associated0
->(items: T[], dictionary1: {
-	"produce"(arg0: T): Associated0;
+>(items: T[] | SliceMut<T>, dictionary1: {
+	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (argument0: T): Associated0 => {
-		return dictionary1.produce(argument0);
-	}), dictionary1.Output_drop, layout0);
+}, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
+	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("14629720482148429004:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]), dictionary1.Output_drop, layout0);
 }
-export function applyTwice<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
+export function applyTwice<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
-			return function_(function_(value));
+			return function_(function_(value, panicSite6, Location.std().library.fnCall), panicSite7, Location.std().library.fnCall);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -421,16 +417,16 @@ export type Countdown = {
 	from: number;
 };
 export function next(self: Countdown): Option<number> {
-	if (U32.PartialEq.eq(self.from, 0)) {
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.from, 0)) {
 		return null;
 	} else {
-		self.from = U32.sub(self.from, 1, panicSite5);
+		self.from = U32.sub(self.from, 1, panicSite8);
 		return some(self.from);
 	}
 }
-export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
-	return next(deref(arg0));
-} };
 export function main(): undefined {
 	const point: Point = Point.make(3, -4);
 	let v!: Arguments;
@@ -469,7 +465,34 @@ export function main(): undefined {
 	} satisfies Shape) as Shape, ({
 		tag: "Circle",
 		radius: 1
-	} satisfies Shape) as Shape] satisfies Shape[], impl12)] satisfies [number];
+	} satisfies Shape) as Shape] satisfies Shape[], impl12, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::library_api::Shape",
+		identity: "b9699931aad069b993f75a3b6e7aaca2",
+		discriminant: Discriminant.reader([
+			{
+				name: "Circle",
+				value: 0
+			},
+			{
+				name: "Square",
+				value: 1
+			},
+			{
+				name: "Empty",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	})] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -488,7 +511,7 @@ export function main(): undefined {
 		let unwound = false;
 		try {
 			let v3!: Arguments;
-			const args5: [number, string] = [clampToLimit(9), Vec.index(GREETINGS(), 0, panicSite6)] satisfies [number, string];
+			const args5: [number, string] = [clampToLimit(9), Vec.index(GREETINGS(), IntegerCrossing.narrowHybrid(0), panicSite9)] satisfies [number, string];
 			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose([
 				"",
@@ -532,8 +555,10 @@ export function main(): undefined {
 			}]);
 			print(v4);
 			let v5!: Arguments;
-			const args9: [number] = [applyTwice<(arg0: number) => number>((value: number): number => {
-				return U32.Mul.mul(value, 3, panicSite7);
+			const args9: [number] = [applyTwice<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>((value: number): number => {
+				return U32.Mul.mul(value, 3, panicSite10);
 			}, 2)] satisfies [number];
 			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["", "\n"], args10, [{
@@ -549,7 +574,7 @@ export function main(): undefined {
 			}]);
 			print(v5);
 			let v6!: Arguments;
-			const args11: [number[]] = [Iter.collectVec(Iter.fromRecord({ from: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
+			const args11: [number[]] = [Iter.collectVec(Iter.fromRecordHybrid({ from: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
 				return next(iterator);
 			} }), void 0, {
 				size: 4,
@@ -587,3 +612,115 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Point, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl8 = { clone: (arg0: Shape, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl9 = { clone: (value: Shape): Shape => {
+	const copyEnum: Shape = value;
+	return copyEnum.tag === "Circle" ? {
+		tag: "Circle",
+		radius: (copyEnum as {
+			readonly radius: number;
+		}).radius
+	} satisfies Shape : copyEnum.tag === "Square" ? {
+		tag: "Square",
+		0: (copyEnum as {
+			readonly 0: number;
+		})[0]
+	} satisfies Shape : { tag: "Empty" } satisfies Shape;
+} };
+export const impl11 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl12 = {
+	area: (arg0: Shape, caller0?: Location) => {
+		return area(arg0);
+	},
+	describe: (arg0: Shape, caller0?: Location) => {
+		return describe<Shape>(arg0, impl12);
+	}
+};
+export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };
+(function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"area"(arg0: T, caller0?: Location): number;
+	"describe"(arg0: T, caller0?: Location): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl12, {
+	size: 8,
+	align: 4,
+	niche: {
+		offset: 0,
+		bytes: 4,
+		start: 0n,
+		end: 2n
+	},
+	copy: true,
+	freeze: true,
+	name: "fixtures::library_api::Shape",
+	identity: "b9699931aad069b993f75a3b6e7aaca2",
+	discriminant: Discriminant.reader([
+		{
+			name: "Circle",
+			value: 0
+		},
+		{
+			name: "Square",
+			value: 1
+		},
+		{
+			name: "Empty",
+			value: 2
+		}
+	], Isize.Debug, Isize.Hash)
+});
+Island.registerMaker("values:14629720482148429004:3828", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"area"(arg0: T, caller0?: Location): number;
+	"describe"(arg0: T, caller0?: Location): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);
+Island.registerMaker("values:14629720482148429004:3839", function<
+	T,
+	Associated0
+>(items: T[] | SliceMut<T>, dictionary1: {
+	"produce"(arg0: T, caller0?: Location): Associated0;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+} as never);

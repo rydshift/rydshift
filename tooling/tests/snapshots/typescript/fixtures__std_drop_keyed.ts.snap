@@ -1,0 +1,1576 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, BTreeEntry, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_keyed.rs", 27, 13);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue2(value: BTreeEntry<Noisy, Noisy>): void {
+	BTreeMap.dropVacant(value, (key: Noisy): void => {
+		dropGlue0(key);
+	});
+}
+function dropGlue3(value: BTreeSet<Noisy>): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: [Noisy, Noisy]): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue5(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue6(value: BTreeMap<Noisy, Noisy>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		let failure2!: unknown;
+		try {
+			dropGlue0(entry[0]);
+		} catch (error3) {
+			failure2 = continued(failure2, error3);
+		}
+		try {
+			dropGlue0(entry[1]);
+		} catch (error4) {
+			failure2 = continued(failure2, error4);
+		}
+		if (failure2 !== void 0) {
+			throw continueUnwinding(failure2);
+		}
+	});
+}
+function dropGlue7(value: Entry<Noisy, Noisy>): void {
+	HashMap.dropVacant(value, (key: Noisy): void => {
+		dropGlue0(key);
+	});
+}
+function dropGlue8(value: HashSet<Noisy, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry);
+	}
+}
+function dropGlue9(value: Entry<Noisy, Noisy>): void {
+	HashMap.dropVacant(value, (key: Noisy): void => {
+		dropGlue0(key);
+	});
+}
+function dropGlue10(value: HashMap<Noisy, Noisy, RandomState>): void {
+	for (const entry of value) {
+		let failure!: unknown;
+		try {
+			dropGlue0(entry[0]);
+		} catch (error) {
+			failure = continued(failure, error);
+		}
+		try {
+			dropGlue0(entry[1]);
+		} catch (error2) {
+			failure = continued(failure, error2);
+		}
+		if (failure !== void 0) {
+			throw continueUnwinding(failure);
+		}
+	}
+}
+type Noisy = {
+	name: string;
+	key: number;
+	panic: boolean;
+};
+export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Noisy", [
+		"name",
+		"key",
+		"panic"
+	], [
+		self.name,
+		self.key,
+		self.panic
+	], [
+		Str.Debug,
+		U8.Debug,
+		Bool.Debug
+	]);
+}
+function noisy(name: string, key: number): Noisy {
+	return {
+		name,
+		key,
+		panic: false
+	} satisfies Noisy;
+}
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panic) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+export function eq(self: Noisy, other: Noisy): boolean {
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.key, other.key);
+}
+export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Noisy, other: Noisy): OrderingType {
+	return U8.Ord.cmp(self.key, other.key);
+}
+export function hash<H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	U8.Hash.hash(self.key, state);
+	return;
+}
+function trees(): undefined {
+	let tree: BTreeMap<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMap<Noisy, Noisy>;
+	{
+		let unwound20 = false;
+		try {
+			let tmp!: Option<Noisy> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeMap<Noisy, Noisy> = tree;
+					const held: Noisy = noisy("tree key", 1);
+					let s2!: Noisy;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s2 = noisy("tree value", 1);
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const t: Option<Noisy> = BTreeMap.insert(s, held, s2, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			const s3: BTreeMap<Noisy, Noisy> = tree;
+			const held2: Noisy = noisy("tree second key", 1);
+			let s4!: Noisy;
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					s4 = noisy("tree second value", 1);
+					live2 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const replaced: Option<Noisy> = BTreeMap.insert(s3, held2, s4, {
+				key: dropGlue0,
+				value: dropGlue0
+			});
+			let live3 = true;
+			{
+				let unwound19 = false;
+				try {
+					let v!: Arguments;
+					const args: [string] = [Option.mapOr(Option.asRef(replaced), "none", (value: Noisy): string => {
+						return value.name;
+					})] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["tree insert gave back ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live3 = false;
+					dropGlue1(replaced);
+					const entry: BTreeEntry<Noisy, Noisy> = BTreeMap.entry(tree, noisy("tree entry key", 1), dropGlue0);
+					let live4 = true;
+					{
+						let unwound18 = false;
+						try {
+							print(Fmt.compose(["tree entry made\n"], [], []));
+							live4 = false;
+							dropGlue2(entry);
+							let v2!: Option<Noisy>;
+							let tmp2!: Noisy | undefined;
+							{
+								let unwound4 = false;
+								try {
+									const s5: BTreeMap<Noisy, Noisy> = tree;
+									const t2: Noisy = noisy("tree probe", 1);
+									tmp2 = t2;
+									v2 = BTreeMap.removeBorrowed(s5, t2, { borrow: (value: Noisy) => {
+										return value;
+									} }, impl5, {
+										key: dropGlue0,
+										value: dropGlue0
+									});
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (tmp2 !== void 0) {
+											dropGlue0(tmp2);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (tmp2 !== void 0) {
+											dropGlue0(tmp2);
+										}
+									}
+								}
+							}
+							const removed: Option<Noisy> = v2;
+							let live5 = true;
+							{
+								let unwound17 = false;
+								try {
+									let v3!: Arguments;
+									const args3: [string] = [Option.mapOr(Option.asRef(removed), "none", (value2: Noisy): string => {
+										return value2.name;
+									})] satisfies [string];
+									const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["tree remove gave ", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									live5 = false;
+									dropGlue1(removed);
+									let set: BTreeSet<Noisy> = BTreeSet.new(impl5) satisfies BTreeSet<Noisy>;
+									let live6 = true;
+									{
+										let unwound16 = false;
+										try {
+											BTreeSet.insert(set, noisy("tree set first", 2), dropGlue0);
+											const added: boolean = BTreeSet.insert(set, noisy("tree set second", 2), dropGlue0);
+											let v4!: Arguments;
+											const args5: [boolean] = [added] satisfies [boolean];
+											const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["tree set insert added ", "\n"], args6, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											const s7: BTreeSet<Noisy> = set;
+											const held3: Noisy = noisy("tree set extended", 2);
+											let s6!: Noisy;
+											let live7 = true;
+											{
+												let unwound5 = false;
+												try {
+													s6 = noisy("tree set new", 3);
+													live7 = false;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live7) {
+															dropGlue0(held3);
+														}
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														if (live7) {
+															dropGlue0(held3);
+														}
+													}
+												}
+											}
+											BTreeSet.extend(s7, [held3, s6] satisfies Noisy[], dropGlue0);
+											let v5!: Arguments;
+											const args7: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeSet.len(set))] satisfies [number | bigint];
+											const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["tree set holds ", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											const held4: Noisy = noisy("tree set appended", 3);
+											let s8!: Noisy;
+											let live8 = true;
+											{
+												let unwound6 = false;
+												try {
+													s8 = noisy("tree set appended new", 4);
+													live8 = false;
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (live8) {
+															dropGlue0(held4);
+														}
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														if (live8) {
+															dropGlue0(held4);
+														}
+													}
+												}
+											}
+											let other: BTreeSet<Noisy> = BTreeSet.from([held4, s8] satisfies Noisy[], impl5, impl4, {
+												...impl2,
+												isEq: true
+											}, {
+												size: 24,
+												align: 8,
+												niche: {
+													offset: 17,
+													bytes: 1,
+													start: 0n,
+													end: 1n
+												},
+												copy: false,
+												freeze: true,
+												name: "fixtures::std_drop_keyed::Noisy",
+												identity: "a9655abd131cc1d3f9be62dc713580c1",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}, dropGlue0);
+											{
+												let unwound15 = false;
+												try {
+													BTreeSet.append(set, other, dropGlue0);
+													let v6!: Arguments;
+													const args9: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeSet.len(set))] satisfies [number | bigint];
+													const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["tree set holds ", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													live6 = false;
+													dropGlue3(set);
+													const held5: Noisy = noisy("keys key a", 1);
+													let s9!: Noisy;
+													let live9 = true;
+													{
+														let unwound7 = false;
+														try {
+															s9 = noisy("keys value a", 1);
+															live9 = false;
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (live9) {
+																	dropGlue0(held5);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (live9) {
+																	dropGlue0(held5);
+																}
+															}
+														}
+													}
+													const held7: [Noisy, Noisy] = [held5, s9] satisfies [Noisy, Noisy];
+													let s11!: [Noisy, Noisy];
+													let live11 = true;
+													{
+														let unwound9 = false;
+														try {
+															const held6: Noisy = noisy("keys key b", 2);
+															let s10!: Noisy;
+															let live10 = true;
+															{
+																let unwound8 = false;
+																try {
+																	s10 = noisy("keys value b", 2);
+																	live10 = false;
+																} catch (thrown8) {
+																	unwound8 = true;
+																	unwinding(thrown8, () => {
+																		if (live10) {
+																			dropGlue0(held6);
+																		}
+																	});
+																	throw thrown8;
+																} finally {
+																	if (!unwound8) {
+																		if (live10) {
+																			dropGlue0(held6);
+																		}
+																	}
+																}
+															}
+															s11 = [held6, s10] satisfies [Noisy, Noisy];
+															live11 = false;
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																if (live11) {
+																	dropGlue4(held7);
+																}
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																if (live11) {
+																	dropGlue4(held7);
+																}
+															}
+														}
+													}
+													const tree2: BTreeMap<Noisy, Noisy> = BTreeMap.from([held7, s11] satisfies [Noisy, Noisy][], impl5, {
+														...impl2,
+														isEq: true
+													}, {
+														size: 48,
+														align: 8,
+														niche: {
+															offset: 17,
+															bytes: 1,
+															start: 0n,
+															end: 1n
+														},
+														copy: false,
+														freeze: true,
+														name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
+														identity: "c0a2478f21e06219763472daf01b4712",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}, {
+														key: dropGlue0,
+														value: dropGlue0
+													});
+													let live12 = true;
+													{
+														let unwound14 = false;
+														try {
+															live12 = false;
+															const keys: Noisy[] = Iter.collectVec(BTreeMap.intoKeys(tree2, {
+																key: dropGlue0,
+																value: dropGlue0
+															}), void 0, {
+																size: 24,
+																align: 8,
+																niche: {
+																	offset: 17,
+																	bytes: 1,
+																	start: 0n,
+																	end: 1n
+																},
+																copy: false,
+																freeze: true,
+																name: "fixtures::std_drop_keyed::Noisy",
+																identity: "a9655abd131cc1d3f9be62dc713580c1",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															});
+															let live13 = true;
+															{
+																let unwound13 = false;
+																try {
+																	let v7!: Arguments;
+																	const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(keys))] satisfies [number | bigint];
+																	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+																	v7 = Fmt.compose(["into_keys gave ", "\n"], args12, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v7);
+																	live13 = false;
+																	dropGlue5(keys);
+																	const held8: Noisy = noisy("values key a", 1);
+																	let s12!: Noisy;
+																	let live14 = true;
+																	{
+																		let unwound10 = false;
+																		try {
+																			s12 = noisy("values value a", 1);
+																			live14 = false;
+																		} catch (thrown10) {
+																			unwound10 = true;
+																			unwinding(thrown10, () => {
+																				if (live14) {
+																					dropGlue0(held8);
+																				}
+																			});
+																			throw thrown10;
+																		} finally {
+																			if (!unwound10) {
+																				if (live14) {
+																					dropGlue0(held8);
+																				}
+																			}
+																		}
+																	}
+																	const tree3: BTreeMap<Noisy, Noisy> = BTreeMap.from([[held8, s12] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl5, {
+																		...impl2,
+																		isEq: true
+																	}, {
+																		size: 48,
+																		align: 8,
+																		niche: {
+																			offset: 17,
+																			bytes: 1,
+																			start: 0n,
+																			end: 1n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
+																		identity: "c0a2478f21e06219763472daf01b4712",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}, {
+																		key: dropGlue0,
+																		value: dropGlue0
+																	});
+																	let live15 = true;
+																	{
+																		let unwound12 = false;
+																		try {
+																			live15 = false;
+																			const values: Noisy[] = Iter.collectVec(BTreeMap.intoValues(tree3, {
+																				key: dropGlue0,
+																				value: dropGlue0
+																			}), void 0, {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 17,
+																					bytes: 1,
+																					start: 0n,
+																					end: 1n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "fixtures::std_drop_keyed::Noisy",
+																				identity: "a9655abd131cc1d3f9be62dc713580c1",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			});
+																			let live16 = true;
+																			{
+																				let unwound11 = false;
+																				try {
+																					let v8!: Arguments;
+																					const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+																					const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+																					v8 = Fmt.compose(["into_values gave ", "\n"], args14, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v8);
+																					live16 = false;
+																					dropGlue5(values);
+																					return;
+																				} catch (thrown11) {
+																					unwound11 = true;
+																					unwinding(thrown11, () => {
+																						if (live16) {
+																							dropGlue5(values);
+																						}
+																					});
+																					throw thrown11;
+																				} finally {
+																					if (!unwound11) {
+																						if (live16) {
+																							dropGlue5(values);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown12) {
+																			unwound12 = true;
+																			unwinding(thrown12, () => {
+																				if (live15) {
+																					dropGlue6(tree3);
+																				}
+																			});
+																			throw thrown12;
+																		} finally {
+																			if (!unwound12) {
+																				if (live15) {
+																					dropGlue6(tree3);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown13) {
+																	unwound13 = true;
+																	unwinding(thrown13, () => {
+																		if (live13) {
+																			dropGlue5(keys);
+																		}
+																	});
+																	throw thrown13;
+																} finally {
+																	if (!unwound13) {
+																		if (live13) {
+																			dropGlue5(keys);
+																		}
+																	}
+																}
+															}
+														} catch (thrown14) {
+															unwound14 = true;
+															unwinding(thrown14, () => {
+																if (live12) {
+																	dropGlue6(tree2);
+																}
+															});
+															throw thrown14;
+														} finally {
+															if (!unwound14) {
+																if (live12) {
+																	dropGlue6(tree2);
+																}
+															}
+														}
+													}
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
+														dropGlue3(other);
+													});
+													throw thrown15;
+												} finally {
+													if (!unwound15) {
+														dropGlue3(other);
+													}
+												}
+											}
+										} catch (thrown16) {
+											unwound16 = true;
+											unwinding(thrown16, () => {
+												if (live6) {
+													dropGlue3(set);
+												}
+											});
+											throw thrown16;
+										} finally {
+											if (!unwound16) {
+												if (live6) {
+													dropGlue3(set);
+												}
+											}
+										}
+									}
+								} catch (thrown17) {
+									unwound17 = true;
+									unwinding(thrown17, () => {
+										if (live5) {
+											dropGlue1(removed);
+										}
+									});
+									throw thrown17;
+								} finally {
+									if (!unwound17) {
+										if (live5) {
+											dropGlue1(removed);
+										}
+									}
+								}
+							}
+						} catch (thrown18) {
+							unwound18 = true;
+							unwinding(thrown18, () => {
+								if (live4) {
+									dropGlue2(entry);
+								}
+							});
+							throw thrown18;
+						} finally {
+							if (!unwound18) {
+								if (live4) {
+									dropGlue2(entry);
+								}
+							}
+						}
+					}
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
+						if (live3) {
+							dropGlue1(replaced);
+						}
+					});
+					throw thrown19;
+				} finally {
+					if (!unwound19) {
+						if (live3) {
+							dropGlue1(replaced);
+						}
+					}
+				}
+			}
+		} catch (thrown20) {
+			unwound20 = true;
+			unwinding(thrown20, () => {
+				dropGlue6(tree);
+			});
+			throw thrown20;
+		} finally {
+			if (!unwound20) {
+				dropGlue6(tree);
+			}
+		}
+	}
+}
+function hashed(): undefined {
+	let map: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl6, {
+		...impl2,
+		isEq: true
+	}, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 17,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
+		identity: "c0a2478f21e06219763472daf01b4712",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
+	{
+		let unwound11 = false;
+		try {
+			let tmp!: Option<Noisy> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s: HashMap<Noisy, Noisy, RandomState> = map;
+					const held: Noisy = noisy("map key", 1);
+					let s2!: Noisy;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s2 = noisy("map value", 1);
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const t: Option<Noisy> = HashMap.insert(s, held, s2, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			const s3: HashMap<Noisy, Noisy, RandomState> = map;
+			const held2: Noisy = noisy("map second key", 1);
+			let s4!: Noisy;
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					s4 = noisy("map second value", 1);
+					live2 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const replaced: Option<Noisy> = HashMap.insert(s3, held2, s4, {
+				key: dropGlue0,
+				value: dropGlue0
+			});
+			let live3 = true;
+			{
+				let unwound10 = false;
+				try {
+					let v!: Arguments;
+					const args: [string] = [Option.mapOr(Option.asRef(replaced), "none", (value: Noisy): string => {
+						return value.name;
+					})] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["map insert gave back ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live3 = false;
+					dropGlue1(replaced);
+					const entry: Entry<Noisy, Noisy> = HashMap.entry(map, noisy("map entry key", 1), {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					let live4 = true;
+					{
+						let unwound9 = false;
+						try {
+							print(Fmt.compose(["map entry made\n"], [], []));
+							live4 = false;
+							dropGlue7(entry);
+							const held3: Entry<Noisy, Noisy> = HashMap.entry(map, noisy("insert_entry key", 1), {
+								key: dropGlue0,
+								value: dropGlue0
+							});
+							let s5!: Noisy;
+							let live5 = true;
+							{
+								let unwound4 = false;
+								try {
+									s5 = noisy("insert_entry value", 1);
+									live5 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live5) {
+											dropGlue7(held3);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live5) {
+											dropGlue7(held3);
+										}
+									}
+								}
+							}
+							const entry2: Entry<Noisy, Noisy> = HashMap.insertEntry(held3, s5, dropGlue0);
+							{
+								let unwound8 = false;
+								try {
+									let v2!: Arguments;
+									const args3: [string] = [HashMap.occupiedGet(entry2).name] satisfies [string];
+									const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+									v2 = Fmt.compose(["insert_entry holds ", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v2);
+									let v3!: Option<Noisy>;
+									let tmp2!: Noisy | undefined;
+									{
+										let unwound5 = false;
+										try {
+											const s6: HashMap<Noisy, Noisy, RandomState> = map;
+											const t2: Noisy = noisy("map probe", 1);
+											tmp2 = t2;
+											v3 = HashMap.removeBorrowed(s6, t2, { borrow: (value: Noisy) => {
+												return value;
+											} }, impl6, {
+												...impl2,
+												isEq: true
+											}, RandomState.BuildHasher, {
+												key: dropGlue0,
+												value: dropGlue0
+											});
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												if (tmp2 !== void 0) {
+													dropGlue0(tmp2);
+												}
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												if (tmp2 !== void 0) {
+													dropGlue0(tmp2);
+												}
+											}
+										}
+									}
+									const removed: Option<Noisy> = v3;
+									let live6 = true;
+									{
+										let unwound7 = false;
+										try {
+											let v4!: Arguments;
+											const args5: [string] = [Option.mapOr(Option.asRef(removed), "none", (value2: Noisy): string => {
+												return value2.name;
+											})] satisfies [string];
+											const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["map remove gave ", "\n"], args6, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											live6 = false;
+											dropGlue1(removed);
+											let set: HashSet<Noisy, RandomState> = HashSet.new(impl6, {
+												...impl2,
+												isEq: true
+											}, {
+												size: 24,
+												align: 8,
+												niche: {
+													offset: 17,
+													bytes: 1,
+													start: 0n,
+													end: 1n
+												},
+												copy: false,
+												freeze: true,
+												name: "fixtures::std_drop_keyed::Noisy",
+												identity: "a9655abd131cc1d3f9be62dc713580c1",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
+											let live7 = true;
+											{
+												let unwound6 = false;
+												try {
+													HashSet.insert(set, noisy("hash set first", 2), dropGlue0);
+													const added: boolean = HashSet.insert(set, noisy("hash set second", 2), dropGlue0);
+													let v5!: Arguments;
+													const args7: [boolean] = [added] satisfies [boolean];
+													const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+													v5 = Fmt.compose(["hash set insert added ", "\n"], args8, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+													HashSet.extend(set, [noisy("hash set extended", 2)] satisfies Noisy[], dropGlue0);
+													let v6!: Arguments;
+													const args9: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(set))] satisfies [number | bigint];
+													const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["hash set holds ", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													live7 = false;
+													dropGlue8(set);
+													return;
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (live7) {
+															dropGlue8(set);
+														}
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														if (live7) {
+															dropGlue8(set);
+														}
+													}
+												}
+											}
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												if (live6) {
+													dropGlue1(removed);
+												}
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												if (live6) {
+													dropGlue1(removed);
+												}
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue9(entry2);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue9(entry2);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (live4) {
+									dropGlue7(entry);
+								}
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								if (live4) {
+									dropGlue7(entry);
+								}
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live3) {
+							dropGlue1(replaced);
+						}
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						if (live3) {
+							dropGlue1(replaced);
+						}
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				dropGlue10(map);
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				dropGlue10(map);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	trees();
+	hashed();
+	return;
+}
+export function panicCaseTreeInsertKeyDropPanics(): undefined {
+	let tree: BTreeMap<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMap<Noisy, Noisy>;
+	{
+		let unwound6 = false;
+		try {
+			let tmp!: Option<Noisy> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeMap<Noisy, Noisy> = tree;
+					const held: Noisy = noisy("tree held key", 1);
+					let s2!: Noisy;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s2 = noisy("tree held value", 1);
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const t: Option<Noisy> = BTreeMap.insert(s, held, s2, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			const second: Noisy = {
+				name: "tree second key panics",
+				key: 1,
+				panic: true
+			} satisfies Noisy;
+			let live2 = true;
+			{
+				let unwound5 = false;
+				try {
+					const s3: BTreeMap<Noisy, Noisy> = tree;
+					live2 = false;
+					const s4: BTreeMap<Noisy, Noisy> = s3;
+					const held2: Noisy = second;
+					let s5!: Noisy;
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							s5 = noisy("tree replacing value", 1);
+							live3 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					const _replaced: Option<Noisy> = BTreeMap.insert(s4, held2, s5, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					{
+						let unwound4 = false;
+						try {
+							return;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue1(_replaced);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue1(_replaced);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live2) {
+							dropGlue0(second);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live2) {
+							dropGlue0(second);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue6(tree);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue6(tree);
+			}
+		}
+	}
+}
+export function panicCaseSetInsertDuplicateDropPanics(): undefined {
+	let set: BTreeSet<Noisy> = BTreeSet.new(impl5) satisfies BTreeSet<Noisy>;
+	{
+		let unwound = false;
+		try {
+			BTreeSet.insert(set, noisy("tree set held", 2), dropGlue0);
+			BTreeSet.insert(set, {
+				name: "tree set duplicate panics",
+				key: 2,
+				panic: true
+			} satisfies Noisy, dropGlue0);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue3(set);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue3(set);
+			}
+		}
+	}
+}
+export function panicCaseMapInsertKeyDropPanics(): undefined {
+	let map: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl6, {
+		...impl2,
+		isEq: true
+	}, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 17,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
+		identity: "c0a2478f21e06219763472daf01b4712",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
+	{
+		let unwound6 = false;
+		try {
+			let tmp!: Option<Noisy> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s: HashMap<Noisy, Noisy, RandomState> = map;
+					const held: Noisy = noisy("map held key", 1);
+					let s2!: Noisy;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s2 = noisy("map held value", 1);
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const t: Option<Noisy> = HashMap.insert(s, held, s2, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			const second: Noisy = {
+				name: "map second key panics",
+				key: 1,
+				panic: true
+			} satisfies Noisy;
+			let live2 = true;
+			{
+				let unwound5 = false;
+				try {
+					const s3: HashMap<Noisy, Noisy, RandomState> = map;
+					live2 = false;
+					const s4: HashMap<Noisy, Noisy, RandomState> = s3;
+					const held2: Noisy = second;
+					let s5!: Noisy;
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							s5 = noisy("map replacing value", 1);
+							live3 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					const _replaced: Option<Noisy> = HashMap.insert(s4, held2, s5, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					{
+						let unwound4 = false;
+						try {
+							return;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue1(_replaced);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue1(_replaced);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live2) {
+							dropGlue0(second);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live2) {
+							dropGlue0(second);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue10(map);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue10(map);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+	return cmp(arg0, arg1);
+} };
+export const impl6 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };

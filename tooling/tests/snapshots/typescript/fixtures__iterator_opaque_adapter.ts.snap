@@ -1,0 +1,69 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Usize, IntegerCrossing, Fmt, print, Vec, Option, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter } from "@rydshift/mirror";
+function values(): ArrayIter<number> {
+	return Vec.intoIter<number>([
+		10,
+		20,
+		30
+	] satisfies number[], void 0, "positional");
+}
+export function main(): undefined {
+	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Iter.fromRecordHybrid(values(), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	})), (crossed4) => {
+		return IntegerCrossing.pair(crossed4, (crossed5) => {
+			return IntegerCrossing.wideHybrid(crossed5);
+		}, IntegerCrossing.same);
+	})) {
+		const item2: [number | bigint, number] = item;
+		let index!: number | bigint;
+		let value!: number;
+		const patternValue = item2;
+		true && (index = patternValue[0], true) && (value = patternValue[1], true);
+		let v!: Arguments;
+		const args: [number | bigint, number] = [index, value] satisfies [number | bigint, number];
+		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	return;
+}

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Fmt, print, Vec, Cmp, unwinding, Option, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, unwinding, Option, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/into_iter_refs.rs", 13, 9);
 const panicSite1 = Location.at("fixtures/src/into_iter_refs.rs", 20, 9);
@@ -41,7 +41,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function total(values: number[]): number {
-	let iterator: ArrayIter<number> = Vec.iter(values);
+	let iterator: ArrayIter<number> = Vec.iter<number>(values);
 	const first: Option<number> = Iter.next(iterator);
 	let sum: number = Option.unwrapOr(Option.copied(first), 0);
 	loop: for (const item of iterator) {
@@ -51,7 +51,7 @@ function total(values: number[]): number {
 	return sum;
 }
 function bump(values: number[]): undefined {
-	loop: for (const item of Vec.iterMut(values)) {
+	loop: for (const item of Vec.iterMut<number>(values)) {
 		const value: Ref<number> = item;
 		value.v = I32.add(value.v, 1, panicSite1);
 	}
@@ -102,7 +102,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const s7: Noisy[] = Vec.new() satisfies Noisy[];
+	const s7: unknown = Vec.new() satisfies unknown;
 	const held3: Noisy = { 0: 1 } satisfies Noisy;
 	let s4!: Noisy;
 	let s5!: Noisy;
@@ -192,17 +192,20 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::into_iter_refs::Noisy",
-		identity: "5e6248e3147cc1d1dd37ea7dc35970e5",
+		identity: "7937fafeec6d3d3614b6faa8f1919db6",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
 		let unwound13 = false;
 		try {
 			Vec.retain(noisy, (item: Noisy): boolean => {
-				return Cmp.ne(I32.PartialEq, item[0], 2);
+				return Cmp.ne({
+					...I32.PartialEq,
+					isEq: true
+				}, item[0], 2);
 			}, dropGlue0);
 			let v3!: Arguments;
-			const args5: [number] = [Vec.len(noisy)] satisfies [number];
+			const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(noisy))] satisfies [number | bigint];
 			const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["retained ", "\n"], args6, [{
 				arg: 0,
@@ -216,9 +219,9 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			Vec.truncate(noisy, 2, dropGlue0);
+			Vec.truncate(noisy, IntegerCrossing.narrowCountHybrid(2), dropGlue0);
 			let v4!: Arguments;
-			const args7: [number] = [Vec.len(noisy)] satisfies [number];
+			const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(noisy))] satisfies [number | bigint];
 			const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["truncated ", "\n"], args8, [{
 				arg: 0,
@@ -232,7 +235,9 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			let drained: Iter<Noisy> = Vec.drain(noisy, RangeTo.new(1), dropGlue0);
+			let drained: Iter<Noisy> = Vec.drain(noisy, IntegerCrossing.range(RangeTo.new(1), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			}), dropGlue0);
 			let live4 = true;
 			{
 				let unwound12 = false;
@@ -248,7 +253,9 @@ export function main(): undefined {
 							let v5!: Arguments;
 							live5 = false;
 							const held4: Option<Noisy> = first;
-							let s8!: (arg0: Noisy) => number;
+							let s8!: {
+								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+							}["call"];
 							let live6 = true;
 							{
 								let unwound5 = false;
@@ -304,7 +311,7 @@ export function main(): undefined {
 							print(v5);
 							Vec.clear(noisy, dropGlue0);
 							print(Fmt.compose(["cleared\n"], [], []));
-							const s12: Noisy[] = Vec.new() satisfies Noisy[];
+							const s12: unknown = Vec.new() satisfies unknown;
 							const held6: Noisy = { 0: 10 } satisfies Noisy;
 							let s10!: Noisy;
 							let s11!: Noisy;
@@ -365,7 +372,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::into_iter_refs::Noisy",
-								identity: "5e6248e3147cc1d1dd37ea7dc35970e5",
+								identity: "7937fafeec6d3d3614b6faa8f1919db6",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let live9 = true;
@@ -373,7 +380,7 @@ export function main(): undefined {
 								let unwound10 = false;
 								try {
 									live9 = false;
-									let iterator: ArrayIter<Noisy> = Vec.intoIter(more, dropGlue0);
+									let iterator: ArrayIter<Noisy> = Vec.intoIter<Noisy>(more, dropGlue0);
 									let live10 = true;
 									{
 										let unwound9 = false;

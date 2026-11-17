@@ -2,20 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, format, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, RustString, Fmt, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/sync_poisoning.rs", 30, 35);
-const panicSite1 = Location.at("fixtures/src/sync_poisoning.rs", 55, 9);
-const panicSite2 = Location.at("fixtures/src/sync_poisoning.rs", 76, 36);
-const panicSite3 = Location.at("fixtures/src/sync_poisoning.rs", 86, 36);
-const panicSite4 = Location.at("fixtures/src/sync_poisoning.rs", 90, 35);
-const panicSite5 = Location.at("fixtures/src/sync_poisoning.rs", 99, 31);
-const panicSite6 = Location.at("fixtures/src/sync_poisoning.rs", 100, 5);
-const panicSite7 = Location.at("fixtures/src/sync_poisoning.rs", 107, 5);
-const panicSite8 = Location.at("fixtures/src/sync_poisoning.rs", 113, 32);
-const panicSite9 = Location.at("fixtures/src/sync_poisoning.rs", 114, 5);
-const panicSite10 = Location.at("fixtures/src/sync_poisoning.rs", 120, 29);
-const panicSite11 = Location.at("fixtures/src/sync_poisoning.rs", 121, 5);
+const panicSite0 = Location.at("fixtures/src/sync_poisoning.rs", 40, 35);
+const panicSite1 = Location.at("fixtures/src/sync_poisoning.rs", 65, 9);
+const panicSite2 = Location.at("fixtures/src/sync_poisoning.rs", 86, 36);
+const panicSite3 = Location.at("fixtures/src/sync_poisoning.rs", 96, 36);
+const panicSite4 = Location.at("fixtures/src/sync_poisoning.rs", 100, 35);
+const panicSite5 = Location.at("fixtures/src/sync_poisoning.rs", 109, 31);
+const panicSite6 = Location.at("fixtures/src/sync_poisoning.rs", 110, 5);
+const panicSite7 = Location.at("fixtures/src/sync_poisoning.rs", 117, 5);
+const panicSite8 = Location.at("fixtures/src/sync_poisoning.rs", 123, 32);
+const panicSite9 = Location.at("fixtures/src/sync_poisoning.rs", 124, 5);
+const panicSite10 = Location.at("fixtures/src/sync_poisoning.rs", 130, 29);
+const panicSite11 = Location.at("fixtures/src/sync_poisoning.rs", 131, 5);
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -66,6 +66,20 @@ function dropGlue11(value: Reader): void {
 }
 function dropGlue12(value: LoudWitness): void {
 	drop_4(value);
+}
+function tryLockKind<T>(error: TryLockError<T>, drop0?: (value: T) => void): string {
+	let matched: boolean = false;
+	let poisoned!: PoisonError<T>;
+	if (!matched && true && error.tag === "Poisoned" && (poisoned = error[0], true)) {
+		matched = true;
+		const _held: T = PoisonError.getRef(poisoned);
+		return "poisoned";
+	}
+	if (!matched && true && error.tag === "WouldBlock") {
+		matched = true;
+		return "blocked";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Witness = {
 	0: Mutex<number>;
@@ -230,33 +244,58 @@ export function drop(self: Witness): undefined {
 			try {
 				matched2 = true;
 				let v5!: Arguments;
-				const args9: [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>] = [error2, error2] satisfies [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>];
-				const args10: Argument[] = [Fmt.arg(args9[0], TryLockError.Debug.fmt), Fmt.arg(args9[1], TryLockError.Display.fmt)] satisfies Argument[];
+				const args9: [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>, string] = [
+					error2,
+					error2,
+					tryLockKind<MutexGuard<number>>(error2, (value: MutexGuard<number>): void => {
+						MutexGuard.drop(value);
+					})
+				] satisfies [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>, string];
+				const args10: Argument[] = [
+					Fmt.arg(args9[0], TryLockError.Debug.fmt),
+					Fmt.arg(args9[1], TryLockError.Display.fmt),
+					Fmt.arg(args9[2], Str.Display.fmt)
+				] satisfies Argument[];
 				v5 = Fmt.compose([
 					"try err ",
 					" ",
+					" ",
 					"\n"
-				], args10, [{
-					arg: 0,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}, {
-					arg: 1,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}]);
+				], args10, [
+					{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 2,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}
+				]);
 				print(v5);
 			} catch (thrown4) {
 				unwound4 = true;
@@ -497,9 +536,6 @@ type Loud = {};
 export function fmt(self: Loud, _formatter: Formatter): Result<undefined, FmtError> {
 	panicArguments(Fmt.compose(["loud"], [], []), panicSite1);
 }
-export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type LoudWitness = {
 	0: Mutex<Loud>;
 };
@@ -643,33 +679,58 @@ export function main(): undefined {
 								matched = true;
 								moved = true;
 								let v5!: Arguments;
-								const args7: [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>] = [error, error] satisfies [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>];
-								const args8: Argument[] = [Fmt.arg(args7[0], TryLockError.Debug.fmt), Fmt.arg(args7[1], TryLockError.Display.fmt)] satisfies Argument[];
+								const args7: [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>, string] = [
+									error,
+									error,
+									tryLockKind<MutexGuard<number[]>>(error, (value: MutexGuard<number[]>): void => {
+										MutexGuard.drop(value);
+									})
+								] satisfies [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>, string];
+								const args8: Argument[] = [
+									Fmt.arg(args7[0], TryLockError.Debug.fmt),
+									Fmt.arg(args7[1], TryLockError.Display.fmt),
+									Fmt.arg(args7[2], Str.Display.fmt)
+								] satisfies Argument[];
 								v5 = Fmt.compose([
 									"",
 									" ",
+									" ",
 									"\n"
-								], args8, [{
-									arg: 0,
-									fill: " ",
-									align: null,
-									sign: null,
-									alternate: false,
-									zeroPad: false,
-									width: null,
-									precision: null,
-									debugHex: null
-								}, {
-									arg: 1,
-									fill: " ",
-									align: null,
-									sign: null,
-									alternate: false,
-									zeroPad: false,
-									width: null,
-									precision: null,
-									debugHex: null
-								}]);
+								], args8, [
+									{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									},
+									{
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									},
+									{
+										arg: 2,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}
+								]);
 								print(v5);
 							} catch (thrown2) {
 								unwound2 = true;
@@ -1082,7 +1143,7 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [Mutex<Loud>] = [mutex] satisfies [Mutex<Loud>];
 			const args2: Argument[] = [Fmt.arg(args[0], Mutex.Debug(impl3).fmt)] satisfies Argument[];
@@ -1097,11 +1158,11 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
-			const text: string = v;
+			v = RustString.format(v2);
+			const text: RustString = v;
 			let v3!: Arguments;
-			const args3: [string] = [text] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustString] = [text] satisfies [RustString];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
 				fill: " ",
@@ -1128,3 +1189,6 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 		}
 	}
 }
+export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

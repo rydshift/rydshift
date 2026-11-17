@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/sort_order.rs", 73, 22);
 const panicSite1 = Location.at("fixtures/src/sort_order.rs", 81, 17);
@@ -40,15 +40,12 @@ type Loud = {
 export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Loud, other: Loud): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Loud, arg1: Loud) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
@@ -119,17 +116,6 @@ export function le(self: Loud, other: Loud): boolean {
 	print(v);
 	return Cmp.le(U32.PartialOrd, self[0], other[0]);
 }
-export const impl4 = {
-	partialCmp: (arg0: Loud, arg1: Loud) => {
-		return partialCmp(arg0, arg1);
-	},
-	lt: (arg0: Loud, arg1: Loud) => {
-		return lt(arg0, arg1);
-	},
-	le: (arg0: Loud, arg1: Loud) => {
-		return le(arg0, arg1);
-	}
-};
 export function cmp(self: Loud, other: Loud): OrderingType {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -162,33 +148,24 @@ export function cmp(self: Loud, other: Loud): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
-	return cmp(arg0, arg1);
-} };
 type Key = {
 	0: number;
 };
 export function eq2(self: Key, other: Key): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl7 = { eq: (arg0: Key, arg1: Key) => {
-	return eq2(arg0, arg1);
-} };
 export function assertFieldsAreEq2(self: Key): undefined {
 	return;
 }
 export function partialCmp2(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp2(self, other));
 }
-export const impl9 = { partialCmp: (arg0: Key, arg1: Key) => {
-	return partialCmp2(arg0, arg1);
-} };
 export function cmp2(self: Key, other: Key): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl10 = { cmp: (arg0: Key, arg1: Key) => {
-	return cmp2(arg0, arg1);
-} };
 export function drop(self: Key): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -232,24 +209,15 @@ type Nothing = {};
 export function eq3(self: Nothing, other: Nothing): boolean {
 	return true;
 }
-export const impl14 = { eq: (arg0: Nothing, arg1: Nothing) => {
-	return eq3(arg0, arg1);
-} };
 export function partialCmp3(self: Nothing, other: Nothing): Option<OrderingType> {
 	return some(cmp3(self, other));
 }
-export const impl16 = { partialCmp: (arg0: Nothing, arg1: Nothing) => {
-	return partialCmp3(arg0, arg1);
-} };
 export function cmp3(self: Nothing, _other: Nothing): OrderingType {
 	print(Fmt.compose(["compared nothing\n"], [], []));
 	return Ordering.Equal;
 }
-export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
-	return cmp3(arg0, arg1);
-} };
 function scrambled(count: number): number[] {
-	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
+	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (index: number): number => {
 		return U32.rem(U32.wrappingMul(index, 2654435761), 97, panicSite0);
 	}), void 0, {
 		size: 4,
@@ -262,7 +230,7 @@ function scrambled(count: number): number[] {
 	});
 }
 function pairs(): [number, string][] {
-	return Iter.collectVec(Iter.map(Range.new(0, 40), (index: number): [number, string] => {
+	return Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): [number, string] => {
 		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
 	}), void 0, {
 		size: 8,
@@ -281,15 +249,13 @@ function pairs(): [number, string][] {
 	});
 }
 export function main(): undefined {
-	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(6), void 0, "positional"), (argument0) => {
-		return { 0: argument0 };
-	}), void 0, {
+	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(6), void 0, "positional"), pointed$14629720482148429004_230412), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(louds, impl4, {
@@ -298,7 +264,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -316,15 +282,13 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(24), void 0, "positional"), (argument0) => {
-		return { 0: argument0 };
-	}), void 0, {
+	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$14629720482148429004_230447), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortUnstable(louds2, impl4, {
@@ -333,7 +297,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -465,7 +429,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
-	const args11: [number[], number] = [Vec.indexRange(counted, RangeTo.new(10), panicSite5), calls] satisfies [number[], number];
+	const args11: [number[] | SliceMut<number>, number] = [Vec.indexRange(counted, IntegerCrossing.narrowRangeHybrid(RangeTo.new(10)), panicSite5), calls] satisfies [number[] | SliceMut<number>, number];
 	const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"stable ",
@@ -508,7 +472,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
-	const args13: [number[], number] = [Vec.indexRange(counted2, RangeTo.new(10), panicSite7), calls] satisfies [number[], number];
+	const args13: [number[] | SliceMut<number>, number] = [Vec.indexRange(counted2, IntegerCrossing.narrowRangeHybrid(RangeTo.new(10)), panicSite7), calls] satisfies [number[] | SliceMut<number>, number];
 	const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"unstable ",
@@ -536,7 +500,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let wide: bigint[][] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(50), void 0, "positional"), (value: number): bigint[] => {
+	let wide: bigint[][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(50), void 0, "positional"), (value: number): bigint[] => {
 		const repeat: bigint = U64.cast(value, "u32");
 		return Array.from({ length: 13 }, () => {
 			return repeat;
@@ -553,7 +517,7 @@ export function main(): undefined {
 	calls = 0;
 	Vec.sortUnstableBy(wide, (left4: bigint[], right4: bigint[]): OrderingType => {
 		calls = I32.add(calls, 1, panicSite8);
-		return U64.Ord.cmp(Vec.index(left4, 0, panicSite9), Vec.index(right4, 0, panicSite10));
+		return U64.Ord.cmp(Vec.index(left4, IntegerCrossing.narrowHybrid(0), panicSite9), Vec.index(right4, IntegerCrossing.narrowHybrid(0), panicSite10));
 	}, {
 		size: 104,
 		align: 8,
@@ -584,7 +548,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "core::cell::Cell<u32>",
-		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		identity: "6315b99090b481c0aaf1bb58415fbbbc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Cell<number>[];
 	loop: for (const item of scrambled(30)) {
@@ -601,7 +565,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "core::cell::Cell<u32>",
-		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		identity: "6315b99090b481c0aaf1bb58415fbbbc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v9!: Arguments;
@@ -645,7 +609,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Nothing",
-		identity: "400b71573b39adc734b849930ee19ef0",
+		identity: "4d227584444c3b7e416222f4cc718790",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const slice2: Nothing[] = nothing;
@@ -655,7 +619,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Nothing",
-		identity: "400b71573b39adc734b849930ee19ef0",
+		identity: "4d227584444c3b7e416222f4cc718790",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	print(Fmt.compose(["sorted nothing\n"], [], []));
@@ -720,7 +684,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, u32)",
-		identity: "59cba6803244f41033314105098fca99",
+		identity: "e5d36017c9e5db20c05cee573c55b941",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
@@ -728,7 +692,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, usize)",
-		identity: "45282a57b6708224ec1a0c96aeb0d28b",
+		identity: "b43c0cd441b4f95ddcac09db5d621828",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	let v11!: Arguments;
@@ -750,7 +714,7 @@ export function main(): undefined {
 	let before!: number[] | SliceMut<number>;
 	let nth!: Ref<number>;
 	let after!: number[] | SliceMut<number>;
-	const patternValue = Vec.selectNthUnstable(selected, 12, U32.PartialOrd, {
+	const patternValue = Vec.selectNthUnstable(selected, IntegerCrossing.narrowHybrid(12), U32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -761,14 +725,14 @@ export function main(): undefined {
 	});
 	true && (before = patternValue[0], true) && (nth = patternValue[1], true) && (after = patternValue[2], true);
 	let v12!: Arguments;
-	const args23: [number, number, Ref<number>] = [
-		Vec.len(before),
-		Vec.len(after),
+	const args23: [number | bigint, number | bigint, Ref<number>] = [
+		IntegerCrossing.wideHybrid(Vec.len(before)),
+		IntegerCrossing.wideHybrid(Vec.len(after)),
 		nth
-	] satisfies [number, number, Ref<number>];
+	] satisfies [number | bigint, number | bigint, Ref<number>];
 	const args24: Argument[] = [
 		Fmt.arg(args23[0], Usize.Display.fmt),
-		Fmt.arg(args23[2], RefRecord.fmt(U32.Display).fmt),
+		Fmt.arg(args23[2], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt),
 		Fmt.arg(args23[1], Usize.Display.fmt)
 	] satisfies Argument[];
 	v12 = Fmt.compose([
@@ -814,7 +778,7 @@ export function main(): undefined {
 	print(v12);
 	let selected2: [number, string][] = pairs();
 	let nth2!: Ref<[number, string]>;
-	const patternValue2 = Vec.selectNthUnstableByKey(selected2, 20, (pair3: [number, string]): number => {
+	const patternValue2 = Vec.selectNthUnstableByKey(selected2, IntegerCrossing.narrowHybrid(20), (pair3: [number, string]): number => {
 		return pair3[0];
 	}, U32.PartialOrd, {
 		size: 8,
@@ -850,7 +814,7 @@ export function main(): undefined {
 	const value5: [number, string] = [9, "z"] satisfies [number, string];
 	nth2.v = value5;
 	let v14!: Arguments;
-	const args27: [[number, string][]] = [Vec.indexRange(selected2, Range.new(18, 23), panicSite13)] satisfies [[number, string][]];
+	const args27: [[number, string][] | SliceMut<[number, string]>] = [Vec.indexRange(selected2, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(18, 23)), panicSite13)] satisfies [[number, string][] | SliceMut<[number, string]>];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["", "\n"], args28, [{
 		arg: 0,
@@ -864,18 +828,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new(0, 4), (argument0) => {
-		return { 0: argument0 };
-	}), void 0, {
+	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$14629720482148429004_231112), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.selectNthUnstableByObjects(louds3, 1, (left6: Loud, right6: Loud): OrderingType => {
+	Vec.selectNthUnstableByObjects(louds3, IntegerCrossing.narrowHybrid(1), (left6: Loud, right6: Loud): OrderingType => {
 		return U32.Ord.cmp(right6[0], left6[0]);
 	}, {
 		size: 4,
@@ -883,7 +845,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
@@ -901,8 +863,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	const louds4: Loud[] = Iter.collectVec(Iter.map(Range.new(0, 40), (index: number): Loud => {
-		const c: boolean = U32.PartialEq.eq(index, 3);
+	const louds4: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): Loud => {
+		const c: boolean = {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(index, 3);
 		let v18!: number;
 		if (c) {
 			v18 = 0;
@@ -916,7 +881,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21",
+		identity: "1dcb2ea15d3975a6b0d982a19448418f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v19!: Arguments;
@@ -997,8 +962,8 @@ export function main(): undefined {
 		"a",
 		"bb",
 		"ccc"
-	] satisfies string[], (text: string): number => {
-		return Str.len(text);
+	] satisfies string[], (text: string): number | bigint => {
+		return IntegerCrossing.wideHybrid(Str.len(text));
 	}, Usize.PartialOrd)] satisfies [boolean];
 	const args40: Argument[] = [Fmt.arg(args39[0], Bool.Display.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["", "\n"], args40, [{
@@ -1037,15 +1002,13 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseComparisonPanics(): undefined {
-	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(40), void 0, "positional"), (argument0) => {
-		return { 0: argument0 };
-	}), dropGlue1, {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$14629720482148429004_231395), dropGlue1, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Noisy",
-		identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+		identity: "c0ad2e760229adecb07d74dcbee4c707",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1054,7 +1017,10 @@ export function panicCaseComparisonPanics(): undefined {
 			let calls: number = 0;
 			Vec.sortBy(values, (left: Noisy, right: Noisy): OrderingType => {
 				calls = I32.add(calls, 1, panicSite14);
-				if (I32.PartialEq.eq(calls, 70)) {
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(calls, 70)) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -1078,7 +1044,7 @@ export function panicCaseComparisonPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::sort_order::Noisy",
-				identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+				identity: "c0ad2e760229adecb07d74dcbee4c707",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
@@ -1096,15 +1062,13 @@ export function panicCaseComparisonPanics(): undefined {
 	}
 }
 export function panicCaseUnstableComparisonPanics(): undefined {
-	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(40), void 0, "positional"), (argument0) => {
-		return { 0: argument0 };
-	}), dropGlue1, {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$14629720482148429004_231459), dropGlue1, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Noisy",
-		identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+		identity: "c0ad2e760229adecb07d74dcbee4c707",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1113,7 +1077,10 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 			let calls: number = 0;
 			Vec.sortUnstableBy(values, (left: Noisy, right: Noisy): OrderingType => {
 				calls = I32.add(calls, 1, panicSite16);
-				if (I32.PartialEq.eq(calls, 90)) {
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(calls, 90)) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -1137,7 +1104,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::sort_order::Noisy",
-				identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+				identity: "c0ad2e760229adecb07d74dcbee4c707",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
@@ -1197,7 +1164,7 @@ export function panicCaseSelectPastTheEnd(): undefined {
 		3
 	] satisfies number[];
 	const slice: number[] = values;
-	Vec.selectNthUnstable(Vec.sliceMut(slice, 0, Vec.len(slice)), 5, I32.PartialOrd, {
+	Vec.selectNthUnstable(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(5), I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1224,7 +1191,10 @@ export function panicCaseCachedKeyPanics(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByCachedKey(values, (value: number): Key => {
-		if (U32.PartialEq.eq(value, 9)) {
+		if ({
+			...U32.PartialEq,
+			isEq: true
+		}.eq(value, 9)) {
 			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite18);
 		}
 		return { 0: value } satisfies Key;
@@ -1234,7 +1204,7 @@ export function panicCaseCachedKeyPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, u32)",
-		identity: "59cba6803244f41033314105098fca99",
+		identity: "e5d36017c9e5db20c05cee573c55b941",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
@@ -1242,8 +1212,76 @@ export function panicCaseCachedKeyPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, usize)",
-		identity: "45282a57b6708224ec1a0c96aeb0d28b",
+		identity: "b43c0cd441b4f95ddcac09db5d621828",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	return;
 }
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = {
+	partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+		return partialCmp(arg0, arg1);
+	},
+	lt: (arg0: Loud, arg1: Loud, _at?: Location) => {
+		return lt(arg0, arg1);
+	},
+	le: (arg0: Loud, arg1: Loud, _at?: Location) => {
+		return le(arg0, arg1);
+	}
+};
+export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl9 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl10 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp2(arg0, arg1);
+} };
+export const impl14 = { eq: (arg0: Nothing, arg1: Nothing, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl16 = { partialCmp: (arg0: Nothing, arg1: Nothing, _at?: Location) => {
+	return partialCmp3(arg0, arg1);
+} };
+export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
+	return cmp3(arg0, arg1);
+} };
+const pointed$14629720482148429004_230412: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:230412", pointed$14629720482148429004_230412);
+const pointed$14629720482148429004_230447: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:230447", pointed$14629720482148429004_230447);
+const pointed$14629720482148429004_231112: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:231112", pointed$14629720482148429004_231112);
+const pointed$14629720482148429004_231395: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:231395", pointed$14629720482148429004_231395);
+const pointed$14629720482148429004_231459: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:231459", pointed$14629720482148429004_231459);

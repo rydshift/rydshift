@@ -1,0 +1,32 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Fmt, print, ref, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/pin_box_mutation.rs", 7, 5);
+export function main(): undefined {
+	let boxed: number = 4;
+	const place: Ref<number> = ref(() => {
+		return boxed;
+	}, (value: number) => {
+		boxed = value;
+	});
+	place.v = U32.add(place.v, 3, panicSite0);
+	let v!: Arguments;
+	const args: [number] = [boxed] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

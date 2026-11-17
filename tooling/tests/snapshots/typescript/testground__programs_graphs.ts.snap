@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Vec, Mem, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout, MapIter } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Island, Vec, Mem, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout, MapIter, FlatMapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_graphs.rs", 19, 22);
 const panicSite1 = Location.at("tooling/testground/src/programs_graphs.rs", 21, 26);
 const panicSite2 = Location.at("tooling/testground/src/programs_graphs.rs", 34, 16);
@@ -90,7 +90,7 @@ const Graph = {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<(usize, u64)>",
-			identity: "25f2856c5426869026e47f90d00f5eb0",
+			identity: "135554089d6fea8a875b8f0ff2e5e69e",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		loop: for (const item of edges) {
@@ -237,7 +237,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "core::cmp::Reverse<usize>",
-			identity: "799ffaac5b9e887f428315082e58a72c",
+			identity: "943b37674ac62dca8a7820f2df134d80",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		let order: (number | bigint)[] = Vec.made(Vec.new(), {
@@ -290,7 +290,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<u64>",
-			identity: "1d5d1f1ff8b1b1e7788786c1286155e8",
+			identity: "4f30f5a77cd2f59f0369751829f5b75e",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -305,7 +305,7 @@ const Graph = {
 			copy: true,
 			freeze: true,
 			name: "core::cmp::Reverse<(u64, usize)>",
-			identity: "4f851c0c99993a492cb2beda317570fd",
+			identity: "81c8d3c341fa6dec8b7ec7ffd2cf2020",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		const value: Option<bigint> = some(0n);
@@ -812,14 +812,18 @@ const Matrix = {
 	} & {
 		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	}, layout0: SortLayout | undefined): Matrix<T> {
-		const values: T[] = Iter.collectVec(Iter.map(Iter.flatMap<number | bigint, MapIter<number | bigint, [number | bigint, number | bigint]>, [number | bigint, number | bigint]>(Range.new<number | bigint>(0, self.columns), (column: number | bigint): MapIter<number | bigint, [number | bigint, number | bigint]> => {
-			const s: Range<number | bigint> = Range.new<number | bigint>(0, self.rows);
+		const s2: Range<number | bigint> = Range.new<number | bigint>(0, self.columns);
+		const self2: Matrix<T> = self;
+		const s3: FlatMapIter<number | bigint, MapIter<number | bigint, [number | bigint, number | bigint]>, [number | bigint, number | bigint]> = Iter.flatMap<number | bigint, MapIter<number | bigint, [number | bigint, number | bigint]>, [number | bigint, number | bigint]>(s2, (column: number | bigint): MapIter<number | bigint, [number | bigint, number | bigint]> => {
+			const s: Range<number | bigint> = Range.new<number | bigint>(0, self2.rows);
 			const column2: number | bigint = column;
 			return Iter.map(s, (row: number | bigint): [number | bigint, number | bigint] => {
 				return [row, column2] satisfies [number | bigint, number | bigint];
 			});
-		}, "keeps"), (place: [number | bigint, number | bigint]): T => {
-			return dictionary1.clone(index<T>(self, place, panicSite34));
+		}, "keeps");
+		const self3: Matrix<T> = self;
+		const values: T[] = Iter.collectVec(Iter.map(s3, (place: [number | bigint, number | bigint]): T => {
+			return dictionary1.clone(index<T>(self3, place, panicSite34));
 		}), void 0, layout0);
 		return Matrix.make<T>(self.columns, self.rows, values);
 	},
@@ -1105,8 +1109,11 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 }, dictionary4: {
 	readonly default: () => T;
 }): T {
-	return Iter.fold(Range.new<number | bigint>(0, matrix.rows), dictionary4.default(), (total: T, index2: number | bigint): T => {
-		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number | bigint, number | bigint], panicSite48)), panicSite49);
+	const s: Range<number | bigint> = Range.new<number | bigint>(0, matrix.rows);
+	const s2: T = dictionary4.default();
+	const matrix2: Matrix<T> = matrix;
+	return Iter.fold(s, s2, (total: T, index2: number | bigint): T => {
+		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix2, [index2, index2] satisfies [number | bigint, number | bigint], panicSite48)), panicSite49);
 	});
 }
 function matrices(): undefined {
@@ -1336,9 +1343,7 @@ function matrices(): undefined {
 		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
 		Matrix.map<number, number, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"]>(floats, (argument0_: number): number => {
-			return F64.round(argument0_);
-		}, F64.Clone, F64.Clone, {
+		}["call"]>(floats, pointed$1743228593190514389_172402, F64.Clone, F64.Clone, {
 			size: 8,
 			align: 8,
 			copy: true,
@@ -1567,3 +1572,9 @@ export function impl13<T>(dictionary1: {
 	} };
 	return record8;
 }
+const pointed$1743228593190514389_172402: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number): number => {
+	return F64.round(argument0_);
+};
+Island.registerValue("1743228593190514389:172402", pointed$1743228593190514389_172402);

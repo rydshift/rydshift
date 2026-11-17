@@ -1,0 +1,312 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, panicLiteral, unwinding, Option, RangeInclusive, Iter, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+function shown<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [T] = [value] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function pointer(text: string): boolean {
+	return Option.isSomeAnd(Str.stripPrefix(text, "0x"), (digits: string): boolean => {
+		return !Str.isEmpty(digits) && Iter.all(Str.chars(digits), (digit: string): boolean => {
+			return Char.isAsciiDigit(digit) || RangeInclusive.containsWith(RangeInclusive.chars("a", "f"), digit, Char.PartialOrd);
+		});
+	});
+}
+export function main(): undefined {
+	const waker: Waker = Waker.noop();
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Waker] = [waker] satisfies [Waker];
+	const args2: Argument[] = [Fmt.arg(args[0], Waker.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	const text: RustString = v;
+	let patternValue: Option<[string, string]> = Str.splitOnce(text.text, ", vtable: ");
+	let matched: boolean = false;
+	let data!: string;
+	let rest!: string;
+	if (!matched && true && patternValue !== null && true && (data = patternValue[0], true) && (rest = patternValue[1], true)) {
+		matched = true;
+		let v3!: Arguments;
+		const args3: [string] = [data] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		let v4!: Arguments;
+		const args5: [boolean] = [Option.isSomeAnd(Str.stripSuffix(rest, " }"), pointer)] satisfies [boolean];
+		const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		let v5!: Arguments;
+		const args7: [RustString] = [text] satisfies [RustString];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["no vtable in ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let v6!: RustString;
+	let v7!: Arguments;
+	const args9: [Waker] = [waker] satisfies [Waker];
+	const args10: Argument[] = [Fmt.arg(args9[0], Waker.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", ""], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v6 = RustString.format(v7);
+	const pretty: RustString = v6;
+	loop: for (const item of Str.lines(pretty.text)) {
+		const line: string = item;
+		let patternValue2: Option<string> = Str.stripPrefix(Str.trim(line), "vtable: ");
+		let matched2: boolean = false;
+		let vtable!: string;
+		if (!matched2 && true && patternValue2 !== null && (vtable = patternValue2, true)) {
+			matched2 = true;
+			let v8!: Arguments;
+			const args11: [number | bigint, boolean] = [IntegerCrossing.wideHybrid(Str.len(vtable)), Option.isSomeAnd(Str.stripSuffix(vtable, ","), pointer)] satisfies [number | bigint, boolean];
+			const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"vtable ",
+				" ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		}
+		if (!matched2 && true && patternValue2 === null) {
+			matched2 = true;
+			let v9!: Arguments;
+			const args13: [string] = [line] satisfies [string];
+			const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+		}
+		if (!matched2) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v10!: RustString;
+	let v11!: Arguments;
+	const args15: [Waker] = [waker] satisfies [Waker];
+	const args16: Argument[] = [Fmt.arg(args15[0], Waker.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", ""], args16, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 8,
+		precision: null,
+		debugHex: null
+	}]);
+	v10 = RustString.format(v11);
+	const padded: RustString = v10;
+	let v12!: Arguments;
+	const args17: [boolean] = [Str.startsWith(padded.text, "Waker { data:      0x0, vtable: ")] satisfies [boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args19: [boolean] = [{
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(shown<Waker>(Waker.Clone.clone(waker), Waker.Debug), text)] satisfies [boolean];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const context: Context = Context.fromWaker(waker);
+	let v14!: Arguments;
+	let v15!: RustString;
+	let v16!: Arguments;
+	const args21: [Context] = [context] satisfies [Context];
+	const args22: Argument[] = [Fmt.arg(args21[0], Context.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", ""], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v15 = RustString.format(v16);
+	const s: RustString = v15;
+	let v17!: RustString;
+	let v18!: Arguments;
+	const args23: [RustString] = [text] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["Context { waker: ", " }"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v17 = RustString.format(v18);
+	const args25: [boolean] = [{
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(s, v17)] satisfies [boolean];
+	const args26: Argument[] = [Fmt.arg(args25[0], Bool.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}

@@ -1,0 +1,324 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, unwinding, Rc, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+function dropGlue0(value: Rc<number>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Dyn<unknown, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue3(value: Dyn<unknown, Wrapped<unknown>>): void {
+	Dyn.drop({
+		data: value.data[0],
+		layout: value.layout,
+		vtable: value.vtable
+	});
+}
+function dropGlue2(value: Dyn<unknown, Rc<Wrapped<unknown>>>): void {
+	if (Rc.drop(value.data)) {
+		dropGlue3({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue4(value: Rc<Wrapped<number>>): void {
+	Rc.drop(value);
+}
+type Wrapped<Value> = {
+	0: Value;
+};
+export function main(): undefined {
+	const original: Rc<number> = Rc.new(9);
+	{
+		let unwound6 = false;
+		try {
+			const vt = Rc.Debug(U32.Debug);
+			const shown: unknown = {
+				data: Rc.Clone<number>().clone(original),
+				layout: {
+					size: 8,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::rcs::rc::Rc<u32>",
+					identity: "f33ab22a8836ba7d6ef138af9e8292f9",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Debug: vt,
+					[Dyn.DROP_GLUE]: dropGlue0
+				}
+			};
+			let live = true;
+			{
+				let unwound5 = false;
+				try {
+					let v!: Arguments;
+					const args: [unknown] = [shown] satisfies [unknown];
+					const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+						"fmt"(value: unknown, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}).fmt)] satisfies Argument[];
+					v = Fmt.compose(["", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					let v2!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(original))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["owners ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live = false;
+					Dyn.drop(shown);
+					let v3!: Arguments;
+					const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(original))] satisfies [number | bigint];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["owners ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const countedSource: Rc<number> = Rc.new(11);
+					{
+						let unwound4 = false;
+						try {
+							const vt2 = U32.Debug;
+							const counted: Dyn<unknown, Rc<unknown>> = {
+								data: Rc.Clone<number>().clone(countedSource),
+								layout: {
+									size: 4,
+									align: 4,
+									copy: true,
+									freeze: true,
+									name: "u32",
+									identity: "79f19461b401588885a89e43144b08f1",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt2,
+									Debug: vt2
+								}
+							};
+							let live2 = true;
+							{
+								let unwound3 = false;
+								try {
+									let v4!: Arguments;
+									const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(countedSource))] satisfies [number | bigint];
+									const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["counted ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									live2 = false;
+									dropGlue1(counted);
+									let v5!: Arguments;
+									const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(countedSource))] satisfies [number | bigint];
+									const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["counted ", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									const fieldedSource: Rc<Wrapped<number>> = Rc.new({ 0: 13 } satisfies Wrapped<number>);
+									{
+										let unwound2 = false;
+										try {
+											const vt3 = U32.Debug;
+											const fielded: Dyn<unknown, Rc<Wrapped<unknown>>> = {
+												data: Rc.Clone<Wrapped<number>>().clone(fieldedSource),
+												layout: {
+													size: 4,
+													align: 4,
+													copy: true,
+													freeze: true,
+													name: "u32",
+													identity: "79f19461b401588885a89e43144b08f1",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {
+													...vt3,
+													Debug: vt3
+												}
+											};
+											let live3 = true;
+											{
+												let unwound = false;
+												try {
+													let v6!: Arguments;
+													const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fieldedSource))] satisfies [number | bigint];
+													const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["fielded ", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													live3 = false;
+													dropGlue2(fielded);
+													let v7!: Arguments;
+													const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fieldedSource))] satisfies [number | bigint];
+													const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+													v7 = Fmt.compose(["fielded ", "\n"], args14, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v7);
+													return;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														if (live3) {
+															dropGlue2(fielded);
+														}
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														if (live3) {
+															dropGlue2(fielded);
+														}
+													}
+												}
+											}
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												dropGlue4(fieldedSource);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												dropGlue4(fieldedSource);
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (live2) {
+											dropGlue1(counted);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (live2) {
+											dropGlue1(counted);
+										}
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue0(countedSource);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue0(countedSource);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live) {
+							Dyn.drop(shown);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live) {
+							Dyn.drop(shown);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue0(original);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue0(original);
+			}
+		}
+	}
+}

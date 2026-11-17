@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, U128, Usize, IntegerCrossing, Bool, Char, Ascii, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_algorithms.rs", 9, 13);
 const panicSite1 = Location.at("fixtures/src/program_algorithms.rs", 33, 14);
@@ -143,8 +143,8 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function runLengthEncode(text: string): [string, number][] {
-	let encoded: [string, number][] = Vec.made(Vec.new(), {
+function runLengthEncode(text: string): [string, number | bigint][] {
+	let encoded: [string, number | bigint][] = Vec.made(Vec.new(), {
 		size: 16,
 		align: 8,
 		niche: {
@@ -158,35 +158,38 @@ function runLengthEncode(text: string): [string, number][] {
 		name: "(char, usize)",
 		identity: "ad5d7edf824f5b7fca145670dc4c0f5f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies [string, number][];
+	}) satisfies [string, number | bigint][];
 	loop: for (const item of Str.chars(text)) {
 		const character: string = item;
 		let last!: Ref<string>;
-		let count!: Ref<number>;
-		let patternValue: Option<Ref<[string, number]>> = Vec.lastMut(encoded);
+		let count!: Ref<number | bigint>;
+		let patternValue: Option<Ref<[string, number | bigint]>> = Vec.lastMut(encoded);
 		if (true && patternValue !== null && true && (last = ref(() => {
-			return unwrapSome<Ref<[string, number]>>(patternValue).v[0];
+			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[0];
 		}, (value2: string) => {
-			return unwrapSome<Ref<[string, number]>>(patternValue).v[0] = value2;
+			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[0] = value2;
 		}), true) && (count = ref(() => {
-			return unwrapSome<Ref<[string, number]>>(patternValue).v[1];
-		}, (value3: number) => {
-			return unwrapSome<Ref<[string, number]>>(patternValue).v[1] = value3;
-		}), true) && Char.PartialEq.eq(last.v, character)) {
+			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[1];
+		}, (value3: number | bigint) => {
+			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[1] = value3;
+		}), true) && {
+			...Char.PartialEq,
+			isEq: true
+		}.eq(last.v, character)) {
 			count.v = Usize.add(count.v, 1, panicSite0);
 			continue loop;
 		}
-		Vec.push(encoded, [character, 1] satisfies [string, number]);
+		Vec.push(encoded, [character, 1] satisfies [string, number | bigint]);
 	}
 	return encoded;
 }
-function runLengthDecode(encoded: [string, number][]): string {
-	return Iter.collectString(Iter.flatMap<[string, number], RepeatNIter<string>, string>(Vec.iter(encoded), (parameter: [string, number]): RepeatNIter<string> => {
+function runLengthDecode(encoded: [string, number | bigint][] | SliceMut<[string, number | bigint]>): RustString {
+	return RustString.collectChars(Iter.flatMap<[string, number | bigint], RepeatNIter<string>, string>(Vec.iter(encoded), (parameter: [string, number | bigint]): RepeatNIter<string> => {
 		let character!: string;
-		let count!: number;
+		let count!: number | bigint;
 		const patternValue = parameter;
 		true && (character = patternValue[0], true) && (count = patternValue[1], true);
-		return Iter.repeatN(character, count, Char.Clone);
+		return Iter.repeatN(character, IntegerCrossing.narrowHybrid(count), Char.Clone);
 	}, "keeps"));
 }
 function shiftAscii(character: string, amount: number): string {
@@ -203,12 +206,12 @@ function shiftAscii(character: string, amount: number): string {
 	const base: number = v4;
 	return Char.fromU8(U8.Add.add(base, U8.rem(U8.Add.add(U8.sub(byte, base, panicSite1), amount, panicSite2), 26, panicSite2), panicSite3));
 }
-function caesar(text: string, amount: number): string {
-	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
+function caesar(text: string, amount: number): RustString {
+	return RustString.collectChars(Iter.map(Str.chars(text), (character: string): string => {
 		return shiftAscii(character, U8.rem(amount, 26, panicSite4));
 	}));
 }
-function vigenere(text: string, key: string): string {
+function vigenere(text: string, key: string): RustString {
 	const shifts: number[] = Iter.collectVec(Iter.map(Iter.filter(Str.bytes(key), (byte: number): boolean => {
 		return Ascii.isAsciiAlphabetic(byte);
 	}), (byte2: number): number => {
@@ -222,10 +225,10 @@ function vigenere(text: string, key: string): string {
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let keyIndex: number = 0;
-	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
+	let keyIndex: number | bigint = 0;
+	return RustString.collectChars(Iter.map(Str.chars(text), (character: string): string => {
 		if (Char.isAsciiAlphabetic(character)) {
-			const shifted: string = shiftAscii(character, Vec.index(shifts, Usize.rem(keyIndex, Vec.len(shifts), panicSite6), panicSite7));
+			const shifted: string = shiftAscii(character, Vec.index(shifts, Usize.rem(keyIndex, IntegerCrossing.wideHybrid(Vec.len(shifts)), panicSite6), panicSite7));
 			keyIndex = Usize.add(keyIndex, 1, panicSite8);
 			return shifted;
 		} else {
@@ -234,9 +237,7 @@ function vigenere(text: string, key: string): string {
 	}));
 }
 function normalizedCharacters(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), (argument0_: string): ToLowercase => {
-		return Char.toLowercase(argument0_);
-	}, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$14629720482148429004_189119, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -256,7 +257,13 @@ function normalizedCharacters(text: string): string[] {
 }
 function palindrome(text: string): boolean {
 	const characters: string[] = normalizedCharacters(text);
-	return Iter.eq(Vec.iter(characters), Iter.rev(Vec.iter(characters)), RefRecord.sharedPartialEq(Char.PartialEq));
+	return Iter.eq(Vec.iter(characters), Iter.rev(Vec.iter(characters)), {
+		...RefRecord.sharedPartialEq({
+			...Char.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	});
 }
 function anagram(left: string, right: string): boolean {
 	let left2: string[] = normalizedCharacters(left);
@@ -291,10 +298,16 @@ function anagram(left: string, right: string): boolean {
 		identity: "e866b71937db8ff78d5e938f3bd33ce0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	return Vec.PartialEq(Char.PartialEq).eq(left2, right2);
+	return {
+		...Vec.PartialEq({
+			...Char.PartialEq,
+			isEq: true
+		}, Location.std().slices.sliceNeElement),
+		isEq: true
+	}.eq(left2, right2);
 }
-function wordWrap(text: string, width: number): string[] {
-	let lines: string[] = Vec.made(Vec.new(), {
+function wordWrap(text: string, width: number | bigint): RustString[] {
+	let lines: RustString[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -306,40 +319,40 @@ function wordWrap(text: string, width: number): string[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies string[];
-	let current: string = "";
+	}) satisfies RustString[];
+	let current: RustString = RustString.new();
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
-		if (!Str.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(Str.len(current), Str.len(word), panicSite9), 1, panicSite9), width)) {
+		if (!RustString.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(RustString.len(current)), IntegerCrossing.wideHybrid(Str.len(word)), panicSite9), 1, panicSite9), width)) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
-			}, (value2: string) => {
+			}, (value2: RustString) => {
 				current = value2;
-			}), ""));
+			}), RustString.new()));
 		}
-		if (!Str.isEmpty(current)) {
-			const string_: Ref<string> = ref(() => {
+		if (!RustString.isEmpty(current)) {
+			const string_: Ref<RustString> = ref(() => {
 				return current;
-			}, (value3: string) => {
+			}, (value3: RustString) => {
 				current = value3;
 			});
-			string_.v = Str.push(string_.v, " ");
+			string_.v = RustString.push(string_.v, " ");
 		}
-		const string_2: Ref<string> = ref(() => {
+		const string_2: Ref<RustString> = ref(() => {
 			return current;
-		}, (value4: string) => {
+		}, (value4: RustString) => {
 			current = value4;
 		});
-		string_2.v = Str.pushStr(string_2.v, word);
+		string_2.v = RustString.pushStr(string_2.v, word);
 	}
-	if (!Str.isEmpty(current)) {
+	if (!RustString.isEmpty(current)) {
 		Vec.push(lines, current);
 	}
 	return lines;
 }
-function toRoman(value2: number): string {
+function toRoman(value2: number): RustString {
 	const symbols: [number, string][] = [
 		[1e3, "M"] satisfies [number, string],
 		[900, "CM"] satisfies [number, string],
@@ -355,7 +368,7 @@ function toRoman(value2: number): string {
 		[4, "IV"] satisfies [number, string],
 		[1, "I"] satisfies [number, string]
 	] satisfies [number, string][];
-	let result: string = "";
+	let result: RustString = RustString.new();
 	loop: for (const item of symbols.slice()) {
 		const item2: [number, string] = item;
 		let number_!: number;
@@ -364,12 +377,12 @@ function toRoman(value2: number): string {
 		true && (number_ = patternValue[0], true) && (symbol_ = patternValue[1], true);
 		loop2: while (true) {
 			if (Cmp.ge(U32.PartialOrd, value2, number_)) {
-				const string_: Ref<string> = ref(() => {
+				const string_: Ref<RustString> = ref(() => {
 					return result;
-				}, (value3: string) => {
+				}, (value3: RustString) => {
 					result = value3;
 				});
-				string_.v = Str.pushStr(string_.v, symbol_);
+				string_.v = RustString.pushStr(string_.v, symbol_);
 				value2 = U32.sub(value2, number_, panicSite10);
 			} else {
 				break loop2;
@@ -393,9 +406,9 @@ function fromRoman(text: string): Option<number> {
 	}
 	const values: number[] = unwrapSome<number[]>(try_);
 	let total: number = 0;
-	loop: for (const item of Range.new(0, Vec.len(values))) {
-		const index: number = item;
-		if (Option.isSomeAnd(Vec.get(values, Usize.Add.add(index, 1, panicSite11)), (next: number): boolean => {
+	loop: for (const item of Range.new<number | bigint>(0, IntegerCrossing.wideHybrid(Vec.len(values)))) {
+		const index: number | bigint = item;
+		if (Option.isSomeAnd(Vec.get(values, IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite11))), (next: number): boolean => {
 			return Cmp.lt(U32.PartialOrd, Vec.index(values, index, panicSite12), next);
 		})) {
 			total = I32.sub(total, I32.cast(Vec.index(values, index, panicSite13), "u32"), panicSite14);
@@ -408,7 +421,10 @@ function fromRoman(text: string): Option<number> {
 		return null;
 	}
 	const total2: number = unwrapSome<number>(try_2);
-	return Str.PartialEq.eq(toRoman(total2), text) ? some(total2) : null;
+	return {
+		...RustString.PartialEqStr,
+		isEq: true
+	}.eq(toRoman(total2), text) ? some(total2) : null;
 }
 function value(character: string): Option<number> {
 	let matched: boolean = false;
@@ -446,9 +462,12 @@ function value(character: string): Option<number> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function convertBaseU64(value2: bigint, base: number): string {
-	if (U64.PartialEq.eq(value2, 0n)) {
-		return "0";
+function convertBaseU64(value2: bigint, base: number): RustString {
+	if ({
+		...U64.PartialEq,
+		isEq: true
+	}.eq(value2, 0n)) {
+		return RustString.from("0");
 	}
 	let output: string[] = Vec.made(Vec.new(), {
 		size: 4,
@@ -467,18 +486,18 @@ function convertBaseU64(value2: bigint, base: number): string {
 	}) satisfies string[];
 	loop: while (true) {
 		if (Cmp.gt(U64.PartialOrd, value2, 0n)) {
-			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), Usize.cast(U64.rem(value2, U64.cast(base, "u32"), panicSite17), "u64"), panicSite18)));
+			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), IntegerCrossing.narrowHybrid(Usize.cast(U64.rem(value2, U64.cast(base, "u32"), panicSite17), "u64")), panicSite18)));
 			value2 = U64.div(value2, U64.cast(base, "u32"), panicSite19);
 		} else {
 			break loop;
 		}
 	}
-	return Iter.collectString(Iter.rev(Vec.intoIter(output, void 0, "positional")));
+	return RustString.collectChars(Iter.rev(Vec.intoIter<string>(output, void 0, "positional")));
 }
 var DIGITSCell: {
-	v: number[];
+	v: number[] | SliceMut<number>;
 } | undefined;
-function DIGITS(): number[] {
+function DIGITS(): number[] | SliceMut<number> {
 	if (DIGITSCell === void 0) {
 		DIGITSCell = { v: [
 			48,
@@ -521,9 +540,12 @@ function DIGITS(): number[] {
 	}
 	return DIGITSCell.v;
 }
-function convertBaseU128(value2: bigint, base: number): string {
-	if (U128.PartialEq.eq(value2, 0n)) {
-		return "0";
+function convertBaseU128(value2: bigint, base: number): RustString {
+	if ({
+		...U128.PartialEq,
+		isEq: true
+	}.eq(value2, 0n)) {
+		return RustString.from("0");
 	}
 	let output: string[] = Vec.made(Vec.new(), {
 		size: 4,
@@ -542,18 +564,18 @@ function convertBaseU128(value2: bigint, base: number): string {
 	}) satisfies string[];
 	loop: while (true) {
 		if (Cmp.gt(U128.PartialOrd, value2, 0n)) {
-			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), Usize.cast(U128.rem(value2, U128.cast(base, "u32"), panicSite20), "u128"), panicSite21)));
+			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), IntegerCrossing.narrowHybrid(Usize.cast(U128.rem(value2, U128.cast(base, "u32"), panicSite20), "u128")), panicSite21)));
 			value2 = U128.div(value2, U128.cast(base, "u32"), panicSite22);
 		} else {
 			break loop;
 		}
 	}
-	return Iter.collectString(Iter.rev(Vec.intoIter(output, void 0, "positional")));
+	return RustString.collectChars(Iter.rev(Vec.intoIter<string>(output, void 0, "positional")));
 }
 var DIGITS2Cell: {
-	v: number[];
+	v: number[] | SliceMut<number>;
 } | undefined;
-function DIGITS2(): number[] {
+function DIGITS2(): number[] | SliceMut<number> {
 	if (DIGITS2Cell === void 0) {
 		DIGITS2Cell = { v: [
 			48,
@@ -596,8 +618,8 @@ function DIGITS2(): number[] {
 	}
 	return DIGITS2Cell.v;
 }
-function sieve(limit: number): number[] {
-	let prime: boolean[] = Vec.made(Vec.fromElem(true, Usize.Add.add(limit, 1, panicSite23), Bool.Clone), {
+function sieve(limit: number | bigint): (number | bigint)[] {
+	let prime: boolean[] = Vec.made(Vec.fromElem(true, IntegerCrossing.narrowHybrid(Usize.Add.add(limit, 1, panicSite23)), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -613,21 +635,21 @@ function sieve(limit: number): number[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let value2!: Ref<boolean>;
-	let patternValue: Option<Ref<boolean>> = Vec.getMut(prime, 0);
+	let patternValue: Option<Ref<boolean>> = Vec.getMut(prime, IntegerCrossing.narrowHybrid(0));
 	if (true && patternValue !== null && (value2 = patternValue, true)) {
 		value2.v = false;
 	}
 	let value3!: Ref<boolean>;
-	let patternValue2: Option<Ref<boolean>> = Vec.getMut(prime, 1);
+	let patternValue2: Option<Ref<boolean>> = Vec.getMut(prime, IntegerCrossing.narrowHybrid(1));
 	if (true && patternValue2 !== null && (value3 = patternValue2, true)) {
 		value3.v = false;
 	}
-	let candidate: number = 2;
+	let candidate: number | bigint = 2;
 	loop: while (true) {
 		if (Cmp.le(Usize.PartialOrd, Usize.Mul.mul(candidate, candidate, panicSite24), limit)) {
 			if (Vec.index(prime, candidate, panicSite25)) {
-				loop2: for (const item of Iter.stepBy(RangeInclusive.new(Usize.Mul.mul(candidate, candidate, panicSite26), limit, Usize), candidate)) {
-					const multiple: number = item;
+				loop2: for (const item of Iter.stepBy(RangeInclusive.new<number | bigint>(Usize.Mul.mul(candidate, candidate, panicSite26), limit, Usize), IntegerCrossing.narrowHybrid(candidate))) {
+					const multiple: number | bigint = item;
 					Vec.indexMut(prime, multiple, panicSite27).v = false;
 				}
 			}
@@ -636,8 +658,12 @@ function sieve(limit: number): number[] {
 			break loop;
 		}
 	}
-	return Iter.collectVec(Iter.filterMap(Iter.enumerate(Vec.intoIter(prime, void 0, "positional")), (parameter: [number, boolean]): Option<number> => {
-		let number_!: number;
+	return Iter.collectVec(Iter.filterMap(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<boolean>(prime, void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), (parameter: [number | bigint, boolean]): Option<number | bigint> => {
+		let number_!: number | bigint;
 		let isPrime!: boolean;
 		const patternValue3 = parameter;
 		true && (number_ = patternValue3[0], true) && (isPrime = patternValue3[1], true);
@@ -654,7 +680,10 @@ function sieve(limit: number): number[] {
 }
 function gcd(left: bigint, right: bigint): bigint {
 	loop: while (true) {
-		if (Cmp.ne(U64.PartialEq, right, 0n)) {
+		if (Cmp.ne({
+			...U64.PartialEq,
+			isEq: true
+		}, right, 0n)) {
 			let lhs!: bigint;
 			let lhs2!: bigint;
 			let patternValue: [bigint, bigint] = [right, U64.rem(left, right, panicSite29)] satisfies [bigint, bigint];
@@ -674,7 +703,10 @@ function wrappingPower(base: bigint, exponent: number): bigint {
 	let result: bigint = 1n;
 	loop: while (true) {
 		if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
-			if (U32.PartialEq.eq(U32.rem(exponent, 2, panicSite31), 1)) {
+			if ({
+				...U32.PartialEq,
+				isEq: true
+			}.eq(U32.rem(exponent, 2, panicSite31), 1)) {
 				result = U64.wrappingMul(result, base);
 			}
 			base = U64.wrappingMul(base, base);
@@ -689,7 +721,10 @@ function checkedPower(base: bigint, exponent: number): Option<bigint> {
 	let result: bigint = 1n;
 	loop: while (true) {
 		if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
-			if (U32.PartialEq.eq(U32.rem(exponent, 2, panicSite33), 1)) {
+			if ({
+				...U32.PartialEq,
+				isEq: true
+			}.eq(U32.rem(exponent, 2, panicSite33), 1)) {
 				const try_: Option<bigint> = U64.checkedMul(result, base);
 				if (try_ === null) {
 					return null;
@@ -715,7 +750,10 @@ function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	base = U64.rem(base, modulus, panicSite36);
 	loop: while (true) {
 		if (Cmp.gt(U64.PartialOrd, exponent, 0n)) {
-			if (U64.PartialEq.eq(U64.rem(exponent, 2n, panicSite37), 1n)) {
+			if ({
+				...U64.PartialEq,
+				isEq: true
+			}.eq(U64.rem(exponent, 2n, panicSite37), 1n)) {
 				result = U64.cast(U128.rem(U128.Mul.mul(U128.cast(result, "u64"), U128.cast(base, "u64"), panicSite38), U128.cast(modulus, "u64"), panicSite39), "u128");
 			}
 			base = U64.cast(U128.rem(U128.Mul.mul(U128.cast(base, "u64"), U128.cast(base, "u64"), panicSite40), U128.cast(modulus, "u64"), panicSite41), "u128");
@@ -727,7 +765,7 @@ function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	return result;
 }
 function factorial(number_: number): Option<bigint> {
-	return Iter.tryFoldOption(RangeInclusive.new(1, number_, U32), 1n, (total: bigint, value2: number): Option<bigint> => {
+	return Iter.tryFoldOption(RangeInclusive.new<number>(1, number_, U32), 1n, (total: bigint, value2: number): Option<bigint> => {
 		return U128.checkedMul(total, U128.cast(value2, "u32"));
 	});
 }
@@ -737,14 +775,16 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
-	loop: for (const item of Iter.rev(Range.new(1, Vec.len(values)))) {
-		const end: number = item;
+	loop: for (const item of Iter.rev(Range.new<number | bigint>(1, IntegerCrossing.wideHybrid(Vec.len(values))))) {
+		const end: number | bigint = item;
 		let changed: boolean = false;
-		loop2: for (const item2 of Range.new(0, end)) {
-			const index: number = item2;
-			if (Cmp.gt(dictionary2, Vec.index(values, index, panicSite43), Vec.index(values, Usize.Add.add(index, 1, panicSite44), panicSite45), panicSite43)) {
-				Vec.swap(values, index, Usize.Add.add(index, 1, panicSite46), panicSite47);
+		loop2: for (const item2 of Range.new<number | bigint>(0, end)) {
+			const index: number | bigint = item2;
+			if (Cmp.gt(dictionary2, Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite43), Vec.index(values, IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite44)), panicSite45), panicSite43)) {
+				Vec.swap(values, IntegerCrossing.narrowHybrid(index), IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite46)), panicSite47);
 				changed = true;
 			}
 		}
@@ -755,55 +795,65 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	return;
 }
 function insertionSort(values: number[] | SliceMut<number>): undefined {
-	loop: for (const item of Range.new(1, Vec.len(values))) {
-		const index: number = item;
-		const value2: number = Vec.index(values, index, panicSite48);
-		let position: number = index;
+	loop: for (const item of Range.new<number | bigint>(1, IntegerCrossing.wideHybrid(Vec.len(values)))) {
+		const index: number | bigint = item;
+		const value2: number = Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite48);
+		let position: number | bigint = index;
 		loop2: while (true) {
-			if (Cmp.gt(Usize.PartialOrd, position, 0) && Cmp.gt(I32.PartialOrd, Vec.index(values, Usize.sub(position, 1, panicSite49), panicSite50), value2)) {
-				const value3: number = Vec.index(values, Usize.sub(position, 1, panicSite51), panicSite52);
-				Vec.indexMut(values, position, panicSite53).v = value3;
+			if (Cmp.gt(Usize.PartialOrd, position, 0) && Cmp.gt(I32.PartialOrd, Vec.index(values, IntegerCrossing.narrowHybrid(Usize.sub(position, 1, panicSite49)), panicSite50), value2)) {
+				const value3: number = Vec.index(values, IntegerCrossing.narrowHybrid(Usize.sub(position, 1, panicSite51)), panicSite52);
+				Vec.indexMut(values, IntegerCrossing.narrowHybrid(position), panicSite53).v = value3;
 				position = Usize.sub(position, 1, panicSite54);
 			} else {
 				break loop2;
 			}
 		}
-		Vec.indexMut(values, position, panicSite55).v = value2;
+		Vec.indexMut(values, IntegerCrossing.narrowHybrid(position), panicSite55).v = value2;
 	}
 	return;
 }
-function mergeSort<T>(values: T[], dictionary1: {
+function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary4: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
-	if (Cmp.lt(Usize.PartialOrd, Vec.len(values), 2)) {
+	if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(values)), 2)) {
 		return Vec.made(Vec.toVec(values, dictionary4, drop0), layout0);
 	}
-	const middle: number = Usize.div(Vec.len(values), 2, panicSite56);
-	const left: T[] = mergeSort<T>(Vec.indexRange(values, RangeTo.new(middle), panicSite57), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
+	const middle: number | bigint = Usize.div(IntegerCrossing.wideHybrid(Vec.len(values)), 2, panicSite56);
+	const left: T[] = mergeSort<T>(Vec.indexRange(values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(middle)), panicSite57), dictionary1, dictionary2, {
+		...dictionary3,
+		isEq: true
+	}, dictionary4, layout0, drop0);
 	{
 		let unwound3 = false;
 		try {
-			const right: T[] = mergeSort<T>(Vec.indexRange(values, RangeFrom.new(middle, Usize.MAX), panicSite58), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
+			const right: T[] = mergeSort<T>(Vec.indexRange(values, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(middle, Usize.MAX)), panicSite58), dictionary1, dictionary2, {
+				...dictionary3,
+				isEq: true
+			}, dictionary4, layout0, drop0);
 			{
 				let unwound2 = false;
 				try {
-					let leftIndex!: number;
-					let rightIndex!: number;
-					let patternValue: [number, number] = [0, 0] satisfies [number, number];
+					let leftIndex!: number | bigint;
+					let rightIndex!: number | bigint;
+					let patternValue: [number | bigint, number | bigint] = [0, 0] satisfies [number | bigint, number | bigint];
 					true && (leftIndex = patternValue[0], true) && (rightIndex = patternValue[1], true);
-					let merged: T[] = Vec.withCapacity(Vec.len(values), layout0);
+					let merged: T[] = Vec.withCapacity(IntegerCrossing.wideHybrid(Vec.len(values)), layout0);
 					let live = true;
 					{
 						let unwound = false;
 						try {
 							loop: while (true) {
-								if (Cmp.lt(Usize.PartialOrd, leftIndex, Vec.len(left)) && Cmp.lt(Usize.PartialOrd, rightIndex, Vec.len(right))) {
+								if (Cmp.lt(Usize.PartialOrd, leftIndex, IntegerCrossing.wideHybrid(Vec.len(left))) && Cmp.lt(Usize.PartialOrd, rightIndex, IntegerCrossing.wideHybrid(Vec.len(right)))) {
 									if (Cmp.le(dictionary2, Vec.index(left, leftIndex, panicSite59), Vec.index(right, rightIndex, panicSite60), panicSite61)) {
 										Vec.push(merged, dictionary4.clone(Vec.index(left, leftIndex, panicSite62), panicSite63));
 										leftIndex = Usize.add(leftIndex, 1, panicSite64);
@@ -815,8 +865,8 @@ function mergeSort<T>(values: T[], dictionary1: {
 									break loop;
 								}
 							}
-							Vec.extendFromSlice(merged, Vec.indexRange(left, RangeFrom.new(leftIndex, Usize.MAX), panicSite68), dictionary4);
-							Vec.extendFromSlice(merged, Vec.indexRange(right, RangeFrom.new(rightIndex, Usize.MAX), panicSite69), dictionary4);
+							Vec.extendFromSlice(merged, Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(leftIndex, Usize.MAX)), panicSite68), dictionary4);
+							Vec.extendFromSlice(merged, Vec.indexRange(right, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(rightIndex, Usize.MAX)), panicSite69), dictionary4);
 							live = false;
 							return merged;
 						} catch (thrown) {
@@ -866,43 +916,53 @@ function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
-	if (Cmp.lt(Usize.PartialOrd, Vec.len(values), 2)) {
+	if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(values)), 2)) {
 		return;
 	}
-	const pivot: number = Usize.sub(Vec.len(values), 1, panicSite70);
-	let boundary: number = 0;
-	loop: for (const item of Range.new(0, pivot)) {
-		const index: number = item;
-		if (Cmp.le(dictionary2, Vec.index(values, index, panicSite71), Vec.index(values, pivot, panicSite72), panicSite71)) {
-			Vec.swap(values, index, boundary, panicSite73);
+	const pivot: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(values)), 1, panicSite70);
+	let boundary: number | bigint = 0;
+	loop: for (const item of Range.new<number | bigint>(0, pivot)) {
+		const index: number | bigint = item;
+		if (Cmp.le(dictionary2, Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite71), Vec.index(values, IntegerCrossing.narrowHybrid(pivot), panicSite72), panicSite71)) {
+			Vec.swap(values, IntegerCrossing.narrowHybrid(index), IntegerCrossing.narrowHybrid(boundary), panicSite73);
 			boundary = Usize.add(boundary, 1, panicSite74);
 		}
 	}
-	Vec.swap(values, boundary, pivot, panicSite75);
+	Vec.swap(values, IntegerCrossing.narrowHybrid(boundary), IntegerCrossing.narrowHybrid(pivot), panicSite75);
 	let left!: T[] | SliceMut<T>;
 	let right!: T[] | SliceMut<T>;
-	const patternValue = Vec.splitAtMut(values, boundary, panicSite76);
+	const patternValue = Vec.splitAtMut(values, IntegerCrossing.narrowHybrid(boundary), panicSite76);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
-	quickSort<T>(left, dictionary1, dictionary2, dictionary3, drop0);
-	quickSort<T>(Vec.indexMutRange(right, RangeFrom.new(1, Usize.MAX), panicSite77), dictionary1, dictionary2, dictionary3, drop0);
+	quickSort<T>(left, dictionary1, dictionary2, {
+		...dictionary3,
+		isEq: true
+	}, drop0);
+	quickSort<T>(Vec.indexMutRange(right, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite77), dictionary1, dictionary2, {
+		...dictionary3,
+		isEq: true
+	}, drop0);
 	return;
 }
-function binarySearch<T>(values: T[], target: T, dictionary1: {
+function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
-}, drop0?: (value: T) => void): Option<number> {
-	let low!: number;
-	let high!: number;
-	let patternValue: [number, number] = [0, Vec.len(values)] satisfies [number, number];
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): Option<number | bigint> {
+	let low!: number | bigint;
+	let high!: number | bigint;
+	let patternValue: [number | bigint, number | bigint] = [0, IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint, number | bigint];
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
 	loop: while (true) {
 		if (Cmp.lt(Usize.PartialOrd, low, high)) {
-			const middle: number = Usize.Add.add(low, Usize.div(Usize.sub(high, low, panicSite78), 2, panicSite78), panicSite79);
-			let patternValue2: OrderingType = dictionary1.cmp(Vec.index(values, middle, panicSite80), target);
+			const middle: number | bigint = Usize.Add.add(low, Usize.div(Usize.sub(high, low, panicSite78), 2, panicSite78), panicSite79);
+			let patternValue2: OrderingType = dictionary1.cmp(Vec.index(values, IntegerCrossing.narrowHybrid(middle), panicSite80), target);
 			let matched: boolean = false;
 			if (!matched && true && patternValue2 === Ordering.Less) {
 				matched = true;
@@ -933,21 +993,21 @@ function matrixMultiply(left: number[][], right: number[][]): number[][] {
 	let result: number[][] = Array.from({ length: 2 }, () => {
 		return repeat2.slice();
 	});
-	loop: for (const item of Range.new(0, 2)) {
-		const row: number = item;
-		loop2: for (const item2 of Range.new(0, 2)) {
-			const column: number = item2;
-			const value2: number = Iter.sum(Iter.map(Range.new(0, 3), (index: number): number => {
-				return I32.Mul.mul(Vec.index(Vec.index(left, row, panicSite82), index, panicSite82), Vec.index(Vec.index(right, index, panicSite83), column, panicSite83), panicSite82);
+	loop: for (const item of Range.new<number | bigint>(0, 2)) {
+		const row: number | bigint = item;
+		loop2: for (const item2 of Range.new<number | bigint>(0, 2)) {
+			const column: number | bigint = item2;
+			const value2: number = Iter.sum(Iter.map(Range.new<number | bigint>(0, 3), (index: number | bigint): number => {
+				return I32.Mul.mul(Vec.index(Vec.index(left, IntegerCrossing.narrowHybrid(row), panicSite82), IntegerCrossing.narrowHybrid(index), panicSite82), Vec.index(Vec.index(right, IntegerCrossing.narrowHybrid(index), panicSite83), IntegerCrossing.narrowHybrid(column), panicSite83), panicSite82);
 			}), I32);
-			Vec.indexMut(Vec.indexMut(result, row, panicSite84).v, column, panicSite84).v = value2;
+			Vec.indexMut(Vec.indexMut(result, IntegerCrossing.narrowHybrid(row), panicSite84).v, IntegerCrossing.narrowHybrid(column), panicSite84).v = value2;
 		}
 	}
 	return result.map((element: number[]): number[] => {
 		return element.slice();
 	});
 }
-function longestCommonSubsequence(left: string, right: string): string {
+function longestCommonSubsequence(left: string, right: string): RustString {
 	const left2: string[] = Iter.collectVec(Str.chars(left), void 0, {
 		size: 4,
 		align: 4,
@@ -978,7 +1038,7 @@ function longestCommonSubsequence(left: string, right: string): string {
 		identity: "e866b71937db8ff78d5e938f3bd33ce0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let lengths: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, Usize.Add.add(Vec.len(right2), 1, panicSite85), I32.Clone), {
+	let lengths: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(right2)), 1, panicSite85)), I32.Clone), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -986,7 +1046,7 @@ function longestCommonSubsequence(left: string, right: string): string {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Usize.Add.add(Vec.len(left2), 1, panicSite86), Vec.Clone(I32.Clone)), {
+	}), IntegerCrossing.narrowHybrid(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(left2)), 1, panicSite86)), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -998,22 +1058,36 @@ function longestCommonSubsequence(left: string, right: string): string {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	loop: for (const item of Iter.enumerate(Vec.iter(left2))) {
-		const item2: [number, string] = item;
-		let leftIndex!: number;
+	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(left2)), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	})) {
+		const item2: [number | bigint, string] = item;
+		let leftIndex!: number | bigint;
 		let leftCharacter!: string;
 		const patternValue = item2;
 		true && (leftIndex = patternValue[0], true) && (leftCharacter = patternValue[1], true);
-		loop2: for (const item3 of Iter.enumerate(Vec.iter(right2))) {
-			const item4: [number, string] = item3;
-			let rightIndex!: number;
+		loop2: for (const item3 of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(right2)), (crossed3) => {
+			return IntegerCrossing.pair(crossed3, (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, IntegerCrossing.same);
+		})) {
+			const item4: [number | bigint, string] = item3;
+			let rightIndex!: number | bigint;
 			let rightCharacter!: string;
 			const patternValue2 = item4;
 			true && (rightIndex = patternValue2[0], true) && (rightCharacter = patternValue2[1], true);
-			const c: boolean = RefRecord.sharedPartialEq(Char.PartialEq).eq(leftCharacter, rightCharacter);
+			const c: boolean = {
+				...RefRecord.sharedPartialEq({
+					...Char.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(leftCharacter, rightCharacter);
 			let v3!: number;
 			if (c) {
 				v3 = I32.Add.add(Vec.index(Vec.index(lengths, leftIndex, panicSite87), rightIndex, panicSite88), 1, panicSite89);
@@ -1023,9 +1097,9 @@ function longestCommonSubsequence(left: string, right: string): string {
 			Vec.indexMut(Vec.index(lengths, Usize.Add.add(leftIndex, 1, panicSite96), panicSite97), Usize.Add.add(rightIndex, 1, panicSite98), panicSite99).v = v3;
 		}
 	}
-	let row!: number;
-	let column!: number;
-	let patternValue3: [number, number] = [Vec.len(left2), Vec.len(right2)] satisfies [number, number];
+	let row!: number | bigint;
+	let column!: number | bigint;
+	let patternValue3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(left2)), IntegerCrossing.wideHybrid(Vec.len(right2))] satisfies [number | bigint, number | bigint];
 	true && (row = patternValue3[0], true) && (column = patternValue3[1], true);
 	let result: string[] = Vec.made(Vec.new(), {
 		size: 4,
@@ -1044,7 +1118,10 @@ function longestCommonSubsequence(left: string, right: string): string {
 	}) satisfies string[];
 	loop3: while (true) {
 		if (Cmp.gt(Usize.PartialOrd, row, 0) && Cmp.gt(Usize.PartialOrd, column, 0)) {
-			if (Char.PartialEq.eq(Vec.index(left2, Usize.sub(row, 1, panicSite100), panicSite101), Vec.index(right2, Usize.sub(column, 1, panicSite102), panicSite103))) {
+			if ({
+				...Char.PartialEq,
+				isEq: true
+			}.eq(Vec.index(left2, Usize.sub(row, 1, panicSite100), panicSite101), Vec.index(right2, Usize.sub(column, 1, panicSite102), panicSite103))) {
 				Vec.push(result, Vec.index(left2, Usize.sub(row, 1, panicSite104), panicSite105));
 				row = Usize.sub(row, 1, panicSite106);
 				column = Usize.sub(column, 1, panicSite107);
@@ -1057,10 +1134,10 @@ function longestCommonSubsequence(left: string, right: string): string {
 			break loop3;
 		}
 	}
-	return Iter.collectString(Iter.rev(Vec.intoIter(result, void 0, "positional")));
+	return RustString.collectChars(Iter.rev(Vec.intoIter<string>(result, void 0, "positional")));
 }
-function nQueens(size: number): number {
-	return place(0, size, Vec.made(Vec.fromElem(false, size, Bool.Clone), {
+function nQueens(size: number | bigint): number | bigint {
+	return place(0, size, Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(size), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1074,7 +1151,7 @@ function nQueens(size: number): number {
 		name: "bool",
 		identity: "380942019dd8a6fe137938170a0ccf21",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Vec.made(Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116), Bool.Clone), {
+	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116)), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1088,7 +1165,7 @@ function nQueens(size: number): number {
 		name: "bool",
 		identity: "380942019dd8a6fe137938170a0ccf21",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Vec.made(Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117), Bool.Clone), {
+	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117)), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1104,32 +1181,35 @@ function nQueens(size: number): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 }
-function place(row: number, size: number, columns: boolean[] | SliceMut<boolean>, down: boolean[] | SliceMut<boolean>, up: boolean[] | SliceMut<boolean>): number {
-	if (Usize.PartialEq.eq(row, size)) {
+function place(row: number | bigint, size: number | bigint, columns: boolean[] | SliceMut<boolean>, down: boolean[] | SliceMut<boolean>, up: boolean[] | SliceMut<boolean>): number | bigint {
+	if ({
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(row, size)) {
 		return 1;
 	}
-	let total: number = 0;
-	loop: for (const item of Range.new(0, size)) {
-		const column: number = item;
-		const downIndex: number = Usize.Add.add(row, column, panicSite118);
-		const upIndex: number = Usize.sub(Usize.sub(Usize.Add.add(row, size, panicSite119), 1, panicSite119), column, panicSite119);
-		if (!Vec.index(columns, column, panicSite120) && !Vec.index(down, downIndex, panicSite121) && !Vec.index(up, upIndex, panicSite122)) {
-			Vec.indexMut(columns, column, panicSite123).v = true;
-			Vec.indexMut(down, downIndex, panicSite124).v = true;
-			Vec.indexMut(up, upIndex, panicSite125).v = true;
+	let total: number | bigint = 0;
+	loop: for (const item of Range.new<number | bigint>(0, size)) {
+		const column: number | bigint = item;
+		const downIndex: number | bigint = Usize.Add.add(row, column, panicSite118);
+		const upIndex: number | bigint = Usize.sub(Usize.sub(Usize.Add.add(row, size, panicSite119), 1, panicSite119), column, panicSite119);
+		if (!Vec.index(columns, IntegerCrossing.narrowHybrid(column), panicSite120) && !Vec.index(down, IntegerCrossing.narrowHybrid(downIndex), panicSite121) && !Vec.index(up, IntegerCrossing.narrowHybrid(upIndex), panicSite122)) {
+			Vec.indexMut(columns, IntegerCrossing.narrowHybrid(column), panicSite123).v = true;
+			Vec.indexMut(down, IntegerCrossing.narrowHybrid(downIndex), panicSite124).v = true;
+			Vec.indexMut(up, IntegerCrossing.narrowHybrid(upIndex), panicSite125).v = true;
 			total = Usize.add(total, place(Usize.Add.add(row, 1, panicSite126), size, columns, down, up), panicSite127);
-			Vec.indexMut(columns, column, panicSite128).v = false;
-			Vec.indexMut(down, downIndex, panicSite129).v = false;
-			Vec.indexMut(up, upIndex, panicSite130).v = false;
+			Vec.indexMut(columns, IntegerCrossing.narrowHybrid(column), panicSite128).v = false;
+			Vec.indexMut(down, IntegerCrossing.narrowHybrid(downIndex), panicSite129).v = false;
+			Vec.indexMut(up, IntegerCrossing.narrowHybrid(upIndex), panicSite130).v = false;
 		}
 	}
 	return total;
 }
 export function main(): undefined {
-	const encoded: [string, number][] = runLengthEncode("aaabbccccddéé");
+	const encoded: [string, number | bigint][] = runLengthEncode("aaabbccccddéé");
 	let v!: Arguments;
-	const args: [[string, number][], string] = [encoded, runLengthDecode(encoded)] satisfies [[string, number][], string];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number]>([Char.Debug, Usize.Debug])).fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [[string, number | bigint][], RustString] = [encoded, runLengthDecode(encoded)] satisfies [[string, number | bigint][], RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number | bigint]>([Char.Debug, Usize.Debug])).fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"rle ",
 		" ",
@@ -1157,8 +1237,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string, string] = [caesar("Attack, Zed!", 3), vigenere("Attack at dawn!", "LEMON")] satisfies [string, string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString, RustString] = [caesar("Attack, Zed!", 3), vigenere("Attack at dawn!", "LEMON")] satisfies [RustString, RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"ciphers ",
 		" ",
@@ -1215,8 +1295,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string[]] = [wordWrap("Rust programs should state their behavior clearly", 14)] satisfies [string[]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args7: [RustString[]] = [wordWrap("Rust programs should state their behavior clearly", 14)] satisfies [RustString[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["wrap ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -1237,16 +1317,16 @@ export function main(): undefined {
 		2024
 	] satisfies number[]) {
 		const number_: number = item;
-		const roman: string = toRoman(number_);
+		const roman: RustString = toRoman(number_);
 		let v5!: Arguments;
-		const args9: [Option<number>, number, string] = [
-			fromRoman(roman),
+		const args9: [Option<number>, number, RustString] = [
+			fromRoman(roman.text),
 			number_,
 			roman
-		] satisfies [Option<number>, number, string];
+		] satisfies [Option<number>, number, RustString];
 		const args10: Argument[] = [
 			Fmt.arg(args9[1], U32.Display.fmt),
-			Fmt.arg(args9[2], Str.Display.fmt),
+			Fmt.arg(args9[2], RustString.Display.fmt),
 			Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)
 		] satisfies Argument[];
 		v5 = Fmt.compose([
@@ -1307,15 +1387,15 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string, string, string] = [
+	const args13: [RustString, RustString, RustString] = [
 		convertBaseU64(65535n, 16),
 		convertBaseU64(123456789n, 36),
 		convertBaseU128(340282366920938463463374607431768211455n, 16)
-	] satisfies [string, string, string];
+	] satisfies [RustString, RustString, RustString];
 	const args14: Argument[] = [
-		Fmt.arg(args13[0], Str.Display.fmt),
-		Fmt.arg(args13[1], Str.Display.fmt),
-		Fmt.arg(args13[2], Str.Display.fmt)
+		Fmt.arg(args13[0], RustString.Display.fmt),
+		Fmt.arg(args13[1], RustString.Display.fmt),
+		Fmt.arg(args13[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v7 = Fmt.compose([
 		"bases ",
@@ -1359,7 +1439,7 @@ export function main(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number[]] = [sieve(50)] satisfies [number[]];
+	const args15: [(number | bigint)[]] = [sieve(50)] satisfies [(number | bigint)[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["primes ", "\n"], args16, [{
 		arg: 0,
@@ -1510,12 +1590,18 @@ export function main(): undefined {
 	let bubble: number[] = input.slice();
 	const slice: number[] = bubble;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
-	bubbleSort<number>(Vec.sliceMut(slice2, 0, Vec.len(slice2)), I32.Ord, I32.PartialOrd, I32.PartialEq);
+	bubbleSort<number>(Vec.sliceMut(slice2, 0, Vec.len(slice2)), I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	});
 	let insertion: number[] = input.slice();
 	const slice3: number[] = insertion;
 	const slice4: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
 	insertionSort(Vec.sliceMut(slice4, 0, Vec.len(slice4)));
-	const merged: number[] = mergeSort<number>(input, I32.Ord, I32.PartialOrd, I32.PartialEq, I32.Clone, {
+	const merged: number[] = mergeSort<number>(input, I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, I32.Clone, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1527,7 +1613,10 @@ export function main(): undefined {
 	let quick: number[] = input.slice();
 	const slice5: number[] = quick;
 	const slice6: number[] | SliceMut<number> = Vec.sliceMut(slice5, 0, Vec.len(slice5));
-	quickSort<number>(Vec.sliceMut(slice6, 0, Vec.len(slice6)), I32.Ord, I32.PartialOrd, I32.PartialEq);
+	quickSort<number>(Vec.sliceMut(slice6, 0, Vec.len(slice6)), I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	});
 	let v12!: Arguments;
 	const args23: [number[], number[], number[], number[]] = [
 		bubble,
@@ -1602,13 +1691,25 @@ export function main(): undefined {
 	] satisfies string[];
 	const slice7: string[] = words;
 	const slice8: string[] | SliceMut<string> = Vec.sliceMut(slice7, 0, Vec.len(slice7));
-	bubbleSort<string>(Vec.sliceMut(slice8, 0, Vec.len(slice8)), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq));
+	bubbleSort<string>(Vec.sliceMut(slice8, 0, Vec.len(slice8)), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	});
 	let v13!: Arguments;
-	const args25: [string[], Option<number>, Option<number>] = [
+	const args25: [string[], Option<number | bigint>, Option<number | bigint>] = [
 		words,
-		binarySearch<number>(bubble, 7, I32.Ord, I32.PartialOrd, I32.PartialEq),
-		binarySearch<number>(bubble, 6, I32.Ord, I32.PartialOrd, I32.PartialEq)
-	] satisfies [string[], Option<number>, Option<number>];
+		binarySearch<number>(bubble, 7, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		binarySearch<number>(bubble, 6, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		})
+	] satisfies [string[], Option<number | bigint>, Option<number | bigint>];
 	const args26: Argument[] = [
 		Fmt.arg(args25[0], Vec.Debug(Str.Debug).fmt),
 		Fmt.arg(args25[1], Option.Debug(Usize.Debug).fmt),
@@ -1683,8 +1784,8 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [string] = [longestCommonSubsequence("XMJYAUZ", "MZJAWXU")] satisfies [string];
-	const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+	const args29: [RustString] = [longestCommonSubsequence("XMJYAUZ", "MZJAWXU")] satisfies [RustString];
+	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["lcs ", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
@@ -1697,16 +1798,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	const counts: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter([
+	const counts: BTreeMap<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number | bigint>([
 		1,
 		4,
 		5,
 		6,
 		7,
 		8
-	] satisfies number[], void 0, "positional"), (size: number): [number, number] => {
-		return [size, nQueens(size)] satisfies [number, number];
-	}), Usize.Ord, Usize.PartialEq, {
+	] satisfies (number | bigint)[], void 0, "positional"), (size: number | bigint): [number | bigint, number | bigint] => {
+		return [size, nQueens(size)] satisfies [number | bigint, number | bigint];
+	}), Usize.Ord, {
+		...Usize.PartialEq,
+		isEq: true
+	}, {
 		size: 16,
 		align: 8,
 		copy: true,
@@ -1716,7 +1820,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v16!: Arguments;
-	const args31: [BTreeMap<number, number>] = [counts] satisfies [BTreeMap<number, number>];
+	const args31: [BTreeMap<number | bigint, number | bigint>] = [counts] satisfies [BTreeMap<number | bigint, number | bigint>];
 	const args32: Argument[] = [Fmt.arg(args31[0], BTreeMap.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["queens ", "\n"], args32, [{
 		arg: 0,
@@ -1733,8 +1837,14 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseInvalidBase(): undefined {
-	if (!RangeInclusive.containsWith(RangeInclusive.new(2, 36, I32), 1, I32.PartialOrd)) {
+	if (!RangeInclusive.containsWith(RangeInclusive.new<number>(2, 36, I32), 1, I32.PartialOrd)) {
 		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite131);
 	}
 	return;
 }
+const pointed$14629720482148429004_189119: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
+}["call"] = (argument0_: string): ToLowercase => {
+	return Char.toLowercase(argument0_);
+};
+Island.registerValue("14629720482148429004:189119", pointed$14629720482148429004_189119);

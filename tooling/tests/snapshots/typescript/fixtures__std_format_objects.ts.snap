@@ -1,0 +1,446 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, F64, RustString, Fmt, Dyn, print, unwinding, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+function octal<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function lowerHex<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function upperHex<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function binary<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function lowerExp<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function upperExp<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function main(): undefined {
+	const vt = U8.Octal;
+	const octalObject: unknown = {
+		data: 10,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Octal: vt
+		}
+	};
+	{
+		let unwound6 = false;
+		try {
+			const vt2 = U8.LowerHex;
+			const lowerHexObject: unknown = {
+				data: 26,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					LowerHex: vt2
+				}
+			};
+			{
+				let unwound5 = false;
+				try {
+					const vt3 = U8.UpperHex;
+					const upperHexObject: unknown = {
+						data: 26,
+						layout: {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt3,
+							UpperHex: vt3
+						}
+					};
+					{
+						let unwound4 = false;
+						try {
+							const vt4 = U8.Binary;
+							const binaryObject: unknown = {
+								data: 10,
+								layout: {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt4,
+									Binary: vt4
+								}
+							};
+							{
+								let unwound3 = false;
+								try {
+									const vt5 = F64.LowerExp;
+									const lowerExpObject: unknown = {
+										data: 12.5,
+										layout: {
+											size: 8,
+											align: 8,
+											copy: true,
+											freeze: true,
+											name: "f64",
+											identity: "ac4203ffdec97ce4180c889da671fbaf",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt5,
+											LowerExp: vt5
+										}
+									};
+									{
+										let unwound2 = false;
+										try {
+											const vt6 = F64.UpperExp;
+											const upperExpObject: unknown = {
+												data: 12.5,
+												layout: {
+													size: 8,
+													align: 8,
+													copy: true,
+													freeze: true,
+													name: "f64",
+													identity: "ac4203ffdec97ce4180c889da671fbaf",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {
+													...vt6,
+													UpperExp: vt6
+												}
+											};
+											{
+												let unwound = false;
+												try {
+													let v!: Arguments;
+													const args: [RustString, RustString, RustString, RustString] = [
+														octal<unknown>(octalObject, Dyn.Octal as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														}),
+														lowerHex<unknown>(lowerHexObject, Dyn.LowerHex as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														}),
+														upperHex<unknown>(upperHexObject, Dyn.UpperHex as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														}),
+														binary<unknown>(binaryObject, Dyn.Binary as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														})
+													] satisfies [RustString, RustString, RustString, RustString];
+													const args2: Argument[] = [
+														Fmt.arg(args[0], RustString.Display.fmt),
+														Fmt.arg(args[1], RustString.Display.fmt),
+														Fmt.arg(args[2], RustString.Display.fmt),
+														Fmt.arg(args[3], RustString.Display.fmt)
+													] satisfies Argument[];
+													v = Fmt.compose([
+														"",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args2, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v);
+													let v2!: Arguments;
+													const args3: [RustString, RustString] = [lowerExp<unknown>(lowerExpObject, Dyn.LowerExp as {
+														"fmt"(value: unknown, formatter: Formatter): unknown;
+													}, (value: unknown): void => {
+														Dyn.drop(value);
+													}), upperExp<unknown>(upperExpObject, Dyn.UpperExp as {
+														"fmt"(value: unknown, formatter: Formatter): unknown;
+													}, (value: unknown): void => {
+														Dyn.drop(value);
+													})] satisfies [RustString, RustString];
+													const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+													v2 = Fmt.compose([
+														"",
+														" ",
+														"\n"
+													], args4, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v2);
+													return;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														Dyn.drop(upperExpObject);
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														Dyn.drop(upperExpObject);
+													}
+												}
+											}
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												Dyn.drop(lowerExpObject);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												Dyn.drop(lowerExpObject);
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Dyn.drop(binaryObject);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Dyn.drop(binaryObject);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								Dyn.drop(upperHexObject);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								Dyn.drop(upperHexObject);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Dyn.drop(lowerHexObject);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Dyn.drop(lowerHexObject);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				Dyn.drop(octalObject);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				Dyn.drop(octalObject);
+			}
+		}
+	}
+}

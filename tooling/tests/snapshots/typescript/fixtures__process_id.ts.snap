@@ -1,0 +1,81 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Bool, Fmt, print, Process, Island, Cmp } from "@rydshift/mirror";
+import type { Arguments, Argument, Location } from "@rydshift/mirror";
+export function main(): undefined {
+	const direct: number = Process.id();
+	const id: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$14629720482148429004_188881;
+	const indirect: number = Process.id();
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean] = [
+		Cmp.ne({
+			...U32.PartialEq,
+			isEq: true
+		}, direct, 0),
+		Cmp.ne({
+			...U32.PartialEq,
+			isEq: true
+		}, indirect, 0),
+		{
+			...U32.PartialEq,
+			isEq: true
+		}.eq(direct, indirect)
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+const pointed$14629720482148429004_188881: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] = (): number => {
+	return Process.id();
+};
+Island.registerValue("14629720482148429004:188881", pointed$14629720482148429004_188881);

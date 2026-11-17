@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, InspectIter, FuseIter } from "@rydshift/mirror";
 import { drop_4, ticks } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -109,9 +109,7 @@ function dropGlue12(value: Rc<number>[]): void {
 	});
 }
 function adapters(): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), (argument0) => {
-		return { 0: argument0 };
-	})) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$1743228593190514389_106772)) {
 		const item2: Tick = item;
 		{
 			let unwound = false;
@@ -166,9 +164,7 @@ function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after mapped\n"], [], []));
-	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), (argument0) => {
-		return { 0: argument0 };
-	})) {
+	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), pointed$1743228593190514389_106838)) {
 		const item4: Tick = item3;
 		{
 			let unwound2 = false;
@@ -307,9 +303,7 @@ function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after filter mapped\n"], [], []));
-	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), (argument0) => {
-		return { 0: argument0 };
-	}), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
+	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$1743228593190514389_106980), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
 	{
 		let unwound7 = false;
 		try {
@@ -435,9 +429,7 @@ function adapters(): undefined {
 			}
 		}
 	}
-	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), (argument0) => {
-		return { 0: argument0 };
-	}), dropGlue0);
+	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$1743228593190514389_107027), dropGlue0);
 	let live = true;
 	{
 		let unwound48 = false;
@@ -533,9 +525,7 @@ function adapters(): undefined {
 				}
 			}
 			print(Fmt.compose(["after peekable\n"], [], []));
-			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), (argument0) => {
-				return { 0: argument0 };
-			}), dropGlue0);
+			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$1743228593190514389_107128), dropGlue0);
 			let live2 = true;
 			{
 				let unwound47 = false;
@@ -591,7 +581,7 @@ function adapters(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::kit::Tick",
-							identity: "0bfd127cc32dd230684238183f76b188",
+							identity: "7e692ca8ef05ac5065efccea18810208",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						});
 					}, "keeps", dropGlue0);
@@ -665,9 +655,7 @@ function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after flat mapped\n"], [], []));
-					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), (argument0) => {
-						return { 0: argument0 };
-					}), ticks(Range.new<number>(120, 122)), dropGlue0);
+					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$1743228593190514389_107248), ticks(Range.new<number>(120, 122)), dropGlue0);
 					{
 						let unwound14 = false;
 						try {
@@ -738,9 +726,7 @@ function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after chained\n"], [], []));
-					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), (argument0) => {
-						return { 0: argument0 };
-					}), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
+					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$1743228593190514389_107319), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
 						return IntegerCrossing.pair(crossed, (crossed2) => {
 							return IntegerCrossing.wideHybrid(crossed2);
 						}, IntegerCrossing.same);
@@ -853,7 +839,7 @@ function adapters(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::vec::Vec<testground::kit::Tick>",
-						identity: "ea3e63c7bab7d26572ab97f610c5a4c1",
+						identity: "33b405d99c195ea785fc6574b12393c7",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), dropGlue3), "keeps", dropGlue0);
 					{
@@ -1917,7 +1903,7 @@ function collections(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0));
 	let taken = 0;
@@ -2007,7 +1993,7 @@ function collections(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, testground::kit::Tick)",
-		identity: "959ba4145ab1e5dff09d8d4e3017a2b4",
+		identity: "44e917b00c89ed0313d3e21a1e7813aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	let live = true;
@@ -2120,7 +2106,7 @@ function collections(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u8, testground::kit::Tick)",
-				identity: "959ba4145ab1e5dff09d8d4e3017a2b4",
+				identity: "44e917b00c89ed0313d3e21a1e7813aa",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, { value: dropGlue0 });
 			let live2 = true;
@@ -2159,7 +2145,7 @@ function collections(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(u8, testground::kit::Tick)",
-						identity: "959ba4145ab1e5dff09d8d4e3017a2b4",
+						identity: "44e917b00c89ed0313d3e21a1e7813aa",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue0 });
 					let live3 = true;
@@ -2192,7 +2178,7 @@ function collections(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(i32, testground::kit::Tick)",
-								identity: "c8b4c01aebe8b2ca0d06c638869c6b03",
+								identity: "f2deebe647ab58e550b21b190521f778",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE, { value: dropGlue0 }));
 							let taken3 = 0;
@@ -2431,7 +2417,7 @@ function consumers(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -2492,7 +2478,7 @@ function consumers(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "0bfd127cc32dd230684238183f76b188",
+				identity: "7e692ca8ef05ac5065efccea18810208",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live5 = true;
@@ -2862,9 +2848,7 @@ function consumers(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), (argument0) => {
-								return { 0: argument0 };
-							}), (item8: Tick): boolean => {
+							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$1743228593190514389_108806), (item8: Tick): boolean => {
 								return Cmp.ne({
 									...U8.PartialEq,
 									isEq: true
@@ -2875,7 +2859,7 @@ function consumers(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Tick",
-								identity: "0bfd127cc32dd230684238183f76b188",
+								identity: "7e692ca8ef05ac5065efccea18810208",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let live12 = true;
@@ -3003,7 +2987,7 @@ function consumers(): undefined {
 														copy: false,
 														freeze: true,
 														name: "testground::kit::Tick",
-														identity: "0bfd127cc32dd230684238183f76b188",
+														identity: "7e692ca8ef05ac5065efccea18810208",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													let live17 = true;
@@ -3044,7 +3028,7 @@ function consumers(): undefined {
 																copy: false,
 																freeze: true,
 																name: "testground::kit::Tick",
-																identity: "0bfd127cc32dd230684238183f76b188",
+																identity: "7e692ca8ef05ac5065efccea18810208",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															});
 															let live19 = true;
@@ -3102,7 +3086,7 @@ function consumers(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "alloc::rcs::rc::Rc<i32>",
-																				identity: "8e82a361439388aa821633b02acbab01",
+																				identity: "ca498a66bd31a90f12f501f5b4898975",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			});
 																			let live20 = true;
@@ -3416,9 +3400,7 @@ export function main(): undefined {
 }
 export function panicCaseLoopBody(): undefined {
 	const values: number[] = [1, 2] satisfies number[];
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), (argument0) => {
-		return { 0: argument0 };
-	})) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$1743228593190514389_109093)) {
 		const tick: Tick = item;
 		{
 			let unwound = false;
@@ -4593,7 +4575,7 @@ export function panicCasePartitionClosure(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
@@ -4785,3 +4767,57 @@ export function panicCaseNextIfClosure(): undefined {
 		}
 	}
 }
+const pointed$1743228593190514389_106772: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:106772", pointed$1743228593190514389_106772);
+const pointed$1743228593190514389_106838: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:106838", pointed$1743228593190514389_106838);
+const pointed$1743228593190514389_106980: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:106980", pointed$1743228593190514389_106980);
+const pointed$1743228593190514389_107027: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:107027", pointed$1743228593190514389_107027);
+const pointed$1743228593190514389_107128: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:107128", pointed$1743228593190514389_107128);
+const pointed$1743228593190514389_107248: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:107248", pointed$1743228593190514389_107248);
+const pointed$1743228593190514389_107319: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:107319", pointed$1743228593190514389_107319);
+const pointed$1743228593190514389_108806: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:108806", pointed$1743228593190514389_108806);
+const pointed$1743228593190514389_109093: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:109093", pointed$1743228593190514389_109093);

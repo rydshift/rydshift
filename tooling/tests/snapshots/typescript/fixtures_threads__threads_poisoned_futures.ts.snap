@@ -34,12 +34,13 @@ type Shared = Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>;
 export type Body = "AsyncFn" | "AsyncBlock";
 export function poisoned(body: Body): undefined {
 	const call = Island.begin();
 	Island.names<Body>(["AsyncFn", "AsyncBlock"]).encode(call, body);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:85", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:98", call);
 	Island.finish(answer);
 }
 export function main(): undefined {

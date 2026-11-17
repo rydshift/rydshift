@@ -2,11 +2,11 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/pointer_identity.rs", 19, 11);
 const panicSite1 = Location.at("fixtures/src/pointer_identity.rs", 22, 14);
-function dropGlue0(value: Rc<string>): void {
+function dropGlue0(value: Rc<RustString>): void {
 	Rc.drop(value);
 }
 function dropGlue1(value: Rc<RefCell<number[]>>): void {
@@ -32,7 +32,13 @@ export function main(): undefined {
 							const args: [boolean, boolean, boolean] = [
 								Rc.ptrEq(first, shared),
 								Rc.ptrEq(first, equal),
-								Rc.PartialEqIdentity(I32.PartialEq).eq(first, equal)
+								{
+									...Rc.PartialEqIdentity({
+										...I32.PartialEq,
+										isEq: true
+									}),
+									isEq: true
+								}.eq(first, equal)
 							] satisfies [boolean, boolean, boolean];
 							const args2: Argument[] = [
 								Fmt.arg(args[0], Bool.Display.fmt),
@@ -80,7 +86,7 @@ export function main(): undefined {
 								}
 							]);
 							print(v);
-							const cell: Rc<RefCell<number[]>> = Rc.new(RefCell.new(Vec.made([1] satisfies number[], {
+							const cell2: Rc<RefCell<number[]>> = Rc.new(RefCell.new(Vec.made([1] satisfies number[], {
 								size: 4,
 								align: 4,
 								copy: true,
@@ -92,7 +98,7 @@ export function main(): undefined {
 							{
 								let unwound7 = false;
 								try {
-									const other: Rc<RefCell<number[]>> = Rc.Clone<RefCell<number[]>>().clone(cell);
+									const other: Rc<RefCell<number[]>> = Rc.Clone<RefCell<number[]>>().clone(cell2);
 									{
 										let unwound6 = false;
 										try {
@@ -124,13 +130,13 @@ export function main(): undefined {
 												let unwound2 = false;
 												try {
 													let v2!: Arguments;
-													const t2: BorrowRef<number[]> = RefCell.borrow(cell.value, panicSite1);
+													const t2: BorrowRef<number[]> = RefCell.borrow(cell2.value, panicSite1);
 													tmp2 = t2;
-													const args3: [BorrowRef<number[]>, boolean, number] = [
+													const args3: [BorrowRef<number[]>, boolean, number | bigint] = [
 														t2,
-														Rc.ptrEq(cell, other),
-														Rc.strongCount(cell)
-													] satisfies [BorrowRef<number[]>, boolean, number];
+														Rc.ptrEq(cell2, other),
+														IntegerCrossing.wideHybrid(Rc.strongCount(cell2))
+													] satisfies [BorrowRef<number[]>, boolean, number | bigint];
 													const args4: Argument[] = [
 														Fmt.arg(args3[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
 														Fmt.arg(args3[1], Bool.Display.fmt),
@@ -193,23 +199,23 @@ export function main(): undefined {
 													}
 												}
 											}
-											const atomic: Rc<string> = Rc.new(Fmt.display("text", Str.Display.fmt));
+											const atomic: Rc<RustString> = Rc.new(RustString.toString("text", Str.Display));
 											{
 												let unwound5 = false;
 												try {
-													const copy: Rc<string> = Rc.Clone<string>().clone(atomic);
+													const copy: Rc<RustString> = Rc.Clone<RustString>().clone(atomic);
 													let live = true;
 													{
 														let unwound4 = false;
 														try {
-															let tmp3!: Rc<string> | undefined;
+															let tmp3!: Rc<RustString> | undefined;
 															{
 																let unwound3 = false;
 																try {
 																	let v3!: Arguments;
 																	const s2: boolean = Rc.ptrEq(atomic, copy);
-																	const s: Rc<string> = atomic;
-																	const t3: Rc<string> = Rc.new(Fmt.display("text", Str.Display.fmt));
+																	const s: Rc<RustString> = atomic;
+																	const t3: Rc<RustString> = Rc.new(RustString.toString("text", Str.Display));
 																	tmp3 = t3;
 																	const args5: [boolean, boolean] = [s2, Rc.ptrEq(s, t3)] satisfies [boolean, boolean];
 																	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
@@ -258,7 +264,7 @@ export function main(): undefined {
 															live = false;
 															dropGlue0(copy);
 															let v4!: Arguments;
-															const args7: [number] = [Rc.strongCount(atomic)] satisfies [number];
+															const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(atomic))] satisfies [number | bigint];
 															const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 															v4 = Fmt.compose(["", "\n"], args8, [{
 																arg: 0,
@@ -316,12 +322,12 @@ export function main(): undefined {
 								} catch (thrown7) {
 									unwound7 = true;
 									unwinding(thrown7, () => {
-										dropGlue1(cell);
+										dropGlue1(cell2);
 									});
 									throw thrown7;
 								} finally {
 									if (!unwound7) {
-										dropGlue1(cell);
+										dropGlue1(cell2);
 									}
 								}
 							}

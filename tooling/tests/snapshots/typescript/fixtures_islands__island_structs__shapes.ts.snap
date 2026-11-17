@@ -20,9 +20,6 @@ export const Circle = { make: function(centre: Point, radius2: number): Circle {
 export function fmt(self: Circle, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Circle", ["centre", "radius"], [self.centre, self.radius], [impl0_2, U32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Circle, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function grown(circle: Circle, by: number): Circle {
 	const call = Island.begin();
 	Island.of<Circle>({
@@ -60,7 +57,7 @@ export function grown(circle: Circle, by: number): Circle {
 		}
 	}).encode(call, circle);
 	Island.u32.encode(call, by);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:428", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:449", call);
 	const value4 = Island.of<Circle>({
 		encode: (writer4, value5) => {
 			Island.of<Point>({
@@ -134,8 +131,11 @@ export function radius(circle: Circle): number {
 			};
 		}
 	}).encode(call, circle);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:429", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:450", call);
 	const value4 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value4;
 }
+export const impl0 = { fmt: (arg0: Circle, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

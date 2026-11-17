@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_bigint.std-locations.ts";
-import { IsizeWide, U8, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, Discriminant, HashMap, BTreeMap, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+import { IsizeWide, U8, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, Discriminant, HashMap, BTreeMap, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 34, 43);
 const panicSite1 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 37, 40);
 const panicSite2 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 41, 29);
@@ -16,7 +16,7 @@ const panicSite8 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 67, 20);
 export function big(): bigint {
 	return 9007199254740993n;
 }
-export function summed(values: bigint[]): bigint {
+export function summed(values: bigint[] | SliceMut<bigint>): bigint {
 	return Iter.sum(Vec.iter(values), UsizeWide);
 }
 export function hashed(value: bigint): bigint {
@@ -168,7 +168,10 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [boolean] = [U64.PartialEq.eq(hashed(value), hashed(9007199254740992n))] satisfies [boolean];
+	const args15: [boolean] = [{
+		...U64.PartialEq,
+		isEq: true
+	}.eq(hashed(value), hashed(9007199254740992n))] satisfies [boolean];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -309,7 +312,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	let counts: HashMap<bigint, string, RandomState> = HashMap.new(UsizeWide.Hash, UsizeWide.PartialEq, {
+	let counts: HashMap<bigint, string, RandomState> = HashMap.new(UsizeWide.Hash, {
+		...UsizeWide.PartialEq,
+		isEq: true
+	}, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -345,7 +351,12 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v13!: Arguments;
-	const args25: [Option<string>, bigint[]] = [HashMap.get(counts, value), keys] satisfies [Option<string>, bigint[]];
+	const args25: [Option<string>, bigint[]] = [HashMap.getBorrowed(counts, value, { borrow: (value: bigint) => {
+		return value;
+	} }, UsizeWide.Hash, {
+		...UsizeWide.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher), keys] satisfies [Option<string>, bigint[]];
 	const args26: Argument[] = [Fmt.arg(args25[1], Vec.Debug(UsizeWide.Debug).fmt), Fmt.arg(args25[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose([
 		"",
@@ -373,9 +384,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const ordered: BTreeMap<bigint, bigint> = Iter.collectBTreeMap(Iter.map(Range.new(0n, 4n), (step: bigint): [bigint, bigint] => {
+	const ordered: BTreeMap<bigint, bigint> = Iter.collectBTreeMap(Iter.map(Range.new<bigint>(0n, 4n), (step: bigint): [bigint, bigint] => {
 		return [UsizeWide.Mul.mul(value, step, panicSite6), step] satisfies [bigint, bigint];
-	}), UsizeWide.Ord, UsizeWide.PartialEq, {
+	}), UsizeWide.Ord, {
+		...UsizeWide.PartialEq,
+		isEq: true
+	}, {
 		size: 16,
 		align: 8,
 		copy: true,

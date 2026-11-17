@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, F32, F64, Fmt, print, Vec, Discriminant } from "@rydshift/mirror";
+import { U8, F32, F64, RustString, Fmt, print, Vec, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function main(): undefined {
 	const values: number[] = Vec.made([
@@ -29,7 +29,7 @@ export function main(): undefined {
 		const value: number = item;
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
-		const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt), Fmt.arg(args[0], F64.LowerExp.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(F64.Display).fmt), Fmt.arg(args[0], F64.LowerExp.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"",
 			" ",
@@ -151,7 +151,7 @@ export function main(): undefined {
 		const value2: number = item2;
 		let v2!: Arguments;
 		const args3: [number] = [value2] satisfies [number];
-		const args4: Argument[] = [Fmt.arg(args3[0], F32.Display.fmt), Fmt.arg(args3[0], F32.LowerExp.fmt)] satisfies Argument[];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(F32.Display).fmt), Fmt.arg(args3[0], F32.LowerExp.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" ",

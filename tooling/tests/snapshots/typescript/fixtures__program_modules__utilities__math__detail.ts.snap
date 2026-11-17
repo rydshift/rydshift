@@ -2,20 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "../../../fixtures.std-locations.ts";
-import { Str, Fmt } from "@rydshift/mirror";
+import { RustString, Fmt } from "@rydshift/mirror";
 import type { Result, Formatter, FmtError } from "@rydshift/mirror";
 export type Label = {
-	0: string;
+	0: RustString;
 };
 export function fmt(self: Label, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [Str.Debug]);
+	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
+}
+export function fmt2(self: Label, formatter: Formatter): Result<undefined, FmtError> {
+	return RustString.Display.fmt(self[0], formatter);
 }
 export const impl0 = { fmt: (arg0: Label, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
-export function fmt2(self: Label, formatter: Formatter): Result<undefined, FmtError> {
-	return Str.Display.fmt(self[0], formatter);
-}
 export const impl1 = { fmt: (arg0: Label, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
 } };

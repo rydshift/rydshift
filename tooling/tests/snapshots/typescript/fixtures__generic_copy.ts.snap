@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, IntegerCrossing, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_copy.rs", 49, 11);
 const panicSite1 = Location.at("fixtures/src/generic_copy.rs", 84, 5);
@@ -13,9 +13,6 @@ export type Point = {
 export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Point): Point {
 	const copy: Point = self;
 	return {
@@ -23,37 +20,34 @@ export function clone(self: Point): Point {
 		y: copy.y
 	} satisfies Point;
 }
-export const impl2 = { clone: (arg0: Point) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Point): Point => {
-	const copy2: Point = value;
-	return {
-		x: copy2.x,
-		y: copy2.y
-	} satisfies Point;
-} };
 export function eq(self: Point, other: Point): boolean {
-	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
 }
-export const impl5 = { eq: (arg0: Point, arg1: Point) => {
-	return eq(arg0, arg1);
-} };
 function duplicate<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
-function fill<T>(value: T, count: number, dictionary1: {
+function fill<T>(value: T, count: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, layout0: SortLayout | undefined): T[] {
 	let items: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
-	loop: for (const item of Range.new(0, count)) {
-		const _: number = item;
+	loop: for (const item of Range.new<number | bigint>(0, count)) {
+		const _: number | bigint = item;
 		Vec.push(items, dictionary1.clone(value));
 	}
 	return items;
@@ -62,6 +56,8 @@ function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): undefined {
 	let first!: T;
 	let second!: T;
@@ -79,6 +75,8 @@ const Holder = {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	}): Holder<T> {
 		return {
 			current: dictionary1.clone(value),
@@ -89,6 +87,8 @@ const Holder = {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	}): undefined {
 		const value2: T = dictionary1.clone(self.current);
 		self.previous = value2;
@@ -156,7 +156,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::generic_copy::Point",
-		identity: "0d354bb36cc5250eb3b98ae841748a6c",
+		identity: "f8b8b35727c51e77bf87b9d05ef5b68c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(points, 0, panicSite0).x = 7;
@@ -480,7 +480,7 @@ export function main(): undefined {
 			y: copy12.y
 		} satisfies Point;
 	}), true);
-	Vec.indexMut(first, 0, panicSite1).v.x = 50;
+	Vec.indexMut(first, IntegerCrossing.narrowHybrid(0), panicSite1).v.x = 50;
 	let v9!: Arguments;
 	const args17: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt), Fmt.arg(args17[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -541,9 +541,6 @@ export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: Shape): Shape {
 	const copyEnum: Shape = self;
 	return copyEnum.tag === "Dot" ? function(): Shape {
@@ -577,47 +574,14 @@ export function clone2(self: Shape): Shape {
 		} satisfies Shape;
 	}() : { tag: "Empty" } satisfies Shape;
 }
-export const impl9 = { clone: (arg0: Shape) => {
-	return clone2(arg0);
-} };
-export const impl10 = { clone: (value: Shape): Shape => {
-	const copyEnum2: Shape = value;
-	return copyEnum2.tag === "Dot" ? function(): Shape {
-		const copy6: Point = (copyEnum2 as {
-			readonly 0: Point;
-		})[0];
-		return {
-			tag: "Dot",
-			0: {
-				x: copy6.x,
-				y: copy6.y
-			} satisfies Point
-		} satisfies Shape;
-	}() : copyEnum2.tag === "Segment" ? function(): Shape {
-		const copy4: Point = (copyEnum2 as {
-			readonly from: Point;
-		}).from;
-		const copy5: Point = (copyEnum2 as {
-			readonly to: Point;
-		}).to;
-		return {
-			tag: "Segment",
-			from: {
-				x: copy4.x,
-				y: copy4.y
-			} satisfies Point,
-			to: {
-				x: copy5.x,
-				y: copy5.y
-			} satisfies Point
-		} satisfies Shape;
-	}() : { tag: "Empty" } satisfies Shape;
-} };
 export function eq2(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
-	const s: number = enum_.tag === "Dot" ? 0 : enum_.tag === "Segment" ? 1 : 2;
+	const s: number | bigint = enum_.tag === "Dot" ? 0 : enum_.tag === "Segment" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Segment" ? 1 : 2);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Segment" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: Point;
 	let __arg10!: Point;
@@ -630,11 +594,29 @@ export function eq2(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Dot" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Dot" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl5).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...impl5,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Segment" && (__self0_2 = patternValue[0].from, true) && (__self1 = patternValue[0].to, true) && true && patternValue[1].tag === "Segment" && (__arg10_2 = patternValue[1].from, true) && (__arg11 = patternValue[1].to, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl5).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(impl5).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...impl5,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...impl5,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -647,13 +629,12 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-export const impl12 = { eq: (arg0: Shape, arg1: Shape) => {
-	return eq2(arg0, arg1);
-} };
 function both<T>(items: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T[], T[]] {
 	const copy: T[] = items.map((element: T): T => {
 		return dictionary1.clone(element);
@@ -664,3 +645,61 @@ function both<T>(items: T[], dictionary1: {
 		return dictionary1.clone(element3);
 	})] satisfies [T[], T[]];
 }
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Point, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Point): Point => {
+	const copy2: Point = value;
+	return {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point;
+} };
+export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl9 = { clone: (arg0: Shape, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl10 = { clone: (value: Shape): Shape => {
+	const copyEnum: Shape = value;
+	return copyEnum.tag === "Dot" ? function(): Shape {
+		const copy5: Point = (copyEnum as {
+			readonly 0: Point;
+		})[0];
+		return {
+			tag: "Dot",
+			0: {
+				x: copy5.x,
+				y: copy5.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : copyEnum.tag === "Segment" ? function(): Shape {
+		const copy3: Point = (copyEnum as {
+			readonly from: Point;
+		}).from;
+		const copy4: Point = (copyEnum as {
+			readonly to: Point;
+		}).to;
+		return {
+			tag: "Segment",
+			from: {
+				x: copy3.x,
+				y: copy3.y
+			} satisfies Point,
+			to: {
+				x: copy4.x,
+				y: copy4.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : { tag: "Empty" } satisfies Shape;
+} };
+export const impl12 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };

@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, F32, F64, Str, Fmt, format, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, F32, F64, RustString, Fmt, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, SliceMut } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number, number] = [
@@ -388,8 +388,8 @@ export function main(): undefined {
 	print(v9);
 	integerExponents();
 	let v10!: Arguments;
-	const args19: [string] = [hexes<number>([255, 4096] satisfies number[], U16.UpperHex)] satisfies [string];
-	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+	const args19: [RustString] = [hexes<number>([255, 4096] satisfies number[], U16.UpperHex)] satisfies [RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -618,12 +618,12 @@ function integerExponents(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [exponents<bigint>([
+	const args7: [RustString] = [exponents<bigint>([
 		10n,
 		1000000n,
 		123n
-	] satisfies bigint[], U64.LowerExp)] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	] satisfies bigint[], U64.LowerExp)] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -638,11 +638,11 @@ function integerExponents(): undefined {
 	print(v4);
 	return;
 }
-function exponents<T>(values: T[], dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
-	return Str.join(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): string => {
-		let v!: string;
+function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustString => {
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [T] = [value] satisfies [T];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -657,7 +657,7 @@ function exponents<T>(values: T[], dictionary1: {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}), void 0, {
 		size: 24,
@@ -671,15 +671,17 @@ function exponents<T>(values: T[], dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), " ");
+	}), " ", { borrow: (value: RustString) => {
+		return value.text;
+	} });
 }
-function hexes<T>(values: T[], dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
-	return Str.join(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): string => {
-		let v!: string;
+function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustString => {
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [T] = [value] satisfies [T];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -694,7 +696,7 @@ function hexes<T>(values: T[], dictionary1: {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}), void 0, {
 		size: 24,
@@ -708,7 +710,9 @@ function hexes<T>(values: T[], dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), " ");
+	}), " ", { borrow: (value: RustString) => {
+		return value.text;
+	} });
 }

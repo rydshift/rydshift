@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, F64, Str, Fmt, format, print, Vec, some, ok, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, F64, Str, RustString, Fmt, print, Vec, some, ok, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/comprehensive_snake_case.rs", 47, 13);
 const panicSite1 = Location.at("fixtures/src/comprehensive_snake_case.rs", 100, 82);
@@ -10,15 +10,15 @@ export function calculateTotalPrice(basePrice: number, taxRate: number): number 
 	return F64.Add.add(basePrice, F64.Mul.mul(basePrice, taxRate));
 }
 export type UserProfile = {
-	firstName: string;
-	lastName: string;
-	emailAddress: Option<string>;
-	phoneNumber: Option<string>;
+	firstName: RustString;
+	lastName: RustString;
+	emailAddress: Option<RustString>;
+	phoneNumber: Option<RustString>;
 	isActive: boolean;
 	accountBalance: number;
 };
 export const UserProfile = {
-	make: function(firstName: string, lastName: string): UserProfile {
+	make: function(firstName: RustString, lastName: RustString): UserProfile {
 		return {
 			firstName,
 			lastName,
@@ -28,8 +28,8 @@ export const UserProfile = {
 			accountBalance: 0
 		} satisfies UserProfile;
 	},
-	updateEmailAddress: function(self: UserProfile, newEmail: string): undefined {
-		const value: Option<string> = some(newEmail);
+	updateEmailAddress: function(self: UserProfile, newEmail: RustString): undefined {
+		const value: Option<RustString> = some(newEmail);
 		self.emailAddress = value;
 		return;
 	},
@@ -37,11 +37,11 @@ export const UserProfile = {
 		self.accountBalance = self.accountBalance + amountToAdd;
 		return;
 	},
-	getFullName: function(self: UserProfile): string {
-		let v!: string;
+	getFullName: function(self: UserProfile): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, string] = [self.firstName, self.lastName] satisfies [string, string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString, RustString] = [self.firstName, self.lastName] satisfies [RustString, RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" ",
@@ -67,7 +67,7 @@ export const UserProfile = {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
 	calculateLoyaltyPoints: function(self: UserProfile, purchaseAmount: number): number {
@@ -80,12 +80,12 @@ export const UserProfile = {
 	}
 };
 export type DatabaseConnection = {
-	connectionString: string;
+	connectionString: RustString;
 	maxPoolSize: number;
 	connectionTimeout: number;
 };
 export const DatabaseConnection = {
-	establishConnection: function(connectionString: string): Result<DatabaseConnection, string> {
+	establishConnection: function(connectionString: RustString): Result<DatabaseConnection, RustString> {
 		const defaultPoolSize: number = 10;
 		const defaultTimeout: number = 30;
 		return ok({
@@ -100,8 +100,8 @@ export const DatabaseConnection = {
 		return;
 	}
 };
-export function processUserData(userList: UserProfile[]): string[] {
-	let processedNames: string[] = Vec.made(Vec.new(), {
+export function processUserData(userList: UserProfile[]): RustString[] {
+	let processedNames: RustString[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -113,17 +113,17 @@ export function processUserData(userList: UserProfile[]): string[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies string[];
+	}) satisfies RustString[];
 	loop: for (const item of userList) {
 		const currentUser: UserProfile = item;
-		const fullName: string = UserProfile.getFullName(currentUser);
+		const fullName: RustString = UserProfile.getFullName(currentUser);
 		const loyaltyPoints: number = UserProfile.calculateLoyaltyPoints(currentUser, 100);
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number] = [fullName, loyaltyPoints] satisfies [string, number];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		const args: [RustString, number] = [fullName, loyaltyPoints] satisfies [RustString, number];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" - Points: ",
@@ -149,21 +149,21 @@ export function processUserData(userList: UserProfile[]): string[] {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
-		const userSummary: string = v;
+		v = RustString.format(v2);
+		const userSummary: RustString = v;
 		Vec.push(processedNames, userSummary);
 	}
 	return processedNames;
 }
 export function main(): undefined {
-	let testUser: UserProfile = UserProfile.make(Fmt.display("john_doe", Str.Display.fmt), Fmt.display("smith_jones", Str.Display.fmt));
-	UserProfile.updateEmailAddress(testUser, Fmt.display("john.doe@example.com", Str.Display.fmt));
+	let testUser: UserProfile = UserProfile.make(RustString.toString("john_doe", Str.Display), RustString.toString("smith_jones", Str.Display));
+	UserProfile.updateEmailAddress(testUser, RustString.toString("john.doe@example.com", Str.Display));
 	UserProfile.addAccountBalance(testUser, 250.75);
 	const calculatedTotal: number = calculateTotalPrice(100, .08);
 	const userPoints: number = UserProfile.calculateLoyaltyPoints(testUser, calculatedTotal);
 	let v!: Arguments;
-	const args: [string] = [UserProfile.getFullName(testUser)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [UserProfile.getFullName(testUser)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["User: ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -206,7 +206,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let connection: DatabaseConnection = Result.unwrap(DatabaseConnection.establishConnection(Fmt.display("database://local", Str.Display.fmt)), Str.Debug, panicSite1);
+	let connection: DatabaseConnection = Result.unwrap(DatabaseConnection.establishConnection(RustString.toString("database://local", Str.Display)), RustString.Debug, panicSite1);
 	let v4!: Arguments;
 	const args7: [number] = [connection.maxPoolSize] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], U32.Debug.fmt)] satisfies Argument[];
@@ -238,10 +238,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let inactiveUser: UserProfile = UserProfile.make(Fmt.display("grace", Str.Display.fmt), Fmt.display("hopper", Str.Display.fmt));
+	let inactiveUser: UserProfile = UserProfile.make(RustString.toString("grace", Str.Display), RustString.toString("hopper", Str.Display));
 	inactiveUser.isActive = false;
 	let v6!: Arguments;
-	const args11: [string[]] = [processUserData(Vec.made([testUser, inactiveUser] satisfies UserProfile[], {
+	const args11: [RustString[]] = [processUserData(Vec.made([testUser, inactiveUser] satisfies UserProfile[], {
 		size: 112,
 		align: 8,
 		niche: {
@@ -253,10 +253,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::comprehensive_snake_case::UserProfile",
-		identity: "56cb198577fe17ca68d8f138cff3caff",
+		identity: "19d15386c103affed1279cba7bb936fe",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [string[]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	}))] satisfies [RustString[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["process_user_data(users) = ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -270,7 +270,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [processUserData(Vec.made(Vec.new(), {
+	const args13: [RustString[]] = [processUserData(Vec.made(Vec.new(), {
 		size: 112,
 		align: 8,
 		niche: {
@@ -282,10 +282,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::comprehensive_snake_case::UserProfile",
-		identity: "56cb198577fe17ca68d8f138cff3caff",
+		identity: "19d15386c103affed1279cba7bb936fe",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies UserProfile[])] satisfies [string[]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	}) satisfies UserProfile[])] satisfies [RustString[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["process_user_data(empty) = ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",

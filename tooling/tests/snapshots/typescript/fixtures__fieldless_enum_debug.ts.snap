@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Fmt, Formatter, print, panicLiteral, Tuple } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import { IntegerCrossing, Fmt, Formatter, print, panicLiteral, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
 type Pair = "Left" | "Right";
 export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -22,22 +22,13 @@ export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl0 = { fmt: (arg0: Pair, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Pair): Pair {
 	return self;
 }
-export const impl2 = { clone: (arg0: Pair) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Pair): Pair => {
-	return value;
-} };
 type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
 export function fmt2(self: Weekday, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
-	let v!: number;
+	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && self === "Sunday") {
 		matched = true;
@@ -70,20 +61,11 @@ export function fmt2(self: Weekday, f: Formatter): Result<undefined, FmtError> {
 	if (!matched) {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	return Formatter.debugCLikeEnumWriteStr(s, "Sunday Monday Tuesday Wednesday Thursday Friday Saturday", v);
+	return Formatter.debugCLikeEnumWriteStr(s, "Sunday Monday Tuesday Wednesday Thursday Friday Saturday", IntegerCrossing.narrowHybrid(v));
 }
-export const impl4 = { fmt: (arg0: Weekday, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: Weekday): Weekday {
 	return self;
 }
-export const impl6 = { clone: (arg0: Weekday) => {
-	return clone2(arg0);
-} };
-export const impl7 = { clone: (value: Weekday): Weekday => {
-	return value;
-} };
 type Named = "Ä" | "Ünïcode" | "Ascii";
 export function fmt3(self: Named, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -106,18 +88,9 @@ export function fmt3(self: Named, f: Formatter): Result<undefined, FmtError> {
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl8 = { fmt: (arg0: Named, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function clone3(self: Named): Named {
 	return self;
 }
-export const impl10 = { clone: (arg0: Named) => {
-	return clone3(arg0);
-} };
-export const impl11 = { clone: (value: Named): Named => {
-	return value;
-} };
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [Pair, Pair] = [("Left" satisfies Pair) as Pair, ("Right" satisfies Pair) as Pair] satisfies [Pair, Pair];
@@ -272,3 +245,30 @@ export function main(): undefined {
 	print(v4);
 	return;
 }
+export const impl0 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Pair, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Pair): Pair => {
+	return value;
+} };
+export const impl4 = { fmt: (arg0: Weekday, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl6 = { clone: (arg0: Weekday, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl7 = { clone: (value: Weekday): Weekday => {
+	return value;
+} };
+export const impl8 = { fmt: (arg0: Named, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl10 = { clone: (arg0: Named, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl11 = { clone: (value: Named): Named => {
+	return value;
+} };

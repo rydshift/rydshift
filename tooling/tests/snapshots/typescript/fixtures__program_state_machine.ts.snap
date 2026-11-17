@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { Isize, U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_state_machine.rs", 27, 9);
 const panicSite1 = Location.at("fixtures/src/program_state_machine.rs", 95, 22);
@@ -18,10 +18,12 @@ function dropGlue1(value: Dyn<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
+		layout: value.layout,
 		vtable: value.vtable
 	});
 }
@@ -32,11 +34,13 @@ function dropGlue0(value: Dyn<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue1({
 			data: value.data.value,
+			layout: value.layout,
 			vtable: value.vtable
 		});
 	}
@@ -48,7 +52,8 @@ function dropGlue3(value: Dyn<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<RefCell<unknown>>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
@@ -67,16 +72,13 @@ function dropGlue6(value: Rc<RefCell<EventLog>>): void {
 	Rc.drop(value);
 }
 type EventLog = {
-	messages: string[];
+	messages: RustString[];
 };
 export function fmt(self: EventLog, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "EventLog", ["messages"], [self.messages], [Vec.Debug(Str.Debug)]);
+	return Fmt.debugStructFieldsFinish(f, "EventLog", ["messages"], [self.messages], [Vec.Debug(RustString.Debug)]);
 }
-export const impl0 = { fmt: (arg0: EventLog, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function default_(): EventLog {
-	return { messages: Vec.Default<string>({
+	return { messages: Vec.Default<RustString>({
 		size: 24,
 		align: 8,
 		niche: {
@@ -88,16 +90,13 @@ export function default_(): EventLog {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).default() satisfies string[] } satisfies EventLog;
+	}).default() satisfies RustString[] } satisfies EventLog;
 }
-export const impl1 = { default: () => {
-	return default_();
-} };
 export function update(self: EventLog, machine: string, transition: string): undefined {
-	const s: string[] = self.messages;
-	let v!: string;
+	const s: RustString[] = self.messages;
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [string, string] = [machine, transition] satisfies [string, string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
@@ -126,35 +125,23 @@ export function update(self: EventLog, machine: string, transition: string): und
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	Vec.push(s, v);
 	return;
 }
-export const impl2 = { update: (arg0: EventLog | Ref<EventLog>, arg1: string, arg2: string) => {
-	return update(deref(arg0), arg1, arg2);
-} };
 type EventCounter = {
-	count: number;
+	count: number | bigint;
 };
 export function fmt2(self: EventCounter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "EventCounter", ["count"], [self.count], [Usize.Debug]);
 }
-export const impl3 = { fmt: (arg0: EventCounter, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function default_2(): EventCounter {
 	return { count: Usize.Default.default() } satisfies EventCounter;
 }
-export const impl4 = { default: () => {
-	return default_2();
-} };
 export function update2(self: EventCounter, _machine: string, _transition: string): undefined {
 	self.count = Usize.add(self.count, 1, panicSite0);
 	return;
 }
-export const impl5 = { update: (arg0: EventCounter | Ref<EventCounter>, arg1: string, arg2: string) => {
-	return update2(deref(arg0), arg1, arg2);
-} };
 type SharedObserver = Dyn<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 } & {
@@ -162,7 +149,8 @@ type SharedObserver = Dyn<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<RefCell<unknown>>>;
 type TrafficState = "Red" | "Green" | "Yellow" | "Flashing";
 export function fmt3(self: TrafficState, f: Formatter): Result<undefined, FmtError> {
@@ -190,33 +178,21 @@ export function fmt3(self: TrafficState, f: Formatter): Result<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl6 = { fmt: (arg0: TrafficState, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function default_3(): TrafficState {
 	return ("Red" satisfies TrafficState) as TrafficState;
 }
-export const impl7 = { default: () => {
-	return default_3();
-} };
 export function clone(self: TrafficState): TrafficState {
 	return self;
 }
-export const impl9 = { clone: (arg0: TrafficState) => {
-	return clone(arg0);
-} };
-export const impl10 = { clone: (value: TrafficState): TrafficState => {
-	return value;
-} };
 export function eq(self: TrafficState, other: TrafficState): boolean {
 	const enum_: TrafficState = self;
-	const s: number = enum_ === "Red" ? 0 : enum_ === "Green" ? 1 : enum_ === "Yellow" ? 2 : 3;
+	const s: number | bigint = enum_ === "Red" ? 0 : enum_ === "Green" ? 1 : enum_ === "Yellow" ? 2 : 3;
 	const enum_2: TrafficState = other;
-	return Isize.PartialEq.eq(s, enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
 }
-export const impl12 = { eq: (arg0: TrafficState, arg1: TrafficState) => {
-	return eq(arg0, arg1);
-} };
 export function fmt4(self: TrafficState, formatter: Formatter): Result<undefined, FmtError> {
 	let v!: string;
 	let matched: boolean = false;
@@ -242,9 +218,6 @@ export function fmt4(self: TrafficState, formatter: Formatter): Result<undefined
 	const name: string = v;
 	return Formatter.writeStr(formatter, name);
 }
-export const impl14 = { fmt: (arg0: TrafficState, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 type TrafficEvent = "Timer" | "Emergency" | "Reset";
 export function fmt5(self: TrafficEvent, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -267,28 +240,16 @@ export function fmt5(self: TrafficEvent, f: Formatter): Result<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl15 = { fmt: (arg0: TrafficEvent, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 export function clone2(self: TrafficEvent): TrafficEvent {
 	return self;
 }
-export const impl17 = { clone: (arg0: TrafficEvent) => {
-	return clone2(arg0);
-} };
-export const impl18 = { clone: (value: TrafficEvent): TrafficEvent => {
-	return value;
-} };
 type History = {
-	description: string;
+	description: RustString;
 	previous: Option<History>;
 };
 export function fmt6(self: History, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "History", ["description", "previous"], [self.description, self.previous], [Str.Debug, Option.Debug(impl19)]);
+	return Fmt.debugStructFieldsFinish(f, "History", ["description", "previous"], [self.description, self.previous], [RustString.Debug, Option.Debug(impl19)]);
 }
-export const impl19 = { fmt: (arg0: History, arg1: Formatter) => {
-	return fmt6(arg0, arg1);
-} };
 type TrafficLight = {
 	state: TrafficState;
 	history: Option<History>;
@@ -299,7 +260,8 @@ type TrafficLight = {
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<RefCell<unknown>>>[];
 };
 const TrafficLight = {
@@ -310,7 +272,8 @@ const TrafficLight = {
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<RefCell<unknown>>>): undefined {
 		let live = true;
 		{
@@ -323,7 +286,8 @@ const TrafficLight = {
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: never): void;
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}, Rc<RefCell<unknown>>>[] = self.observers;
 				live = false;
 				Vec.push(s, observer);
@@ -379,7 +343,7 @@ const TrafficLight = {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		self.state = v;
-		let v2!: string;
+		let v2!: RustString;
 		let v3!: Arguments;
 		const args: [TrafficState, TrafficState, TrafficEvent] = [
 			self.state,
@@ -431,9 +395,9 @@ const TrafficLight = {
 				debugHex: null
 			}
 		]);
-		v2 = format(v3);
-		const description: string = v2;
-		const s: string = Str.Clone.clone(description);
+		v2 = RustString.format(v3);
+		const description: RustString = v2;
+		const s: RustString = RustString.Clone.clone(description);
 		const place: TrafficLight = self;
 		const value2: Option<History> = some({
 			description: s,
@@ -452,7 +416,8 @@ const TrafficLight = {
 					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<RefCell<unknown>>> = item;
 			let tmp!: Dyn<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -461,7 +426,8 @@ const TrafficLight = {
 					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, BorrowRefMut<unknown>> | undefined;
 			{
 				let unwound = false;
@@ -473,7 +439,8 @@ const TrafficLight = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<RefCell<unknown>>> = observer;
 					const fat2: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -482,9 +449,11 @@ const TrafficLight = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, RefCell<unknown>> = {
 						data: fat.data.value,
+						layout: fat.layout,
 						vtable: fat.vtable
 					};
 					const t: Dyn<{
@@ -494,9 +463,11 @@ const TrafficLight = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, BorrowRefMut<unknown>> = {
 						data: RefCell.borrowMut(fat2.data, panicSite1),
+						layout: fat2.layout,
 						vtable: fat2.vtable
 					};
 					tmp = t;
@@ -507,8 +478,9 @@ const TrafficLight = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}, BorrowRefMut<unknown>> = t;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, BorrowRefMut<unknown>> = deref(t);
 					const dyn: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					} & {
@@ -516,12 +488,14 @@ const TrafficLight = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}> = {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref({
 						data: fat3.data.v,
+						layout: fat3.layout,
 						vtable: fat3.vtable
-					};
-					dyn.vtable.update(dyn.data, "traffic", description);
+					});
+					dyn.vtable.update(dyn.data, "traffic", description.text);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -561,7 +535,7 @@ const TrafficLight = {
 		loop: while (true) {
 			let item!: History;
 			if (true && current !== null && (item = current, true)) {
-				Vec.push(result, item.description);
+				Vec.push(result, item.description.text);
 				current = Option.asDeref(item.previous);
 			} else {
 				break loop;
@@ -582,7 +556,8 @@ export function default_4(): TrafficLight {
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}, Rc<RefCell<unknown>>>>({
 			size: 16,
 			align: 8,
@@ -595,7 +570,7 @@ export function default_4(): TrafficLight {
 			copy: false,
 			freeze: true,
 			name: "alloc::rcs::rc::Rc<core::cell::RefCell<dyn fixtures::program_state_machine::Observer>>",
-			identity: "e25d591c6d2c1aa7a1b337ed5a38d5b6",
+			identity: "a7c6a560f0c1df190774a35e852a8e2d",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies Dyn<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -604,13 +579,11 @@ export function default_4(): TrafficLight {
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}, Rc<RefCell<unknown>>>[]
 	} satisfies TrafficLight;
 }
-export const impl20 = { default: () => {
-	return default_4();
-} };
 type VendingState = {
 	readonly tag: "Idle";
 } | {
@@ -618,7 +591,7 @@ type VendingState = {
 	0: number;
 } | {
 	readonly tag: "Dispensing";
-	item: string;
+	item: RustString;
 	change: number;
 } | {
 	readonly tag: "OutOfService";
@@ -634,11 +607,11 @@ export function fmt7(self: VendingState, f: Formatter): Result<undefined, FmtErr
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "HasCredit", [__self0], [U32.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	let __self1!: number;
 	if (!matched && true && self.tag === "Dispensing" && (__self0_2 = self.item, true) && (__self1 = self.change, true)) {
 		matched = true;
-		return Fmt.debugStructFieldsFinish(f, "Dispensing", ["item", "change"], [__self0_2, __self1], [Str.Debug, U32.Debug]);
+		return Fmt.debugStructFieldsFinish(f, "Dispensing", ["item", "change"], [__self0_2, __self1], [RustString.Debug, U32.Debug]);
 	}
 	if (!matched && true && self.tag === "OutOfService") {
 		matched = true;
@@ -646,15 +619,9 @@ export function fmt7(self: VendingState, f: Formatter): Result<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl22 = { fmt: (arg0: VendingState, arg1: Formatter) => {
-	return fmt7(arg0, arg1);
-} };
 export function default_5(): VendingState {
 	return ({ tag: "Idle" } satisfies VendingState) as VendingState;
 }
-export const impl23 = { default: () => {
-	return default_5();
-} };
 export function clone3(self: VendingState): VendingState {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Idle") {
@@ -669,13 +636,13 @@ export function clone3(self: VendingState): VendingState {
 			0: U32.Clone.clone(__self0)
 		} satisfies VendingState) as VendingState;
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	let __self1!: number;
 	if (!matched && true && self.tag === "Dispensing" && (__self0_2 = self.item, true) && (__self1 = self.change, true)) {
 		matched = true;
 		return ({
 			tag: "Dispensing",
-			item: Str.Clone.clone(__self0_2),
+			item: RustString.Clone.clone(__self0_2),
 			change: U32.Clone.clone(__self1)
 		} satisfies VendingState) as VendingState;
 	}
@@ -685,31 +652,49 @@ export function clone3(self: VendingState): VendingState {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl24 = { clone: (arg0: VendingState) => {
-	return clone3(arg0);
-} };
 export function eq2(self: VendingState, other: VendingState): boolean {
 	const enum_: VendingState = self;
-	const s: number = enum_.tag === "Idle" ? 0 : enum_.tag === "HasCredit" ? 1 : enum_.tag === "Dispensing" ? 2 : 3;
+	const s: number | bigint = enum_.tag === "Idle" ? 0 : enum_.tag === "HasCredit" ? 1 : enum_.tag === "Dispensing" ? 2 : 3;
 	const enum_2: VendingState = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Idle" ? 0 : enum_2.tag === "HasCredit" ? 1 : enum_2.tag === "Dispensing" ? 2 : 3);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Idle" ? 0 : enum_2.tag === "HasCredit" ? 1 : enum_2.tag === "Dispensing" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	let __self1!: number;
-	let __arg10_2!: string;
+	let __arg10_2!: RustString;
 	let __arg11!: number;
 	if (b) {
 		let patternValue: [VendingState, VendingState] = [self, other] satisfies [VendingState, VendingState];
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "HasCredit" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "HasCredit" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Dispensing" && (__self0_2 = patternValue[0].item, true) && (__self1 = patternValue[0].change, true) && true && patternValue[1].tag === "Dispensing" && (__arg10_2 = patternValue[1].item, true) && (__arg11 = patternValue[1].change, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self1, __arg11) && RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11) && {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -722,9 +707,6 @@ export function eq2(self: VendingState, other: VendingState): boolean {
 	}
 	return b;
 }
-export const impl26 = { eq: (arg0: VendingState, arg1: VendingState) => {
-	return eq2(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: VendingState): undefined {
 	return;
 }
@@ -733,7 +715,7 @@ type VendingEvent = {
 	0: number;
 } | {
 	readonly tag: "Select";
-	item: string;
+	item: RustString;
 	price: number;
 } | {
 	readonly tag: "Dispensed";
@@ -751,11 +733,11 @@ export function fmt8(self: VendingEvent, f: Formatter): Result<undefined, FmtErr
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Insert", [__self0], [U32.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	let __self1!: number;
 	if (!matched && true && self.tag === "Select" && (__self0_2 = self.item, true) && (__self1 = self.price, true)) {
 		matched = true;
-		return Fmt.debugStructFieldsFinish(f, "Select", ["item", "price"], [__self0_2, __self1], [Str.Debug, U32.Debug]);
+		return Fmt.debugStructFieldsFinish(f, "Select", ["item", "price"], [__self0_2, __self1], [RustString.Debug, U32.Debug]);
 	}
 	if (!matched && true && self.tag === "Dispensed") {
 		matched = true;
@@ -775,9 +757,6 @@ export function fmt8(self: VendingEvent, f: Formatter): Result<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl28 = { fmt: (arg0: VendingEvent, arg1: Formatter) => {
-	return fmt8(arg0, arg1);
-} };
 type VendingError = {
 	readonly tag: "InsertMoney";
 } | {
@@ -811,14 +790,14 @@ export function fmt9(self: VendingError, f: Formatter): Result<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl29 = { fmt: (arg0: VendingError, arg1: Formatter) => {
-	return fmt9(arg0, arg1);
-} };
 export function eq3(self: VendingError, other: VendingError): boolean {
 	const enum_: VendingError = self;
-	const s: number = enum_.tag === "InsertMoney" ? 0 : enum_.tag === "NotEnough" ? 1 : enum_.tag === "Busy" ? 2 : 3;
+	const s: number | bigint = enum_.tag === "InsertMoney" ? 0 : enum_.tag === "NotEnough" ? 1 : enum_.tag === "Busy" ? 2 : 3;
 	const enum_2: VendingError = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "InsertMoney" ? 0 : enum_2.tag === "NotEnough" ? 1 : enum_2.tag === "Busy" ? 2 : 3);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "InsertMoney" ? 0 : enum_2.tag === "NotEnough" ? 1 : enum_2.tag === "Busy" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __self1!: number;
@@ -829,7 +808,19 @@ export function eq3(self: VendingError, other: VendingError): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "NotEnough" && (__self0 = patternValue[0].price, true) && (__self1 = patternValue[0].credit, true) && true && patternValue[1].tag === "NotEnough" && (__arg10 = patternValue[1].price, true) && (__arg11 = patternValue[1].credit, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10) && RefRecord.sharedPartialEq(U32.PartialEq).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10) && {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -842,15 +833,12 @@ export function eq3(self: VendingError, other: VendingError): boolean {
 	}
 	return b;
 }
-export const impl31 = { eq: (arg0: VendingError, arg1: VendingError) => {
-	return eq3(arg0, arg1);
-} };
 export function assertFieldsAreEq2(self: VendingError): undefined {
 	return;
 }
 type VendingMachine = {
 	state: VendingState;
-	sales: [string, number][];
+	sales: [RustString, number][];
 	observers: Dyn<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	} & {
@@ -858,7 +846,8 @@ type VendingMachine = {
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<RefCell<unknown>>>[];
 };
 const VendingMachine = {
@@ -869,7 +858,8 @@ const VendingMachine = {
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<RefCell<unknown>>>): undefined {
 		let live = true;
 		{
@@ -882,7 +872,8 @@ const VendingMachine = {
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: never): void;
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}, Rc<RefCell<unknown>>>[] = self.observers;
 				live = false;
 				Vec.push(s, observer);
@@ -931,12 +922,12 @@ const VendingMachine = {
 			return err(({ tag: "InsertMoney" } satisfies VendingError) as VendingError);
 		}
 		let credit2!: number;
-		let item!: string;
+		let item!: RustString;
 		let price!: number;
 		if (!matched && true && true && patternValue[0].tag === "HasCredit" && (credit2 = patternValue[0][0], true) && true && patternValue[1].tag === "Select" && (item = patternValue[1].item, true) && (price = patternValue[1].price, true)) {
 			if (Cmp.ge(U32.PartialOrd, credit2, price)) {
 				matched = true;
-				Vec.push(self.sales, [Str.Clone.clone(item), price] satisfies [string, number]);
+				Vec.push(self.sales, [RustString.Clone.clone(item), price] satisfies [RustString, number]);
 				v = [({
 					tag: "Dispensing",
 					item,
@@ -988,7 +979,7 @@ const VendingMachine = {
 		const patternValue2 = v;
 		true && (next = patternValue2[0], true) && (returned = patternValue2[1], true);
 		self.state = next;
-		let v2!: string;
+		let v2!: RustString;
 		let v3!: Arguments;
 		const args: [VendingState, VendingState] = [self.state, before] satisfies [VendingState, VendingState];
 		const args2: Argument[] = [Fmt.arg(args[1], impl22.fmt), Fmt.arg(args[0], impl22.fmt)] satisfies Argument[];
@@ -1017,8 +1008,8 @@ const VendingMachine = {
 			precision: null,
 			debugHex: null
 		}]);
-		v2 = format(v3);
-		const description: string = v2;
+		v2 = RustString.format(v3);
+		const description: RustString = v2;
 		loop: for (const item2 of self.observers) {
 			const observer: Dyn<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1027,7 +1018,8 @@ const VendingMachine = {
 					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<RefCell<unknown>>> = item2;
 			let tmp!: Dyn<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1036,7 +1028,8 @@ const VendingMachine = {
 					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, BorrowRefMut<unknown>> | undefined;
 			{
 				let unwound = false;
@@ -1048,7 +1041,8 @@ const VendingMachine = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<RefCell<unknown>>> = observer;
 					const fat2: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1057,9 +1051,11 @@ const VendingMachine = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, RefCell<unknown>> = {
 						data: fat.data.value,
+						layout: fat.layout,
 						vtable: fat.vtable
 					};
 					const t: Dyn<{
@@ -1069,9 +1065,11 @@ const VendingMachine = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, BorrowRefMut<unknown>> = {
 						data: RefCell.borrowMut(fat2.data, panicSite4),
+						layout: fat2.layout,
 						vtable: fat2.vtable
 					};
 					tmp = t;
@@ -1082,8 +1080,9 @@ const VendingMachine = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}, BorrowRefMut<unknown>> = t;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, BorrowRefMut<unknown>> = deref(t);
 					const dyn: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					} & {
@@ -1091,12 +1090,14 @@ const VendingMachine = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}> = {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref({
 						data: fat3.data.v,
+						layout: fat3.layout,
 						vtable: fat3.vtable
-					};
-					dyn.vtable.update(dyn.data, "vending", description);
+					});
+					dyn.vtable.update(dyn.data, "vending", description.text);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1120,7 +1121,7 @@ const VendingMachine = {
 export function default_6(): VendingMachine {
 	return {
 		state: impl23.default(),
-		sales: Vec.Default<[string, number]>({
+		sales: Vec.Default<[RustString, number]>({
 			size: 32,
 			align: 8,
 			niche: {
@@ -1132,9 +1133,9 @@ export function default_6(): VendingMachine {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, u32)",
-			identity: "3540f2fae29374885fd882e7c25a0d8f",
+			identity: "388f2bf7501663bd525895db916b5eac",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).default() satisfies [string, number][],
+		}).default() satisfies [RustString, number][],
 		observers: Vec.Default<Dyn<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		} & {
@@ -1142,7 +1143,8 @@ export function default_6(): VendingMachine {
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}, Rc<RefCell<unknown>>>>({
 			size: 16,
 			align: 8,
@@ -1155,7 +1157,7 @@ export function default_6(): VendingMachine {
 			copy: false,
 			freeze: true,
 			name: "alloc::rcs::rc::Rc<core::cell::RefCell<dyn fixtures::program_state_machine::Observer>>",
-			identity: "e25d591c6d2c1aa7a1b337ed5a38d5b6",
+			identity: "a7c6a560f0c1df190774a35e852a8e2d",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies Dyn<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1164,13 +1166,11 @@ export function default_6(): VendingMachine {
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}, Rc<RefCell<unknown>>>[]
 	} satisfies VendingMachine;
 }
-export const impl33 = { default: () => {
-	return default_6();
-} };
 export function main(): undefined {
 	const log: Rc<RefCell<EventLog>> = Rc.new(RefCell.new(impl1.default()));
 	{
@@ -1188,6 +1188,21 @@ export function main(): undefined {
 							const vt = impl2;
 							TrafficLight.subscribe(s, {
 								data: Rc.Clone<RefCell<EventLog>>().clone(log),
+								layout: {
+									size: 24,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 0n,
+										end: 9223372036854775807n
+									},
+									copy: false,
+									freeze: true,
+									name: "fixtures::program_state_machine::EventLog",
+									identity: "7116e033b2d82506ee860ef20b544689",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
 								vtable: {
 									...vt,
 									Observer: vt
@@ -1197,6 +1212,15 @@ export function main(): undefined {
 							const vt2 = impl5;
 							TrafficLight.subscribe(s2, {
 								data: Rc.Clone<RefCell<EventCounter>>().clone(counter),
+								layout: {
+									size: 8,
+									align: 8,
+									copy: false,
+									freeze: true,
+									name: "fixtures::program_state_machine::EventCounter",
+									identity: "3a9e50f46415878de19c16a5a3f88040",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
 								vtable: {
 									...vt2,
 									Observer: vt2
@@ -1250,6 +1274,21 @@ export function main(): undefined {
 									const vt3 = impl2;
 									VendingMachine.subscribe(s3, {
 										data: Rc.Clone<RefCell<EventLog>>().clone(log),
+										layout: {
+											size: 24,
+											align: 8,
+											niche: {
+												offset: 0,
+												bytes: 8,
+												start: 0n,
+												end: 9223372036854775807n
+											},
+											copy: false,
+											freeze: true,
+											name: "fixtures::program_state_machine::EventLog",
+											identity: "7116e033b2d82506ee860ef20b544689",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
 										vtable: {
 											...vt3,
 											Observer: vt3
@@ -1259,6 +1298,15 @@ export function main(): undefined {
 									const vt4 = impl5;
 									VendingMachine.subscribe(s4, {
 										data: Rc.Clone<RefCell<EventCounter>>().clone(counter),
+										layout: {
+											size: 8,
+											align: 8,
+											copy: false,
+											freeze: true,
+											name: "fixtures::program_state_machine::EventCounter",
+											identity: "3a9e50f46415878de19c16a5a3f88040",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
 										vtable: {
 											...vt4,
 											Observer: vt4
@@ -1267,7 +1315,7 @@ export function main(): undefined {
 									let v3!: Arguments;
 									const args5: [Result<number, VendingError>] = [VendingMachine.dispatch(vending, ({
 										tag: "Select",
-										item: "tea",
+										item: RustString.from("tea"),
 										price: 125
 									} satisfies VendingEvent) as VendingEvent)] satisfies [Result<number, VendingError>];
 									const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U32.Debug, impl29).fmt)] satisfies Argument[];
@@ -1304,7 +1352,7 @@ export function main(): undefined {
 									let v5!: Arguments;
 									const args9: [Result<number, VendingError>] = [VendingMachine.dispatch(vending, ({
 										tag: "Select",
-										item: "tea",
+										item: RustString.from("tea"),
 										price: 125
 									} satisfies VendingEvent) as VendingEvent)] satisfies [Result<number, VendingError>];
 									const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U32.Debug, impl29).fmt)] satisfies Argument[];
@@ -1341,7 +1389,7 @@ export function main(): undefined {
 									let v7!: Arguments;
 									const args13: [Result<number, VendingError>] = [VendingMachine.dispatch(vending, ({
 										tag: "Select",
-										item: "tea",
+										item: RustString.from("tea"),
 										price: 125
 									} satisfies VendingEvent) as VendingEvent)] satisfies [Result<number, VendingError>];
 									const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(U32.Debug, impl29).fmt)] satisfies Argument[];
@@ -1454,8 +1502,8 @@ export function main(): undefined {
 									}]);
 									print(v13);
 									let v14!: Arguments;
-									const args27: [[string, number][]] = [vending.sales] satisfies [[string, number][]];
-									const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt)] satisfies Argument[];
+									const args27: [[RustString, number][]] = [vending.sales] satisfies [[RustString, number][]];
+									const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[RustString, number]>([RustString.Debug, U32.Debug])).fmt)] satisfies Argument[];
 									v14 = Fmt.compose(["sales ", "\n"], args28, [{
 										arg: 0,
 										fill: " ",
@@ -1475,7 +1523,7 @@ export function main(): undefined {
 											let v15!: Arguments;
 											const t: BorrowRef<EventCounter> = RefCell.borrow(counter.value, panicSite5);
 											tmp = t;
-											const args29: [number] = [t.v.count] satisfies [number];
+											const args29: [number | bigint] = [t.v.count] satisfies [number | bigint];
 											const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
 											v15 = Fmt.compose(["observed ", " events\n"], args30, [{
 												arg: 0,
@@ -1512,8 +1560,8 @@ export function main(): undefined {
 											let v16!: Arguments;
 											const t2: BorrowRef<EventLog> = RefCell.borrow(log.value, panicSite6);
 											tmp2 = t2;
-											const args31: [string[]] = [t2.v.messages] satisfies [string[]];
-											const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+											const args31: [RustString[]] = [t2.v.messages] satisfies [RustString[]];
+											const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 											v16 = Fmt.compose(["log ", "\n"], args32, [{
 												arg: 0,
 												fill: " ",
@@ -1592,3 +1640,78 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: EventLog, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { default: () => {
+	return default_();
+} };
+export const impl2 = { update: (arg0: EventLog | Ref<EventLog>, arg1: string, arg2: string) => {
+	return update(deref(arg0), arg1, arg2);
+} };
+export const impl3 = { fmt: (arg0: EventCounter, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { default: () => {
+	return default_2();
+} };
+export const impl5 = { update: (arg0: EventCounter | Ref<EventCounter>, arg1: string, arg2: string) => {
+	return update2(deref(arg0), arg1, arg2);
+} };
+export const impl6 = { fmt: (arg0: TrafficState, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl7 = { default: () => {
+	return default_3();
+} };
+export const impl9 = { clone: (arg0: TrafficState, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl10 = { clone: (value: TrafficState): TrafficState => {
+	return value;
+} };
+export const impl12 = { eq: (arg0: TrafficState, arg1: TrafficState, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl14 = { fmt: (arg0: TrafficState, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl15 = { fmt: (arg0: TrafficEvent, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl17 = { clone: (arg0: TrafficEvent, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl18 = { clone: (value: TrafficEvent): TrafficEvent => {
+	return value;
+} };
+export const impl19 = { fmt: (arg0: History, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl20 = { default: () => {
+	return default_4();
+} };
+export const impl22 = { fmt: (arg0: VendingState, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export const impl23 = { default: () => {
+	return default_5();
+} };
+export const impl24 = { clone: (arg0: VendingState, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl26 = { eq: (arg0: VendingState, arg1: VendingState, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl28 = { fmt: (arg0: VendingEvent, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export const impl29 = { fmt: (arg0: VendingError, arg1: Formatter) => {
+	return fmt9(arg0, arg1);
+} };
+export const impl31 = { eq: (arg0: VendingError, arg1: VendingError, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl33 = { default: () => {
+	return default_6();
+} };

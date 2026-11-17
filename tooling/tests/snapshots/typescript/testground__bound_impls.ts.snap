@@ -182,6 +182,18 @@ function sorted<
 		readonly last?: ((iterator: Associated0) => Option<T>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<T>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<T>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<T>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<T>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<T>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<T>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<T>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: T) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: T) => void) | undefined;
@@ -731,7 +743,7 @@ function boundConversions(): undefined {
 									copy: false,
 									freeze: true,
 									name: "alloc::string::String",
-									identity: "90c70f3e06d18d6052b04a255d7175ff",
+									identity: "bfabbf69c127423b5f0a6b59740603b4",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								});
 							} });
@@ -1892,7 +1904,7 @@ function gatheredWrappers(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::string::String",
-								identity: "90c70f3e06d18d6052b04a255d7175ff",
+								identity: "bfabbf69c127423b5f0a6b59740603b4",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), { fromIter: <
 								Taken,
@@ -1991,7 +2003,7 @@ function gatheredWrappers(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::borrow::Cow<'_, str>",
-								identity: "33c00501c7dfc3daae93a624c76caa8f",
+								identity: "c3027c241275fc41e1c826458a3508ce",
 								discriminant: Discriminant.reader([{
 									name: "Borrowed",
 									value: 0
@@ -2026,7 +2038,7 @@ function gatheredWrappers(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::boxed::Box<str>",
-								identity: "e5327a131bc66b63e76199db5cb94601",
+								identity: "e69ad6b2b11368620533880dd4df5c5d",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							})));
 							let v5!: Arguments;

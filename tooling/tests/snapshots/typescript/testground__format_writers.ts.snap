@@ -53,7 +53,7 @@ export function fmt2(self: OwnedEntries, formatter: Formatter): Result<undefined
 			}
 		}
 	}
-	return DebugList.finish(DebugList.entries(s2, [held, s] satisfies Entry[], impl0));
+	return DebugList.finish(DebugList.entries(s2, Iter.from([held, s] satisfies Entry[], dropGlue0), impl0, dropGlue0));
 }
 type Pieces = {
 	written: RustString[];
@@ -73,7 +73,7 @@ export function default_(): Pieces {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}).default() satisfies RustString[],
 		failAfter: Option.Default<number | bigint>().default() satisfies Option<number | bigint>
@@ -449,7 +449,7 @@ function writers(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies RustString[],
 		failAfter: some(2)
@@ -1118,7 +1118,7 @@ function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), " ", { borrow: (value: RustString) => {
 		return value.text;
@@ -1157,7 +1157,7 @@ function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), " ", { borrow: (value: RustString) => {
 		return value.text;

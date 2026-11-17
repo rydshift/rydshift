@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Bool, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_patterns.rs", 23, 14);
 const panicSite1 = Location.at("fixtures/src/program_patterns.rs", 93, 75);
 const panicSite2 = Location.at("fixtures/src/program_patterns.rs", 103, 75);
@@ -18,7 +18,7 @@ const panicSite10 = Location.at("fixtures/src/program_patterns.rs", 201, 52);
 const panicSite11 = Location.at("fixtures/src/program_patterns.rs", 230, 9);
 type Payload = {
 	readonly tag: "Text";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "Point";
 	x: number;
@@ -28,10 +28,10 @@ type Payload = {
 };
 export function fmt(self: Payload, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
-	let __self0!: string;
+	let __self0!: RustString;
 	if (!matched && true && self.tag === "Text" && (__self0 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "Text", [__self0], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "Text", [__self0], [RustString.Debug]);
 	}
 	let __self0_2!: number;
 	let __self1!: number;
@@ -45,17 +45,14 @@ export function fmt(self: Payload, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Payload, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Payload): Payload {
 	let matched: boolean = false;
-	let __self0!: string;
+	let __self0!: RustString;
 	if (!matched && true && self.tag === "Text" && (__self0 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "Text",
-			0: Str.Clone.clone(__self0)
+			0: RustString.Clone.clone(__self0)
 		} satisfies Payload) as Payload;
 	}
 	let __self0_2!: number;
@@ -74,40 +71,37 @@ export function clone(self: Payload): Payload {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl1 = { clone: (arg0: Payload) => {
-	return clone(arg0);
-} };
 type Envelope = {
 	id: number;
-	payload: Option<Result<Payload, string>>;
+	payload: Option<Result<Payload, RustString>>;
 };
 export function fmt2(self: Envelope, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Envelope", ["id", "payload"], [self.id, self.payload], [U32.Debug, Option.Debug(Result.Debug(impl0, Str.Debug))]);
+	return Fmt.debugStructFieldsFinish(f, "Envelope", ["id", "payload"], [self.id, self.payload], [U32.Debug, Option.Debug(Result.Debug(impl0, RustString.Debug))]);
 }
-export const impl2 = { fmt: (arg0: Envelope, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: Envelope): Envelope {
 	return {
 		id: U32.Clone.clone(self.id),
-		payload: Option.Clone(Result.Clone(impl1, Str.Clone)).clone(self.payload)
+		payload: Option.Clone(Result.Clone(impl1, RustString.Clone)).clone(self.payload)
 	} satisfies Envelope;
 }
-export const impl3 = { clone: (arg0: Envelope) => {
-	return clone2(arg0);
-} };
-function describe(envelope: Envelope): string {
+function describe(envelope: Envelope): RustString {
 	let matched: boolean = false;
 	let id!: number;
 	let x!: number;
 	let y!: number;
 	if (!matched && true && true && (id = envelope.id, true) && true && 1 <= envelope.id && envelope.id <= 9 && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x = envelope.payload.value.x, true) && (y = envelope.payload.value.y, true)) {
-		if (RefRecord.sharedPartialEq(I32.PartialEq).eq(x, y)) {
+		if ({
+			...RefRecord.sharedPartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(x, y)) {
 			matched = true;
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number, number] = [id, x] satisfies [number, number];
-			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"small square ",
 				" ",
@@ -133,7 +127,7 @@ function describe(envelope: Envelope): string {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		}
 	}
@@ -143,7 +137,7 @@ function describe(envelope: Envelope): string {
 	if (!matched && true && (id2 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x2 = envelope.payload.value.x, true) && (y2 = envelope.payload.value.y, true)) {
 		if (Cmp.gt(I32.PartialOrd, I32.Add.add(I32.abs(x2), I32.abs(y2), panicSite0), 10)) {
 			matched = true;
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
 			const args3: [number, number, number] = [
 				id2,
@@ -151,9 +145,9 @@ function describe(envelope: Envelope): string {
 				y2
 			] satisfies [number, number, number];
 			const args4: Argument[] = [
-				Fmt.arg(args3[0], U32.Display.fmt),
-				Fmt.arg(args3[1], I32.Display.fmt),
-				Fmt.arg(args3[2], I32.Display.fmt)
+				Fmt.arg(args3[0], RustString.unspecialized(U32.Display).fmt),
+				Fmt.arg(args3[1], RustString.unspecialized(I32.Display).fmt),
+				Fmt.arg(args3[2], RustString.unspecialized(I32.Display).fmt)
 			] satisfies Argument[];
 			v4 = Fmt.compose([
 				"far ",
@@ -195,7 +189,7 @@ function describe(envelope: Envelope): string {
 					debugHex: null
 				}
 			]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		}
 	}
@@ -204,7 +198,7 @@ function describe(envelope: Envelope): string {
 	let y3!: number;
 	if (!matched && true && (id3 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x3 = envelope.payload.value.x, true) && (y3 = envelope.payload.value.y, true)) {
 		matched = true;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
 		const args5: [number, number, number] = [
 			id3,
@@ -212,9 +206,9 @@ function describe(envelope: Envelope): string {
 			y3
 		] satisfies [number, number, number];
 		const args6: Argument[] = [
-			Fmt.arg(args5[0], U32.Display.fmt),
-			Fmt.arg(args5[1], I32.Display.fmt),
-			Fmt.arg(args5[2], I32.Display.fmt)
+			Fmt.arg(args5[0], RustString.unspecialized(U32.Display).fmt),
+			Fmt.arg(args5[1], RustString.unspecialized(I32.Display).fmt),
+			Fmt.arg(args5[2], RustString.unspecialized(I32.Display).fmt)
 		] satisfies Argument[];
 		v6 = Fmt.compose([
 			"point ",
@@ -256,17 +250,17 @@ function describe(envelope: Envelope): string {
 				debugHex: null
 			}
 		]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	}
 	let id4!: number;
-	let text!: string;
+	let text!: RustString;
 	if (!matched && true && (id4 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Text" && (text = envelope.payload.value[0], true)) {
 		matched = true;
-		let v7!: string;
+		let v7!: RustString;
 		let v8!: Arguments;
-		const args7: [number, string] = [id4, text] satisfies [number, string];
-		const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+		const args7: [number, RustString] = [id4, text] satisfies [number, RustString];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args7[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v8 = Fmt.compose([
 			"text ",
 			" ",
@@ -292,16 +286,16 @@ function describe(envelope: Envelope): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v7 = format(v8);
+		v7 = RustString.format(v8);
 		return v7;
 	}
 	let id5!: number;
 	if (!matched && true && (id5 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Empty") {
 		matched = true;
-		let v9!: string;
+		let v9!: RustString;
 		let v10!: Arguments;
 		const args9: [number] = [id5] satisfies [number];
-		const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
 		v10 = Fmt.compose(["empty ", ""], args10, [{
 			arg: 0,
 			fill: " ",
@@ -313,17 +307,17 @@ function describe(envelope: Envelope): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v9 = format(v10);
+		v9 = RustString.format(v10);
 		return v9;
 	}
 	let id6!: number;
-	let error!: string;
+	let error!: RustString;
 	if (!matched && true && (id6 = envelope.id, true) && true && envelope.payload !== null && true && !envelope.payload.ok && (error = envelope.payload.error, true)) {
 		matched = true;
-		let v11!: string;
+		let v11!: RustString;
 		let v12!: Arguments;
-		const args11: [number, string] = [id6, error] satisfies [number, string];
-		const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+		const args11: [number, RustString] = [id6, error] satisfies [number, RustString];
+		const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args11[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v12 = Fmt.compose([
 			"error ",
 			" ",
@@ -349,16 +343,16 @@ function describe(envelope: Envelope): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v11 = format(v12);
+		v11 = RustString.format(v12);
 		return v11;
 	}
 	let id7!: number;
 	if (!matched && true && (id7 = envelope.id, true) && true && envelope.payload === null) {
 		matched = true;
-		let v13!: string;
+		let v13!: RustString;
 		let v14!: Arguments;
 		const args13: [number] = [id7] satisfies [number];
-		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+		const args14: Argument[] = [Fmt.arg(args13[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
 		v14 = Fmt.compose(["missing ", ""], args14, [{
 			arg: 0,
 			fill: " ",
@@ -370,24 +364,24 @@ function describe(envelope: Envelope): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v13 = format(v14);
+		v13 = RustString.format(v14);
 		return v13;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function sliceDescription(values: number[]): string {
+function sliceDescription(values: number[] | SliceMut<number>): RustString {
 	let matched: boolean = false;
 	if (!matched && true && values.length === 0) {
 		matched = true;
-		return "empty";
+		return RustString.from("empty");
 	}
 	let only!: number;
 	if (!matched && true && values.length === 1 && (only = Vec.index(values, 0), true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [only] satisfies [number];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["one ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -399,18 +393,24 @@ function sliceDescription(values: number[]): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	let first!: number;
 	let last!: number;
 	if (!matched && true && values.length >= 2 && (first = Vec.index(values, 0), true) && (last = Vec.index(values, values.length - 1), true)) {
-		if (RefRecord.sharedPartialEq(I32.PartialEq).eq(first, last)) {
+		if ({
+			...RefRecord.sharedPartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(first, last)) {
 			matched = true;
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
 			const args3: [number] = [first] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["bookends ", ""], args4, [{
 				arg: 0,
 				fill: " ",
@@ -422,26 +422,26 @@ function sliceDescription(values: number[]): string {
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		}
 	}
 	let first2!: number;
 	let second!: number;
-	let rest!: number[];
+	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
 	if (!matched && true && values.length >= 2 && (first2 = Vec.index(values, 0), true) && (second = Vec.index(values, 1), true) && (rest2 = Vec.slice(values, 2, values.length - 0), true) && true && (rest = rest2, true) && true) {
 		matched = true;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
-		const args5: [number, number, number[]] = [
+		const args5: [number, number, number[] | SliceMut<number>] = [
 			first2,
 			second,
 			rest
-		] satisfies [number, number, number[]];
+		] satisfies [number, number, number[] | SliceMut<number>];
 		const args6: Argument[] = [
-			Fmt.arg(args5[0], I32.Display.fmt),
-			Fmt.arg(args5[1], I32.Display.fmt),
+			Fmt.arg(args5[0], RustString.unspecialized(I32.Display).fmt),
+			Fmt.arg(args5[1], RustString.unspecialized(I32.Display).fmt),
 			Fmt.arg(args5[2], Vec.Debug(I32.Debug).fmt)
 		] satisfies Argument[];
 		v6 = Fmt.compose([
@@ -484,18 +484,18 @@ function sliceDescription(values: number[]): string {
 				debugHex: null
 			}
 		]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstPositive(values: number[]): Result<number, string> {
+function firstPositive(values: number[] | SliceMut<number>): Result<number, RustString> {
 	let value!: number;
 	let patternValue: Option<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
 		return Cmp.gt(I32.PartialOrd, value3, 0);
 	});
 	if (!(true && patternValue !== null && (value = patternValue, true))) {
-		return err("no positive value");
+		return err(RustString.from("no positive value"));
 	}
 	return ok(value);
 }
@@ -556,9 +556,6 @@ export function fmt3(self: Expr, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl4 = { fmt: (arg0: Expr, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function clone3(self: Expr): Expr {
 	let matched: boolean = false;
 	let __self0!: number;
@@ -575,8 +572,12 @@ export function clone3(self: Expr): Expr {
 		matched = true;
 		return ({
 			tag: "Add",
-			0: impl5.clone(__self0_2),
-			1: impl5.clone(__self1)
+			0: { clone: (value: Expr) => {
+				return impl5.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self0_2),
+			1: { clone: (value: Expr) => {
+				return impl5.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self1)
 		} satisfies Expr) as Expr;
 	}
 	let __self0_3!: Expr;
@@ -585,8 +586,12 @@ export function clone3(self: Expr): Expr {
 		matched = true;
 		return ({
 			tag: "Mul",
-			0: impl5.clone(__self0_3),
-			1: impl5.clone(__self1_2)
+			0: { clone: (value: Expr) => {
+				return impl5.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self0_3),
+			1: { clone: (value: Expr) => {
+				return impl5.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self1_2)
 		} satisfies Expr) as Expr;
 	}
 	let __self0_4!: Expr;
@@ -594,19 +599,21 @@ export function clone3(self: Expr): Expr {
 		matched = true;
 		return ({
 			tag: "Neg",
-			0: impl5.clone(__self0_4)
+			0: { clone: (value: Expr) => {
+				return impl5.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self0_4)
 		} satisfies Expr) as Expr;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl5 = { clone: (arg0: Expr) => {
-	return clone3(arg0);
-} };
 export function eq(self: Expr, other: Expr): boolean {
 	const enum_: Expr = self;
-	const s: number = enum_.tag === "Number" ? 0 : enum_.tag === "Add" ? 1 : enum_.tag === "Mul" ? 2 : 3;
+	const s: number | bigint = enum_.tag === "Number" ? 0 : enum_.tag === "Add" ? 1 : enum_.tag === "Mul" ? 2 : 3;
 	const enum_2: Expr = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -625,19 +632,70 @@ export function eq(self: Expr, other: Expr): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Add" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Add" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl7).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(impl7).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl7,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl7,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Mul" && (__self0_3 = patternValue[0][0], true) && (__self1_2 = patternValue[0][1], true) && true && patternValue[1].tag === "Mul" && (__arg10_3 = patternValue[1][0], true) && (__arg11_2 = patternValue[1][1], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl7).eq(__self0_3, __arg10_3) && RefRecord.sharedPartialEq(impl7).eq(__self1_2, __arg11_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl7,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_3, __arg10_3) && {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl7,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1_2, __arg11_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Neg" && (__self0_4 = patternValue[0][0], true) && true && patternValue[1].tag === "Neg" && (__arg10_4 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl7).eq(__self0_4, __arg10_4);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl7,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_4, __arg10_4);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -650,9 +708,6 @@ export function eq(self: Expr, other: Expr): boolean {
 	}
 	return b;
 }
-export const impl7 = { eq: (arg0: Expr, arg1: Expr) => {
-	return eq(arg0, arg1);
-} };
 function simplify(expression: Expr): Expr {
 	let matched: boolean = false;
 	let left!: Expr;
@@ -817,7 +872,7 @@ export function main(): undefined {
 			id: 11,
 			payload: some(ok(({
 				tag: "Text",
-				0: "hello"
+				0: RustString.from("hello")
 			} satisfies Payload) as Payload))
 		} satisfies Envelope,
 		{
@@ -826,7 +881,7 @@ export function main(): undefined {
 		} satisfies Envelope,
 		{
 			id: 13,
-			payload: some(err("bad packet"))
+			payload: some(err(RustString.from("bad packet")))
 		} satisfies Envelope,
 		{
 			id: 14,
@@ -836,8 +891,8 @@ export function main(): undefined {
 	loop: for (const item of envelopes) {
 		const envelope: Envelope = item;
 		let v!: Arguments;
-		const args: [string] = [describe(envelope)] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [describe(envelope)] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["describe ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -853,13 +908,13 @@ export function main(): undefined {
 	}
 	let payload: Payload = ({
 		tag: "Text",
-		0: "seed"
+		0: RustString.from("seed")
 	} satisfies Payload) as Payload;
-	let text!: string;
+	let text!: RustString;
 	if (true && payload.tag === "Text" && (text = payload[0], true)) {
 		let v2!: Arguments;
-		const args3: [string] = [text] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [text] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["ref ", "\n"], args4, [{
 			arg: 0,
 			fill: " ",
@@ -873,10 +928,10 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	let text2!: Ref<string>;
+	let text2!: Ref<RustString>;
 	if (true && payload.tag === "Text" && (text2 = fieldRef(payload, 0), true)) {
-		const string_: Ref<string> = text2;
-		string_.v = Str.pushStr(string_.v, "ling");
+		const string_: Ref<RustString> = text2;
+		string_.v = RustString.pushStr(string_.v, "ling");
 	}
 	let v3!: Arguments;
 	const args5: [Payload] = [payload] satisfies [Payload];
@@ -907,11 +962,11 @@ export function main(): undefined {
 			3,
 			4
 		] satisfies number[], RangeFull.new(), panicSite8)
-	] satisfies number[][]) {
-		const values: number[] = item2;
+	] satisfies (number[] | SliceMut<number>)[]) {
+		const values: number[] | SliceMut<number> = item2;
 		let v4!: Arguments;
-		const args7: [string] = [sliceDescription(values)] satisfies [string];
-		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+		const args7: [RustString] = [sliceDescription(values)] satisfies [RustString];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["slice ", "\n"], args8, [{
 			arg: 0,
 			fill: " ",
@@ -1040,12 +1095,12 @@ export function main(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number, string>, Result<number, string>] = [firstPositive([
+	const args11: [Result<number, RustString>, Result<number, RustString>] = [firstPositive([
 		-2,
 		0,
 		8
-	] satisfies number[]), firstPositive([-2, 0] satisfies number[])] satisfies [Result<number, string>, Result<number, string>];
-	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args11[1], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	] satisfies number[]), firstPositive([-2, 0] satisfies number[])] satisfies [Result<number, RustString>, Result<number, RustString>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(I32.Debug, RustString.Debug).fmt), Fmt.arg(args11[1], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"let else ",
 		" ",
@@ -1162,7 +1217,10 @@ export function main(): undefined {
 		let matched: boolean = false;
 		let value3!: number;
 		if (!matched && true && candidate !== null && true && candidate.ok && (value3 = candidate.value, true)) {
-			if (I32.PartialEq.eq(I32.rem(value3, 2, panicSite10), 0)) {
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(I32.rem(value3, 2, panicSite10), 0)) {
 				matched = true;
 				v10 = true;
 			}
@@ -1200,7 +1258,7 @@ export function main(): undefined {
 		matched2 = true;
 		let v11!: Arguments;
 		const args19: [number] = [y] satisfies [number];
-		const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
+		const args20: Argument[] = [Fmt.arg(args19[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v11 = Fmt.compose(["near y=", "\n"], args20, [{
 			arg: 0,
 			fill: " ",
@@ -1220,7 +1278,7 @@ export function main(): undefined {
 		matched2 = true;
 		let v12!: Arguments;
 		const args21: [number, number] = [x, y2] satisfies [number, number];
-		const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt), Fmt.arg(args21[1], I32.Display.fmt)] satisfies Argument[];
+		const args22: Argument[] = [Fmt.arg(args21[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args21[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 		v12 = Fmt.compose([
 			"range ",
 			",",
@@ -1338,7 +1396,7 @@ export function main(): undefined {
 }
 export function panicCaseLetElse(): undefined {
 	let value!: number;
-	let patternValue: Result<number, string> = firstPositive([-3, 0] satisfies number[]);
+	let patternValue: Result<number, RustString> = firstPositive([-3, 0] satisfies number[]);
 	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
 		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite11);
 	}
@@ -1359,3 +1417,24 @@ export function panicCaseLetElse(): undefined {
 	print(v);
 	return;
 }
+export const impl0 = { fmt: (arg0: Payload, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Payload, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { fmt: (arg0: Envelope, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { clone: (arg0: Envelope, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl4 = { fmt: (arg0: Expr, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl5 = { clone: (arg0: Expr, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl7 = { eq: (arg0: Expr, arg1: Expr, _at?: Location) => {
+	return eq(arg0, arg1);
+} };

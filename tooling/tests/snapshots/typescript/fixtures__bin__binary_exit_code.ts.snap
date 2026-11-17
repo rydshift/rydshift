@@ -14,7 +14,10 @@ function status(failed: boolean, detail: number): number {
 function main(): number {
 	const first: number = status(false, 0);
 	let v!: Arguments;
-	const args: [boolean] = [ExitCode.PartialEq.eq(first, 0)] satisfies [boolean];
+	const args: [boolean] = [{
+		...ExitCode.PartialEq,
+		isEq: false
+	}.eq(first, 0)] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["first is success: ", "\n"], args2, [{
 		arg: 0,
@@ -29,7 +32,10 @@ function main(): number {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [boolean] = [ExitCode.PartialEq.eq(1, 1)] satisfies [boolean];
+	const args3: [boolean] = [{
+		...ExitCode.PartialEq,
+		isEq: false
+	}.eq(1, 1)] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["failure is failure: ", "\n"], args4, [{
 		arg: 0,

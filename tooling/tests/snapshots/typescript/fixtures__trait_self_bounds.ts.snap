@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, Fmt, format, print, Cmp, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+import { U32, Str, RustString, Fmt, print, Cmp, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_self_bounds.rs", 33, 9);
 const panicSite1 = Location.at("fixtures/src/trait_self_bounds.rs", 43, 9);
 export function compare<
@@ -11,23 +11,29 @@ export function compare<
 	Other
 >(self: Self, other: Other, dictionary1: {
 	readonly clone: (value: Self, at?: Location) => Self;
+} & {
+	"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
 }, dictionary2: {
 	"area"(arg0: Self): number;
-	"name"(arg0: Self): string;
-	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"name"(arg0: Self): RustString;
+	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
 	readonly Clone: {
 		readonly clone: (value: Self, at?: Location) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
 	};
 }, dictionary4: {
 	"area"(arg0: Other): number;
-	"name"(arg0: Other): string;
-	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+	"name"(arg0: Other): RustString;
+	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
 	readonly Clone: {
 		readonly clone: (value: Other, at?: Location) => Other;
+	} & {
+		"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
 	};
-}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): string {
+}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustString {
 	const c: boolean = Cmp.ge(U32.PartialOrd, dictionary2.area(self), dictionary4.area(other));
 	let v3!: string;
 	if (c) {
@@ -38,17 +44,17 @@ export function compare<
 		v3 = v4;
 	}
 	const order: string = v3;
-	let v5!: string;
+	let v5!: RustString;
 	let v6!: Arguments;
-	const args: [string, string, string] = [
+	const args: [RustString, RustString, string] = [
 		dictionary2.name(self),
 		dictionary4.name(other),
 		order
-	] satisfies [string, string, string];
+	] satisfies [RustString, RustString, string];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[2], Str.Display.fmt),
-		Fmt.arg(args[1], Str.Display.fmt)
+		Fmt.arg(args[1], RustString.Display.fmt)
 	] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -90,7 +96,7 @@ export function compare<
 			debugHex: null
 		}
 	]);
-	v5 = format(v6);
+	v5 = RustString.format(v6);
 	return v5;
 }
 export function twice<
@@ -98,27 +104,33 @@ export function twice<
 	Other
 >(self: Self, other: Other, dictionary1: {
 	readonly clone: (value: Self, at?: Location) => Self;
+} & {
+	"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
 }, dictionary2: {
 	"area"(arg0: Self): number;
-	"name"(arg0: Self): string;
-	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"name"(arg0: Self): RustString;
+	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
 	readonly Clone: {
 		readonly clone: (value: Self, at?: Location) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
 	};
 }, dictionary4: {
 	"area"(arg0: Other): number;
-	"name"(arg0: Other): string;
-	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+	"name"(arg0: Other): RustString;
+	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
 	readonly Clone: {
 		readonly clone: (value: Other, at?: Location) => Other;
+	} & {
+		"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
 	};
-}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): string {
-	let v!: string;
+}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string] = [dictionary4.compare(other, self, dictionary2, drop0), dictionary2.compare(self, other, dictionary4, drop1)] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, RustString] = [dictionary4.compare(other, self, dictionary2, drop0), dictionary2.compare(self, other, dictionary4, drop1)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" / ",
@@ -144,7 +156,7 @@ export function twice<
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type Square = {
@@ -153,9 +165,6 @@ type Square = {
 export function clone(self: Square): Square {
 	return { 0: U32.Clone.clone(self[0]) } satisfies Square;
 }
-export const impl0 = { clone: (arg0: Square) => {
-	return clone(arg0);
-} };
 type Rectangle = {
 	0: number;
 	1: number;
@@ -166,14 +175,11 @@ export function clone2(self: Rectangle): Rectangle {
 		1: U32.Clone.clone(self[1])
 	} satisfies Rectangle;
 }
-export const impl1 = { clone: (arg0: Rectangle) => {
-	return clone2(arg0);
-} };
 export function area(self: Square): number {
 	return U32.Mul.mul(self[0], self[0], panicSite0);
 }
-export function name(self: Square): string {
-	let v!: string;
+export function name(self: Square): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -188,58 +194,14 @@ export function name(self: Square): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
-}
-export function impl2(supertrait0: {
-	readonly clone: (value: Square, at?: Location) => Square;
-}): {
-	"area"(arg0: Square): number;
-	"name"(arg0: Square): string;
-	"compare"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	"twice"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	readonly Clone: {
-		readonly clone: (value: Square, at?: Location) => Square;
-	};
-} {
-	const record = {
-		area: (arg0: Square) => {
-			return area(arg0);
-		},
-		name: (arg0: Square) => {
-			return name(arg0);
-		},
-		compare: <Other>(arg0: Square, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): string;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: Location) => Other;
-			};
-		}, drop0?: (value: Other) => void): string => {
-			return compare<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		twice: <Other>(arg0: Square, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): string;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: Location) => Other;
-			};
-		}, drop0?: (value: Other) => void): string => {
-			return twice<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		Clone: supertrait0
-	};
-	return record;
 }
 export function area2(self: Rectangle): number {
 	return U32.Mul.mul(self[0], self[1], panicSite1);
 }
-export function name2(self: Rectangle): string {
-	let v!: string;
+export function name2(self: Rectangle): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number, number] = [self[0], self[1]] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -268,52 +230,8 @@ export function name2(self: Rectangle): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
-}
-export function impl3(supertrait0: {
-	readonly clone: (value: Rectangle, at?: Location) => Rectangle;
-}): {
-	"area"(arg0: Rectangle): number;
-	"name"(arg0: Rectangle): string;
-	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	readonly Clone: {
-		readonly clone: (value: Rectangle, at?: Location) => Rectangle;
-	};
-} {
-	const record = {
-		area: (arg0: Rectangle) => {
-			return area2(arg0);
-		},
-		name: (arg0: Rectangle) => {
-			return name2(arg0);
-		},
-		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): string;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: Location) => Other;
-			};
-		}, drop0?: (value: Other) => void): string => {
-			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): string;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: Location) => Other;
-			};
-		}, drop0?: (value: Other) => void): string => {
-			return twice<Rectangle, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		Clone: supertrait0
-	};
-	return record;
 }
 type Labelled<T> = {
 	0: T;
@@ -322,14 +240,14 @@ const Labelled = { with_: function<
 	T,
 	Other
 >(self: Labelled<T>, other: Other, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary3: {
-	readonly fmt: (value: Other, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void, drop1?: (value: Other) => void): string {
-	let v!: string;
+	"fmt"(value: Other, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void, drop1?: (value: Other) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [T, Other] = [self[0], other] satisfies [T, Other];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt), Fmt.arg(args[1], dictionary3.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt), Fmt.arg(args[1], RustString.unspecialized(dictionary3).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		": ",
@@ -355,7 +273,7 @@ const Labelled = { with_: function<
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 } };
 function describe<
@@ -363,30 +281,34 @@ function describe<
 	Second
 >(first: First, second: Second, dictionary2: {
 	"area"(arg0: First): number;
-	"name"(arg0: First): string;
-	"compare"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	"twice"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"name"(arg0: First): RustString;
+	"compare"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	"twice"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
 	readonly Clone: {
 		readonly clone: (value: First, at?: Location) => First;
+	} & {
+		"cloneFrom"?(target: First | Ref<First>, source: First, at?: Location): undefined;
 	};
 }, dictionary3: {
 	"area"(arg0: Second): number;
-	"name"(arg0: Second): string;
-	"compare"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
-	"twice"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"name"(arg0: Second): RustString;
+	"compare"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	"twice"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
 	readonly Clone: {
 		readonly clone: (value: Second, at?: Location) => Second;
+	} & {
+		"cloneFrom"?(target: Second | Ref<Second>, source: Second, at?: Location): undefined;
 	};
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): string {
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustString {
 	return dictionary2.twice(first, second, dictionary3, drop1);
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [compare<Square, Rectangle>({ 0: 3 } satisfies Square, {
+	const args: [RustString] = [compare<Square, Rectangle>({ 0: 3 } satisfies Square, {
 		0: 2,
 		1: 4
-	} satisfies Rectangle, impl0, impl2(impl0), impl3(impl1))] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	} satisfies Rectangle, impl0, impl2(impl0), impl3(impl1))] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -400,11 +322,11 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [describe<Rectangle, Square>({
+	const args3: [RustString] = [describe<Rectangle, Square>({
 		0: 1,
 		1: 1
-	} satisfies Rectangle, { 0: 2 } satisfies Square, impl3(impl1), impl2(impl0))] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	} satisfies Rectangle, { 0: 2 } satisfies Square, impl3(impl1), impl2(impl0))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -418,8 +340,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [describe<Square, Square>({ 0: 5 } satisfies Square, { 0: 5 } satisfies Square, impl2(impl0), impl2(impl0))] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [describe<Square, Square>({ 0: 5 } satisfies Square, { 0: 5 } satisfies Square, impl2(impl0), impl2(impl0))] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -433,8 +355,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [Labelled.with_<string, number>({ 0: "area" } satisfies Labelled<string>, area({ 0: 4 } satisfies Square), Str.Display, U32.Display)] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [Labelled.with_<string, number>({ 0: "area" } satisfies Labelled<string>, area({ 0: 4 } satisfies Square), Str.Display, U32.Display)] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -448,4 +370,114 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	return;
+}
+export const impl0 = { clone: (arg0: Square, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { clone: (arg0: Rectangle, _at?: Location) => {
+	return clone2(arg0);
+} };
+export function impl2(supertrait0: {
+	readonly clone: (value: Square, at?: Location) => Square;
+} & {
+	"cloneFrom"?(target: Square, source: Square, at?: Location): undefined;
+}): {
+	"area"(arg0: Square): number;
+	"name"(arg0: Square): RustString;
+	"compare"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	"twice"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	readonly Clone: {
+		readonly clone: (value: Square, at?: Location) => Square;
+	} & {
+		"cloneFrom"?(target: Square, source: Square, at?: Location): undefined;
+	};
+} {
+	const record = {
+		area: (arg0: Square) => {
+			return area(arg0);
+		},
+		name: (arg0: Square) => {
+			return name(arg0);
+		},
+		compare: <Other>(arg0: Square, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): RustString;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			readonly Clone: {
+				readonly clone: (value: Other, at?: Location) => Other;
+			} & {
+				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
+			};
+		}, drop0?: (value: Other) => void): RustString => {
+			return compare<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
+		},
+		twice: <Other>(arg0: Square, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): RustString;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			readonly Clone: {
+				readonly clone: (value: Other, at?: Location) => Other;
+			} & {
+				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
+			};
+		}, drop0?: (value: Other) => void): RustString => {
+			return twice<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
+		},
+		Clone: supertrait0
+	};
+	return record;
+}
+export function impl3(supertrait0: {
+	readonly clone: (value: Rectangle, at?: Location) => Rectangle;
+} & {
+	"cloneFrom"?(target: Rectangle, source: Rectangle, at?: Location): undefined;
+}): {
+	"area"(arg0: Rectangle): number;
+	"name"(arg0: Rectangle): RustString;
+	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustString;
+	readonly Clone: {
+		readonly clone: (value: Rectangle, at?: Location) => Rectangle;
+	} & {
+		"cloneFrom"?(target: Rectangle, source: Rectangle, at?: Location): undefined;
+	};
+} {
+	const record2 = {
+		area: (arg0: Rectangle) => {
+			return area2(arg0);
+		},
+		name: (arg0: Rectangle) => {
+			return name2(arg0);
+		},
+		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): RustString;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			readonly Clone: {
+				readonly clone: (value: Other, at?: Location) => Other;
+			} & {
+				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
+			};
+		}, drop0?: (value: Other) => void): RustString => {
+			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
+		},
+		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): RustString;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustString;
+			readonly Clone: {
+				readonly clone: (value: Other, at?: Location) => Other;
+			} & {
+				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
+			};
+		}, drop0?: (value: Other) => void): RustString => {
+			return twice<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
+		},
+		Clone: supertrait0
+	};
+	return record2;
 }

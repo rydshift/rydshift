@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./binary_uses_library.std-locations.ts";
-import { I32, U8, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl6, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, VISITS, visit, produceAll, applyTwice, next } from "../library_api.ts";
 import type { Shape, Logger, Countdown } from "../library_api.ts";
@@ -21,23 +21,12 @@ type Plot = {
 export function area(self: Plot): number {
 	return U32.Mul.mul(self.width, self.depth, panicSite0);
 }
-const impl0 = {
-	area: (arg0: Plot) => {
-		return area(arg0);
-	},
-	describe: (arg0: Plot) => {
-		return describe<Plot>(arg0, impl0);
-	}
-};
 type Word = {
 	0: string;
 };
-export function produce(self: Word): number {
-	return Str.len(self[0]);
+export function produce(self: Word): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(self[0]));
 }
-const impl1 = { produce: (arg0: Word) => {
-	return produce(arg0);
-} };
 function main(): undefined {
 	const point: Point = Point.make(-2, 5);
 	const copy: Point = impl1_2.clone(point);
@@ -138,8 +127,8 @@ function main(): undefined {
 		if (!matched && true && shape.tag === "Circle" && (radius = shape.radius, true)) {
 			matched = true;
 			let v2!: Arguments;
-			const args3: [string, number] = [describe<Shape>(shape, impl12), radius] satisfies [string, number];
-			const args4: Argument[] = [Fmt.arg(args3[1], U32.Display.fmt), Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustString, number] = [describe<Shape>(shape, impl12), radius] satisfies [RustString, number];
+			const args4: Argument[] = [Fmt.arg(args3[1], U32.Display.fmt), Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"circle of ",
 				": ",
@@ -223,7 +212,34 @@ function main(): undefined {
 		}
 	}
 	let v5!: Arguments;
-	const args9: [number] = [totalArea<Shape>(shapes, impl12)] satisfies [number];
+	const args9: [number] = [totalArea<Shape>(shapes, impl12, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::library_api::Shape",
+		identity: "b9699931aad069b993f75a3b6e7aaca2",
+		discriminant: Discriminant.reader([
+			{
+				name: "Circle",
+				value: 0
+			},
+			{
+				name: "Square",
+				value: 1
+			},
+			{
+				name: "Empty",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	})] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["shapes ", "\n"], args10, [{
 		arg: 0,
@@ -245,8 +261,16 @@ function main(): undefined {
 		depth: 1
 	} satisfies Plot] satisfies Plot[];
 	let v6!: Arguments;
-	const args11: [number, string] = [totalArea<Plot>(plots, impl0), describe<Plot>(Vec.index(plots, 0, panicSite1), impl0)] satisfies [number, string];
-	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+	const args11: [number, RustString] = [totalArea<Plot>(plots, impl0, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "binary_uses_library::Plot",
+		identity: "197820ddd4c56d8749d166099d10e979",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), describe<Plot>(Vec.index(plots, IntegerCrossing.narrowHybrid(0), panicSite1), impl0)] satisfies [number, RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"plots ",
 		" ",
@@ -276,7 +300,7 @@ function main(): undefined {
 	let v7!: Arguments;
 	const args13: [number, string, number] = [
 		clampToLimit(10),
-		Vec.index(GREETINGS(), 1, panicSite2),
+		Vec.index(GREETINGS(), IntegerCrossing.narrowHybrid(1), panicSite2),
 		LIMIT()
 	] satisfies [number, string, number];
 	const args14: Argument[] = [
@@ -326,7 +350,7 @@ function main(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number[]] = [produceAll([{ 0: "one" } satisfies Word, { 0: "three" } satisfies Word] satisfies Word[], impl1, {
+	const args15: [(number | bigint)[]] = [produceAll<Word, number | bigint>([{ 0: "one" } satisfies Word, { 0: "three" } satisfies Word] satisfies Word[], impl1, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -334,7 +358,21 @@ function main(): undefined {
 		name: "usize",
 		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "binary_uses_library::Word",
+		identity: "7ede5b039a22304342dc52109a957354",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number | bigint)[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["lengths ", "\n"], args16, [{
 		arg: 0,
@@ -350,7 +388,9 @@ function main(): undefined {
 	print(v8);
 	const offset: number = 5;
 	let v9!: Arguments;
-	const args17: [number] = [applyTwice<(arg0: number) => number>((value: number): number => {
+	const args17: [number] = [applyTwice<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((value: number): number => {
 		return U32.Add.add(value, offset, panicSite3);
 	}, 1)] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
@@ -367,7 +407,7 @@ function main(): undefined {
 	}]);
 	print(v9);
 	const iterator: Countdown = { from: 3 } satisfies Countdown;
-	loop2: for (const item2 of Iter.fromRecord(iterator, { next: (iterator: Countdown) => {
+	loop2: for (const item2 of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} })) {
 		const left: number = item2;
@@ -457,8 +497,8 @@ function main(): undefined {
 		let unwound3 = false;
 		try {
 			let v13!: Arguments;
-			const args25: [string] = [logger.name] satisfies [string];
-			const args26: Argument[] = [Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+			const args25: [RustString] = [logger.name] satisfies [RustString];
+			const args26: Argument[] = [Fmt.arg(args25[0], RustString.Display.fmt)] satisfies Argument[];
 			v13 = Fmt.compose(["logging to ", "\n"], args26, [{
 				arg: 0,
 				fill: " ",
@@ -508,4 +548,15 @@ function main(): undefined {
 		}
 	}
 }
+const impl0 = {
+	area: (arg0: Plot, caller0?: Location) => {
+		return area(arg0);
+	},
+	describe: (arg0: Plot, caller0?: Location) => {
+		return describe<Plot>(arg0, impl0);
+	}
+};
+const impl1 = { produce: (arg0: Word, caller0?: Location) => {
+	return produce(arg0);
+} };
 Process.run(main);

@@ -1,0 +1,183 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Bool, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, some, panicLiteral, Option } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function version(address: IpAddr): number {
+	let matched: boolean = false;
+	if (!matched && true && address.tag === "V4" && true) {
+		matched = true;
+		return 4;
+	}
+	if (!matched && true && address.tag === "V6" && true) {
+		matched = true;
+		return 6;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function fourOf(address: IpAddr): Option<Ipv4Addr> {
+	let four!: Ipv4Addr;
+	if (true && address.tag === "V4" && (four = address[0], true)) {
+		return some(four);
+	} else {
+		return null;
+	}
+}
+export function main(): undefined {
+	const variant: IpAddr = {
+		tag: "V4",
+		0: Ipv4Addr.LOCALHOST
+	};
+	const four: IpAddr = variant;
+	const variant2: IpAddr = {
+		tag: "V6",
+		0: Ipv6Addr.LOCALHOST
+	};
+	const six: IpAddr = variant2;
+	let v!: Arguments;
+	const args: [number, number] = [version({ ...four }), version({ ...six })] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean] = [IpAddr.isIpv4(four), IpAddr.isIpv6(four)] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [IpAddr.isIpv4(six), IpAddr.isIpv6(six)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean, boolean] = [Option.isSome(fourOf({ ...four })), Option.isSome(fourOf({ ...six }))] satisfies [boolean, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	let v6!: boolean;
+	let matched: boolean = false;
+	if (!matched && true && six.tag === "V6" && true) {
+		matched = true;
+		v6 = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v6 = false;
+	}
+	if (!matched) {
+		v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const args9: [boolean] = [v6] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}

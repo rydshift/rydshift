@@ -1,0 +1,2074 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Island, Vec, Cmp, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
+import type { ErrorKind, IoError, FsMetadata, FsDirEntry, Arguments, Argument, SeekFrom } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/file_system.rs", 14, 31);
+const panicSite1 = Location.at("fixtures/src/file_system.rs", 15, 29);
+const panicSite2 = Location.at("fixtures/src/file_system.rs", 20, 29);
+const panicSite3 = Location.at("fixtures/src/file_system.rs", 25, 40);
+const panicSite4 = Location.at("fixtures/src/file_system.rs", 26, 48);
+const panicSite5 = Location.at("fixtures/src/file_system.rs", 27, 33);
+const panicSite6 = Location.at("fixtures/src/file_system.rs", 30, 23);
+const panicSite7 = Location.at("fixtures/src/file_system.rs", 30, 55);
+const panicSite8 = Location.at("fixtures/src/file_system.rs", 33, 68);
+const panicSite9 = Location.at("fixtures/src/file_system.rs", 34, 38);
+const panicSite10 = Location.at("fixtures/src/file_system.rs", 36, 48);
+const panicSite11 = Location.at("fixtures/src/file_system.rs", 38, 38);
+const panicSite12 = Location.at("fixtures/src/file_system.rs", 41, 36);
+const panicSite13 = Location.at("fixtures/src/file_system.rs", 50, 31);
+const panicSite14 = Location.at("fixtures/src/file_system.rs", 60, 10);
+const panicSite15 = Location.at("fixtures/src/file_system.rs", 61, 21);
+const panicSite16 = Location.at("fixtures/src/file_system.rs", 62, 48);
+const panicSite17 = Location.at("fixtures/src/file_system.rs", 63, 21);
+const panicSite18 = Location.at("fixtures/src/file_system.rs", 64, 38);
+const panicSite19 = Location.at("fixtures/src/file_system.rs", 65, 21);
+const panicSite20 = Location.at("fixtures/src/file_system.rs", 66, 22);
+const panicSite21 = Location.at("fixtures/src/file_system.rs", 67, 39);
+const panicSite22 = Location.at("fixtures/src/file_system.rs", 68, 40);
+const panicSite23 = Location.at("fixtures/src/file_system.rs", 69, 32);
+const panicSite24 = Location.at("fixtures/src/file_system.rs", 71, 37);
+const panicSite25 = Location.at("fixtures/src/file_system.rs", 82, 43);
+const panicSite26 = Location.at("fixtures/src/file_system.rs", 83, 56);
+const panicSite27 = Location.at("fixtures/src/file_system.rs", 86, 56);
+const panicSite28 = Location.at("fixtures/src/file_system.rs", 94, 14);
+const panicSite29 = Location.at("fixtures/src/file_system.rs", 97, 29);
+const panicSite30 = Location.at("fixtures/src/file_system.rs", 102, 48);
+const panicSite31 = Location.at("fixtures/src/file_system.rs", 113, 38);
+const panicSite32 = Location.at("fixtures/src/file_system.rs", 114, 37);
+const panicSite33 = Location.at("fixtures/src/file_system.rs", 125, 28);
+const panicSite34 = Location.at("fixtures/src/file_system.rs", 127, 63);
+const panicSite35 = Location.at("fixtures/src/file_system.rs", 128, 43);
+const panicSite36 = Location.at("fixtures/src/file_system.rs", 138, 23);
+const panicSite37 = Location.at("fixtures/src/file_system.rs", 138, 57);
+const panicSite38 = Location.at("fixtures/src/file_system.rs", 141, 29);
+const panicSite39 = Location.at("fixtures/src/file_system.rs", 142, 29);
+const panicSite40 = Location.at("fixtures/src/file_system.rs", 147, 63);
+const panicSite41 = Location.at("fixtures/src/file_system.rs", 149, 14);
+const panicSite42 = Location.at("fixtures/src/file_system.rs", 152, 23);
+const panicSite43 = Location.at("fixtures/src/file_system.rs", 157, 10);
+const panicSite44 = Location.at("fixtures/src/file_system.rs", 159, 10);
+const panicSite45 = Location.at("fixtures/src/file_system.rs", 160, 37);
+const panicSite46 = Location.at("fixtures/src/file_system.rs", 165, 14);
+const panicSite47 = Location.at("fixtures/src/file_system.rs", 167, 26);
+const panicSite48 = Location.at("fixtures/src/file_system.rs", 167, 38);
+const panicSite49 = Location.at("fixtures/src/file_system.rs", 179, 10);
+const panicSite50 = Location.at("fixtures/src/file_system.rs", 180, 23);
+const panicSite51 = Location.at("fixtures/src/file_system.rs", 181, 10);
+const panicSite52 = Location.at("fixtures/src/file_system.rs", 184, 29);
+const panicSite53 = Location.at("fixtures/src/file_system.rs", 185, 29);
+const panicSite54 = Location.at("fixtures/src/file_system.rs", 191, 33);
+const panicSite55 = Location.at("fixtures/src/file_system.rs", 192, 33);
+const panicSite56 = Location.at("fixtures/src/file_system.rs", 200, 43);
+const panicSite57 = Location.at("fixtures/src/file_system.rs", 204, 14);
+const panicSite58 = Location.at("fixtures/src/file_system.rs", 210, 55);
+const panicSite59 = Location.at("fixtures/src/file_system.rs", 213, 50);
+const panicSite60 = Location.at("fixtures/src/file_system.rs", 214, 27);
+const panicSite61 = Location.at("fixtures/src/file_system.rs", 215, 38);
+const panicSite62 = Location.at("fixtures/src/file_system.rs", 220, 30);
+const panicSite63 = Location.at("fixtures/src/file_system.rs", 249, 37);
+const panicSite64 = Location.at("fixtures/src/file_system.rs", 252, 33);
+const panicSite65 = Location.at("fixtures/src/file_system.rs", 256, 49);
+const panicSite66 = Location.at("fixtures/src/file_system.rs", 259, 30);
+const panicSite67 = Location.at("fixtures/src/file_system.rs", 264, 37);
+const panicSite68 = Location.at("fixtures/src/file_system.rs", 267, 57);
+const panicSite69 = Location.at("fixtures/src/file_system.rs", 269, 46);
+const panicSite70 = Location.at("fixtures/src/file_system.rs", 270, 41);
+const panicSite71 = Location.at("fixtures/src/file_system.rs", 279, 59);
+const panicSite72 = Location.at("fixtures/src/file_system.rs", 280, 47);
+const panicSite73 = Location.at("fixtures/src/file_system.rs", 284, 50);
+const panicSite74 = Location.at("fixtures/src/file_system.rs", 286, 43);
+const panicSite75 = Location.at("fixtures/src/file_system.rs", 296, 51);
+const panicSite76 = Location.at("fixtures/src/file_system.rs", 298, 36);
+const panicSite77 = Location.at("fixtures/src/file_system.rs", 302, 10);
+const panicSite78 = Location.at("fixtures/src/file_system.rs", 311, 50);
+const panicSite79 = Location.at("fixtures/src/file_system.rs", 332, 31);
+function dropGlue0(value: FsFile): void {
+	Fs.dropFile(value);
+}
+function dropGlue1(value: Result<FsFile, IoError>): void {
+	if (value.ok) {
+		dropGlue0(value.value);
+	} else {}
+}
+function dropGlue2(value: Result<FsFile, ErrorKind>): void {
+	if (value.ok) {
+		dropGlue0(value.value);
+	} else {}
+}
+function dropGlue3(value: BufWriter<FsFile>): void {
+	BufWriter.flushOnDrop(value);
+	dropGlue0(value.inner);
+}
+function dropGlue4(value: BufReader<FsFile>): void {
+	dropGlue0(value.inner);
+}
+function base(): number[] {
+	const s: number[] = Env.tempDir();
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number] = [Process.id()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["rydshift-fs-", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	const base2: number[] = Path.join(s, OsStr.ofText(v.text));
+	Result.unwrap(Fs.createDirAll(base2), Io.Debug, panicSite0);
+	return Result.unwrap(Fs.canonicalize(base2), Io.Debug, panicSite1);
+}
+function shown(base2: number[], path: number[]): RustString {
+	return RustString.toString(Result.unwrap(Path.stripPrefix(path, base2), StripPrefixError.Debug, panicSite2), OsStr.Display);
+}
+function files(base2: number[]): undefined {
+	const path: number[] = Path.join(base2, OsStr.ofText("notes.txt"));
+	Result.unwrap(Fs.write(path, Str.asBytes("hello\nworld\n")), Io.Debug, panicSite3);
+	let v!: Arguments;
+	const args: [RustString] = [Result.unwrap(Fs.readToString(path, Io.TEXT_OBJECTS), Io.Debug, panicSite4)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const bytes: number[] = Result.unwrap(Fs.read(path), Io.Debug, panicSite5);
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(bytes)), IntegerCrossing.wideHybrid(Vec.capacity(bytes))] satisfies [number | bigint, number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let read: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	let tmp!: FsFile | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: FsFile = Result.unwrap(Fs.fileOpen(path), Io.Debug, panicSite6);
+			tmp = t;
+			Result.unwrap(Result.map(FsFile.IoRead.readToEnd(t, read), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}), Io.Debug, panicSite7);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(read)), IntegerCrossing.wideHybrid(Vec.capacity(read))] satisfies [number | bigint, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let appended: FsFile = Result.unwrap(Fs.openOptionsOpen(Fs.openOptionsAppend(Fs.openOptionsNew(), true), path), Io.Debug, panicSite8);
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			Result.unwrap(FsFile.IoWrite.writeFmt(appended, Fmt.compose(["more 3\n"], [], [])), Io.Debug, panicSite9);
+			live = false;
+			dropGlue0(appended);
+			let v4!: Arguments;
+			const args7: [RustString] = [Result.unwrap(Fs.readToString(path, Io.TEXT_OBJECTS), Io.Debug, panicSite10)] satisfies [RustString];
+			const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let file: FsFile = Result.unwrap(Fs.fileOpen(path), Io.Debug, panicSite11);
+			{
+				let unwound5 = false;
+				try {
+					let v5!: Arguments;
+					const s: FsFile = file;
+					const variant: SeekFrom<bigint> = {
+						tag: "Start",
+						0: 6n
+					};
+					const args9: [Result<bigint, IoError>] = [FsFile.Seek.seek(s, variant)] satisfies [Result<bigint, IoError>];
+					const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let rest: RustString = RustString.new();
+					Result.unwrap(Result.map(FsFile.IoRead.readToString(file, ref(() => {
+						return rest;
+					}, (value: RustString) => {
+						rest = value;
+					})), (crossed2) => {
+						return IntegerCrossing.wideHybrid(crossed2);
+					}), Io.Debug, panicSite12);
+					let v6!: Arguments;
+					const args11: [Result<bigint, IoError>, RustString] = [FsFile.Seek.streamPosition(file), rest] satisfies [Result<bigint, IoError>, RustString];
+					const args12: Argument[] = [Fmt.arg(args11[1], RustString.Debug.fmt), Fmt.arg(args11[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+					v6 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let v7!: Arguments;
+					const s2: FsFile = file;
+					const variant2: SeekFrom<bigint> = {
+						tag: "End",
+						0: -3n
+					};
+					const s4: Result<bigint, IoError> = FsFile.Seek.seek(s2, variant2);
+					const s3: FsFile = file;
+					const variant3: SeekFrom<bigint> = {
+						tag: "Current",
+						0: -2n
+					};
+					const args13: [Result<bigint, IoError>, Result<bigint, IoError>] = [s4, FsFile.Seek.seek(s3, variant3)] satisfies [Result<bigint, IoError>, Result<bigint, IoError>];
+					const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(U64.Debug, Io.Debug).fmt), Fmt.arg(args13[1], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+					v7 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					let v8!: Arguments;
+					const s5: FsFile = file;
+					const variant4: SeekFrom<bigint> = {
+						tag: "Current",
+						0: -100n
+					};
+					const args15: [Result<bigint, IoError>] = [FsFile.Seek.seek(s5, variant4)] satisfies [Result<bigint, IoError>];
+					const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+					v8 = Fmt.compose(["", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					const repeat: number = 0;
+					let two: number[] = Array.from({ length: 2 }, () => {
+						return repeat;
+					});
+					const s6: FsFile = file;
+					const slice: number[] = two;
+					Result.unwrap(FsFile.IoRead.readExact(s6, Vec.sliceMut(slice, 0, Vec.len(slice))), Io.Debug, panicSite13);
+					let v9!: Arguments;
+					const s7: FsFile = file;
+					const repeat2: number = 0;
+					const slice2: number[] = Array.from({ length: 9 }, () => {
+						return repeat2;
+					});
+					const args17: [Result<undefined, ErrorKind>, number[]] = [Result.mapErr(FsFile.IoRead.readExact(s7, Vec.sliceMut(slice2, 0, Vec.len(slice2))), (error: IoError): ErrorKind => {
+						return Io.kind(error);
+					}), two] satisfies [Result<undefined, ErrorKind>, number[]];
+					const args18: Argument[] = [Fmt.arg(args17[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args17[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+					v9 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					const file2: FsFile = Result.unwrap(Fs.openOptionsOpen(Fs.openOptionsWrite(Fs.openOptionsRead(Fs.openOptionsNew(), true), true), path), Io.Debug, panicSite14);
+					{
+						let unwound4 = false;
+						try {
+							Result.unwrap(Fs.fileSetLen(file2, 5n), Io.Debug, panicSite15);
+							let v10!: Arguments;
+							const args19: [RustString] = [Result.unwrap(Fs.readToString(path, Io.TEXT_OBJECTS), Io.Debug, panicSite16)] satisfies [RustString];
+							const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
+							v10 = Fmt.compose(["", "\n"], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+							Result.unwrap(Fs.fileSetLen(file2, 7n), Io.Debug, panicSite17);
+							let v11!: Arguments;
+							const args21: [number[]] = [Result.unwrap(Fs.read(path), Io.Debug, panicSite18)] satisfies [number[]];
+							const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+							v11 = Fmt.compose(["", "\n"], args22, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v11);
+							Result.unwrap(Fs.fileSyncAll(file2), Io.Debug, panicSite19);
+							Result.unwrap(Fs.fileSyncData(file2), Io.Debug, panicSite20);
+							let first: FsFile = Result.unwrap(Fs.fileOpen(path), Io.Debug, panicSite21);
+							{
+								let unwound3 = false;
+								try {
+									let second: FsFile = Result.unwrap(Fs.fileTryClone(first), Io.Debug, panicSite22);
+									{
+										let unwound2 = false;
+										try {
+											const s8: FsFile = first;
+											const slice3: number[] = two;
+											Result.unwrap(FsFile.IoRead.readExact(s8, Vec.sliceMut(slice3, 0, Vec.len(slice3))), Io.Debug, panicSite23);
+											let v12!: Arguments;
+											const args23: [Result<bigint, IoError>, number[]] = [FsFile.Seek.streamPosition(second), two] satisfies [Result<bigint, IoError>, number[]];
+											const args24: Argument[] = [Fmt.arg(args23[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args23[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+											v12 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args24, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v12);
+											const s9: FsFile = second;
+											const variant5: SeekFrom<bigint> = {
+												tag: "Start",
+												0: 1n
+											};
+											Result.unwrap(FsFile.Seek.seek(s9, variant5), Io.Debug, panicSite24);
+											let v13!: Arguments;
+											const args25: [Result<bigint, IoError>] = [FsFile.Seek.streamPosition(first)] satisfies [Result<bigint, IoError>];
+											const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+											v13 = Fmt.compose(["", "\n"], args26, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v13);
+											return;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												dropGlue0(second);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												dropGlue0(second);
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										dropGlue0(first);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										dropGlue0(first);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue0(file2);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue0(file2);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						dropGlue0(file);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						dropGlue0(file);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					dropGlue0(appended);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					dropGlue0(appended);
+				}
+			}
+		}
+	}
+}
+function refusals(base2: number[]): undefined {
+	const missing: number[] = Path.join(base2, OsStr.ofText("missing"));
+	let v!: Arguments;
+	const operand: Result<FsFile, IoError> = Fs.fileOpen(missing);
+	let v2!: IoError;
+	{
+		let unwound = false;
+		try {
+			v2 = Result.unwrapErr(operand, FsFile.Debug, panicSite25);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (operand.ok) {
+					dropGlue0(operand.value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (operand.ok) {
+					dropGlue0(operand.value);
+				}
+			}
+		}
+	}
+	const args: [IoError] = [v2] satisfies [IoError];
+	const args2: Argument[] = [Fmt.arg(args[0], Io.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v3!: Arguments;
+	const operand2: Result<FsFile, IoError> = Fs.openOptionsOpen(Fs.openOptionsNew(), missing);
+	let v4!: IoError;
+	{
+		let unwound2 = false;
+		try {
+			v4 = Result.unwrapErr(operand2, FsFile.Debug, panicSite26);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (operand2.ok) {
+					dropGlue0(operand2.value);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (operand2.ok) {
+					dropGlue0(operand2.value);
+				}
+			}
+		}
+	}
+	const args3: [IoError] = [v4] satisfies [IoError];
+	const args4: Argument[] = [Fmt.arg(args3[0], Io.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v5!: Arguments;
+	const operand3: Result<FsFile, IoError> = Fs.openOptionsOpen(Fs.openOptionsCreate(Fs.openOptionsNew(), true), missing);
+	let v6!: IoError;
+	{
+		let unwound3 = false;
+		try {
+			v6 = Result.unwrapErr(operand3, FsFile.Debug, panicSite27);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (operand3.ok) {
+					dropGlue0(operand3.value);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (operand3.ok) {
+					dropGlue0(operand3.value);
+				}
+			}
+		}
+	}
+	const args5: [IoError] = [v6] satisfies [IoError];
+	const args6: Argument[] = [Fmt.arg(args5[0], Io.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v7!: Arguments;
+	const operand4: Result<FsFile, IoError> = Fs.openOptionsOpen(Fs.openOptionsTruncate(Fs.openOptionsAppend(Fs.openOptionsNew(), true), true), missing);
+	let v8!: IoError;
+	{
+		let unwound4 = false;
+		try {
+			v8 = Result.unwrapErr(operand4, FsFile.Debug, panicSite28);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (operand4.ok) {
+					dropGlue0(operand4.value);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (operand4.ok) {
+					dropGlue0(operand4.value);
+				}
+			}
+		}
+	}
+	const args7: [IoError] = [v8] satisfies [IoError];
+	const args8: Argument[] = [Fmt.arg(args7[0], Io.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const path: number[] = Path.join(base2, OsStr.ofText("once"));
+	let tmp!: FsFile | undefined;
+	{
+		let unwound5 = false;
+		try {
+			const t: FsFile = Result.unwrap(Fs.fileCreateNew(path), Io.Debug, panicSite29);
+			tmp = t;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: Result<FsFile, ErrorKind> | undefined;
+	{
+		let unwound7 = false;
+		try {
+			let v9!: Arguments;
+			const held: Result<FsFile, IoError> = Fs.fileCreateNew(path);
+			let s!: {
+				"call"(arg0: IoError, caller0?: Location, traitCaller?: Location): ErrorKind;
+			}["call"];
+			let live = true;
+			{
+				let unwound6 = false;
+				try {
+					s = (error: IoError): ErrorKind => {
+						return Io.kind(error);
+					};
+					live = false;
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			const t2: Result<FsFile, ErrorKind> = Result.mapErr(held, s);
+			tmp2 = t2;
+			const args9: [Result<FsFile, ErrorKind>] = [t2] satisfies [Result<FsFile, ErrorKind>];
+			const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(FsFile.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (tmp2 !== void 0) {
+					dropGlue2(tmp2);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (tmp2 !== void 0) {
+					dropGlue2(tmp2);
+				}
+			}
+		}
+	}
+	let v10!: Arguments;
+	const operand5: Result<FsFile, IoError> = Fs.fileOpen(OsStr.ofText("nul\0inside"));
+	let v11!: IoError;
+	{
+		let unwound8 = false;
+		try {
+			v11 = Result.unwrapErr(operand5, FsFile.Debug, panicSite30);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (operand5.ok) {
+					dropGlue0(operand5.value);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (operand5.ok) {
+					dropGlue0(operand5.value);
+				}
+			}
+		}
+	}
+	const args11: [IoError] = [v11] satisfies [IoError];
+	const args12: Argument[] = [Fmt.arg(args11[0], Io.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v12!: Arguments;
+	const args13: [Result<number[], ErrorKind>] = [Result.mapErr(Fs.readLink(path), (error2: IoError): ErrorKind => {
+		return Io.kind(error2);
+	})] satisfies [Result<number[], ErrorKind>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Path.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args15: [Result<undefined, ErrorKind>] = [Result.mapErr(Fs.removeDir(path), (error3: IoError): ErrorKind => {
+		return Io.kind(error3);
+	})] satisfies [Result<undefined, ErrorKind>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args17: [Result<FsReadDir, Option<number>>] = [Result.mapErr(Fs.readDir(path), (error4: IoError): Option<number> => {
+		return Io.rawOsError(error4);
+	})] satisfies [Result<FsReadDir, Option<number>>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(FsReadDir.Debug, Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}
+function metadata(base2: number[]): undefined {
+	const path: number[] = Path.join(base2, OsStr.ofText("data.bin"));
+	Result.unwrap(Fs.write(path, [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[]), Io.Debug, panicSite31);
+	const found: FsMetadata = Result.unwrap(Fs.metadata(path), Io.Debug, panicSite32);
+	let v!: Arguments;
+	const args: [bigint, boolean, boolean, boolean] = [
+		Fs.metadataLen(found),
+		Fs.metadataIsFile(found),
+		Fs.metadataIsDir(found),
+		Fs.metadataIsSymlink(found)
+	] satisfies [bigint, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U64.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [FsFileType, boolean] = [Fs.metadataFileType(found), Fs.fileTypeIsDir(Fs.metadataFileType(Result.unwrap(Fs.metadata(base2), Io.Debug, panicSite33)))] satisfies [FsFileType, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], FsFileType.Debug.fmt), Fmt.arg(args3[1], Bool.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	Result.unwrap(Fs.setPermissions(path, Fs.permissionsFromMode(416)), Io.Debug, panicSite34);
+	const permissions: FsPermissions = Fs.metadataPermissions(Result.unwrap(Fs.metadata(path), Io.Debug, panicSite35));
+	let v3!: Arguments;
+	const args5: [FsPermissions, number, boolean] = [
+		permissions,
+		U32.bitAnd(Fs.permissionsMode(permissions), 511),
+		Fs.permissionsReadonly(permissions)
+	] satisfies [FsPermissions, number, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], FsPermissions.Debug.fmt),
+		Fmt.arg(args5[1], U32.Octal.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let changed: FsPermissions = FsPermissions.Clone.clone(permissions);
+	Fs.permissionsSetReadonly(changed, true);
+	let v4!: Arguments;
+	const args7: [FsPermissions, boolean] = [changed, {
+		...FsPermissions.PartialEq,
+		isEq: true
+	}.eq(changed, permissions)] satisfies [FsPermissions, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], FsPermissions.Debug.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let tmp!: FsFile | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: FsFile = Result.unwrap(Fs.fileOpen(path), Io.Debug, panicSite36);
+			tmp = t;
+			Result.unwrap(Fs.fileSetPermissions(t, changed), Io.Debug, panicSite37);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	let v5!: Arguments;
+	const args9: [number, boolean] = [U32.bitAnd(Fs.metadataMode(Result.unwrap(Fs.metadata(path), Io.Debug, panicSite38)), 511), Fs.permissionsReadonly(Fs.metadataPermissions(Result.unwrap(Fs.metadata(path), Io.Debug, panicSite39)))] satisfies [number, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Octal.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let mode: FsPermissions = Fs.permissionsFromMode(2541);
+	Fs.permissionsSetMode(mode, U32.bitOr(1023, 16384));
+	let v6!: Arguments;
+	const args11: [FsPermissions] = [mode] satisfies [FsPermissions];
+	const args12: Argument[] = [Fmt.arg(args11[0], FsPermissions.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	Result.unwrap(Fs.setPermissions(path, Fs.permissionsFromMode(384)), Io.Debug, panicSite40);
+	const at: SystemTime = SystemTime.Add.add(SystemTime.UNIX_EPOCH, Duration.fromSecs(1000n), panicSite41);
+	const times: FsFileTimes = Fs.fileTimesSetAccessed(Fs.fileTimesSetModified(Fs.fileTimesNew(), at), SystemTime.Add.add(at, Duration.fromSecs(5n), panicSite42));
+	let v7!: Arguments;
+	const args13: [FsFileTimes] = [Fs.fileTimesSetModified(Fs.fileTimesNew(), at)] satisfies [FsFileTimes];
+	const args14: Argument[] = [Fmt.arg(args13[0], FsFileTimes.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let tmp2!: FsFile | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const t2: FsFile = Result.unwrap(Fs.openOptionsOpen(Fs.openOptionsWrite(Fs.fileOptions(), true), path), Io.Debug, panicSite43);
+			tmp2 = t2;
+			Result.unwrap(Fs.fileSetTimes(t2, times), Io.Debug, panicSite44);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
+	const found2: FsMetadata = Result.unwrap(Fs.metadata(path), Io.Debug, panicSite45);
+	let v8!: Arguments;
+	const args15: [Result<Duration, SystemTimeError>, boolean] = [SystemTime.durationSince(Result.unwrap(Fs.metadataModified(found2), Io.Debug, panicSite46), SystemTime.UNIX_EPOCH), {
+		...SystemTime.PartialEq,
+		isEq: true
+	}.eq(Result.unwrap(Fs.metadataAccessed(found2), Io.Debug, panicSite47), SystemTime.Add.add(at, Duration.fromSecs(5n), panicSite48))] satisfies [Result<Duration, SystemTimeError>, boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Duration.Debug, SystemTimeError.Debug).fmt), Fmt.arg(args15[1], Bool.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [bigint, bigint, bigint, bigint] = [
+		Fs.metadataMtime(found2),
+		Fs.metadataMtimeNsec(found2),
+		Fs.metadataAtime(found2),
+		Fs.metadataSize(found2)
+	] satisfies [bigint, bigint, bigint, bigint];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], I64.Display.fmt),
+		Fmt.arg(args17[1], I64.Display.fmt),
+		Fmt.arg(args17[2], I64.Display.fmt),
+		Fmt.arg(args17[3], U64.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let tmp3!: FsFile | undefined;
+	{
+		let unwound3 = false;
+		try {
+			const t3: FsFile = Result.unwrap(Fs.openOptionsOpen(Fs.openOptionsWrite(Fs.fileOptions(), true), path), Io.Debug, panicSite49);
+			tmp3 = t3;
+			Result.unwrap(Fs.fileSetModified(t3, SystemTime.Add.add(at, Duration.fromMillis(1500n), panicSite50)), Io.Debug, panicSite51);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			}
+		}
+	}
+	let v10!: Arguments;
+	const args19: [bigint, bigint] = [Fs.metadataMtime(Result.unwrap(Fs.metadata(path), Io.Debug, panicSite52)), Fs.metadataMtimeNsec(Result.unwrap(Fs.metadata(path), Io.Debug, panicSite53))] satisfies [bigint, bigint];
+	const args20: Argument[] = [Fmt.arg(args19[0], I64.Display.fmt), Fmt.arg(args19[1], I64.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+function directories(base2: number[]): undefined {
+	const nested: number[] = Path.join(base2, OsStr.ofText("tree/a/b/c"));
+	Result.unwrap(Fs.createDirAll(nested), Io.Debug, panicSite54);
+	Result.unwrap(Fs.createDirAll(nested), Io.Debug, panicSite55);
+	let v!: Arguments;
+	const args: [Result<undefined, ErrorKind>] = [Result.mapErr(Fs.createDir(nested), (error: IoError): ErrorKind => {
+		return Io.kind(error);
+	})] satisfies [Result<undefined, ErrorKind>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let builder: FsDirBuilder = Fs.dirBuilderNew();
+	Fs.dirBuilderMode(Fs.dirBuilderRecursive(builder, true), 488);
+	let v2!: Arguments;
+	const args3: [FsDirBuilder] = [builder] satisfies [FsDirBuilder];
+	const args4: Argument[] = [Fmt.arg(args3[0], FsDirBuilder.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	Result.unwrap(Fs.dirBuilderCreate(builder, Path.join(base2, OsStr.ofText("tree/d/e"))), Io.Debug, panicSite56);
+	let v3!: Arguments;
+	const args5: [number] = [U32.bitAnd(Fs.permissionsMode(Fs.metadataPermissions(Result.unwrap(Fs.metadata(Path.join(base2, OsStr.ofText("tree/d/e"))), Io.Debug, panicSite57))), 511)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Octal.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	loop: for (const item of [
+		"x",
+		"y",
+		"z"
+	] satisfies string[]) {
+		const name: string = item;
+		Result.unwrap(Fs.write(Path.join(Path.join(base2, OsStr.ofText("tree")), OsStr.ofText(name)), Str.asBytes(name)), Io.Debug, panicSite58);
+	}
+	let names: RustString[] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies RustString[];
+	loop2: for (const item2 of Result.unwrap(Fs.readDir(Path.join(base2, OsStr.ofText("tree"))), Io.Debug, panicSite59)) {
+		const entry: Result<FsDirEntry, IoError> = item2;
+		const entry2: FsDirEntry = Result.unwrap(entry, Io.Debug, panicSite60);
+		const kind: FsFileType = Result.unwrap(Fs.dirEntryFileType(entry2), Io.Debug, panicSite61);
+		const s: RustString[] = names;
+		let v4!: RustString;
+		let v5!: Arguments;
+		const args7: [Cow<string, RustString>, boolean, boolean, RustString] = [
+			OsStr.toStringLossyHeld(Fs.dirEntryFileName(entry2)),
+			Fs.fileTypeIsDir(kind),
+			Cmp.gt(U64.PartialOrd, Fs.metadataLen(Result.unwrap(Fs.dirEntryMetadata(entry2), Io.Debug, panicSite62)), 0n) || Fs.fileTypeIsDir(kind),
+			shown(base2, Fs.dirEntryPath(entry2))
+		] satisfies [Cow<string, RustString>, boolean, boolean, RustString];
+		const args8: Argument[] = [
+			Fmt.arg(args7[0], Cow.DisplayText(Str.Display, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			}, RustString.Display).fmt),
+			Fmt.arg(args7[1], Bool.Display.fmt),
+			Fmt.arg(args7[2], Bool.Display.fmt),
+			Fmt.arg(args7[3], RustString.Display.fmt)
+		] satisfies Argument[];
+		v5 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			""
+		], args8, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v4 = RustString.format(v5);
+		Vec.push(s, v4);
+	}
+	Vec.sort(names, RustString.PartialOrd, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args9: [RustString[]] = [names] satisfies [RustString[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args11: [Result<undefined, ErrorKind>] = [Result.mapErr(Fs.removeDir(Path.join(base2, OsStr.ofText("tree"))), (error2: IoError): ErrorKind => {
+		return Io.kind(error2);
+	})] satisfies [Result<undefined, ErrorKind>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args13: [boolean, Result<boolean, IoError>] = [Fs.pathExists(Path.join(base2, OsStr.ofText("tree"))), Fs.pathTryExists(Path.join(base2, OsStr.ofText("tree")))] satisfies [boolean, Result<boolean, IoError>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt), Fmt.arg(args13[1], Result.Debug(Bool.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args15: [boolean, boolean] = [Fs.pathIsFile(Path.join(base2, OsStr.ofText("tree/x"))), Fs.pathIsDir(Path.join(base2, OsStr.ofText("tree/a")))] satisfies [boolean, boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+function links(base2: number[]): undefined {
+	const original: number[] = Path.join(base2, OsStr.ofText("tree/x"));
+	const hard: number[] = Path.join(base2, OsStr.ofText("hard"));
+	Result.unwrap(Fs.hardLink(original, hard), Io.Debug, panicSite63);
+	let v!: Arguments;
+	const args: [bigint, Result<RustString, IoError>] = [Fs.metadataNlink(Result.unwrap(Fs.metadata(original), Io.Debug, panicSite64)), Fs.readToString(hard, Io.TEXT_OBJECTS)] satisfies [bigint, Result<RustString, IoError>];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], Result.Debug(RustString.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const soft: number[] = Path.join(base2, OsStr.ofText("soft"));
+	Result.unwrap(Fs.symlink(OsStr.ofText("tree/y"), soft), Io.Debug, panicSite65);
+	let v2!: Arguments;
+	const args3: [number[], Result<RustString, IoError>] = [Result.unwrap(Fs.readLink(soft), Io.Debug, panicSite66), Fs.readToString(soft, Io.TEXT_OBJECTS)] satisfies [number[], Result<RustString, IoError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Path.Debug.fmt), Fmt.arg(args3[1], Result.Debug(RustString.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [Fs.metadataIsSymlink(Result.unwrap(Fs.symlinkMetadata(soft), Io.Debug, panicSite67)), Fs.pathIsSymlink(soft)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [RustString] = [shown(base2, Result.unwrap(Fs.canonicalize(soft), Io.Debug, panicSite68))] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const directoryLink: number[] = Path.join(base2, OsStr.ofText("dir-link"));
+	Result.unwrap(Fs.softLink(OsStr.ofText("tree/a"), directoryLink), Io.Debug, panicSite69);
+	Result.unwrap(Fs.removeDirAll(directoryLink), Io.Debug, panicSite70);
+	let v5!: Arguments;
+	const args9: [boolean, boolean] = [Fs.pathExists(directoryLink), Fs.pathIsDir(Path.join(base2, OsStr.ofText("tree/a/b/c")))] satisfies [boolean, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const copied: number[] = Path.join(base2, OsStr.ofText("copied"));
+	let v6!: Arguments;
+	const args11: [Result<bigint, IoError>] = [Fs.copy(original, copied)] satisfies [Result<bigint, IoError>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [IoError] = [Result.unwrapErr(Fs.copy(Path.join(base2, OsStr.ofText("tree")), copied), U64.Debug, panicSite71)] satisfies [IoError];
+	const args14: Argument[] = [Fmt.arg(args13[0], Io.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	Result.unwrap(Fs.rename(copied, Path.join(base2, OsStr.ofText("renamed"))), Io.Debug, panicSite72);
+	let v8!: Arguments;
+	const args15: [boolean, RustString] = [Fs.pathExists(copied), Result.unwrap(Fs.readToString(Path.join(base2, OsStr.ofText("renamed")), Io.TEXT_OBJECTS), Io.Debug, panicSite73)] satisfies [boolean, RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], RustString.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	Result.unwrap(Fs.removeFile(Path.join(base2, OsStr.ofText("renamed"))), Io.Debug, panicSite74);
+	let v9!: Arguments;
+	const args17: [Result<undefined, ErrorKind>] = [Result.mapErr(Fs.removeFile(Path.join(base2, OsStr.ofText("renamed"))), (error: IoError): ErrorKind => {
+		return Io.kind(error);
+	})] satisfies [Result<undefined, ErrorKind>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Result<boolean, IoError>] = [Fs.exists(Path.join(base2, OsStr.ofText("renamed")))] satisfies [Result<boolean, IoError>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Bool.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+function buffered(base2: number[]): undefined {
+	const path: number[] = Path.join(base2, OsStr.ofText("lines"));
+	let writer: BufWriter<FsFile> = Result.unwrap(Fs.fileCreateBuffered(path), Io.Debug, panicSite75);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			loop: for (const item of [
+				"one",
+				"two",
+				"three"
+			] satisfies string[]) {
+				const line: string = item;
+				const s: BufWriter<FsFile> = writer;
+				let v!: Arguments;
+				const args: [string] = [line] satisfies [string];
+				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				Result.unwrap(BufWriter.Write.writeFmt(s, v), Io.Debug, panicSite76);
+			}
+			live = false;
+			dropGlue3(writer);
+			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$14629720482148429004_72218), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v2!: Arguments;
+			const args3: [RustString[]] = [lines] satisfies [RustString[]];
+			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let v3!: Arguments;
+			const args5: [FsOpenOptions] = [Fs.openOptionsCustomFlags(Fs.openOptionsMode(Fs.openOptionsRead(Fs.openOptionsNew(), true), 384), 0)] satisfies [FsOpenOptions];
+			const args6: Argument[] = [Fmt.arg(args5[0], FsOpenOptions.Debug.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const relative: number[] = Result.unwrap(Fs.absolute(OsStr.ofText("a/./b/")), Io.Debug, panicSite78);
+			let v4!: Arguments;
+			const args7: [boolean, boolean] = [Path.endsWith(relative, OsStr.ofText("a/b")), Str.endsWith(Cow.deref(OsStr.toStringLossyHeld(relative), {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			}), "/")] satisfies [boolean, boolean];
+			const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: Arguments;
+			const args9: [Result<number[], IoError>] = [Fs.absolute(OsStr.ofText("//x/./y"))] satisfies [Result<number[], IoError>];
+			const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Path.Debug, Io.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			let v6!: Arguments;
+			const args11: [Result<number[], RustString>] = [Result.mapErr(Fs.absolute(OsStr.ofText("")), (error: IoError): RustString => {
+				return RustString.toString(error, Io.Display);
+			})] satisfies [Result<number[], RustString>];
+			const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Path.Debug, RustString.Debug).fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue3(writer);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue3(writer);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const base2: number[] = base();
+	files(base2);
+	refusals(base2);
+	metadata(base2);
+	directories(base2);
+	links(base2);
+	buffered(base2);
+	Result.unwrap(Fs.removeDirAll(base2), Io.Debug, panicSite79);
+	let v!: Arguments;
+	const args: [boolean] = [Fs.pathExists(base2)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+const pointed$14629720482148429004_72218: {
+	"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
+	return Result.unwrap(argument0_, Io.Debug, Location.std().library.fnMutCallMut);
+};
+Island.registerValue("14629720482148429004:72218", pointed$14629720482148429004_72218);

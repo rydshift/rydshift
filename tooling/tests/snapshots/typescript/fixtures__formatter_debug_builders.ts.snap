@@ -13,6 +13,15 @@ export function fmt(self: Point, formatter: Formatter): Result<undefined, FmtErr
 	const vt = F64.Debug;
 	const s2: DebugStruct = DebugStruct.field(s, "x", {
 		data: self.x,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Debug: vt
@@ -21,15 +30,21 @@ export function fmt(self: Point, formatter: Formatter): Result<undefined, FmtErr
 	const vt2 = F64.Debug;
 	return DebugStruct.finish(DebugStruct.field(s2, "y", {
 		data: self.y,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Debug: vt2
 		}
 	}));
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type Pair = {
 	0: number;
 	1: string;
@@ -39,6 +54,15 @@ export function fmt2(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 	const vt = U8.Debug;
 	const s2: DebugTuple = DebugTuple.field(s, {
 		data: self[0],
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Debug: vt
@@ -47,24 +71,33 @@ export function fmt2(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 	const vt2 = Str.Debug;
 	return DebugTuple.finish(DebugTuple.field(s2, {
 		data: self[1],
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Debug: vt2
 		}
 	}));
 }
-export const impl1 = { fmt: (arg0: Pair, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 type Bag = {
 	0: number[];
 };
 export function fmt3(self: Bag, formatter: Formatter): Result<undefined, FmtError> {
 	return DebugList.finish(DebugList.entries(Formatter.debugList(formatter), Vec.iter(self[0]), U8.Debug));
 }
-export const impl2 = { fmt: (arg0: Bag, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 type Table = {
 	0: [string, number][];
 };
@@ -77,18 +110,12 @@ export function fmt4(self: Table, formatter: Formatter): Result<undefined, FmtEr
 		return [key, value] satisfies [string, number];
 	}), Str.Debug, I32.Debug));
 }
-export const impl3 = { fmt: (arg0: Table, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 type Tags = {
 	0: string[];
 };
 export function fmt5(self: Tags, formatter: Formatter): Result<undefined, FmtError> {
 	return DebugList.finish(DebugList.entries(Formatter.debugSet(formatter), Vec.iter(self[0]), Char.Debug));
 }
-export const impl4 = { fmt: (arg0: Tags, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 type Secret = {
 	shown: number;
 };
@@ -97,15 +124,21 @@ export function fmt6(self: Secret, formatter: Formatter): Result<undefined, FmtE
 	const vt = U8.Debug;
 	return DebugStruct.finishNonExhaustive(DebugStruct.field(s, "shown", {
 		data: self.shown,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Debug: vt
 		}
 	}));
 }
-export const impl5 = { fmt: (arg0: Secret, arg1: Formatter) => {
-	return fmt6(arg0, arg1);
-} };
 export function main(): undefined {
 	const point: Point = {
 		x: 1.5,
@@ -379,3 +412,21 @@ export function main(): undefined {
 	print(v9);
 	return;
 }
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Bag, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Table, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Tags, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl5 = { fmt: (arg0: Secret, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };

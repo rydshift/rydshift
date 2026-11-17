@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_containers.rs", 56, 30);
 const panicSite1 = Location.at("fixtures/src/drop_containers.rs", 83, 44);
@@ -167,7 +167,7 @@ function make(name: string): Noisy {
 	print(v);
 	return { 0: name } satisfies Noisy;
 }
-function several(count: number): Noisy[] {
+function several(count: number | bigint): Noisy[] {
 	let items: Noisy[] = Vec.made(Vec.new(), {
 		size: 16,
 		align: 8,
@@ -180,15 +180,15 @@ function several(count: number): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_containers::Noisy",
-		identity: "3f26a6c0d78c6c3f409ba4b5a0791cd9",
+		identity: "c0ebd499f4c56a99e674b69b2159cbca",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Noisy[];
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			loop: for (const item of Range.new(0, count)) {
-				const _: number = item;
+			loop: for (const item of Range.new<number | bigint>(0, count)) {
+				const _: number | bigint = item;
 				Vec.push(items, make("element"));
 			}
 			live = false;
@@ -375,7 +375,7 @@ function shapes(): undefined {
 												let unwound6 = false;
 												try {
 													let v5!: Arguments;
-													const args9: [number] = [Vec.len(items)] satisfies [number];
+													const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(items))] satisfies [number | bigint];
 													const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 													v5 = Fmt.compose(["items ", "\n"], args10, [{
 														arg: 0,
@@ -418,7 +418,7 @@ function shapes(): undefined {
 														let unwound5 = false;
 														try {
 															let v6!: Arguments;
-															const args11: [number] = [Vec.len(array)] satisfies [number];
+															const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(array))] satisfies [number | bigint];
 															const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 															v6 = Fmt.compose(["array ", "\n"], args12, [{
 																arg: 0,
@@ -432,7 +432,7 @@ function shapes(): undefined {
 																debugHex: null
 															}]);
 															print(v6);
-															const cell: RefCell<Noisy> = RefCell.new(make("in cell"));
+															const cell2: RefCell<Noisy> = RefCell.new(make("in cell"));
 															{
 																let unwound4 = false;
 																try {
@@ -441,7 +441,7 @@ function shapes(): undefined {
 																		let unwound3 = false;
 																		try {
 																			let v7!: Arguments;
-																			const t: BorrowRef<Noisy> = RefCell.borrow(cell, panicSite0);
+																			const t: BorrowRef<Noisy> = RefCell.borrow(cell2, panicSite0);
 																			tmp = t;
 																			const args13: [string] = [t.v[0]] satisfies [string];
 																			const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
@@ -477,12 +477,12 @@ function shapes(): undefined {
 																} catch (thrown4) {
 																	unwound4 = true;
 																	unwinding(thrown4, () => {
-																		dropGlue2(cell);
+																		dropGlue2(cell2);
 																	});
 																	throw thrown4;
 																} finally {
 																	if (!unwound4) {
-																		dropGlue2(cell);
+																		dropGlue2(cell2);
 																	}
 																}
 															}
@@ -578,7 +578,7 @@ function counts(): undefined {
 		let unwound5 = false;
 		try {
 			let v!: Arguments;
-			const args: [number] = [Rc.strongCount(shared)] satisfies [number];
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["strong ", "\n"], args2, [{
 				arg: 0,
@@ -597,7 +597,7 @@ function counts(): undefined {
 				let unwound = false;
 				try {
 					let v2!: Arguments;
-					const args3: [number, string] = [Rc.strongCount(second), second.value[0]] satisfies [number, string];
+					const args3: [number | bigint, string] = [IntegerCrossing.wideHybrid(Rc.strongCount(second)), second.value[0]] satisfies [number | bigint, string];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"strong ",
@@ -638,7 +638,7 @@ function counts(): undefined {
 				}
 			}
 			let v3!: Arguments;
-			const args5: [number] = [Rc.strongCount(shared)] satisfies [number];
+			const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 			const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["strong ", "\n"], args6, [{
 				arg: 0,
@@ -661,10 +661,10 @@ function counts(): undefined {
 						let unwound2 = false;
 						try {
 							let v4!: Arguments;
-							const s: number = Rc.weakCount(shared);
+							const s: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(shared));
 							const t: Option<Rc<Noisy>> = Weak.upgrade(weak);
 							tmp = t;
-							const args7: [number, boolean] = [s, Option.isSome(t)] satisfies [number, boolean];
+							const args7: [number | bigint, boolean] = [s, Option.isSome(t)] satisfies [number | bigint, boolean];
 							const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
 							v4 = Fmt.compose([
 								"weak ",
@@ -796,7 +796,7 @@ function tree(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::rcs::rc::Rc<fixtures::drop_containers::Node>",
-				identity: "1b5c7459fd27378c786cce83bc78cc6b",
+				identity: "502b55562bf3881961e0db4953f3ffae",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Rc<Node>[]);
 			live = false;
@@ -912,7 +912,7 @@ function tree(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::rcs::rc::Rc<fixtures::drop_containers::Node>",
-						identity: "1b5c7459fd27378c786cce83bc78cc6b",
+						identity: "502b55562bf3881961e0db4953f3ffae",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}));
 					live2 = false;
@@ -1009,7 +1009,9 @@ function tree(): undefined {
 							const t4: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite3);
 							tmp4 = t4;
 							const held3: Option<Rc<Node>> = Weak.upgrade(t4.v);
-							let s3!: (arg0: Rc<Node>) => string;
+							let s3!: {
+								"call"(arg0: Rc<Node>, caller0?: Location, traitCaller?: Location): string;
+							}["call"];
 							let live4 = true;
 							{
 								let unwound8 = false;
@@ -1080,12 +1082,12 @@ function tree(): undefined {
 						}
 					}
 					let v3!: Arguments;
-					const args5: [number, number, number, number] = [
-						Rc.strongCount(branch),
-						Rc.weakCount(branch),
-						Rc.strongCount(leaf),
-						Rc.weakCount(leaf)
-					] satisfies [number, number, number, number];
+					const args5: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+						IntegerCrossing.wideHybrid(Rc.strongCount(branch)),
+						IntegerCrossing.wideHybrid(Rc.weakCount(branch)),
+						IntegerCrossing.wideHybrid(Rc.strongCount(leaf)),
+						IntegerCrossing.wideHybrid(Rc.weakCount(leaf))
+					] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 					const args6: Argument[] = [
 						Fmt.arg(args5[0], Usize.Display.fmt),
 						Fmt.arg(args5[1], Usize.Display.fmt),
@@ -1152,7 +1154,7 @@ function tree(): undefined {
 							let v4!: Arguments;
 							const t5: BorrowRef<Rc<Node>[]> = RefCell.borrow(branch.value.children, panicSite4);
 							tmp5 = t5;
-							const args7: [number] = [Vec.len(t5.v)] satisfies [number];
+							const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(t5.v))] satisfies [number | bigint];
 							const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 							v4 = Fmt.compose(["children ", "\n"], args8, [{
 								arg: 0,

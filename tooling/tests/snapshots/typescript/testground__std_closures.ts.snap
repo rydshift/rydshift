@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, LocalKey, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, AccessError, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Unwind, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, LocalKey, Island, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, AccessError, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Unwind, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, Entry, BTreeEntry, RandomState, Remade, PanicHookInfo } from "@rydshift/mirror";
 import { impl0, impl3, impl4, impl6, impl7, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -2837,7 +2837,7 @@ function room(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, testground::kit::Loud)",
-		identity: "7bf499100bb1884ba98bdd1c98621870",
+		identity: "b02451e3bde84bbc7a55ed6b4af56b58",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue1 });
 	let live = true;
@@ -2860,7 +2860,7 @@ function room(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Loud",
-				identity: "9a9c959339e2d14ff422fa11ae43a275",
+				identity: "73a8d1d3932ea33c67876ac8048cb031",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue1);
 			let live2 = true;
@@ -2904,7 +2904,7 @@ function room(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Loud",
-						identity: "9a9c959339e2d14ff422fa11ae43a275",
+						identity: "73a8d1d3932ea33c67876ac8048cb031",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let live4 = true;
@@ -2924,7 +2924,7 @@ function room(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							VecDeque.reserveExact(deque, 256, {
@@ -2939,7 +2939,7 @@ function room(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							const held2: Loud = { 0: "heap low" } satisfies Loud;
@@ -2978,7 +2978,7 @@ function room(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue1);
 							let live6 = true;
@@ -2997,7 +2997,7 @@ function room(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Loud",
-										identity: "9a9c959339e2d14ff422fa11ae43a275",
+										identity: "73a8d1d3932ea33c67876ac8048cb031",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									BinaryHeap.reserveExact(heap, 256, {
@@ -3012,7 +3012,7 @@ function room(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Loud",
-										identity: "9a9c959339e2d14ff422fa11ae43a275",
+										identity: "73a8d1d3932ea33c67876ac8048cb031",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v!: Arguments;
@@ -3137,7 +3137,7 @@ function room(): undefined {
 										copy: false,
 										freeze: true,
 										name: "(i32, testground::kit::Loud)",
-										identity: "7bf499100bb1884ba98bdd1c98621870",
+										identity: "b02451e3bde84bbc7a55ed6b4af56b58",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, { value: dropGlue1 });
 									{
@@ -3182,7 +3182,7 @@ function room(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Loud",
-												identity: "9a9c959339e2d14ff422fa11ae43a275",
+												identity: "73a8d1d3932ea33c67876ac8048cb031",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, dropGlue1);
 											{
@@ -3227,7 +3227,7 @@ function room(): undefined {
 														copy: false,
 														freeze: true,
 														name: "(i32, testground::kit::Loud)",
-														identity: "7bf499100bb1884ba98bdd1c98621870",
+														identity: "b02451e3bde84bbc7a55ed6b4af56b58",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, HashMap.WIDE, { value: dropGlue1 });
 													{
@@ -3272,7 +3272,7 @@ function room(): undefined {
 																copy: false,
 																freeze: true,
 																name: "testground::kit::Loud",
-																identity: "9a9c959339e2d14ff422fa11ae43a275",
+																identity: "73a8d1d3932ea33c67876ac8048cb031",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, HashMap.WIDE, dropGlue1);
 															{
@@ -3314,7 +3314,7 @@ function room(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground::kit::Loud",
-																		identity: "9a9c959339e2d14ff422fa11ae43a275",
+																		identity: "73a8d1d3932ea33c67876ac8048cb031",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, dropGlue1);
 																	{
@@ -4038,3 +4038,5 @@ export function panicCaseDequeRetain(): undefined {
 	}
 	return;
 }
+Island.registerValue("1743228593190514389:4986", HELD());
+Island.registerValue("1743228593190514389:4987", COUNT());

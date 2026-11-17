@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Vec, Mem, Option, Tuple, ref, RefRecord, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Mem, Option, Tuple, ref, RefRecord, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_value_semantics.rs", 15, 5);
 const panicSite1 = Location.at("fixtures/src/issue_value_semantics.rs", 33, 40);
@@ -22,25 +22,15 @@ export function clone(self: Counter): Counter {
 	const copy: Counter = self;
 	return { value: copy.value } satisfies Counter;
 }
-export const impl1 = { clone: (arg0: Counter) => {
-	return clone(arg0);
-} };
-export const impl2 = { clone: (value: Counter): Counter => {
-	const copy2: Counter = value;
-	return { value: copy2.value } satisfies Counter;
-} };
 export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["value"], [self.value], [I32.Debug]);
 }
-export const impl3 = { fmt: (arg0: Counter, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Counter, other: Counter): boolean {
-	return I32.PartialEq.eq(self.value, other.value);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.value, other.value);
 }
-export const impl5 = { eq: (arg0: Counter, arg1: Counter) => {
-	return eq(arg0, arg1);
-} };
 type Pair = {
 	left: Counter;
 	right: Counter;
@@ -54,30 +44,12 @@ export function clone2(self: Pair): Pair {
 		right: { value: copy3.value } satisfies Counter
 	} satisfies Pair;
 }
-export const impl7 = { clone: (arg0: Pair) => {
-	return clone2(arg0);
-} };
-export const impl8 = { clone: (value: Pair): Pair => {
-	const copy4: Pair = value;
-	const copy5: Counter = copy4.left;
-	const copy6: Counter = copy4.right;
-	return {
-		left: { value: copy5.value } satisfies Counter,
-		right: { value: copy6.value } satisfies Counter
-	} satisfies Pair;
-} };
 export function fmt2(self: Pair, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [self.left, self.right], [impl3, impl3]);
 }
-export const impl9 = { fmt: (arg0: Pair, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function eq2(self: Pair, other: Pair): boolean {
 	return eq(self.left, other.left) && eq(self.right, other.right);
 }
-export const impl11 = { eq: (arg0: Pair, arg1: Pair) => {
-	return eq2(arg0, arg1);
-} };
 function increment(value: Ref<number>): undefined {
 	value.v = I32.add(value.v, 1, panicSite0);
 	return;
@@ -194,9 +166,9 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let array: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
-	const copy3: Counter = Vec.index(array, 0, panicSite2);
+	const copy3: Counter = Vec.index(array, IntegerCrossing.narrowHybrid(0), panicSite2);
 	const first: Counter = { value: copy3.value } satisfies Counter;
-	Vec.indexMut(array, 0, panicSite3).v.value = 9;
+	Vec.indexMut(array, IntegerCrossing.narrowHybrid(0), panicSite3).v.value = 9;
 	let v5!: Arguments;
 	const args9: [Counter, Counter[]] = [first, array] satisfies [Counter, Counter[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl3.fmt), Fmt.arg(args9[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
@@ -242,7 +214,19 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [boolean] = [Tuple.PartialEq<[number, string]>([I32.PartialEq, RefRecord.sharedPartialEq(Str.PartialEq)]).eq([1, "x"] satisfies [number, string], [1, "x"] satisfies [number, string])] satisfies [boolean];
+	const args13: [boolean] = [{
+		...Tuple.PartialEq<[number, string]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...RefRecord.sharedPartialEq({
+				...Str.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}]),
+		isEq: true
+	}.eq([1, "x"] satisfies [number, string], [1, "x"] satisfies [number, string])] satisfies [boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["tuple equality = ", "\n"], args14, [{
 		arg: 0,
@@ -421,7 +405,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::issue_value_semantics::Counter",
-		identity: "46d9a3cd7ac19511133fd4c0ff99d12f",
+		identity: "4806f5aad87b402fc586df8fe85dc229",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop: for (const item of counters) {
@@ -443,28 +427,28 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	let text: string = "";
-	const string_: Ref<string> = ref(() => {
+	let text: RustString = RustString.new();
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value5: string) => {
+	}, (value5: RustString) => {
 		text = value5;
 	});
-	string_.v = Str.push(string_.v, "a");
-	const string_2: Ref<string> = ref(() => {
+	string_.v = RustString.push(string_.v, "a");
+	const string_2: Ref<RustString> = ref(() => {
 		return text;
-	}, (value6: string) => {
+	}, (value6: RustString) => {
 		text = value6;
 	});
-	string_2.v = Str.pushStr(string_2.v, "bc");
-	const string_3: Ref<string> = ref(() => {
+	string_2.v = RustString.pushStr(string_2.v, "bc");
+	const string_3: Ref<RustString> = ref(() => {
 		return text;
-	}, (value7: string) => {
+	}, (value7: RustString) => {
 		text = value7;
 	});
-	string_3.v = Str.insert(string_3.v, 1, "-", panicSite5);
+	string_3.v = RustString.insert(string_3.v, IntegerCrossing.narrowHybrid(1), "-", panicSite5);
 	let v13!: Arguments;
-	const args25: [string] = [text] satisfies [string];
-	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	const args25: [RustString] = [text] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["string insert = ", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -477,15 +461,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const string_4: Ref<string> = ref(() => {
+	const string_4: Ref<RustString> = ref(() => {
 		return text;
-	}, (value8: string) => {
+	}, (value8: RustString) => {
 		text = value8;
 	});
-	string_4.v = Str.truncate(string_4.v, 3, panicSite6);
+	string_4.v = RustString.truncate(string_4.v, IntegerCrossing.narrowCountHybrid(3), panicSite6);
 	let v14!: Arguments;
-	const args27: [string] = [text] satisfies [string];
-	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	const args27: [RustString] = [text] satisfies [RustString];
+	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["string truncate = ", "\n"], args28, [{
 		arg: 0,
 		fill: " ",
@@ -498,15 +482,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const target: Ref<string> = ref(() => {
+	const target: Ref<RustString> = ref(() => {
 		return text;
-	}, (value9: string) => {
+	}, (value9: RustString) => {
 		text = value9;
 	});
-	target.v = Str.pushStr(target.v, "!");
+	target.v = RustString.pushStr(target.v, "!");
 	let v15!: Arguments;
-	const args29: [string] = [text] satisfies [string];
-	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	const args29: [RustString] = [text] satisfies [RustString];
+	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["string add assign = ", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
@@ -519,15 +503,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	const string_5: Ref<string> = ref(() => {
+	const string_5: Ref<RustString> = ref(() => {
 		return text;
-	}, (value10: string) => {
+	}, (value10: RustString) => {
 		text = value10;
 	});
-	string_5.v = Str.clear(string_5.v);
+	string_5.v = RustString.clear(string_5.v);
 	let v16!: Arguments;
-	const args31: [string] = [text] satisfies [string];
-	const args32: Argument[] = [Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+	const args31: [RustString] = [text] satisfies [RustString];
+	const args32: Argument[] = [Fmt.arg(args31[0], RustString.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["string clear = ", "\n"], args32, [{
 		arg: 0,
 		fill: " ",
@@ -568,10 +552,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone)).clone(nestedOriginal);
+	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(nestedOriginal);
 	Vec.indexMut(Vec.index(nestedClone, 0, panicSite7), 1, panicSite8).v = 9;
 	Vec.push(Vec.index(nestedClone, 1, panicSite9), 4);
 	let v17!: Arguments;
@@ -603,7 +587,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v17);
-	const originalMap: HashMap<string, number[], RandomState> = HashMap.from([[Fmt.display("a", Str.Display.fmt), Vec.made([1, 2] satisfies number[], {
+	const originalMap: HashMap<RustString, number[], RandomState> = HashMap.from([[RustString.toString("a", Str.Display), Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -611,7 +595,7 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string, number[]], [Fmt.display("b", Str.Display.fmt), Vec.made([3] satisfies number[], {
+	})] satisfies [RustString, number[]], [RustString.toString("b", Str.Display), Vec.made([3] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -619,7 +603,10 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string, number[]]] satisfies [string, number[]][], Str.Hash, Str.PartialEq, {
+	})] satisfies [RustString, number[]]] satisfies [RustString, number[]][], RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
 		size: 48,
 		align: 8,
 		niche: {
@@ -631,12 +618,17 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	let clonedMap: HashMap<string, number[], RandomState> = HashMap.Clone(Str.Clone, Vec.Clone(I32.Clone), RandomState.Clone).clone(originalMap);
-	Vec.push(Option.unwrap(HashMap.get(clonedMap, "a"), panicSite10), 9);
-	HashMap.insert(clonedMap, Fmt.display("c", Str.Display.fmt), Vec.made([4] satisfies number[], {
+	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), RandomState.Clone).clone(originalMap);
+	Vec.push(Option.unwrap(HashMap.getBorrowed(clonedMap, "a", { borrow: (value: RustString) => {
+		return value.text;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher), panicSite10), 9);
+	HashMap.insert(clonedMap, RustString.toString("c", Str.Display), Vec.made([4] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -645,7 +637,7 @@ export function main(): undefined {
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap), void 0, {
+	let originalPairs: [RustString, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap), void 0, {
 		size: 48,
 		align: 8,
 		niche: {
@@ -657,10 +649,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sort(originalPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
+	Vec.sort(originalPairs, Tuple.PartialOrd<[RustString, number[]]>([RustString.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
 		size: 48,
 		align: 8,
 		niche: {
@@ -672,10 +664,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let clonedPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap), void 0, {
+	let clonedPairs: [RustString, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap), void 0, {
 		size: 48,
 		align: 8,
 		niche: {
@@ -687,10 +679,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sort(clonedPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
+	Vec.sort(clonedPairs, Tuple.PartialOrd<[RustString, number[]]>([RustString.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
 		size: 48,
 		align: 8,
 		niche: {
@@ -702,12 +694,12 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		identity: "8b49422e220c44271ab5b8bc65b63e8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v18!: Arguments;
-	const args35: [[string, number[]][]] = [originalPairs] satisfies [[string, number[]][]];
-	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(Tuple.Debug<[string, number[]]>([Str.Debug, Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	const args35: [[RustString, number[]][]] = [originalPairs] satisfies [[RustString, number[]][]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(Tuple.Debug<[RustString, number[]]>([RustString.Debug, Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["map clone original = ", "\n"], args36, [{
 		arg: 0,
 		fill: " ",
@@ -721,8 +713,8 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [[string, number[]][]] = [clonedPairs] satisfies [[string, number[]][]];
-	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Tuple.Debug<[string, number[]]>([Str.Debug, Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	const args37: [[RustString, number[]][]] = [clonedPairs] satisfies [[RustString, number[]][]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Tuple.Debug<[RustString, number[]]>([RustString.Debug, Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["map clone changed = ", "\n"], args38, [{
 		arg: 0,
 		fill: " ",
@@ -737,3 +729,34 @@ export function main(): undefined {
 	print(v19);
 	return;
 }
+export const impl1 = { clone: (arg0: Counter, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Counter): Counter => {
+	const copy12: Counter = value;
+	return { value: copy12.value } satisfies Counter;
+} };
+export const impl3 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl5 = { eq: (arg0: Counter, arg1: Counter, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: Pair, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl8 = { clone: (value: Pair): Pair => {
+	const copy13: Pair = value;
+	const copy14: Counter = copy13.left;
+	const copy15: Counter = copy13.right;
+	return {
+		left: { value: copy14.value } satisfies Counter,
+		right: { value: copy15.value } satisfies Counter
+	} satisfies Pair;
+} };
+export const impl9 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl11 = { eq: (arg0: Pair, arg1: Pair, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };

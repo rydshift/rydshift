@@ -1,0 +1,182 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U64, Str, Fmt, print, unwinding, deref, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, BuildHasher } from "@rydshift/mirror";
+function dropGlue0(value: NoisyHasher): void {
+	drop(value);
+}
+type NoisyHasher = {
+	0: string;
+};
+export function finish(self: NoisyHasher): bigint {
+	return 0n;
+}
+export function write(self: NoisyHasher, _bytes: number[] | SliceMut<number>): undefined {
+	return;
+}
+export function drop(self: NoisyHasher): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Maker = {};
+export function buildHasher(self: Maker): NoisyHasher {
+	return { 0: "custom hasher" } satisfies NoisyHasher;
+}
+function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: DefaultHasher) => void) | undefined;
+}, drop0?: (value: State) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["fixed hasher\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_state);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_state);
+				}
+			}
+		}
+	}
+}
+function same<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+}, drop0?: (value: State) => void): Hasher {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return hasher;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary1.Hasher_drop !== void 0) {
+						dictionary1.Hasher_drop(hasher);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary1.Hasher_drop !== void 0) {
+						dictionary1.Hasher_drop(hasher);
+					}
+				}
+			}
+		}
+	}
+}
+function consume<State>(_hasher: Hasher, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+}, drop0?: (value: State) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["consume hasher\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(_hasher);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(_hasher);
+				}
+			}
+		}
+	}
+}
+function finish2<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+}, drop0?: (value: State) => void): bigint {
+	{
+		let unwound = false;
+		try {
+			return Hasher.finish(hasher);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(hasher);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(hasher);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	fixed<RandomState>(RandomState.new(), RandomState.BuildHasher);
+	same<RandomState>(DefaultHasher.new(), RandomState.BuildHasher);
+	print(Fmt.compose(["projected hasher\n"], [], []));
+	consume<Maker>(Hasher.ofHybrid(buildHasher({} satisfies Maker), impl0), impl2);
+	let v!: Arguments;
+	const args: [bigint] = [finish2<Maker>(Hasher.ofHybrid(buildHasher({} satisfies Maker), impl0), impl2)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["finish ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export const impl0 = {
+	finish: (arg0: NoisyHasher) => {
+		return finish(arg0);
+	},
+	write: (arg0: NoisyHasher | Ref<NoisyHasher>, arg1: number[] | SliceMut<number>) => {
+		return write(deref(arg0), arg1);
+	}
+};
+export const impl2 = {
+	buildHasher: (arg0: Maker) => {
+		return Hasher.ofHybrid(buildHasher(arg0), impl0);
+	},
+	Hasher_drop: (value: Hasher) => {
+		return dropGlue0(Hasher.original<NoisyHasher>(value));
+	}
+};

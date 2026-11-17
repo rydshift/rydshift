@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Tuple, Discriminant } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Tuple, Discriminant } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 export type Color = {
 	readonly tag: "Red";
@@ -17,21 +17,21 @@ export type Color = {
 	2: number;
 } | {
 	readonly tag: "Named";
-	name: string;
+	name: RustString;
 };
 export type Point = {
 	x: number;
 	y: number;
 };
 export type User = {
-	name: string;
+	name: RustString;
 	age: number;
-	email: Option<string>;
+	email: Option<RustString>;
 };
-export function testBasicIfLet(maybeValue: Option<number>): string {
+export function testBasicIfLet(maybeValue: Option<number>): RustString {
 	let value!: number;
 	if (true && maybeValue !== null && (value = maybeValue, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -46,19 +46,19 @@ export function testBasicIfLet(maybeValue: Option<number>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		return Fmt.display("No value", Str.Display.fmt);
+		return RustString.toString("No value", Str.Display);
 	}
 }
-export function testIfLetResult(result: Result<string, string>): string {
-	let success!: string;
+export function testIfLetResult(result: Result<RustString, RustString>): RustString {
+	let success!: RustString;
 	if (true && result.ok && (success = result.value, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string] = [success] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [success] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Success: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -70,18 +70,18 @@ export function testIfLetResult(result: Result<string, string>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		return Fmt.display("Failed", Str.Display.fmt);
+		return RustString.toString("Failed", Str.Display);
 	}
 }
-export function testIfLetEnum(color: Color): string {
+export function testIfLetEnum(color: Color): RustString {
 	let r!: number;
 	let g!: number;
 	let b!: number;
 	if (true && color.tag === "Rgb" && (r = color[0], true) && (g = color[1], true) && (b = color[2], true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number, number] = [
 			r,
@@ -133,15 +133,15 @@ export function testIfLetEnum(color: Color): string {
 				debugHex: null
 			}
 		]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		let name!: string;
+		let name!: RustString;
 		if (true && color.tag === "Named" && (name = color.name, true)) {
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
-			const args3: [string] = [name] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustString] = [name] satisfies [RustString];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["Named color: ", ""], args4, [{
 				arg: 0,
 				fill: " ",
@@ -153,18 +153,18 @@ export function testIfLetEnum(color: Color): string {
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		} else {
-			return Fmt.display("Basic color", Str.Display.fmt);
+			return RustString.toString("Basic color", Str.Display);
 		}
 	}
 }
-export function testIfLetTuple(pointTuple: Option<[number, number]>): string {
+export function testIfLetTuple(pointTuple: Option<[number, number]>): RustString {
 	let x!: number;
 	let y!: number;
 	if (true && pointTuple !== null && true && (x = pointTuple[0], true) && (y = pointTuple[1], true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number] = [x, y] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -193,17 +193,17 @@ export function testIfLetTuple(pointTuple: Option<[number, number]>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		return Fmt.display("No point", Str.Display.fmt);
+		return RustString.toString("No point", Str.Display);
 	}
 }
-export function testIfLetStruct(maybePoint: Option<Point>): string {
+export function testIfLetStruct(maybePoint: Option<Point>): RustString {
 	let x!: number;
 	let y!: number;
 	if (true && maybePoint !== null && true && (x = maybePoint.x, true) && (y = maybePoint.y, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number] = [x, y] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -232,19 +232,19 @@ export function testIfLetStruct(maybePoint: Option<Point>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		return Fmt.display("No point available", Str.Display.fmt);
+		return RustString.toString("No point available", Str.Display);
 	}
 }
-export function testIfLetNestedStruct(user: User): string {
-	let email!: string;
+export function testIfLetNestedStruct(user: User): RustString {
+	let email!: RustString;
 	if (true && user.email !== null && (email = user.email, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, string] = [user.name, email] satisfies [string, string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString, RustString] = [user.name, email] satisfies [RustString, RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"User ",
 			" has email: ",
@@ -270,13 +270,13 @@ export function testIfLetNestedStruct(user: User): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		let v3!: string;
+		let v3!: RustString;
 		let v4!: Arguments;
-		const args3: [string] = [user.name] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [user.name] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["User ", " has no email"], args4, [{
 			arg: 0,
 			fill: " ",
@@ -288,15 +288,15 @@ export function testIfLetNestedStruct(user: User): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	}
 }
-export function testComplexIfLet(result: Result<Option<Point>, string>): string {
+export function testComplexIfLet(result: Result<Option<Point>, RustString>): RustString {
 	let x!: number;
 	let y!: number;
 	if (true && result.ok && true && result.value !== null && true && (x = result.value.x, true) && (y = result.value.y, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number] = [x, y] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -325,17 +325,17 @@ export function testComplexIfLet(result: Result<Option<Point>, string>): string 
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else if (true && result.ok && true && result.value === null) {
-		return Fmt.display("Successfully got no point", Str.Display.fmt);
+		return RustString.toString("Successfully got no point", Str.Display);
 	} else {
-		let error!: string;
+		let error!: RustString;
 		if (true && !result.ok && (error = result.error, true)) {
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
-			const args3: [string] = [error] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustString] = [error] satisfies [RustString];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["Error occurred: ", ""], args4, [{
 				arg: 0,
 				fill: " ",
@@ -347,18 +347,18 @@ export function testComplexIfLet(result: Result<Option<Point>, string>): string 
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		} else {
-			return Fmt.display("Unknown state", Str.Display.fmt);
+			return RustString.toString("Unknown state", Str.Display);
 		}
 	}
 }
-export function testIfLetWithAdditionalConditions(maybeValue: Option<number>): string {
+export function testIfLetWithAdditionalConditions(maybeValue: Option<number>): RustString {
 	let value!: number;
 	if (true && maybeValue !== null && (value = maybeValue, true)) {
 		if (Cmp.gt(I32.PartialOrd, value, 10)) {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number] = [value] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -373,10 +373,10 @@ export function testIfLetWithAdditionalConditions(maybeValue: Option<number>): s
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} else {
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
 			const args3: [number] = [value] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -391,30 +391,30 @@ export function testIfLetWithAdditionalConditions(maybeValue: Option<number>): s
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		}
 	} else {
-		return Fmt.display("No value to check", Str.Display.fmt);
+		return RustString.toString("No value to check", Str.Display);
 	}
 }
-export function testMultipleIfLetChains(first: Option<number>, second: Option<string>, third: Result<boolean, string>): string {
+export function testMultipleIfLetChains(first: Option<number>, second: Option<RustString>, third: Result<boolean, RustString>): RustString {
 	let num!: number;
 	if (true && first !== null && (num = first, true)) {
-		let text!: string;
+		let text!: RustString;
 		if (true && second !== null && (text = second, true)) {
 			let flag!: boolean;
 			if (true && third.ok && (flag = third.value, true)) {
-				let v!: string;
+				let v!: RustString;
 				let v2!: Arguments;
-				const args: [number, string, boolean] = [
+				const args: [number, RustString, boolean] = [
 					num,
 					text,
 					flag
-				] satisfies [number, string, boolean];
+				] satisfies [number, RustString, boolean];
 				const args2: Argument[] = [
 					Fmt.arg(args[0], I32.Display.fmt),
-					Fmt.arg(args[1], Str.Display.fmt),
+					Fmt.arg(args[1], RustString.Display.fmt),
 					Fmt.arg(args[2], Bool.Display.fmt)
 				] satisfies Argument[];
 				v2 = Fmt.compose([
@@ -457,13 +457,13 @@ export function testMultipleIfLetChains(first: Option<number>, second: Option<st
 						debugHex: null
 					}
 				]);
-				v = format(v2);
+				v = RustString.format(v2);
 				return v;
 			} else {
-				let v3!: string;
+				let v3!: RustString;
 				let v4!: Arguments;
-				const args3: [number, string] = [num, text] satisfies [number, string];
-				const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+				const args3: [number, RustString] = [num, text] satisfies [number, RustString];
+				const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 				v4 = Fmt.compose([
 					"First two values: ",
 					", ",
@@ -489,11 +489,11 @@ export function testMultipleIfLetChains(first: Option<number>, second: Option<st
 					precision: null,
 					debugHex: null
 				}]);
-				v3 = format(v4);
+				v3 = RustString.format(v4);
 				return v3;
 			}
 		} else {
-			let v5!: string;
+			let v5!: RustString;
 			let v6!: Arguments;
 			const args5: [number] = [num] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -508,21 +508,21 @@ export function testMultipleIfLetChains(first: Option<number>, second: Option<st
 				precision: null,
 				debugHex: null
 			}]);
-			v5 = format(v6);
+			v5 = RustString.format(v6);
 			return v5;
 		}
 	} else {
-		return Fmt.display("No values available", Str.Display.fmt);
+		return RustString.toString("No values available", Str.Display);
 	}
 }
-export function testIfLetWithGuardLikeLogic(maybeUser: Option<User>): string {
+export function testIfLetWithGuardLikeLogic(maybeUser: Option<User>): RustString {
 	let user!: User;
 	if (true && maybeUser !== null && (user = maybeUser, true)) {
 		if (Cmp.ge(I32.PartialOrd, user.age, 18)) {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
-			const args: [string] = [user.name] satisfies [string];
-			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			const args: [RustString] = [user.name] satisfies [RustString];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["Adult user: ", ""], args2, [{
 				arg: 0,
 				fill: " ",
@@ -534,13 +534,13 @@ export function testIfLetWithGuardLikeLogic(maybeUser: Option<User>): string {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} else {
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
-			const args3: [string] = [user.name] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustString] = [user.name] satisfies [RustString];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["Minor user: ", ""], args4, [{
 				arg: 0,
 				fill: " ",
@@ -552,29 +552,29 @@ export function testIfLetWithGuardLikeLogic(maybeUser: Option<User>): string {
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		}
 	} else {
-		return Fmt.display("No user", Str.Display.fmt);
+		return RustString.toString("No user", Str.Display);
 	}
 }
-export function testIfLetDestructuringComplex(data: Option<[string, Point, Result<number, string>]>): string {
-	let name!: string;
+export function testIfLetDestructuringComplex(data: Option<[RustString, Point, Result<number, RustString>]>): RustString {
+	let name!: RustString;
 	let x!: number;
 	let y!: number;
 	let value!: number;
 	if (true && data !== null && true && (name = data[0], true) && true && (x = data[1].x, true) && (y = data[1].y, true) && true && data[2].ok && (value = data[2].value, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number, number, number] = [
+		const args: [RustString, number, number, number] = [
 			name,
 			x,
 			y,
 			value
-		] satisfies [string, number, number, number];
+		] satisfies [RustString, number, number, number];
 		const args2: Argument[] = [
-			Fmt.arg(args[0], Str.Display.fmt),
+			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], I32.Display.fmt),
 			Fmt.arg(args[2], I32.Display.fmt),
 			Fmt.arg(args[3], I32.Display.fmt)
@@ -631,25 +631,25 @@ export function testIfLetDestructuringComplex(data: Option<[string, Point, Resul
 				debugHex: null
 			}
 		]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		return Fmt.display("Invalid or incomplete data", Str.Display.fmt);
+		return RustString.toString("Invalid or incomplete data", Str.Display);
 	}
 }
 export function testIfLetWithMutableBinding(maybeVec: Option<number[]>): number {
 	let vec!: number[];
 	if (true && maybeVec !== null && (vec = maybeVec, true)) {
 		Vec.push(vec, 42);
-		return I32.cast(Vec.len(vec), "usize");
+		return I32.cast(IntegerCrossing.wideHybrid(Vec.len(vec)), "usize");
 	} else {
 		return 0;
 	}
 }
-export function testIfLetPatternAlternatives(value: Result<Option<number>, string>): string {
+export function testIfLetPatternAlternatives(value: Result<Option<number>, RustString>): RustString {
 	let n!: number;
 	if (true && value.ok && true && value.value !== null && (n = value.value, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [n] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -664,20 +664,87 @@ export function testIfLetPatternAlternatives(value: Result<Option<number>, strin
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else if (true && value.ok && true && value.value === null) {
-		return Fmt.display("Got empty option", Str.Display.fmt);
+		return RustString.toString("Got empty option", Str.Display);
 	} else {
-		return Fmt.display("Got error", Str.Display.fmt);
+		return RustString.toString("Got error", Str.Display);
 	}
+}
+export function testMatchGuardLet(left: Option<number>, right: Option<number>): RustString {
+	let matched: boolean = false;
+	let first!: number;
+	if (!matched && true && left !== null && (first = left, true)) {
+		let second!: number;
+		if (true && right !== null && (second = right, true) && Cmp.lt(I32.PartialOrd, first, second)) {
+			matched = true;
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [number, number] = [first, second] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"ordered: ",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		}
+	}
+	let first2!: number;
+	if (!matched && true && left !== null && (first2 = left, true)) {
+		matched = true;
+		let v3!: RustString;
+		let v4!: Arguments;
+		const args3: [number] = [first2] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["one: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	}
+	if (!matched && true && left === null) {
+		matched = true;
+		return RustString.toString("none", Str.Display);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
 	loop: for (const item of [some(42), null] satisfies Option<number>[]) {
 		const value: Option<number> = item;
 		let v!: Arguments;
-		const args: [string, Option<number>] = [testBasicIfLet(value), value] satisfies [string, Option<number>];
-		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+		const args: [RustString, Option<number>] = [testBasicIfLet(value), value] satisfies [RustString, Option<number>];
+		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"test_basic_if_let(",
 			") = ",
@@ -705,11 +772,11 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of [ok(Fmt.display("yes", Str.Display.fmt)), err(Fmt.display("no", Str.Display.fmt))] satisfies Result<string, string>[]) {
-		const result: Result<string, string> = item2;
+	loop2: for (const item2 of [ok(RustString.toString("yes", Str.Display)), err(RustString.toString("no", Str.Display))] satisfies Result<RustString, RustString>[]) {
+		const result: Result<RustString, RustString> = item2;
 		let v2!: Arguments;
-		const args3: [string] = [testIfLetResult(result)] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+		const args3: [RustString] = [testIfLetResult(result)] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["test_if_let_result(result) = ", "\n"], args4, [{
 			arg: 0,
 			fill: " ",
@@ -735,13 +802,13 @@ export function main(): undefined {
 		} satisfies Color) as Color,
 		({
 			tag: "Named",
-			name: Fmt.display("navy", Str.Display.fmt)
+			name: RustString.toString("navy", Str.Display)
 		} satisfies Color) as Color
 	] satisfies Color[]) {
 		const color: Color = item3;
 		let v3!: Arguments;
-		const args5: [string] = [testIfLetEnum(color)] satisfies [string];
-		const args6: Argument[] = [Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+		const args5: [RustString] = [testIfLetEnum(color)] satisfies [RustString];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 		v3 = Fmt.compose(["test_if_let_enum(color) = ", "\n"], args6, [{
 			arg: 0,
 			fill: " ",
@@ -758,8 +825,8 @@ export function main(): undefined {
 	loop4: for (const item4 of [some([3, 4] satisfies [number, number]), null] satisfies Option<[number, number]>[]) {
 		const point: Option<[number, number]> = item4;
 		let v4!: Arguments;
-		const args7: [string, Option<[number, number]>] = [testIfLetTuple(point), point] satisfies [string, Option<[number, number]>];
-		const args8: Argument[] = [Fmt.arg(args7[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt), Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
+		const args7: [RustString, Option<[number, number]>] = [testIfLetTuple(point), point] satisfies [RustString, Option<[number, number]>];
+		const args8: Argument[] = [Fmt.arg(args7[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt), Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"test_if_let_tuple(",
 			") = ",
@@ -788,11 +855,11 @@ export function main(): undefined {
 		print(v4);
 	}
 	let v5!: Arguments;
-	const args9: [string] = [testIfLetStruct(some({
+	const args9: [RustString] = [testIfLetStruct(some({
 		x: 3,
 		y: 4
-	} satisfies Point))] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+	} satisfies Point))] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["test_if_let_struct(Some) = ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -806,8 +873,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [testIfLetStruct(null)] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+	const args11: [RustString] = [testIfLetStruct(null)] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["test_if_let_struct(None) = ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -821,18 +888,18 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	loop5: for (const item5 of [{
-		name: Fmt.display("Ada", Str.Display.fmt),
+		name: RustString.toString("Ada", Str.Display),
 		age: 30,
-		email: some(Fmt.display("ada@example.com", Str.Display.fmt))
+		email: some(RustString.toString("ada@example.com", Str.Display))
 	} satisfies User, {
-		name: Fmt.display("Lin", Str.Display.fmt),
+		name: RustString.toString("Lin", Str.Display),
 		age: 12,
 		email: null
 	} satisfies User] satisfies User[]) {
 		const user: User = item5;
 		let v7!: Arguments;
-		const args13: [string] = [testIfLetNestedStruct(user)] satisfies [string];
-		const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+		const args13: [RustString] = [testIfLetNestedStruct(user)] satisfies [RustString];
+		const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 		v7 = Fmt.compose(["test_if_let_nested_struct(user) = ", "\n"], args14, [{
 			arg: 0,
 			fill: " ",
@@ -852,12 +919,12 @@ export function main(): undefined {
 			y: 2
 		} satisfies Point)),
 		ok(null),
-		err(Fmt.display("bad", Str.Display.fmt))
-	] satisfies Result<Option<Point>, string>[]) {
-		const result2: Result<Option<Point>, string> = item6;
+		err(RustString.toString("bad", Str.Display))
+	] satisfies Result<Option<Point>, RustString>[]) {
+		const result2: Result<Option<Point>, RustString> = item6;
 		let v8!: Arguments;
-		const args15: [string] = [testComplexIfLet(result2)] satisfies [string];
-		const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+		const args15: [RustString] = [testComplexIfLet(result2)] satisfies [RustString];
+		const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 		v8 = Fmt.compose(["test_complex_if_let(result) = ", "\n"], args16, [{
 			arg: 0,
 			fill: " ",
@@ -878,8 +945,8 @@ export function main(): undefined {
 	] satisfies Option<number>[]) {
 		const value2: Option<number> = item7;
 		let v9!: Arguments;
-		const args17: [string, Option<number>] = [testIfLetWithAdditionalConditions(value2), value2] satisfies [string, Option<number>];
-		const args18: Argument[] = [Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args17[0], Str.Debug.fmt)] satisfies Argument[];
+		const args17: [RustString, Option<number>] = [testIfLetWithAdditionalConditions(value2), value2] satisfies [RustString, Option<number>];
+		const args18: Argument[] = [Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
 		v9 = Fmt.compose([
 			"test_if_let_with_additional_conditions(",
 			") = ",
@@ -908,8 +975,8 @@ export function main(): undefined {
 		print(v9);
 	}
 	let v10!: Arguments;
-	const args19: [string] = [testMultipleIfLetChains(some(1), some(Fmt.display("two", Str.Display.fmt)), ok(true))] satisfies [string];
-	const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
+	const args19: [RustString] = [testMultipleIfLetChains(some(1), some(RustString.toString("two", Str.Display)), ok(true))] satisfies [RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["test_multiple_if_let_chains(all) = ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -923,8 +990,8 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [string] = [testMultipleIfLetChains(some(1), some(Fmt.display("two", Str.Display.fmt)), err(Fmt.display("bad", Str.Display.fmt)))] satisfies [string];
-	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+	const args21: [RustString] = [testMultipleIfLetChains(some(1), some(RustString.toString("two", Str.Display)), err(RustString.toString("bad", Str.Display)))] satisfies [RustString];
+	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["test_multiple_if_let_chains(two) = ", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -938,8 +1005,8 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [string] = [testMultipleIfLetChains(some(1), null, ok(true))] satisfies [string];
-	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	const args23: [RustString] = [testMultipleIfLetChains(some(1), null, ok(true))] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["test_multiple_if_let_chains(one) = ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -953,8 +1020,8 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [string] = [testMultipleIfLetChains(null, null, ok(true))] satisfies [string];
-	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	const args25: [RustString] = [testMultipleIfLetChains(null, null, ok(true))] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["test_multiple_if_let_chains(none) = ", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -969,12 +1036,12 @@ export function main(): undefined {
 	print(v13);
 	loop8: for (const item8 of [
 		some({
-			name: Fmt.display("Adult", Str.Display.fmt),
+			name: RustString.toString("Adult", Str.Display),
 			age: 18,
 			email: null
 		} satisfies User),
 		some({
-			name: Fmt.display("Minor", Str.Display.fmt),
+			name: RustString.toString("Minor", Str.Display),
 			age: 17,
 			email: null
 		} satisfies User),
@@ -982,8 +1049,8 @@ export function main(): undefined {
 	] satisfies Option<User>[]) {
 		const user2: Option<User> = item8;
 		let v14!: Arguments;
-		const args27: [string] = [testIfLetWithGuardLikeLogic(user2)] satisfies [string];
-		const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+		const args27: [RustString] = [testIfLetWithGuardLikeLogic(user2)] satisfies [RustString];
+		const args28: Argument[] = [Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 		v14 = Fmt.compose(["test_if_let_with_guard_like_logic(user) = ", "\n"], args28, [{
 			arg: 0,
 			fill: " ",
@@ -998,15 +1065,15 @@ export function main(): undefined {
 		print(v14);
 	}
 	let v15!: Arguments;
-	const args29: [string] = [testIfLetDestructuringComplex(some([
-		Fmt.display("point", Str.Display.fmt),
+	const args29: [RustString] = [testIfLetDestructuringComplex(some([
+		RustString.toString("point", Str.Display),
 		{
 			x: 1,
 			y: 2
 		} satisfies Point,
 		ok(3)
-	] satisfies [string, Point, Result<number, string>]))] satisfies [string];
-	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	] satisfies [RustString, Point, Result<number, RustString>]))] satisfies [RustString];
+	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["test_if_let_destructuring_complex(valid) = ", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
@@ -1020,8 +1087,8 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [string] = [testIfLetDestructuringComplex(null)] satisfies [string];
-	const args32: Argument[] = [Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+	const args31: [RustString] = [testIfLetDestructuringComplex(null)] satisfies [RustString];
+	const args32: Argument[] = [Fmt.arg(args31[0], RustString.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["test_if_let_destructuring_complex(invalid) = ", "\n"], args32, [{
 		arg: 0,
 		fill: " ",
@@ -1075,12 +1142,12 @@ export function main(): undefined {
 	loop9: for (const item9 of [
 		ok(some(4)),
 		ok(null),
-		err(Fmt.display("bad", Str.Display.fmt))
-	] satisfies Result<Option<number>, string>[]) {
-		const value3: Result<Option<number>, string> = item9;
+		err(RustString.toString("bad", Str.Display))
+	] satisfies Result<Option<number>, RustString>[]) {
+		const value3: Result<Option<number>, RustString> = item9;
 		let v19!: Arguments;
-		const args37: [string] = [testIfLetPatternAlternatives(value3)] satisfies [string];
-		const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt)] satisfies Argument[];
+		const args37: [RustString] = [testIfLetPatternAlternatives(value3)] satisfies [RustString];
+		const args38: Argument[] = [Fmt.arg(args37[0], RustString.Debug.fmt)] satisfies Argument[];
 		v19 = Fmt.compose(["test_if_let_pattern_alternatives(value) = ", "\n"], args38, [{
 			arg: 0,
 			fill: " ",
@@ -1093,6 +1160,43 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		print(v19);
+	}
+	loop10: for (const item10 of [
+		[some(3), some(4)] satisfies [Option<number>, Option<number>],
+		[some(5), some(4)] satisfies [Option<number>, Option<number>],
+		[some(3), null] satisfies [Option<number>, Option<number>],
+		[null, some(4)] satisfies [Option<number>, Option<number>]
+	] satisfies [Option<number>, Option<number>][]) {
+		const pair: [Option<number>, Option<number>] = item10;
+		let v20!: Arguments;
+		const args39: [RustString, [Option<number>, Option<number>]] = [testMatchGuardLet(pair[0], pair[1]), pair] satisfies [RustString, [Option<number>, Option<number>]];
+		const args40: Argument[] = [Fmt.arg(args39[1], Tuple.Debug<[Option<number>, Option<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
+		v20 = Fmt.compose([
+			"test_match_guard_let(",
+			") = ",
+			"\n"
+		], args40, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v20);
 	}
 	return;
 }

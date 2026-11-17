@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, F32, F64, Bool, Fmt, print, Result, Tuple, ParseFloatError } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { U8, F32, F64, Bool, Fmt, print, Island, Result, Tuple, ParseFloatError } from "@rydshift/mirror";
+import type { Arguments, Argument, Location } from "@rydshift/mirror";
 export function main(): undefined {
 	const values: number[] = [
 		0,
@@ -616,9 +616,7 @@ export function main(): undefined {
 	let v13!: Arguments;
 	const args25: [Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean] = [
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), (argument0_: number): boolean => {
-			return F64.isNan(argument0_);
-		}),
+		Result.map(F64.fromStr("NaN"), pointed$14629720482148429004_73368),
 		Result.isErr(F64.fromStr("1_0"))
 	] satisfies [Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean];
 	const args26: Argument[] = [
@@ -669,3 +667,9 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
+const pointed$14629720482148429004_73368: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_: number): boolean => {
+	return F64.isNan(argument0_);
+};
+Island.registerValue("14629720482148429004:73368", pointed$14629720482148429004_73368);

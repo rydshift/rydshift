@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./uses_library.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, VISITS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl9, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, visit, produceAll, applyTwice, next } from "../library.ts";
 import type { Shape, Logger, Countdown } from "../library.ts";
@@ -220,8 +220,43 @@ function main(): undefined {
 	} satisfies Plot] satisfies Plot[];
 	let v5!: Arguments;
 	const args9: [number, number, RustString] = [
-		totalArea<Shape>(shapes, impl12),
-		totalArea<Plot>(plots, impl0),
+		totalArea<Shape>(shapes, impl12, {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 2n
+			},
+			copy: true,
+			freeze: true,
+			name: "testground::library::Shape",
+			identity: "689b08eb916dc9e5c8797c950228bd53",
+			discriminant: Discriminant.reader([
+				{
+					name: "Circle",
+					value: 0
+				},
+				{
+					name: "Square",
+					value: 1
+				},
+				{
+					name: "Empty",
+					value: 2
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
+		totalArea<Plot>(plots, impl0, {
+			size: 8,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "uses_library::Plot",
+			identity: "c32c8b57557fd9fee91d6320333d7c22",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
 		describe<Plot>(Vec.index(plots, IntegerCrossing.narrowHybrid(0), panicSite1), impl0)
 	] satisfies [number, number, RustString];
 	const args10: Argument[] = [
@@ -331,6 +366,20 @@ function main(): undefined {
 		freeze: true,
 		name: "usize",
 		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "uses_library::Word",
+		identity: "9128bac4e34696f950ff64ac5a2fce81",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), applyTwice<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;

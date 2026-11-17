@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_part_drops.rs", 28, 5);
 const panicSite1 = Location.at("fixtures/src/closure_part_drops.rs", 86, 13);
@@ -80,7 +80,7 @@ function pair(first: string, second: string): Pair {
 		second: s
 	} satisfies Pair;
 }
-function handedBack(pair2: Pair): number {
+function handedBack(pair2: Pair): number | bigint {
 	let moved = false;
 	{
 		let unwound4 = false;
@@ -88,7 +88,9 @@ function handedBack(pair2: Pair): number {
 			moved = true;
 			const pair3: Noisy = pair2.first;
 			let owned = true;
-			const first: () => Noisy = Closure.owning((): Noisy => {
+			const first: {
+				"call"(caller0?: Location, traitCaller?: Location): Noisy;
+			}["call"] = Closure.owning((): Noisy => {
 				owned = false;
 				return pair3;
 			}, (): void => {
@@ -105,7 +107,9 @@ function handedBack(pair2: Pair): number {
 						let unwound2 = false;
 						try {
 							live = false;
-							const once: () => Noisy = first;
+							const once: {
+								"call"(caller0?: Location, traitCaller?: Location): Noisy;
+							}["call"] = first;
 							let v!: Noisy;
 							{
 								let unwound = false;
@@ -125,7 +129,7 @@ function handedBack(pair2: Pair): number {
 							}
 							const t: Noisy = v;
 							tmp = t;
-							return Usize.Add.add(Str.len(t[0]), Str.len(pair2.second[0]), panicSite0);
+							return Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(t[0])), IntegerCrossing.wideHybrid(Str.len(pair2.second[0])), panicSite0);
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
@@ -190,9 +194,11 @@ function kept(): undefined {
 			moved = true;
 			const pair3: Noisy = pair2.first;
 			let owned = true;
-			const keep: () => number = Closure.owning((): number => {
+			const keep: {
+				"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"] = Closure.owning((): number | bigint => {
 				const first: Noisy = pair3;
-				return Str.len(first[0]);
+				return IntegerCrossing.wideHybrid(Str.len(first[0]));
 			}, (): void => {
 				if (owned) {
 					dropGlue0(pair3);
@@ -202,7 +208,7 @@ function kept(): undefined {
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const args: [number, number] = [keep(), keep()] satisfies [number, number];
+					const args: [number | bigint, number | bigint] = [keep(), keep()] satisfies [number | bigint, number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose([
 						"kept ",
@@ -290,7 +296,9 @@ function consumed(): undefined {
 			moved = true;
 			const pair3: Noisy = pair2.first;
 			let owned = true;
-			const consume: () => undefined = Closure.owning((): undefined => {
+			const consume: {
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] = Closure.owning((): undefined => {
 				owned = false;
 				dropGlue0(pair3);
 				return;
@@ -305,7 +313,9 @@ function consumed(): undefined {
 				try {
 					print(Fmt.compose(["before\n"], [], []));
 					live = false;
-					const once: () => undefined = consume;
+					const once: {
+						"call"(caller0?: Location, traitCaller?: Location): undefined;
+					}["call"] = consume;
 					{
 						let unwound = false;
 						try {
@@ -381,14 +391,16 @@ function droppedEarly(): undefined {
 	const pair2: Pair = pair("early first", "early second");
 	let moved = false;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
 			moved = true;
 			const pair3: Noisy = pair2.second;
 			let owned = true;
-			const holder: () => number = Closure.owning((): number => {
+			const holder: {
+				"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"] = Closure.owning((): number | bigint => {
 				const second: Noisy = pair3;
-				return Str.len(second[0]);
+				return IntegerCrossing.wideHybrid(Str.len(second[0]));
 			}, (): void => {
 				if (owned) {
 					dropGlue0(pair3);
@@ -396,14 +408,34 @@ function droppedEarly(): undefined {
 			});
 			let live = true;
 			{
-				let unwound = false;
+				let unwound2 = false;
 				try {
 					live = false;
-					Closure.drop(holder);
-					let v!: Arguments;
+					const closure: {
+						"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+					}["call"] = holder;
+					Closure.drop(closure);
+					let v!: undefined;
+					{
+						let unwound = false;
+						try {
+							v = void 0;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v2!: Arguments;
 					const args: [string] = [pair2.first[0]] satisfies [string];
 					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["closure gone, first ", "\n"], args2, [{
+					v2 = Fmt.compose(["closure gone, first ", "\n"], args2, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -414,27 +446,27 @@ function droppedEarly(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					print(v);
+					print(v2);
 					return;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live) {
 							Closure.drop(holder);
 						}
 					});
-					throw thrown;
+					throw thrown2;
 				} finally {
-					if (!unwound) {
+					if (!unwound2) {
 						if (live) {
 							Closure.drop(holder);
 						}
 					}
 				}
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				{
 					dropGlue0(pair2.first);
 					if (!moved) {
@@ -442,9 +474,9 @@ function droppedEarly(): undefined {
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				{
 					dropGlue0(pair2.first);
 					if (!moved) {
@@ -465,7 +497,9 @@ function bothParts(): undefined {
 			moved = true;
 			const pair3: Noisy = pair2.first;
 			let owned = true;
-			const left: () => string = Closure.owning((): string => {
+			const left: {
+				"call"(caller0?: Location, traitCaller?: Location): string;
+			}["call"] = Closure.owning((): string => {
 				const first: Noisy = pair3;
 				return first[0];
 			}, (): void => {
@@ -479,7 +513,9 @@ function bothParts(): undefined {
 					moved2 = true;
 					const pair4: Noisy = pair2.second;
 					let owned2 = true;
-					const right: () => string = Closure.owning((): string => {
+					const right: {
+						"call"(caller0?: Location, traitCaller?: Location): string;
+					}["call"] = Closure.owning((): string => {
 						const second: Noisy = pair4;
 						return second[0];
 					}, (): void => {
@@ -573,7 +609,7 @@ function bothParts(): undefined {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number] = [handedBack(pair("one", "three"))] satisfies [number];
+	const args: [number | bigint] = [handedBack(pair("one", "three"))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["handed back ", "\n"], args2, [{
 		arg: 0,
@@ -602,7 +638,9 @@ export function panicCaseClosurePanics(): undefined {
 			moved = true;
 			const pair3: Noisy = pair2.first;
 			let owned = true;
-			const fail: () => undefined = Closure.owning((): undefined => {
+			const fail: {
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] = Closure.owning((): undefined => {
 				const first: Noisy = pair3;
 				if (!Str.isEmpty(first[0])) {
 					panicArguments(Fmt.compose(["closure panics"], [], []), panicSite1);

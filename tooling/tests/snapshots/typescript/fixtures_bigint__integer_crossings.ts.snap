@@ -56,7 +56,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const stepped: bigint[] = Iter.collectVec(Iter.stepBy(Range.new(0n, 10n), IntegerCrossing.narrow(3n)), void 0, {
+	const stepped: bigint[] = Iter.collectVec(Iter.stepBy(Range.new<bigint>(0n, 10n), IntegerCrossing.narrow(3n)), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,

@@ -1,0 +1,1320 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, unwinding, Option, ref, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/operator_objects.rs", 27, 19);
+const panicSite1 = Location.at("tooling/testground/src/operator_objects.rs", 27, 9);
+const panicSite2 = Location.at("tooling/testground/src/operator_objects.rs", 78, 29);
+const panicSite3 = Location.at("tooling/testground/src/operator_objects.rs", 78, 40);
+const panicSite4 = Location.at("tooling/testground/src/operator_objects.rs", 79, 12);
+const panicSite5 = Location.at("tooling/testground/src/operator_objects.rs", 80, 27);
+const panicSite6 = Location.at("tooling/testground/src/operator_objects.rs", 54, 5);
+const panicSite7 = Location.at("tooling/testground/src/operator_objects.rs", 60, 5);
+type Score = {
+	0: number;
+};
+export function fmt(self: Score, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Score", [self[0]], [U32.Debug]);
+}
+export function eq(self: Score, other: Score): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp(self: Score, other: Score): Option<OrderingType> {
+	return U32.PartialOrd.partialCmp(self[0], other[0]);
+}
+export function eq2(self: Score, other: number): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other);
+}
+export function partialCmp2(self: Score, other: number): Option<OrderingType> {
+	return U32.PartialOrd.partialCmp(self[0], other);
+}
+export function addAssign(self: Score, other: number): undefined {
+	const value: number = U32.Mul.mul(other, 2, panicSite0);
+	self[0] = U32.add(self[0], value, panicSite1);
+	return;
+}
+type Holder = {
+	0: RustString;
+};
+export function deref(self: Holder): RustString {
+	return self[0];
+}
+export function derefMut(self: Holder): Ref<RustString> {
+	let v!: Ref<RustString>;
+	const place: Holder = self;
+	v = ref(() => {
+		return place[0];
+	}, (value: RustString) => {
+		place[0] = value;
+	});
+	return v;
+}
+type Backwards = {
+	0: number[];
+};
+export function index(self: Backwards, index2: number | bigint, caller0: Location): number {
+	return Vec.index(self[0], Usize.sub(Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self[0])), 1, caller0), index2, caller0), caller0);
+}
+export function indexMut(self: Backwards, index2: number | bigint, caller0: Location): Ref<number> {
+	let v!: Ref<number>;
+	const last: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self[0])), 1, caller0);
+	v = Vec.indexMut(self[0], Usize.sub(last, index2, caller0), caller0);
+	return v;
+}
+function compared(equal: Dyn<({
+	"eq"(left: unknown, right: number, at?: Location): boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}) & {
+	readonly PartialEq: {
+		"eq"(left: unknown, right: number, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>, ordered: Dyn<{
+	"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+} & {
+	readonly PartialOrd: {
+		"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+	};
+	readonly PartialEq: {
+		"eq"(left: unknown, right: number, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean] = [
+		{
+			...Dyn.objectPartialEq((value: Dyn<({
+				"eq"(left: unknown, right: number, at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}) & {
+				readonly PartialEq: {
+					"eq"(left: unknown, right: number, at?: Location): boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>) => {
+				return value.vtable;
+			}),
+			isEq: false
+		}.eq(equal, 3),
+		Cmp.ne({
+			...Dyn.objectPartialEq((value: Dyn<({
+				"eq"(left: unknown, right: number, at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}) & {
+				readonly PartialEq: {
+					"eq"(left: unknown, right: number, at?: Location): boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>) => {
+				return value.vtable;
+			}),
+			isEq: false
+		}, equal, 3),
+		Cmp.lt(Dyn.objectPartialOrd((value: Dyn<{
+			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		} & {
+			readonly PartialOrd: {
+				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: number, at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return value.vtable;
+		}), ordered, 10)
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<OrderingType>, boolean, boolean] = [
+		Dyn.objectPartialOrd((value: Dyn<{
+			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		} & {
+			readonly PartialOrd: {
+				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: number, at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return value.vtable;
+		}).partialCmp(ordered, 3),
+		Cmp.ge(Dyn.objectPartialOrd((value: Dyn<{
+			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		} & {
+			readonly PartialOrd: {
+				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: number, at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return value.vtable;
+		}), ordered, 3),
+		Cmp.gt(Dyn.objectPartialOrd((value: Dyn<{
+			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		} & {
+			readonly PartialOrd: {
+				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: number, at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return value.vtable;
+		}), ordered, 3)
+	] satisfies [Option<OrderingType>, boolean, boolean];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Option.Debug(Ordering.Debug).fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+function dereferenced(held: Dyn<{
+	"deref"(left: unknown): RustString;
+} & {
+	readonly Deref: {
+		"deref"(left: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>, changed: Dyn<{
+	"derefMut"(left: unknown): Ref<RustString>;
+} & {
+	readonly DerefMut: {
+		"derefMut"(left: unknown): Ref<RustString>;
+	};
+	readonly Deref: {
+		"deref"(left: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): undefined {
+	let v!: Arguments;
+	const args: [number | bigint, string] = [IntegerCrossing.wideHybrid(RustString.len(Dyn.objectDeref((value: Dyn<{
+		"deref"(left: unknown): RustString;
+	} & {
+		readonly Deref: {
+			"deref"(left: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable;
+	}).deref(held))), Dyn.objectDeref((value: Dyn<{
+		"deref"(left: unknown): RustString;
+	} & {
+		readonly Deref: {
+			"deref"(left: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable;
+	}).deref(held).text] satisfies [number | bigint, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const string_: Ref<RustString> = Dyn.objectDerefMut((value: Dyn<{
+		"derefMut"(left: unknown): Ref<RustString>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Ref<RustString>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable;
+	}).derefMut(changed);
+	string_.v = RustString.pushStr(string_.v, " more");
+	let v2!: Arguments;
+	const args3: [string] = [Dyn.objectDeref((value: Dyn<{
+		"derefMut"(left: unknown): Ref<RustString>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Ref<RustString>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable.Deref;
+	}).deref(changed).text] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function indexed(values: Dyn<{
+	"index"(left: unknown, right: number | bigint, at?: Location): number;
+} & {
+	readonly Index: {
+		"index"(left: unknown, right: number | bigint, at?: Location): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>, changed: Dyn<{
+	"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+} & {
+	readonly IndexMut: {
+		"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+	};
+	readonly Index: {
+		"index"(left: unknown, right: number | bigint, at?: Location): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [Dyn.objectIndex((value: Dyn<{
+		"index"(left: unknown, right: number | bigint, at?: Location): number;
+	} & {
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: Location): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable;
+	}).index(values, 0, panicSite2), Dyn.objectIndex((value: Dyn<{
+		"index"(left: unknown, right: number | bigint, at?: Location): number;
+	} & {
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: Location): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable;
+	}).index(values, 1, panicSite3)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Dyn.objectIndexMut((value: Dyn<{
+		"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: Location): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable;
+	}).indexMut(changed, 0, panicSite4).v = 99;
+	let v2!: Arguments;
+	const args3: [number] = [Dyn.objectIndex((value: Dyn<{
+		"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: Location): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>) => {
+		return value.vtable.Index;
+	}).index(changed, 0, panicSite5)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function assigned(sum: Dyn<{
+	"addAssign"(left: unknown, right: number, at?: Location): undefined;
+} & {
+	readonly AddAssign: {
+		"addAssign"(left: unknown, right: number, at?: Location): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>, product: Dyn<{
+	"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+} & {
+	readonly MulAssign: {
+		"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): undefined {
+	({ addAssign: (left: Dyn<{
+		"addAssign"(left: unknown, right: number, at?: Location): undefined;
+	} & {
+		readonly AddAssign: {
+			"addAssign"(left: unknown, right: number, at?: Location): undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>, right: number) => {
+		return left.vtable.addAssign(left.data, right);
+	} }).addAssign(sum, 5);
+	({ mulAssign: (left: Dyn<{
+		"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+	} & {
+		readonly MulAssign: {
+			"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>, right: bigint) => {
+		return left.vtable.mulAssign(left.data, right);
+	} }).mulAssign(product, 3n);
+	return;
+}
+export function main(): undefined {
+	const score: Score = { 0: 3 } satisfies Score;
+	const vt = {
+		...impl4,
+		isEq: false
+	};
+	const s: Dyn<({
+		"eq"(left: unknown, right: number, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}) & {
+		readonly PartialEq: {
+			"eq"(left: unknown, right: number, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: score,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::operator_objects::Score",
+			identity: "e279bb01a3bc75483e23b5ebb52c1078",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			PartialEq: vt
+		}
+	};
+	const vt2 = impl5;
+	compared(s, {
+		data: score,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::operator_objects::Score",
+			identity: "e279bb01a3bc75483e23b5ebb52c1078",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			PartialOrd: vt2,
+			PartialEq: {
+				...impl4,
+				isEq: false
+			}
+		}
+	});
+	const vt3 = {
+		...U32.PartialEq,
+		isEq: true
+	};
+	const s2: Dyn<({
+		"eq"(left: unknown, right: number, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}) & {
+		readonly PartialEq: {
+			"eq"(left: unknown, right: number, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: 3,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			PartialEq: vt3
+		}
+	};
+	const vt4 = U32.PartialOrd;
+	compared(s2, {
+		data: 4,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt4,
+			PartialOrd: vt4,
+			PartialEq: {
+				...U32.PartialEq,
+				isEq: true
+			}
+		}
+	});
+	const vt5 = {
+		...impl4,
+		isEq: false
+	};
+	const boxed: Dyn<({
+		"eq"(left: unknown, right: number, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}) & {
+		readonly PartialEq: {
+			"eq"(left: unknown, right: number, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: { 0: 7 } satisfies Score,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::operator_objects::Score",
+			identity: "e279bb01a3bc75483e23b5ebb52c1078",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			PartialEq: vt5
+		}
+	};
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [{
+				...Dyn.objectPartialEq((value: Dyn<({
+					"eq"(left: unknown, right: number, at?: Location): boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}) & {
+					readonly PartialEq: {
+						"eq"(left: unknown, right: number, at?: Location): boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>) => {
+					return value.vtable;
+				}),
+				isEq: false
+			}.eq(boxed, 7)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const holder: Holder = { 0: RustString.from("held") } satisfies Holder;
+			let changed: Holder = { 0: RustString.from("changed") } satisfies Holder;
+			const vt6 = impl7;
+			const s3: Dyn<{
+				"deref"(left: unknown): RustString;
+			} & {
+				readonly Deref: {
+					"deref"(left: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: holder,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::operator_objects::Holder",
+					identity: "17e2689aba9161faeced41290bdb39cd",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt6,
+					Deref: vt6
+				}
+			};
+			const vt7 = impl8;
+			dereferenced(s3, {
+				data: changed,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::operator_objects::Holder",
+					identity: "17e2689aba9161faeced41290bdb39cd",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt7,
+					DerefMut: vt7,
+					Deref: impl7
+				}
+			});
+			let v2!: Arguments;
+			const args3: [RustString] = [changed[0]] satisfies [RustString];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let boxedString: RustString = RustString.from("boxed");
+			const vt8 = { deref: (value: RustString) => {
+				return value;
+			} };
+			const s4: Dyn<{
+				"deref"(left: unknown): RustString;
+			} & {
+				readonly Deref: {
+					"deref"(left: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: RustString.from("standard"),
+				layout: {
+					size: 8,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::boxed::Box<alloc::string::String>",
+					identity: "d1cd58b34e57cd5de2bece6d069ca737",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt8,
+					Deref: vt8
+				}
+			};
+			const vt9 = { derefMut: (value: Ref<RustString>) => {
+				return value;
+			} };
+			const vt10 = { deref: (value: RustString) => {
+				return value;
+			} };
+			dereferenced(s4, {
+				data: ref(() => {
+					return boxedString;
+				}, (value: RustString) => {
+					boxedString = value;
+				}),
+				layout: {
+					size: 8,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::boxed::Box<alloc::string::String>",
+					identity: "d1cd58b34e57cd5de2bece6d069ca737",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt9,
+					DerefMut: vt9,
+					Deref: { deref: (place: Ref<RustString>) => {
+						return vt10.deref(place.v);
+					} }
+				}
+			});
+			let v3!: Arguments;
+			const args5: [RustString] = [boxedString] satisfies [RustString];
+			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const backwards: Backwards = { 0: Vec.made([
+				1,
+				2,
+				3
+			] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Backwards;
+			let target: Backwards = { 0: Vec.made([
+				4,
+				5,
+				6
+			] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Backwards;
+			const vt11 = impl9;
+			const s5: Dyn<{
+				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			} & {
+				readonly Index: {
+					"index"(left: unknown, right: number | bigint, at?: Location): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: backwards,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::operator_objects::Backwards",
+					identity: "89719f8c71017d62edd5266a51e2636d",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt11,
+					Index: vt11
+				}
+			};
+			const vt12 = impl10;
+			indexed(s5, {
+				data: target,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::operator_objects::Backwards",
+					identity: "89719f8c71017d62edd5266a51e2636d",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt12,
+					IndexMut: vt12,
+					Index: impl9
+				}
+			});
+			let v4!: Arguments;
+			const args7: [number[]] = [target[0]] satisfies [number[]];
+			const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let vector: number[] = Vec.made([7, 8] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const vt13 = { index: (left: number[], right: number | bigint, at?: Location) => {
+				return Vec.index(left, right, at);
+			} };
+			const s6: Dyn<{
+				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			} & {
+				readonly Index: {
+					"index"(left: unknown, right: number | bigint, at?: Location): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: Vec.made([1, 2] satisfies number[], {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}),
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::vec::Vec<u8>",
+					identity: "d11e34ceea00e717843db3986cc0db7f",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt13,
+					Index: vt13
+				}
+			};
+			const vt14 = { indexMut: (left: number[], right: number | bigint, at?: Location) => {
+				return Vec.indexMut(mirrorDeref(left), right, at);
+			} };
+			indexed(s6, {
+				data: vector,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::vec::Vec<u8>",
+					identity: "d11e34ceea00e717843db3986cc0db7f",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt14,
+					IndexMut: vt14,
+					Index: { index: (left: number[], right: number | bigint, at?: Location) => {
+						return Vec.index(left, right, at);
+					} }
+				}
+			});
+			let v5!: Arguments;
+			const args9: [number[]] = [vector] satisfies [number[]];
+			const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			let sum: Score = { 0: 1 } satisfies Score;
+			let product: bigint = 2n;
+			const vt15 = impl6;
+			const s7: Dyn<{
+				"addAssign"(left: unknown, right: number, at?: Location): undefined;
+			} & {
+				readonly AddAssign: {
+					"addAssign"(left: unknown, right: number, at?: Location): undefined;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: sum,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					name: "testground::operator_objects::Score",
+					identity: "e279bb01a3bc75483e23b5ebb52c1078",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt15,
+					AddAssign: vt15
+				}
+			};
+			const vt16 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
+				left.v = I64.Mul.mul(left.v, right);
+			} };
+			assigned(s7, {
+				data: ref(() => {
+					return product;
+				}, (value2: bigint) => {
+					product = value2;
+				}),
+				layout: {
+					size: 8,
+					align: 8,
+					copy: true,
+					freeze: true,
+					name: "i64",
+					identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt16,
+					MulAssign: vt16
+				}
+			});
+			let plain: number = 10;
+			const vt17 = { addAssign: (left: Ref<number>, right: number): undefined => {
+				left.v = U32.Add.add(left.v, right);
+			} };
+			const s8: Dyn<{
+				"addAssign"(left: unknown, right: number, at?: Location): undefined;
+			} & {
+				readonly AddAssign: {
+					"addAssign"(left: unknown, right: number, at?: Location): undefined;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: ref(() => {
+					return plain;
+				}, (value3: number) => {
+					plain = value3;
+				}),
+				layout: {
+					size: 4,
+					align: 4,
+					copy: true,
+					freeze: true,
+					name: "u32",
+					identity: "79f19461b401588885a89e43144b08f1",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt17,
+					AddAssign: vt17
+				}
+			};
+			const vt18 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
+				left.v = I64.Mul.mul(left.v, right);
+			} };
+			assigned(s8, {
+				data: ref(() => {
+					return product;
+				}, (value4: bigint) => {
+					product = value4;
+				}),
+				layout: {
+					size: 8,
+					align: 8,
+					copy: true,
+					freeze: true,
+					name: "i64",
+					identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt18,
+					MulAssign: vt18
+				}
+			});
+			let v6!: Arguments;
+			const args11: [Score, bigint, number] = [
+				sum,
+				product,
+				plain
+			] satisfies [Score, bigint, number];
+			const args12: Argument[] = [
+				Fmt.arg(args11[0], impl0.fmt),
+				Fmt.arg(args11[1], I64.Display.fmt),
+				Fmt.arg(args11[2], U32.Display.fmt)
+			] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args12, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v6);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(boxed);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(boxed);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Score, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Score, arg1: Score, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { partialCmp: (arg0: Score, arg1: Score, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl4 = { eq: (arg0: Score, arg1: number, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl5 = { partialCmp: (arg0: Score, arg1: number, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl6 = { addAssign: (arg0: Score | Ref<Score>, arg1: number) => {
+	return addAssign(mirrorDeref(arg0), arg1);
+} };
+export const impl7 = { deref: (arg0: Holder) => {
+	return deref(arg0);
+} };
+export const impl8 = { derefMut: (arg0: Holder | Ref<Holder>) => {
+	return derefMut(mirrorDeref(arg0));
+} };
+export const impl9 = { index: (arg0: Backwards, arg1: number | bigint, caller0?: Location) => {
+	return index(arg0, arg1, caller0 ?? panicSite6);
+} };
+export const impl10 = { indexMut: (arg0: Backwards | Ref<Backwards>, arg1: number | bigint, caller0?: Location) => {
+	return indexMut(mirrorDeref(arg0), arg1, caller0 ?? panicSite7);
+} };

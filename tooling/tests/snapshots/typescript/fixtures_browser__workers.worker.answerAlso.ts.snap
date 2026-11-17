@@ -1,10 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "@rydshift/mirror/held";
 import "./fixtures_browser.std-locations.ts";
-import { Str, Island, HashMap, Browser } from "@rydshift/mirror";
+import { Str, Island, HashMap, RandomState, Browser } from "@rydshift/mirror";
+import type { Location } from "@rydshift/mirror";
 import { answerAlso as answerAlso2 } from "./workers.ts";
 import type { Job as Job2, Answer as Answer2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
 Browser.serveWorker(answerAlso2, Island.of<Job2>({
 	encode: (writer, value) => {
 		if (value.tag === "Sum") {
@@ -12,10 +15,19 @@ Browser.serveWorker(answerAlso2, Island.of<Job2>({
 			Island.ownedVec(Island.u32).encode(writer, value[0]);
 		} else if (value.tag === "SumMap") {
 			Island.writeVariant(writer, 1);
-			Island.hashMap(Island.string, Island.u8, Str.Hash, Str.PartialEq, HashMap.WIDE).encode(writer, value[0]);
-		} else {
+			Island.copiedHashMap(Island.string, Island.u8, Island.randomState, Str.Hash, {
+				...Str.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher, HashMap.WIDE).encode(writer, value[0]);
+		} else if (value.tag === "Echo") {
 			Island.writeVariant(writer, 2);
 			Island.string.encode(writer, value[0]);
+		} else {
+			Island.writeVariant(writer, 3);
+			Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().encode(writer, value[0]);
+			Island.u32.encode(writer, value[1]);
 		}
 	},
 	decode: (reader) => {
@@ -29,13 +41,25 @@ Browser.serveWorker(answerAlso2, Island.of<Job2>({
 			(reader3) => {
 				return {
 					tag: "SumMap",
-					0: Island.hashMap(Island.string, Island.u8, Str.Hash, Str.PartialEq, HashMap.WIDE).decode(reader3)
+					0: Island.copiedHashMap(Island.string, Island.u8, Island.randomState, Str.Hash, {
+						...Str.PartialEq,
+						isEq: true
+					}, RandomState.BuildHasher, HashMap.WIDE).decode(reader3)
 				};
 			},
 			(reader4) => {
 				return {
 					tag: "Echo",
 					0: Island.string.decode(reader4)
+				};
+			},
+			(reader5) => {
+				return {
+					tag: "Apply",
+					0: Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>().decode(reader5),
+					1: Island.u32.decode(reader5)
 				};
 			}
 		]);
@@ -45,10 +69,10 @@ Browser.serveWorker(answerAlso2, Island.of<Job2>({
 		Island.u32.encode(writer2, value2.asked);
 		Island.string.encode(writer2, value2.text);
 	},
-	decode: (reader5) => {
+	decode: (reader6) => {
 		return {
-			asked: Island.u32.decode(reader5),
-			text: Island.string.decode(reader5)
+			asked: Island.u32.decode(reader6),
+			text: Island.string.decode(reader6)
 		};
 	}
 }));

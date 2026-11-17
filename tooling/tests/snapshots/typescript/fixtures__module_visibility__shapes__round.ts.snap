@@ -2,15 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "../../fixtures.std-locations.ts";
-import { U32, Fmt, format, Location } from "@rydshift/mirror";
+import { U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { area as area2 } from "../shapes.ts";
 const panicSite0 = Location.at("fixtures/src/module_visibility.rs", 13, 13);
 export function area(radius: number): number {
 	return U32.Mul.mul(U32.Mul.mul(3, radius, panicSite0), radius, panicSite0);
 }
-export function describe(): string {
-	let v!: string;
+export function describe(): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number, number] = [area(2), area2(2, 3)] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -39,6 +39,6 @@ export function describe(): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }

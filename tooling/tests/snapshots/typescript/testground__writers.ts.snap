@@ -61,7 +61,7 @@ export function default_(): Pieces {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies RustString[] } satisfies Pieces;
 }
@@ -188,12 +188,14 @@ function throughObject(out: Dyn<{
 	readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): Result<undefined, IoError> {
 	const try_: Result<undefined, IoError> = {
 		write: (writer: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(writer.data, operand);
 		},
@@ -201,6 +203,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(writer.data, operand);
 		},
@@ -208,6 +211,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(writer.data, operand);
 		},
@@ -215,6 +219,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
 		},
@@ -222,6 +227,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(writer.data);
 		},
@@ -229,6 +235,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(writer.data, operand);
 		},
@@ -236,6 +243,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>) => {
 			return writer.vtable.IoWrite.flush(writer.data);
 		}
@@ -249,6 +257,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(writer.data, operand);
 		},
@@ -256,6 +265,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(writer.data, operand);
 		},
@@ -263,6 +273,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(writer.data, operand);
 		},
@@ -270,6 +281,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
 		},
@@ -277,6 +289,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(writer.data);
 		},
@@ -284,6 +297,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(writer.data, operand);
 		},
@@ -291,6 +305,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>) => {
 			return writer.vtable.IoWrite.flush(writer.data);
 		}
@@ -307,6 +322,7 @@ function throughObject(out: Dyn<{
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = out;
 	let v!: Arguments;
 	const args: [number | bigint] = [written] satisfies [number | bigint];
@@ -327,6 +343,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(writer.data, operand);
 		},
@@ -334,6 +351,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(writer.data, operand);
 		},
@@ -341,6 +359,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(writer.data, operand);
 		},
@@ -348,6 +367,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
 		},
@@ -355,6 +375,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(writer.data);
 		},
@@ -362,6 +383,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(writer.data, operand);
 		},
@@ -369,6 +391,7 @@ function throughObject(out: Dyn<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>) => {
 			return writer.vtable.IoWrite.flush(writer.data);
 		}
@@ -739,6 +762,7 @@ function writers(): Result<undefined, IoError> {
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: Vec.made(Vec.new(), {
 			size: 1,
@@ -761,7 +785,7 @@ function writers(): Result<undefined, IoError> {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u8>",
-			identity: "1170589a7b94fe4d059064e89904929e",
+			identity: "d11e34ceea00e717843db3986cc0db7f",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -777,6 +801,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>, operand: number[] | SliceMut<number>) => {
 					return writer.vtable.IoWrite.write(writer.data, operand);
 				},
@@ -784,6 +809,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>, operand: number[] | SliceMut<number>) => {
 					return writer.vtable.IoWrite.writeAll(writer.data, operand);
 				},
@@ -791,6 +817,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 					return writer.vtable.IoWrite.writeVectored(writer.data, operand);
 				},
@@ -798,6 +825,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 					return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
 				},
@@ -805,6 +833,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>) => {
 					return writer.vtable.IoWrite.isWriteVectored(writer.data);
 				},
@@ -812,6 +841,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>, operand: Arguments) => {
 					return writer.vtable.IoWrite.writeFmt(writer.data, operand);
 				},
@@ -819,6 +849,7 @@ function writers(): Result<undefined, IoError> {
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}>) => {
 					return writer.vtable.IoWrite.flush(writer.data);
 				}
@@ -837,7 +868,7 @@ function writers(): Result<undefined, IoError> {
 					copy: false,
 					freeze: true,
 					name: "alloc::boxed::Box<dyn core::io::write::Write>",
-					identity: "d34137c65f468ada4b370feb646ed0c2",
+					identity: "bdd0b646e368fa4a6f220cf14355f631",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -864,7 +895,7 @@ function writers(): Result<undefined, IoError> {
 					copy: false,
 					freeze: true,
 					name: "testground::writers::Partial",
-					identity: "44c945caa98bd91405f06599b8139701",
+					identity: "8c00a5e0b3bc9838d4b512c7d7ebd0f2",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {

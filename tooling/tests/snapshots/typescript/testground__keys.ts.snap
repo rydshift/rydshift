@@ -291,7 +291,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "((i32, alloc::string::String), i32)",
-		identity: "cebc8d28284650ec1a3a2e60eabac066",
+		identity: "0a282f4a2d308504b8a941d46584fb6b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -383,7 +383,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Card",
-		identity: "0b1a77e45e3b94332805d490d2326cf6",
+		identity: "97d9cf9bc81746d8f95ae31c45166169",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -430,7 +430,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Card",
-		identity: "0b1a77e45e3b94332805d490d2326cf6",
+		identity: "97d9cf9bc81746d8f95ae31c45166169",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v4!: Arguments;
@@ -506,7 +506,7 @@ function derived(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, usize)",
-		identity: "8520165dd78b244a1e6e808a89c5b167",
+		identity: "5b938f9bc992cdacf138bbe9437b4a5c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
 	loop2: for (const item2 of Str.split("a b a c b a", " ", "char")) {
@@ -526,7 +526,7 @@ function derived(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, &usize)",
-		identity: "de6fe781dfec558ddb2504133673ef8c",
+		identity: "62c1532613afbc277072bcc2feefaf2b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(counted, Tuple.PartialOrd<[RustString, number | bigint]>([RefRecord.sharedPartialOrd(RustString.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
@@ -541,7 +541,7 @@ function derived(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, &usize)",
-		identity: "de6fe781dfec558ddb2504133673ef8c",
+		identity: "62c1532613afbc277072bcc2feefaf2b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -593,7 +593,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::keys::Name, i32)",
-		identity: "f019d05b41ea2183c40b8b998f559227",
+		identity: "8145896cf8b1144fbde5203c3cdb24da",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMap<Name, number, BuildHasherDefault>;
 	HashMap.insert(hashMap, { 0: RustString.from("alpha") } satisfies Name, 10);
@@ -683,7 +683,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Name",
-		identity: "cb5d241ed601b8e49b5cdd205dfb4513",
+		identity: "933fe7bb541a38f7c4bf30db6fcfcb61",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashSet<Name, BuildHasherDefault>;
 	HashSet.insert(hashSet, { 0: RustString.from("beta") } satisfies Name);
@@ -761,7 +761,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::keys::Name, i32)",
-		identity: "f019d05b41ea2183c40b8b998f559227",
+		identity: "8145896cf8b1144fbde5203c3cdb24da",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let value2!: Ref<number>;
@@ -828,7 +828,7 @@ function borrowed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Name",
-		identity: "cb5d241ed601b8e49b5cdd205dfb4513",
+		identity: "933fe7bb541a38f7c4bf30db6fcfcb61",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -893,7 +893,7 @@ function sides(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::keys::Sided, i32)",
-		identity: "a30f7cfa02d2aec0301fe51bd78bb8cc",
+		identity: "204947ab641473593c9eceb7a09c228a",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Sided, number, RandomState>;
 	HashMap.insert(map, { 0: "stored" } satisfies Sided, 10);
@@ -989,7 +989,7 @@ function sides(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::keys::Sided",
-		identity: "3b4b1f121d7cf1c307d735afeef89dd5",
+		identity: "e5e2b02c806a01a1ebe57683b16d983d",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v5!: Arguments;
@@ -1047,7 +1047,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, core::option::Option<u32>)",
-		identity: "6e9b31019259067004571aa381b7d47c",
+		identity: "9e7c2b0cec8de54e361e48f16490b9e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v!: Arguments;
@@ -1164,7 +1164,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::option::Option<u8>>",
-		identity: "a82d29cdceefdc1b21af53d2af606828",
+		identity: "cf9ff12df4b6268321b125b9c287f811",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1223,7 +1223,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<()>",
-		identity: "c59288af546e5a4653c98473b193893e",
+		identity: "e87eb605418405852337465eb15964e2",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1319,7 +1319,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, core::option::Option<core::option::Option<&str>>)",
-		identity: "f6a3806ce8a563147d57f3fda0d1e7d3",
+		identity: "bc7f3573d3ebc0210773a9931c662c63",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -1365,7 +1365,7 @@ function optionValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<i8>",
-		identity: "a2649a98f0a75ea2d8389fb5ac18f762",
+		identity: "57a6cdea36c5ded537a0b8dcf75a9f41",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0

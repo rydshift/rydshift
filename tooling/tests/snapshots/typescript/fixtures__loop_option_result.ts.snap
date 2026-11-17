@@ -1,0 +1,85 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, RustString, Fmt, print, some, ok, err, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/loop_option_result.rs", 17, 9);
+export function main(): undefined {
+	loop: for (const item of Result.intoIter(ok(3))) {
+		const value: number = item;
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["result ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	loop2: for (const item2 of Result.intoIter(err("no value"))) {
+		const value2: number = item2;
+		let v2!: Arguments;
+		const args3: [number] = [value2] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["unreached ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let optional: Option<number> = some(4);
+	loop3: for (const item3 of Option.iterMut(ref(() => {
+		return optional;
+	}, (value3: Option<number>) => {
+		optional = value3;
+	}), true)) {
+		const value4: Ref<number> = item3;
+		value4.v = I32.add(value4.v, 1, panicSite0);
+		let v3!: Arguments;
+		const args5: [Ref<number>] = [value4] satisfies [Ref<number>];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["option ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	let v4!: Arguments;
+	const args7: [Option<number>] = [optional] satisfies [Option<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["after ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

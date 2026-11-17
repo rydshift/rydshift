@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, U32, Str, Fmt, print } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { I64, U32, RustString, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument, Location } from "@rydshift/mirror";
 import { Level } from "./issue_cross_module_impl/elsewhere.ts";
 import { Meter, impl0 } from "./issue_cross_module_impl/shapes.ts";
 export function main(): undefined {
@@ -83,8 +83,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [Meter.summary(meter)] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [Meter.summary(meter)] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["summary: ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -98,8 +98,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [Level.described(Meter.level(meter))] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [Level.described(Meter.level(meter))] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["level: ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -144,8 +144,8 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string] = [Level.described(Meter.level(high))] satisfies [string];
-	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+	const args17: [RustString] = [Level.described(Meter.level(high))] satisfies [RustString];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["level: ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -158,7 +158,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const byPath: (arg0: Meter) => bigint = Meter.scaled;
+	const byPath: {
+		"call"(arg0: Meter, caller0?: Location, traitCaller?: Location): bigint;
+	}["call"] = Meter.scaled;
 	let v10!: Arguments;
 	const args19: [bigint] = [Meter.scaled(high)] satisfies [bigint];
 	const args20: Argument[] = [Fmt.arg(args19[0], I64.Display.fmt)] satisfies Argument[];

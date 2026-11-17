@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Str, Fmt, print, Location } from "@rydshift/mirror";
+import { U32, Usize, IntegerCrossing, Str, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_global_names.rs", 8, 5);
 const panicSite1 = Location.at("fixtures/src/issue_global_names.rs", 20, 16);
@@ -13,8 +13,8 @@ type Generator = {
 function console(value: number): number {
 	return U32.Add.add(value, 1, panicSite0);
 }
-function require(name: string): number {
-	return Str.len(name);
+function require(name: string): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(name));
 }
 export function main(): undefined {
 	const eval_: number = 2;
@@ -22,10 +22,10 @@ export function main(): undefined {
 	const undefined_: number = 5;
 	const window: Generator = { value: U32.Add.add(eval_, arguments_, panicSite1) } satisfies Generator;
 	const process: number = console(undefined_);
-	const module: number = require("module");
+	const module: number | bigint = require("module");
 	const exports: number = U32.Mul.mul(window.value, 2, panicSite2);
 	let v!: Arguments;
-	const args: [number, number, number, number, number, number, number] = [
+	const args: [number, number, number, number, number, number | bigint, number] = [
 		window.value,
 		eval_,
 		arguments_,
@@ -33,7 +33,7 @@ export function main(): undefined {
 		process,
 		module,
 		exports
-	] satisfies [number, number, number, number, number, number, number];
+	] satisfies [number, number, number, number, number, number | bigint, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[1], U32.Display.fmt),
 		Fmt.arg(args[2], U32.Display.fmt),

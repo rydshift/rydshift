@@ -1,0 +1,78 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/slice_chunks_exact_mut.rs", 9, 25);
+const panicSite1 = Location.at("fixtures/src/slice_chunks_exact_mut.rs", 24, 20);
+export function main(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7,
+		8
+	] satisfies number[];
+	const slice: number[] = values;
+	const chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExactMut(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(3), panicSite0);
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.len(chunks))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of Iter.rev(chunks)) {
+		const chunk: number[] | SliceMut<number> = item;
+		let v2!: Arguments;
+		const args3: [number[] | SliceMut<number>] = [chunk] satisfies [number[] | SliceMut<number>];
+		const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		Vec.reverse(chunk);
+	}
+	let v3!: Arguments;
+	const args5: [number[]] = [values] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function panicCaseZeroSize(): undefined {
+	let values: number[] = [1] satisfies number[];
+	const slice: number[] = values;
+	Vec.chunksExactMut(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(0), panicSite1);
+	return;
+}

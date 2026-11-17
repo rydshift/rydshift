@@ -30,40 +30,40 @@ export function drop(self: Guard): undefined {
 	return;
 }
 function checked(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:300", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:303", Island.u32.lower(value)));
 }
 function incremented(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:301", Island.u8.lower(value)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:304", Island.u8.lower(value)));
 }
 function divided(dividend: number, divisor: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:302", Island.i32.lower(dividend), Island.i32.lower(divisor)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:305", Island.i32.lower(dividend), Island.i32.lower(divisor)));
 }
 function indexed(index: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:303", Island.u32.lower(index)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:306", Island.u32.lower(index)));
 }
 function unwrapped(present: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:304", Island.bool.lower(present)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:307", Island.bool.lower(present)));
 }
 function parsed(valid: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:305", Island.bool.lower(valid)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:308", Island.bool.lower(valid)));
 }
 function guarded(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:306", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:309", Island.u32.lower(value)));
 }
 function plain(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:307", Island.bool.lower(panics));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:310", Island.bool.lower(panics));
 }
 function withAPayload(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:308", Island.bool.lower(panics));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:311", Island.bool.lower(panics));
 }
 function withText(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:309", Island.bool.lower(panics));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:312", Island.bool.lower(panics));
 }
 function halfALine(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:310", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:313", Island.u32.lower(value)));
 }
 function caught(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:311", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:314", Island.u32.lower(value)));
 }
 export function main(): undefined {
 	let v!: Arguments;

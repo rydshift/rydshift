@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Cursor, SeekFrom } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/buffered.rs", 18, 9);
 const panicSite1 = Location.at("tooling/testground/src/buffered.rs", 19, 45);
@@ -301,7 +301,7 @@ function readers(): Result<undefined, IoError> {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	if (!try_3.ok) {
@@ -528,7 +528,7 @@ function writers(): Result<undefined, IoError> {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[] } satisfies Recorder, impl1, Io.heldReach);
 	let live = true;
@@ -736,7 +736,7 @@ function writers(): Result<undefined, IoError> {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies RustString[] } satisfies Recorder, impl1, Io.heldReach);
 			{
@@ -1112,20 +1112,7 @@ export function write2(self: Failing, buffer: number[] | SliceMut<number>): Resu
 		isEq: true
 	}.eq(self.accepted, 0)) {
 		return err(Io.newError("Other", { from: (value: string) => {
-			return {
-				data: value,
-				layout: void 0,
-				vtable: {
-					source: (value: string) => {
-						return null;
-					},
-					Error: { source: (value: string) => {
-						return null;
-					} },
-					Debug: Str.Debug,
-					Display: Str.Display
-				}
-			};
+			return Dyn.textError(value);
 		} }.from("full")));
 	}
 	const count: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), self.accepted);

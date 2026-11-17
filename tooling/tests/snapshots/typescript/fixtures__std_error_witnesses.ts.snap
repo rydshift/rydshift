@@ -1,0 +1,195 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Bool, Fmt, print, unwrapSome, panicLiteral, unwinding, Option, AccessError, SendError, TrySendError, RecvError, TryRecvError, RecvTimeoutError } from "@rydshift/mirror";
+import type { Dyn, ErrorVtable, Arguments, Argument, Formatter } from "@rydshift/mirror";
+function dropGlue0<Value>(value: Option<Value>, drop0?: (value: Value) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Value);
+		}
+	}
+}
+function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
+	readonly source: (value: Value) => Option<Dyn<ErrorVtable>>;
+}, dictionary2: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, dictionary3: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Value) => void): boolean {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			let matched: boolean = false;
+			let error2!: Value;
+			if (!matched && true && error !== null && (error2 = unwrapSome<Value>(error), true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						return Option.isNone(dictionary1.source(error2));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(error2);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(error2);
+							}
+						}
+					}
+				}
+			}
+			if (!matched && true && error === null) {
+				matched = true;
+				return true;
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (error !== null) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(unwrapSome<Value>(error));
+						}
+					}
+				} else {
+					dropGlue0(error, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (error !== null) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(unwrapSome<Value>(error));
+						}
+					}
+				} else {
+					dropGlue0(error, drop0);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean, boolean, boolean, boolean] = [
+		sourceIsNone<AccessError>(null, { source: (value: AccessError) => {
+			return null;
+		} }, AccessError.Display, AccessError.Debug),
+		sourceIsNone<never>(null, { source: (value: never) => {
+			return null;
+		} }, SendError.Display, SendError.Debug),
+		sourceIsNone<never>(null, { source: (value: never) => {
+			return null;
+		} }, TrySendError.Display, TrySendError.Debug),
+		sourceIsNone<never>(null, { source: (value: never) => {
+			return null;
+		} }, RecvError.Display, RecvError.Debug),
+		sourceIsNone<never>(null, { source: (value: never) => {
+			return null;
+		} }, TryRecvError.Display, TryRecvError.Debug),
+		sourceIsNone<never>(null, { source: (value: never) => {
+			return null;
+		} }, RecvTimeoutError.Display, RecvTimeoutError.Debug)
+	] satisfies [boolean, boolean, boolean, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt),
+		Fmt.arg(args[4], Bool.Display.fmt),
+		Fmt.arg(args[5], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

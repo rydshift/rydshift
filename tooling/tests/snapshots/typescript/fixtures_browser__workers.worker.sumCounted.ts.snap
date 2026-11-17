@@ -1,0 +1,22 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { IntegerCrossing, Island, Browser } from "@rydshift/mirror";
+import type { Wire, MapIter } from "@rydshift/mirror";
+import { sumCounted as sumCounted2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(sumCounted2, Island.steppedIter(Island.items(Island.of<[number | bigint, number]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+		Island.u32.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader), Island.u32.decode(reader)];
+	}
+}), void 0, void 0, [Island.enumeratedCrossed(Island.items(Island.u32, void 0, void 0, []), (crossed) => {
+	return IntegerCrossing.pair(crossed, (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	}, IntegerCrossing.same);
+})])) as Wire<MapIter<[number, number], [number | bigint, number]>>, Island.u32);

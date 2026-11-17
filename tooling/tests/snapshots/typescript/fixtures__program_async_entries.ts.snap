@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Cmp, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Cmp, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_async_entries.rs", 27, 9);
 const panicSite1 = Location.at("fixtures/src/program_async_entries.rs", 31, 13);
@@ -40,20 +40,21 @@ type Later = {
 };
 export function poll(self: Later, context: Context): Poll<number> {
 	self.polls = U8.add(self.polls, 1, panicSite0);
-	if (U8.PartialEq.eq(self.remaining, 0)) {
-		return {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.remaining, 0)) {
+		const variant: Poll<number> = {
 			tag: "Ready",
 			0: self.polls
 		};
+		return variant;
 	} else {
 		self.remaining = U8.sub(self.remaining, 1, panicSite1);
 		Waker.wake(deref(deref(context).waker));
 		return { tag: "Pending" };
 	}
 }
-export const impl1 = { poll: (arg0: Later, arg1: Context) => {
-	return poll(arg0, arg1);
-} };
 function later(remaining: number): Later {
 	return {
 		remaining,
@@ -231,7 +232,7 @@ export function mainFuture(): Future<undefined> {
 					debugHex: null
 				}]);
 				print(v4);
-				const block: Future<number> = Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number, Context> {
+				const block: Future<number | bigint> = Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number | bigint, Context> {
 					const inner: Noisy = { 0: "block" } satisfies Noisy;
 					{
 						let unwound2 = false;
@@ -254,7 +255,7 @@ export function mainFuture(): Future<undefined> {
 							if (!matched3) {
 								panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
-							return Str.len(inner[0]);
+							return IntegerCrossing.wideHybrid(Str.len(inner[0]));
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
@@ -273,23 +274,23 @@ export function mainFuture(): Future<undefined> {
 					let unwound4 = false;
 					try {
 						let v5!: Arguments;
-						let v6!: number;
+						let v6!: number | bigint;
 						live2 = false;
-						let patternValue4: Future<number> = block;
+						let patternValue4: Future<number | bigint> = block;
 						let matched4: boolean = false;
-						let __awaitee4!: Future<number>;
+						let __awaitee4!: Future<number | bigint>;
 						if (!matched4 && (__awaitee4 = patternValue4, true)) {
 							{
 								let unwound3 = false;
 								try {
 									matched4 = true;
-									let polled4!: Poll<number>;
+									let polled4!: Poll<number | bigint>;
 									while (true) {
-										polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+										polled4 = { poll: (value: Future<number | bigint> | Ref<Future<number | bigint>>, right: Context, at?: Location) => {
 											return Future.Future.poll(value, deref(right), at);
 										} }.poll(ref(() => {
 											return __awaitee4;
-										}, (value3: Future<number>) => {
+										}, (value3: Future<number | bigint>) => {
 											__awaitee4 = value3;
 										}), _taskContext, panicSite4);
 										if (polled4.tag !== "Pending") {
@@ -314,7 +315,7 @@ export function mainFuture(): Future<undefined> {
 						if (!matched4) {
 							v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
-						const args5: [number] = [v6] satisfies [number];
+						const args5: [number | bigint] = [v6] satisfies [number | bigint];
 						const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 						v5 = Fmt.compose(["block ", "\n"], args6, [{
 							arg: 0,
@@ -431,3 +432,6 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 export function panicCaseAfterAnAwait(): Promise<undefined> {
 	return Future.promise(panicCaseAfterAnAwaitFuture());
 }
+export const impl1 = { poll: (arg0: Later, arg1: Context) => {
+	return poll(arg0, arg1);
+} };

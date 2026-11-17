@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_5, made, drop_4 as drop_4_2 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -865,7 +865,7 @@ function stores(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(testground::drop_bounds::Key, testground::kit::Loud)",
-								identity: "cd618f411bcb8efb02993c0ebedf8fcf",
+								identity: "353396d06828a1ec5ba39c6a581032f6",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE, {
 								key: dropGlue4,
@@ -1434,18 +1434,13 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), (argument0) => {
-		return {
-			0: argument0,
-			[Destructor.RECORDS]: [U32.Display]
-		};
-	}), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$1743228593190514389_46351), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "testground::drop_bounds::Guard<u32>",
-		identity: "624ad2e8e628f2334f27072ea57411f7",
+		identity: "ad1f0658658da7e33563b0df6f284a0e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live = true;
@@ -2204,3 +2199,13 @@ export function impl6(supertrait0: {
 export const impl8 = { describe: (arg0: number) => {
 	return describe(arg0);
 } };
+Island.registerValue("1743228593190514389:1000", LOCAL());
+const pointed$1743228593190514389_46351: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
+}["call"] = (argument0: number) => {
+	return {
+		0: argument0,
+		[Destructor.RECORDS]: [U32.Display]
+	};
+};
+Island.registerValue("1743228593190514389:46351", pointed$1743228593190514389_46351);

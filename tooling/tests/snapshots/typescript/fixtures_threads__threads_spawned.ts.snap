@@ -6,13 +6,13 @@ import { U8, U32, U64, Bool, Str, Fmt, print, Island, Vec, Discriminant } from "
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
 export function spawnedSum(count: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:95", Island.u32.lower(count)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:108", Island.u32.lower(count)));
 }
-export function chunkSums(values: number[], size: number): number[] {
+export function chunkSums(values: number[] | SliceMut<number>, size: number): number[] {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, values);
 	Island.u32.encode(call, size);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:96", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:109", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -20,7 +20,7 @@ export function chunkSums(values: number[], size: number): number[] {
 export function doubleInPlace(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_threads:island:97", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_threads:island:110", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);
@@ -28,37 +28,37 @@ export function doubleInPlace(values: number[] | SliceMut<number>): undefined {
 export function named(name: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:98", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:111", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function distinctIds(): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:99"));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:112"));
 }
 export function countedApart(count: number): number[] {
 	const call = Island.begin();
 	Island.u32.encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:101", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:114", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function sleepers(): number[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:102", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:115", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function sleptLongEnough(milliseconds: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:103", Island.u32.lower(milliseconds)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:116", Island.u32.lower(milliseconds)));
 }
 export function startBackground(rounds: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_threads:island:105", Island.u32.lower(rounds));
+	Island.call(island, "rydshift:lib:fixtures_threads:island:118", Island.u32.lower(rounds));
 }
 export function finishBackground(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:106"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:119"));
 }
 export function main(): undefined {
 	let v!: Arguments;

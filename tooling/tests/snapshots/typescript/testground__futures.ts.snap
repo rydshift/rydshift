@@ -61,6 +61,7 @@ function dropGlue2<T>(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -74,6 +75,7 @@ function dropGlue3(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -87,6 +89,7 @@ function dropGlue4(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -100,6 +103,7 @@ function dropGlue6(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -117,6 +121,7 @@ function dropGlue5(value: Option<Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<unknown>>>): void {
 	if (value !== null) {
 		dropGlue6(value);
@@ -130,6 +135,7 @@ function dropGlue7(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -147,6 +153,7 @@ function dropGlue9(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -162,6 +169,7 @@ function dropGlue8(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue9({
@@ -1290,6 +1298,7 @@ type BoxFuture<T> = Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>;
 function countdown(name: string, remaining: number, value: number): Future<RustString> {
 	const name2: string = name;
@@ -1807,6 +1816,7 @@ function runAll<T>(futures: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[], layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	{
 		let unwound3 = false;
@@ -1830,6 +1840,7 @@ function runAll<T>(futures: Dyn<{
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = Vec.index(futures, index, panicSite19);
 									let patternValue: Poll<T> = dyn.vtable.poll(dyn.data, context);
 									let matched2: boolean = false;
@@ -1924,6 +1935,7 @@ function executor(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: countdown("slow", 3, 30),
 		layout: {
@@ -1932,7 +1944,7 @@ function executor(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::futures::countdown::{{closure}}",
-			identity: "aba160d6bd0f31e65ad949bfa7294e86",
+			identity: "75ef823e3e9b8a48198914d782f20a67",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1948,6 +1960,7 @@ function executor(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let s3!: Dyn<{
 		"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -1957,6 +1970,7 @@ function executor(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let live2 = true;
 	{
@@ -1973,6 +1987,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: countdown("fast", 0, 10),
 				layout: {
@@ -1981,7 +1996,7 @@ function executor(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::futures::countdown::{{closure}}",
-					identity: "aba160d6bd0f31e65ad949bfa7294e86",
+					identity: "75ef823e3e9b8a48198914d782f20a67",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1997,6 +2012,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let live = true;
 			{
@@ -2013,7 +2029,7 @@ function executor(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::futures::countdown::{{closure}}",
-							identity: "aba160d6bd0f31e65ad949bfa7294e86",
+							identity: "75ef823e3e9b8a48198914d782f20a67",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -2065,6 +2081,7 @@ function executor(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = Vec.made([
 		held2,
 		s2,
@@ -2077,6 +2094,7 @@ function executor(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -2089,7 +2107,7 @@ function executor(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
-		identity: "5a308417c34f76287b584a59a3e4a69c",
+		identity: "70f42355849b397f7f3f3087a91fd43a",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live3 = true;
@@ -2110,7 +2128,7 @@ function executor(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [RustString[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -2138,6 +2156,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: pipeline(3),
 				layout: {
@@ -2146,7 +2165,7 @@ function executor(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::futures::pipeline::{{closure}}",
-					identity: "d648f5c386aa1686ca3df833333f4011",
+					identity: "622062615a27cd29905869f5273e50bf",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2162,6 +2181,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let s7!: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -2171,6 +2191,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let live5 = true;
 			{
@@ -2187,6 +2208,7 @@ function executor(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
 							let patternValue: Later = later(1);
@@ -2215,7 +2237,7 @@ function executor(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::futures::executor::{{closure}}",
-							identity: "fc3bcc8f63516ab5369423605b9d5132",
+							identity: "29581a980f890941f667c98eaeab561a",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -2231,6 +2253,7 @@ function executor(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>;
 					let live4 = true;
 					{
@@ -2284,7 +2307,7 @@ function executor(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::futures::executor::{{closure}}",
-									identity: "05ccf0c622ce1a60a64d2c65602e2c44",
+									identity: "0542da7299ac0a3c6c32bb958efcb73d",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -2336,6 +2359,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[] = Vec.made([
 				held4,
 				s6,
@@ -2348,6 +2372,7 @@ function executor(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -2360,7 +2385,7 @@ function executor(): undefined {
 				copy: false,
 				freeze: true,
 				name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
-				identity: "5a308417c34f76287b584a59a3e4a69c",
+				identity: "70f42355849b397f7f3f3087a91fd43a",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live6 = true;
@@ -2381,7 +2406,7 @@ function executor(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::string::String",
-						identity: "90c70f3e06d18d6052b04a255d7175ff",
+						identity: "bfabbf69c127423b5f0a6b59740603b4",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [RustString[]];
 					const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -2409,6 +2434,7 @@ function executor(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: join(doubled(4), doubled(7), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 							return Future.Future.poll(value, deref(right), at);
@@ -2421,7 +2447,7 @@ function executor(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::futures::join<testground::futures::doubled::{{closure}}, testground::futures::doubled::{{closure}}>::{{closure}}",
-							identity: "9ebbc5b67dfd535cabf1fcae07cd95a5",
+							identity: "d089cfa7c5270e5f303c6f607153eef3",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -2437,6 +2463,7 @@ function executor(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>;
 					let live7 = true;
 					{
@@ -2461,7 +2488,7 @@ function executor(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::futures::join<testground::futures::executor::{{closure}}, testground::futures::executor::{{closure}}>::{{closure}}",
-									identity: "40a1c6b96295c675026c46c4360423e8",
+									identity: "acec4fb7d02190263bed8ab4e758d15d",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -2494,6 +2521,7 @@ function executor(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>[] = Vec.made([held5, s9] satisfies Dyn<{
 						"poll"(value: unknown, right: Context): Poll<[number, number]>;
 					} & {
@@ -2502,6 +2530,7 @@ function executor(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>[], {
 						size: 16,
 						align: 8,
@@ -2514,7 +2543,7 @@ function executor(): undefined {
 						copy: false,
 						freeze: true,
 						name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = (i32, i32)>>>",
-						identity: "f7fbbf9f1d7b24bc84246239bbce5e41",
+						identity: "63a90e6ebc9af0416dfb8d79c166c31b",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let live8 = true;
@@ -2605,6 +2634,7 @@ function sharedFutures(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<unknown>> = {
 		data: Rc.new(later(1)),
 		layout: {
@@ -2613,7 +2643,7 @@ function sharedFutures(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::futures::Later",
-			identity: "a735baeb33f9a704287b7504b82d35be",
+			identity: "1e14c916e9c41a42adbe01839de1bd1f",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2632,6 +2662,7 @@ function sharedFutures(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<unknown>> = counted;
 			const other: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<number>;
@@ -2641,6 +2672,7 @@ function sharedFutures(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -2668,6 +2700,7 @@ function sharedFutures(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}, Weak<unknown>> = {
 										data: weakConcrete,
 										layout: {
@@ -2676,7 +2709,7 @@ function sharedFutures(): undefined {
 											copy: false,
 											freeze: true,
 											name: "testground::futures::Later",
-											identity: "a735baeb33f9a704287b7504b82d35be",
+											identity: "1e14c916e9c41a42adbe01839de1bd1f",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -2695,6 +2728,7 @@ function sharedFutures(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}, Rc<unknown>>> | undefined;
 											{
 												let unwound = false;
@@ -2708,6 +2742,7 @@ function sharedFutures(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Rc<unknown>> = other;
 													const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data));
 													const fat3: Dyn<{
@@ -2718,6 +2753,7 @@ function sharedFutures(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Weak<unknown>> = weak;
 													const t: Option<Dyn<{
 														"poll"(value: unknown, right: Context): Poll<number>;
@@ -2727,6 +2763,7 @@ function sharedFutures(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Rc<unknown>>> = Option.map(Weak.upgrade(fat3.data), (data) => {
 														return {
 															data,
@@ -2788,6 +2825,7 @@ function sharedFutures(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}, Rc<RefCell<unknown>>> = {
 												data: Rc.new(RefCell.new(later(0))),
 												layout: {
@@ -2796,7 +2834,7 @@ function sharedFutures(): undefined {
 													copy: false,
 													freeze: true,
 													name: "testground::futures::Later",
-													identity: "a735baeb33f9a704287b7504b82d35be",
+													identity: "1e14c916e9c41a42adbe01839de1bd1f",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -2817,6 +2855,7 @@ function sharedFutures(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, BorrowRefMut<unknown>> | undefined;
 													{
 														let unwound2 = false;
@@ -2829,6 +2868,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, Rc<RefCell<unknown>>> = cell2;
 															const fat5: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<number>;
@@ -2838,6 +2878,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, RefCell<unknown>> = {
 																data: fat4.data.value,
 																layout: fat4.layout,
@@ -2851,6 +2892,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = {
 																data: RefCell.borrowMut(fat5.data, panicSite22),
 																layout: fat5.layout,
@@ -2865,6 +2907,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = deref(t2);
 															const dyn: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<number>;
@@ -2874,6 +2917,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}> = {
 																data: fat6.data.v,
 																layout: fat6.layout,
@@ -2908,6 +2952,7 @@ function sharedFutures(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Rc<RefCell<unknown>>> = {
 														data: Rc.new(RefCell.new(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 															return 4;
@@ -2918,7 +2963,7 @@ function sharedFutures(): undefined {
 															copy: false,
 															freeze: true,
 															name: "testground::futures::shared_futures::{{closure}}",
-															identity: "094c3168489a9337678482ba18430602",
+															identity: "ecd5197de47ad09b52efb483f321b48d",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 														},
 														vtable: {
@@ -2938,6 +2983,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, Rc<RefCell<unknown>>> = block;
 															const args3: [number | bigint, Poll<number>] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat7.data)), polled] satisfies [number | bigint, Poll<number>];
 															const args4: Argument[] = [Fmt.arg(args3[1], Poll.Debug(U8.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
@@ -2986,6 +3032,7 @@ function sharedFutures(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: never): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, Rc<unknown>> = {
 																		data: Rc.new(Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, string, Context> {
 																			{
@@ -3036,7 +3083,7 @@ function sharedFutures(): undefined {
 																			copy: false,
 																			freeze: true,
 																			name: "testground::futures::shared_futures::{{closure}}",
-																			identity: "1541ae13b37fe1c9e3b573c0779e3ba7",
+																			identity: "f8b5533af79a91ab00bd33692c1606e4",
 																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																		},
 																		vtable: {
@@ -3059,6 +3106,7 @@ function sharedFutures(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
+																				readonly [Dyn.COPY_KEY]?: string;
 																			}, Rc<unknown>> = block2;
 																			const shared: Dyn<{
 																				"poll"(value: unknown, right: Context): Poll<string>;
@@ -3068,6 +3116,7 @@ function sharedFutures(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
+																				readonly [Dyn.COPY_KEY]?: string;
 																			}, Rc<unknown>> = {
 																				data: Rc.Clone<unknown>().clone(fat8.data),
 																				layout: fat8.layout,
@@ -4084,7 +4133,7 @@ export function panicCaseAsyncAssertion(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::futures::countdown::{{closure}}",
-			identity: "aba160d6bd0f31e65ad949bfa7294e86",
+			identity: "75ef823e3e9b8a48198914d782f20a67",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -4099,6 +4148,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -4111,7 +4161,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
-		identity: "5a308417c34f76287b584a59a3e4a69c",
+		identity: "70f42355849b397f7f3f3087a91fd43a",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), {
 		size: 24,
@@ -4125,7 +4175,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let patternValue: [RustString[], string[]] = [results, ["wrong=1"] satisfies string[]] satisfies [RustString[], string[]];

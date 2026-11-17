@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, U64, Usize, Bool, Char, Str, Fmt, Formatter, print, Cmp, err, panicLiteral, Option, Result, ref, FmtError, Location } from "@rydshift/mirror";
+import { I64, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Cmp, err, panicLiteral, Option, Result, ref, FmtError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Alignment } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_formatters.rs", 60, 33);
 const panicSite1 = Location.at("fixtures/src/std_formatters.rs", 61, 25);
@@ -35,16 +35,20 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 	if (!matched) {
 		v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const args: [string, string, Option<number>, Option<number>, boolean, boolean, boolean, boolean] = [
+	const args: [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean] = [
 		s,
 		v2,
-		Formatter.width(formatter),
-		Formatter.precision(formatter),
+		Option.map(Formatter.width(formatter), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}),
+		Option.map(Formatter.precision(formatter), (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}),
 		Formatter.signPlus(formatter),
 		Formatter.signMinus(formatter),
 		Formatter.signAwareZeroPad(formatter),
 		Formatter.alternate(formatter)
-	] satisfies [string, string, Option<number>, Option<number>, boolean, boolean, boolean, boolean];
+	] satisfies [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Char.Debug.fmt),
 		Fmt.arg(args[1], Str.Display.fmt),
@@ -157,9 +161,6 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 	]);
 	return Formatter.writeFmt(s2, v);
 }
-export const impl0 = { fmt: (arg0: Flags, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type Letters = {};
 export function fmt2(self: Letters, formatter: Formatter): Result<undefined, FmtError> {
 	const try_: Result<undefined, FmtError> = Formatter.writeChar(formatter, "a");
@@ -174,19 +175,13 @@ export function fmt2(self: Letters, formatter: Formatter): Result<undefined, Fmt
 	try_2.value;
 	return Formatter.writeChar(formatter, "d");
 }
-export const impl1 = { fmt: (arg0: Letters, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 type Number_ = {
 	0: bigint;
 };
 export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
-	const digits: string = Fmt.display(I64.unsignedAbs(self[0]), U64.Display.fmt);
-	return Formatter.padIntegral(formatter, Cmp.ge(I64.PartialOrd, self[0], 0n), "0x", digits);
+	const digits: RustString = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
+	return Formatter.padIntegral(formatter, Cmp.ge(I64.PartialOrd, self[0], 0n), "0x", digits.text);
 }
-export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [Flags] = [{} satisfies Flags] satisfies [Flags];
@@ -342,34 +337,34 @@ export function main(): undefined {
 		}
 	]);
 	print(v5);
-	let text: string = "";
-	Result.unwrap(Fmt.writeString(ref(() => {
+	let text: RustString = RustString.new();
+	Result.unwrap(RustString.writeString(ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
 	}), Fmt.compose(["1-2"], [], [])), FmtError.Debug, panicSite0);
-	const stringWriter: Ref<string> = ref(() => {
+	const stringWriter: Ref<RustString> = ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
 	});
-	stringWriter.v = stringWriter.v + "!";
+	stringWriter.v = RustString.pushStr(stringWriter.v, "!");
 	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug, panicSite1);
-	const stringWriter2: Ref<string> = ref(() => {
+	const stringWriter2: Ref<RustString> = ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
 	});
-	stringWriter2.v = stringWriter2.v + "?";
+	stringWriter2.v = RustString.push(stringWriter2.v, "?");
 	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug, panicSite2);
-	Result.unwrap(Fmt.writeString(ref(() => {
+	Result.unwrap(RustString.writeString(ref(() => {
 		return text;
-	}, (value4: string) => {
+	}, (value4: RustString) => {
 		text = value4;
 	}), Fmt.compose([" done\n"], [], [])), FmtError.Debug, panicSite3);
 	let v6!: Arguments;
-	const args11: [string] = [text] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [text] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", ""], args12, [{
 		arg: 0,
 		fill: " ",
@@ -413,3 +408,12 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
+export const impl0 = { fmt: (arg0: Flags, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Letters, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };

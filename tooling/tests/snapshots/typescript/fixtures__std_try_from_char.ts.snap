@@ -1,0 +1,84 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U16, Usize, Char, Fmt, print, Result, TryFromCharError } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U8.tryCast("A", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U8.tryCast("€", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U8.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U16.tryCast("⚧", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U16.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U16.tryCast("🥷", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U16.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Result<number | bigint, TryFromCharError>] = [Char.tryIntoInteger(Usize.tryCast("􏿿", "char"))] satisfies [Result<number | bigint, TryFromCharError>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Usize.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}

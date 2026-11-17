@@ -1,0 +1,63 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Fmt, print, Io, Vec, Result, Discriminant, VecDeque, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, IoWriteRecord } from "@rydshift/mirror";
+function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
+	return Result.unwrapOr(dictionary1.write(out, [
+		97,
+		98,
+		99
+	]), 0);
+}
+export function main(): undefined {
+	let deque: VecDeque<number> = VecDeque.from([120].slice(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number | bigint] = [fill<VecDeque<number>>(deque, Io.VecDequeWrite)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [Iter.collectVec(VecDeque.intoIter(deque), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

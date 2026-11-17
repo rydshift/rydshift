@@ -2,14 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, U16, U32, U64, Fmt, print, Island, Vec, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { U8, U16, U32, U64, IntegerCrossing, Fmt, print, Island, Vec, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 type Bytes = {
 	0: number[];
 };
 const Bytes = { len: function(self: Bytes): number {
-	return U32.cast(Vec.len(self[0]), "usize");
+	return U32.cast(IntegerCrossing.wideHybrid(Vec.len(self[0])), "usize");
 } };
 function sum(bytes: Bytes): number {
 	const call = Island.begin();
@@ -21,29 +21,29 @@ function sum(bytes: Bytes): number {
 			return { 0: Island.ownedVec(Island.u8).decode(reader) };
 		}
 	}).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:140", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:143", call);
 	const value2 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function firstWord(bytes: number[]): bigint {
+function firstWord(bytes: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:141", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:144", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function firstHalf(bytes: number[]): number {
+function firstHalf(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:142", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:145", call);
 	const value = Island.u16.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function tableSum(scale: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:143", Island.u32.lower(scale)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:146", Island.u32.lower(scale)));
 }
 export function main(): undefined {
 	const bytes: Bytes = { 0: Vec.made([

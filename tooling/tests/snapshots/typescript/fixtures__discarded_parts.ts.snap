@@ -2,27 +2,57 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, Str, Fmt, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, unwinding, continued, continueUnwinding, Option, Result, RefRecord, Location } from "@rydshift/mirror";
+import { Bool, Str, Fmt, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/discarded_parts.rs", 31, 35);
-const panicSite1 = Location.at("fixtures/src/discarded_parts.rs", 32, 40);
-const panicSite2 = Location.at("fixtures/src/discarded_parts.rs", 33, 35);
-function dropGlue0(value: Noisy): void {
+const panicSite0 = Location.at("fixtures/src/discarded_parts.rs", 32, 13);
+const panicSite1 = Location.at("fixtures/src/discarded_parts.rs", 74, 35);
+const panicSite2 = Location.at("fixtures/src/discarded_parts.rs", 75, 40);
+const panicSite3 = Location.at("fixtures/src/discarded_parts.rs", 76, 35);
+function dropGlue0(value: MaybePanics): void {
+	drop_2(value);
+}
+function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue2(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue3(value: Result<Noisy, Noisy>): void {
+	if (value.ok) {
+		dropGlue1(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue5(value: [Noisy, Noisy]): void {
+	let failure!: unknown;
+	try {
+		dropGlue1(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4(value: Option<[Noisy, Noisy]>): void {
+	if (value !== null) {
+		dropGlue5(value);
+	}
+}
+function dropGlue6(value: Option<MaybePanics>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue2(value: Result<Noisy, Noisy>): void {
-	if (value.ok) {
-		dropGlue0(value.value);
-	} else {
-		dropGlue0(value.error);
-	}
-}
-function dropGlue4(value: [Noisy, Noisy]): void {
+function dropGlue8(value: [MaybePanics, MaybePanics]): void {
 	let failure!: unknown;
 	try {
 		dropGlue0(value[0]);
@@ -38,9 +68,16 @@ function dropGlue4(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: Option<[Noisy, Noisy]>): void {
+function dropGlue7(value: Option<[MaybePanics, MaybePanics]>): void {
 	if (value !== null) {
-		dropGlue4(value);
+		dropGlue8(value);
+	}
+}
+function dropGlue9(value: Result<MaybePanics, MaybePanics>): void {
+	if (value.ok) {
+		dropGlue0(value.value);
+	} else {
+		dropGlue0(value.error);
 	}
 }
 type Noisy = {
@@ -49,9 +86,6 @@ type Noisy = {
 export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [Str.Debug]);
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -69,6 +103,133 @@ export function drop(self: Noisy): undefined {
 	}]);
 	print(v);
 	return;
+}
+type MaybePanics = {
+	name: string;
+	panics: boolean;
+};
+const MaybePanics = {
+	quiet: function(name: string): MaybePanics {
+		return {
+			name,
+			panics: false
+		} satisfies MaybePanics;
+	},
+	panicking: function(name: string): MaybePanics {
+		return {
+			name,
+			panics: true
+		} satisfies MaybePanics;
+	}
+};
+export function drop_2(self: MaybePanics): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panics) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+function held(value: MaybePanics): Option<MaybePanics> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return mirrorSome(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+function empty(): Option<MaybePanics> {
+	return null;
+}
+function failed(error: MaybePanics): Result<MaybePanics, MaybePanics> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return mirrorErr(error);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(error);
+				}
+			}
+		}
+	}
+}
+function succeeded(value: MaybePanics): Result<MaybePanics, MaybePanics> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return mirrorOk(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
 }
 function ok(label: string): Result<Noisy, Noisy> {
 	return mirrorOk({ 0: label } satisfies Noisy);
@@ -98,14 +259,14 @@ export function main(): undefined {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (!operand.ok) {
-							dropGlue0(operand.error);
+							dropGlue1(operand.error);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (!operand.ok) {
-							dropGlue0(operand.error);
+							dropGlue1(operand.error);
 						}
 					}
 				}
@@ -130,14 +291,14 @@ export function main(): undefined {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (tmp !== void 0) {
-					dropGlue1(tmp);
+					dropGlue2(tmp);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (tmp !== void 0) {
-					dropGlue1(tmp);
+					dropGlue2(tmp);
 				}
 			}
 		}
@@ -157,14 +318,14 @@ export function main(): undefined {
 					unwound3 = true;
 					unwinding(thrown3, () => {
 						if (!operand2.ok) {
-							dropGlue0(operand2.error);
+							dropGlue1(operand2.error);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
 						if (!operand2.ok) {
-							dropGlue0(operand2.error);
+							dropGlue1(operand2.error);
 						}
 					}
 				}
@@ -189,14 +350,14 @@ export function main(): undefined {
 			unwound4 = true;
 			unwinding(thrown4, () => {
 				if (tmp2 !== void 0) {
-					dropGlue1(tmp2);
+					dropGlue2(tmp2);
 				}
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
 				if (tmp2 !== void 0) {
-					dropGlue1(tmp2);
+					dropGlue2(tmp2);
 				}
 			}
 		}
@@ -216,14 +377,14 @@ export function main(): undefined {
 					unwound5 = true;
 					unwinding(thrown5, () => {
 						if (operand3.ok) {
-							dropGlue0(operand3.value);
+							dropGlue1(operand3.value);
 						}
 					});
 					throw thrown5;
 				} finally {
 					if (!unwound5) {
 						if (operand3.ok) {
-							dropGlue0(operand3.value);
+							dropGlue1(operand3.value);
 						}
 					}
 				}
@@ -248,14 +409,14 @@ export function main(): undefined {
 			unwound6 = true;
 			unwinding(thrown6, () => {
 				if (tmp3 !== void 0) {
-					dropGlue1(tmp3);
+					dropGlue2(tmp3);
 				}
 			});
 			throw thrown6;
 		} finally {
 			if (!unwound6) {
 				if (tmp3 !== void 0) {
-					dropGlue1(tmp3);
+					dropGlue2(tmp3);
 				}
 			}
 		}
@@ -275,14 +436,14 @@ export function main(): undefined {
 					unwound7 = true;
 					unwinding(thrown7, () => {
 						if (operand4.ok) {
-							dropGlue0(operand4.value);
+							dropGlue1(operand4.value);
 						}
 					});
 					throw thrown7;
 				} finally {
 					if (!unwound7) {
 						if (operand4.ok) {
-							dropGlue0(operand4.value);
+							dropGlue1(operand4.value);
 						}
 					}
 				}
@@ -307,14 +468,14 @@ export function main(): undefined {
 			unwound8 = true;
 			unwinding(thrown8, () => {
 				if (tmp4 !== void 0) {
-					dropGlue1(tmp4);
+					dropGlue2(tmp4);
 				}
 			});
 			throw thrown8;
 		} finally {
 			if (!unwound8) {
 				if (tmp4 !== void 0) {
-					dropGlue1(tmp4);
+					dropGlue2(tmp4);
 				}
 			}
 		}
@@ -329,19 +490,19 @@ export function main(): undefined {
 			{
 				let unwound9 = false;
 				try {
-					v10 = Result.unwrap(operand5, impl0, panicSite0);
+					v10 = Result.unwrap(operand5, impl0, panicSite1);
 				} catch (thrown9) {
 					unwound9 = true;
 					unwinding(thrown9, () => {
 						if (!operand5.ok) {
-							dropGlue0(operand5.error);
+							dropGlue1(operand5.error);
 						}
 					});
 					throw thrown9;
 				} finally {
 					if (!unwound9) {
 						if (!operand5.ok) {
-							dropGlue0(operand5.error);
+							dropGlue1(operand5.error);
 						}
 					}
 				}
@@ -366,14 +527,14 @@ export function main(): undefined {
 			unwound10 = true;
 			unwinding(thrown10, () => {
 				if (tmp5 !== void 0) {
-					dropGlue0(tmp5);
+					dropGlue1(tmp5);
 				}
 			});
 			throw thrown10;
 		} finally {
 			if (!unwound10) {
 				if (tmp5 !== void 0) {
-					dropGlue0(tmp5);
+					dropGlue1(tmp5);
 				}
 			}
 		}
@@ -388,19 +549,19 @@ export function main(): undefined {
 			{
 				let unwound11 = false;
 				try {
-					v12 = Result.unwrapErr(operand6, impl0, panicSite1);
+					v12 = Result.unwrapErr(operand6, impl0, panicSite2);
 				} catch (thrown11) {
 					unwound11 = true;
 					unwinding(thrown11, () => {
 						if (operand6.ok) {
-							dropGlue0(operand6.value);
+							dropGlue1(operand6.value);
 						}
 					});
 					throw thrown11;
 				} finally {
 					if (!unwound11) {
 						if (operand6.ok) {
-							dropGlue0(operand6.value);
+							dropGlue1(operand6.value);
 						}
 					}
 				}
@@ -425,14 +586,14 @@ export function main(): undefined {
 			unwound12 = true;
 			unwinding(thrown12, () => {
 				if (tmp6 !== void 0) {
-					dropGlue0(tmp6);
+					dropGlue1(tmp6);
 				}
 			});
 			throw thrown12;
 		} finally {
 			if (!unwound12) {
 				if (tmp6 !== void 0) {
-					dropGlue0(tmp6);
+					dropGlue1(tmp6);
 				}
 			}
 		}
@@ -448,19 +609,19 @@ export function main(): undefined {
 			{
 				let unwound13 = false;
 				try {
-					v14 = Result.expect(operand7, operand8, impl0, panicSite2);
+					v14 = Result.expect(operand7, operand8, impl0, panicSite3);
 				} catch (thrown13) {
 					unwound13 = true;
 					unwinding(thrown13, () => {
 						if (!operand7.ok) {
-							dropGlue0(operand7.error);
+							dropGlue1(operand7.error);
 						}
 					});
 					throw thrown13;
 				} finally {
 					if (!unwound13) {
 						if (!operand7.ok) {
-							dropGlue0(operand7.error);
+							dropGlue1(operand7.error);
 						}
 					}
 				}
@@ -485,14 +646,14 @@ export function main(): undefined {
 			unwound14 = true;
 			unwinding(thrown14, () => {
 				if (tmp7 !== void 0) {
-					dropGlue0(tmp7);
+					dropGlue1(tmp7);
 				}
 			});
 			throw thrown14;
 		} finally {
 			if (!unwound14) {
 				if (tmp7 !== void 0) {
-					dropGlue0(tmp7);
+					dropGlue1(tmp7);
 				}
 			}
 		}
@@ -502,7 +663,7 @@ export function main(): undefined {
 		let unwound17 = false;
 		try {
 			let v15!: Arguments;
-			const held: Result<Noisy, Noisy> = ok("h");
+			const held2: Result<Noisy, Noisy> = ok("h");
 			let s!: Noisy;
 			let live = true;
 			{
@@ -514,19 +675,19 @@ export function main(): undefined {
 					unwound15 = true;
 					unwinding(thrown15, () => {
 						if (live) {
-							dropGlue2(held);
+							dropGlue3(held2);
 						}
 					});
 					throw thrown15;
 				} finally {
 					if (!unwound15) {
 						if (live) {
-							dropGlue2(held);
+							dropGlue3(held2);
 						}
 					}
 				}
 			}
-			const operand9: Result<Noisy, Noisy> = held;
+			const operand9: Result<Noisy, Noisy> = held2;
 			const operand10: Noisy = s;
 			let v16!: Noisy;
 			{
@@ -537,18 +698,18 @@ export function main(): undefined {
 					unwound16 = true;
 					unwinding(thrown16, () => {
 						if (operand9.ok) {
-							dropGlue0(operand10);
+							dropGlue1(operand10);
 						} else {
-							dropGlue0(operand9.error);
+							dropGlue1(operand9.error);
 						}
 					});
 					throw thrown16;
 				} finally {
 					if (!unwound16) {
 						if (operand9.ok) {
-							dropGlue0(operand10);
+							dropGlue1(operand10);
 						} else {
-							dropGlue0(operand9.error);
+							dropGlue1(operand9.error);
 						}
 					}
 				}
@@ -573,14 +734,14 @@ export function main(): undefined {
 			unwound17 = true;
 			unwinding(thrown17, () => {
 				if (tmp8 !== void 0) {
-					dropGlue0(tmp8);
+					dropGlue1(tmp8);
 				}
 			});
 			throw thrown17;
 		} finally {
 			if (!unwound17) {
 				if (tmp8 !== void 0) {
-					dropGlue0(tmp8);
+					dropGlue1(tmp8);
 				}
 			}
 		}
@@ -590,7 +751,7 @@ export function main(): undefined {
 		let unwound20 = false;
 		try {
 			let v17!: Arguments;
-			const held2: Result<Noisy, Noisy> = err("i");
+			const held3: Result<Noisy, Noisy> = err("i");
 			let s2!: Noisy;
 			let live2 = true;
 			{
@@ -602,19 +763,19 @@ export function main(): undefined {
 					unwound18 = true;
 					unwinding(thrown18, () => {
 						if (live2) {
-							dropGlue2(held2);
+							dropGlue3(held3);
 						}
 					});
 					throw thrown18;
 				} finally {
 					if (!unwound18) {
 						if (live2) {
-							dropGlue2(held2);
+							dropGlue3(held3);
 						}
 					}
 				}
 			}
-			const operand11: Result<Noisy, Noisy> = held2;
+			const operand11: Result<Noisy, Noisy> = held3;
 			const operand12: Noisy = s2;
 			let v18!: Noisy;
 			{
@@ -625,18 +786,18 @@ export function main(): undefined {
 					unwound19 = true;
 					unwinding(thrown19, () => {
 						if (operand11.ok) {
-							dropGlue0(operand12);
+							dropGlue1(operand12);
 						} else {
-							dropGlue0(operand11.error);
+							dropGlue1(operand11.error);
 						}
 					});
 					throw thrown19;
 				} finally {
 					if (!unwound19) {
 						if (operand11.ok) {
-							dropGlue0(operand12);
+							dropGlue1(operand12);
 						} else {
-							dropGlue0(operand11.error);
+							dropGlue1(operand11.error);
 						}
 					}
 				}
@@ -661,20 +822,20 @@ export function main(): undefined {
 			unwound20 = true;
 			unwinding(thrown20, () => {
 				if (tmp9 !== void 0) {
-					dropGlue0(tmp9);
+					dropGlue1(tmp9);
 				}
 			});
 			throw thrown20;
 		} finally {
 			if (!unwound20) {
 				if (tmp9 !== void 0) {
-					dropGlue0(tmp9);
+					dropGlue1(tmp9);
 				}
 			}
 		}
 	}
 	let v19!: Arguments;
-	const held3: Option<Noisy> = some("j");
+	const held4: Option<Noisy> = some("j");
 	let s3!: Option<Noisy>;
 	let live3 = true;
 	{
@@ -686,19 +847,19 @@ export function main(): undefined {
 			unwound21 = true;
 			unwinding(thrown21, () => {
 				if (live3) {
-					dropGlue1(held3);
+					dropGlue2(held4);
 				}
 			});
 			throw thrown21;
 		} finally {
 			if (!unwound21) {
 				if (live3) {
-					dropGlue1(held3);
+					dropGlue2(held4);
 				}
 			}
 		}
 	}
-	const operand13: Option<Noisy> = held3;
+	const operand13: Option<Noisy> = held4;
 	const operand14: Option<Noisy> = s3;
 	const unused: boolean = operand13 !== null;
 	let v20!: Option<Noisy>;
@@ -710,20 +871,22 @@ export function main(): undefined {
 			unwound22 = true;
 			unwinding(thrown22, () => {
 				if (unused) {
-					dropGlue1(operand14);
+					dropGlue2(operand14);
 				}
 			});
 			throw thrown22;
 		} finally {
 			if (!unwound22) {
 				if (unused) {
-					dropGlue1(operand14);
+					dropGlue2(operand14);
 				}
 			}
 		}
 	}
-	const held4: Option<Noisy> = v20;
-	let s4!: (arg0: Noisy) => string;
+	const held5: Option<Noisy> = v20;
+	let s4!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): string;
+	}["call"];
 	let live4 = true;
 	{
 		let unwound24 = false;
@@ -736,12 +899,12 @@ export function main(): undefined {
 					} catch (thrown23) {
 						unwound23 = true;
 						unwinding(thrown23, () => {
-							dropGlue0(kept);
+							dropGlue1(kept);
 						});
 						throw thrown23;
 					} finally {
 						if (!unwound23) {
-							dropGlue0(kept);
+							dropGlue1(kept);
 						}
 					}
 				}
@@ -751,19 +914,19 @@ export function main(): undefined {
 			unwound24 = true;
 			unwinding(thrown24, () => {
 				if (live4) {
-					dropGlue1(held4);
+					dropGlue2(held5);
 				}
 			});
 			throw thrown24;
 		} finally {
 			if (!unwound24) {
 				if (live4) {
-					dropGlue1(held4);
+					dropGlue2(held5);
 				}
 			}
 		}
 	}
-	const args19: [Option<string>] = [Option.map(held4, s4)] satisfies [Option<string>];
+	const args19: [Option<string>] = [Option.map(held5, s4)] satisfies [Option<string>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["or some ", "\n"], args20, [{
 		arg: 0,
@@ -778,7 +941,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v21!: Arguments;
-	const held5: Option<Noisy> = none();
+	const held6: Option<Noisy> = none();
 	let s5!: Option<Noisy>;
 	let live5 = true;
 	{
@@ -790,19 +953,19 @@ export function main(): undefined {
 			unwound25 = true;
 			unwinding(thrown25, () => {
 				if (live5) {
-					dropGlue1(held5);
+					dropGlue2(held6);
 				}
 			});
 			throw thrown25;
 		} finally {
 			if (!unwound25) {
 				if (live5) {
-					dropGlue1(held5);
+					dropGlue2(held6);
 				}
 			}
 		}
 	}
-	const operand15: Option<Noisy> = held5;
+	const operand15: Option<Noisy> = held6;
 	const operand16: Option<Noisy> = s5;
 	const unused2: boolean = operand15 !== null;
 	let v22!: Option<Noisy>;
@@ -814,20 +977,22 @@ export function main(): undefined {
 			unwound26 = true;
 			unwinding(thrown26, () => {
 				if (unused2) {
-					dropGlue1(operand16);
+					dropGlue2(operand16);
 				}
 			});
 			throw thrown26;
 		} finally {
 			if (!unwound26) {
 				if (unused2) {
-					dropGlue1(operand16);
+					dropGlue2(operand16);
 				}
 			}
 		}
 	}
-	const held6: Option<Noisy> = v22;
-	let s6!: (arg0: Noisy) => string;
+	const held7: Option<Noisy> = v22;
+	let s6!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): string;
+	}["call"];
 	let live6 = true;
 	{
 		let unwound28 = false;
@@ -840,12 +1005,12 @@ export function main(): undefined {
 					} catch (thrown27) {
 						unwound27 = true;
 						unwinding(thrown27, () => {
-							dropGlue0(kept2);
+							dropGlue1(kept2);
 						});
 						throw thrown27;
 					} finally {
 						if (!unwound27) {
-							dropGlue0(kept2);
+							dropGlue1(kept2);
 						}
 					}
 				}
@@ -855,19 +1020,19 @@ export function main(): undefined {
 			unwound28 = true;
 			unwinding(thrown28, () => {
 				if (live6) {
-					dropGlue1(held6);
+					dropGlue2(held7);
 				}
 			});
 			throw thrown28;
 		} finally {
 			if (!unwound28) {
 				if (live6) {
-					dropGlue1(held6);
+					dropGlue2(held7);
 				}
 			}
 		}
 	}
-	const args21: [Option<string>] = [Option.map(held6, s6)] satisfies [Option<string>];
+	const args21: [Option<string>] = [Option.map(held7, s6)] satisfies [Option<string>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["or none ", "\n"], args22, [{
 		arg: 0,
@@ -886,7 +1051,7 @@ export function main(): undefined {
 		let unwound31 = false;
 		try {
 			let v23!: Arguments;
-			const held7: Option<Noisy> = some("l");
+			const held8: Option<Noisy> = some("l");
 			let s7!: Noisy;
 			let live7 = true;
 			{
@@ -898,19 +1063,19 @@ export function main(): undefined {
 					unwound29 = true;
 					unwinding(thrown29, () => {
 						if (live7) {
-							dropGlue1(held7);
+							dropGlue2(held8);
 						}
 					});
 					throw thrown29;
 				} finally {
 					if (!unwound29) {
 						if (live7) {
-							dropGlue1(held7);
+							dropGlue2(held8);
 						}
 					}
 				}
 			}
-			const operand17: Option<Noisy> = held7;
+			const operand17: Option<Noisy> = held8;
 			const operand18: Noisy = s7;
 			const unused3: boolean = operand17 !== null;
 			let v24!: Noisy;
@@ -922,14 +1087,14 @@ export function main(): undefined {
 					unwound30 = true;
 					unwinding(thrown30, () => {
 						if (unused3) {
-							dropGlue0(operand18);
+							dropGlue1(operand18);
 						}
 					});
 					throw thrown30;
 				} finally {
 					if (!unwound30) {
 						if (unused3) {
-							dropGlue0(operand18);
+							dropGlue1(operand18);
 						}
 					}
 				}
@@ -954,14 +1119,14 @@ export function main(): undefined {
 			unwound31 = true;
 			unwinding(thrown31, () => {
 				if (tmp10 !== void 0) {
-					dropGlue0(tmp10);
+					dropGlue1(tmp10);
 				}
 			});
 			throw thrown31;
 		} finally {
 			if (!unwound31) {
 				if (tmp10 !== void 0) {
-					dropGlue0(tmp10);
+					dropGlue1(tmp10);
 				}
 			}
 		}
@@ -971,7 +1136,7 @@ export function main(): undefined {
 		let unwound34 = false;
 		try {
 			let v25!: Arguments;
-			const held8: Option<Noisy> = none();
+			const held9: Option<Noisy> = none();
 			let s8!: Noisy;
 			let live8 = true;
 			{
@@ -983,19 +1148,19 @@ export function main(): undefined {
 					unwound32 = true;
 					unwinding(thrown32, () => {
 						if (live8) {
-							dropGlue1(held8);
+							dropGlue2(held9);
 						}
 					});
 					throw thrown32;
 				} finally {
 					if (!unwound32) {
 						if (live8) {
-							dropGlue1(held8);
+							dropGlue2(held9);
 						}
 					}
 				}
 			}
-			const operand19: Option<Noisy> = held8;
+			const operand19: Option<Noisy> = held9;
 			const operand20: Noisy = s8;
 			const unused4: boolean = operand19 !== null;
 			let v26!: Noisy;
@@ -1007,14 +1172,14 @@ export function main(): undefined {
 					unwound33 = true;
 					unwinding(thrown33, () => {
 						if (unused4) {
-							dropGlue0(operand20);
+							dropGlue1(operand20);
 						}
 					});
 					throw thrown33;
 				} finally {
 					if (!unwound33) {
 						if (unused4) {
-							dropGlue0(operand20);
+							dropGlue1(operand20);
 						}
 					}
 				}
@@ -1039,14 +1204,14 @@ export function main(): undefined {
 			unwound34 = true;
 			unwinding(thrown34, () => {
 				if (tmp11 !== void 0) {
-					dropGlue0(tmp11);
+					dropGlue1(tmp11);
 				}
 			});
 			throw thrown34;
 		} finally {
 			if (!unwound34) {
 				if (tmp11 !== void 0) {
-					dropGlue0(tmp11);
+					dropGlue1(tmp11);
 				}
 			}
 		}
@@ -1056,7 +1221,7 @@ export function main(): undefined {
 		let unwound37 = false;
 		try {
 			let v27!: Arguments;
-			const held9: Option<Noisy> = some("n");
+			const held10: Option<Noisy> = some("n");
 			let s9!: Noisy;
 			let live9 = true;
 			{
@@ -1068,19 +1233,19 @@ export function main(): undefined {
 					unwound35 = true;
 					unwinding(thrown35, () => {
 						if (live9) {
-							dropGlue1(held9);
+							dropGlue2(held10);
 						}
 					});
 					throw thrown35;
 				} finally {
 					if (!unwound35) {
 						if (live9) {
-							dropGlue1(held9);
+							dropGlue2(held10);
 						}
 					}
 				}
 			}
-			const operand21: Option<Noisy> = held9;
+			const operand21: Option<Noisy> = held10;
 			const operand22: Noisy = s9;
 			const unused5: boolean = operand21 !== null;
 			let v28!: Result<Noisy, Noisy>;
@@ -1092,14 +1257,14 @@ export function main(): undefined {
 					unwound36 = true;
 					unwinding(thrown36, () => {
 						if (unused5) {
-							dropGlue0(operand22);
+							dropGlue1(operand22);
 						}
 					});
 					throw thrown36;
 				} finally {
 					if (!unwound36) {
 						if (unused5) {
-							dropGlue0(operand22);
+							dropGlue1(operand22);
 						}
 					}
 				}
@@ -1124,14 +1289,14 @@ export function main(): undefined {
 			unwound37 = true;
 			unwinding(thrown37, () => {
 				if (tmp12 !== void 0) {
-					dropGlue2(tmp12);
+					dropGlue3(tmp12);
 				}
 			});
 			throw thrown37;
 		} finally {
 			if (!unwound37) {
 				if (tmp12 !== void 0) {
-					dropGlue2(tmp12);
+					dropGlue3(tmp12);
 				}
 			}
 		}
@@ -1141,7 +1306,7 @@ export function main(): undefined {
 		let unwound40 = false;
 		try {
 			let v29!: Arguments;
-			const held10: Option<Noisy> = none();
+			const held11: Option<Noisy> = none();
 			let s10!: Noisy;
 			let live10 = true;
 			{
@@ -1153,19 +1318,19 @@ export function main(): undefined {
 					unwound38 = true;
 					unwinding(thrown38, () => {
 						if (live10) {
-							dropGlue1(held10);
+							dropGlue2(held11);
 						}
 					});
 					throw thrown38;
 				} finally {
 					if (!unwound38) {
 						if (live10) {
-							dropGlue1(held10);
+							dropGlue2(held11);
 						}
 					}
 				}
 			}
-			const operand23: Option<Noisy> = held10;
+			const operand23: Option<Noisy> = held11;
 			const operand24: Noisy = s10;
 			const unused6: boolean = operand23 !== null;
 			let v30!: Result<Noisy, Noisy>;
@@ -1177,14 +1342,14 @@ export function main(): undefined {
 					unwound39 = true;
 					unwinding(thrown39, () => {
 						if (unused6) {
-							dropGlue0(operand24);
+							dropGlue1(operand24);
 						}
 					});
 					throw thrown39;
 				} finally {
 					if (!unwound39) {
 						if (unused6) {
-							dropGlue0(operand24);
+							dropGlue1(operand24);
 						}
 					}
 				}
@@ -1209,27 +1374,31 @@ export function main(): undefined {
 			unwound40 = true;
 			unwinding(thrown40, () => {
 				if (tmp13 !== void 0) {
-					dropGlue2(tmp13);
+					dropGlue3(tmp13);
 				}
 			});
 			throw thrown40;
 		} finally {
 			if (!unwound40) {
 				if (tmp13 !== void 0) {
-					dropGlue2(tmp13);
+					dropGlue3(tmp13);
 				}
 			}
 		}
 	}
-	const held12: Option<Noisy> = some("p");
+	const held13: Option<Noisy> = some("p");
 	let s12!: Noisy;
-	let s13!: (arg0: Noisy) => Noisy;
+	let s13!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+	}["call"];
 	let live13 = true;
 	{
 		let unwound43 = false;
 		try {
-			const held11: Noisy = { 0: "p-fallback" } satisfies Noisy;
-			let s11!: (arg0: Noisy) => Noisy;
+			const held12: Noisy = { 0: "p-fallback" } satisfies Noisy;
+			let s11!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+			}["call"];
 			let live12 = true;
 			{
 				let unwound42 = false;
@@ -1260,14 +1429,14 @@ export function main(): undefined {
 								unwound41 = true;
 								unwinding(thrown41, () => {
 									if (live11) {
-										dropGlue0(inner);
+										dropGlue1(inner);
 									}
 								});
 								throw thrown41;
 							} finally {
 								if (!unwound41) {
 									if (live11) {
-										dropGlue0(inner);
+										dropGlue1(inner);
 									}
 								}
 							}
@@ -1278,40 +1447,42 @@ export function main(): undefined {
 					unwound42 = true;
 					unwinding(thrown42, () => {
 						if (live12) {
-							dropGlue0(held11);
+							dropGlue1(held12);
 						}
 					});
 					throw thrown42;
 				} finally {
 					if (!unwound42) {
 						if (live12) {
-							dropGlue0(held11);
+							dropGlue1(held12);
 						}
 					}
 				}
 			}
-			s12 = held11;
+			s12 = held12;
 			s13 = s11;
 			live13 = false;
 		} catch (thrown43) {
 			unwound43 = true;
 			unwinding(thrown43, () => {
 				if (live13) {
-					dropGlue1(held12);
+					dropGlue2(held13);
 				}
 			});
 			throw thrown43;
 		} finally {
 			if (!unwound43) {
 				if (live13) {
-					dropGlue1(held12);
+					dropGlue2(held13);
 				}
 			}
 		}
 	}
-	const operand25: Option<Noisy> = held12;
+	const operand25: Option<Noisy> = held13;
 	const operand26: Noisy = s12;
-	const operand27: (arg0: Noisy) => Noisy = s13;
+	const operand27: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+	}["call"] = s13;
 	const unused7: boolean = operand25 !== null;
 	let v32!: Noisy;
 	{
@@ -1322,14 +1493,14 @@ export function main(): undefined {
 			unwound44 = true;
 			unwinding(thrown44, () => {
 				if (unused7) {
-					dropGlue0(operand26);
+					dropGlue1(operand26);
 				}
 			});
 			throw thrown44;
 		} finally {
 			if (!unwound44) {
 				if (unused7) {
-					dropGlue0(operand26);
+					dropGlue1(operand26);
 				}
 			}
 		}
@@ -1337,7 +1508,7 @@ export function main(): undefined {
 	const mapped: Noisy = v32;
 	let live14 = true;
 	{
-		let unwound63 = false;
+		let unwound67 = false;
 		try {
 			let v33!: Arguments;
 			const args33: [string] = [mapped[0]] satisfies [string];
@@ -1355,40 +1526,50 @@ export function main(): undefined {
 			}]);
 			print(v33);
 			live14 = false;
-			dropGlue0(mapped);
+			dropGlue1(mapped);
 			let tmp14!: Option<Noisy> | undefined;
 			{
 				let unwound47 = false;
 				try {
 					let v34!: Arguments;
-					const held13: Option<Noisy> = some("q");
-					let s14!: (arg0: Noisy) => boolean;
+					const held14: Option<Noisy> = some("q");
+					let s14!: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"];
 					let live15 = true;
 					{
 						let unwound45 = false;
 						try {
 							s14 = (inner2: Noisy): boolean => {
-								return RefRecord.sharedPartialEq(Str.PartialEq).eq(inner2[0], "q");
+								return {
+									...RefRecord.sharedPartialEq({
+										...Str.PartialEq,
+										isEq: true
+									}),
+									isEq: true
+								}.eq(inner2[0], "q");
 							};
 							live15 = false;
 						} catch (thrown45) {
 							unwound45 = true;
 							unwinding(thrown45, () => {
 								if (live15) {
-									dropGlue1(held13);
+									dropGlue2(held14);
 								}
 							});
 							throw thrown45;
 						} finally {
 							if (!unwound45) {
 								if (live15) {
-									dropGlue1(held13);
+									dropGlue2(held14);
 								}
 							}
 						}
 					}
-					const operand28: Option<Noisy> = held13;
-					const operand29: (arg0: Noisy) => boolean = s14;
+					const operand28: Option<Noisy> = held14;
+					const operand29: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = s14;
 					let v35!: Option<Noisy>;
 					let kept3 = false;
 					{
@@ -1400,14 +1581,14 @@ export function main(): undefined {
 							unwound46 = true;
 							unwinding(thrown46, () => {
 								if (!kept3 && operand28 !== null) {
-									dropGlue0(operand28);
+									dropGlue1(operand28);
 								}
 							});
 							throw thrown46;
 						} finally {
 							if (!unwound46) {
 								if (!kept3 && operand28 !== null) {
-									dropGlue0(operand28);
+									dropGlue1(operand28);
 								}
 							}
 						}
@@ -1432,14 +1613,14 @@ export function main(): undefined {
 					unwound47 = true;
 					unwinding(thrown47, () => {
 						if (tmp14 !== void 0) {
-							dropGlue1(tmp14);
+							dropGlue2(tmp14);
 						}
 					});
 					throw thrown47;
 				} finally {
 					if (!unwound47) {
 						if (tmp14 !== void 0) {
-							dropGlue1(tmp14);
+							dropGlue2(tmp14);
 						}
 					}
 				}
@@ -1449,34 +1630,44 @@ export function main(): undefined {
 				let unwound50 = false;
 				try {
 					let v36!: Arguments;
-					const held14: Option<Noisy> = some("r");
-					let s15!: (arg0: Noisy) => boolean;
+					const held15: Option<Noisy> = some("r");
+					let s15!: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"];
 					let live16 = true;
 					{
 						let unwound48 = false;
 						try {
 							s15 = (inner3: Noisy): boolean => {
-								return RefRecord.sharedPartialEq(Str.PartialEq).eq(inner3[0], "x");
+								return {
+									...RefRecord.sharedPartialEq({
+										...Str.PartialEq,
+										isEq: true
+									}),
+									isEq: true
+								}.eq(inner3[0], "x");
 							};
 							live16 = false;
 						} catch (thrown48) {
 							unwound48 = true;
 							unwinding(thrown48, () => {
 								if (live16) {
-									dropGlue1(held14);
+									dropGlue2(held15);
 								}
 							});
 							throw thrown48;
 						} finally {
 							if (!unwound48) {
 								if (live16) {
-									dropGlue1(held14);
+									dropGlue2(held15);
 								}
 							}
 						}
 					}
-					const operand30: Option<Noisy> = held14;
-					const operand31: (arg0: Noisy) => boolean = s15;
+					const operand30: Option<Noisy> = held15;
+					const operand31: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = s15;
 					let v37!: Option<Noisy>;
 					let kept4 = false;
 					{
@@ -1488,14 +1679,14 @@ export function main(): undefined {
 							unwound49 = true;
 							unwinding(thrown49, () => {
 								if (!kept4 && operand30 !== null) {
-									dropGlue0(operand30);
+									dropGlue1(operand30);
 								}
 							});
 							throw thrown49;
 						} finally {
 							if (!unwound49) {
 								if (!kept4 && operand30 !== null) {
-									dropGlue0(operand30);
+									dropGlue1(operand30);
 								}
 							}
 						}
@@ -1520,24 +1711,24 @@ export function main(): undefined {
 					unwound50 = true;
 					unwinding(thrown50, () => {
 						if (tmp15 !== void 0) {
-							dropGlue1(tmp15);
+							dropGlue2(tmp15);
 						}
 					});
 					throw thrown50;
 				} finally {
 					if (!unwound50) {
 						if (tmp15 !== void 0) {
-							dropGlue1(tmp15);
+							dropGlue2(tmp15);
 						}
 					}
 				}
 			}
 			let tmp16!: Option<[Noisy, Noisy]> | undefined;
 			{
-				let unwound52 = false;
+				let unwound53 = false;
 				try {
 					let v38!: Arguments;
-					const held15: Option<Noisy> = some("s");
+					const held16: Option<Noisy> = some("s");
 					let s16!: Option<Noisy>;
 					let live17 = true;
 					{
@@ -1549,25 +1740,39 @@ export function main(): undefined {
 							unwound51 = true;
 							unwinding(thrown51, () => {
 								if (live17) {
-									dropGlue1(held15);
+									dropGlue2(held16);
 								}
 							});
 							throw thrown51;
 						} finally {
 							if (!unwound51) {
 								if (live17) {
-									dropGlue1(held15);
+									dropGlue2(held16);
 								}
 							}
 						}
 					}
-					const operand32: Option<Noisy> = held15;
+					const operand32: Option<Noisy> = held16;
 					const operand33: Option<Noisy> = s16;
 					let v39!: Option<[Noisy, Noisy]>;
 					v39 = Option.zip(operand32, operand33);
 					if (v39 === null) {
-						dropGlue1(operand32);
-						dropGlue1(operand33);
+						{
+							let unwound52 = false;
+							try {
+								dropGlue2(operand32);
+							} catch (thrown52) {
+								unwound52 = true;
+								unwinding(thrown52, () => {
+									dropGlue2(operand33);
+								});
+								throw thrown52;
+							} finally {
+								if (!unwound52) {
+									dropGlue2(operand33);
+								}
+							}
+						}
 					}
 					const t16: Option<[Noisy, Noisy]> = v39;
 					tmp16 = t16;
@@ -1585,58 +1790,72 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v38);
-				} catch (thrown52) {
-					unwound52 = true;
-					unwinding(thrown52, () => {
+				} catch (thrown53) {
+					unwound53 = true;
+					unwinding(thrown53, () => {
 						if (tmp16 !== void 0) {
-							dropGlue3(tmp16);
+							dropGlue4(tmp16);
 						}
 					});
-					throw thrown52;
+					throw thrown53;
 				} finally {
-					if (!unwound52) {
+					if (!unwound53) {
 						if (tmp16 !== void 0) {
-							dropGlue3(tmp16);
+							dropGlue4(tmp16);
 						}
 					}
 				}
 			}
 			let tmp17!: Option<[Noisy, Noisy]> | undefined;
 			{
-				let unwound54 = false;
+				let unwound56 = false;
 				try {
 					let v40!: Arguments;
-					const held16: Option<Noisy> = some("t");
+					const held17: Option<Noisy> = some("t");
 					let s17!: Option<Noisy>;
 					let live18 = true;
 					{
-						let unwound53 = false;
+						let unwound54 = false;
 						try {
 							s17 = none();
 							live18 = false;
-						} catch (thrown53) {
-							unwound53 = true;
-							unwinding(thrown53, () => {
+						} catch (thrown54) {
+							unwound54 = true;
+							unwinding(thrown54, () => {
 								if (live18) {
-									dropGlue1(held16);
+									dropGlue2(held17);
 								}
 							});
-							throw thrown53;
+							throw thrown54;
 						} finally {
-							if (!unwound53) {
+							if (!unwound54) {
 								if (live18) {
-									dropGlue1(held16);
+									dropGlue2(held17);
 								}
 							}
 						}
 					}
-					const operand34: Option<Noisy> = held16;
+					const operand34: Option<Noisy> = held17;
 					const operand35: Option<Noisy> = s17;
 					let v41!: Option<[Noisy, Noisy]>;
 					v41 = Option.zip(operand34, operand35);
 					if (v41 === null) {
-						dropGlue1(operand34);
-						dropGlue1(operand35);
+						{
+							let unwound55 = false;
+							try {
+								dropGlue2(operand34);
+							} catch (thrown55) {
+								unwound55 = true;
+								unwinding(thrown55, () => {
+									dropGlue2(operand35);
+								});
+								throw thrown55;
+							} finally {
+								if (!unwound55) {
+									dropGlue2(operand35);
+								}
+							}
+						}
 					}
 					const t17: Option<[Noisy, Noisy]> = v41;
 					tmp17 = t17;
@@ -1654,58 +1873,72 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v40);
-				} catch (thrown54) {
-					unwound54 = true;
-					unwinding(thrown54, () => {
+				} catch (thrown56) {
+					unwound56 = true;
+					unwinding(thrown56, () => {
 						if (tmp17 !== void 0) {
-							dropGlue3(tmp17);
+							dropGlue4(tmp17);
 						}
 					});
-					throw thrown54;
+					throw thrown56;
 				} finally {
-					if (!unwound54) {
+					if (!unwound56) {
 						if (tmp17 !== void 0) {
-							dropGlue3(tmp17);
+							dropGlue4(tmp17);
 						}
 					}
 				}
 			}
 			let tmp18!: Option<Noisy> | undefined;
 			{
-				let unwound56 = false;
+				let unwound59 = false;
 				try {
 					let v42!: Arguments;
-					const held17: Option<Noisy> = some("u");
+					const held18: Option<Noisy> = some("u");
 					let s18!: Option<Noisy>;
 					let live19 = true;
 					{
-						let unwound55 = false;
+						let unwound57 = false;
 						try {
 							s18 = some("u-other");
 							live19 = false;
-						} catch (thrown55) {
-							unwound55 = true;
-							unwinding(thrown55, () => {
+						} catch (thrown57) {
+							unwound57 = true;
+							unwinding(thrown57, () => {
 								if (live19) {
-									dropGlue1(held17);
+									dropGlue2(held18);
 								}
 							});
-							throw thrown55;
+							throw thrown57;
 						} finally {
-							if (!unwound55) {
+							if (!unwound57) {
 								if (live19) {
-									dropGlue1(held17);
+									dropGlue2(held18);
 								}
 							}
 						}
 					}
-					const operand36: Option<Noisy> = held17;
+					const operand36: Option<Noisy> = held18;
 					const operand37: Option<Noisy> = s18;
 					let v43!: Option<Noisy>;
 					v43 = Option.xor(operand36, operand37);
 					if (v43 === null) {
-						dropGlue1(operand36);
-						dropGlue1(operand37);
+						{
+							let unwound58 = false;
+							try {
+								dropGlue2(operand36);
+							} catch (thrown58) {
+								unwound58 = true;
+								unwinding(thrown58, () => {
+									dropGlue2(operand37);
+								});
+								throw thrown58;
+							} finally {
+								if (!unwound58) {
+									dropGlue2(operand37);
+								}
+							}
+						}
 					}
 					const t18: Option<Noisy> = v43;
 					tmp18 = t18;
@@ -1723,58 +1956,72 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v42);
-				} catch (thrown56) {
-					unwound56 = true;
-					unwinding(thrown56, () => {
+				} catch (thrown59) {
+					unwound59 = true;
+					unwinding(thrown59, () => {
 						if (tmp18 !== void 0) {
-							dropGlue1(tmp18);
+							dropGlue2(tmp18);
 						}
 					});
-					throw thrown56;
+					throw thrown59;
 				} finally {
-					if (!unwound56) {
+					if (!unwound59) {
 						if (tmp18 !== void 0) {
-							dropGlue1(tmp18);
+							dropGlue2(tmp18);
 						}
 					}
 				}
 			}
 			let tmp19!: Option<Noisy> | undefined;
 			{
-				let unwound58 = false;
+				let unwound62 = false;
 				try {
 					let v44!: Arguments;
-					const held18: Option<Noisy> = none();
+					const held19: Option<Noisy> = none();
 					let s19!: Option<Noisy>;
 					let live20 = true;
 					{
-						let unwound57 = false;
+						let unwound60 = false;
 						try {
 							s19 = some("v-other");
 							live20 = false;
-						} catch (thrown57) {
-							unwound57 = true;
-							unwinding(thrown57, () => {
+						} catch (thrown60) {
+							unwound60 = true;
+							unwinding(thrown60, () => {
 								if (live20) {
-									dropGlue1(held18);
+									dropGlue2(held19);
 								}
 							});
-							throw thrown57;
+							throw thrown60;
 						} finally {
-							if (!unwound57) {
+							if (!unwound60) {
 								if (live20) {
-									dropGlue1(held18);
+									dropGlue2(held19);
 								}
 							}
 						}
 					}
-					const operand38: Option<Noisy> = held18;
+					const operand38: Option<Noisy> = held19;
 					const operand39: Option<Noisy> = s19;
 					let v45!: Option<Noisy>;
 					v45 = Option.xor(operand38, operand39);
 					if (v45 === null) {
-						dropGlue1(operand38);
-						dropGlue1(operand39);
+						{
+							let unwound61 = false;
+							try {
+								dropGlue2(operand38);
+							} catch (thrown61) {
+								unwound61 = true;
+								unwinding(thrown61, () => {
+									dropGlue2(operand39);
+								});
+								throw thrown61;
+							} finally {
+								if (!unwound61) {
+									dropGlue2(operand39);
+								}
+							}
+						}
 					}
 					const t19: Option<Noisy> = v45;
 					tmp19 = t19;
@@ -1792,18 +2039,18 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v44);
-				} catch (thrown58) {
-					unwound58 = true;
-					unwinding(thrown58, () => {
+				} catch (thrown62) {
+					unwound62 = true;
+					unwinding(thrown62, () => {
 						if (tmp19 !== void 0) {
-							dropGlue1(tmp19);
+							dropGlue2(tmp19);
 						}
 					});
-					throw thrown58;
+					throw thrown62;
 				} finally {
-					if (!unwound58) {
+					if (!unwound62) {
 						if (tmp19 !== void 0) {
-							dropGlue1(tmp19);
+							dropGlue2(tmp19);
 						}
 					}
 				}
@@ -1811,7 +2058,7 @@ export function main(): undefined {
 			const chosen: boolean = true;
 			let tmp20!: Option<Noisy> | undefined;
 			{
-				let unwound60 = false;
+				let unwound64 = false;
 				try {
 					let v46!: Arguments;
 					const operand40: boolean = chosen;
@@ -1819,21 +2066,21 @@ export function main(): undefined {
 					const unused8: boolean = !operand40;
 					let v47!: Option<Noisy>;
 					{
-						let unwound59 = false;
+						let unwound63 = false;
 						try {
 							v47 = operand40 ? mirrorSome(operand41) : null;
-						} catch (thrown59) {
-							unwound59 = true;
-							unwinding(thrown59, () => {
+						} catch (thrown63) {
+							unwound63 = true;
+							unwinding(thrown63, () => {
 								if (unused8) {
-									dropGlue0(operand41);
+									dropGlue1(operand41);
 								}
 							});
-							throw thrown59;
+							throw thrown63;
 						} finally {
-							if (!unwound59) {
+							if (!unwound63) {
 								if (unused8) {
-									dropGlue0(operand41);
+									dropGlue1(operand41);
 								}
 							}
 						}
@@ -1854,25 +2101,25 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v46);
-				} catch (thrown60) {
-					unwound60 = true;
-					unwinding(thrown60, () => {
+				} catch (thrown64) {
+					unwound64 = true;
+					unwinding(thrown64, () => {
 						if (tmp20 !== void 0) {
-							dropGlue1(tmp20);
+							dropGlue2(tmp20);
 						}
 					});
-					throw thrown60;
+					throw thrown64;
 				} finally {
-					if (!unwound60) {
+					if (!unwound64) {
 						if (tmp20 !== void 0) {
-							dropGlue1(tmp20);
+							dropGlue2(tmp20);
 						}
 					}
 				}
 			}
 			let tmp21!: Option<Noisy> | undefined;
 			{
-				let unwound62 = false;
+				let unwound66 = false;
 				try {
 					let v48!: Arguments;
 					const operand42: boolean = !chosen;
@@ -1880,21 +2127,21 @@ export function main(): undefined {
 					const unused9: boolean = !operand42;
 					let v49!: Option<Noisy>;
 					{
-						let unwound61 = false;
+						let unwound65 = false;
 						try {
 							v49 = operand42 ? mirrorSome(operand43) : null;
-						} catch (thrown61) {
-							unwound61 = true;
-							unwinding(thrown61, () => {
+						} catch (thrown65) {
+							unwound65 = true;
+							unwinding(thrown65, () => {
 								if (unused9) {
-									dropGlue0(operand43);
+									dropGlue1(operand43);
 								}
 							});
-							throw thrown61;
+							throw thrown65;
 						} finally {
-							if (!unwound61) {
+							if (!unwound65) {
 								if (unused9) {
-									dropGlue0(operand43);
+									dropGlue1(operand43);
 								}
 							}
 						}
@@ -1915,38 +2162,875 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v48);
-				} catch (thrown62) {
-					unwound62 = true;
-					unwinding(thrown62, () => {
+				} catch (thrown66) {
+					unwound66 = true;
+					unwinding(thrown66, () => {
 						if (tmp21 !== void 0) {
-							dropGlue1(tmp21);
+							dropGlue2(tmp21);
 						}
 					});
-					throw thrown62;
+					throw thrown66;
 				} finally {
-					if (!unwound62) {
+					if (!unwound66) {
 						if (tmp21 !== void 0) {
-							dropGlue1(tmp21);
+							dropGlue2(tmp21);
 						}
 					}
 				}
 			}
 			print(Fmt.compose(["end\n"], [], []));
 			return;
-		} catch (thrown63) {
-			unwound63 = true;
-			unwinding(thrown63, () => {
+		} catch (thrown67) {
+			unwound67 = true;
+			unwinding(thrown67, () => {
 				if (live14) {
-					dropGlue0(mapped);
+					dropGlue1(mapped);
 				}
 			});
-			throw thrown63;
+			throw thrown67;
 		} finally {
-			if (!unwound63) {
+			if (!unwound67) {
 				if (live14) {
-					dropGlue0(mapped);
+					dropGlue1(mapped);
 				}
 			}
 		}
 	}
 }
+export function panicCaseOptionFallbackDropPanics(): undefined {
+	const held2: Option<MaybePanics> = held(MaybePanics.quiet("held while fallback unwinds"));
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: MaybePanics | undefined;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					const held3: Option<MaybePanics> = held2;
+					let s!: MaybePanics;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = MaybePanics.panicking("unused fallback");
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue6(held3);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue6(held3);
+								}
+							}
+						}
+					}
+					const operand: Option<MaybePanics> = held3;
+					const operand2: MaybePanics = s;
+					const unused: boolean = operand !== null;
+					let v!: MaybePanics;
+					{
+						let unwound2 = false;
+						try {
+							v = Option.unwrapOr(operand, operand2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (unused) {
+									dropGlue0(operand2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (unused) {
+									dropGlue0(operand2);
+								}
+							}
+						}
+					}
+					const t: MaybePanics = v;
+					tmp = t;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue6(held2);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue6(held2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseBoolThenSomeDropPanics(): undefined {
+	let tmp!: Option<MaybePanics> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const operand: boolean = false;
+			const operand2: MaybePanics = MaybePanics.panicking("then_some value");
+			const unused: boolean = !operand;
+			let v!: Option<MaybePanics>;
+			{
+				let unwound = false;
+				try {
+					v = operand ? mirrorSome(operand2) : null;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (unused) {
+							dropGlue0(operand2);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (unused) {
+							dropGlue0(operand2);
+						}
+					}
+				}
+			}
+			const t: Option<MaybePanics> = v;
+			tmp = t;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue6(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue6(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseOptionFilterDropPanics(): undefined {
+	const value: Option<MaybePanics> = held(MaybePanics.panicking("filtered payload"));
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: Option<MaybePanics> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					const held2: Option<MaybePanics> = value;
+					let s!: {
+						"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = (_: MaybePanics): boolean => {
+								return false;
+							};
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue6(held2);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue6(held2);
+								}
+							}
+						}
+					}
+					const operand: Option<MaybePanics> = held2;
+					const operand2: {
+						"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = s;
+					let v!: Option<MaybePanics>;
+					let kept = false;
+					{
+						let unwound2 = false;
+						try {
+							v = Option.filter(operand, operand2);
+							kept = v !== null;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (!kept && operand !== null) {
+									dropGlue0(operand);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (!kept && operand !== null) {
+									dropGlue0(operand);
+								}
+							}
+						}
+					}
+					const t: Option<MaybePanics> = v;
+					tmp = t;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							dropGlue6(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							dropGlue6(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue6(value);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue6(value);
+				}
+			}
+		}
+	}
+}
+export function panicCaseOptionZipDropPanics(): undefined {
+	const value: Option<MaybePanics> = held(MaybePanics.panicking("unpartnered payload"));
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: Option<[MaybePanics, MaybePanics]> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					const held2: Option<MaybePanics> = value;
+					let s!: Option<MaybePanics>;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = empty();
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue6(held2);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue6(held2);
+								}
+							}
+						}
+					}
+					const operand: Option<MaybePanics> = held2;
+					const operand2: Option<MaybePanics> = s;
+					let v!: Option<[MaybePanics, MaybePanics]>;
+					v = Option.zip(operand, operand2);
+					if (v === null) {
+						{
+							let unwound2 = false;
+							try {
+								dropGlue6(operand);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									dropGlue6(operand2);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									dropGlue6(operand2);
+								}
+							}
+						}
+					}
+					const t: Option<[MaybePanics, MaybePanics]> = v;
+					tmp = t;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							dropGlue7(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							dropGlue7(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue6(value);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue6(value);
+				}
+			}
+		}
+	}
+}
+export function panicCaseOptionXorDropPanics(): undefined {
+	const left: Option<MaybePanics> = held(MaybePanics.panicking("xor left"));
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const right: Option<MaybePanics> = held(MaybePanics.quiet("xor right while unwinding"));
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					let tmp!: Option<MaybePanics> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							live = false;
+							const s: Option<MaybePanics> = left;
+							live2 = false;
+							const operand: Option<MaybePanics> = s;
+							const operand2: Option<MaybePanics> = right;
+							let v!: Option<MaybePanics>;
+							v = Option.xor(operand, operand2);
+							if (v === null) {
+								{
+									let unwound = false;
+									try {
+										dropGlue6(operand);
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											dropGlue6(operand2);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											dropGlue6(operand2);
+										}
+									}
+								}
+							}
+							const t: Option<MaybePanics> = v;
+							tmp = t;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp !== void 0) {
+									dropGlue6(tmp);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp !== void 0) {
+									dropGlue6(tmp);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue6(right);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue6(right);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue6(left);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue6(left);
+				}
+			}
+		}
+	}
+}
+export function panicCaseOptionMapOrFallbackDropPanics(): undefined {
+	const held2: Option<MaybePanics> = mirrorSome(MaybePanics.quiet("mapped input"));
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			let tmp!: MaybePanics | undefined;
+			{
+				let unwound5 = false;
+				try {
+					live = false;
+					const held4: Option<MaybePanics> = held2;
+					let s2!: MaybePanics;
+					let s3!: {
+						"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): MaybePanics;
+					}["call"];
+					let live4 = true;
+					{
+						let unwound3 = false;
+						try {
+							const held3: MaybePanics = MaybePanics.panicking("map fallback");
+							let s!: {
+								"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): MaybePanics;
+							}["call"];
+							let live3 = true;
+							{
+								let unwound2 = false;
+								try {
+									s = (input: MaybePanics): MaybePanics => {
+										let live2 = true;
+										{
+											let unwound = false;
+											try {
+												let v!: Arguments;
+												const args: [string] = [input.name] satisfies [string];
+												const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+												v = Fmt.compose(["mapping ", "\n"], args2, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v);
+												live2 = false;
+												dropGlue0(input);
+												return MaybePanics.quiet("mapped output while fallback unwinds");
+											} catch (thrown) {
+												unwound = true;
+												unwinding(thrown, () => {
+													if (live2) {
+														dropGlue0(input);
+													}
+												});
+												throw thrown;
+											} finally {
+												if (!unwound) {
+													if (live2) {
+														dropGlue0(input);
+													}
+												}
+											}
+										}
+									};
+									live3 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live3) {
+											dropGlue0(held3);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live3) {
+											dropGlue0(held3);
+										}
+									}
+								}
+							}
+							s2 = held3;
+							s3 = s;
+							live4 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
+									dropGlue6(held4);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live4) {
+									dropGlue6(held4);
+								}
+							}
+						}
+					}
+					const operand: Option<MaybePanics> = held4;
+					const operand2: MaybePanics = s2;
+					const operand3: {
+						"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): MaybePanics;
+					}["call"] = s3;
+					const unused: boolean = operand !== null;
+					let v2!: MaybePanics;
+					{
+						let unwound4 = false;
+						try {
+							v2 = Option.mapOr(operand, operand2, operand3);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (unused) {
+									dropGlue0(operand2);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (unused) {
+									dropGlue0(operand2);
+								}
+							}
+						}
+					}
+					const t: MaybePanics = v2;
+					tmp = t;
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					dropGlue6(held2);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					dropGlue6(held2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultErrorDropPanics(): undefined {
+	const failed2: Result<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("result error"));
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: MaybePanics | undefined;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					const held2: Result<MaybePanics, MaybePanics> = failed2;
+					let s!: MaybePanics;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = MaybePanics.quiet("fallback while error unwinds");
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue9(held2);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue9(held2);
+								}
+							}
+						}
+					}
+					const operand: Result<MaybePanics, MaybePanics> = held2;
+					const operand2: MaybePanics = s;
+					let v!: MaybePanics;
+					{
+						let unwound2 = false;
+						try {
+							v = Result.unwrapOr(operand, operand2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (operand.ok) {
+									dropGlue0(operand2);
+								} else {
+									dropGlue0(operand.error);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (operand.ok) {
+									dropGlue0(operand2);
+								} else {
+									dropGlue0(operand.error);
+								}
+							}
+						}
+					}
+					const t: MaybePanics = v;
+					tmp = t;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue9(failed2);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue9(failed2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultOkDropPanics(): undefined {
+	const value: Result<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("ok discarded error"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Option<MaybePanics> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const operand: Result<MaybePanics, MaybePanics> = value;
+					let v!: Option<MaybePanics>;
+					{
+						let unwound = false;
+						try {
+							v = Result.ok(operand);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (!operand.ok) {
+									dropGlue0(operand.error);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (!operand.ok) {
+									dropGlue0(operand.error);
+								}
+							}
+						}
+					}
+					const t: Option<MaybePanics> = v;
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue6(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue6(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue9(value);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue9(value);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultErrDropPanics(): undefined {
+	const value: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("err discarded value"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Option<MaybePanics> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const operand: Result<MaybePanics, MaybePanics> = value;
+					let v!: Option<MaybePanics>;
+					{
+						let unwound = false;
+						try {
+							v = Result.err(operand);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (operand.ok) {
+									dropGlue0(operand.value);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (operand.ok) {
+									dropGlue0(operand.value);
+								}
+							}
+						}
+					}
+					const t: Option<MaybePanics> = v;
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue6(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue6(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue9(value);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue9(value);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

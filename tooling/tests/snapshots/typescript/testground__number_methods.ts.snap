@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Ascii, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I8, I16, I32, I64, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Ascii, RustString, Fmt, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/number_methods.rs", 18, 5);
 const panicSite1 = Location.at("tooling/testground/src/number_methods.rs", 22, 5);
@@ -1597,7 +1597,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u8>",
-		identity: "cf98ebda108689027fa28fa26cb7a2d9",
+		identity: "bde8cd9cc4b41e252d82070a1ca7c059",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(sorted, U8.PartialOrd, {
@@ -1606,7 +1606,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u8>",
-		identity: "cf98ebda108689027fa28fa26cb7a2d9",
+		identity: "bde8cd9cc4b41e252d82070a1ca7c059",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1721,7 +1721,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u32>",
-		identity: "18391995f9934e885a4466a1cc711528",
+		identity: "8cd8b2ddcad3fce06a3bef4955b532aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v4!: Arguments;
@@ -1877,7 +1877,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::saturating::Saturating<u16>",
-		identity: "b388fce1b42cfec0489b99968aed9291",
+		identity: "e676221e05d9854bfeb5dbec07a662ef",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		productIdentity: U16.productIdentity,
@@ -4176,9 +4176,7 @@ function methods(): undefined {
 		debugHex: null
 	}]);
 	print(v40);
-	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), (argument0_: number): number => {
-		return F64.ceil(argument0_);
-	}), void 0, {
+	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$1743228593190514389_141377), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -4187,9 +4185,7 @@ function methods(): undefined {
 		identity: "ac4203ffdec97ce4180c889da671fbaf",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), (argument0_2: number): number => {
-		return I32.abs(argument0_2);
-	}), void 0, {
+	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$1743228593190514389_141391), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -4257,3 +4253,15 @@ export const impl9 = { hash: <__H>(arg0: Counters, arg1: Hasher, drop0?: (value:
 export const impl10 = { default: () => {
 	return default_();
 } };
+const pointed$1743228593190514389_141377: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number): number => {
+	return F64.ceil(argument0_);
+};
+Island.registerValue("1743228593190514389:141377", pointed$1743228593190514389_141377);
+const pointed$1743228593190514389_141391: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_2: number): number => {
+	return I32.abs(argument0_2);
+};
+Island.registerValue("1743228593190514389:141391", pointed$1743228593190514389_141391);

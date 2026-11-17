@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Option, Discriminant, HashMap, HashSet, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Hasher, RandomState } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Option, Discriminant, HashMap, HashSet, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hash_key_comparisons.rs", 41, 5);
 type Key = {
 	value: number;
@@ -39,18 +39,15 @@ export function eq(self: Key, other: Key): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return U8.PartialEq.eq(self.value, other.value);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.value, other.value);
 }
-export const impl0 = { eq: (arg0: Key, arg1: Key) => {
-	return eq(arg0, arg1);
-} };
 export function hash<H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self.value, state);
 	return;
 }
-export const impl2 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
-	return hash(arg0, arg1, drop0);
-} };
 function key(label: string): Key {
 	return {
 		value: 1,
@@ -58,7 +55,10 @@ function key(label: string): Key {
 	} satisfies Key;
 }
 export function main(): undefined {
-	let map: HashMap<Key, number, RandomState> = HashMap.new(impl2, impl0, {
+	let map: HashMap<Key, number, RandomState> = HashMap.new(impl2, {
+		...impl0,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -70,7 +70,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_key_comparisons::Key, i32)",
-		identity: "210d2de6b77a3d23a7f7dd9a0b773e16",
+		identity: "b36046e0173a82419dafd94638e4a7c2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, number, RandomState>;
 	HashMap.insert(map, key("stored"), 10);
@@ -92,7 +92,12 @@ export function main(): undefined {
 	print(v);
 	print(Fmt.compose(["get\n"], [], []));
 	let v2!: Arguments;
-	const args3: [Option<number>] = [HashMap.get(map, key("got"))] satisfies [Option<number>];
+	const args3: [Option<number>] = [HashMap.getBorrowed(map, key("got"), { borrow: (value: Key) => {
+		return value;
+	} }, impl2, {
+		...impl0,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -108,7 +113,12 @@ export function main(): undefined {
 	print(v2);
 	print(Fmt.compose(["contains\n"], [], []));
 	let v3!: Arguments;
-	const args5: [boolean] = [HashMap.containsKey(map, key("asked"))] satisfies [boolean];
+	const args5: [boolean] = [HashMap.containsKeyBorrowed(map, key("asked"), { borrow: (value: Key) => {
+		return value;
+	} }, impl2, {
+		...impl0,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -127,7 +137,12 @@ export function main(): undefined {
 	place.v = I32.add(place.v, 1, panicSite0);
 	print(Fmt.compose(["remove\n"], [], []));
 	let v4!: Arguments;
-	const args7: [Option<number>] = [HashMap.remove(map, key("removed"))] satisfies [Option<number>];
+	const args7: [Option<number>] = [HashMap.removeBorrowed(map, key("removed"), { borrow: (value: Key) => {
+		return value;
+	} }, impl2, {
+		...impl0,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -141,7 +156,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let set: HashSet<Key, RandomState> = HashSet.new(impl2, impl0, {
+	let set: HashSet<Key, RandomState> = HashSet.new(impl2, {
+		...impl0,
+		isEq: true
+	}, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -153,13 +171,18 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::hash_key_comparisons::Key",
-		identity: "18c73f0683bc5acee627c6294dacd65a",
+		identity: "b210035d8319635641784bc7e83b31f7",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<Key, RandomState>;
 	HashSet.insert(set, key("member"));
 	print(Fmt.compose(["set\n"], [], []));
 	let v5!: Arguments;
-	const args9: [boolean] = [HashSet.contains(set, key("sought"))] satisfies [boolean];
+	const args9: [boolean] = [HashSet.containsBorrowed(set, key("sought"), { borrow: (value: Key) => {
+		return value;
+	} }, impl2, {
+		...impl0,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -190,3 +213,9 @@ export function main(): undefined {
 	print(v6);
 	return;
 }
+export const impl0 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl2 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };

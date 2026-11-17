@@ -1,0 +1,324 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Bool, Str, RustString, Fmt, print, some, Option, Tuple, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Location, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/borrowed_collection_keys.rs", 27, 9);
+const panicSite1 = Location.at("fixtures/src/borrowed_collection_keys.rs", 44, 9);
+type Key = {
+	0: RustString;
+};
+export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [RustString.Debug]);
+}
+export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	return RustString.Hash.hash(self[0], state);
+}
+export function eq(self: Key, other: Key): boolean {
+	return {
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function assertFieldsAreEq(self: Key): undefined {
+	return;
+}
+export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Key, other: Key): OrderingType {
+	return RustString.Ord.cmp(self[0], other[0]);
+}
+export function borrow(self: Key): string {
+	return self[0].text;
+}
+type Stable = BuildHasherDefault;
+export function main(): undefined {
+	let hashMap: HashMap<Key, number, BuildHasherDefault> = HashMap.Default<Key, number, BuildHasherDefault>(BuildHasherDefault.Default, impl1, {
+		...impl3,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}), {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(fixtures::borrowed_collection_keys::Key, i32)",
+		identity: "9672bf24098182622fe2ec2987978b1a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE).default() satisfies HashMap<Key, number, BuildHasherDefault>;
+	HashMap.insert(hashMap, { 0: RustString.toString("alpha", Str.Display) } satisfies Key, 10);
+	let v!: Arguments;
+	const args: [Option<number>, boolean] = [HashMap.getBorrowed(hashMap, "alpha", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	})), HashMap.containsKeyBorrowed(hashMap, "beta", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [Option<number>, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let value!: Ref<number>;
+	let patternValue: Option<Ref<number>> = HashMap.getMutBorrowed(hashMap, "alpha", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}));
+	if (true && patternValue !== null && (value = patternValue, true)) {
+		value.v = I32.add(value.v, 2, panicSite0);
+	}
+	let v2!: Arguments;
+	const args3: [Option<[Key, number]>] = [HashMap.removeEntryBorrowed(hashMap, "alpha", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [Option<[Key, number]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[Key, number]>([impl0, I32.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let hashSet: HashSet<Key, BuildHasherDefault> = HashSet.Default<Key, BuildHasherDefault>(BuildHasherDefault.Default, impl1, {
+		...impl3,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::borrowed_collection_keys::Key",
+		identity: "822268bb1c0556a5dc26eff71439e107",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE).default() satisfies HashSet<Key, BuildHasherDefault>;
+	HashSet.insert(hashSet, { 0: RustString.toString("beta", Str.Display) } satisfies Key);
+	let v3!: Arguments;
+	const args5: [Option<Key>, boolean] = [HashSet.getBorrowed(hashSet, "beta", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	})), HashSet.containsBorrowed(hashSet, "beta", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [Option<Key>, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl0).fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean] = [HashSet.removeBorrowed(hashSet, "beta", impl7, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let treeMap: BTreeMap<Key, number> = BTreeMap.new(impl6) satisfies BTreeMap<Key, number>;
+	BTreeMap.insert(treeMap, { 0: RustString.toString("gamma", Str.Display) } satisfies Key, 20);
+	let v5!: Arguments;
+	const args9: [Option<number>, boolean] = [BTreeMap.getBorrowed(treeMap, "gamma", impl7, Str.Ord), BTreeMap.containsKeyBorrowed(treeMap, "delta", impl7, Str.Ord)] satisfies [Option<number>, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let value2!: Ref<number>;
+	let patternValue2: Option<Ref<number>> = BTreeMap.getMutBorrowed(treeMap, "gamma", impl7, Str.Ord);
+	if (true && patternValue2 !== null && (value2 = patternValue2, true)) {
+		value2.v = I32.add(value2.v, 3, panicSite1);
+	}
+	let v6!: Arguments;
+	const args11: [Option<[Key, number]>] = [BTreeMap.removeEntryBorrowed(treeMap, "gamma", impl7, Str.Ord)] satisfies [Option<[Key, number]>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Tuple.Debug<[Key, number]>([impl0, I32.Debug])).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let treeSet: BTreeSet<Key> = BTreeSet.new(impl6) satisfies BTreeSet<Key>;
+	BTreeSet.insert(treeSet, { 0: RustString.toString("delta", Str.Display) } satisfies Key);
+	let v7!: Arguments;
+	const args13: [Option<Key>, boolean] = [BTreeSet.getBorrowed(treeSet, "delta", impl7, Str.Ord), BTreeSet.containsBorrowed(treeSet, "delta", impl7, Str.Ord)] satisfies [Option<Key>, boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl0).fmt), Fmt.arg(args13[1], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [boolean] = [BTreeSet.removeBorrowed(treeSet, "delta", impl7, Str.Ord)] satisfies [boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl3 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export const impl7 = { borrow: (arg0: Key) => {
+	return borrow(arg0);
+} };

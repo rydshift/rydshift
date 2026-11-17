@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Bool, Str, Fmt, print, Location } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, RustString, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { impl0 } from "./program_modules/implementation.ts";
 import { DEFAULT_RATE, APPLICATION, Reading, impl4, ZERO, capped } from "./program_modules/model.ts";
@@ -16,7 +16,7 @@ import type { Level } from "./program_modules/model.ts";
 import type { Label } from "./program_modules/utilities/math/detail.ts";
 const panicSite0 = Location.at("fixtures/src/program_modules.rs", 173, 61);
 function kindOf<T>(dictionary1: {
-	"summary"(arg0: T): string;
+	"summary"(arg0: T): RustString;
 	readonly KIND: () => string;
 }, drop0?: (value: T) => void): string {
 	return dictionary1.KIND();
@@ -82,8 +82,8 @@ export function main(): undefined {
 	loop: for (const item of readings) {
 		const reading: Reading = item;
 		let v2!: Arguments;
-		const args3: [string, boolean] = [headline<Reading>(reading, impl0), valid(reading)] satisfies [string, boolean];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+		const args3: [RustString, boolean] = [headline<Reading>(reading, impl0), valid(reading)] satisfies [RustString, boolean];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" valid ",
@@ -170,7 +170,9 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [map<number, number, (arg0: number) => number>(21, (value: number): number => {
+	const args9: [number] = [map<number, number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(21, (value: number): number => {
 		return I32.Mul.mul(value, 2, panicSite0);
 	})] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
@@ -187,8 +189,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [scaledLabel(7)] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [scaledLabel(7)] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["cross ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -202,8 +204,8 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string] = [report(3)] satisfies [string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	const args13: [RustString] = [report(3)] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["nested ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",

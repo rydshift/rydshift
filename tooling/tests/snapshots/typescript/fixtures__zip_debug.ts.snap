@@ -1,0 +1,189 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, IntegerCrossing, RustString, Fmt, print, Vec, some, Option, deref, Iter, IterDebug, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError, ArrayIter, ZipIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/zip_debug.rs", 20, 9);
+type Steps = {
+	next: number;
+	end: number;
+};
+export function fmt(self: Steps, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Steps", ["next", "end"], [self.next, self.end], [U8.Debug, U8.Debug]);
+}
+export function next(self: Steps): Option<number> {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.next, self.end)) {
+		return null;
+	}
+	const value: number = self.next;
+	self.next = U8.add(self.next, 1, panicSite0);
+	return some(value);
+}
+function written<
+	Left,
+	Right,
+	Associated0,
+	Associated1
+>(zipped: ZipIter<Associated0, Associated1>, dictionary2: {
+	readonly next: (iterator: Left) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Left) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Left) => number | bigint) | undefined;
+	readonly last?: ((iterator: Left) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Left, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: Left, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Left, value: unknown): boolean;
+	"all"?(iterator: Left, value: unknown): boolean;
+	"find"?(iterator: Left, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Left, value: unknown): Option<Associated0>;
+	"position"?(iterator: Left, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Left, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Left, value: unknown): undefined;
+	"reduce"?(iterator: Left, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Left, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Left, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Left, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Left, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary3: {
+	"fmt"(value: Left, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary4: {
+	readonly next: (iterator: Right) => Option<Associated1>;
+	readonly sizeHint?: ((iterator: Right) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Right) => number | bigint) | undefined;
+	readonly last?: ((iterator: Right) => Option<Associated1>) | undefined;
+	readonly nth?: ((iterator: Right, index: number | bigint) => Option<Associated1>) | undefined;
+	"fold"?<Folded>(iterator: Right, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+	"any"?(iterator: Right, value: unknown): boolean;
+	"all"?(iterator: Right, value: unknown): boolean;
+	"find"?(iterator: Right, value: unknown): Option<Associated1>;
+	"rfind"?(iterator: Right, value: unknown): Option<Associated1>;
+	"position"?(iterator: Right, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Right, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Right, value: unknown): undefined;
+	"reduce"?(iterator: Right, value: unknown): Option<Associated1>;
+	"maxBy"?(iterator: Right, value: unknown): Option<Associated1>;
+	"minBy"?(iterator: Right, value: unknown): Option<Associated1>;
+	"nthBack"?(iterator: Right, index: number | bigint): Option<Associated1>;
+	"findMap"?<Mapped>(iterator: Right, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+}, dictionary5: {
+	"fmt"(value: Right, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Left) => void, drop1?: (value: Right) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [ZipIter<Associated0, Associated1>] = [zipped] satisfies [ZipIter<Associated0, Associated1>];
+	const args2: Argument[] = [Fmt.arg(args[0], IterDebug.adaptiveZip(IterDebug.program(dictionary3), IterDebug.program(dictionary5)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function main(): undefined {
+	const left: number[] = [1, 2] satisfies number[];
+	const right: number[] = [3, 4] satisfies number[];
+	let v!: Arguments;
+	const args: [RustString] = [written<ArrayIter<number>, ArrayIter<number>, number, number>(Iter.zip(Vec.iter(left), Vec.iter(right)), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, {
+		...IterDebug.sliceIter(U8.Debug),
+		trustedRandomAccess: true
+	}, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, {
+		...IterDebug.sliceIter(U8.Debug),
+		trustedRandomAccess: true
+	})] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const s: Steps = {
+		next: 1,
+		end: 3
+	} satisfies Steps;
+	const iterable = {
+		intoIter: (value: Steps) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Steps) => {
+			return next(iterator);
+		} }
+	};
+	const args3: [RustString] = [written<Steps, Steps, number, number>(Iter.zip(Iter.fromRecordHybrid(s, { next: (iterator: Steps) => {
+		return next(iterator);
+	} }), Iter.fromRecordHybrid(iterable.intoIter({
+		next: 5,
+		end: 7
+	} satisfies Steps), iterable.intoIter_0)), impl1, impl0, impl1, impl0)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export const impl0 = { fmt: (arg0: Steps, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { next: (arg0: Steps | Ref<Steps>) => {
+	return next(deref(arg0));
+} };

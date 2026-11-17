@@ -2,20 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Bool, Fmt, print, Vec, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/usize_limits.rs", 10, 27);
 const panicSite1 = Location.at("fixtures/src/usize_limits.rs", 22, 26);
 const panicSite2 = Location.at("fixtures/src/usize_limits.rs", 25, 29);
 const panicSite3 = Location.at("fixtures/src/usize_limits.rs", 25, 20);
 export function main(): undefined {
-	const below: number = 9007199254740990;
+	const below: number | bigint = 9007199254740990;
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>, number] = [
+	const args: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
 		Usize.checkedAdd(below, 1),
 		Usize.checkedSub(below, Usize.Add.add(below, 1, panicSite0)),
 		below
-	] satisfies [Option<number>, Option<number>, number];
+	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Usize.Display.fmt),
 		Fmt.arg(args[0], Option.Debug(Usize.Debug).fmt),
@@ -63,7 +63,7 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<number>] = [Usize.checkedAdd(0x10000000000000000, 1), Usize.checkedMul(0x10000000000000000, 2)] satisfies [Option<number>, Option<number>];
+	const args3: [Option<number | bigint>, Option<number | bigint>] = [Usize.checkedAdd(18446744073709551615n, 1), Usize.checkedMul(18446744073709551615n, 2)] satisfies [Option<number | bigint>, Option<number | bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -92,7 +92,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [0x10000000000000000] satisfies [number];
+	const args5: [number | bigint] = [18446744073709551615n] satisfies [number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -107,7 +107,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number] = [Usize.wrappingAdd(0x10000000000000000, 2)] satisfies [number];
+	const args7: [number | bigint] = [Usize.wrappingAdd(18446744073709551615n, 2)] satisfies [number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -122,7 +122,10 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [boolean] = [Usize.PartialEq.eq(Usize.wrappingSub(0, 1), 0x10000000000000000)] satisfies [boolean];
+	const args9: [boolean] = [{
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(Usize.wrappingSub(0, 1), 18446744073709551615n)] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -137,8 +140,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[number, boolean]] = [Usize.overflowingAdd(0x10000000000000000, 1)] satisfies [[number, boolean]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number, boolean]>([Usize.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	const args11: [[number | bigint, boolean]] = [Usize.overflowingAdd(18446744073709551615n, 1)] satisfies [[number | bigint, boolean]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number | bigint, boolean]>([Usize.Debug, Bool.Debug]).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -152,7 +155,10 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [boolean] = [Usize.PartialEq.eq(Usize.saturatingAdd(0x10000000000000000, 5), 0x10000000000000000)] satisfies [boolean];
+	const args13: [boolean] = [{
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(Usize.saturatingAdd(18446744073709551615n, 5), 18446744073709551615n)] satisfies [boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -166,9 +172,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const shifted: number = Usize.shl(1, 52, panicSite1);
+	const shifted: number | bigint = Usize.shl(1, 52, panicSite1);
 	let v8!: Arguments;
-	const args15: [number, number] = [Usize.countOnes(shifted), shifted] satisfies [number, number];
+	const args15: [number, number | bigint] = [Usize.countOnes(shifted), shifted] satisfies [number, number | bigint];
 	const args16: Argument[] = [Fmt.arg(args15[1], Usize.Display.fmt), Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -196,7 +202,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const length: number = Vec.len(Vec.made(Vec.fromElem(0, 3, U8.Clone), {
+	const length: number | bigint = IntegerCrossing.wideHybrid(Vec.len(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(3), U8.Clone), {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -204,9 +210,9 @@ export function main(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}));
+	})));
 	let v9!: Arguments;
-	const args17: [number] = [Usize.Mul.mul(length, Usize.shl(1, 50, panicSite2), panicSite3)] satisfies [number];
+	const args17: [number | bigint] = [Usize.Mul.mul(length, Usize.shl(1, 50, panicSite2), panicSite3)] satisfies [number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,

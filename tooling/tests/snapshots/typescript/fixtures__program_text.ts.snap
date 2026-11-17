@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Char, Str, Fmt, Formatter, print, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, RefRecord, Ordering, FmtError, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, ToLowercase, ToUppercase } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, RefRecord, Ordering, FmtError, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, ToUppercase } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_text.rs", 19, 33);
 const panicSite1 = Location.at("fixtures/src/program_text.rs", 20, 38);
 const panicSite2 = Location.at("fixtures/src/program_text.rs", 25, 17);
@@ -29,19 +29,19 @@ const panicSite21 = Location.at("fixtures/src/program_text.rs", 133, 35);
 const panicSite22 = Location.at("fixtures/src/program_text.rs", 133, 86);
 const panicSite23 = Location.at("fixtures/src/program_text.rs", 193, 25);
 type TextStats = {
-	lines: number;
-	words: number;
-	characters: number;
-	letters: number;
-	digits: number;
-	whitespace: number;
-	punctuation: number;
-	frequencies: HashMap<string, number, RandomState>;
+	lines: number | bigint;
+	words: number | bigint;
+	characters: number | bigint;
+	letters: number | bigint;
+	digits: number | bigint;
+	whitespace: number | bigint;
+	punctuation: number | bigint;
+	frequencies: HashMap<RustString, number | bigint, RandomState>;
 };
 const TextStats = {
 	analyze: function(text: string): TextStats {
-		const field: number = Iter.count(Str.lines(text), void 0, panicSite0);
-		const field2: number = Iter.count(Str.chars(text), void 0, panicSite1);
+		const field: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Str.lines(text), void 0, panicSite0));
+		const field2: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Str.chars(text), void 0, panicSite1));
 		const base: TextStats = impl1.default();
 		let stats: TextStats = {
 			lines: field,
@@ -67,26 +67,24 @@ const TextStats = {
 		}
 		loop2: for (const item2 of Str.splitWhitespace(text)) {
 			const rawWord: string = item2;
-			const word: string = Iter.collectString(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
+			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
 				return !Char.isAlphanumeric(ch2);
-			})), (argument0_: string): ToLowercase => {
-				return Char.toLowercase(argument0_);
-			}, "keeps"));
-			if (!Str.isEmpty(word)) {
+			})), pointed$14629720482148429004_210652, "keeps"));
+			if (!RustString.isEmpty(word)) {
 				stats.words = Usize.add(stats.words, 1, panicSite6);
-				const place: Ref<number> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
+				const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
 				place.v = Usize.add(place.v, 1, panicSite7);
 			}
 		}
 		return stats;
 	},
-	sortedWords: function(self: TextStats): [string, number][] {
-		let words: [string, number][] = Iter.collectVec(Iter.map(HashMap.iter(self.frequencies), (parameter: [string, number]): [string, number] => {
-			let word!: string;
-			let count!: number;
+	sortedWords: function(self: TextStats): [string, number | bigint][] {
+		let words: [string, number | bigint][] = Iter.collectVec(Iter.map(HashMap.iter(self.frequencies), (parameter: [RustString, number | bigint]): [string, number | bigint] => {
+			let word!: RustString;
+			let count!: number | bigint;
 			const patternValue = parameter;
 			true && (word = patternValue[0], true) && (count = patternValue[1], true);
-			return [word, count] satisfies [string, number];
+			return [word.text, count] satisfies [string, number | bigint];
 		}), void 0, {
 			size: 24,
 			align: 8,
@@ -102,9 +100,12 @@ const TextStats = {
 			identity: "a50841467abcb5670c8abe4e3b89b2e2",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-		Vec.sortBy(words, (left: [string, number], right: [string, number]): OrderingType => {
-			return Ordering.thenWith(Usize.Ord.cmp(right[1], left[1]), (): OrderingType => {
-				return Str.Ord.cmp(left[0], right[0]);
+		Vec.sortBy(words, (left: [string, number | bigint], right: [string, number | bigint]): OrderingType => {
+			const s: OrderingType = Usize.Ord.cmp(right[1], left[1]);
+			const left2: string = left[0];
+			const right2: string = right[0];
+			return Ordering.thenWith(s, (): OrderingType => {
+				return Str.Ord.cmp(left2, right2);
 			});
 		}, {
 			size: 24,
@@ -138,6 +139,15 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const vt = Usize.Debug;
 	const s: unknown = {
 		data: self.lines,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Debug: vt
@@ -147,6 +157,15 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const s2: unknown = s;
 	const s3: unknown = {
 		data: self.words,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Debug: vt2
@@ -157,6 +176,15 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const s5: unknown = s3;
 	const s6: unknown = {
 		data: self.characters,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt3,
 			Debug: vt3
@@ -168,6 +196,15 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const s9: unknown = s6;
 	const s10: unknown = {
 		data: self.letters,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt4,
 			Debug: vt4
@@ -180,6 +217,15 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const s14: unknown = s10;
 	const s15: unknown = {
 		data: self.digits,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt5,
 			Debug: vt5
@@ -193,6 +239,15 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const s20: unknown = s15;
 	const s21: unknown = {
 		data: self.whitespace,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt6,
 			Debug: vt6
@@ -207,13 +262,22 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	const s27: unknown = s21;
 	const s28: unknown = {
 		data: self.punctuation,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt7,
 			Debug: vt7
 		}
 	};
-	const vt8 = HashMap.Debug(Str.Debug, Usize.Debug);
-	const values: unknown[] = [
+	const vt8 = HashMap.Debug(RustString.Debug, Usize.Debug);
+	const values: unknown[] | SliceMut<unknown> = [
 		s22,
 		s23,
 		s24,
@@ -223,6 +287,21 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		s28,
 		{
 			data: self.frequencies,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&std::collections::hash::map::HashMap<alloc::string::String, usize>",
+				identity: "355bde4ce12b7473258c7167a46a3189",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
 			vtable: {
 				...vt8,
 				Debug: vt8
@@ -231,9 +310,6 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 	] satisfies unknown[];
 	return Formatter.debugStructFieldsFinish(f, "TextStats", names, values);
 }
-export const impl0 = { fmt: (arg0: TextStats, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function default_(): TextStats {
 	return {
 		lines: Usize.Default.default(),
@@ -243,7 +319,10 @@ export function default_(): TextStats {
 		digits: Usize.Default.default(),
 		whitespace: Usize.Default.default(),
 		punctuation: Usize.Default.default(),
-		frequencies: HashMap.Default<string, number, RandomState>(RandomState.Default, Str.Hash, Str.PartialEq, RandomState.BuildHasher, {
+		frequencies: HashMap.Default<RustString, number | bigint, RandomState>(RandomState.Default, RustString.Hash, {
+			...RustString.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher, {
 			size: 32,
 			align: 8,
 			niche: {
@@ -255,27 +334,30 @@ export function default_(): TextStats {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, usize)",
-			identity: "8520165dd78b244a1e6e808a89c5b167",
+			identity: "5b938f9bc992cdacf138bbe9437b4a5c",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}, HashMap.WIDE).default() satisfies HashMap<string, number, RandomState>
+		}, HashMap.WIDE).default() satisfies HashMap<RustString, number | bigint, RandomState>
 	} satisfies TextStats;
 }
-export const impl1 = { default: () => {
-	return default_();
-} };
-function lineSummary(text: string): [number, string, number][] {
-	return Iter.collectVec(Iter.filterMap(Iter.enumerate(Str.lines(text)), (parameter: [number, string]): Option<[number, string, number]> => {
-		let index!: number;
+function lineSummary(text: string): [number | bigint, RustString, number | bigint][] {
+	return Iter.collectVec(Iter.filterMap(IntegerCrossing.iterator(Iter.enumerate(Str.lines(text)), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), (parameter: [number | bigint, string]): Option<[number | bigint, RustString, number | bigint]> => {
+		let index!: number | bigint;
 		let line!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (line = patternValue[1], true);
 		const trimmed: string = Str.trim(line);
-		return Option.boolThen(!Str.isEmpty(trimmed), (): [number, string, number] => {
+		const s: boolean = !Str.isEmpty(trimmed);
+		const trimmed2: string = trimmed;
+		return Option.boolThen(s, (): [number | bigint, RustString, number | bigint] => {
 			return [
 				Usize.Add.add(index, 1, panicSite8),
-				trimmed,
-				Iter.count(Str.splitWhitespace(trimmed), void 0, panicSite9)
-			] satisfies [number, string, number];
+				RustString.from(trimmed2),
+				IntegerCrossing.wideHybrid(Iter.count(Str.splitWhitespace(trimmed2), void 0, panicSite9))
+			] satisfies [number | bigint, RustString, number | bigint];
 		});
 	}), void 0, {
 		size: 40,
@@ -289,33 +371,33 @@ function lineSummary(text: string): [number, string, number][] {
 		copy: false,
 		freeze: true,
 		name: "(usize, alloc::string::String, usize)",
-		identity: "2df7fb8472226fc850e9e4ee0c2050f7",
+		identity: "925915286ed470cf016c11335fc1607e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function renderReport(stats: TextStats): string {
-	const rows: [string, number][] = TextStats.sortedWords(stats);
-	const wordWidth: number = Usize.max(Option.unwrapOr(Iter.max(Iter.map(Vec.iter(rows), (parameter: [string, number]): number => {
+function renderReport(stats: TextStats): RustString {
+	const rows: [string, number | bigint][] = TextStats.sortedWords(stats);
+	const wordWidth: number | bigint = Usize.max(Option.unwrapOr(Iter.max(Iter.map(Vec.iter(rows), (parameter: [string, number | bigint]): number | bigint => {
 		let word!: string;
 		const patternValue = parameter;
 		true && (word = patternValue[0], true) && true;
-		return Iter.count(Str.chars(word), void 0, panicSite10);
+		return IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite10));
 	}), Usize.Ord, Usize.PartialOrd), 4), 4);
-	let output: string = "";
-	const s: Ref<string> = ref(() => {
+	let output: RustString = RustString.new();
+	const s: Ref<RustString> = ref(() => {
 		return output;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		output = value;
 	});
 	let v!: Arguments;
-	const args: [string, string, number] = [
+	const args: [string, string, number | bigint] = [
 		"word",
 		"count",
 		wordWidth
-	] satisfies [string, string, number];
+	] satisfies [string, string, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
-		Fmt.count(args[2], panicSite11),
+		Fmt.count(IntegerCrossing.narrowHybrid(args[2]), panicSite11),
 		Fmt.arg(args[1], Str.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
@@ -343,21 +425,21 @@ function renderReport(stats: TextStats): string {
 		precision: null,
 		debugHex: null
 	}]);
-	Result.unwrap(Fmt.writeString(s, v), FmtError.Debug, panicSite12);
-	const s2: Ref<string> = ref(() => {
+	Result.unwrap(RustString.writeString(s, v), FmtError.Debug, panicSite12);
+	const s2: Ref<RustString> = ref(() => {
 		return output;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		output = value2;
 	});
 	let v2!: Arguments;
-	const args3: [string, string, number] = [
+	const args3: [string, string, number | bigint] = [
 		"",
 		"",
 		wordWidth
-	] satisfies [string, string, number];
+	] satisfies [string, string, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Str.Display.fmt),
-		Fmt.count(args3[2], panicSite13),
+		Fmt.count(IntegerCrossing.narrowHybrid(args3[2]), panicSite13),
 		Fmt.arg(args3[1], Str.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -385,27 +467,27 @@ function renderReport(stats: TextStats): string {
 		precision: null,
 		debugHex: null
 	}]);
-	Result.unwrap(Fmt.writeString(s2, v2), FmtError.Debug, panicSite14);
+	Result.unwrap(RustString.writeString(s2, v2), FmtError.Debug, panicSite14);
 	loop: for (const item of rows) {
-		const item2: [string, number] = item;
+		const item2: [string, number | bigint] = item;
 		let word2!: string;
-		let count!: number;
+		let count!: number | bigint;
 		const patternValue2 = item2;
 		true && (word2 = patternValue2[0], true) && (count = patternValue2[1], true);
-		const s3: Ref<string> = ref(() => {
+		const s3: Ref<RustString> = ref(() => {
 			return output;
-		}, (value3: string) => {
+		}, (value3: RustString) => {
 			output = value3;
 		});
 		let v3!: Arguments;
-		const args5: [string, number, number] = [
+		const args5: [string, number | bigint, number | bigint] = [
 			word2,
 			wordWidth,
 			count
-		] satisfies [string, number, number];
+		] satisfies [string, number | bigint, number | bigint];
 		const args6: Argument[] = [
 			Fmt.arg(args5[0], Str.Display.fmt),
-			Fmt.count(args5[1], panicSite15),
+			Fmt.count(IntegerCrossing.narrowHybrid(args5[1]), panicSite15),
 			Fmt.arg(args5[2], Usize.Display.fmt)
 		] satisfies Argument[];
 		v3 = Fmt.compose([
@@ -433,20 +515,20 @@ function renderReport(stats: TextStats): string {
 			precision: null,
 			debugHex: null
 		}]);
-		Result.unwrap(Fmt.writeString(s3, v3), FmtError.Debug, panicSite16);
+		Result.unwrap(RustString.writeString(s3, v3), FmtError.Debug, panicSite16);
 	}
-	const s4: Ref<string> = ref(() => {
+	const s4: Ref<RustString> = ref(() => {
 		return output;
-	}, (value4: string) => {
+	}, (value4: RustString) => {
 		output = value4;
 	});
 	let v4!: Arguments;
-	const args7: [string, number, number, number] = [
+	const args7: [string, number | bigint, number | bigint, number | bigint] = [
 		"summary",
 		stats.lines,
 		stats.words,
 		stats.characters
-	] satisfies [string, number, number, number];
+	] satisfies [string, number | bigint, number | bigint, number | bigint];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Str.Display.fmt),
 		Fmt.arg(args7[1], Usize.Display.fmt),
@@ -505,84 +587,24 @@ function renderReport(stats: TextStats): string {
 			debugHex: null
 		}
 	]);
-	Result.unwrap(Fmt.writeString(s4, v4), FmtError.Debug, panicSite17);
+	Result.unwrap(RustString.writeString(s4, v4), FmtError.Debug, panicSite17);
 	return output;
 }
-function initials(name: string): string {
-	return Iter.collectString(Iter.flatMap<string, ToUppercase, string>(Iter.filterMap(Iter.filter(Str.split(name, [
+function initials(name: string): RustString {
+	return RustString.collectChars(Iter.flatMap<string, ToUppercase, string>(Iter.filterMap(Iter.filter(Str.split(name, [
 		"-",
 		" ",
 		"	"
-	] satisfies string[]), (part: string): boolean => {
+	] satisfies string[], "array"), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), (part2: string): Option<string> => {
 		return Iter.next(Str.chars(part2));
-	}), (argument0_: string): ToUppercase => {
-		return Char.toUppercase(argument0_);
-	}, "keeps"));
+	}), pointed$14629720482148429004_211032, "keeps"));
 }
-function concordance(text: string): [string, number[]][] {
-	let positions: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
-		size: 48,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 0n,
-			end: 9223372036854775807n
-		},
-		copy: false,
-		freeze: true,
-		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
-		identity: "d844f55acf059a49018b3015b5ad7aa2",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
-	loop: for (const item of Iter.enumerate(Str.lines(text))) {
-		const item2: [number, string] = item;
-		let lineNumber!: number;
-		let line!: string;
-		const patternValue = item2;
-		true && (lineNumber = patternValue[0], true) && (line = patternValue[1], true);
-		loop2: for (const item3 of Str.splitWhitespace(line)) {
-			const rawWord: string = item3;
-			const word: string = Iter.collectString(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
-				return !Char.isAlphanumeric(ch);
-			})), (argument0_: string): ToLowercase => {
-				return Char.toLowercase(argument0_);
-			}, "keeps"));
-			if (!Str.isEmpty(word)) {
-				const lineNumbers: number[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number>({
-					size: 8,
-					align: 8,
-					copy: true,
-					freeze: true,
-					name: "usize",
-					identity: "d126e484f7fef0ebcd0edc871c1a88c1",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}));
-				if (Cmp.ne(Option.PartialEq(RefRecord.sharedPartialEq(Usize.PartialEq)), Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1, panicSite18)))) {
-					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1, panicSite19));
-				}
-			}
-		}
-	}
-	let rows: [string, number[]][] = Iter.collectVec(HashMap.intoIter(positions), void 0, {
-		size: 48,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 0n,
-			end: 9223372036854775807n
-		},
-		copy: false,
-		freeze: true,
-		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
-		identity: "d844f55acf059a49018b3015b5ad7aa2",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	Vec.sortBy(rows, (left: [string, number[]], right: [string, number[]]): OrderingType => {
-		return Str.Ord.cmp(left[0], right[0]);
+function concordance(text: string): [RustString, (number | bigint)[]][] {
+	let positions: HashMap<RustString, (number | bigint)[], RandomState> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
 	}, {
 		size: 48,
 		align: 8,
@@ -595,13 +617,85 @@ function concordance(text: string): [string, number[]][] {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
-		identity: "d844f55acf059a49018b3015b5ad7aa2",
+		identity: "df9241ac3c0821c2bf37b0c8a0f712e1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<RustString, (number | bigint)[], RandomState>;
+	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Str.lines(text)), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	})) {
+		const item2: [number | bigint, string] = item;
+		let lineNumber!: number | bigint;
+		let line!: string;
+		const patternValue = item2;
+		true && (lineNumber = patternValue[0], true) && (line = patternValue[1], true);
+		loop2: for (const item3 of Str.splitWhitespace(line)) {
+			const rawWord: string = item3;
+			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
+				return !Char.isAlphanumeric(ch);
+			})), pointed$14629720482148429004_211073, "keeps"));
+			if (!RustString.isEmpty(word)) {
+				const lineNumbers: (number | bigint)[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number | bigint>({
+					size: 8,
+					align: 8,
+					copy: true,
+					freeze: true,
+					name: "usize",
+					identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}));
+				if (Cmp.ne({
+					...Option.PartialEq({
+						...RefRecord.sharedPartialEq({
+							...Usize.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}),
+					isEq: true
+				}, Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1, panicSite18)))) {
+					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1, panicSite19));
+				}
+			}
+		}
+	}
+	let rows: [RustString, (number | bigint)[]][] = Iter.collectVec(HashMap.intoIter(positions), void 0, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
+		identity: "df9241ac3c0821c2bf37b0c8a0f712e1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortBy(rows, (left: [RustString, (number | bigint)[]], right: [RustString, (number | bigint)[]]): OrderingType => {
+		return RustString.Ord.cmp(left[0], right[0]);
+	}, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
+		identity: "df9241ac3c0821c2bf37b0c8a0f712e1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return rows;
 }
-function wrapWords(text: string, width: number): string[] {
-	let lines: string[] = Vec.made(Vec.new(), {
+function wrapWords(text: string, width: number | bigint): RustString[] {
+	let lines: RustString[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -613,36 +707,36 @@ function wrapWords(text: string, width: number): string[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies string[];
-	let current: string = "";
+	}) satisfies RustString[];
+	let current: RustString = RustString.new();
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
-		const separator: number = Usize.cast(!Str.isEmpty(current), "bool");
-		if (!Str.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(Iter.count(Str.chars(current), void 0, panicSite20), separator, panicSite21), Iter.count(Str.chars(word), void 0, panicSite22), panicSite21), width)) {
+		const separator: number | bigint = Usize.cast(!RustString.isEmpty(current), "bool");
+		if (!RustString.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(Iter.count(Str.chars(current.text), void 0, panicSite20)), separator, panicSite21), IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite22)), panicSite21), width)) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
-			}, (value: string) => {
+			}, (value: RustString) => {
 				current = value;
-			}), ""));
+			}), RustString.new()));
 		}
-		if (!Str.isEmpty(current)) {
-			const string_: Ref<string> = ref(() => {
+		if (!RustString.isEmpty(current)) {
+			const string_: Ref<RustString> = ref(() => {
 				return current;
-			}, (value2: string) => {
+			}, (value2: RustString) => {
 				current = value2;
 			});
-			string_.v = Str.push(string_.v, " ");
+			string_.v = RustString.push(string_.v, " ");
 		}
-		const string_2: Ref<string> = ref(() => {
+		const string_2: Ref<RustString> = ref(() => {
 			return current;
-		}, (value3: string) => {
+		}, (value3: RustString) => {
 			current = value3;
 		});
-		string_2.v = Str.pushStr(string_2.v, word);
+		string_2.v = RustString.pushStr(string_2.v, word);
 	}
-	if (!Str.isEmpty(current)) {
+	if (!RustString.isEmpty(current)) {
 		Vec.push(lines, current);
 	}
 	return lines;
@@ -696,11 +790,11 @@ export function main(): undefined {
 	const text: string = "  Rust makes systems programming practical.\nRust makes correctness visible!\n\nΚαλημέρα κόσμε — café costs €5.\nCrab 🦀 says: Rust, rust, RUST.  ";
 	const stats: TextStats = TextStats.analyze(text);
 	let v!: Arguments;
-	const args: [number, number, number] = [
+	const args: [number | bigint, number | bigint, number | bigint] = [
 		stats.lines,
 		stats.words,
 		stats.characters
-	] satisfies [number, number, number];
+	] satisfies [number | bigint, number | bigint, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -748,12 +842,12 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number, number, number] = [
+	const args3: [number | bigint, number | bigint, number | bigint, number | bigint] = [
 		stats.letters,
 		stats.digits,
 		stats.whitespace,
 		stats.punctuation
-	] satisfies [number, number, number, number];
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Usize.Display.fmt),
 		Fmt.arg(args3[1], Usize.Display.fmt),
@@ -814,21 +908,21 @@ export function main(): undefined {
 	]);
 	print(v2);
 	loop: for (const item of lineSummary(text)) {
-		const item2: [number, string, number] = item;
-		let number_!: number;
-		let line!: string;
-		let words!: number;
+		const item2: [number | bigint, RustString, number | bigint] = item;
+		let number_!: number | bigint;
+		let line!: RustString;
+		let words!: number | bigint;
 		const patternValue = item2;
 		true && (number_ = patternValue[0], true) && (line = patternValue[1], true) && (words = patternValue[2], true);
 		let v3!: Arguments;
-		const args5: [number, string, number] = [
+		const args5: [number | bigint, RustString, number | bigint] = [
 			number_,
 			line,
 			words
-		] satisfies [number, string, number];
+		] satisfies [number | bigint, RustString, number | bigint];
 		const args6: Argument[] = [
 			Fmt.arg(args5[0], Usize.Display.fmt),
-			Fmt.arg(args5[1], Str.Display.fmt),
+			Fmt.arg(args5[1], RustString.Display.fmt),
 			Fmt.arg(args5[2], Usize.Display.fmt)
 		] satisfies Argument[];
 		v3 = Fmt.compose([
@@ -874,8 +968,8 @@ export function main(): undefined {
 		print(v3);
 	}
 	let v4!: Arguments;
-	const args7: [string] = [renderReport(stats)] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [renderReport(stats)] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["frequencies\n", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -896,8 +990,8 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const sample: string = item3;
 		let v5!: Arguments;
-		const args9: [string, string] = [initials(sample), sample] satisfies [string, string];
-		const args10: Argument[] = [Fmt.arg(args9[1], Str.Debug.fmt), Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+		const args9: [RustString, string] = [initials(sample), sample] satisfies [RustString, string];
+		const args10: Argument[] = [Fmt.arg(args9[1], Str.Debug.fmt), Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 		v5 = Fmt.compose([
 			"initials ",
 			" => ",
@@ -927,9 +1021,9 @@ export function main(): undefined {
 	}
 	const unicode: string = "naïve café 東京 🦀";
 	let v6!: Arguments;
-	const args11: [number, number, string[]] = [
-		Str.len(unicode),
-		Iter.count(Str.chars(unicode), void 0, panicSite23),
+	const args11: [number | bigint, number | bigint, string[]] = [
+		IntegerCrossing.wideHybrid(Str.len(unicode)),
+		IntegerCrossing.wideHybrid(Iter.count(Str.chars(unicode), void 0, panicSite23)),
 		Iter.collectVec(Str.splitWhitespace(unicode), void 0, {
 			size: 16,
 			align: 8,
@@ -945,7 +1039,7 @@ export function main(): undefined {
 			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies [number, number, string[]];
+	] satisfies [number | bigint, number | bigint, string[]];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Usize.Display.fmt),
 		Fmt.arg(args11[1], Usize.Display.fmt),
@@ -993,9 +1087,7 @@ export function main(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ","), (argument0_: string): string => {
-		return Str.trim(argument0_);
-	}), (part: string): boolean => {
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$14629720482148429004_211560), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), void 0, {
 		size: 16,
@@ -1025,11 +1117,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const repeated: [string, number[]][] = Iter.collectVec(Iter.filter(Vec.intoIter(concordance(text)), (parameter: [string, number[]]): boolean => {
-		let lines!: number[];
+	const repeated: [RustString, (number | bigint)[]][] = Iter.collectVec(Iter.filter(Vec.intoIter<[RustString, (number | bigint)[]]>(concordance(text)), (parameter: [RustString, (number | bigint)[]]): boolean => {
+		let lines!: (number | bigint)[];
 		const patternValue2 = parameter;
 		true && true && (lines = patternValue2[1], true);
-		return Cmp.gt(Usize.PartialOrd, Vec.len(lines), 1);
+		return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(lines)), 1);
 	}), void 0, {
 		size: 48,
 		align: 8,
@@ -1042,12 +1134,12 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
-		identity: "d844f55acf059a49018b3015b5ad7aa2",
+		identity: "df9241ac3c0821c2bf37b0c8a0f712e1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
-	const args15: [[string, number[]][]] = [repeated] satisfies [[string, number[]][]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[string, number[]]>([Str.Debug, Vec.Debug(Usize.Debug)])).fmt)] satisfies Argument[];
+	const args15: [[RustString, (number | bigint)[]][]] = [repeated] satisfies [[RustString, (number | bigint)[]][]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[RustString, (number | bigint)[]]>([RustString.Debug, Vec.Debug(Usize.Debug)])).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["repeated concordance ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -1061,8 +1153,8 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string[]] = [wrapWords("Unicode-aware wrapping counts characters, not UTF-8 bytes.", 18)] satisfies [string[]];
-	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args17: [RustString[]] = [wrapWords("Unicode-aware wrapping counts characters, not UTF-8 bytes.", 18)] satisfies [RustString[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["wrapped ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -1092,3 +1184,33 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
+export const impl0 = { fmt: (arg0: TextStats, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { default: () => {
+	return default_();
+} };
+const pointed$14629720482148429004_210652: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
+}["call"] = (argument0_: string): ToLowercase => {
+	return Char.toLowercase(argument0_);
+};
+Island.registerValue("14629720482148429004:210652", pointed$14629720482148429004_210652);
+const pointed$14629720482148429004_211032: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToUppercase;
+}["call"] = (argument0_: string): ToUppercase => {
+	return Char.toUppercase(argument0_);
+};
+Island.registerValue("14629720482148429004:211032", pointed$14629720482148429004_211032);
+const pointed$14629720482148429004_211073: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
+}["call"] = (argument0_: string): ToLowercase => {
+	return Char.toLowercase(argument0_);
+};
+Island.registerValue("14629720482148429004:211073", pointed$14629720482148429004_211073);
+const pointed$14629720482148429004_211560: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_: string): string => {
+	return Str.trim(argument0_);
+};
+Island.registerValue("14629720482148429004:211560", pointed$14629720482148429004_211560);

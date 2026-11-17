@@ -2,10 +2,11 @@
 source: tooling/tests/generated.rs
 ---
 import "../../fixtures.std-locations.ts";
-import { I32, Str, Fmt, format, unwinding, Location } from "@rydshift/mirror";
+import { I32, Str, RustString, Fmt, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import type { Label } from "./math/detail.ts";
-const panicSite0 = Location.at("fixtures/src/program_modules.rs", 78, 13);
+const panicSite0 = Location.at("fixtures/src/program_modules.rs", 74, 13);
+const panicSite1 = Location.at("fixtures/src/program_modules.rs", 78, 13);
 var SCALECell: {
 	v: number;
 } | undefined;
@@ -18,7 +19,9 @@ function SCALE(): number {
 export function map<
 	T,
 	U,
-	Parameter2 extends (arg0: T) => U
+	Parameter2 extends {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+	}["call"]
 >(value: T, function_: Parameter2, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: Parameter2) => void): U {
 	let live = true;
 	let live2 = true;
@@ -35,7 +38,7 @@ export function map<
 					{
 						let unwound = false;
 						try {
-							v = once(value);
+							v = once(value, panicSite0, Location.std().library.fnOnceCallOnce);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -95,10 +98,10 @@ export function map<
 	}
 }
 export function scale(value: number): number {
-	return I32.Mul.mul(value, SCALE(), panicSite0);
+	return I32.Mul.mul(value, SCALE(), panicSite1);
 }
 export function label(value: string): Label {
-	let v!: string;
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [string] = [value] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -113,6 +116,6 @@ export function label(value: string): Label {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return { 0: v } satisfies Label;
 }

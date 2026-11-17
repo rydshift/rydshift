@@ -2,10 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, Fmt, print, Mem, ok, err, panicArguments, unwinding, Result, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/drop_operands.rs", 29, 5);
-const panicSite1 = Location.at("fixtures/src/drop_operands.rs", 34, 5);
+import { U32, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, Result, Unit, ref, deref, Location, Future } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_operands.rs", 31, 5);
+const panicSite1 = Location.at("fixtures/src/drop_operands.rs", 36, 5);
+const panicSite2 = Location.at("fixtures/src/drop_operands.rs", 102, 18);
+const panicSite3 = Location.at("fixtures/src/drop_operands.rs", 136, 23);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -219,14 +221,84 @@ function takeTwo(left: Noisy, right: Noisy, count2: number): undefined {
 		}
 	}
 }
-function fallible(fail: boolean): Result<number, string> {
+function takeBorrowed(value: Noisy, borrowed: Noisy, count2: number): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string, string, number] = [
+				value[0],
+				borrowed[0],
+				count2
+			] satisfies [string, string, number];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Str.Display.fmt),
+				Fmt.arg(args[1], Str.Display.fmt),
+				Fmt.arg(args[2], U32.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"take borrowed ",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(value);
+			}
+		}
+	}
+}
+function fallible(fail: boolean): Result<number, RustString> {
 	if (fail) {
-		return err(Fmt.display("failed", Str.Display.fmt));
+		return err(RustString.toString("failed", Str.Display));
 	} else {
 		return ok(7);
 	}
 }
-function earlyReturn(fail: boolean): Result<number, string> {
+function earlyReturn(fail: boolean): Result<number, RustString> {
 	const value: Noisy = { 0: "held" } satisfies Noisy;
 	let live = true;
 	{
@@ -239,7 +311,7 @@ function earlyReturn(fail: boolean): Result<number, string> {
 			{
 				let unwound = false;
 				try {
-					const try_: Result<number, string> = fallible(fail);
+					const try_: Result<number, RustString> = fallible(fail);
 					if (!try_.ok) {
 						return err(try_.error);
 					}
@@ -268,7 +340,7 @@ function earlyReturn(fail: boolean): Result<number, string> {
 			{
 				let unwound2 = false;
 				try {
-					const try_2: Result<number, string> = fallible(fail);
+					const try_2: Result<number, RustString> = fallible(fail);
 					if (!try_2.ok) {
 						return err(try_2.error);
 					}
@@ -297,7 +369,7 @@ function earlyReturn(fail: boolean): Result<number, string> {
 			{
 				let unwound3 = false;
 				try {
-					const try_3: Result<number, string> = fallible(fail);
+					const try_3: Result<number, RustString> = fallible(fail);
 					if (!try_3.ok) {
 						return err(try_3.error);
 					}
@@ -527,6 +599,143 @@ function laterOperandsComplete(): undefined {
 		}
 	}
 }
+function interleavedEarlyReturn(fail: boolean): Result<undefined, RustString> {
+	let tmp!: Noisy | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = make("interleaved operand");
+			let s2!: Noisy;
+			let s3!: number;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const t: Noisy = make("interleaved temporary");
+					tmp = t;
+					const s: Noisy = t;
+					const try_: Result<number, RustString> = fallible(fail);
+					if (!try_.ok) {
+						return err(try_.error);
+					}
+					s2 = s;
+					s3 = try_.value;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			takeBorrowed(held, s2, s3);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	return ok(void 0);
+}
+function awaitedOperand(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let tmp!: Noisy | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const held: Noisy = make("async operand");
+				let s2!: Noisy;
+				let s3!: number;
+				let live = true;
+				{
+					let unwound = false;
+					try {
+						const t: Noisy = make("async temporary");
+						tmp = t;
+						const s: Noisy = t;
+						let v!: number;
+						let patternValue: Future<number> = Future.ready(9);
+						let matched: boolean = false;
+						let __awaitee!: Future<number>;
+						if (!matched && (__awaitee = patternValue, true)) {
+							matched = true;
+							let polled!: Poll<number>;
+							while (true) {
+								polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									return Future.Future.poll(value, deref(right), at);
+								} }.poll(ref(() => {
+									return __awaitee;
+								}, (value: Future<number>) => {
+									__awaitee = value;
+								}), _taskContext, panicSite2);
+								if (polled.tag !== "Pending") {
+									break;
+								}
+								_taskContext = yield void 0;
+							}
+							v = polled[0];
+						}
+						if (!matched) {
+							v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+						}
+						s2 = s;
+						s3 = v;
+						live = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live) {
+								dropGlue0(held);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live) {
+								dropGlue0(held);
+							}
+						}
+					}
+				}
+				takeBorrowed(held, s2, s3);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
+					}
+				}
+			}
+		}
+		return;
+	});
+}
 function assignments(): undefined {
 	let value: Noisy = make("old");
 	{
@@ -673,41 +882,115 @@ function overwrite(value: Noisy): undefined {
 	}
 	return;
 }
-export function main(): undefined {
-	let v!: Arguments;
-	const args: [Result<number, string>] = [earlyReturn(false)] satisfies [Result<number, string>];
-	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
-	v = Fmt.compose(["", "\n"], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v);
-	let v2!: Arguments;
-	const args3: [Result<number, string>] = [earlyReturn(true)] satisfies [Result<number, string>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v2);
-	laterOperandsComplete();
-	assignments();
-	print(Fmt.compose(["end\n"], [], []));
-	return;
+export function mainFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let v!: Arguments;
+		const args: [Result<number, RustString>] = [earlyReturn(false)] satisfies [Result<number, RustString>];
+		const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U32.Debug, RustString.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [Result<number, RustString>] = [earlyReturn(true)] satisfies [Result<number, RustString>];
+		const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U32.Debug, RustString.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		let v3!: Arguments;
+		const args5: [Result<undefined, RustString>] = [interleavedEarlyReturn(true)] satisfies [Result<undefined, RustString>];
+		const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["interleaved ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		let v4!: Arguments;
+		const args7: [Result<undefined, RustString>] = [interleavedEarlyReturn(false)] satisfies [Result<undefined, RustString>];
+		const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["interleaved ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+		laterOperandsComplete();
+		let patternValue: Future<undefined> = awaitedOperand();
+		let matched: boolean = false;
+		let __awaitee!: Future<undefined>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			{
+				let unwound = false;
+				try {
+					matched = true;
+					let polled!: Poll<undefined>;
+					while (true) {
+						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee;
+						}, (value: Future<undefined>) => {
+							__awaitee = value;
+						}), _taskContext, panicSite3);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					polled[0];
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Future.drop(__awaitee);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Future.drop(__awaitee);
+					}
+				}
+			}
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		assignments();
+		print(Fmt.compose(["end\n"], [], []));
+		return;
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
 }
 export function panicCaseMovedLocal(): undefined {
 	const value: Noisy = { 0: "moved" } satisfies Noisy;
@@ -924,6 +1207,58 @@ export function panicCaseTwoHeld(): undefined {
 			}
 		}
 	}
+}
+export function panicCaseInterleavedTemporary(): undefined {
+	let tmp!: Noisy | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = make("panic operand");
+			let s!: Noisy;
+			let s2!: number;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const t: Noisy = make("panic temporary");
+					tmp = t;
+					s = t;
+					s2 = boom();
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			takeBorrowed(held, s, s2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	return;
 }
 export function panicCaseStructField(): undefined {
 	const part: Noisy = { 0: "part" } satisfies Noisy;

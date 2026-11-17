@@ -1,0 +1,1020 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U32, U64, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Cmp, some, panicLiteral, unwinding, Option, ref, RefRecord, deref, Ordering, Discriminant, HashMap, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/inout_objects.rs", 65, 9);
+const panicSite1 = Location.at("fixtures/src/inout_objects.rs", 92, 9);
+const panicSite2 = Location.at("fixtures/src/inout_objects.rs", 129, 9);
+const panicSite3 = Location.at("fixtures/src/inout_objects.rs", 146, 15);
+const panicSite4 = Location.at("fixtures/src/inout_objects.rs", 146, 27);
+const panicSite5 = Location.at("fixtures/src/inout_objects.rs", 174, 17);
+function dropGlue0(value: Dyn<{
+	"bump"(arg0: unknown, arg1: number): undefined;
+	"total"(arg0: unknown): number;
+} & {
+	readonly Counter: {
+		"bump"(arg0: unknown, arg1: number): undefined;
+		"total"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Shape = {
+	readonly tag: "Dot";
+} | {
+	readonly tag: "Line";
+	0: number;
+} | {
+	readonly tag: "Rectangle";
+	width: number;
+	height: number;
+};
+export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Dot") {
+		matched = true;
+		return Formatter.writeStr(f, "Dot");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Line" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Line", [__self0], [I32.Debug]);
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Rectangle", ["width", "height"], [__self0_2, __self1], [U8.Debug, U8.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function clone(self: Shape): Shape {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Dot") {
+		matched = true;
+		return ({ tag: "Dot" } satisfies Shape) as Shape;
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Line" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Line",
+			0: I32.Clone.clone(__self0)
+		} satisfies Shape) as Shape;
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
+		matched = true;
+		return ({
+			tag: "Rectangle",
+			width: U8.Clone.clone(__self0_2),
+			height: U8.Clone.clone(__self1)
+		} satisfies Shape) as Shape;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq(self: Shape, other: Shape): boolean {
+	const enum_: Shape = self;
+	const s: number | bigint = enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2;
+	const enum_2: Shape = other;
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Line" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	let __self0_2!: number;
+	let __self1!: number;
+	let __arg10_2!: number;
+	let __arg11!: number;
+	if (b) {
+		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Line" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Line" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U8.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...U8.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export function assertFieldsAreEq(self: Shape): undefined {
+	return;
+}
+export function hash<__H>(self: Shape, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	const enum_: Shape = self;
+	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, state);
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Line" && (__self0 = self[0], true)) {
+		matched = true;
+		return I32.Hash.hash(__self0, state);
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
+		matched = true;
+		U8.Hash.hash(__self0_2, state);
+		return U8.Hash.hash(__self1, state);
+	}
+	if (!matched && true) {
+		matched = true;
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function partialCmp(self: Shape, other: Shape): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Shape, other: Shape): OrderingType {
+	let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
+	let matched: boolean = false;
+	let __self0!: number;
+	let __arg10!: number;
+	if (!matched && true && true && patternValue[0].tag === "Line" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Line" && (__arg10 = patternValue[1][0], true)) {
+		matched = true;
+		return I32.Ord.cmp(__self0, __arg10);
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	let __arg10_2!: number;
+	let __arg11!: number;
+	if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
+		matched = true;
+		let patternValue2: OrderingType = U8.Ord.cmp(__self0_2, __arg10_2);
+		let matched2: boolean = false;
+		if (!matched2 && true && patternValue2 === Ordering.Equal) {
+			matched2 = true;
+			return U8.Ord.cmp(__self1, __arg11);
+		}
+		let cmp2!: OrderingType;
+		if (!matched2 && (cmp2 = patternValue2, true)) {
+			matched2 = true;
+			return cmp2;
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	if (!matched && true) {
+		matched = true;
+		const enum_: Shape = self;
+		const s: number | bigint = enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2;
+		const enum_2: Shape = other;
+		return Isize.Ord.cmp(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Line" ? 1 : 2);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function default_(): Shape {
+	return ({ tag: "Dot" } satisfies Shape) as Shape;
+}
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+type Shown = {
+	0: number;
+};
+export function fmt3(self: Shown, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["shown ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+type Holder = {
+	values: number[];
+};
+type Keyed = {
+	0: number;
+};
+export function hash2<H>(self: Keyed, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	U8.Hash.hash(self[0], state);
+	return;
+}
+export function grow(self: number[]): undefined {
+	Vec.push(self, 9);
+	return;
+}
+type Tally = {
+	0: number;
+};
+export function bump(self: Tally, by: number): undefined {
+	self[0] = U32.add(self[0], by, panicSite0);
+	return;
+}
+export function total(self: Tally): number {
+	return self[0];
+}
+function pushOne(values: number[]): undefined {
+	Vec.push(values, 1);
+	return;
+}
+function reset(values: number[]): undefined {
+	const value: number[] = Vec.made([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.replaceArray(values, value);
+	return;
+}
+function forward(values: number[]): undefined {
+	pushOne(values);
+	Vec.push(values, 2);
+	return;
+}
+function shout(text: Ref<RustString>): undefined {
+	const string_: Ref<RustString> = text;
+	string_.v = RustString.push(string_.v, "!");
+	return;
+}
+function double(values: number[] | SliceMut<number>): undefined {
+	loop: for (const item of Vec.iterMut(values)) {
+		const value: Ref<number> = item;
+		value.v = I32.mul(value.v, 2, panicSite1);
+	}
+	return;
+}
+function fill(map: HashMap<number, number[], RandomState>, key: number): undefined {
+	Vec.push(HashMap.orDefaultValue(HashMap.entry(map, key), Vec.Default<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), key);
+	return;
+}
+function growTwice<G>(grown: G | Ref<G>, dictionary1: {
+	"grow"(arg0: G | Ref<G>): undefined;
+}, drop0?: (value: G) => void): undefined {
+	dictionary1.grow(grown);
+	dictionary1.grow(grown);
+	return;
+}
+function show<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [T] = [value] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function bumpObject(counter: Dyn<{
+	"bump"(arg0: unknown, arg1: number): undefined;
+	"total"(arg0: unknown): number;
+} & {
+	readonly Counter: {
+		"bump"(arg0: unknown, arg1: number): undefined;
+		"total"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): undefined {
+	const dyn: Dyn<{
+		"bump"(arg0: unknown, arg1: number): undefined;
+		"total"(arg0: unknown): number;
+	} & {
+		readonly Counter: {
+			"bump"(arg0: unknown, arg1: number): undefined;
+			"total"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(counter);
+	dyn.vtable.bump(dyn.data, 2);
+	return;
+}
+export function main(): undefined {
+	let values: number[] = Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	pushOne(values);
+	forward(values);
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	reset(values);
+	let v2!: Arguments;
+	const args3: [number[]] = [values] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let holder: Holder = { values: Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Holder;
+	pushOne(holder.values);
+	let v3!: Arguments;
+	const args5: [number[]] = [holder.values] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let text: RustString = RustString.from("hi");
+	shout(ref(() => {
+		return text;
+	}, (value: RustString) => {
+		text = value;
+	}));
+	double(values);
+	const point: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	let v4!: Arguments;
+	const args7: [number, Shown, Point, RustString, number[]] = [
+		I32.Add.add(point.x, point.y, panicSite2),
+		{ 0: 4 } satisfies Shown,
+		point,
+		text,
+		values
+	] satisfies [number, Shown, Point, RustString, number[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], impl9.fmt),
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], impl10.fmt),
+		Fmt.arg(args7[3], RustString.Display.fmt),
+		Fmt.arg(args7[4], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const shapes: Shape[] = Vec.made([
+		({ tag: "Dot" } satisfies Shape) as Shape,
+		({
+			tag: "Line",
+			0: -3
+		} satisfies Shape) as Shape,
+		({
+			tag: "Rectangle",
+			width: 2,
+			height: 5
+		} satisfies Shape) as Shape
+	] satisfies Shape[], {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::inout_objects::Shape",
+		identity: "97430b415ad9439d7a50708609988fbe",
+		discriminant: Discriminant.reader([
+			{
+				name: "Dot",
+				value: 0
+			},
+			{
+				name: "Line",
+				value: 1
+			},
+			{
+				name: "Rectangle",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [Option<Shape>, Shape[]] = [Vec.get(shapes, IntegerCrossing.narrowHybrid(2)), shapes] satisfies [Option<Shape>, Shape[]];
+	const args10: Argument[] = [Fmt.arg(args9[1], Vec.Debug(impl0).fmt), Fmt.arg(args9[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [RustString, Shape, boolean] = [
+		show<Shape[]>(shapes, Vec.Debug(impl0)),
+		impl8.default(),
+		Cmp.lt(impl6, Vec.index(shapes, 1, panicSite3), Vec.index(shapes, 2, panicSite4))
+	] satisfies [RustString, Shape, boolean];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], RustString.Display.fmt),
+		Fmt.arg(args11[1], impl0.fmt),
+		Fmt.arg(args11[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let grown: number[] = Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	growTwice<number[]>(grown, impl12);
+	let v7!: Arguments;
+	const args13: [number[]] = [grown] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let map: HashMap<number, number[], RandomState> = HashMap.new(U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(u8, alloc::vec::Vec<u8>)",
+		identity: "e68b3d0183811ee252fcb5470e635059",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<number, number[], RandomState>;
+	fill(map, 4);
+	fill(map, 4);
+	let v8!: Arguments;
+	const args15: [Option<number[]>] = [HashMap.getBorrowed(map, 4, { borrow: (value: number) => {
+		return value;
+	} }, U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number[]>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let hasher: DefaultHasher = DefaultHasher.new();
+	hash2<DefaultHasher>({ 0: 3 } satisfies Keyed, hasher);
+	let again: DefaultHasher = DefaultHasher.new();
+	U8.Hash.hash(3, again);
+	let v9!: Arguments;
+	const args17: [boolean] = [{
+		...U64.PartialEq,
+		isEq: true
+	}.eq(Hasher.finish(hasher), Hasher.finish(again))] satisfies [boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let tally: Tally = { 0: 1 } satisfies Tally;
+	const vt = impl13;
+	bumpObject({
+		data: tally,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::inout_objects::Tally",
+			identity: "625063647174665d0b53084d488b7c69",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Counter: vt
+		}
+	});
+	const vt2 = impl13;
+	let boxed: Dyn<{
+		"bump"(arg0: unknown, arg1: number): undefined;
+		"total"(arg0: unknown): number;
+	} & {
+		readonly Counter: {
+			"bump"(arg0: unknown, arg1: number): undefined;
+			"total"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: { 0: 10 } satisfies Tally,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::inout_objects::Tally",
+			identity: "625063647174665d0b53084d488b7c69",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Counter: vt2
+		}
+	};
+	{
+		let unwound2 = false;
+		try {
+			const dyn: Dyn<{
+				"bump"(arg0: unknown, arg1: number): undefined;
+				"total"(arg0: unknown): number;
+			} & {
+				readonly Counter: {
+					"bump"(arg0: unknown, arg1: number): undefined;
+					"total"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(boxed);
+			dyn.vtable.bump(dyn.data, 5);
+			bumpObject(boxed);
+			const s: unknown = Vec.new() satisfies unknown;
+			const vt3 = impl13;
+			let counters: Dyn<{
+				"bump"(arg0: unknown, arg1: number): undefined;
+				"total"(arg0: unknown): number;
+			} & {
+				readonly Counter: {
+					"bump"(arg0: unknown, arg1: number): undefined;
+					"total"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>[] = Vec.made([{
+				data: { 0: 0 } satisfies Tally,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					name: "fixtures::inout_objects::Tally",
+					identity: "625063647174665d0b53084d488b7c69",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Counter: vt3
+				}
+			}] satisfies Dyn<{
+				"bump"(arg0: unknown, arg1: number): undefined;
+				"total"(arg0: unknown): number;
+			} & {
+				readonly Counter: {
+					"bump"(arg0: unknown, arg1: number): undefined;
+					"total"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::boxed::Box<dyn fixtures::inout_objects::Counter>",
+				identity: "2290ddcba84fb865e38f7c5be8788ea3",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound = false;
+				try {
+					loop: for (const item of Vec.iterMutObjects(counters)) {
+						const counter: Dyn<{
+							"bump"(arg0: unknown, arg1: number): undefined;
+							"total"(arg0: unknown): number;
+						} & {
+							readonly Counter: {
+								"bump"(arg0: unknown, arg1: number): undefined;
+								"total"(arg0: unknown): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = item;
+						const dyn2: Dyn<{
+							"bump"(arg0: unknown, arg1: number): undefined;
+							"total"(arg0: unknown): number;
+						} & {
+							readonly Counter: {
+								"bump"(arg0: unknown, arg1: number): undefined;
+								"total"(arg0: unknown): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(counter);
+						dyn2.vtable.bump(dyn2.data, 7);
+					}
+					let v10!: Arguments;
+					const s2: number = total(tally);
+					const dyn3: Dyn<{
+						"bump"(arg0: unknown, arg1: number): undefined;
+						"total"(arg0: unknown): number;
+					} & {
+						readonly Counter: {
+							"bump"(arg0: unknown, arg1: number): undefined;
+							"total"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(boxed);
+					const s3: number = s2;
+					const s4: number = dyn3.vtable.total(dyn3.data);
+					const dyn4: Dyn<{
+						"bump"(arg0: unknown, arg1: number): undefined;
+						"total"(arg0: unknown): number;
+					} & {
+						readonly Counter: {
+							"bump"(arg0: unknown, arg1: number): undefined;
+							"total"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(Vec.index(counters, 0, panicSite5));
+					const args19: [number, number, number] = [
+						s3,
+						s4,
+						dyn4.vtable.total(dyn4.data)
+					] satisfies [number, number, number];
+					const args20: Argument[] = [
+						Fmt.arg(args19[0], U32.Display.fmt),
+						Fmt.arg(args19[1], U32.Display.fmt),
+						Fmt.arg(args19[2], U32.Display.fmt)
+					] satisfies Argument[];
+					v10 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args20, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v10);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(counters);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(counters);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Dyn.drop(boxed);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Dyn.drop(boxed);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Shape, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { hash: <__H>(arg0: Shape, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl6 = { partialCmp: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl7 = { cmp: (arg0: Shape, arg1: Shape) => {
+	return cmp(arg0, arg1);
+} };
+export const impl8 = { default: () => {
+	return default_();
+} };
+export const impl9 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl10 = { fmt: (arg0: Shown, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl11 = { hash: <H>(arg0: Keyed, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+export const impl12 = { grow: (arg0: number[] | Ref<number[]>) => {
+	return grow(deref(arg0));
+} };
+export const impl13 = {
+	bump: (arg0: Tally | Ref<Tally>, arg1: number) => {
+		return bump(deref(arg0), arg1);
+	},
+	total: (arg0: Tally) => {
+		return total(arg0);
+	}
+};

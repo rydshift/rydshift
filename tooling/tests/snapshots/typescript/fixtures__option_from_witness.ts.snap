@@ -1,0 +1,104 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, RustString, Fmt, print, some, unwinding, Option, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/option_from_witness.rs", 4, 5);
+function convert<
+	Target,
+	Source
+>(value: Source, dictionary2: {
+	readonly from: (value: Source, at?: Location) => Target;
+}, drop0?: (value: Target) => void, drop1?: (value: Source) => void): Target {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary2.from(value, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const number_: Option<number> = convert<Option<number>, number>(3, { from: (value: number) => {
+		return some(value);
+	} });
+	const nested: Option<Option<number>> = convert<Option<Option<number>>, Option<number>>(null, { from: (value: Option<number>) => {
+		return some(value);
+	} });
+	const text: Option<RustString> = convert<Option<RustString>, RustString>(RustString.from("held"), { from: (value: RustString) => {
+		return some(value);
+	} });
+	let v!: Arguments;
+	const args: [Option<number>, Option<Option<number>>, Option<RustString>] = [
+		number_,
+		nested,
+		text
+	] satisfies [Option<number>, Option<Option<number>>, Option<RustString>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args[1], Option.Debug(Option.Debug(U8.Debug)).fmt),
+		Fmt.arg(args[2], Option.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

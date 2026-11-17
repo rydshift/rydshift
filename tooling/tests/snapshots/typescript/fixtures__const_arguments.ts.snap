@@ -2,10 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I16, I32, I128, U8, U16, U64, Char, Str, Fmt, print, Location } from "@rydshift/mirror";
+import { I16, I32, I128, U8, U16, U64, Bool, Char, Str, Fmt, print, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/const_arguments.rs", 8, 9);
-const panicSite1 = Location.at("fixtures/src/const_arguments.rs", 37, 5);
+const panicSite0 = Location.at("fixtures/src/const_arguments.rs", 10, 9);
+const panicSite1 = Location.at("fixtures/src/const_arguments.rs", 43, 5);
 type Scaled = {};
 const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
 	return I32.Mul.mul(value, I32.cast(FACTOR, "i8"), panicSite0);
@@ -32,8 +32,19 @@ function flag(ON: boolean): string {
 function letter(C: string): string {
 	return C;
 }
+function text(TEXT: string): string {
+	return TEXT;
+}
 function forwarded(N: number): number {
 	return U16.Add.add(U16.cast(byte(N), "u8"), 1, panicSite1);
+}
+function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
+	return [
+		ASSUMPTIONS[0],
+		ASSUMPTIONS[1],
+		ASSUMPTIONS[2],
+		ASSUMPTIONS[3]
+	] satisfies [boolean, boolean, boolean, boolean];
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -205,8 +216,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number, number] = [Scaled.apply({} satisfies Scaled, 5, -3), Scaled.apply({} satisfies Scaled, 2, 127)] satisfies [number, number];
-	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
+	const args11: [string, string] = [text("hello"), text("🦀 shift")] satisfies [string, string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
 		" ",
@@ -233,5 +244,59 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
+	let v7!: Arguments;
+	const args13: [number, number] = [Scaled.apply({} satisfies Scaled, 5, -3), Scaled.apply({} satisfies Scaled, 2, 127)] satisfies [number, number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [[boolean, boolean, boolean, boolean]] = [assumed([
+		false,
+		false,
+		true,
+		false
+	] satisfies [boolean, boolean, boolean, boolean])] satisfies [[boolean, boolean, boolean, boolean]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[boolean, boolean, boolean, boolean]>([
+		Bool.Debug,
+		Bool.Debug,
+		Bool.Debug,
+		Bool.Debug
+	]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
 	return;
 }

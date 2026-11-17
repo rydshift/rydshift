@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I16, I32, U8, U64, Usize, IntegerCrossing, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Weak, Ordering, RangeFull, Discriminant, BTreeMap, VecDeque, BinaryHeap, Unwind, ManuallyDrop, ExitCode, Iter, Location, Future, Waker, Context, Bound, Pin, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I16, I32, U8, U64, Usize, IntegerCrossing, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, some, panicLiteral, unwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Weak, Ordering, RangeFull, Discriminant, BTreeMap, VecDeque, BinaryHeap, Unwind, ManuallyDrop, ExitCode, Iter, Location, Future, Waker, Context, Bound, Pin, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Poll, AtomicType } from "@rydshift/mirror";
 import { run } from "./std_bounds_tour/iterators.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_bounds_tour.rs", 35, 33);
@@ -655,7 +655,7 @@ export function default_(): DefaultBomb {
 	}.eq(index, 2)) {
 		Unwind.panicAny("default failed", "24c161f26c70c1f1b9f602dc5fe9f65c", {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}, panicSite5);
 	}
 	return { 0: index } satisfies DefaultBomb;
@@ -989,7 +989,7 @@ function markersAndDefaults(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}));
 			BinaryHeap.push(heap, RustString.from("heap"));
@@ -1847,7 +1847,7 @@ function windows(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -2306,9 +2306,7 @@ function owners(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), (argument0_: string): RustString => {
-		return RustString.toString(argument0_, Str.Display);
-	}), void 0, {
+	const args9: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$1743228593190514389_197410), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2320,7 +2318,7 @@ function owners(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -2449,3 +2447,9 @@ export const impl24 = {
 export const impl25 = { asRef: (arg0: Name) => {
 	return asRef(arg0);
 } };
+const pointed$1743228593190514389_197410: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: string): RustString => {
+	return RustString.toString(argument0_, Str.Display);
+};
+Island.registerValue("1743228593190514389:197410", pointed$1743228593190514389_197410);

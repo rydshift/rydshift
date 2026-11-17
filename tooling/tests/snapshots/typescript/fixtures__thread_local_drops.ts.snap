@@ -2,15 +2,17 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Bool, Str, Fmt, print, LocalKey, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/thread_local_drops.rs", 13, 54);
-const panicSite1 = Location.at("fixtures/src/thread_local_drops.rs", 50, 50);
-const panicSite2 = Location.at("fixtures/src/thread_local_drops.rs", 51, 53);
-const panicSite3 = Location.at("fixtures/src/thread_local_drops.rs", 52, 15);
-const panicSite4 = Location.at("fixtures/src/thread_local_drops.rs", 57, 53);
-const panicSite5 = Location.at("fixtures/src/thread_local_drops.rs", 58, 50);
-const panicSite6 = Location.at("fixtures/src/thread_local_drops.rs", 59, 5);
+const panicSite1 = Location.at("fixtures/src/thread_local_drops.rs", 58, 50);
+const panicSite2 = Location.at("fixtures/src/thread_local_drops.rs", 59, 53);
+const panicSite3 = Location.at("fixtures/src/thread_local_drops.rs", 79, 53);
+const panicSite4 = Location.at("fixtures/src/thread_local_drops.rs", 80, 50);
+const panicSite5 = Location.at("fixtures/src/thread_local_drops.rs", 81, 5);
+const panicSite6 = Location.at("fixtures/src/thread_local_drops.rs", 88, 9);
+const panicSite7 = Location.at("fixtures/src/thread_local_drops.rs", 96, 9);
+const panicSite8 = Location.at("fixtures/src/thread_local_drops.rs", 104, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
@@ -18,9 +20,12 @@ function dropGlue0(value: RefCell<Noisy>): void {
 	dropGlue1(RefCell.intoInner(value));
 }
 function dropGlue2(value: Maker): void {
-	drop_3(value);
+	drop_4(value);
 }
 function dropGlue3(value: Late): void {
+	drop_3(value);
+}
+function dropGlue4(value: Capture): void {
 	drop_2(value);
 }
 type Noisy = {
@@ -83,13 +88,34 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
+type Capture = {
+	0: string;
+};
+export function drop_2(self: Capture): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop closure ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
 type Late = {};
-export function drop_2(self: Late): undefined {
+export function drop_3(self: Late): undefined {
 	print(Fmt.compose(["drop late\n"], [], []));
 	return;
 }
 type Maker = {};
-export function drop_3(self: Maker): undefined {
+export function drop_4(self: Maker): undefined {
 	print(Fmt.compose(["drop maker\n"], [], []));
 	LocalKey.with(LATE(), (_: Late): undefined => {
 		print(Fmt.compose(["  late made while dropping\n"], [], []));
@@ -141,7 +167,7 @@ var LATECell: {
 } | undefined;
 function LATE(): LocalKey<Late> {
 	if (LATECell === void 0) {
-		LATECell = { v: LocalKey.new((): Late => {
+		LATECell = { v: LocalKey.newConstant((): Late => {
 			let v!: Late;
 			v = {} satisfies Late;
 			return v;
@@ -247,23 +273,191 @@ export function main(): undefined {
 		}
 		return;
 	});
-	LocalKey.setCell(COUNT(), U32.Add.add(LocalKey.get(COUNT()), 1, panicSite3));
-	let v3!: Arguments;
-	const args5: [number] = [LocalKey.get(COUNT())] satisfies [number];
-	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
-	v3 = Fmt.compose(["main ends with count ", "\n"], args6, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v3);
-	return;
+	const capture: Capture = { 0: "update" } satisfies Capture;
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			const s: LocalKey<Cell<number>> = COUNT();
+			live = false;
+			const capture2: Capture = capture;
+			let owned = true;
+			const closure: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = Closure.owning((count: number): number => {
+				return U32.saturatingAdd(count, 1);
+			}, (): void => {
+				if (owned) {
+					dropGlue4(capture2);
+				}
+			});
+			let v3!: undefined;
+			{
+				let unwound3 = false;
+				try {
+					v3 = LocalKey.update(s, closure);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Closure.drop(closure);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const capture3: Capture = { 0: "with_borrow" } satisfies Capture;
+			let live2 = true;
+			{
+				let unwound7 = false;
+				try {
+					const s2: LocalKey<RefCell<Noisy>> = FIRST();
+					live2 = false;
+					const capture4: Capture = capture3;
+					let owned2 = true;
+					const closure2: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"] = Closure.owning((first2: Noisy): undefined => {
+						let v4!: Arguments;
+						const args5: [string] = [first2[0]] satisfies [string];
+						const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+						v4 = Fmt.compose(["borrowed ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v4);
+						return;
+					}, (): void => {
+						if (owned2) {
+							dropGlue4(capture4);
+						}
+					});
+					let v5!: undefined;
+					{
+						let unwound4 = false;
+						try {
+							v5 = LocalKey.withBorrow(s2, closure2);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								Closure.drop(closure2);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								Closure.drop(closure2);
+							}
+						}
+					}
+					const capture5: Capture = { 0: "with_borrow_mut" } satisfies Capture;
+					let live3 = true;
+					{
+						let unwound6 = false;
+						try {
+							const s3: LocalKey<RefCell<Noisy>> = FIRST();
+							live3 = false;
+							const capture6: Capture = capture5;
+							let owned3 = true;
+							const closure3: {
+								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+							}["call"] = Closure.owning((first3: Noisy): undefined => {
+								first3[0] = "changed";
+								return;
+							}, (): void => {
+								if (owned3) {
+									dropGlue4(capture6);
+								}
+							});
+							let v6!: undefined;
+							{
+								let unwound5 = false;
+								try {
+									v6 = LocalKey.withBorrowMutObject(s3, closure3);
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										Closure.drop(closure3);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										Closure.drop(closure3);
+									}
+								}
+							}
+							let v7!: Arguments;
+							const args7: [number] = [LocalKey.get(COUNT())] satisfies [number];
+							const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+							v7 = Fmt.compose(["main ends with count ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v7);
+							return;
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live3) {
+									dropGlue4(capture5);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live3) {
+									dropGlue4(capture5);
+								}
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live2) {
+							dropGlue4(capture3);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live2) {
+							dropGlue4(capture3);
+						}
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					dropGlue4(capture);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					dropGlue4(capture);
+				}
+			}
+		}
+	}
 }
 export function panicCaseDroppedAfterAPanic(): undefined {
 	LocalKey.with(SECOND(), (second: RefCell<Noisy>): undefined => {
@@ -272,7 +466,7 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const t: BorrowRef<Noisy> = RefCell.borrow(second, panicSite4);
+				const t: BorrowRef<Noisy> = RefCell.borrow(second, panicSite3);
 				tmp = t;
 				const args: [string] = [t.v[0]] satisfies [string];
 				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -312,7 +506,7 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 			let unwound2 = false;
 			try {
 				let v2!: Arguments;
-				const t2: BorrowRef<Noisy> = RefCell.borrow(first, panicSite5);
+				const t2: BorrowRef<Noisy> = RefCell.borrow(first, panicSite4);
 				tmp2 = t2;
 				const args3: [string] = [t2.v[0]] satisfies [string];
 				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -346,5 +540,172 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		}
 		return;
 	});
-	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite6);
+	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
 }
+export function panicCaseUpdateDropsClosure(): undefined {
+	const capture: Capture = { 0: "update panic" } satisfies Capture;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: LocalKey<Cell<number>> = COUNT();
+			live = false;
+			const capture2: Capture = capture;
+			let owned = true;
+			const closure: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = Closure.owning((_count: number): never => {
+				panicArguments(Fmt.compose(["update closure panics"], [], []), panicSite6);
+			}, (): void => {
+				if (owned) {
+					dropGlue4(capture2);
+				}
+			});
+			let v!: undefined;
+			{
+				let unwound = false;
+				try {
+					v = LocalKey.update(s, closure);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue4(capture);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue4(capture);
+				}
+			}
+		}
+	}
+}
+export function panicCaseWithBorrowDropsClosure(): undefined {
+	const capture: Capture = { 0: "with_borrow panic" } satisfies Capture;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: LocalKey<RefCell<Noisy>> = FIRST();
+			live = false;
+			const capture2: Capture = capture;
+			let owned = true;
+			const closure: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): never;
+			}["call"] = Closure.owning((_first: Noisy): never => {
+				panicArguments(Fmt.compose(["with_borrow closure panics"], [], []), panicSite7);
+			}, (): void => {
+				if (owned) {
+					dropGlue4(capture2);
+				}
+			});
+			let v!: never;
+			{
+				let unwound = false;
+				try {
+					v = LocalKey.withBorrow(s, closure);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue4(capture);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue4(capture);
+				}
+			}
+		}
+	}
+}
+export function panicCaseWithBorrowMutDropsClosure(): undefined {
+	const capture: Capture = { 0: "with_borrow_mut panic" } satisfies Capture;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: LocalKey<RefCell<Noisy>> = FIRST();
+			live = false;
+			const capture2: Capture = capture;
+			let owned = true;
+			const closure: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): never;
+			}["call"] = Closure.owning((_first: Noisy): never => {
+				panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
+			}, (): void => {
+				if (owned) {
+					dropGlue4(capture2);
+				}
+			});
+			let v!: never;
+			{
+				let unwound = false;
+				try {
+					v = LocalKey.withBorrowMutObject(s, closure);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue4(capture);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue4(capture);
+				}
+			}
+		}
+	}
+}
+Island.registerValue("14629720482148429004:6703", FIRST());
+Island.registerValue("14629720482148429004:6704", SECOND());
+Island.registerValue("14629720482148429004:6705", MAKER());
+Island.registerValue("14629720482148429004:6706", LATE());
+Island.registerValue("14629720482148429004:6707", COUNT());

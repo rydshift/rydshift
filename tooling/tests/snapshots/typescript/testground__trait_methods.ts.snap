@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Dyn, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RefRecord, deref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Discriminant, Iter, Location, Poll } from "@rydshift/mirror";
+import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RefRecord, deref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Discriminant, Iter, Layouts, Location, Poll, Browser } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, RcValue, Formatter, SliceMut, FmtError, AtomicType, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/trait_methods.rs", 37, 9);
 const panicSite1 = Location.at("tooling/testground/src/trait_methods.rs", 51, 5);
@@ -39,6 +39,7 @@ function dropGlue3(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -247,6 +248,7 @@ function receivers(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<unknown>> = {
 		data: Rc.new({ side: 3 } satisfies Square),
 		layout: {
@@ -255,7 +257,7 @@ function receivers(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_methods::Square",
-			identity: "efd8f0c3f7b154ca2aa6d08aadb1091c",
+			identity: "a8ffaf849becebf5c8a21c72db2a9997",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -280,6 +282,7 @@ function receivers(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<unknown>> = shape;
 			const other: Dyn<{
 				"area"(arg0: unknown): number;
@@ -293,6 +296,7 @@ function receivers(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -315,6 +319,7 @@ function receivers(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = shape;
 					const dyn: Dyn<{
 						"area"(arg0: unknown): number;
@@ -328,6 +333,7 @@ function receivers(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref({
 						data: fat2.data.value,
 						layout: fat2.layout,
@@ -347,6 +353,7 @@ function receivers(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = deref(shape);
 					const args: [number, number] = [s, dyn2.vtable.consume(dyn2.data)] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -389,6 +396,7 @@ function receivers(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = other;
 					const s2: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data));
 					live2 = false;
@@ -404,6 +412,7 @@ function receivers(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = deref(other);
 					const args3: [number | bigint, number] = [s2, dyn3.vtable.consume(dyn3.data)] satisfies [number | bigint, number];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -446,6 +455,7 @@ function receivers(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = {
 						data: Rc.new({ side: 4 } satisfies Square),
 						layout: {
@@ -454,7 +464,7 @@ function receivers(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::trait_methods::Square",
-							identity: "efd8f0c3f7b154ca2aa6d08aadb1091c",
+							identity: "a8ffaf849becebf5c8a21c72db2a9997",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -480,6 +490,7 @@ function receivers(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}, Rc<unknown>> = {
 								data: Rc.new({ side: 5 } satisfies Square),
 								layout: {
@@ -488,7 +499,7 @@ function receivers(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::trait_methods::Square",
-									identity: "efd8f0c3f7b154ca2aa6d08aadb1091c",
+									identity: "a8ffaf849becebf5c8a21c72db2a9997",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -515,6 +526,7 @@ function receivers(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}, Rc<unknown>> = deref(arc);
 									const s3: RustString = dyn4.vtable.shared(dyn4.data);
 									live4 = false;
@@ -530,6 +542,7 @@ function receivers(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>>(generic, {
 										area: (arg0: Dyn<{
 											"area"(arg0: unknown): number;
@@ -543,6 +556,7 @@ function receivers(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}>): number => {
 											return arg0.vtable.area(arg0.data);
 										},
@@ -558,6 +572,7 @@ function receivers(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}, Rc<unknown>>): number => {
 											return arg0.vtable.consume(arg0.data);
 										},
@@ -573,6 +588,7 @@ function receivers(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}, Rc<unknown>>): RustString => {
 											return arg0.vtable.shared(arg0.data);
 										}
@@ -588,6 +604,7 @@ function receivers(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>): void => {
 										Dyn.drop(value);
 									})] satisfies [RustString, number];
@@ -1729,10 +1746,14 @@ export function spoken4(self: Held2): RustString {
 }
 function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
-}, drop0?: (value: T) => void): RustString[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (argument0: T): RustString => {
-		return dictionary1.spoken(argument0);
-	}), void 0, {
+}, layout0: SortLayout, drop0?: (value: T) => void): RustString[] {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustString => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1744,7 +1765,7 @@ function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -2028,8 +2049,24 @@ function namesAndParsing(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [RustString[], RustString[], RustString, RustString] = [
-		allSpoken<Tile>([{ 0: 3 } satisfies Tile, { 0: 4 } satisfies Tile] satisfies Tile[], impl13),
-		allSpoken<number>([5] satisfies number[], impl14),
+		allSpoken<Tile>([{ 0: 3 } satisfies Tile, { 0: 4 } satisfies Tile] satisfies Tile[], impl13, {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::trait_methods::Tile",
+			identity: "d3ec5801f0d9126385a05fbb47b1fc26",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		allSpoken<number>([5] satisfies number[], impl14, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
 		left(),
 		right()
 	] satisfies [RustString[], RustString[], RustString, RustString];
@@ -2240,7 +2277,7 @@ function namesAndParsing(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::trait_methods::Point",
-			identity: "98dffad95d8121c4fb3fe0dd626c03c2",
+			identity: "539eb59cc010081f9edc438751db0e53",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [Result<bigint[], ParseIntError>, Result<bigint[], ParseIntError>, Result<Point[], RustString>];
@@ -3316,3 +3353,52 @@ export const impl19 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
 export const impl20 = { fromStr: (arg0: string) => {
 	return fromStr(arg0);
 } };
+(function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"spoken"(arg0: T): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustString => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]];
+})(void 0 as never, impl13, {
+	size: 4,
+	align: 4,
+	copy: false,
+	freeze: true,
+	name: "testground::trait_methods::Tile",
+	identity: "d3ec5801f0d9126385a05fbb47b1fc26",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"spoken"(arg0: T): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustString => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]];
+})(void 0 as never, impl14, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:1743228593190514389:5394", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"spoken"(arg0: T): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustString => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]];
+} as never);

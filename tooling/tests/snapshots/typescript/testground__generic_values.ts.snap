@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { moreBasics, basics } from "./generic_values/basics.ts";
 const panicSite0 = Location.at("tooling/testground/src/generic_values.rs", 14, 11);
@@ -213,8 +213,9 @@ function orComputed<T>(value: Option<T>, fallback: T, dictionary1: {
 			{
 				let unwound = false;
 				try {
+					const fallback2: T = fallback;
 					s = (): T => {
-						return dictionary1.clone(fallback, panicSite2);
+						return dictionary1.clone(fallback2, panicSite2);
 					};
 					live2 = false;
 				} catch (thrown) {
@@ -355,11 +356,15 @@ function firstIfLast<T>(values: T[] | SliceMut<T>, dictionary1: {
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): Option<T> {
-	return Option.andThen(Vec.first(values), (first: T): Option<T> => {
-		return Option.map(Option.filter(Vec.last(values), (last: T): boolean => {
+	const s2: Option<T> = Vec.first(values);
+	const values2: T[] | SliceMut<T> = values;
+	return Option.andThen(s2, (first: T): Option<T> => {
+		const s: Option<T> = Option.filter(Vec.last(values2), (last: T): boolean => {
 			return RefRecord.sharedPartialEq(dictionary2).eq(last, first);
-		}), (_: T): T => {
-			return dictionary1.clone(first, panicSite6);
+		});
+		const first2: T = first;
+		return Option.map(s, (_: T): T => {
+			return dictionary1.clone(first2, panicSite6);
 		});
 	});
 }
@@ -1306,7 +1311,7 @@ function options(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))
 	] satisfies [string, number[] | SliceMut<number>, RustString[]];
@@ -2052,9 +2057,21 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 	readonly last?: ((iterator: Parameter0) => Option<number>) | undefined;
 	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<number>) | undefined;
 	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<number>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<number>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<number>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
-}, drop0?: (value: Parameter0) => void): number {
+}, layout0: SortLayout, drop0?: (value: Parameter0) => void): number {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -2068,9 +2085,13 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 			{
 				let unwound = false;
 				try {
-					s = (argument0_: number): number => {
-						return U32.cast(argument0_, "u8");
-					};
+					s = (Island.instanceValue("1743228593190514389:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: number): number => {
+							return U32.cast(argument0_, "u8");
+						};
+					}) as unknown) as {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -2446,6 +2467,7 @@ function objectSize(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): number | bigint {
 	const dyn: Dyn<{
 		"size"(arg0: unknown): number | bigint;
@@ -2457,6 +2479,7 @@ function objectSize(value: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(value);
 	return dyn.vtable.size(dyn.data);
 }
@@ -2500,6 +2523,20 @@ function items(): undefined {
 					});
 				});
 			}
+		}, {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::into_iter::IntoIter<u8>",
+			identity: "a0b6ccfbbc93ad662d3c7580ff295975",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [RustString, RustString, RustString, number];
 	const args2: Argument[] = [
@@ -2666,7 +2703,7 @@ function items(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::generic_values::Crab",
-			identity: "313e1e70864534064aa8510899478f3c",
+			identity: "693e7dd0ac6ac1ea4d2d7cf9e8e5a4a9",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -3105,7 +3142,7 @@ function items(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::generic_values::Large",
-				identity: "f57d0de626e6e8e1aaaf1f29fe98e4a5",
+				identity: "b5a1923444faaf181442e562edf1cf8c",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -3306,3 +3343,90 @@ export function impl15(F: number, supertrait0: {
 	};
 	return record2;
 }
+(function<Parameter0>(bytes: Parameter0, dictionary2: {
+	readonly next: (iterator: Parameter0) => Option<number>;
+	readonly sizeHint?: ((iterator: Parameter0) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter0) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter0) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<number>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<number>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<number>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, {
+	next: (iterator: ArrayIter<number>) => {
+		return Iter.next(iterator);
+	},
+	sizeHint: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	}
+}, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 1n,
+		end: 18446744073709551615n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::vec::into_iter::IntoIter<u8>",
+	identity: "a0b6ccfbbc93ad662d3c7580ff295975",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:1743228593190514389:1668", function<Parameter0>(bytes: Parameter0, dictionary2: {
+	readonly next: (iterator: Parameter0) => Option<number>;
+	readonly sizeHint?: ((iterator: Parameter0) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter0) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter0) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<number>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<number>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<number>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:75326:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);

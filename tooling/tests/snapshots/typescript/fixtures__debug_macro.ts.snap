@@ -2,16 +2,16 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, F64, Bool, Str, Fmt, print } from "@rydshift/mirror";
+import { I32, F64, Bool, Str, RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export type TestStruct = {
-	fieldName: string;
+	fieldName: RustString;
 	numberValue: number;
 	isEnabled: boolean;
 };
 export const TestStruct = {
-	getFieldName: function(self: TestStruct): string {
-		return Str.Clone.clone(self.fieldName);
+	getFieldName: function(self: TestStruct): RustString {
+		return RustString.Clone.clone(self.fieldName);
 	},
 	getNumber: function(self: TestStruct): number {
 		return self.numberValue;
@@ -105,13 +105,13 @@ export function testPrecisionFormatting(): undefined {
 }
 export function testStructFields(): undefined {
 	const testObj: TestStruct = {
-		fieldName: Fmt.display("test", Str.Display.fmt),
+		fieldName: RustString.toString("test", Str.Display),
 		numberValue: 42,
 		isEnabled: true
 	} satisfies TestStruct;
 	let v!: Arguments;
-	const args: [string] = [testObj.fieldName] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [testObj.fieldName] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Field: ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -158,13 +158,13 @@ export function testStructFields(): undefined {
 }
 export function testMethodCalls(): undefined {
 	const testObj: TestStruct = {
-		fieldName: Fmt.display("test", Str.Display.fmt),
+		fieldName: RustString.toString("test", Str.Display),
 		numberValue: 42,
 		isEnabled: true
 	} satisfies TestStruct;
 	let v!: Arguments;
-	const args: [string] = [TestStruct.getFieldName(testObj)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [TestStruct.getFieldName(testObj)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Name: ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",

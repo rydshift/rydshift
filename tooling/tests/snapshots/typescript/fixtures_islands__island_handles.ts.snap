@@ -2,14 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I64, U8, U32, Bool, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, FmtError, Handle } from "@rydshift/mirror";
+import { I64, U8, U32, IntegerCrossing, Bool, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, SliceMut, FmtError, Handle } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("fixtures/islands/src/island_handles.rs", 178, 57);
 const panicSite1 = Location.at("fixtures/islands/src/island_handles.rs", 188, 25);
 const panicSite2 = Location.at("fixtures/islands/src/island_handles.rs", 223, 31);
 function dropGlue0(value: Cell): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:89", value);
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:92", value);
 }
 function dropGlue1(value: Result<Cell, ParseIntError>): void {
 	if (value.ok) {
@@ -38,10 +38,10 @@ function dropGlue3(value: Pair): void {
 	}
 }
 function dropGlue4(value: Text): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:115", value);
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:118", value);
 }
 function dropGlue5(value: Bits): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:124", value);
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:127", value);
 }
 export type Cell = Handle;
 export const Cell = {
@@ -49,7 +49,7 @@ export const Cell = {
 		const call = Island.begin();
 		Island.text.encode(call, label);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:96", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:99", call);
 		const value2 = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -57,7 +57,7 @@ export const Cell = {
 	get: function(self: Cell): bigint {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:98", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:101", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -66,13 +66,13 @@ export const Cell = {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:99", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:102", call);
 		Island.finish(answer);
 	},
 	label: function(self: Cell): RustString {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:100", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:103", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -101,30 +101,24 @@ export function fmt(self: Cell, formatter: Formatter): Result<undefined, FmtErro
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:105", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:108", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export const impl5 = { fmt: (arg0: Cell, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function fmt2(self: Cell, formatter: Formatter): Result<undefined, FmtError> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:107", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:110", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export const impl6 = { fmt: (arg0: Cell, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function larger(left: Cell, right: Cell): Cell {
 	let live = true;
 	let live2 = true;
@@ -175,15 +169,19 @@ export function larger(left: Cell, right: Cell): Cell {
 	}
 }
 export function parse(label: string, text: string): Result<Cell, RustString> {
-	const held: Result<Cell, ParseIntError> = Result.map(I64.fromStr(text), (value: bigint): Cell => {
-		return Cell.make(label, value);
+	const s: Result<bigint, ParseIntError> = I64.fromStr(text);
+	const label2: string = label;
+	const held: Result<Cell, ParseIntError> = Result.map(s, (value: bigint): Cell => {
+		return Cell.make(label2, value);
 	});
-	let s!: (arg0: ParseIntError) => RustString;
+	let s2!: {
+		"call"(arg0: ParseIntError, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"];
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			s = (error: ParseIntError): RustString => {
+			s2 = (error: ParseIntError): RustString => {
 				let v!: RustString;
 				let v2!: Arguments;
 				const args: [string, ParseIntError] = [text, error] satisfies [string, ParseIntError];
@@ -233,16 +231,21 @@ export function parse(label: string, text: string): Result<Cell, RustString> {
 			}
 		}
 	}
-	return Result.mapErr(held, s);
+	return Result.mapErr(held, s2);
 }
 export function holding(label: string, value: bigint): Option<Cell> {
-	return Option.boolThen(Cmp.ne(I64.PartialEq, value, 0n), (): Cell => {
-		return Cell.make(label, value);
+	const s: boolean = Cmp.ne({
+		...I64.PartialEq,
+		isEq: true
+	}, value, 0n);
+	const label2: string = label;
+	return Option.boolThen(s, (): Cell => {
+		return Cell.make(label2, value);
 	});
 }
-export function total(cells: Cell[]): bigint {
-	return Iter.sum(Iter.map(Vec.iter(cells), (cell: Cell): bigint => {
-		return Cell.get(cell);
+export function total(cells: Cell[] | SliceMut<Cell>): bigint {
+	return Iter.sum(Iter.map(Vec.iter(cells), (cell2: Cell): bigint => {
+		return Cell.get(cell2);
 	}), I64);
 }
 export function replace(slot: Cell, with_: Cell): undefined {
@@ -285,9 +288,9 @@ export function replace(slot: Cell, with_: Cell): undefined {
 		}
 	}
 }
-export function largest(cells: Cell[]): Option<Cell> {
-	return Iter.maxByKey(Vec.iter(cells), (cell: Cell): bigint => {
-		return Cell.get(cell);
+export function largest(cells: Cell[] | SliceMut<Cell>): Option<Cell> {
+	return Iter.maxByKey(Vec.iter(cells), (cell2: Cell): bigint => {
+		return Cell.get(cell2);
 	}, I64.Ord, I64.PartialOrd);
 }
 type Pair = {
@@ -299,7 +302,7 @@ export const Text = {
 	of: function(text: string): Text {
 		const call = Island.begin();
 		Island.text.encode(call, text);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:122", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:125", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -307,7 +310,7 @@ export const Text = {
 	text: function(self: Text): RustString {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:123", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:126", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -316,32 +319,26 @@ export const Text = {
 export function clone(self: Text): Text {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:117", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:120", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export const impl7 = { clone: (arg0: Text) => {
-	return clone(arg0);
-} };
 export function eq(self: Text, other: Text): boolean {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.handle.encode(call, other);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:120", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:123", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export const impl9 = { eq: (arg0: Text, arg1: Text) => {
-	return eq(arg0, arg1);
-} };
 export type Bits = Handle;
 export const Bits = {
 	of: function(float: number): Bits {
 		const call = Island.begin();
 		Island.f32.encode(call, float);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:126", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:129", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -349,15 +346,15 @@ export const Bits = {
 	integer: function(self: Bits): number {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:127", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:130", call);
 		const value = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value;
 	}
 };
-function show(cell: Cell): undefined {
+function show(cell2: Cell): undefined {
 	let v!: Arguments;
-	const args: [RustString, bigint] = [Cell.label(cell), Cell.get(cell)] satisfies [RustString, bigint];
+	const args: [RustString, bigint] = [Cell.label(cell2), Cell.get(cell2)] satisfies [RustString, bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -415,7 +412,7 @@ export function main(): undefined {
 				}
 			}
 			print(Fmt.compose(["after the block\n"], [], []));
-			let cells: Cell[] = Iter.collectVec(Iter.map(RangeInclusive.new(1n, 3n, I64), (index: bigint): Cell => {
+			let cells: Cell[] = Iter.collectVec(Iter.map(RangeInclusive.new<bigint>(1n, 3n, I64), (index: bigint): Cell => {
 				let v!: RustString;
 				let v2!: Arguments;
 				const args: [bigint] = [index] satisfies [bigint];
@@ -445,7 +442,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures_islands::island_handles::Cell",
-				identity: "2d746258be1507f5ba5f6c5fa4c811cd",
+				identity: "b26093a37cfa64e93bf1a8eb06e1cbfa",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live2 = true;
@@ -487,8 +484,8 @@ export function main(): undefined {
 						}]);
 						print(v4);
 					}
-					Vec.sortByKey(cells, (cell: Cell): bigint => {
-						return Cell.get(cell);
+					Vec.sortByKey(cells, (cell2: Cell): bigint => {
+						return Cell.get(cell2);
 					}, I64.PartialOrd, {
 						size: 32,
 						align: 8,
@@ -501,11 +498,11 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures_islands::island_handles::Cell",
-						identity: "2d746258be1507f5ba5f6c5fa4c811cd",
+						identity: "b26093a37cfa64e93bf1a8eb06e1cbfa",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					const order: RustString[] = Iter.collectVec(Iter.map(Vec.iter(cells), (cell2: Cell): RustString => {
-						return Cell.label(cell2);
+					const order: RustString[] = Iter.collectVec(Iter.map(Vec.iter(cells), (cell3: Cell): RustString => {
+						return Cell.label(cell3);
 					}), void 0, {
 						size: 24,
 						align: 8,
@@ -518,7 +515,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::string::String",
-						identity: "90c70f3e06d18d6052b04a255d7175ff",
+						identity: "bfabbf69c127423b5f0a6b59740603b4",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v5!: Arguments;
@@ -536,7 +533,7 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v5);
-					const removed: Cell = Vec.remove(cells, 1, panicSite1);
+					const removed: Cell = Vec.remove(cells, IntegerCrossing.narrowHybrid(1), panicSite1);
 					let live3 = true;
 					{
 						let unwound18 = false;
@@ -591,22 +588,22 @@ export function main(): undefined {
 									show(kept);
 									let patternValue2: Result<Cell, RustString> = parse("parsed", "-12");
 									let matched: boolean = false;
-									let cell3!: Cell;
-									if (!matched && true && patternValue2.ok && (cell3 = patternValue2.value, true)) {
+									let cell4!: Cell;
+									if (!matched && true && patternValue2.ok && (cell4 = patternValue2.value, true)) {
 										{
 											let unwound3 = false;
 											try {
 												matched = true;
-												show(cell3);
+												show(cell4);
 											} catch (thrown3) {
 												unwound3 = true;
 												unwinding(thrown3, () => {
-													dropGlue0(cell3);
+													dropGlue0(cell4);
 												});
 												throw thrown3;
 											} finally {
 												if (!unwound3) {
-													dropGlue0(cell3);
+													dropGlue0(cell4);
 												}
 											}
 										}
@@ -635,22 +632,22 @@ export function main(): undefined {
 									}
 									let patternValue3: Result<Cell, RustString> = parse("unparsed", "twelve");
 									let matched2: boolean = false;
-									let cell4!: Cell;
-									if (!matched2 && true && patternValue3.ok && (cell4 = patternValue3.value, true)) {
+									let cell5!: Cell;
+									if (!matched2 && true && patternValue3.ok && (cell5 = patternValue3.value, true)) {
 										{
 											let unwound4 = false;
 											try {
 												matched2 = true;
-												show(cell4);
+												show(cell5);
 											} catch (thrown4) {
 												unwound4 = true;
 												unwinding(thrown4, () => {
-													dropGlue0(cell4);
+													dropGlue0(cell5);
 												});
 												throw thrown4;
 											} finally {
 												if (!unwound4) {
-													dropGlue0(cell4);
+													dropGlue0(cell5);
 												}
 											}
 										}
@@ -681,22 +678,22 @@ export function main(): undefined {
 										const value: bigint = item;
 										let patternValue4: Option<Cell> = holding("held", value);
 										let matched3: boolean = false;
-										let cell5!: Cell;
-										if (!matched3 && true && patternValue4 !== null && (cell5 = patternValue4, true)) {
+										let cell6!: Cell;
+										if (!matched3 && true && patternValue4 !== null && (cell6 = patternValue4, true)) {
 											{
 												let unwound5 = false;
 												try {
 													matched3 = true;
-													show(cell5);
+													show(cell6);
 												} catch (thrown5) {
 													unwound5 = true;
 													unwinding(thrown5, () => {
-														dropGlue0(cell5);
+														dropGlue0(cell6);
 													});
 													throw thrown5;
 												} finally {
 													if (!unwound5) {
-														dropGlue0(cell5);
+														dropGlue0(cell6);
 													}
 												}
 											}
@@ -876,7 +873,7 @@ export function main(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v13);
-																	const s4: Cell[] = Vec.new() satisfies Cell[];
+																	const s4: unknown = Vec.new() satisfies unknown;
 																	const held3: Cell = Cell.make("a", 1n);
 																	let s3!: Cell;
 																	let live8 = true;
@@ -913,7 +910,7 @@ export function main(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "fixtures_islands::island_handles::Cell",
-																		identity: "2d746258be1507f5ba5f6c5fa4c811cd",
+																		identity: "b26093a37cfa64e93bf1a8eb06e1cbfa",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	});
 																	let live9 = true;
@@ -1014,7 +1011,10 @@ export function main(): undefined {
 																									const s5: Text = hello;
 																									const t: Text = Text.of("world");
 																									tmp = t;
-																									const args33: [boolean] = [Cmp.ne(impl9, s5, t)] satisfies [boolean];
+																									const args33: [boolean] = [Cmp.ne({
+																										...impl9,
+																										isEq: false
+																									}, s5, t)] satisfies [boolean];
 																									const args34: Argument[] = [Fmt.arg(args33[0], Bool.Display.fmt)] satisfies Argument[];
 																									v18 = Fmt.compose(["hello differs from world ", "\n"], args34, [{
 																										arg: 0,
@@ -1292,3 +1292,15 @@ export function panicCaseADestructorThatPanicsInTheIsland(): undefined {
 		}
 	}
 }
+export const impl5 = { fmt: (arg0: Cell, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Cell, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: Text, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl9 = { eq: (arg0: Text, arg1: Text, _at?: Location) => {
+	return eq(arg0, arg1);
+} };

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, LocalKey, Vec, Mem, Cmp, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, AccessError, Ordering, Discriminant, UnsafeCell, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, LocalKey, Island, Vec, Mem, Cmp, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, AccessError, Ordering, Discriminant, UnsafeCell, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 import { SHARED, bump as bump2 } from "./cells/other.ts";
 import { drop } from "./kit.ts";
@@ -2762,9 +2762,11 @@ function threadLocals(): undefined {
 	]);
 	print(v4);
 	const nested: number = LocalKey.with(TALLY(), (tally3: Cell<number>): number => {
-		return LocalKey.with(DEPTH(), (depth: Cell<number>): number => {
+		const s: LocalKey<Cell<number>> = DEPTH();
+		const tally4: Cell<number> = tally3;
+		return LocalKey.with(s, (depth: Cell<number>): number => {
 			Cell.set(depth, U32.Add.add(Cell.get(depth), 1, panicSite68));
-			return U32.Add.add(Cell.get(tally3), Cell.get(depth), panicSite69);
+			return U32.Add.add(Cell.get(tally4), Cell.get(depth), panicSite69);
 		});
 	});
 	let v5!: Arguments;
@@ -3190,6 +3192,7 @@ function unsafeCells(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: { 0: "boxed" } satisfies Loud,
 				layout: {
@@ -3204,7 +3207,7 @@ function unsafeCells(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::kit::Loud",
-					identity: "9a9c959339e2d14ff422fa11ae43a275",
+					identity: "73a8d1d3932ea33c67876ac8048cb031",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -3225,6 +3228,7 @@ function unsafeCells(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(ref(() => {
 						return named;
 					}, (value3: Dyn<{
@@ -3235,6 +3239,7 @@ function unsafeCells(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>) => {
 						named = value3;
 					}));
@@ -3312,3 +3317,9 @@ export const impl2 = { default: () => {
 export const impl3 = { name: (arg0: Loud) => {
 	return name(arg0);
 } };
+Island.registerValue("1743228593190514389:501", TALLY());
+Island.registerValue("1743228593190514389:502", PRESET());
+Island.registerValue("1743228593190514389:503", DEPTH());
+Island.registerValue("1743228593190514389:504", NAMES());
+Island.registerValue("1743228593190514389:505", TOTAL());
+Island.registerValue("1743228593190514389:506", GUARDED());

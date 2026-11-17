@@ -2,9 +2,18 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, U32, Fmt, print, Island, Range } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-import { island } from "./fixtures_islands.island.ts";
+import { Isize, U8, U32, U64, Usize, IntegerCrossing, Str, Fmt, print, Vec, panicLiteral, Result, Range, Discriminant, RangeTo, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, RustLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/islands/src/island_layouts.rs", 99, 24);
+const panicSite1 = Location.at("fixtures/islands/src/island_layouts.rs", 107, 17);
+const panicSite2 = Location.at("fixtures/islands/src/island_layouts.rs", 108, 22);
+const panicSite3 = Location.at("fixtures/islands/src/island_layouts.rs", 109, 6);
+const panicSite4 = Location.at("fixtures/islands/src/island_layouts.rs", 109, 5);
+const panicSite5 = Location.at("fixtures/islands/src/island_layouts.rs", 115, 6);
+const panicSite6 = Location.at("fixtures/islands/src/island_layouts.rs", 115, 28);
+const panicSite7 = Location.at("fixtures/islands/src/island_layouts.rs", 115, 5);
+const panicSite8 = Location.at("fixtures/islands/src/island_layouts.rs", 151, 18);
+const panicSite9 = Location.at("fixtures/islands/src/island_layouts.rs", 159, 5);
 type Record = {
 	tag: number;
 	count: number;
@@ -31,25 +40,780 @@ type Shape = {
 	height: number;
 };
 function size(kind: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:149", Island.u8.lower(kind)));
+	let v!: number | bigint;
+	let matched: boolean = false;
+	if (!matched && kind === 0) {
+		matched = true;
+		v = {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 1) {
+		matched = true;
+		v = {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 2) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 3) {
+		matched = true;
+		v = {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "u64",
+			identity: "9110c405939d5d41da31bd531a9a1255",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 4) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 16,
+			copy: true,
+			freeze: true,
+			name: "i128",
+			identity: "498e35633d04ac1843d2a16e7aec7ce6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 5) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "f32",
+			identity: "1f814bf16f812452b283244dea52bee6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 6) {
+		matched = true;
+		v = {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 7) {
+		matched = true;
+		v = {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "bool",
+			identity: "380942019dd8a6fe137938170a0ccf21",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 8) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "char",
+			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 9) {
+		matched = true;
+		v = {
+			size: 0,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "()",
+			identity: "05fc01408e45e7cddf9e041e3391eafc",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 10) {
+		matched = true;
+		v = {
+			size: 14,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 7]",
+			identity: "eab9563a377016d9287454eeb2966033",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 11) {
+		matched = true;
+		v = {
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "(u8, u32)",
+			identity: "1388836ecf7d5eed2f6d6bd688c0d64f",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 12) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(u64, u8)",
+			identity: "db869708ed97c47525a3cec71e378e9e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 13) {
+		matched = true;
+		v = {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 16,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Record",
+			identity: "91b6841663a92a0fba982a897aa8b1ab",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 14) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Reordered",
+			identity: "cdda795f906e583e6727770f4d4e80c6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 15) {
+		matched = true;
+		v = {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 24,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Nested",
+			identity: "817781f00862d6391a92af2c0234bd79",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && kind === 16) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 2n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Shape",
+			identity: "51bc20303beb2e1a35d5e6726edb7002",
+			discriminant: Discriminant.reader([
+				{
+					name: "Empty",
+					value: 0
+				},
+				{
+					name: "Circle",
+					value: 1
+				},
+				{
+					name: "Rectangle",
+					value: 2
+				}
+			], Isize.Debug, Isize.Hash)
+		}.size;
+	}
+	if (!matched && kind === 17) {
+		matched = true;
+		v = {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u32>",
+			identity: "7e3e497d5caacb771a701f53d37e4926",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}.size;
+	}
+	if (!matched && kind === 18) {
+		matched = true;
+		v = {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 2n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<bool>",
+			identity: "f7e30f55d9646257d80bf786ff562798",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}.size;
+	}
+	if (!matched && kind === 19) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 4294967295n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<char>",
+			identity: "520168cfa67770df9f66111ee14ab8ae",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}.size;
+	}
+	if (!matched && kind === 20) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<core::num::nonzero::NonZero<u32>>",
+			identity: "b0167bbbb156a29d9dabf3434a7fc6c8",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}.size;
+	}
+	if (!matched && kind === 21) {
+		matched = true;
+		v = {
+			size: 72,
+			align: 8,
+			niche: {
+				offset: 16,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: false,
+			freeze: true,
+			name: "[fixtures_islands::island_layouts::Record; 3]",
+			identity: "60a8f886a78e8511e44fbeb11147ac04",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size;
+	}
+	if (!matched && true) {
+		matched = true;
+		v = 0;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const bytes: number | bigint = v;
+	return U32.cast(bytes, "usize");
 }
 function alignment(kind: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:150", Island.u8.lower(kind)));
+	let v!: number | bigint;
+	let matched: boolean = false;
+	if (!matched && kind === 0) {
+		matched = true;
+		v = {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 1) {
+		matched = true;
+		v = {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 2) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 3) {
+		matched = true;
+		v = {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "u64",
+			identity: "9110c405939d5d41da31bd531a9a1255",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 4) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 16,
+			copy: true,
+			freeze: true,
+			name: "i128",
+			identity: "498e35633d04ac1843d2a16e7aec7ce6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 5) {
+		matched = true;
+		v = {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "f32",
+			identity: "1f814bf16f812452b283244dea52bee6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 6) {
+		matched = true;
+		v = {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 7) {
+		matched = true;
+		v = {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 16,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Record",
+			identity: "91b6841663a92a0fba982a897aa8b1ab",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 8) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Reordered",
+			identity: "cdda795f906e583e6727770f4d4e80c6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 9) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 2n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures_islands::island_layouts::Shape",
+			identity: "51bc20303beb2e1a35d5e6726edb7002",
+			discriminant: Discriminant.reader([
+				{
+					name: "Empty",
+					value: 0
+				},
+				{
+					name: "Circle",
+					value: 1
+				},
+				{
+					name: "Rectangle",
+					value: 2
+				}
+			], Isize.Debug, Isize.Hash)
+		}.align;
+	}
+	if (!matched && kind === 10) {
+		matched = true;
+		v = {
+			size: 14,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 7]",
+			identity: "eab9563a377016d9287454eeb2966033",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align;
+	}
+	if (!matched && kind === 11) {
+		matched = true;
+		v = {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u64>",
+			identity: "4f30f5a77cd2f59f0369751829f5b75e",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}.align;
+	}
+	if (!matched && true) {
+		matched = true;
+		v = 0;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const bytes: number | bigint = v;
+	return U32.cast(bytes, "usize");
 }
 function field(index: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:151", Island.u8.lower(index)));
+	let v!: number | bigint;
+	let matched: boolean = false;
+	if (!matched && index === 0) {
+		matched = true;
+		v = 0;
+	}
+	if (!matched && index === 1) {
+		matched = true;
+		v = 4;
+	}
+	if (!matched && index === 2) {
+		matched = true;
+		v = 8;
+	}
+	if (!matched && index === 3) {
+		matched = true;
+		v = 16;
+	}
+	if (!matched && index === 4) {
+		matched = true;
+		v = 8;
+	}
+	if (!matched && index === 5) {
+		matched = true;
+		v = 16;
+	}
+	if (!matched && index === 6) {
+		matched = true;
+		v = 8;
+	}
+	if (!matched && true) {
+		matched = true;
+		v = 0;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const bytes: number | bigint = v;
+	return U32.cast(bytes, "usize");
 }
 function ofValues(count: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:152", Island.u8.lower(count)));
+	const repeat: number = 7;
+	const numbers: number[] = Array.from({ length: 9 }, () => {
+		return repeat;
+	});
+	const part: number[] | SliceMut<number> = Vec.indexRange(numbers, IntegerCrossing.narrowRangeHybrid(RangeTo.new(Usize.min(Usize.cast(count, "u8"), 9))), panicSite0);
+	const text: string = "café";
+	const record: Record = {
+		tag: 1,
+		count: 2,
+		total: 3n,
+		flag: true
+	} satisfies Record;
+	const sizes: number | bigint = Usize.Add.add(Usize.Add.add(Layouts.unsizedSize({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Vec.len(part)), Layouts.unsizedSize({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Str.len(text)), panicSite1), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures_islands::island_layouts::Record",
+		identity: "91b6841663a92a0fba982a897aa8b1ab",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, panicSite1);
+	const alignments: number | bigint = Usize.Add.add(Usize.Add.add({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align, panicSite2), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures_islands::island_layouts::Record",
+		identity: "91b6841663a92a0fba982a897aa8b1ab",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align, panicSite2);
+	return U32.cast(Usize.Add.add(Usize.Mul.mul(sizes, 100, panicSite3), alignments, panicSite4), "usize");
 }
 function asALayout(elements: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:153", Island.u8.lower(elements)));
+	const one: RustLayout = Layouts.queriedLayout({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures_islands::island_layouts::Record",
+		identity: "91b6841663a92a0fba982a897aa8b1ab",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const several: number | bigint = Result.mapOr(Layouts.queriedArray({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, IntegerCrossing.narrowHybrid(Usize.cast(elements, "u8"))), 0, (layout: RustLayout): number | bigint => {
+		return layout.size;
+	});
+	return U32.cast(Usize.Add.add(Usize.Add.add(Usize.Mul.mul(one.size, 1e4, panicSite5), Usize.Mul.mul(one.align, 1e3, panicSite6), panicSite5), several, panicSite7), "usize");
 }
 function held(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:154"));
+	const reordered: Reordered = {
+		first: 1,
+		second: 2n,
+		third: 3
+	} satisfies Reordered;
+	const nested: Nested = {
+		lead: 4,
+		record: {
+			tag: 5,
+			count: 6,
+			total: 7n,
+			flag: false
+		} satisfies Record
+	} satisfies Nested;
+	const shapes: Shape[] = [
+		({ tag: "Empty" } satisfies Shape) as Shape,
+		({
+			tag: "Circle",
+			0: 1.5
+		} satisfies Shape) as Shape,
+		({
+			tag: "Rectangle",
+			width: 2,
+			height: 4
+		} satisfies Shape) as Shape
+	] satisfies Shape[];
+	let area: number = 0;
+	loop: for (const item of shapes) {
+		const shape: Shape = item;
+		let v!: number;
+		let matched: boolean = false;
+		if (!matched && true && shape.tag === "Empty") {
+			matched = true;
+			v = 0;
+		}
+		let radius!: number;
+		if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
+			matched = true;
+			v = radius * radius;
+		}
+		let width!: number;
+		let height!: number;
+		if (!matched && true && shape.tag === "Rectangle" && (width = shape.width, true) && (height = shape.height, true)) {
+			matched = true;
+			v = Math.fround(width * height);
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		area = area + v;
+	}
+	const record: Record = nested.record;
+	const fields: bigint = U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.cast(reordered.first, "u8"), reordered.second, panicSite8), U64.cast(reordered.third, "u16"), panicSite8), U64.cast(nested.lead, "u16"), panicSite8), U64.cast(record.tag, "u8"), panicSite8), U64.cast(record.count, "u32"), panicSite8), record.total, panicSite8), U64.cast(record.flag, "bool"), panicSite8);
+	return U32.Add.add(U32.Mul.mul(U32.cast(fields, "u64"), U32.cast({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite9), U32.cast(area, "f64"), panicSite9);
 }
 export function main(): undefined {
-	loop: for (const item of Range.new(0, 23)) {
+	loop: for (const item of Range.new<number>(0, 23)) {
 		const kind: number = item;
 		let v!: Arguments;
 		const args: [number, number] = [kind, size(kind)] satisfies [number, number];
@@ -81,7 +845,7 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of Range.new(0, 13)) {
+	loop2: for (const item2 of Range.new<number>(0, 13)) {
 		const kind2: number = item2;
 		let v2!: Arguments;
 		const args3: [number, number] = [kind2, alignment(kind2)] satisfies [number, number];
@@ -113,7 +877,7 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	loop3: for (const item3 of Range.new(0, 8)) {
+	loop3: for (const item3 of Range.new<number>(0, 8)) {
 		const index: number = item3;
 		let v3!: Arguments;
 		const args5: [number, number] = [index, field(index)] satisfies [number, number];

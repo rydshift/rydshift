@@ -2,27 +2,71 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/option_result.rs", 3, 23);
-const panicSite1 = Location.at("fixtures/src/option_result.rs", 5, 16);
-const panicSite2 = Location.at("fixtures/src/option_result.rs", 6, 22);
-const panicSite3 = Location.at("fixtures/src/option_result.rs", 15, 23);
-const panicSite4 = Location.at("fixtures/src/option_result.rs", 19, 20);
-const panicSite5 = Location.at("fixtures/src/option_result.rs", 27, 26);
-const panicSite6 = Location.at("fixtures/src/option_result.rs", 31, 26);
-const panicSite7 = Location.at("fixtures/src/option_result.rs", 46, 43);
-const panicSite8 = Location.at("fixtures/src/option_result.rs", 70, 58);
-const panicSite9 = Location.at("fixtures/src/option_result.rs", 72, 9);
-const panicSite10 = Location.at("fixtures/src/option_result.rs", 76, 5);
-const panicSite11 = Location.at("fixtures/src/option_result.rs", 92, 58);
-const panicSite12 = Location.at("fixtures/src/option_result.rs", 95, 48);
+import { I32, U8, U32, U64, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, deref as mirrorDeref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/option_result.rs", 25, 9);
+const panicSite1 = Location.at("fixtures/src/option_result.rs", 37, 23);
+const panicSite2 = Location.at("fixtures/src/option_result.rs", 39, 16);
+const panicSite3 = Location.at("fixtures/src/option_result.rs", 40, 22);
+const panicSite4 = Location.at("fixtures/src/option_result.rs", 49, 23);
+const panicSite5 = Location.at("fixtures/src/option_result.rs", 53, 20);
+const panicSite6 = Location.at("fixtures/src/option_result.rs", 61, 26);
+const panicSite7 = Location.at("fixtures/src/option_result.rs", 65, 26);
+const panicSite8 = Location.at("fixtures/src/option_result.rs", 80, 43);
+const panicSite9 = Location.at("fixtures/src/option_result.rs", 104, 58);
+const panicSite10 = Location.at("fixtures/src/option_result.rs", 106, 9);
+const panicSite11 = Location.at("fixtures/src/option_result.rs", 110, 5);
+const panicSite12 = Location.at("fixtures/src/option_result.rs", 126, 58);
+const panicSite13 = Location.at("fixtures/src/option_result.rs", 129, 48);
+const panicSite14 = Location.at("fixtures/src/option_result.rs", 198, 9);
+type Wrapped = {
+	0: number;
+};
+export function deref(self: Wrapped): number {
+	return self[0];
+}
+export function derefMut(self: Wrapped): Ref<number> {
+	let v!: Ref<number>;
+	const place: Wrapped = self;
+	v = ref(() => {
+		return place[0];
+	}, (value: number) => {
+		place[0] = value;
+	});
+	return v;
+}
+function bumpDereferenced<T>(value: Ref<Option<T>>, dictionary1: {
+	"derefMut"(value: T | Ref<T>): Ref<number>;
+}, dictionary2: {
+	"deref"(value: T): number;
+} & {
+	readonly Target_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: T) => void): undefined {
+	let inner!: Ref<number>;
+	let patternValue: Option<Ref<number>> = Option.map(Option.asMut(value, true), (held) => {
+		return dictionary1.derefMut(held);
+	});
+	if (true && patternValue !== null && (inner = patternValue, true)) {
+		inner.v = I32.add(inner.v, 1, panicSite0);
+		return;
+	}
+}
+function hashed<T>(value: T, dictionary1: {
+	"hash"(value: T, right: Hasher): undefined;
+}, drop0?: (value: T) => void): bigint {
+	let state: DefaultHasher = DefaultHasher.new();
+	dictionary1.hash(value, state);
+	return Hasher.finish(state);
+}
 export function optionPipeline(value: Option<number>): Option<number> {
 	return Option.orElse(Option.andThen(Option.map(value, (number_: number): number => {
-		return I32.Add.add(number_, 1, panicSite0);
+		return I32.Add.add(number_, 1, panicSite1);
 	}), (number_2: number): Option<number> => {
-		if (I32.PartialEq.eq(I32.rem(number_2, 2, panicSite1), 0)) {
-			return some(I32.Mul.mul(number_2, 2, panicSite2));
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(number_2, 2, panicSite2), 0)) {
+			return some(I32.Mul.mul(number_2, 2, panicSite3));
 		} else {
 			return null;
 		}
@@ -30,11 +74,11 @@ export function optionPipeline(value: Option<number>): Option<number> {
 		return some(99);
 	});
 }
-export function resultPipeline(value: Result<number, string>): Result<number, string> {
+export function resultPipeline(value: Result<number, string>): Result<number, RustString> {
 	return Result.andThen(Result.mapErr(Result.map(value, (number_: number): number => {
-		return I32.Add.add(number_, 1, panicSite3);
-	}), (error: string): string => {
-		let v!: string;
+		return I32.Add.add(number_, 1, panicSite4);
+	}), (error: string): RustString => {
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [string] = [error] satisfies [string];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -49,20 +93,20 @@ export function resultPipeline(value: Result<number, string>): Result<number, st
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
-	}), (number_2: number): Result<number, string> => {
+	}), (number_2: number): Result<number, RustString> => {
 		if (Cmp.gt(I32.PartialOrd, number_2, 0)) {
-			return ok(I32.Mul.mul(number_2, 2, panicSite4));
+			return ok(I32.Mul.mul(number_2, 2, panicSite5));
 		} else {
-			return err(Fmt.display("nonpositive", Str.Display.fmt));
+			return err(RustString.toString("nonpositive", Str.Display));
 		}
 	});
 }
 export function panicCaseUnwrapNone(): undefined {
 	const value: Option<number> = null;
 	let v!: Arguments;
-	const args: [number] = [Option.unwrap(value, panicSite5)] satisfies [number];
+	const args: [number] = [Option.unwrap(value, panicSite6)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -81,7 +125,7 @@ export function panicCaseUnwrapNone(): undefined {
 export function panicCaseUnwrapErr(): undefined {
 	const value: Result<number, string> = err("boom");
 	let v!: Arguments;
-	const args: [number] = [Result.unwrap(value, Str.Debug, panicSite6)] satisfies [number];
+	const args: [number] = [Result.unwrap(value, Str.Debug, panicSite7)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -186,7 +230,7 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [number] = [Option.unwrapOrElse(null, (): number => {
 		return 8;
-	}, panicSite7)] satisfies [number];
+	}, panicSite8)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["unwrap_or_else = ", "\n"], args10, [{
 		arg: 0,
@@ -216,8 +260,8 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string] = [Option.unwrapOr(null, "")] satisfies [string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+	const args13: [RustString] = [Option.unwrapOr(null, RustString.new())] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["default string = ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -261,10 +305,10 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Result<number, string>] = [Option.okOrElse(null, (): string => {
-		return Fmt.display("missing", Str.Display.fmt);
-	})] satisfies [Result<number, string>];
-	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args19: [Result<number, RustString>] = [Option.okOrElse(null, (): RustString => {
+		return RustString.toString("missing", Str.Display);
+	})] satisfies [Result<number, RustString>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["ok_or none = ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -348,7 +392,7 @@ export function main(): undefined {
 	print(v14);
 	let v15!: Arguments;
 	const args29: [Option<number>] = [Option.map(Option.asRef(slot), (number_3: number): number => {
-		return I32.Add.add(number_3, 1, panicSite8);
+		return I32.Add.add(number_3, 1, panicSite9);
 	})] satisfies [Option<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["as_ref = ", "\n"], args30, [{
@@ -370,7 +414,7 @@ export function main(): undefined {
 		slot = value4;
 	}), true);
 	if (true && patternValue !== null && (number_4 = patternValue, true)) {
-		number_4.v = I32.add(number_4.v, 2, panicSite9);
+		number_4.v = I32.add(number_4.v, 2, panicSite10);
 	}
 	let v16!: Arguments;
 	const args31: [Option<number>] = [slot] satisfies [Option<number>];
@@ -394,7 +438,7 @@ export function main(): undefined {
 	}), (): number => {
 		return 10;
 	}, true);
-	inserted.v = I32.add(inserted.v, 1, panicSite10);
+	inserted.v = I32.add(inserted.v, 1, panicSite11);
 	let v17!: Arguments;
 	const args33: [Option<number>] = [slot] satisfies [Option<number>];
 	const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -534,7 +578,7 @@ export function main(): undefined {
 	print(v25);
 	let v26!: Arguments;
 	const args51: [number] = [Option.mapOr(some(2), 9, (number_6: number): number => {
-		return I32.Mul.mul(number_6, 2, panicSite11);
+		return I32.Mul.mul(number_6, 2, panicSite12);
 	})] satisfies [number];
 	const args52: Argument[] = [Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["map_or = ", "\n"], args52, [{
@@ -553,7 +597,7 @@ export function main(): undefined {
 	const args53: [number] = [Option.mapOrElse(null, (): number => {
 		return 9;
 	}, (number_7: number): number => {
-		return I32.Mul.mul(number_7, 2, panicSite12);
+		return I32.Mul.mul(number_7, 2, panicSite13);
 	})] satisfies [number];
 	const args54: Argument[] = [Fmt.arg(args53[0], I32.Debug.fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["map_or none = ", "\n"], args54, [{
@@ -658,20 +702,102 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v33);
+	let v34!: Arguments;
+	const args67: [Option<OrderingType>, OrderingType] = [Result.PartialOrd(I32.PartialOrd, I32.PartialOrd).partialCmp(ok(2), err(0)), Result.Ord(I32.Ord, I32.Ord).cmp(err(4), err(3))] satisfies [Option<OrderingType>, OrderingType];
+	const args68: Argument[] = [Fmt.arg(args67[0], Option.Debug(Ordering.Debug).fmt), Fmt.arg(args67[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v34 = Fmt.compose([
+		"result order = ",
+		" ",
+		"\n"
+	], args68, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v34);
+	const single: [number] = [5] satisfies [number];
+	let v35!: Arguments;
+	const args69: [Option<OrderingType>, OrderingType, bigint] = [
+		Tuple.PartialOrd<[number]>([U32.PartialOrd]).partialCmp(single, [6] satisfies [number]),
+		Tuple.Ord<[number]>([U32.Ord]).cmp(single, [4] satisfies [number]),
+		hashed<[number]>(single, Tuple.Hash<[number]>([U32.Hash]))
+	] satisfies [Option<OrderingType>, OrderingType, bigint];
+	const args70: Argument[] = [
+		Fmt.arg(args69[0], Option.Debug(Ordering.Debug).fmt),
+		Fmt.arg(args69[1], Ordering.Debug.fmt),
+		Fmt.arg(args69[2], U64.Display.fmt)
+	] satisfies Argument[];
+	v35 = Fmt.compose([
+		"tuple one = ",
+		" ",
+		" ",
+		"\n"
+	], args70, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v35);
 	loop2: for (const item2 of [
 		ok(2),
 		ok(-2),
 		err("bad")
 	] satisfies Result<number, string>[]) {
 		const value6: Result<number, string> = item2;
-		let v34!: Arguments;
-		const args67: [Result<number, string>, Result<number, string>] = [resultPipeline(value6), value6] satisfies [Result<number, string>, Result<number, string>];
-		const args68: Argument[] = [Fmt.arg(args67[1], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args67[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
-		v34 = Fmt.compose([
+		let v36!: Arguments;
+		const args71: [Result<number, RustString>, Result<number, string>] = [resultPipeline(value6), value6] satisfies [Result<number, RustString>, Result<number, string>];
+		const args72: Argument[] = [Fmt.arg(args71[1], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args71[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
+		v36 = Fmt.compose([
 			"result_pipeline(",
 			") = ",
 			"\n"
-		], args68, [{
+		], args72, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -692,44 +818,12 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v34);
+		print(v36);
 	}
-	let v35!: Arguments;
-	const args69: [number] = [Result.unwrapOr(ok(4), 8)] satisfies [number];
-	const args70: Argument[] = [Fmt.arg(args69[0], I32.Debug.fmt)] satisfies Argument[];
-	v35 = Fmt.compose(["result unwrap_or ok = ", "\n"], args70, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v35);
-	let v36!: Arguments;
-	const args71: [number] = [Result.unwrapOr(err("bad"), 8)] satisfies [number];
-	const args72: Argument[] = [Fmt.arg(args71[0], I32.Debug.fmt)] satisfies Argument[];
-	v36 = Fmt.compose(["result unwrap_or err = ", "\n"], args72, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v36);
 	let v37!: Arguments;
-	const args73: [Result<number, string>] = [Result.orElse(err("bad"), (error: string): Result<number, string> => {
-		return ok(I32.cast(Str.len(error), "usize"));
-	})] satisfies [Result<number, string>];
-	const args74: Argument[] = [Fmt.arg(args73[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
-	v37 = Fmt.compose(["result or_else = ", "\n"], args74, [{
+	const args73: [number] = [Result.unwrapOr(ok(4), 8)] satisfies [number];
+	const args74: Argument[] = [Fmt.arg(args73[0], I32.Debug.fmt)] satisfies Argument[];
+	v37 = Fmt.compose(["result unwrap_or ok = ", "\n"], args74, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -741,20 +835,52 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v37);
+	let v38!: Arguments;
+	const args75: [number] = [Result.unwrapOr(err("bad"), 8)] satisfies [number];
+	const args76: Argument[] = [Fmt.arg(args75[0], I32.Debug.fmt)] satisfies Argument[];
+	v38 = Fmt.compose(["result unwrap_or err = ", "\n"], args76, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v38);
+	let v39!: Arguments;
+	const args77: [Result<number, string>] = [Result.orElse(err("bad"), (error: string): Result<number, string> => {
+		return ok(I32.cast(IntegerCrossing.wideHybrid(Str.len(error)), "usize"));
+	})] satisfies [Result<number, string>];
+	const args78: Argument[] = [Fmt.arg(args77[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v39 = Fmt.compose(["result or_else = ", "\n"], args78, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v39);
 	loop3: for (const item3 of [
 		"12",
 		"bad",
 		"-3"
 	] satisfies string[]) {
 		const source: string = item3;
-		let v38!: Arguments;
-		const args75: [number, string] = [Result.unwrapOr(I32.fromStr(source), -1), source] satisfies [number, string];
-		const args76: Argument[] = [Fmt.arg(args75[1], Str.Debug.fmt), Fmt.arg(args75[0], I32.Debug.fmt)] satisfies Argument[];
-		v38 = Fmt.compose([
+		let v40!: Arguments;
+		const args79: [number, string] = [Result.unwrapOr(I32.fromStr(source), -1), source] satisfies [number, string];
+		const args80: Argument[] = [Fmt.arg(args79[1], Str.Debug.fmt), Fmt.arg(args79[0], I32.Debug.fmt)] satisfies Argument[];
+		v40 = Fmt.compose([
 			"parse fallback ",
 			" = ",
 			"\n"
-		], args76, [{
+		], args80, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -775,58 +901,12 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v38);
+		print(v40);
 	}
-	let v39!: Arguments;
-	const args77: [Result<Option<Result<number, string>>, string>] = [ok(some(err("inner")))] satisfies [Result<Option<Result<number, string>>, string>];
-	const args78: Argument[] = [Fmt.arg(args77[0], Result.Debug(Option.Debug(Result.Debug(I32.Debug, Str.Debug)), Str.Debug).fmt)] satisfies Argument[];
-	v39 = Fmt.compose(["nested debug = ", "\n"], args78, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v39);
-	let v40!: Arguments;
-	const args79: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter([some(1), some(2)] satisfies Option<number>[], void 0, "positional"), void 0, {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Option<number[]>];
-	const args80: Argument[] = [Fmt.arg(args79[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
-	v40 = Fmt.compose(["collect option ok = ", "\n"], args80, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v40);
 	let v41!: Arguments;
-	const args81: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter([some(1), null] satisfies Option<number>[], void 0, "positional"), void 0, {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Option<number[]>];
-	const args82: Argument[] = [Fmt.arg(args81[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
-	v41 = Fmt.compose(["collect option none = ", "\n"], args82, [{
+	const args81: [Result<Option<Result<number, string>>, string>] = [ok(some(err("inner")))] satisfies [Result<Option<Result<number, string>>, string>];
+	const args82: Argument[] = [Fmt.arg(args81[0], Result.Debug(Option.Debug(Result.Debug(I32.Debug, Str.Debug)), Str.Debug).fmt)] satisfies Argument[];
+	v41 = Fmt.compose(["nested debug = ", "\n"], args82, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -839,7 +919,7 @@ export function main(): undefined {
 	}]);
 	print(v41);
 	let v42!: Arguments;
-	const args83: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter([ok(1), ok(2)] satisfies Result<number, string>[]), void 0, {
+	const args83: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter<Option<number>>([some(1), some(2)] satisfies Option<number>[], void 0, "positional"), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -847,9 +927,9 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Result<number[], string>];
-	const args84: Argument[] = [Fmt.arg(args83[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
-	v42 = Fmt.compose(["collect result ok = ", "\n"], args84, [{
+	})] satisfies [Option<number[]>];
+	const args84: Argument[] = [Fmt.arg(args83[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v42 = Fmt.compose(["collect option ok = ", "\n"], args84, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -862,7 +942,7 @@ export function main(): undefined {
 	}]);
 	print(v42);
 	let v43!: Arguments;
-	const args85: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter([ok(1), err("bad")] satisfies Result<number, string>[]), void 0, {
+	const args85: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter<Option<number>>([some(1), null] satisfies Option<number>[], void 0, "positional"), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -870,9 +950,9 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Result<number[], string>];
-	const args86: Argument[] = [Fmt.arg(args85[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
-	v43 = Fmt.compose(["collect result err = ", "\n"], args86, [{
+	})] satisfies [Option<number[]>];
+	const args86: Argument[] = [Fmt.arg(args85[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v43 = Fmt.compose(["collect option none = ", "\n"], args86, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -885,9 +965,17 @@ export function main(): undefined {
 	}]);
 	print(v43);
 	let v44!: Arguments;
-	const args87: [boolean] = [Cmp.lt(Option.PartialOrd(I32.PartialOrd), null, some(0))] satisfies [boolean];
-	const args88: Argument[] = [Fmt.arg(args87[0], Bool.Debug.fmt)] satisfies Argument[];
-	v44 = Fmt.compose(["option ordering = ", "\n"], args88, [{
+	const args87: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter<Result<number, string>>([ok(1), ok(2)] satisfies Result<number, string>[]), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Result<number[], string>];
+	const args88: Argument[] = [Fmt.arg(args87[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
+	v44 = Fmt.compose(["collect result ok = ", "\n"], args88, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -900,9 +988,17 @@ export function main(): undefined {
 	}]);
 	print(v44);
 	let v45!: Arguments;
-	const args89: [boolean] = [Cmp.gt(Option.PartialOrd(I32.PartialOrd), some(2), some(1))] satisfies [boolean];
-	const args90: Argument[] = [Fmt.arg(args89[0], Bool.Debug.fmt)] satisfies Argument[];
-	v45 = Fmt.compose(["option comparison = ", "\n"], args90, [{
+	const args89: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter<Result<number, string>>([ok(1), err("bad")] satisfies Result<number, string>[]), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Result<number[], string>];
+	const args90: Argument[] = [Fmt.arg(args89[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
+	v45 = Fmt.compose(["collect result err = ", "\n"], args90, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -914,5 +1010,307 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v45);
+	let v46!: Arguments;
+	const args91: [boolean] = [Cmp.lt(Option.PartialOrd(I32.PartialOrd), null, some(0))] satisfies [boolean];
+	const args92: Argument[] = [Fmt.arg(args91[0], Bool.Debug.fmt)] satisfies Argument[];
+	v46 = Fmt.compose(["option ordering = ", "\n"], args92, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v46);
+	let v47!: Arguments;
+	const args93: [boolean] = [Cmp.gt(Option.PartialOrd(I32.PartialOrd), some(2), some(1))] satisfies [boolean];
+	const args94: Argument[] = [Fmt.arg(args93[0], Bool.Debug.fmt)] satisfies Argument[];
+	v47 = Fmt.compose(["option comparison = ", "\n"], args94, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v47);
+	let wrapped: Option<Wrapped> = some({ 0: 4 } satisfies Wrapped);
+	let inner!: Ref<number>;
+	let patternValue2: Option<Ref<number>> = Option.map(Option.asMut(ref(() => {
+		return wrapped;
+	}, (value7: Option<Wrapped>) => {
+		wrapped = value7;
+	}), true), (held) => {
+		return impl1.derefMut(held);
+	});
+	if (true && patternValue2 !== null && (inner = patternValue2, true)) {
+		inner.v = I32.add(inner.v, 2, panicSite14);
+	}
+	bumpDereferenced<Wrapped>(ref(() => {
+		return wrapped;
+	}, (value8: Option<Wrapped>) => {
+		wrapped = value8;
+	}), impl1, impl0);
+	let v48!: Arguments;
+	const args95: [Option<number>] = [Option.map(wrapped, (held2: Wrapped) => {
+		return impl0.deref(held2);
+	})] satisfies [Option<number>];
+	const args96: Argument[] = [Fmt.arg(args95[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v48 = Fmt.compose(["option as_deref_mut = ", "\n"], args96, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v48);
+	const pinned: Option<number> = some(9);
+	let v49!: Arguments;
+	const args97: [Option<number>] = [Option.asDeref(pinned)] satisfies [Option<number>];
+	const args98: Argument[] = [Fmt.arg(args97[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v49 = Fmt.compose(["option pinned as_deref = ", "\n"], args98, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v49);
+	const variant: Cow<number[] | SliceMut<number>, number[]> = {
+		tag: "Owned",
+		0: Vec.made([10, 11] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	};
+	const cow: Option<Cow<number[] | SliceMut<number>, number[]>> = some(variant);
+	let v50!: Arguments;
+	const args99: [Option<number[] | SliceMut<number>>] = [Option.map(cow, (held3: Cow<number[] | SliceMut<number>, number[]>) => {
+		return Cow.deref(held3, {
+			toOwned: (value: number[] | SliceMut<number>) => {
+				return Vec.toVec(value, U8.Clone);
+			},
+			owned_0: { borrow: (value: number[]) => {
+				return value;
+			} }
+		});
+	})] satisfies [Option<number[] | SliceMut<number>>];
+	const args100: Argument[] = [Fmt.arg(args99[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v50 = Fmt.compose(["option cow as_deref = ", "\n"], args100, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v50);
+	let vectors: Option<number[]> = some(Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	Vec.push(Option.getOrInsert(ref(() => {
+		return vectors;
+	}, (value9: Option<number[]>) => {
+		vectors = value9;
+	}), Vec.made([9] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), false), 2);
+	loop4: for (const item4 of Option.iterMut(ref(() => {
+		return vectors;
+	}, (value10: Option<number[]>) => {
+		vectors = value10;
+	}), false)) {
+		const vector: number[] = item4;
+		Vec.push(vector, 3);
+	}
+	let v51!: Arguments;
+	const args101: [Option<number[]>] = [vectors] satisfies [Option<number[]>];
+	const args102: Argument[] = [Fmt.arg(args101[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v51 = Fmt.compose(["option object lends = ", "\n"], args102, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v51);
+	Vec.push(Option.insert(ref(() => {
+		return vectors;
+	}, (value11: Option<number[]>) => {
+		vectors = value11;
+	}), Vec.made([7] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), false), 8);
+	let v52!: Arguments;
+	const args103: [Option<number[]>] = [vectors] satisfies [Option<number[]>];
+	const args104: Argument[] = [Fmt.arg(args103[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v52 = Fmt.compose(["option object insert = ", "\n"], args104, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v52);
+	let result: Result<number[], number[]> = ok(Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let vector2!: number[];
+	let patternValue3: Result<number[], number[]> = Result.asMut(ref(() => {
+		return result;
+	}, (value12: Result<number[], number[]>) => {
+		result = value12;
+	}), false, false);
+	if (true && patternValue3.ok && (vector2 = patternValue3.value, true)) {
+		Vec.push(vector2, 2);
+	}
+	loop5: for (const item5 of Result.iterMut(ref(() => {
+		return result;
+	}, (value13: Result<number[], number[]>) => {
+		result = value13;
+	}), false)) {
+		const vector3: number[] = item5;
+		Vec.push(vector3, 3);
+	}
+	let v53!: Arguments;
+	const args105: [Result<number[], number[]>] = [result] satisfies [Result<number[], number[]>];
+	const args106: Argument[] = [Fmt.arg(args105[0], Result.Debug(Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v53 = Fmt.compose(["result object mut = ", "\n"], args106, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v53);
+	let okObject: Result<number[], number> = ok(Vec.made([4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let vector4!: number[];
+	let patternValue4: Result<number[], Ref<number>> = Result.asMut(ref(() => {
+		return okObject;
+	}, (value14: Result<number[], number>) => {
+		okObject = value14;
+	}), false, true);
+	if (true && patternValue4.ok && (vector4 = patternValue4.value, true)) {
+		Vec.push(vector4, 5);
+	}
+	let errObject: Result<number, number[]> = err(Vec.made([6] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let vector5!: number[];
+	let patternValue5: Result<Ref<number>, number[]> = Result.asMut(ref(() => {
+		return errObject;
+	}, (value15: Result<number, number[]>) => {
+		errObject = value15;
+	}), true, false);
+	if (true && !patternValue5.ok && (vector5 = patternValue5.error, true)) {
+		Vec.push(vector5, 7);
+	}
+	let v54!: Arguments;
+	const args107: [Result<number[], number>, Result<number, number[]>] = [okObject, errObject] satisfies [Result<number[], number>, Result<number, number[]>];
+	const args108: Argument[] = [Fmt.arg(args107[0], Result.Debug(Vec.Debug(U8.Debug), U8.Debug).fmt), Fmt.arg(args107[1], Result.Debug(U8.Debug, Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v54 = Fmt.compose([
+		"result mixed mut = ",
+		" ",
+		"\n"
+	], args108, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v54);
 	return;
 }
+export const impl0 = { deref: (arg0: Wrapped) => {
+	return deref(arg0);
+} };
+export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>) => {
+	return derefMut(mirrorDeref(arg0));
+} };

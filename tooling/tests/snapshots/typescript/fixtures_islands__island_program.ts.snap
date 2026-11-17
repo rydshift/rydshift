@@ -2,14 +2,40 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U32, Fmt, print, Island } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-import { island } from "./fixtures_islands.island.ts";
+import { U8, U32, Atomic, AtomicOrdering, Fmt, print, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, AtomicType } from "@rydshift/mirror";
+var TICKETSCell: {
+	v: AtomicType<number>;
+} | undefined;
+function TICKETS(): AtomicType<number> {
+	if (TICKETSCell === void 0) {
+		TICKETSCell = { v: Atomic.new(0, U32) };
+	}
+	return TICKETSCell.v;
+}
 export function nextTicket(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:328"));
+	({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).size;
+	return Atomic.fetchAdd(TICKETS(), 1, AtomicOrdering.Relaxed);
 }
 export function ticketsHandedOut(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:329"));
+	({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).size;
+	return Atomic.load(TICKETS(), AtomicOrdering.Relaxed);
 }
 export function main(): undefined {
 	const first: number = nextTicket();

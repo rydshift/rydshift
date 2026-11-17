@@ -3,12 +3,12 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { I32, U8, U32, F64, Char, Str, Fmt, format, print, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, SortLayout, ArrayIter, Location } from "@rydshift/mirror";
-import { GREETING, drop, shout, largest, ranked, checkedDivide, Counter } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
-import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0/shapes.ts";
-import { impl0 as impl0_2, describe as describe2, describeAll, loudPair, baseGreeting, impl0_2 as impl0_2_2 } from "./deps/fixtures_dependency-0.1.0/index.ts";
-import type { Loud } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
-import type { Named } from "./deps/fixtures_dependency-0.1.0/index.ts";
+import type { Result, Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter, Location } from "@rydshift/mirror";
+import { GREETING, drop, shout, largest, ranked, checkedDivide, Counter } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/shapes.ts";
+import { impl0 as impl0_2, describe as describe2, describeAll, loudPair, baseGreeting, impl0_2 as impl0_2_2 } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
+import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import type { Named } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
 function dropGlue0<T>(value: [T, string], drop0?: (value: T) => void): void {
 	if (drop0 !== void 0) {
 		drop0(value[0]);
@@ -33,24 +33,18 @@ type Shown = {
 export function fmt(self: Shown, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Shown", [self[0]], [U8.Debug]);
 }
-export const impl0 = { fmt: (arg0: Shown, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Shown, other: Shown): boolean {
-	return U8.PartialEq.eq(self[0], other[0]);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Shown, arg1: Shown) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Shown): undefined {
 	return;
 }
 export function partialCmp(self: Shown, other: Shown): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl4 = { partialCmp: (arg0: Shown, arg1: Shown) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Shown, other: Shown): OrderingType {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -83,23 +77,24 @@ export function cmp(self: Shown, other: Shown): OrderingType {
 	print(v);
 	return U8.Ord.cmp(self[0], other[0]);
 }
-export const impl5 = { cmp: (arg0: Shown, arg1: Shown) => {
-	return cmp(arg0, arg1);
-} };
 function rankedMarked<T>(items: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): [T, string][] {
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			live = false;
-			const held: ArrayIter<T> = Vec.intoIter(items, drop0);
-			let s!: (arg0: T) => [T, string];
+			const held: ArrayIter<T> = Vec.intoIter<T>(items, drop0);
+			let s!: {
+				"call"(arg0: T, caller0?: Location, traitCaller?: Location): [T, string];
+			}["call"];
 			let live3 = true;
 			{
 				let unwound2 = false;
@@ -165,7 +160,16 @@ function rankedMarked<T>(items: T[], dictionary1: {
 				name: "char",
 				identity: "e866b71937db8ff78d5e938f3bd33ce0",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}])), Tuple.Ord<[T, string]>([dictionary1, Char.Ord]), Tuple.PartialOrd<[T, string]>([dictionary2, Char.PartialOrd]), Tuple.PartialEq<[T, string]>([dictionary3, Char.PartialEq]), Layouts.tuple([layout0, {
+			}])), Tuple.Ord<[T, string]>([dictionary1, Char.Ord]), Tuple.PartialOrd<[T, string]>([dictionary2, Char.PartialOrd]), {
+				...Tuple.PartialEq<[T, string]>([{
+					...dictionary3,
+					isEq: true
+				}, {
+					...Char.PartialEq,
+					isEq: true
+				}]),
+				isEq: true
+			}, Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
 				niche: {
@@ -218,14 +222,6 @@ export function describe(self: Local): string {
 	v = format(v2);
 	return v;
 }
-export const impl6 = {
-	describe: (arg0: Local) => {
-		return describe(arg0);
-	},
-	shout: (arg0: Local) => {
-		return shout<Local>(arg0, impl6);
-	}
-};
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [string] = [GREETING()] satisfies [string];
@@ -279,7 +275,10 @@ export function main(): undefined {
 		3,
 		9,
 		4
-	] satisfies number[], I32.PartialOrd, I32.PartialEq, I32.Clone, I32.Clone)] satisfies [Option<number>];
+	] satisfies number[], I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, I32.Clone, I32.Clone)] satisfies [Option<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["largest ", "\n"], args8, [{
 		arg: 0,
@@ -294,7 +293,10 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<number>] = [largest<number>([1.5, .5] satisfies number[], F64.PartialOrd, F64.PartialEq, F64.Clone, F64.Clone)] satisfies [Option<number>];
+	const args9: [Option<number>] = [largest<number>([1.5, .5] satisfies number[], F64.PartialOrd, {
+		...F64.PartialEq,
+		isEq: false
+	}, F64.Clone, F64.Clone)] satisfies [Option<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["largest ", "\n"], args10, [{
 		arg: 0,
@@ -515,7 +517,9 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v12);
-			const shown: (arg0: number[]) => Shown[] = (values: number[]): Shown[] => {
+			const shown: {
+				"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): Shown[];
+			}["call"] = (values: number[] | SliceMut<number>): Shown[] => {
 				return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): Shown => {
 					return { 0: value } satisfies Shown;
 				}), void 0, {
@@ -524,7 +528,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures_dependent::across_crates::Shown",
-					identity: "1f96aa6df79960e3b093ce4915a9dc12",
+					identity: "848a45cd892dd83952a7911fb9184c37",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				});
 			};
@@ -535,13 +539,16 @@ export function main(): undefined {
 				3,
 				1,
 				2
-			] satisfies number[]), impl5, impl4, impl2, {
+			] satisfies number[]), impl5, impl4, {
+				...impl2,
+				isEq: true
+			}, {
 				size: 1,
 				align: 1,
 				copy: false,
 				freeze: true,
 				name: "fixtures_dependent::across_crates::Shown",
-				identity: "1f96aa6df79960e3b093ce4915a9dc12",
+				identity: "848a45cd892dd83952a7911fb9184c37",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [Shown[]];
 			const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -562,13 +569,16 @@ export function main(): undefined {
 				2,
 				5,
 				1
-			] satisfies number[]), impl5, impl4, impl2, {
+			] satisfies number[]), impl5, impl4, {
+				...impl2,
+				isEq: true
+			}, {
 				size: 1,
 				align: 1,
 				copy: false,
 				freeze: true,
 				name: "fixtures_dependent::across_crates::Shown",
-				identity: "1f96aa6df79960e3b093ce4915a9dc12",
+				identity: "848a45cd892dd83952a7911fb9184c37",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [[Shown, string][]];
 			const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[Shown, string]>([impl0, Char.Debug])).fmt)] satisfies Argument[];
@@ -633,3 +643,23 @@ export function panicCaseDivideByZero(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: Shown, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Shown, arg1: Shown, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { partialCmp: (arg0: Shown, arg1: Shown, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl5 = { cmp: (arg0: Shown, arg1: Shown) => {
+	return cmp(arg0, arg1);
+} };
+export const impl6 = {
+	describe: (arg0: Local, caller0?: Location) => {
+		return describe(arg0);
+	},
+	shout: (arg0: Local, caller0?: Location) => {
+		return shout<Local>(arg0, impl6);
+	}
+};

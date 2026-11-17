@@ -1,0 +1,31 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Bool, Fmt, print, Option } from "@rydshift/mirror";
+import type { Arguments, Argument, RustString, FuseIter } from "@rydshift/mirror";
+export type Unbounded<
+	Input,
+	Associated0
+> = {
+	inner: FuseIter<Associated0>;
+};
+export function main(): undefined {
+	const none: Option<Unbounded<RustString, never>> = null;
+	let v!: Arguments;
+	const args: [boolean] = [Option.isSome(none)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

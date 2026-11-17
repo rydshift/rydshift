@@ -162,14 +162,17 @@ export function main(): undefined {
 	]);
 	print(v2);
 	let total: number = 0;
-	loop: for (const item of Range.new(0, 10)) {
+	loop: for (const item of Range.new<number>(0, 10)) {
 		const _: number = item;
 		total = Math.fround(total + tenth);
 	}
 	let v3!: Arguments;
 	const args5: [number, boolean, number] = [
 		total,
-		F32.PartialEq.eq(total, 1),
+		{
+			...F32.PartialEq,
+			isEq: false
+		}.eq(total, 1),
 		total
 	] satisfies [number, boolean, number];
 	const args6: Argument[] = [

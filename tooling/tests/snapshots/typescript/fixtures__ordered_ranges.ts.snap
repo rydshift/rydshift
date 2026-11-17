@@ -2,12 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Discriminant, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Discriminant, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/ordered_ranges.rs", 31, 55);
 const panicSite1 = Location.at("fixtures/src/ordered_ranges.rs", 44, 52);
 function charRanges(): undefined {
-	const letters: string = Iter.collectString(RangeInclusive.chars("a", "e"));
+	const letters: RustString = RustString.collectChars(RangeInclusive.chars("a", "e"));
 	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
 		size: 4,
 		align: 4,
@@ -24,8 +24,8 @@ function charRanges(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [string, string[]] = [letters, backwards] satisfies [string, string[]];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	const args: [RustString, string[]] = [letters, backwards] satisfies [RustString, string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"chars = ",
 		" ",
@@ -138,7 +138,13 @@ function charRanges(): undefined {
 		BTreeMap.insert(ages, name, age);
 	}
 	let v4!: Arguments;
-	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds("b", "d"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)), void 0, {
+	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds<string>("b", "d"), RefRecord.sharedPartialOrd(Str.PartialOrd), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -167,7 +173,13 @@ function charRanges(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds("cy"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)), void 0, {
+	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds<string>("cy"), RefRecord.sharedPartialOrd(Str.PartialOrd), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -196,7 +208,13 @@ function charRanges(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)), void 0, {
+	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), RefRecord.sharedPartialOrd(Str.PartialOrd), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -225,7 +243,7 @@ function charRanges(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [boolean] = [Range.containsWith(Range.bounds("apple", "melon"), "kiwi", RefRecord.sharedPartialOrd(Str.PartialOrd))] satisfies [boolean];
+	const args13: [boolean] = [Range.containsWith(Range.bounds<string>("apple", "melon"), "kiwi", RefRecord.sharedPartialOrd(Str.PartialOrd))] satisfies [boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["words = ", "\n"], args14, [{
 		arg: 0,
@@ -274,7 +292,7 @@ function bounds(): undefined {
 	print(v);
 	const empty: Range<string> = Range.chars("z", "a");
 	let v2!: Arguments;
-	const args3: [boolean, number] = [Range.isEmptyWith(empty, Char.PartialOrd), Iter.count(empty, void 0, panicSite0)] satisfies [boolean, number];
+	const args3: [boolean, number | bigint] = [Range.isEmptyWith(empty, Char.PartialOrd), IntegerCrossing.wideHybrid(Iter.count(empty, void 0, panicSite0))] satisfies [boolean, number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"empty = ",
@@ -374,7 +392,7 @@ function bounds(): undefined {
 	print(v4);
 	let letters: RangeFrom<string> = RangeFrom.chars("a");
 	let v5!: Arguments;
-	const args9: [Option<string>, Option<string>] = [Iter.next(letters), Iter.nth(letters, 2)] satisfies [Option<string>, Option<string>];
+	const args9: [Option<string>, Option<string>] = [Iter.next(letters), Iter.nth(letters, IntegerCrossing.narrowHybrid(2))] satisfies [Option<string>, Option<string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args9[1], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"from = ",
@@ -402,10 +420,10 @@ function bounds(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const stepped: string = Iter.collectString(Iter.stepBy(RangeInclusive.chars("a", "z"), 5));
+	const stepped: RustString = RustString.collectChars(Iter.stepBy(RangeInclusive.chars("a", "z"), IntegerCrossing.narrowHybrid(5)));
 	let v6!: Arguments;
-	const args11: [number, string] = [Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite1), stepped] satisfies [number, string];
-	const args12: Argument[] = [Fmt.arg(args11[1], Str.Display.fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+	const args11: [number | bigint, RustString] = [IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite1)), stepped] satisfies [number | bigint, RustString];
+	const args12: Argument[] = [Fmt.arg(args11[1], RustString.Display.fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"stepped = ",
 		" ",

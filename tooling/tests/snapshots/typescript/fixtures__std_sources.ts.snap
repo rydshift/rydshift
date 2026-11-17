@@ -2,27 +2,67 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Mem, Cmp, some, ok, err, Option, Result, Unit, ref, RefRecord, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, FmtError, RandomState, Peekable, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_sources.rs", 16, 9);
-const panicSite1 = Location.at("fixtures/src/std_sources.rs", 17, 31);
-const panicSite2 = Location.at("fixtures/src/std_sources.rs", 70, 5);
-const panicSite3 = Location.at("fixtures/src/std_sources.rs", 71, 5);
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, Cmp, some, ok, err, Option, Result, Unit, ref, RefRecord, deref, RefCell, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, TryFromCharError, Formatter, FmtError, RandomState, Peekable, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_sources.rs", 31, 5);
+const panicSite1 = Location.at("fixtures/src/std_sources.rs", 42, 9);
+const panicSite2 = Location.at("fixtures/src/std_sources.rs", 43, 31);
+const panicSite3 = Location.at("fixtures/src/std_sources.rs", 110, 5);
+const panicSite4 = Location.at("fixtures/src/std_sources.rs", 111, 5);
 type Label = {
-	0: string;
+	0: RustString;
 };
 export function clone(self: Label): Label {
-	return { 0: Str.Clone.clone(self[0]) } satisfies Label;
+	return { 0: RustString.Clone.clone(self[0]) } satisfies Label;
 }
-export const impl0 = { clone: (arg0: Label) => {
-	return clone(arg0);
-} };
 export function fmt(self: Label, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [Str.Debug]);
+	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
 }
-export const impl1 = { fmt: (arg0: Label, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
+type CloneCounter = {
+	0: number;
+};
+export function fmt2(self: CloneCounter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "CloneCounter", [self[0]], [U8.Debug]);
+}
+export function clone2(self: CloneCounter): CloneCounter {
+	const copy: CloneCounter = self;
+	return { 0: copy[0] } satisfies CloneCounter;
+}
+export function cloneFrom(self: CloneCounter, source: CloneCounter): undefined {
+	const value: number = U8.wrappingAdd(source[0], 1);
+	self[0] = value;
+	return;
+}
+function cloneInto<T>(target: T | Ref<T>, source: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): undefined {
+	const cloneTarget = target;
+	const cloneSource = source;
+	const cloneRecord: {
+		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	} = dictionary2;
+	const cloneFrom2 = cloneRecord.cloneFrom;
+	if (cloneFrom2 !== void 0) {
+		cloneFrom2(cloneTarget, cloneSource);
+	} else {
+		Mem.replaceThrough(cloneTarget, cloneRecord.clone(cloneSource));
+	}
+	return;
+}
+function integerFromChar<
+	T,
+	Associated0
+>(value: string, dictionary1: {
+	readonly tryFrom: (value: string, at?: Location) => Result<T, Associated0>;
+}, drop0?: (value: T) => void): Result<T, Associated0> {
+	return dictionary1.tryFrom(value, panicSite0);
+}
 export function main(): undefined {
 	const once: number[] = Iter.collectVec(Iter.chain(Iter.chain(Iter.once(1), Iter.empty<number>() satisfies ArrayIter<number>), Iter.once(2)), void 0, {
 		size: 4,
@@ -50,8 +90,8 @@ export function main(): undefined {
 	print(v);
 	let count: number = 0;
 	const generated: number[] = Iter.collectVec(Iter.fromFn((): Option<number> => {
-		count = I32.add(count, 1, panicSite0);
-		return Cmp.lt(I32.PartialOrd, count, 4) ? some(I32.Mul.mul(count, count, panicSite1)) : null;
+		count = I32.add(count, 1, panicSite1);
+		return Cmp.lt(I32.PartialOrd, count, 4) ? some(I32.Mul.mul(count, count, panicSite2)) : null;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -78,7 +118,7 @@ export function main(): undefined {
 	print(v2);
 	const powers: number[] = Iter.collectVec(Iter.take(Iter.successors(some(1), (value: number): Option<number> => {
 		return U32.checkedMul(value, 10);
-	}), 5), void 0, {
+	}), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -102,7 +142,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const cycled: string[] = Iter.collectVec(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), 5), void 0, {
+	const cycled: string[] = Iter.collectVec(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 4,
 		align: 4,
 		niche: {
@@ -132,7 +172,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const repeated: string[] = Iter.collectVec(Iter.take(Iter.skip(Iter.repeat("x", RefRecord.cloneShared<string>()), 1), 3), void 0, {
+	const repeated: string[] = Iter.collectVec(Iter.take(Iter.skip(Iter.repeat("x", RefRecord.cloneShared<string>()), IntegerCrossing.narrowHybrid(1)), IntegerCrossing.narrowHybrid(3)), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -162,7 +202,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let peekable: Peekable<number> = Iter.peekable(Vec.intoIter([
+	let peekable: Peekable<number> = Iter.peekable(Vec.intoIter<number>([
 		1,
 		2,
 		3,
@@ -191,8 +231,14 @@ export function main(): undefined {
 	}
 	let v6!: Arguments;
 	const args11: [Option<number>, Option<number>, number[]] = [
-		Iter.nextIfEq(peekable, 10, I32.PartialEq),
-		Iter.nextIfEq(peekable, 99, I32.PartialEq),
+		Iter.nextIfEq(peekable, 10, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		Iter.nextIfEq(peekable, 99, {
+			...I32.PartialEq,
+			isEq: true
+		}),
 		small
 	] satisfies [Option<number>, Option<number>, number[]];
 	const args12: Argument[] = [
@@ -305,7 +351,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let scores: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let scores: HashMap<RustString, number | bigint, RandomState> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -317,14 +366,14 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, usize)",
-		identity: "8520165dd78b244a1e6e808a89c5b167",
+		identity: "5b938f9bc992cdacf138bbe9437b4a5c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
-	const length: number = HashMap.orInsertWithKey(HashMap.entry(scores, Fmt.display("alpha", Str.Display.fmt)), (key: string): number => {
-		return Str.len(key);
+	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
+	const length: number | bigint = HashMap.orInsertWithKey(HashMap.entry(scores, RustString.toString("alpha", Str.Display)), (key: RustString): number | bigint => {
+		return IntegerCrossing.wideHybrid(RustString.len(key));
 	}).v;
 	let v10!: Arguments;
-	const args19: [number] = [length] satisfies [number];
+	const args19: [number | bigint] = [length] satisfies [number | bigint];
 	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -341,9 +390,9 @@ export function main(): undefined {
 	let ordered: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
 	let v11!: Arguments;
 	const args21: [Ref<number>] = [BTreeMap.orInsertWithKey(BTreeMap.entry(ordered, "b"), (key2: string): number => {
-		return I32.cast(Str.len(key2), "usize");
+		return I32.cast(IntegerCrossing.wideHybrid(Str.len(key2)), "usize");
 	})] satisfies [Ref<number>];
-	const args22: Argument[] = [Fmt.arg(args21[0], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+	const args22: Argument[] = [Fmt.arg(args21[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -371,10 +420,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const borrowed: Result<number, string> = ok(4);
+	const borrowed: Result<number, RustString> = ok(4);
 	let v13!: Arguments;
-	const args25: [Result<number, string>] = [Result.copied(borrowed)] satisfies [Result<number, string>];
-	const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args25: [Result<number, RustString>] = [Result.copied(borrowed)] satisfies [Result<number, RustString>];
+	const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -387,20 +436,35 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	let label: Label = { 0: Fmt.display("first", Str.Display.fmt) } satisfies Label;
-	Mem.replaceObject(label, impl0.clone({ 0: Fmt.display("second", Str.Display.fmt) } satisfies Label));
+	let label: Label = { 0: RustString.toString("first", Str.Display) } satisfies Label;
+	const cloneTarget = label;
+	const cloneSource = { 0: RustString.toString("second", Str.Display) } satisfies Label;
+	const cloneRecord = impl0;
+	Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource));
 	let number_: number = 3;
-	Mem.replace(ref(() => {
+	const cloneTarget2 = ref(() => {
 		return number_;
 	}, (value6: number) => {
 		number_ = value6;
-	}), I32.Clone.clone(8));
+	});
+	const cloneSource2 = 8;
+	const cloneRecord2: {
+		readonly clone: (value: number, at?: Location) => number;
+	} & {
+		"cloneFrom"?(target: Ref<number>, source: number, at?: Location): undefined;
+	} = I32.Clone;
+	const cloneFrom2 = cloneRecord2.cloneFrom;
+	if (cloneFrom2 !== void 0) {
+		cloneFrom2(cloneTarget2, cloneSource2);
+	} else {
+		Mem.replace(cloneTarget2, cloneRecord2.clone(cloneSource2));
+	}
 	let v14!: Arguments;
-	const args27: [number, Label, number] = [
-		Str.len(label[0]),
+	const args27: [number | bigint, Label, number] = [
+		IntegerCrossing.wideHybrid(RustString.len(label[0])),
 		label,
 		number_
-	] satisfies [number, Label, number];
+	] satisfies [number | bigint, Label, number];
 	const args28: Argument[] = [
 		Fmt.arg(args27[1], impl1.fmt),
 		Fmt.arg(args27[0], Usize.Display.fmt),
@@ -447,17 +511,11 @@ export function main(): undefined {
 		}
 	]);
 	print(v14);
-	let pinnedValue: number = 5;
-	let pinned: Ref<number> = ref(() => {
-		return pinnedValue;
-	}, (value7: number) => {
-		pinnedValue = value7;
-	});
-	pinned.v = I32.add(pinned.v, 1, panicSite2);
-	pinned.v = I32.add(pinned.v, 1, panicSite3);
+	let counted: CloneCounter = { 0: 1 } satisfies CloneCounter;
+	cloneInto<CloneCounter>(counted, { 0: 2 } satisfies CloneCounter, impl2, impl4);
 	let v15!: Arguments;
-	const args29: [number] = [pinned.v] satisfies [number];
-	const args30: Argument[] = [Fmt.arg(args29[0], I32.Display.fmt)] satisfies Argument[];
+	const args29: [CloneCounter] = [counted] satisfies [CloneCounter];
+	const args30: Argument[] = [Fmt.arg(args29[0], impl3.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
@@ -470,5 +528,271 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
+	let deque: VecDeque<number> = VecDeque.withCapacity(16, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	VecDeque.extend(deque, [
+		1,
+		2,
+		3
+	] satisfies number[]);
+	const cloneTarget3 = deque;
+	const cloneSource3 = VecDeque.from([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const cloneRecord3: {
+		readonly clone: (value: VecDeque<number>, at?: Location) => VecDeque<number>;
+	} & {
+		"cloneFrom"?(target: VecDeque<number>, source: VecDeque<number>, at?: Location): undefined;
+	} = VecDeque.Clone(I32.Clone);
+	const cloneFrom3 = cloneRecord3.cloneFrom;
+	if (cloneFrom3 !== void 0) {
+		cloneFrom3(cloneTarget3, cloneSource3);
+	} else {
+		Mem.replaceObject(cloneTarget3, cloneRecord3.clone(cloneSource3));
+	}
+	let v16!: Arguments;
+	const args31: [number | bigint, VecDeque<number>] = [IntegerCrossing.wideHybrid(VecDeque.capacity(deque)), deque] satisfies [number | bigint, VecDeque<number>];
+	const args32: Argument[] = [Fmt.arg(args31[0], Usize.Display.fmt), Fmt.arg(args31[1], VecDeque.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(16, I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	BinaryHeap.extend(heap, [
+		1,
+		2,
+		3
+	] satisfies number[]);
+	const cloneTarget4 = heap;
+	const cloneSource4 = BinaryHeap.from([7, 8] satisfies number[], I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const cloneRecord4: {
+		readonly clone: (value: BinaryHeap<number>, at?: Location) => BinaryHeap<number>;
+	} & {
+		"cloneFrom"?(target: BinaryHeap<number>, source: BinaryHeap<number>, at?: Location): undefined;
+	} = BinaryHeap.Clone(I32.Clone);
+	const cloneFrom4 = cloneRecord4.cloneFrom;
+	if (cloneFrom4 !== void 0) {
+		cloneFrom4(cloneTarget4, cloneSource4);
+	} else {
+		Mem.replaceObject(cloneTarget4, cloneRecord4.clone(cloneSource4));
+	}
+	let v17!: Arguments;
+	const args33: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)), BinaryHeap.intoSortedVec(heap)] satisfies [number | bigint, number[]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Usize.Display.fmt), Fmt.arg(args33[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let cell2: RefCell<CloneCounter> = RefCell.new({ 0: 1 } satisfies CloneCounter);
+	const cloneTarget5 = cell2;
+	const cloneSource5 = RefCell.new({ 0: 4 } satisfies CloneCounter);
+	const cloneRecord5: {
+		readonly clone: (value: RefCell<CloneCounter>, at?: Location) => RefCell<CloneCounter>;
+	} & {
+		"cloneFrom"?(target: RefCell<CloneCounter>, source: RefCell<CloneCounter>, at?: Location): undefined;
+	} = RefCell.Clone(impl4);
+	const cloneFrom5 = cloneRecord5.cloneFrom;
+	if (cloneFrom5 !== void 0) {
+		cloneFrom5(cloneTarget5, cloneSource5);
+	} else {
+		Mem.replaceObject(cloneTarget5, cloneRecord5.clone(cloneSource5));
+	}
+	let v18!: Arguments;
+	const args35: [CloneCounter] = [RefCell.intoInner(cell2)] satisfies [CloneCounter];
+	const args36: Argument[] = [Fmt.arg(args35[0], impl3.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let pinnedValue: number = 5;
+	let pinned: Ref<number> = ref(() => {
+		return pinnedValue;
+	}, (value7: number) => {
+		pinnedValue = value7;
+	});
+	pinned.v = I32.add(pinned.v, 1, panicSite3);
+	pinned.v = I32.add(pinned.v, 1, panicSite4);
+	let v19!: Arguments;
+	const args37: [number] = [pinned.v] satisfies [number];
+	const args38: Argument[] = [Fmt.arg(args37[0], I32.Display.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [Option<number>] = [Result.ok(Char.tryIntoInteger(U8.tryCast("ÿ", "char")))] satisfies [Option<number>];
+	const args40: Argument[] = [Fmt.arg(args39[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [boolean] = [Result.isErr(Char.tryIntoInteger(U8.tryCast("Ā", "char")))] satisfies [boolean];
+	const args42: Argument[] = [Fmt.arg(args41[0], Bool.Display.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	const short: Result<number, TryFromCharError> = integerFromChar<number, TryFromCharError>("⚧", { tryFrom: (value: string) => {
+		return Char.tryIntoInteger(U16.tryCast(value, "char"));
+	} });
+	const largeShort: Result<number, TryFromCharError> = integerFromChar<number, TryFromCharError>("🥷", { tryFrom: (value: string) => {
+		return Char.tryIntoInteger(U16.tryCast(value, "char"));
+	} });
+	let v22!: Arguments;
+	const args43: [Option<number>, boolean] = [Result.ok(short), Result.isErr(largeShort)] satisfies [Option<number>, boolean];
+	const args44: Argument[] = [Fmt.arg(args43[0], Option.Debug(U16.Debug).fmt), Fmt.arg(args43[1], Bool.Display.fmt)] satisfies Argument[];
+	v22 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
 	return;
 }
+export const impl0 = { clone: (arg0: Label, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Label, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl4 = {
+	clone: (arg0: CloneCounter, _at?: Location) => {
+		return clone2(arg0);
+	},
+	cloneFrom: (arg0: CloneCounter | Ref<CloneCounter>, arg1: CloneCounter, _at?: Location) => {
+		return cloneFrom(deref(arg0), arg1);
+	}
+};
+export const impl2 = { clone: (value: CloneCounter): CloneCounter => {
+	const copy: CloneCounter = value;
+	return { 0: copy[0] } satisfies CloneCounter;
+} };
+export const impl3 = { fmt: (arg0: CloneCounter, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };

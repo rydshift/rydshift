@@ -2,12 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U64, RustString, Fmt, print, Island } from "@rydshift/mirror";
+import { U32, U64, RustString, Fmt, print, Island } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { tally, checksum, label } from "./deps/fixtures_islands_dependency-0.1.0/index.ts";
+import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-6e7db0f53cbd21f9/index.ts";
+import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-6e7db0f53cbd21f9/index.ts";
 import { island } from "./fixtures_islands.island.ts";
 function tallyInside(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:19", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:20", Island.u32.lower(value)));
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -76,5 +77,38 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
+	const parcel: Parcel = update({
+		count: 4,
+		label: RustString.from("parcel")
+	} satisfies Parcel);
+	let v5!: Arguments;
+	const args9: [number, RustString] = [parcel.count, parcel.label] satisfies [number, RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
 	return;
 }

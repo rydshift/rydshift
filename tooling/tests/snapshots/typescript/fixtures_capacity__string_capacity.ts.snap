@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_capacity.std-locations.ts";
-import { I8, I32, I128, U8, U32, Usize, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, Result, Range, ref, FromUtf8Error, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I8, I32, I128, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, Result, Range, ref, FromUtf8Error, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/capacity/src/string_capacity.rs", 109, 10);
 const panicSite1 = Location.at("fixtures/capacity/src/string_capacity.rs", 111, 24);
@@ -11,12 +11,12 @@ const panicSite3 = Location.at("fixtures/capacity/src/string_capacity.rs", 170, 
 const panicSite4 = Location.at("fixtures/capacity/src/string_capacity.rs", 172, 14);
 const panicSite5 = Location.at("fixtures/capacity/src/string_capacity.rs", 184, 41);
 function shown<T>(value: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): number {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): number | bigint {
 	{
 		let unwound = false;
 		try {
-			return RustString.capacity(RustString.toString(value, dictionary1));
+			return IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(value, dictionary1)));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -39,7 +39,7 @@ function formatted(): undefined {
 	let v!: Arguments;
 	let v2!: RustString;
 	v2 = RustString.format(Fmt.compose(["abc"], [], []));
-	const s: number = RustString.capacity(v2);
+	const s: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(v2));
 	let v3!: RustString;
 	let v4!: Arguments;
 	const args: [number] = [number_] satisfies [number];
@@ -56,8 +56,8 @@ function formatted(): undefined {
 		debugHex: null
 	}]);
 	v3 = RustString.format(v4);
-	const s2: number = s;
-	const s3: number = RustString.capacity(v3);
+	const s2: number | bigint = s;
+	const s3: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(v3));
 	let v5!: RustString;
 	let v6!: Arguments;
 	const args3: [number] = [number_] satisfies [number];
@@ -74,9 +74,9 @@ function formatted(): undefined {
 		debugHex: null
 	}]);
 	v5 = RustString.format(v6);
-	const s4: number = s2;
-	const s5: number = s3;
-	const s6: number = RustString.capacity(v5);
+	const s4: number | bigint = s2;
+	const s5: number | bigint = s3;
+	const s6: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(v5));
 	let v7!: RustString;
 	let v8!: Arguments;
 	const args5: [number] = [number_] satisfies [number];
@@ -93,10 +93,10 @@ function formatted(): undefined {
 		debugHex: null
 	}]);
 	v7 = RustString.format(v8);
-	const s7: number = s4;
-	const s8: number = s5;
-	const s9: number = s6;
-	const s10: number = RustString.capacity(v7);
+	const s7: number | bigint = s4;
+	const s8: number | bigint = s5;
+	const s9: number | bigint = s6;
+	const s10: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(v7));
 	let v9!: RustString;
 	let v10!: Arguments;
 	const args7: [number] = [number_] satisfies [number];
@@ -113,11 +113,11 @@ function formatted(): undefined {
 		debugHex: null
 	}]);
 	v9 = RustString.format(v10);
-	const s11: number = s7;
-	const s12: number = s8;
-	const s13: number = s9;
-	const s14: number = s10;
-	const s15: number = RustString.capacity(v9);
+	const s11: number | bigint = s7;
+	const s12: number | bigint = s8;
+	const s13: number | bigint = s9;
+	const s14: number | bigint = s10;
+	const s15: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(v9));
 	let v11!: RustString;
 	let v12!: Arguments;
 	const args9: [number, number] = [1.5, number_] satisfies [number, number];
@@ -167,14 +167,14 @@ function formatted(): undefined {
 		}
 	]);
 	v11 = RustString.format(v12);
-	const args11: [number, number, number, number, number, number] = [
+	const args11: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
 		s11,
 		s12,
 		s13,
 		s14,
 		s15,
-		RustString.capacity(v11)
-	] satisfies [number, number, number, number, number, number];
+		IntegerCrossing.wideHybrid(RustString.capacity(v11))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Usize.Display.fmt),
 		Fmt.arg(args11[1], Usize.Display.fmt),
@@ -264,20 +264,41 @@ function formatted(): undefined {
 }
 function converted(): undefined {
 	let v!: Arguments;
-	const args: [number, number, number, number, number, number, number, number, number, number, number, number] = [
-		RustString.capacity(RustString.toString(5, I32.Display)),
-		RustString.capacity(RustString.toString(-5, I32.Display)),
-		RustString.capacity(RustString.toString(5, U32.Display)),
-		RustString.capacity(RustString.toString(255, U8.Display)),
-		RustString.capacity(RustString.toString(-1, I8.Display)),
-		RustString.capacity(RustString.toString(-170141183460469231731687303715884105728n, I128.Display)),
-		RustString.capacity(RustString.toString("é", Char.Display)),
-		RustString.capacity(RustString.toString(true, Bool.Display)),
-		RustString.capacity(RustString.toString("abc", Str.Display)),
-		RustString.capacity(RustString.toString(RustString.withCapacity(30), RustString.Display)),
-		RustString.capacity(RustString.toString(RustString.from("ab"), RustString.Display)),
-		RustString.capacity(RustString.toString(1.5, F64.Display))
-	] satisfies [number, number, number, number, number, number, number, number, number, number, number, number];
+	const s: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(5, I32.Display)));
+	const s2: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(-5, I32.Display)));
+	const s3: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(5, U32.Display)));
+	const s4: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(255, U8.Display)));
+	const s5: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(-1, I8.Display)));
+	const s6: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(-170141183460469231731687303715884105728n, I128.Display)));
+	const s7: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString("é", Char.Display)));
+	const s8: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(true, Bool.Display)));
+	const s9: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString("abc", Str.Display)));
+	const s10: number | bigint = IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(RustString.withCapacity(30), RustString.Display)));
+	const variant: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "ab"
+	};
+	const args: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+		s,
+		s2,
+		s3,
+		s4,
+		s5,
+		s6,
+		s7,
+		s8,
+		s9,
+		s10,
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(variant, Cow.DisplayText(Str.Display, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Display)))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toString(1.5, F64.Display)))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -445,14 +466,14 @@ function converted(): undefined {
 		return value === 0 ? null : value;
 	})(5), 1);
 	let v2!: Arguments;
-	const args3: [number, number, number, number, number, number] = [
+	const args3: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
 		shown<number>(5, I32.Display),
 		shown<number>(5, RustString.unspecialized(I32.Display)),
 		shown<string>("ab", Str.Display),
 		shown<RustString>(RustString.from("abc"), RustString.Display),
 		shown<RustString>(RustString.from("abc"), RustString.unspecialized(RustString.Display)),
 		shown<number>(five, RustString.unspecialized(U32.Display))
-	] satisfies [number, number, number, number, number, number];
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Usize.Display.fmt),
 		Fmt.arg(args3[1], Usize.Display.fmt),
@@ -543,17 +564,20 @@ function converted(): undefined {
 function remade(): undefined {
 	const text: string = "a-b-c-d-e-f-g-h-i-j";
 	let v!: Arguments;
-	const args: [number, number, number, number, number, number, number] = [
-		RustString.capacity(RustString.replace(text, "-", "+")),
-		RustString.capacity(RustString.replace(text, "-", "+")),
-		RustString.capacity(RustString.replace(text, "-", "==")),
-		RustString.capacity(RustString.replace(text, "-b", "")),
-		RustString.capacity(RustString.replace(text, (character: string): boolean => {
-			return Char.PartialEq.eq(character, "-");
-		}, "+")),
-		RustString.capacity(RustString.replace(text, ["a", "b"] satisfies string[], "xyz")),
-		RustString.capacity(RustString.replacen(text, "-", "+", 2))
-	] satisfies [number, number, number, number, number, number, number];
+	const args: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replace(text, "-", "+"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replace(text, "-", "+"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replace(text, "-", "=="))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replace(text, "-b", ""))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replace(text, (character: string): boolean => {
+			return {
+				...Char.PartialEq,
+				isEq: true
+			}.eq(character, "-");
+		}, "+"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replace(text, ["a", "b"] satisfies string[], "xyz"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.replacen(text, "-", "+", IntegerCrossing.narrowHybrid(2))))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -653,13 +677,13 @@ function remade(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number, number, number, number] = [
-		RustString.capacity(RustString.toUppercase("hello")),
-		RustString.capacity(RustString.toUppercase("straße")),
-		RustString.capacity(RustString.toLowercase("ΣΑΣ ΟΔΟΣ")),
-		RustString.capacity(RustString.toUppercase("abcdefghijklmnopqrstuvwxyzß")),
-		RustString.capacity(RustString.toLowercase("İ"))
-	] satisfies [number, number, number, number, number];
+	const args3: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toUppercase("hello"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toUppercase("straße"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toLowercase("ΣΑΣ ΟΔΟΣ"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toUppercase("abcdefghijklmnopqrstuvwxyzß"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toLowercase("İ")))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Usize.Display.fmt),
 		Fmt.arg(args3[1], Usize.Display.fmt),
@@ -733,24 +757,38 @@ function remade(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, number, number, number] = [
-		RustString.capacity(RustString.fromUtf8Lossy([
+	const args5: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(Cow.intoOwned(RustString.fromUtf8Lossy([
 			99,
 			108,
 			101,
 			97,
 			110
-		])),
-		RustString.capacity(RustString.fromUtf8Lossy([
+		]), {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}))),
+		IntegerCrossing.wideHybrid(RustString.capacity(Cow.intoOwned(RustString.fromUtf8Lossy([
 			97,
 			255,
 			98,
 			226,
 			130
-		])),
-		RustString.capacity(RustString.toAsciiLowercase("MiXeD")),
-		RustString.capacity(RustString.toAsciiUppercase("MiXeD"))
-	] satisfies [number, number, number, number];
+		]), {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toAsciiLowercase("MiXeD"))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.toAsciiUppercase("MiXeD")))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Usize.Display.fmt),
 		Fmt.arg(args5[1], Usize.Display.fmt),
@@ -811,15 +849,21 @@ function remade(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number, number, number] = [
-		RustString.capacity(RustString.join([
+	const args7: [number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.joinBorrowed([
 			"ab",
 			"c",
 			"def"
-		] satisfies string[], "--")),
-		RustString.capacity(RustString.concat(["ab", "c"] satisfies string[])),
-		RustString.capacity(RustString.join([RustString.from("x"), RustString.from("yz")] satisfies RustString[], " "))
-	] satisfies [number, number, number];
+		] satisfies string[], "--", { borrow: (value: string) => {
+			return value;
+		} }))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.concatBorrowed(["ab", "c"] satisfies string[], { borrow: (value: string) => {
+			return value;
+		} }))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.joinBorrowed([RustString.from("x"), RustString.from("yz")] satisfies RustString[], " ", { borrow: (value: RustString) => {
+			return value.text;
+		} })))
+	] satisfies [number | bigint, number | bigint, number | bigint];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Usize.Display.fmt),
 		Fmt.arg(args7[1], Usize.Display.fmt),
@@ -881,7 +925,7 @@ function removed(): undefined {
 	}, (value2: RustString) => {
 		text = value2;
 	});
-	string_2.v = RustString.truncate(string_2.v, 10, panicSite0);
+	string_2.v = RustString.truncate(string_2.v, IntegerCrossing.narrowCountHybrid(10), panicSite0);
 	const string_3: Ref<RustString> = ref(() => {
 		return text;
 	}, (value3: RustString) => {
@@ -895,7 +939,7 @@ function removed(): undefined {
 	}, (value4: RustString) => {
 		text = value4;
 	});
-	const stringMutation2: [RustString, string] = RustString.remove(string_4.v, 0, panicSite1);
+	const stringMutation2: [RustString, string] = RustString.remove(string_4.v, IntegerCrossing.narrowHybrid(0), panicSite1);
 	string_4.v = stringMutation2[0];
 	const removed2: string = stringMutation2[1];
 	const string_5: Ref<RustString> = ref(() => {
@@ -904,22 +948,27 @@ function removed(): undefined {
 		text = value5;
 	});
 	string_5.v = RustString.retain(string_5.v, (character: string): boolean => {
-		return Cmp.ne(Char.PartialEq, character, "l");
+		return Cmp.ne({
+			...Char.PartialEq,
+			isEq: true
+		}, character, "l");
 	});
 	const string_6: Ref<RustString> = ref(() => {
 		return text;
 	}, (value6: RustString) => {
 		text = value6;
 	});
-	const stringMutation3: [RustString, Iter<string>] = RustString.drainIterRange(string_6.v, RangeTo.new(2), panicSite2);
+	const stringMutation3: [RustString, Iter<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(RangeTo.new(2), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), panicSite2);
 	string_6.v = stringMutation3[0];
 	const drained: RustString = RustString.collectChars(stringMutation3[1]);
 	let v!: Arguments;
-	const args: [number, number, number] = [
-		RustString.capacity(RustString.repeat("ab", 3)),
-		RustString.capacity(RustString.repeat("", 0x10000000000000000)),
-		RustString.capacity(RustString.repeat("é", 0))
-	] satisfies [number, number, number];
+	const args: [number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.repeat("ab", IntegerCrossing.narrowHybrid(3)))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.repeat("", IntegerCrossing.narrowHybrid(18446744073709551615n)))),
+		IntegerCrossing.wideHybrid(RustString.capacity(RustString.repeat("é", IntegerCrossing.narrowHybrid(0))))
+	] satisfies [number | bigint, number | bigint, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -967,13 +1016,13 @@ function removed(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, Option<string>, string, RustString, number] = [
-		RustString.capacity(text),
+	const args3: [number | bigint, Option<string>, string, RustString, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(text)),
 		popped,
 		removed2,
 		drained,
-		RustString.capacity(drained)
-	] satisfies [number, Option<string>, string, RustString, number];
+		IntegerCrossing.wideHybrid(RustString.capacity(drained))
+	] satisfies [number | bigint, Option<string>, string, RustString, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Usize.Display.fmt),
 		Fmt.arg(args3[1], Option.Debug(Char.Debug).fmt),
@@ -1051,7 +1100,7 @@ function removed(): undefined {
 function printGrowth(text: string): undefined {
 	let string_: RustString = RustString.new();
 	let v!: Arguments;
-	const args: [number] = [Str.len(text)] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Str.len(text))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", ":"], args2, [{
 		arg: 0,
@@ -1074,7 +1123,7 @@ function printGrowth(text: string): undefined {
 		});
 		string_2.v = RustString.push(string_2.v, character);
 		let v2!: Arguments;
-		const args3: [number] = [RustString.capacity(string_)] satisfies [number];
+		const args3: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(string_))] satisfies [number | bigint];
 		const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([" ", ""], args4, [{
 			arg: 0,
@@ -1095,7 +1144,7 @@ function printGrowth(text: string): undefined {
 export function main(): undefined {
 	const empty: RustString = RustString.new();
 	let v!: Arguments;
-	const args: [number] = [RustString.capacity(empty)] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(empty))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["new ", "\n"], args2, [{
 		arg: 0,
@@ -1120,10 +1169,10 @@ export function main(): undefined {
 		17,
 		100,
 		129
-	] satisfies number[]) {
-		const capacity: number = item;
+	] satisfies (number | bigint)[]) {
+		const capacity: number | bigint = item;
 		let v2!: Arguments;
-		const args3: [number, number] = [RustString.capacity(RustString.withCapacity(capacity)), capacity] satisfies [number, number];
+		const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(RustString.withCapacity(capacity))), capacity] satisfies [number | bigint, number | bigint];
 		const args4: Argument[] = [Fmt.arg(args3[1], Usize.Display.fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"with ",
@@ -1156,7 +1205,7 @@ export function main(): undefined {
 	printGrowth("aé€🦀abcdefghi");
 	let reserved: RustString = RustString.withCapacity(3);
 	let v3!: Arguments;
-	const args5: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args5: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["reserve ", "\n"], args6, [{
 		arg: 0,
@@ -1177,7 +1226,7 @@ export function main(): undefined {
 	});
 	string_.v = RustString.reserve(string_.v, 1);
 	let v4!: Arguments;
-	const args7: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args7: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["reserve ", "\n"], args8, [{
 		arg: 0,
@@ -1198,7 +1247,7 @@ export function main(): undefined {
 	});
 	string_2.v = RustString.pushStr(string_2.v, "ab");
 	let v5!: Arguments;
-	const args9: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args9: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["push-str ", "\n"], args10, [{
 		arg: 0,
@@ -1219,7 +1268,7 @@ export function main(): undefined {
 	});
 	string_3.v = RustString.reserve(string_3.v, 20);
 	let v6!: Arguments;
-	const args11: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args11: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["reserve ", "\n"], args12, [{
 		arg: 0,
@@ -1240,7 +1289,7 @@ export function main(): undefined {
 	});
 	string_4.v = RustString.reserveExact(string_4.v, 40);
 	let v7!: Arguments;
-	const args13: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args13: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["exact ", "\n"], args14, [{
 		arg: 0,
@@ -1259,9 +1308,9 @@ export function main(): undefined {
 	}, (value5: RustString) => {
 		reserved = value5;
 	});
-	string_5.v = RustString.shrinkTo(string_5.v, 20);
+	string_5.v = RustString.shrinkTo(string_5.v, IntegerCrossing.narrowHybrid(20));
 	let v8!: Arguments;
-	const args15: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args15: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["shrink ", "\n"], args16, [{
 		arg: 0,
@@ -1282,7 +1331,7 @@ export function main(): undefined {
 	});
 	string_6.v = RustString.shrinkToFit(string_6.v);
 	let v9!: Arguments;
-	const args17: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args17: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["fit ", "\n"], args18, [{
 		arg: 0,
@@ -1301,9 +1350,9 @@ export function main(): undefined {
 	}, (value7: RustString) => {
 		reserved = value7;
 	});
-	string_7.v = RustString.insert(string_7.v, 1, "🦀", panicSite3);
+	string_7.v = RustString.insert(string_7.v, IntegerCrossing.narrowHybrid(1), "🦀", panicSite3);
 	let v10!: Arguments;
-	const args19: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args19: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["insert ", "\n"], args20, [{
 		arg: 0,
@@ -1322,9 +1371,9 @@ export function main(): undefined {
 	}, (value8: RustString) => {
 		reserved = value8;
 	});
-	string_8.v = RustString.insertStr(string_8.v, 0, "€", panicSite4);
+	string_8.v = RustString.insertStr(string_8.v, IntegerCrossing.narrowHybrid(0), "€", panicSite4);
 	let v11!: Arguments;
-	const args21: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args21: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["insert-str ", "\n"], args22, [{
 		arg: 0,
@@ -1345,7 +1394,7 @@ export function main(): undefined {
 	});
 	string_9.v = RustString.clear(string_9.v);
 	let v12!: Arguments;
-	const args23: [number] = [RustString.capacity(reserved)] satisfies [number];
+	const args23: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies [number | bigint];
 	const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["clear ", "\n"], args24, [{
 		arg: 0,
@@ -1367,7 +1416,7 @@ export function main(): undefined {
 	});
 	string_10.v = RustString.pushStr(string_10.v, "hello");
 	let v13!: Arguments;
-	const args25: [number] = [RustString.capacity(RustString.Clone.clone(roomy))] satisfies [number];
+	const args25: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(RustString.Clone.clone(roomy)))] satisfies [number | bigint];
 	const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["clone ", "\n"], args26, [{
 		arg: 0,
@@ -1382,7 +1431,7 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [number] = [Vec.capacity(RustString.intoBytes(roomy))] satisfies [number];
+	const args27: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.capacity(RustString.intoBytes(roomy)))] satisfies [number | bigint];
 	const args28: Argument[] = [Fmt.arg(args27[0], Usize.Display.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["bytes ", "\n"], args28, [{
 		arg: 0,
@@ -1414,7 +1463,7 @@ export function main(): undefined {
 	], U8.Clone);
 	const from: RustString = Result.unwrap(RustString.fromUtf8(bytes), FromUtf8Error.Debug, panicSite5);
 	let v15!: Arguments;
-	const args29: [number] = [RustString.capacity(from)] satisfies [number];
+	const args29: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.capacity(from))] satisfies [number | bigint];
 	const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["utf8 ", "\n"], args30, [{
 		arg: 0,
@@ -1428,31 +1477,31 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	const chars: RustString = RustString.collectChars(Iter.map(Range.new(0, 7), (_: number): string => {
+	const chars: RustString = RustString.collectChars(Iter.map(Range.new<number>(0, 7), (_: number): string => {
 		return "a";
 	}));
-	const filteredChars: RustString = RustString.collectChars(Iter.map(Iter.filter(Range.new(0, 7), (_2: number): boolean => {
+	const filteredChars: RustString = RustString.collectChars(Iter.map(Iter.filter(Range.new<number>(0, 7), (_2: number): boolean => {
 		return true;
 	}), (_3: number): string => {
 		return "a";
 	}));
-	const strs: RustString = RustString.collectStrs(Vec.intoIter([
+	const strs: RustString = RustString.collectStrs(Vec.intoIter<string>([
 		"a",
 		"bc",
 		"def"
 	] satisfies string[], void 0, "positional"));
 	const repeat: string = "a";
-	const manyStrs: RustString = RustString.collectStrs(Vec.intoIter(Array.from({ length: 10 }, () => {
+	const manyStrs: RustString = RustString.collectStrs(Vec.intoIter<string>(Array.from({ length: 10 }, () => {
 		return repeat;
 	}), void 0, "positional"));
-	const filteredStrs: RustString = RustString.collectStrs(Iter.filter(Vec.intoIter([
+	const filteredStrs: RustString = RustString.collectStrs(Iter.filter(Vec.intoIter<string>([
 		"a",
 		"bc",
 		"def"
 	] satisfies string[], void 0, "positional"), (_4: string): boolean => {
 		return true;
 	}));
-	const strings: RustString = RustString.collectStrings(Vec.intoIter([RustString.withCapacity(20), RustString.from("abc")] satisfies RustString[]));
+	const strings: RustString = RustString.collectStrings(Vec.intoIter<RustString>([RustString.withCapacity(20), RustString.from("abc")] satisfies RustString[]));
 	let smallStrings: RustString[] = Vec.made([RustString.new()] satisfies RustString[], {
 		size: 24,
 		align: 8,
@@ -1465,23 +1514,23 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.extend(smallStrings, Iter.map(Range.new(0, 10), (_5: number): RustString => {
+	Vec.extend(smallStrings, Iter.map(Range.new<number>(0, 10), (_5: number): RustString => {
 		return RustString.from("a");
 	}));
-	const stringsSmall: RustString = RustString.collectStrings(Vec.intoIter(smallStrings));
+	const stringsSmall: RustString = RustString.collectStrings(Vec.intoIter<RustString>(smallStrings));
 	let v16!: Arguments;
-	const args31: [number, number, number, number, number, number, number] = [
-		RustString.capacity(chars),
-		RustString.capacity(filteredChars),
-		RustString.capacity(strs),
-		RustString.capacity(manyStrs),
-		RustString.capacity(filteredStrs),
-		RustString.capacity(strings),
-		RustString.capacity(stringsSmall)
-	] satisfies [number, number, number, number, number, number, number];
+	const args31: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(chars)),
+		IntegerCrossing.wideHybrid(RustString.capacity(filteredChars)),
+		IntegerCrossing.wideHybrid(RustString.capacity(strs)),
+		IntegerCrossing.wideHybrid(RustString.capacity(manyStrs)),
+		IntegerCrossing.wideHybrid(RustString.capacity(filteredStrs)),
+		IntegerCrossing.wideHybrid(RustString.capacity(strings)),
+		IntegerCrossing.wideHybrid(RustString.capacity(stringsSmall))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args32: Argument[] = [
 		Fmt.arg(args31[0], Usize.Display.fmt),
 		Fmt.arg(args31[1], Usize.Display.fmt),
@@ -1593,6 +1642,6 @@ export function panicCaseCapacityOverflow(): undefined {
 	}, (value: RustString) => {
 		string_ = value;
 	});
-	string_2.v = RustString.reserve(string_2.v, 0x10000000000000000);
+	string_2.v = RustString.reserve(string_2.v, 18446744073709551615n);
 	return;
 }

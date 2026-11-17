@@ -3,9 +3,9 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_numbers.std-locations.ts";
 import { I64, I64Number, I128Number, U8, U32, U64, U64Number, U128Number, IntegerCrossing, F64, Str, Fmt, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Duration, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/numbers/src/standard_library.rs", 9, 44);
-function total<T>(values: T[], start: T, dictionary1: {
+function total<T>(values: T[] | SliceMut<T>, start: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -13,28 +13,37 @@ function total<T>(values: T[], start: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): T {
 	return Iter.fold(Vec.iter(values), dictionary2.clone(start), (sum: T, value: T): T => {
 		return dictionary1.add(dictionary2.clone(sum), dictionary2.clone(value), panicSite0);
 	});
 }
-function largest<T>(values: T[], dictionary1: {
+function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): Option<T> {
 	return Iter.max(Iter.copied(Vec.iter(values), (value: T): T => {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
 export function main(): undefined {
-	let balances: HashMap<number, number, RandomState> = HashMap.new(U64Number.Hash, U64Number.PartialEq, {
+	let balances: HashMap<number, number, RandomState> = HashMap.new(U64Number.Hash, {
+		...U64Number.PartialEq,
+		isEq: true
+	}, {
 		size: 16,
 		align: 8,
 		copy: true,
@@ -121,7 +130,10 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<[number, string]>] = [Iter.next(BTreeMap.range(ordered, RangeFrom.new(-1, I64Number.MAX), I64Number.PartialOrd, I64Number.PartialEq))] satisfies [Option<[number, string]>];
+	const args5: [Option<[number, string]>] = [Iter.next(BTreeMap.range(ordered, RangeFrom.new<number>(-1, I64Number.MAX), I64Number.PartialOrd, {
+		...I64Number.PartialEq,
+		isEq: true
+	}))] satisfies [Option<[number, string]>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Tuple.Debug<[number, string]>([I64Number.Debug, Str.Debug])).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -203,11 +215,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const wide: number = Iter.sum(RangeInclusive.new(1, 20, U64Number), {
+	const wide: number = Iter.sum(RangeInclusive.new<number>(1, 20, U64Number), {
 		sumIdentity: U64Number.sumIdentity,
 		add: U64Number.wrappingAdd
 	});
-	const product: number = Iter.product(RangeInclusive.new(1, 15, U64Number), {
+	const product: number = Iter.product(RangeInclusive.new<number>(1, 15, U64Number), {
 		productIdentity: U64Number.productIdentity,
 		mul: U64Number.wrappingMul
 	});
@@ -240,7 +252,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const counted: number[] = Iter.collectVec(Iter.map(Iter.filter(Range.new(0, 10), (value: number): boolean => {
+	const counted: number[] = Iter.collectVec(Iter.map(Iter.filter(Range.new<number>(0, 10), (value: number): boolean => {
 		return value % 3 === 0;
 	}), (value2: number): number => {
 		return value2 * 1e9;
@@ -269,7 +281,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number] = [Iter.sum(Iter.map(Iter.rev(Range.new(0, 5)), (value3: number): number => {
+	const args15: [number] = [Iter.sum(Iter.map(Iter.rev(Range.new<number>(0, 5)), (value3: number): number => {
 		return value3 * -3;
 	}), {
 		sumIdentity: I128Number.sumIdentity,
@@ -289,11 +301,11 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number, number] = [total([
+	const args17: [number, number] = [total<number>([
 		0xe8d4a51000,
 		2,
 		3
-	] satisfies number[], 0, { add: U64Number.wrappingAdd }, U64Number.Clone, U64Number.Clone), total([-1, -2] satisfies number[], 10, { add: I64Number.wrappingAdd }, I64Number.Clone, I64Number.Clone)] satisfies [number, number];
+	] satisfies number[], 0, { add: U64Number.wrappingAdd }, U64Number.Clone, U64Number.Clone), total<number>([-1, -2] satisfies number[], 10, { add: I64Number.wrappingAdd }, I64Number.Clone, I64Number.Clone)] satisfies [number, number];
 	const args18: Argument[] = [Fmt.arg(args17[0], U64Number.Display.fmt), Fmt.arg(args17[1], I64Number.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -326,7 +338,13 @@ export function main(): undefined {
 		3,
 		90,
 		7
-	] satisfies number[], U128Number.Ord, U128Number.PartialOrd, U128Number.PartialEq, U128Number.Clone, U128Number.Clone), largest<number>([] satisfies number[], I64Number.Ord, I64Number.PartialOrd, I64Number.PartialEq, I64Number.Clone, I64Number.Clone)] satisfies [Option<number>, Option<number>];
+	] satisfies number[], U128Number.Ord, U128Number.PartialOrd, {
+		...U128Number.PartialEq,
+		isEq: true
+	}, U128Number.Clone, U128Number.Clone), largest<number>([] satisfies number[], I64Number.Ord, I64Number.PartialOrd, {
+		...I64Number.PartialEq,
+		isEq: true
+	}, I64Number.Clone, I64Number.Clone)] satisfies [Option<number>, Option<number>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U128Number.Debug).fmt), Fmt.arg(args19[1], Option.Debug(I64Number.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",

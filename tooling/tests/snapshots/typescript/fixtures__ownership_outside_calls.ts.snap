@@ -1,0 +1,754 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Usize, IntegerCrossing, Str, Fmt, print, Vec, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, ref, deref, Location, Future } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, Context, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/ownership_outside_calls.rs", 45, 5);
+const panicSite1 = Location.at("fixtures/src/ownership_outside_calls.rs", 56, 15);
+const panicSite2 = Location.at("fixtures/src/ownership_outside_calls.rs", 62, 15);
+const panicSite3 = Location.at("fixtures/src/ownership_outside_calls.rs", 64, 5);
+const panicSite4 = Location.at("fixtures/src/ownership_outside_calls.rs", 71, 25);
+const panicSite5 = Location.at("fixtures/src/ownership_outside_calls.rs", 75, 27);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Loud[] | SliceMut<Loud>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Pair): void {
+	let failure2!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue3(value: [Loud, Loud]): void {
+	let failure3!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+type Loud = {
+	0: string;
+};
+type Pair = {
+	0: Loud;
+	1: Loud;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function boxedArrayAsSlice(): undefined {
+	const held: Loud = { 0: "boxed first" } satisfies Loud;
+	let s!: Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: "boxed second" } satisfies Loud;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const boxed: Loud[] = [held, s] satisfies Loud[];
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(boxed))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["boxed length ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(boxed);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(boxed);
+			}
+		}
+	}
+}
+function movedTemporaryParts(): undefined {
+	let temporary!: [Loud, Loud];
+	let live2 = false;
+	let moved = false;
+	{
+		let unwound9 = false;
+		try {
+			const held: Loud = { 0: "tuple moved" } satisfies Loud;
+			let s!: Loud;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: "tuple borrowed" } satisfies Loud;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			temporary = [held, s] satisfies [Loud, Loud];
+			live2 = true;
+			moved = true;
+			let tupleMoved!: Loud;
+			let live3 = false;
+			let tupleBorrowed!: Loud;
+			const patternValue = temporary;
+			true && (tupleMoved = patternValue[0], live3 = true, true) && (tupleBorrowed = patternValue[1], true);
+			{
+				let unwound8 = false;
+				try {
+					readLoud(tupleBorrowed);
+					live3 = false;
+					dropGlue0(tupleMoved);
+					let temporary2!: Pair;
+					let live5 = false;
+					let moved2 = false;
+					{
+						let unwound7 = false;
+						try {
+							const held2: Loud = { 0: "struct moved" } satisfies Loud;
+							let s2!: Loud;
+							let live4 = true;
+							{
+								let unwound2 = false;
+								try {
+									s2 = { 0: "struct borrowed" } satisfies Loud;
+									live4 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live4) {
+											dropGlue0(held2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live4) {
+											dropGlue0(held2);
+										}
+									}
+								}
+							}
+							temporary2 = {
+								0: held2,
+								1: s2
+							} satisfies Pair;
+							live5 = true;
+							moved2 = true;
+							let structMoved!: Loud;
+							let live6 = false;
+							let structBorrowed!: Loud;
+							const patternValue2 = temporary2;
+							true && (structMoved = patternValue2[0], live6 = true, true) && (structBorrowed = patternValue2[1], true);
+							{
+								let unwound6 = false;
+								try {
+									readLoud(structBorrowed);
+									live6 = false;
+									dropGlue0(structMoved);
+									let temporary3!: Loud[];
+									let live8 = false;
+									let moved3 = false;
+									{
+										let unwound5 = false;
+										try {
+											const held3: Loud = { 0: "array moved" } satisfies Loud;
+											let s3!: Loud;
+											let live7 = true;
+											{
+												let unwound3 = false;
+												try {
+													s3 = { 0: "array borrowed" } satisfies Loud;
+													live7 = false;
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live7) {
+															dropGlue0(held3);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live7) {
+															dropGlue0(held3);
+														}
+													}
+												}
+											}
+											temporary3 = [held3, s3] satisfies Loud[];
+											live8 = true;
+											moved3 = true;
+											let arrayMoved!: Loud;
+											let live9 = false;
+											let arrayBorrowed!: Loud;
+											const patternValue3 = temporary3;
+											true && patternValue3.length === 2 && (arrayMoved = Vec.index(patternValue3, 0), live9 = true, true) && (arrayBorrowed = Vec.index(patternValue3, 1), true);
+											{
+												let unwound4 = false;
+												try {
+													readLoud(arrayBorrowed);
+													live9 = false;
+													dropGlue0(arrayMoved);
+													return;
+												} catch (thrown4) {
+													unwound4 = true;
+													unwinding(thrown4, () => {
+														if (live9) {
+															dropGlue0(arrayMoved);
+														}
+													});
+													throw thrown4;
+												} finally {
+													if (!unwound4) {
+														if (live9) {
+															dropGlue0(arrayMoved);
+														}
+													}
+												}
+											}
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												if (live8) {
+													let failure!: unknown;
+													try {
+														Vec.dropEach(temporary3.slice(1, 2), (element) => {
+															dropGlue0(element);
+														});
+													} catch (error) {
+														failure = continued(failure, error);
+													}
+													try {
+														if (!moved3) {
+															dropGlue0(Vec.index(temporary3, 0));
+														}
+													} catch (error2) {
+														failure = continued(failure, error2);
+													}
+													if (failure !== void 0) {
+														throw continueUnwinding(failure);
+													}
+												}
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												if (live8) {
+													let failure!: unknown;
+													try {
+														Vec.dropEach(temporary3.slice(1, 2), (element) => {
+															dropGlue0(element);
+														});
+													} catch (error) {
+														failure = continued(failure, error);
+													}
+													try {
+														if (!moved3) {
+															dropGlue0(Vec.index(temporary3, 0));
+														}
+													} catch (error2) {
+														failure = continued(failure, error2);
+													}
+													if (failure !== void 0) {
+														throw continueUnwinding(failure);
+													}
+												}
+											}
+										}
+									}
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live6) {
+											dropGlue0(structMoved);
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live6) {
+											dropGlue0(structMoved);
+										}
+									}
+								}
+							}
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (live5) {
+									if (!moved2) {
+										dropGlue0(temporary2[0]);
+									}
+									dropGlue0(temporary2[1]);
+								}
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								if (live5) {
+									if (!moved2) {
+										dropGlue0(temporary2[0]);
+									}
+									dropGlue0(temporary2[1]);
+								}
+							}
+						}
+					}
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						if (live3) {
+							dropGlue0(tupleMoved);
+						}
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						if (live3) {
+							dropGlue0(tupleMoved);
+						}
+					}
+				}
+			}
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				if (live2) {
+					if (!moved) {
+						dropGlue0(temporary[0]);
+					}
+					dropGlue0(temporary[1]);
+				}
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				if (live2) {
+					if (!moved) {
+						dropGlue0(temporary[0]);
+					}
+					dropGlue0(temporary[1]);
+				}
+			}
+		}
+	}
+}
+function readLoud(value: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [value[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["read ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function readPinned(value: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [value[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["read pinned ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function panicPinned(value: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [value[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["panic pinned ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	panicArguments(Fmt.compose(["panic in pinned call"], [], []), panicSite0);
+}
+function superLetTemporaryScope(): undefined {
+	let pinned!: Loud;
+	let live = false;
+	{
+		let unwound = false;
+		try {
+			let v!: Loud;
+			pinned = { 0: "super let" } satisfies Loud;
+			live = true;
+			v = pinned;
+			readPinned(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(pinned);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(pinned);
+				}
+			}
+		}
+	}
+	print(Fmt.compose(["after super let\n"], [], []));
+	return;
+}
+function asyncTemporaries(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let tmp!: Loud | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: Loud = { 0: "async statement" } satisfies Loud;
+				tmp = t;
+				readLoud(t);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
+					}
+				}
+			}
+		}
+		let tmp2!: Loud | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const t2: Loud = { 0: "async ready" } satisfies Loud;
+				tmp2 = t2;
+				const borrowed: Loud = t2;
+				let patternValue: Future<undefined> = Future.ready(void 0);
+				let matched: boolean = false;
+				let __awaitee!: Future<undefined>;
+				if (!matched && (__awaitee = patternValue, true)) {
+					matched = true;
+					let polled!: Poll<undefined>;
+					while (true) {
+						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee;
+						}, (value: Future<undefined>) => {
+							__awaitee = value;
+						}), _taskContext, panicSite1);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					polled[0];
+				}
+				if (!matched) {
+					panicLiteral("internal error: entered unreachable code: no match arm matched");
+				}
+				readLoud(borrowed);
+				return;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						dropGlue0(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						dropGlue0(tmp2);
+					}
+				}
+			}
+		}
+	});
+}
+function panickingTemporary(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let tmp!: Loud | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: Loud = { 0: "async panic" } satisfies Loud;
+				tmp = t;
+				const borrowed: Loud = t;
+				let patternValue: Future<undefined> = Future.ready(void 0);
+				let matched: boolean = false;
+				let __awaitee!: Future<undefined>;
+				if (!matched && (__awaitee = patternValue, true)) {
+					matched = true;
+					let polled!: Poll<undefined>;
+					while (true) {
+						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee;
+						}, (value: Future<undefined>) => {
+							__awaitee = value;
+						}), _taskContext, panicSite2);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					polled[0];
+				}
+				if (!matched) {
+					panicLiteral("internal error: entered unreachable code: no match arm matched");
+				}
+				readLoud(borrowed);
+				panicArguments(Fmt.compose(["panic with async temporary"], [], []), panicSite3);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
+					}
+				}
+			}
+		}
+	});
+}
+export function mainFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		boxedArrayAsSlice();
+		movedTemporaryParts();
+		superLetTemporaryScope();
+		let patternValue: Future<undefined> = asyncTemporaries();
+		let matched: boolean = false;
+		let __awaitee!: Future<undefined>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			{
+				let unwound = false;
+				try {
+					matched = true;
+					let polled!: Poll<undefined>;
+					while (true) {
+						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee;
+						}, (value: Future<undefined>) => {
+							__awaitee = value;
+						}), _taskContext, panicSite4);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					polled[0];
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Future.drop(__awaitee);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Future.drop(__awaitee);
+					}
+				}
+			}
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		return;
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
+}
+export function panicCaseAsyncTemporaryFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let patternValue: Future<undefined> = panickingTemporary();
+		let matched: boolean = false;
+		let __awaitee!: Future<undefined>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			{
+				let unwound = false;
+				try {
+					matched = true;
+					let polled!: Poll<undefined>;
+					while (true) {
+						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee;
+						}, (value: Future<undefined>) => {
+							__awaitee = value;
+						}), _taskContext, panicSite5);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					polled[0];
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Future.drop(__awaitee);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Future.drop(__awaitee);
+					}
+				}
+			}
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		return;
+	});
+}
+export function panicCaseAsyncTemporary(): Promise<undefined> {
+	return Future.promise(panicCaseAsyncTemporaryFuture());
+}
+export function panicCaseSuperLetCleanup(): undefined {
+	let pinned!: Loud;
+	let live = false;
+	{
+		let unwound = false;
+		try {
+			let v!: Loud;
+			pinned = { 0: "super let panic" } satisfies Loud;
+			live = true;
+			v = pinned;
+			panicPinned(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(pinned);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(pinned);
+				}
+			}
+		}
+	}
+	return;
+}

@@ -21,7 +21,10 @@ export function multiply(num1: number, num2: number): number {
 	return I32.Mul.mul(num1, num2, panicSite1);
 }
 export function divide(dividend: number, divisor: number): number {
-	if (Cmp.ne(F64.PartialEq, divisor, 0)) {
+	if (Cmp.ne({
+		...F64.PartialEq,
+		isEq: false
+	}, divisor, 0)) {
 		return dividend / divisor;
 	} else {
 		return 0;
@@ -34,7 +37,10 @@ export function calculatePerimeter(width: number, height: number): number {
 	return F64.Mul.mul(2, F64.Add.add(width, height));
 }
 export function isEven(number_: number): boolean {
-	return I32.PartialEq.eq(I32.rem(number_, 2, panicSite2), 0);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(I32.rem(number_, 2, panicSite2), 0);
 }
 export function isPositive(value: number): boolean {
 	return Cmp.gt(F64.PartialOrd, value, 0);

@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Bool, Fmt, format, print, Vec, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/integer_boundaries.rs", 7, 6);
 const panicSite1 = Location.at("fixtures/src/integer_boundaries.rs", 7, 17);
 const panicSite2 = Location.at("fixtures/src/integer_boundaries.rs", 116, 5);
@@ -25,12 +25,14 @@ const panicSite17 = Location.at("fixtures/src/integer_boundaries.rs", 136, 20);
 const panicSite18 = Location.at("fixtures/src/integer_boundaries.rs", 142, 20);
 const panicSite19 = Location.at("fixtures/src/integer_boundaries.rs", 147, 25);
 const panicSite20 = Location.at("fixtures/src/integer_boundaries.rs", 152, 26);
-function edges<T>(values: T[], dictionary1: {
+function edges<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T, T] {
-	return [dictionary1.clone(Vec.index(values, 0, panicSite0)), dictionary1.clone(Vec.index(values, 1, panicSite1))] satisfies [T, T];
+	return [dictionary1.clone(Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite0)), dictionary1.clone(Vec.index(values, IntegerCrossing.narrowHybrid(1), panicSite1))] satisfies [T, T];
 }
 export function main(): undefined {
 	let low!: number;
@@ -678,7 +680,7 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	let v14!: string;
+	let v14!: RustString;
 	let v15!: Arguments;
 	const args25: [number] = [high] satisfies [number];
 	const args26: Argument[] = [Fmt.arg(args25[0], I8.LowerHex.fmt)] satisfies Argument[];
@@ -693,9 +695,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v14 = format(v15);
-	const s: Result<number, ParseIntError> = I8.fromStrRadix(v14, 16);
-	let v16!: string;
+	v14 = RustString.format(v15);
+	const s: Result<number, ParseIntError> = I8.fromStrRadix(v14.text, 16);
+	let v16!: RustString;
 	let v17!: Arguments;
 	const args27: [number] = [low] satisfies [number];
 	const args28: Argument[] = [Fmt.arg(args27[0], I8.Octal.fmt)] satisfies Argument[];
@@ -710,10 +712,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v16 = format(v17);
+	v16 = RustString.format(v17);
 	const s2: Result<number, ParseIntError> = s;
-	const s3: Result<number, ParseIntError> = I8.fromStrRadix(v16, 8);
-	let v18!: string;
+	const s3: Result<number, ParseIntError> = I8.fromStrRadix(v16.text, 8);
+	let v18!: RustString;
 	let v19!: Arguments;
 	const args29: [number] = [high] satisfies [number];
 	const args30: Argument[] = [Fmt.arg(args29[0], I8.Binary.fmt)] satisfies Argument[];
@@ -728,11 +730,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v18 = format(v19);
+	v18 = RustString.format(v19);
 	const args31: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
 		s2,
 		s3,
-		I8.fromStrRadix(v18, 2),
+		I8.fromStrRadix(v18.text, 2),
 		I8.fromStrRadix("zz", 36)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
 	const args32: Argument[] = [
@@ -1727,7 +1729,7 @@ export function main(): undefined {
 	}]);
 	print(v35);
 	let v36!: Arguments;
-	let v37!: string;
+	let v37!: RustString;
 	let v38!: Arguments;
 	const args65: [number] = [high3] satisfies [number];
 	const args66: Argument[] = [Fmt.arg(args65[0], U8.LowerHex.fmt)] satisfies Argument[];
@@ -1742,9 +1744,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v37 = format(v38);
-	const s4: Result<number, ParseIntError> = U8.fromStrRadix(v37, 16);
-	let v39!: string;
+	v37 = RustString.format(v38);
+	const s4: Result<number, ParseIntError> = U8.fromStrRadix(v37.text, 16);
+	let v39!: RustString;
 	let v40!: Arguments;
 	const args67: [number] = [low3] satisfies [number];
 	const args68: Argument[] = [Fmt.arg(args67[0], U8.Octal.fmt)] satisfies Argument[];
@@ -1759,10 +1761,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v39 = format(v40);
+	v39 = RustString.format(v40);
 	const s5: Result<number, ParseIntError> = s4;
-	const s6: Result<number, ParseIntError> = U8.fromStrRadix(v39, 8);
-	let v41!: string;
+	const s6: Result<number, ParseIntError> = U8.fromStrRadix(v39.text, 8);
+	let v41!: RustString;
 	let v42!: Arguments;
 	const args69: [number] = [high3] satisfies [number];
 	const args70: Argument[] = [Fmt.arg(args69[0], U8.Binary.fmt)] satisfies Argument[];
@@ -1777,11 +1779,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v41 = format(v42);
+	v41 = RustString.format(v42);
 	const args71: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
 		s5,
 		s6,
-		U8.fromStrRadix(v41, 2),
+		U8.fromStrRadix(v41.text, 2),
 		U8.fromStrRadix("zz", 36)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
 	const args72: Argument[] = [
@@ -2574,7 +2576,7 @@ export function main(): undefined {
 	}]);
 	print(v55);
 	let v56!: Arguments;
-	let v57!: string;
+	let v57!: RustString;
 	let v58!: Arguments;
 	const args99: [number] = [high4] satisfies [number];
 	const args100: Argument[] = [Fmt.arg(args99[0], I16.LowerHex.fmt)] satisfies Argument[];
@@ -2589,9 +2591,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v57 = format(v58);
-	const s7: Result<number, ParseIntError> = I16.fromStrRadix(v57, 16);
-	let v59!: string;
+	v57 = RustString.format(v58);
+	const s7: Result<number, ParseIntError> = I16.fromStrRadix(v57.text, 16);
+	let v59!: RustString;
 	let v60!: Arguments;
 	const args101: [number] = [low4] satisfies [number];
 	const args102: Argument[] = [Fmt.arg(args101[0], I16.Octal.fmt)] satisfies Argument[];
@@ -2606,10 +2608,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v59 = format(v60);
+	v59 = RustString.format(v60);
 	const s8: Result<number, ParseIntError> = s7;
-	const s9: Result<number, ParseIntError> = I16.fromStrRadix(v59, 8);
-	let v61!: string;
+	const s9: Result<number, ParseIntError> = I16.fromStrRadix(v59.text, 8);
+	let v61!: RustString;
 	let v62!: Arguments;
 	const args103: [number] = [high4] satisfies [number];
 	const args104: Argument[] = [Fmt.arg(args103[0], I16.Binary.fmt)] satisfies Argument[];
@@ -2624,11 +2626,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v61 = format(v62);
+	v61 = RustString.format(v62);
 	const args105: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
 		s8,
 		s9,
-		I16.fromStrRadix(v61, 2),
+		I16.fromStrRadix(v61.text, 2),
 		I16.fromStrRadix("zz", 36)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
 	const args106: Argument[] = [
@@ -3623,7 +3625,7 @@ export function main(): undefined {
 	}]);
 	print(v78);
 	let v79!: Arguments;
-	let v80!: string;
+	let v80!: RustString;
 	let v81!: Arguments;
 	const args139: [number] = [high6] satisfies [number];
 	const args140: Argument[] = [Fmt.arg(args139[0], U16.LowerHex.fmt)] satisfies Argument[];
@@ -3638,9 +3640,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v80 = format(v81);
-	const s10: Result<number, ParseIntError> = U16.fromStrRadix(v80, 16);
-	let v82!: string;
+	v80 = RustString.format(v81);
+	const s10: Result<number, ParseIntError> = U16.fromStrRadix(v80.text, 16);
+	let v82!: RustString;
 	let v83!: Arguments;
 	const args141: [number] = [low6] satisfies [number];
 	const args142: Argument[] = [Fmt.arg(args141[0], U16.Octal.fmt)] satisfies Argument[];
@@ -3655,10 +3657,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v82 = format(v83);
+	v82 = RustString.format(v83);
 	const s11: Result<number, ParseIntError> = s10;
-	const s12: Result<number, ParseIntError> = U16.fromStrRadix(v82, 8);
-	let v84!: string;
+	const s12: Result<number, ParseIntError> = U16.fromStrRadix(v82.text, 8);
+	let v84!: RustString;
 	let v85!: Arguments;
 	const args143: [number] = [high6] satisfies [number];
 	const args144: Argument[] = [Fmt.arg(args143[0], U16.Binary.fmt)] satisfies Argument[];
@@ -3673,11 +3675,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v84 = format(v85);
+	v84 = RustString.format(v85);
 	const args145: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
 		s11,
 		s12,
-		U16.fromStrRadix(v84, 2),
+		U16.fromStrRadix(v84.text, 2),
 		U16.fromStrRadix("zz", 36)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
 	const args146: Argument[] = [
@@ -4470,7 +4472,7 @@ export function main(): undefined {
 	}]);
 	print(v98);
 	let v99!: Arguments;
-	let v100!: string;
+	let v100!: RustString;
 	let v101!: Arguments;
 	const args173: [number] = [high7] satisfies [number];
 	const args174: Argument[] = [Fmt.arg(args173[0], I32.LowerHex.fmt)] satisfies Argument[];
@@ -4485,9 +4487,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v100 = format(v101);
-	const s13: Result<number, ParseIntError> = I32.fromStrRadix(v100, 16);
-	let v102!: string;
+	v100 = RustString.format(v101);
+	const s13: Result<number, ParseIntError> = I32.fromStrRadix(v100.text, 16);
+	let v102!: RustString;
 	let v103!: Arguments;
 	const args175: [number] = [low7] satisfies [number];
 	const args176: Argument[] = [Fmt.arg(args175[0], I32.Octal.fmt)] satisfies Argument[];
@@ -4502,10 +4504,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v102 = format(v103);
+	v102 = RustString.format(v103);
 	const s14: Result<number, ParseIntError> = s13;
-	const s15: Result<number, ParseIntError> = I32.fromStrRadix(v102, 8);
-	let v104!: string;
+	const s15: Result<number, ParseIntError> = I32.fromStrRadix(v102.text, 8);
+	let v104!: RustString;
 	let v105!: Arguments;
 	const args177: [number] = [high7] satisfies [number];
 	const args178: Argument[] = [Fmt.arg(args177[0], I32.Binary.fmt)] satisfies Argument[];
@@ -4520,11 +4522,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v104 = format(v105);
+	v104 = RustString.format(v105);
 	const args179: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
 		s14,
 		s15,
-		I32.fromStrRadix(v104, 2),
+		I32.fromStrRadix(v104.text, 2),
 		I32.fromStrRadix("zz", 36)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
 	const args180: Argument[] = [
@@ -5519,7 +5521,7 @@ export function main(): undefined {
 	}]);
 	print(v121);
 	let v122!: Arguments;
-	let v123!: string;
+	let v123!: RustString;
 	let v124!: Arguments;
 	const args213: [number] = [high9] satisfies [number];
 	const args214: Argument[] = [Fmt.arg(args213[0], U32.LowerHex.fmt)] satisfies Argument[];
@@ -5534,9 +5536,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v123 = format(v124);
-	const s16: Result<number, ParseIntError> = U32.fromStrRadix(v123, 16);
-	let v125!: string;
+	v123 = RustString.format(v124);
+	const s16: Result<number, ParseIntError> = U32.fromStrRadix(v123.text, 16);
+	let v125!: RustString;
 	let v126!: Arguments;
 	const args215: [number] = [low9] satisfies [number];
 	const args216: Argument[] = [Fmt.arg(args215[0], U32.Octal.fmt)] satisfies Argument[];
@@ -5551,10 +5553,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v125 = format(v126);
+	v125 = RustString.format(v126);
 	const s17: Result<number, ParseIntError> = s16;
-	const s18: Result<number, ParseIntError> = U32.fromStrRadix(v125, 8);
-	let v127!: string;
+	const s18: Result<number, ParseIntError> = U32.fromStrRadix(v125.text, 8);
+	let v127!: RustString;
 	let v128!: Arguments;
 	const args217: [number] = [high9] satisfies [number];
 	const args218: Argument[] = [Fmt.arg(args217[0], U32.Binary.fmt)] satisfies Argument[];
@@ -5569,11 +5571,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v127 = format(v128);
+	v127 = RustString.format(v128);
 	const args219: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
 		s17,
 		s18,
-		U32.fromStrRadix(v127, 2),
+		U32.fromStrRadix(v127.text, 2),
 		U32.fromStrRadix("zz", 36)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
 	const args220: Argument[] = [
@@ -6366,7 +6368,7 @@ export function main(): undefined {
 	}]);
 	print(v141);
 	let v142!: Arguments;
-	let v143!: string;
+	let v143!: RustString;
 	let v144!: Arguments;
 	const args247: [bigint] = [high10] satisfies [bigint];
 	const args248: Argument[] = [Fmt.arg(args247[0], I64.LowerHex.fmt)] satisfies Argument[];
@@ -6381,9 +6383,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v143 = format(v144);
-	const s19: Result<bigint, ParseIntError> = I64.fromStrRadix(v143, 16);
-	let v145!: string;
+	v143 = RustString.format(v144);
+	const s19: Result<bigint, ParseIntError> = I64.fromStrRadix(v143.text, 16);
+	let v145!: RustString;
 	let v146!: Arguments;
 	const args249: [bigint] = [low10] satisfies [bigint];
 	const args250: Argument[] = [Fmt.arg(args249[0], I64.Octal.fmt)] satisfies Argument[];
@@ -6398,10 +6400,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v145 = format(v146);
+	v145 = RustString.format(v146);
 	const s20: Result<bigint, ParseIntError> = s19;
-	const s21: Result<bigint, ParseIntError> = I64.fromStrRadix(v145, 8);
-	let v147!: string;
+	const s21: Result<bigint, ParseIntError> = I64.fromStrRadix(v145.text, 8);
+	let v147!: RustString;
 	let v148!: Arguments;
 	const args251: [bigint] = [high10] satisfies [bigint];
 	const args252: Argument[] = [Fmt.arg(args251[0], I64.Binary.fmt)] satisfies Argument[];
@@ -6416,11 +6418,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v147 = format(v148);
+	v147 = RustString.format(v148);
 	const args253: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
 		s20,
 		s21,
-		I64.fromStrRadix(v147, 2),
+		I64.fromStrRadix(v147.text, 2),
 		I64.fromStrRadix("zz", 36)
 	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
 	const args254: Argument[] = [
@@ -7415,7 +7417,7 @@ export function main(): undefined {
 	}]);
 	print(v164);
 	let v165!: Arguments;
-	let v166!: string;
+	let v166!: RustString;
 	let v167!: Arguments;
 	const args287: [bigint] = [high12] satisfies [bigint];
 	const args288: Argument[] = [Fmt.arg(args287[0], U64.LowerHex.fmt)] satisfies Argument[];
@@ -7430,9 +7432,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v166 = format(v167);
-	const s22: Result<bigint, ParseIntError> = U64.fromStrRadix(v166, 16);
-	let v168!: string;
+	v166 = RustString.format(v167);
+	const s22: Result<bigint, ParseIntError> = U64.fromStrRadix(v166.text, 16);
+	let v168!: RustString;
 	let v169!: Arguments;
 	const args289: [bigint] = [low12] satisfies [bigint];
 	const args290: Argument[] = [Fmt.arg(args289[0], U64.Octal.fmt)] satisfies Argument[];
@@ -7447,10 +7449,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v168 = format(v169);
+	v168 = RustString.format(v169);
 	const s23: Result<bigint, ParseIntError> = s22;
-	const s24: Result<bigint, ParseIntError> = U64.fromStrRadix(v168, 8);
-	let v170!: string;
+	const s24: Result<bigint, ParseIntError> = U64.fromStrRadix(v168.text, 8);
+	let v170!: RustString;
 	let v171!: Arguments;
 	const args291: [bigint] = [high12] satisfies [bigint];
 	const args292: Argument[] = [Fmt.arg(args291[0], U64.Binary.fmt)] satisfies Argument[];
@@ -7465,11 +7467,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v170 = format(v171);
+	v170 = RustString.format(v171);
 	const args293: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
 		s23,
 		s24,
-		U64.fromStrRadix(v170, 2),
+		U64.fromStrRadix(v170.text, 2),
 		U64.fromStrRadix("zz", 36)
 	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
 	const args294: Argument[] = [
@@ -8262,7 +8264,7 @@ export function main(): undefined {
 	}]);
 	print(v184);
 	let v185!: Arguments;
-	let v186!: string;
+	let v186!: RustString;
 	let v187!: Arguments;
 	const args321: [bigint] = [high13] satisfies [bigint];
 	const args322: Argument[] = [Fmt.arg(args321[0], I128.LowerHex.fmt)] satisfies Argument[];
@@ -8277,9 +8279,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v186 = format(v187);
-	const s25: Result<bigint, ParseIntError> = I128.fromStrRadix(v186, 16);
-	let v188!: string;
+	v186 = RustString.format(v187);
+	const s25: Result<bigint, ParseIntError> = I128.fromStrRadix(v186.text, 16);
+	let v188!: RustString;
 	let v189!: Arguments;
 	const args323: [bigint] = [low13] satisfies [bigint];
 	const args324: Argument[] = [Fmt.arg(args323[0], I128.Octal.fmt)] satisfies Argument[];
@@ -8294,10 +8296,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v188 = format(v189);
+	v188 = RustString.format(v189);
 	const s26: Result<bigint, ParseIntError> = s25;
-	const s27: Result<bigint, ParseIntError> = I128.fromStrRadix(v188, 8);
-	let v190!: string;
+	const s27: Result<bigint, ParseIntError> = I128.fromStrRadix(v188.text, 8);
+	let v190!: RustString;
 	let v191!: Arguments;
 	const args325: [bigint] = [high13] satisfies [bigint];
 	const args326: Argument[] = [Fmt.arg(args325[0], I128.Binary.fmt)] satisfies Argument[];
@@ -8312,11 +8314,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v190 = format(v191);
+	v190 = RustString.format(v191);
 	const args327: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
 		s26,
 		s27,
-		I128.fromStrRadix(v190, 2),
+		I128.fromStrRadix(v190.text, 2),
 		I128.fromStrRadix("zz", 36)
 	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
 	const args328: Argument[] = [
@@ -9311,7 +9313,7 @@ export function main(): undefined {
 	}]);
 	print(v207);
 	let v208!: Arguments;
-	let v209!: string;
+	let v209!: RustString;
 	let v210!: Arguments;
 	const args361: [bigint] = [high15] satisfies [bigint];
 	const args362: Argument[] = [Fmt.arg(args361[0], U128.LowerHex.fmt)] satisfies Argument[];
@@ -9326,9 +9328,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v209 = format(v210);
-	const s28: Result<bigint, ParseIntError> = U128.fromStrRadix(v209, 16);
-	let v211!: string;
+	v209 = RustString.format(v210);
+	const s28: Result<bigint, ParseIntError> = U128.fromStrRadix(v209.text, 16);
+	let v211!: RustString;
 	let v212!: Arguments;
 	const args363: [bigint] = [low15] satisfies [bigint];
 	const args364: Argument[] = [Fmt.arg(args363[0], U128.Octal.fmt)] satisfies Argument[];
@@ -9343,10 +9345,10 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v211 = format(v212);
+	v211 = RustString.format(v212);
 	const s29: Result<bigint, ParseIntError> = s28;
-	const s30: Result<bigint, ParseIntError> = U128.fromStrRadix(v211, 8);
-	let v213!: string;
+	const s30: Result<bigint, ParseIntError> = U128.fromStrRadix(v211.text, 8);
+	let v213!: RustString;
 	let v214!: Arguments;
 	const args365: [bigint] = [high15] satisfies [bigint];
 	const args366: Argument[] = [Fmt.arg(args365[0], U128.Binary.fmt)] satisfies Argument[];
@@ -9361,11 +9363,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v213 = format(v214);
+	v213 = RustString.format(v214);
 	const args367: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
 		s29,
 		s30,
-		U128.fromStrRadix(v213, 2),
+		U128.fromStrRadix(v213.text, 2),
 		U128.fromStrRadix("zz", 36)
 	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
 	const args368: Argument[] = [

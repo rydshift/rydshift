@@ -2,48 +2,48 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Reverse, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/drop_assignments.rs", 39, 5);
-const panicSite1 = Location.at("fixtures/src/drop_assignments.rs", 45, 5);
-const panicSite2 = Location.at("fixtures/src/drop_assignments.rs", 73, 13);
-const panicSite3 = Location.at("fixtures/src/drop_assignments.rs", 96, 9);
-const panicSite4 = Location.at("fixtures/src/drop_assignments.rs", 115, 5);
-const panicSite5 = Location.at("fixtures/src/drop_assignments.rs", 119, 5);
-const panicSite6 = Location.at("fixtures/src/drop_assignments.rs", 120, 5);
-const panicSite7 = Location.at("fixtures/src/drop_assignments.rs", 120, 18);
-const panicSite8 = Location.at("fixtures/src/drop_assignments.rs", 129, 11);
-const panicSite9 = Location.at("fixtures/src/drop_assignments.rs", 130, 36);
-const panicSite10 = Location.at("fixtures/src/drop_assignments.rs", 130, 49);
-const panicSite11 = Location.at("fixtures/src/drop_assignments.rs", 130, 62);
-const panicSite12 = Location.at("fixtures/src/drop_assignments.rs", 133, 31);
-const panicSite13 = Location.at("fixtures/src/drop_assignments.rs", 134, 32);
-const panicSite14 = Location.at("fixtures/src/drop_assignments.rs", 139, 9);
-const panicSite15 = Location.at("fixtures/src/drop_assignments.rs", 139, 16);
-const panicSite16 = Location.at("fixtures/src/drop_assignments.rs", 140, 29);
-const panicSite17 = Location.at("fixtures/src/drop_assignments.rs", 140, 32);
-const panicSite18 = Location.at("fixtures/src/drop_assignments.rs", 147, 10);
-const panicSite19 = Location.at("fixtures/src/drop_assignments.rs", 148, 31);
-const panicSite20 = Location.at("fixtures/src/drop_assignments.rs", 153, 5);
-const panicSite21 = Location.at("fixtures/src/drop_assignments.rs", 154, 31);
-const panicSite22 = Location.at("fixtures/src/drop_assignments.rs", 154, 51);
-const panicSite23 = Location.at("fixtures/src/drop_assignments.rs", 185, 11);
-const panicSite24 = Location.at("fixtures/src/drop_assignments.rs", 186, 30);
-const panicSite25 = Location.at("fixtures/src/drop_assignments.rs", 191, 28);
-const panicSite26 = Location.at("fixtures/src/drop_assignments.rs", 195, 36);
-const panicSite27 = Location.at("fixtures/src/drop_assignments.rs", 195, 49);
-const panicSite28 = Location.at("fixtures/src/drop_assignments.rs", 198, 22);
-const panicSite29 = Location.at("fixtures/src/drop_assignments.rs", 199, 27);
-const panicSite30 = Location.at("fixtures/src/drop_assignments.rs", 250, 5);
-const panicSite31 = Location.at("fixtures/src/drop_assignments.rs", 251, 32);
-const panicSite32 = Location.at("fixtures/src/drop_assignments.rs", 256, 11);
-const panicSite33 = Location.at("fixtures/src/drop_assignments.rs", 257, 38);
-const panicSite34 = Location.at("fixtures/src/drop_assignments.rs", 262, 12);
-const panicSite35 = Location.at("fixtures/src/drop_assignments.rs", 263, 39);
-const panicSite36 = Location.at("fixtures/src/drop_assignments.rs", 268, 5);
-const panicSite37 = Location.at("fixtures/src/drop_assignments.rs", 269, 32);
-const panicSite38 = Location.at("fixtures/src/drop_assignments.rs", 281, 11);
-const panicSite39 = Location.at("fixtures/src/drop_assignments.rs", 282, 38);
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_assignments.rs", 73, 13);
+const panicSite1 = Location.at("fixtures/src/drop_assignments.rs", 96, 9);
+const panicSite2 = Location.at("fixtures/src/drop_assignments.rs", 115, 5);
+const panicSite3 = Location.at("fixtures/src/drop_assignments.rs", 119, 5);
+const panicSite4 = Location.at("fixtures/src/drop_assignments.rs", 120, 5);
+const panicSite5 = Location.at("fixtures/src/drop_assignments.rs", 120, 18);
+const panicSite6 = Location.at("fixtures/src/drop_assignments.rs", 129, 11);
+const panicSite7 = Location.at("fixtures/src/drop_assignments.rs", 130, 36);
+const panicSite8 = Location.at("fixtures/src/drop_assignments.rs", 130, 49);
+const panicSite9 = Location.at("fixtures/src/drop_assignments.rs", 130, 62);
+const panicSite10 = Location.at("fixtures/src/drop_assignments.rs", 133, 31);
+const panicSite11 = Location.at("fixtures/src/drop_assignments.rs", 134, 32);
+const panicSite12 = Location.at("fixtures/src/drop_assignments.rs", 139, 9);
+const panicSite13 = Location.at("fixtures/src/drop_assignments.rs", 139, 16);
+const panicSite14 = Location.at("fixtures/src/drop_assignments.rs", 140, 29);
+const panicSite15 = Location.at("fixtures/src/drop_assignments.rs", 140, 32);
+const panicSite16 = Location.at("fixtures/src/drop_assignments.rs", 147, 10);
+const panicSite17 = Location.at("fixtures/src/drop_assignments.rs", 148, 31);
+const panicSite18 = Location.at("fixtures/src/drop_assignments.rs", 153, 5);
+const panicSite19 = Location.at("fixtures/src/drop_assignments.rs", 154, 31);
+const panicSite20 = Location.at("fixtures/src/drop_assignments.rs", 154, 51);
+const panicSite21 = Location.at("fixtures/src/drop_assignments.rs", 185, 11);
+const panicSite22 = Location.at("fixtures/src/drop_assignments.rs", 186, 30);
+const panicSite23 = Location.at("fixtures/src/drop_assignments.rs", 191, 28);
+const panicSite24 = Location.at("fixtures/src/drop_assignments.rs", 195, 36);
+const panicSite25 = Location.at("fixtures/src/drop_assignments.rs", 195, 49);
+const panicSite26 = Location.at("fixtures/src/drop_assignments.rs", 198, 22);
+const panicSite27 = Location.at("fixtures/src/drop_assignments.rs", 199, 27);
+const panicSite28 = Location.at("fixtures/src/drop_assignments.rs", 250, 5);
+const panicSite29 = Location.at("fixtures/src/drop_assignments.rs", 251, 32);
+const panicSite30 = Location.at("fixtures/src/drop_assignments.rs", 256, 11);
+const panicSite31 = Location.at("fixtures/src/drop_assignments.rs", 257, 38);
+const panicSite32 = Location.at("fixtures/src/drop_assignments.rs", 262, 12);
+const panicSite33 = Location.at("fixtures/src/drop_assignments.rs", 263, 39);
+const panicSite34 = Location.at("fixtures/src/drop_assignments.rs", 268, 5);
+const panicSite35 = Location.at("fixtures/src/drop_assignments.rs", 269, 32);
+const panicSite36 = Location.at("fixtures/src/drop_assignments.rs", 281, 11);
+const panicSite37 = Location.at("fixtures/src/drop_assignments.rs", 282, 38);
+const panicSite38 = Location.at("fixtures/src/drop_assignments.rs", 39, 5);
+const panicSite39 = Location.at("fixtures/src/drop_assignments.rs", 45, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -173,9 +173,9 @@ function make(value: number): Noisy {
 	print(v);
 	return { 0: value } satisfies Noisy;
 }
-function at(index2: number): number {
+function at(index2: number | bigint): number | bigint {
 	let v!: Arguments;
-	const args: [number] = [index2] satisfies [number];
+	const args: [number | bigint] = [index2] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["index ", "\n"], args2, [{
 		arg: 0,
@@ -194,19 +194,13 @@ function at(index2: number): number {
 type Shelf = {
 	slots: Noisy[];
 };
-export function index(self: Shelf, index2: number, caller0: Location): Noisy {
+export function index(self: Shelf, index2: number | bigint, caller0: Location): Noisy {
 	return Vec.index(self.slots, index2, caller0);
 }
-export const impl1 = {
-	index: (arg0: Shelf, arg1: number, caller0?: Location) => {
-		return index(arg0, arg1, caller0 ?? panicSite0);
-	},
-	Output_drop: dropGlue0
-};
-export function indexMut(self: Shelf, index2: number, caller0: Location): Noisy {
+export function indexMut(self: Shelf, index2: number | bigint, caller0: Location): Noisy {
 	let v!: Noisy;
 	let v2!: Arguments;
-	const args: [number] = [index2] satisfies [number];
+	const args: [number | bigint] = [index2] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["index_mut ", "\n"], args2, [{
 		arg: 0,
@@ -223,9 +217,6 @@ export function indexMut(self: Shelf, index2: number, caller0: Location): Noisy 
 	v = Vec.index(self.slots, index2, caller0);
 	return v;
 }
-export const impl2 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number, caller0?: Location) => {
-	return indexMut(deref(arg0), arg1, caller0 ?? panicSite1);
-} };
 type Holder = {
 	inner: Noisy;
 };
@@ -279,7 +270,10 @@ export function drop_2(self: Fragile): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if (U8.PartialEq.eq(self[0], 0)) {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], 0)) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -294,7 +288,7 @@ export function drop_2(self: Fragile): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite2);
+		panicArguments(v2, panicSite0);
 	}
 }
 type FragileHolder = {
@@ -428,7 +422,7 @@ function refused(value: number): Noisy {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite3);
+		panicArguments(v, panicSite1);
 	}
 	return { 0: value } satisfies Noisy;
 }
@@ -513,7 +507,7 @@ function SLOT(): {
 	}
 	return SLOTCell;
 }
-function storeInSlice(values: Noisy[] | SliceMut<Noisy>, index2: number, value: Noisy): undefined {
+function storeInSlice(values: Noisy[] | SliceMut<Noisy>, index2: number | bigint, value: Noisy): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -523,7 +517,7 @@ function storeInSlice(values: Noisy[] | SliceMut<Noisy>, index2: number, value: 
 			{
 				let unwound = false;
 				try {
-					const index3 = Vec.indexMut(values, index2, panicSite4);
+					const index3 = Vec.indexMut(values, IntegerCrossing.narrowHybrid(index2), panicSite2);
 					live2 = false;
 					const old: Noisy = index3.v;
 					index3.v = value;
@@ -571,7 +565,7 @@ function replaced(noisy: Noisy[]): number {
 			{
 				let unwound = false;
 				try {
-					const index2 = Vec.indexMut(noisy, 0, panicSite5);
+					const index2 = Vec.indexMut(noisy, IntegerCrossing.narrowHybrid(0), panicSite3);
 					live = false;
 					const old: Noisy = index2.v;
 					index2.v = value;
@@ -592,7 +586,7 @@ function replaced(noisy: Noisy[]): number {
 					}
 				}
 			}
-			return U8.Add.add(Vec.index(noisy, 0, panicSite6)[0], Vec.index(noisy, 1, panicSite7)[0], panicSite6);
+			return U8.Add.add(Vec.index(noisy, IntegerCrossing.narrowHybrid(0), panicSite4)[0], Vec.index(noisy, IntegerCrossing.narrowHybrid(1), panicSite5)[0], panicSite4);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -648,7 +642,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	print(Fmt.compose(["vec\n"], [], []));
-	const s5: Noisy[] = Vec.new() satisfies Noisy[];
+	const s5: unknown = Vec.new() satisfies unknown;
 	const held3: Noisy = { 0: 10 } satisfies Noisy;
 	let s3!: Noisy;
 	let s4!: Noisy;
@@ -709,7 +703,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_assignments::Noisy",
-		identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+		identity: "40e91351aa37f4af0c0c44b20bd5bfd4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live4 = true;
@@ -721,7 +715,7 @@ export function main(): undefined {
 			{
 				let unwound5 = false;
 				try {
-					const place: Noisy = Vec.index(values, at(1), panicSite8);
+					const place: Noisy = Vec.index(values, at(1), panicSite6);
 					live5 = false;
 					{
 						let unwound4 = false;
@@ -757,9 +751,9 @@ export function main(): undefined {
 			}
 			let v2!: Arguments;
 			const args3: [number, number, number] = [
-				Vec.index(values, 0, panicSite9)[0],
-				Vec.index(values, 1, panicSite10)[0],
-				Vec.index(values, 2, panicSite11)[0]
+				Vec.index(values, 0, panicSite7)[0],
+				Vec.index(values, 1, panicSite8)[0],
+				Vec.index(values, 2, panicSite9)[0]
 			] satisfies [number, number, number];
 			const args4: Argument[] = [
 				Fmt.arg(args3[0], U8.Display.fmt),
@@ -808,9 +802,9 @@ export function main(): undefined {
 			]);
 			print(v2);
 			print(Fmt.compose(["slice\n"], [], []));
-			storeInSlice(Vec.indexMutRange(values, RangeFrom.new(1, Usize.MAX), panicSite12), 1, make(32));
+			storeInSlice(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite10), 1, make(32));
 			let v3!: Arguments;
-			const args5: [number] = [Vec.index(values, 2, panicSite13)[0]] satisfies [number];
+			const args5: [number] = [Vec.index(values, 2, panicSite11)[0]] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["slice ", "\n"], args6, [{
 				arg: 0,
@@ -827,8 +821,8 @@ export function main(): undefined {
 			live4 = false;
 			dropGlue3(values);
 			print(Fmt.compose(["nested\n"], [], []));
-			const s9: Noisy[][] = Vec.new() satisfies Noisy[][];
-			const s7: Noisy[] = Vec.new() satisfies Noisy[];
+			const s9: unknown = Vec.new() satisfies unknown;
+			const s7: unknown = Vec.new() satisfies unknown;
 			const held4: Noisy = { 0: 40 } satisfies Noisy;
 			let s6!: Noisy;
 			let live6 = true;
@@ -859,7 +853,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::drop_assignments::Noisy",
-				identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+				identity: "40e91351aa37f4af0c0c44b20bd5bfd4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let s8!: Noisy[];
@@ -873,7 +867,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::drop_assignments::Noisy",
-						identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+						identity: "40e91351aa37f4af0c0c44b20bd5bfd4",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					live7 = false;
@@ -905,7 +899,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::vec::Vec<fixtures::drop_assignments::Noisy>",
-				identity: "318cf5561a282c4d8fbd57fecbba96e7",
+				identity: "27eb824e344b5ced927b273f99e63083",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live8 = true;
@@ -917,7 +911,7 @@ export function main(): undefined {
 					{
 						let unwound9 = false;
 						try {
-							const place2: Noisy = Vec.index(Vec.index(grid, at(0), panicSite14), at(1), panicSite15);
+							const place2: Noisy = Vec.index(Vec.index(grid, at(0), panicSite12), at(1), panicSite13);
 							live9 = false;
 							{
 								let unwound8 = false;
@@ -952,7 +946,7 @@ export function main(): undefined {
 						}
 					}
 					let v4!: Arguments;
-					const args7: [number] = [Vec.index(Vec.index(grid, 0, panicSite16), 1, panicSite17)[0]] satisfies [number];
+					const args7: [number] = [Vec.index(Vec.index(grid, 0, panicSite14), 1, panicSite15)[0]] satisfies [number];
 					const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["grid ", "\n"], args8, [{
 						arg: 0,
@@ -969,7 +963,7 @@ export function main(): undefined {
 					live8 = false;
 					dropGlue4(grid);
 					print(Fmt.compose(["index_mut\n"], [], []));
-					const s11: Noisy[] = Vec.new() satisfies Noisy[];
+					const s11: unknown = Vec.new() satisfies unknown;
 					const held6: Noisy = { 0: 60 } satisfies Noisy;
 					let s10!: Noisy;
 					let live10 = true;
@@ -1000,7 +994,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::drop_assignments::Noisy",
-						identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+						identity: "40e91351aa37f4af0c0c44b20bd5bfd4",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}) } satisfies Shelf;
 					let live11 = true;
@@ -1012,7 +1006,7 @@ export function main(): undefined {
 							{
 								let unwound12 = false;
 								try {
-									const place3: Noisy = indexMut(shelf, at(1), panicSite18);
+									const place3: Noisy = indexMut(shelf, at(1), panicSite16);
 									live12 = false;
 									{
 										let unwound11 = false;
@@ -1047,7 +1041,7 @@ export function main(): undefined {
 								}
 							}
 							let v5!: Arguments;
-							const args9: [number] = [index(shelf, 1, panicSite19)[0]] satisfies [number];
+							const args9: [number] = [index(shelf, 1, panicSite17)[0]] satisfies [number];
 							const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["shelf ", "\n"], args10, [{
 								arg: 0,
@@ -1098,7 +1092,7 @@ export function main(): undefined {
 									{
 										let unwound14 = false;
 										try {
-											const place4: Holder = Vec.indexMut(holders, at(0), panicSite20).v;
+											const place4: Holder = Vec.indexMut(holders, IntegerCrossing.narrowHybrid(at(0)), panicSite18).v;
 											live15 = false;
 											const old: Noisy = place4.inner;
 											place4.inner = value4;
@@ -1120,7 +1114,7 @@ export function main(): undefined {
 										}
 									}
 									let v6!: Arguments;
-									const args11: [number, number] = [Vec.index(holders, 0, panicSite21).inner[0], Vec.index(holders, 1, panicSite22).inner[0]] satisfies [number, number];
+									const args11: [number, number] = [Vec.index(holders, IntegerCrossing.narrowHybrid(0), panicSite19).inner[0], Vec.index(holders, IntegerCrossing.narrowHybrid(1), panicSite20).inner[0]] satisfies [number, number];
 									const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt), Fmt.arg(args11[1], U8.Display.fmt)] satisfies Argument[];
 									v6 = Fmt.compose([
 										"holders ",
@@ -1242,7 +1236,7 @@ export function main(): undefined {
 															live18 = false;
 															dropGlue0(boxed);
 															print(Fmt.compose(["ref cell\n"], [], []));
-															const cell: RefCell<Noisy> = RefCell.new({ 0: 140 } satisfies Noisy);
+															const cell2: RefCell<Noisy> = RefCell.new({ 0: 140 } satisfies Noisy);
 															let live19 = true;
 															{
 																let unwound38 = false;
@@ -1256,7 +1250,7 @@ export function main(): undefined {
 																			{
 																				let unwound16 = false;
 																				try {
-																					const t: BorrowRefMut<Noisy> = RefCell.borrowMut(cell, panicSite23);
+																					const t: BorrowRefMut<Noisy> = RefCell.borrowMut(cell2, panicSite21);
 																					tmp = t;
 																					const place5: Noisy = t.v;
 																					live20 = false;
@@ -1313,7 +1307,7 @@ export function main(): undefined {
 																		let unwound18 = false;
 																		try {
 																			let v10!: Arguments;
-																			const t2: BorrowRef<Noisy> = RefCell.borrow(cell, panicSite24);
+																			const t2: BorrowRef<Noisy> = RefCell.borrow(cell2, panicSite22);
 																			tmp2 = t2;
 																			const args19: [number] = [t2.v[0]] satisfies [number];
 																			const args20: Argument[] = [Fmt.arg(args19[0], U8.Display.fmt)] satisfies Argument[];
@@ -1346,9 +1340,9 @@ export function main(): undefined {
 																		}
 																	}
 																	live19 = false;
-																	dropGlue9(cell);
+																	dropGlue9(cell2);
 																	print(Fmt.compose(["get_mut\n"], [], []));
-																	const s14: Noisy[] = Vec.new() satisfies Noisy[];
+																	const s14: unknown = Vec.new() satisfies unknown;
 																	const held8: Noisy = { 0: 150 } satisfies Noisy;
 																	let s13!: Noisy;
 																	let live21 = true;
@@ -1379,7 +1373,7 @@ export function main(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "fixtures::drop_assignments::Noisy",
-																		identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+																		identity: "40e91351aa37f4af0c0c44b20bd5bfd4",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	});
 																	let live22 = true;
@@ -1391,7 +1385,7 @@ export function main(): undefined {
 																			{
 																				let unwound21 = false;
 																				try {
-																					const place6: Noisy = Option.unwrap(Vec.get(values2, at(1)), panicSite25);
+																					const place6: Noisy = Option.unwrap(Vec.get(values2, IntegerCrossing.narrowHybrid(at(1))), panicSite23);
 																					live23 = false;
 																					{
 																						let unwound20 = false;
@@ -1447,7 +1441,7 @@ export function main(): undefined {
 																				}
 																			}
 																			let v11!: Arguments;
-																			const args21: [number, number] = [Vec.index(values2, 0, panicSite26)[0], Vec.index(values2, 1, panicSite27)[0]] satisfies [number, number];
+																			const args21: [number, number] = [Vec.index(values2, 0, panicSite24)[0], Vec.index(values2, 1, panicSite25)[0]] satisfies [number, number];
 																			const args22: Argument[] = [Fmt.arg(args21[0], U8.Display.fmt), Fmt.arg(args21[1], U8.Display.fmt)] satisfies Argument[];
 																			v11 = Fmt.compose([
 																				"values ",
@@ -1477,13 +1471,16 @@ export function main(): undefined {
 																			print(v11);
 																			live22 = false;
 																			dropGlue3(values2);
-																			let map: HashMap<number, Noisy, RandomState> = HashMap.from([[1, { 0: 160 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Hash, I32.PartialEq, {
+																			let map: HashMap<number, Noisy, RandomState> = HashMap.from([[1, { 0: 160 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Hash, {
+																				...I32.PartialEq,
+																				isEq: true
+																			}, {
 																				size: 8,
 																				align: 4,
 																				copy: false,
 																				freeze: true,
 																				name: "(i32, fixtures::drop_assignments::Noisy)",
-																				identity: "6ff4a5284b3e7d747aeb70525eb4a45f",
+																				identity: "e98ba9b53982d6bbf7721c101021b111",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}, HashMap.WIDE, { value: dropGlue0 });
 																			let live24 = true;
@@ -1495,7 +1492,12 @@ export function main(): undefined {
 																					{
 																						let unwound24 = false;
 																						try {
-																							const place7: Noisy = Option.unwrap(HashMap.get(map, 1), panicSite28);
+																							const place7: Noisy = Option.unwrap(HashMap.getBorrowed(map, 1, { borrow: (value: number) => {
+																								return value;
+																							} }, I32.Hash, {
+																								...I32.PartialEq,
+																								isEq: true
+																							}, RandomState.BuildHasher), panicSite26);
 																							live25 = false;
 																							{
 																								let unwound23 = false;
@@ -1530,7 +1532,7 @@ export function main(): undefined {
 																						}
 																					}
 																					let v12!: Arguments;
-																					const args23: [number] = [HashMap.index(map, 1, panicSite29)[0]] satisfies [number];
+																					const args23: [number] = [HashMap.index(map, 1, panicSite27)[0]] satisfies [number];
 																					const args24: Argument[] = [Fmt.arg(args23[0], U8.Display.fmt)] satisfies Argument[];
 																					v12 = Fmt.compose(["map ", "\n"], args24, [{
 																						arg: 0,
@@ -1602,7 +1604,9 @@ export function main(): undefined {
 																							{
 																								let unwound34 = false;
 																								try {
-																									let set: (arg0: Noisy) => undefined = (value15: Noisy): undefined => {
+																									let set: {
+																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																									}["call"] = (value15: Noisy): undefined => {
 																										let live28 = true;
 																										{
 																											let unwound26 = false;
@@ -1633,8 +1637,20 @@ export function main(): undefined {
 																											}
 																										}
 																									};
-																									set(make(171));
-																									set(make(172));
+																									ref(() => {
+																										return set;
+																									}, (value16: {
+																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																									}["call"]) => {
+																										set = value16;
+																									}).v(make(171));
+																									ref(() => {
+																										return set;
+																									}, (value17: {
+																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																									}["call"]) => {
+																										set = value17;
+																									}).v(make(172));
 																									let v14!: Arguments;
 																									const args27: [number] = [held9[0]] satisfies [number];
 																									const args28: Argument[] = [Fmt.arg(args27[0], U8.Display.fmt)] satisfies Argument[];
@@ -1716,9 +1732,9 @@ export function main(): undefined {
 																													{
 																														let unwound31 = false;
 																														try {
-																															const value16: Noisy = make(182);
+																															const value18: Noisy = make(182);
 																															const old8: Noisy = halves.left;
-																															halves.left = value16;
+																															halves.left = value18;
 																															{
 																																let unwound28 = false;
 																																try {
@@ -1818,9 +1834,9 @@ export function main(): undefined {
 																															{
 																																let unwound30 = false;
 																																try {
-																																	const value17: Noisy = make(197);
+																																	const value19: Noisy = make(197);
 																																	const old9: Noisy = tuple[1];
-																																	tuple[1] = value17;
+																																	tuple[1] = value19;
 																																	dropGlue0(old9);
 																																	let v18!: Arguments;
 																																	const args35: [number, number] = [tuple[0][0], tuple[1][0]] satisfies [number, number];
@@ -1993,14 +2009,14 @@ export function main(): undefined {
 																	unwound38 = true;
 																	unwinding(thrown38, () => {
 																		if (live19) {
-																			dropGlue9(cell);
+																			dropGlue9(cell2);
 																		}
 																	});
 																	throw thrown38;
 																} finally {
 																	if (!unwound38) {
 																		if (live19) {
-																			dropGlue9(cell);
+																			dropGlue9(cell2);
 																		}
 																	}
 																}
@@ -2152,7 +2168,7 @@ export function panicCaseIndexPastTheEnd(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					const index2 = Vec.indexMut(values, at(5), panicSite30);
+					const index2 = Vec.indexMut(values, IntegerCrossing.narrowHybrid(at(5)), panicSite28);
 					live2 = false;
 					const old: Noisy = index2.v;
 					index2.v = value;
@@ -2174,7 +2190,7 @@ export function panicCaseIndexPastTheEnd(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number] = [Vec.index(values, 0, panicSite31)[0]] satisfies [number];
+			const args: [number] = [Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite29)[0]] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["unreachable ", "\n"], args2, [{
 				arg: 0,
@@ -2209,7 +2225,7 @@ export function panicCaseVecIndexPastTheEnd(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_assignments::Noisy",
-		identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+		identity: "40e91351aa37f4af0c0c44b20bd5bfd4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2220,7 +2236,7 @@ export function panicCaseVecIndexPastTheEnd(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					const place: Noisy = Vec.index(values, at(1), panicSite32);
+					const place: Noisy = Vec.index(values, at(1), panicSite30);
 					live = false;
 					{
 						let unwound = false;
@@ -2255,7 +2271,7 @@ export function panicCaseVecIndexPastTheEnd(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number] = [Vec.index(values, 0, panicSite33)[0]] satisfies [number];
+			const args: [number] = [Vec.index(values, 0, panicSite31)[0]] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["unreachable ", "\n"], args2, [{
 				arg: 0,
@@ -2290,7 +2306,7 @@ export function panicCaseFieldBehindAnIndexPastTheEnd(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_assignments::Holder",
-		identity: "eb6e5d52b44a20ac11de2e6079869b17",
+		identity: "a3669c6779e8909e9645366d30d716e4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2301,7 +2317,7 @@ export function panicCaseFieldBehindAnIndexPastTheEnd(): undefined {
 			{
 				let unwound = false;
 				try {
-					const place: Holder = Vec.index(holders, at(3), panicSite34);
+					const place: Holder = Vec.index(holders, at(3), panicSite32);
 					live = false;
 					const old: Noisy = place.inner;
 					place.inner = value;
@@ -2323,7 +2339,7 @@ export function panicCaseFieldBehindAnIndexPastTheEnd(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number] = [Vec.index(holders, 0, panicSite35).inner[0]] satisfies [number];
+			const args: [number] = [Vec.index(holders, 0, panicSite33).inner[0]] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["unreachable ", "\n"], args2, [{
 				arg: 0,
@@ -2385,7 +2401,7 @@ export function panicCaseValuePanics(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					const index2 = Vec.indexMut(values, at(0), panicSite36);
+					const index2 = Vec.indexMut(values, IntegerCrossing.narrowHybrid(at(0)), panicSite34);
 					live2 = false;
 					const old: Noisy = index2.v;
 					index2.v = value;
@@ -2407,7 +2423,7 @@ export function panicCaseValuePanics(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number] = [Vec.index(values, 0, panicSite37)[0]] satisfies [number];
+			const args: [number] = [Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite35)[0]] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["unreachable ", "\n"], args2, [{
 				arg: 0,
@@ -2518,7 +2534,7 @@ export function panicCaseDestructorPanicsInAnElement(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_assignments::Fragile",
-		identity: "f43692b8e12cc4310f031654c36d4bdc",
+		identity: "3656c71cb6e337b4aad73295df7a3439",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2529,7 +2545,7 @@ export function panicCaseDestructorPanicsInAnElement(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					const place: Fragile = Vec.index(values, at(0), panicSite38);
+					const place: Fragile = Vec.index(values, at(0), panicSite36);
 					live2 = false;
 					{
 						let unwound2 = false;
@@ -2564,7 +2580,7 @@ export function panicCaseDestructorPanicsInAnElement(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number] = [Vec.index(values, 0, panicSite39)[0]] satisfies [number];
+			const args: [number] = [Vec.index(values, 0, panicSite37)[0]] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["unreachable ", "\n"], args2, [{
 				arg: 0,
@@ -2738,3 +2754,12 @@ export function panicCaseDestructorPanicsInABox(): undefined {
 		}
 	}
 }
+export const impl1 = {
+	index: (arg0: Shelf, arg1: number | bigint, caller0?: Location) => {
+		return index(arg0, arg1, caller0 ?? panicSite38);
+	},
+	Output_drop: dropGlue0
+};
+export const impl2 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number | bigint, caller0?: Location) => {
+	return indexMut(deref(arg0), arg1, caller0 ?? panicSite39);
+} };

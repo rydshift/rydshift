@@ -1,0 +1,10 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { Wire, ArrayIter } from "@rydshift/mirror";
+import { sumLeft as sumLeft2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(sumLeft2, Island.arrayIter(Island.u32, void 0) as Wire<ArrayIter<number>>, Island.u32);

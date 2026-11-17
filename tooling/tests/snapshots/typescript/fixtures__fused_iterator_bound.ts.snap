@@ -1,0 +1,301 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, IntegerCrossing, Fmt, print, Island, Vec, unwinding, Option, Discriminant, Iter, Layouts, Browser } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout, ArrayIter, Location } from "@rydshift/mirror";
+function total<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: I = iterator;
+			let s!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (Island.instanceValue("14629720482148429004:82777:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: number): number => {
+							return U32.cast(argument0_, "u8");
+						};
+					}) as unknown) as {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return Iter.sum(Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s), U32);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iterator);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iterator);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [total<ArrayIter<number>>(Vec.intoIter<number>([
+		1,
+		2,
+		3
+	] satisfies number[], void 0, "positional"), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, {
+		size: 24,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "core::array::iter::IntoIter<u8, 3>",
+		identity: "e7d5a90eb28a5566ef4c3274a1b2eac2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), total<ArrayIter<number>>(Vec.intoIter<number>([] satisfies number[], void 0, "positional"), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, {
+		size: 16,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "core::array::iter::IntoIter<u8, 0>",
+		identity: "c053c33d1abaf4d18854830cd9efb190",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+(function<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:82777:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, {
+	next: (iterator: ArrayIter<number>) => {
+		return Iter.next(iterator);
+	},
+	sizeHint: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	}
+}, {
+	size: 24,
+	align: 8,
+	copy: false,
+	freeze: true,
+	name: "core::array::iter::IntoIter<u8, 3>",
+	identity: "e7d5a90eb28a5566ef4c3274a1b2eac2",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:82777:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, {
+	next: (iterator: ArrayIter<number>) => {
+		return Iter.next(iterator);
+	},
+	sizeHint: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	}
+}, {
+	size: 16,
+	align: 8,
+	copy: false,
+	freeze: true,
+	name: "core::array::iter::IntoIter<u8, 0>",
+	identity: "c053c33d1abaf4d18854830cd9efb190",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:14629720482148429004:2041", function<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:82777:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);

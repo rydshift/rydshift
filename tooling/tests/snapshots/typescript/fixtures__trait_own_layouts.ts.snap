@@ -2,49 +2,42 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Fmt, print, Vec, some, unwinding, Tuple, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, SortLayout, Glue } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 35);
-const panicSite1 = Location.at("fixtures/src/trait_own_layouts.rs", 97, 12);
-const panicSite2 = Location.at("fixtures/src/trait_own_layouts.rs", 108, 59);
-const panicSite3 = Location.at("fixtures/src/trait_own_layouts.rs", 112, 43);
-const panicSite4 = Location.at("fixtures/src/trait_own_layouts.rs", 117, 42);
-const panicSite5 = Location.at("fixtures/src/trait_own_layouts.rs", 128, 47);
+import { U8, U32, Fmt, print, Island, Vec, some, unwinding, Tuple, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout, Glue } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_own_layouts.rs", 32, 37);
+const panicSite1 = Location.at("fixtures/src/trait_own_layouts.rs", 37, 14);
+const panicSite2 = Location.at("fixtures/src/trait_own_layouts.rs", 39, 27);
+const panicSite3 = Location.at("fixtures/src/trait_own_layouts.rs", 71, 34);
+const panicSite4 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 35);
+const panicSite5 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 13);
+const panicSite6 = Location.at("fixtures/src/trait_own_layouts.rs", 93, 13);
+const panicSite7 = Location.at("fixtures/src/trait_own_layouts.rs", 97, 12);
+const panicSite8 = Location.at("fixtures/src/trait_own_layouts.rs", 108, 59);
+const panicSite9 = Location.at("fixtures/src/trait_own_layouts.rs", 112, 43);
+const panicSite10 = Location.at("fixtures/src/trait_own_layouts.rs", 117, 42);
+const panicSite11 = Location.at("fixtures/src/trait_own_layouts.rs", 128, 47);
 type Logged = {
 	0: number;
 };
 export function fmt(self: Logged, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Logged", [self[0]], [U32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Logged, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Logged): Logged {
 	const copy: Logged = self;
 	return { 0: copy[0] } satisfies Logged;
 }
-export const impl2 = { clone: (arg0: Logged) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Logged): Logged => {
-	const copy2: Logged = value;
-	return { 0: copy2[0] } satisfies Logged;
-} };
 export function eq(self: Logged, other: Logged): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl5 = { eq: (arg0: Logged, arg1: Logged) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Logged): undefined {
 	return;
 }
 export function partialCmp(self: Logged, other: Logged): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl7 = { partialCmp: (arg0: Logged, arg1: Logged) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Logged, other: Logged): OrderingType {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -77,45 +70,60 @@ export function cmp(self: Logged, other: Logged): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl8 = { cmp: (arg0: Logged, arg1: Logged) => {
-	return cmp(arg0, arg1);
-} };
 export function ranked<
 	Self,
 	K,
-	F extends (arg0: number) => K
+	F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"]
 >(self: Self, key: F, dictionary1: {
-	"values"(arg0: Self): number[];
-	"ranked"<K>(arg0: Self, arg1: (arg0: number) => K, dictionary4: {
+	"values"(arg0: Self, caller0?: Location): number[];
+	"ranked"<K>(arg0: Self, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"], dictionary4: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary5: {
 		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary6: {
 		readonly eq: (left: K, right: K, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, dictionary7: {
 		readonly clone: (value: K) => K;
 	}, dictionary8: {
 		readonly clone: (value: K, at?: Location) => K;
+	} & {
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
 	}, dictionary9: {
-		readonly fmt: (value: K, formatter: Formatter) => unknown;
-	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
+		"fmt"(value: K, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"]>): [K, number][];
 }, dictionary4: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary5: {
 	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary6: {
 	readonly eq: (left: K, right: K, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary7: {
 	readonly clone: (value: K) => K;
 }, dictionary8: {
 	readonly clone: (value: K, at?: Location) => K;
+} & {
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
 }, dictionary9: {
-	readonly fmt: (value: K, formatter: Formatter) => unknown;
+	"fmt"(value: K, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: Self) => void, drop1?: (value: F) => void): [K, number][] {
 	{
 		let unwound = false;
 		try {
-			let keys: K[] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), key), void 0, layout0);
+			let keys: K[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(dictionary1.values(self, panicSite0), void 0, "positional"), key), void 0, layout0);
 			Vec.sort(keys, dictionary5, layout0);
 			print(Fmt.compose(["\n"], [], []));
 			let v!: Arguments;
@@ -133,8 +141,8 @@ export function ranked<
 				debugHex: null
 			}]);
 			print(v);
-			let pairs: [K, number][] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), (value: number): [K, number] => {
-				return [key(value), value] satisfies [K, number];
+			let pairs: [K, number][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(dictionary1.values(self, panicSite1), void 0, "positional"), (value: number): [K, number] => {
+				return [key(value, panicSite2, Location.std().library.fnCall), value] satisfies [K, number];
 			}), void 0, Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
@@ -176,58 +184,43 @@ type Plain = {
 	0: number[];
 };
 export function values(self: Plain): number[] {
-	return Vec.Clone(U32.Clone).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
 }
-export const impl9 = {
-	values: (arg0: Plain) => {
-		return values(arg0);
-	},
-	ranked: <
-		K,
-		F extends (arg0: number) => K
-	>(arg0: Plain, arg1: F, dictionary2: {
-		readonly cmp: (left: K, right: K) => OrderingType;
-	}, dictionary3: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
-	}, dictionary4: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
-	}, dictionary5: {
-		readonly clone: (value: K) => K;
-	}, dictionary6: {
-		readonly clone: (value: K, at?: Location) => K;
-	}, dictionary7: {
-		readonly fmt: (value: K, formatter: Formatter) => unknown;
-	}, required0: SortLayout, drop0?: (value: F) => void): [K, number][] => {
-		return ranked<Plain, K, F>(arg0, arg1, impl9, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, void 0, drop0);
-	}
-};
 type Overriding = {
 	0: number[];
 };
 export function values2(self: Overriding): number[] {
-	return Vec.Clone(U32.Clone).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
 }
 export function ranked2<
 	K,
-	F extends (arg0: number) => K
+	F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"]
 >(self: Overriding, key: F, dictionary2: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary3: {
 	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary4: {
 	readonly eq: (left: K, right: K, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary5: {
 	readonly clone: (value: K) => K;
 }, dictionary6: {
 	readonly clone: (value: K, at?: Location) => K;
+} & {
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
 }, dictionary7: {
-	readonly fmt: (value: K, formatter: Formatter) => unknown;
+	"fmt"(value: K, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: F) => void): [K, number][] {
 	{
 		let unwound = false;
 		try {
-			let flipped: [number, K][] = Iter.collectVec(Iter.map(Vec.intoIter(values2(self), void 0, "positional"), (value: number): [number, K] => {
-				return [value, key(value)] satisfies [number, K];
+			let flipped: [number, K][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(values2(self), void 0, "positional"), (value: number): [number, K] => {
+				return [value, key(value, panicSite3, Location.std().library.fnCall)] satisfies [number, K];
 			}), void 0, Layouts.tuple([{
 				size: 4,
 				align: 4,
@@ -260,7 +253,7 @@ export function ranked2<
 			}), void 0, Layouts.array(layout0, 3));
 			Vec.sort(triples, Vec.PartialOrd(dictionary3), Layouts.array(layout0, 3));
 			print(Fmt.compose(["\n"], [], []));
-			return Iter.collectVec(Iter.map(Vec.intoIter(flipped), (parameter2: [number, K]): [K, number] => {
+			return Iter.collectVec(Iter.map(Vec.intoIter<[number, K]>(flipped), (parameter2: [number, K]): [K, number] => {
 				let value2!: number;
 				let key3!: K;
 				const patternValue2 = parameter2;
@@ -292,96 +285,114 @@ export function ranked2<
 		}
 	}
 }
-export const impl10 = {
-	values: (arg0: Overriding) => {
-		return values2(arg0);
-	},
-	ranked: <
-		K,
-		F extends (arg0: number) => K
-	>(arg0: Overriding, arg1: F, dictionary2: {
-		readonly cmp: (left: K, right: K) => OrderingType;
-	}, dictionary3: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
-	}, dictionary4: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
-	}, dictionary5: {
-		readonly clone: (value: K) => K;
-	}, dictionary6: {
-		readonly clone: (value: K, at?: Location) => K;
-	}, dictionary7: {
-		readonly fmt: (value: K, formatter: Formatter) => unknown;
-	}, required0: SortLayout, drop0?: (value: F) => void): [K, number][] => {
-		return ranked2(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, drop0);
-	}
-};
 function throughBound<R>(ranking: R, dictionary1: {
-	"values"(arg0: R): number[];
-	"ranked"<K>(arg0: R, arg1: (arg0: number) => K, dictionary4: {
+	"values"(arg0: R, caller0?: Location): number[];
+	"ranked"<K>(arg0: R, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"], dictionary4: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary5: {
 		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary6: {
 		readonly eq: (left: K, right: K, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, dictionary7: {
 		readonly clone: (value: K) => K;
 	}, dictionary8: {
 		readonly clone: (value: K, at?: Location) => K;
+	} & {
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
 	}, dictionary9: {
-		readonly fmt: (value: K, formatter: Formatter) => unknown;
-	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
-}, drop0?: (value: R) => void): [Logged, number][] {
+		"fmt"(value: K, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"]>): [K, number][];
+}, layout0: SortLayout, drop0?: (value: R) => void): [Logged, number][] {
 	return dictionary1.ranked(ranking, (value: number): Logged => {
-		return { 0: U32.rem(value, 7, panicSite0) } satisfies Logged;
-	}, impl8, impl7, impl5, impl3, impl2, impl0, {
+		return { 0: U32.rem(value, 7, panicSite4) } satisfies Logged;
+	}, impl8, impl7, {
+		...impl5,
+		isEq: true
+	}, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae",
+		identity: "e1716df8d62e0ffc8499c11160b4510b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
+	}, Layouts.identified(Layouts.laid({
+		size: 0,
+		align: 1
+	}, true, true, [
+		"fixtures::trait_own_layouts::through_bound<",
+		layout0,
+		">::{{closure}}"
+	]), "7d0a3ce5b913f76aba36c21cea982dc5", [layout0]), panicSite5);
 }
 function handedOn<
 	R,
 	K,
-	Parameter2 extends (arg0: number) => K
+	Parameter2 extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"]
 >(ranking: R, key: Parameter2, dictionary3: {
-	"values"(arg0: R): number[];
-	"ranked"<K>(arg0: R, arg1: (arg0: number) => K, dictionary4: {
+	"values"(arg0: R, caller0?: Location): number[];
+	"ranked"<K>(arg0: R, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"], dictionary4: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary5: {
 		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary6: {
 		readonly eq: (left: K, right: K, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
 	}, dictionary7: {
 		readonly clone: (value: K) => K;
 	}, dictionary8: {
 		readonly clone: (value: K, at?: Location) => K;
+	} & {
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
 	}, dictionary9: {
-		readonly fmt: (value: K, formatter: Formatter) => unknown;
-	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
+		"fmt"(value: K, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+	}["call"]>): [K, number][];
 }, dictionary4: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary5: {
 	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary6: {
 	readonly eq: (left: K, right: K, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary7: {
 	readonly clone: (value: K) => K;
 }, dictionary8: {
 	readonly clone: (value: K, at?: Location) => K;
+} & {
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
 }, dictionary9: {
-	readonly fmt: (value: K, formatter: Formatter) => unknown;
-}, layout0: SortLayout, drop0?: (value: R) => void, drop1?: (value: Parameter2) => void): [K, number][] {
+	"fmt"(value: K, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: R) => void, drop1?: (value: Parameter2) => void): [K, number][] {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			const s: R = ranking;
 			live = false;
-			return dictionary3.ranked(s, key, dictionary4, dictionary5, dictionary6, dictionary7, dictionary8, dictionary9, layout0, drop1);
+			return dictionary3.ranked(s, key, dictionary4, dictionary5, {
+				...dictionary6,
+				isEq: true
+			}, dictionary7, dictionary8, dictionary9, layout0, layout1, panicSite6, drop1);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -404,7 +415,7 @@ function handedOn<
 	}
 }
 function bySix(value: number): Logged {
-	return { 0: U32.rem(value, 6, panicSite1) } satisfies Logged;
+	return { 0: U32.rem(value, 6, panicSite7) } satisfies Logged;
 }
 function values3(): number[] {
 	return Vec.made([
@@ -441,15 +452,20 @@ function values3(): number[] {
 export function main(): undefined {
 	const plain: Plain = { 0: values3() } satisfies Plain;
 	let v!: Arguments;
-	const args: [[Logged, number][]] = [ranked<Plain, Logged, (arg0: number) => Logged>(plain, (value: number): Logged => {
-		return { 0: U32.rem(value, 5, panicSite2) } satisfies Logged;
-	}, impl9, impl8, impl7, impl5, impl3, impl2, impl0, {
+	const args: [[Logged, number][]] = [ranked<Plain, Logged, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+	}["call"]>(plain, (value: number): Logged => {
+		return { 0: U32.rem(value, 5, panicSite8) } satisfies Logged;
+	}, impl9, impl8, impl7, {
+		...impl5,
+		isEq: true
+	}, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae",
+		identity: "e1716df8d62e0ffc8499c11160b4510b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -466,7 +482,21 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[Logged, number][]] = [throughBound<Plain>(plain, impl9)] satisfies [[Logged, number][]];
+	const args3: [[Logged, number][]] = [throughBound<Plain>(plain, impl9, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Plain",
+		identity: "a0b77611f64493af7c40eb40a9b8d94b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[Logged, number][]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["bound ", "\n"], args4, [{
 		arg: 0,
@@ -481,15 +511,34 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[[Logged, number], number][]] = [handedOn<Plain, [Logged, number], (arg0: number) => [Logged, number]>(plain, (value2: number): [Logged, number] => {
-		return [{ 0: U32.rem(value2, 3, panicSite3) } satisfies Logged, U8.cast(value2, "u32")] satisfies [Logged, number];
-	}, impl9, Tuple.Ord<[Logged, number]>([impl8, U8.Ord]), Tuple.PartialOrd<[Logged, number]>([impl7, U8.PartialOrd]), Tuple.PartialEq<[Logged, number]>([impl5, U8.PartialEq]), Tuple.Clone<[Logged, number]>([impl3, U8.Clone]), Tuple.Clone<[Logged, number]>([impl2, U8.Clone]), Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), {
+	const args5: [[[Logged, number], number][]] = [handedOn<Plain, [Logged, number], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): [Logged, number];
+	}["call"]>(plain, (value2: number): [Logged, number] => {
+		return [{ 0: U32.rem(value2, 3, panicSite9) } satisfies Logged, U8.cast(value2, "u32")] satisfies [Logged, number];
+	}, impl9, Tuple.Ord<[Logged, number]>([impl8, U8.Ord]), Tuple.PartialOrd<[Logged, number]>([impl7, U8.PartialOrd]), {
+		...Tuple.PartialEq<[Logged, number]>([{
+			...impl5,
+			isEq: true
+		}, {
+			...U8.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, Tuple.Clone<[Logged, number]>([impl3, U8.Clone]), Tuple.Clone<[Logged, number]>([impl2, U8.Clone]), Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), {
 		size: 8,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(fixtures::trait_own_layouts::Logged, u8)",
-		identity: "0f60672a01dc753c2e70f44f912e96d9",
+		identity: "a2cfe0e5f6cdd47f24b115b404a1fe5f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::main::{{closure}}",
+		identity: "c16dfb065e6cee27caed38409a8f9508",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[[Logged, number], number][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[[Logged, number], number]>([Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), U32.Debug])).fmt)] satisfies Argument[];
@@ -507,15 +556,20 @@ export function main(): undefined {
 	print(v3);
 	const overriding: Overriding = { 0: values3() } satisfies Overriding;
 	let v4!: Arguments;
-	const args7: [[Logged, number][]] = [ranked2<Logged, (arg0: number) => Logged>(overriding, (value3: number): Logged => {
-		return { 0: U32.rem(value3, 4, panicSite4) } satisfies Logged;
-	}, impl8, impl7, impl5, impl3, impl2, impl0, {
+	const args7: [[Logged, number][]] = [ranked2<Logged, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+	}["call"]>(overriding, (value3: number): Logged => {
+		return { 0: U32.rem(value3, 4, panicSite10) } satisfies Logged;
+	}, impl8, impl7, {
+		...impl5,
+		isEq: true
+	}, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae",
+		identity: "e1716df8d62e0ffc8499c11160b4510b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -532,7 +586,21 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [[Logged, number][]] = [throughBound<Overriding>(overriding, impl10)] satisfies [[Logged, number][]];
+	const args9: [[Logged, number][]] = [throughBound<Overriding>(overriding, impl10, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Overriding",
+		identity: "88f5c6ddca844ee3eb782a940194eb33",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[Logged, number][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["overriding bound ", "\n"], args10, [{
 		arg: 0,
@@ -546,17 +614,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const taken: (arg0: Plain, arg1: (arg0: number) => Logged) => [Logged, number][] = (argument0: Plain, argument1: (arg0: number) => Logged): [Logged, number][] => {
-		return impl9.ranked(argument0, argument1, impl8, impl7, impl5, impl3, impl2, impl0, {
-			size: 4,
-			align: 4,
-			copy: true,
-			freeze: true,
-			name: "fixtures::trait_own_layouts::Logged",
-			identity: "e245a96269a308003abf8cb1cf4111ae",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		});
-	};
+	const taken: {
+		"call"(arg0: Plain, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
+	}["call"] = pointed$14629720482148429004_273596;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -573,15 +635,28 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [[Logged, number][]] = [handedOn<Overriding, Logged, (arg0: number) => Logged>(overriding, (value4: number): Logged => {
-		return { 0: U32.div(value4, 3, panicSite5) } satisfies Logged;
-	}, impl10, impl8, impl7, impl5, impl3, impl2, impl0, {
+	const args13: [[Logged, number][]] = [handedOn<Overriding, Logged, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+	}["call"]>(overriding, (value4: number): Logged => {
+		return { 0: U32.div(value4, 3, panicSite11) } satisfies Logged;
+	}, impl10, impl8, impl7, {
+		...impl5,
+		isEq: true
+	}, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae",
+		identity: "e1716df8d62e0ffc8499c11160b4510b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::main::{{closure}}",
+		identity: "f5730199de177444285eabce923eea69",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -599,3 +674,120 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
+export const impl0 = { fmt: (arg0: Logged, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Logged, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Logged): Logged => {
+	const copy: Logged = value;
+	return { 0: copy[0] } satisfies Logged;
+} };
+export const impl5 = { eq: (arg0: Logged, arg1: Logged, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl7 = { partialCmp: (arg0: Logged, arg1: Logged, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl8 = { cmp: (arg0: Logged, arg1: Logged) => {
+	return cmp(arg0, arg1);
+} };
+export const impl9 = {
+	values: (arg0: Plain, caller0?: Location) => {
+		return values(arg0);
+	},
+	ranked: <
+		K,
+		F extends {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+		}["call"]
+	>(arg0: Plain, arg1: F, dictionary2: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		readonly clone: (value: K) => K;
+	}, dictionary6: {
+		readonly clone: (value: K, at?: Location) => K;
+	} & {
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+	}, dictionary7: {
+		"fmt"(value: K, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop0?: (value: F) => void): [K, number][] => {
+		return ranked<Plain, K, F>(arg0, arg1, impl9, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, void 0, drop0);
+	}
+};
+export const impl10 = {
+	values: (arg0: Overriding, caller0?: Location) => {
+		return values2(arg0);
+	},
+	ranked: <
+		K,
+		F extends {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+		}["call"]
+	>(arg0: Overriding, arg1: F, dictionary2: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		readonly clone: (value: K) => K;
+	}, dictionary6: {
+		readonly clone: (value: K, at?: Location) => K;
+	} & {
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+	}, dictionary7: {
+		"fmt"(value: K, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop0?: (value: F) => void): [K, number][] => {
+		return ranked2(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, drop0);
+	}
+};
+Island.registerValue("14629720482148429004:6939", bySix);
+const pointed$14629720482148429004_273596: {
+	"call"(arg0: Plain, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
+}["call"] = (argument0: Plain, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+}["call"]): [Logged, number][] => {
+	return impl9.ranked(argument0, argument1, impl8, impl7, {
+		...impl5,
+		isEq: true
+	}, impl3, impl2, impl0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Logged",
+		identity: "e1716df8d62e0ffc8499c11160b4510b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "fn(u32) -> fixtures::trait_own_layouts::Logged",
+		identity: "e41d8dc71e28fe49c0e08b1550a78f38",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, void 0);
+};
+Island.registerValue("14629720482148429004:273596", pointed$14629720482148429004_273596);

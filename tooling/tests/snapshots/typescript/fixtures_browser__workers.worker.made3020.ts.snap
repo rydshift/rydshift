@@ -1,0 +1,56 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { U8, U32, Closure, Island, Tuple, Discriminant, Location, Browser } from "@rydshift/mirror";
+import type { WorkerScope, Remade } from "@rydshift/mirror";
+import { EventListener } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/events.ts";
+import { onMessage2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker.ts";
+import { impl1 as impl1_2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker/sides.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((worker: WorkerScope<number, number>): undefined => {
+	const replying: WorkerScope<number, number> = worker;
+	const s: WorkerScope<number, number> = worker;
+	const make = (replying2: WorkerScope<number, number>): Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]> => {
+		return Closure.remade((value: number): undefined => {
+			return Browser.postMessage(replying2, U32.saturatingMul(value, 2));
+		}, (): Remade<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]> => {
+			const made: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			return make(made[0]);
+		});
+	};
+	EventListener.forget(onMessage2<number, number, Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>>(s, make(replying), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		uninhabited: true,
+		copy: false,
+		freeze: true,
+		name: "fixtures_browser::workers::ask_bound_closure::{{closure}}::{{closure}}",
+		identity: "f1bfb0912368155567bc8e1ccd55bf58",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	return;
+}, Island.u32, Island.u32);

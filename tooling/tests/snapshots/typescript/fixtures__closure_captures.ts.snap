@@ -2,13 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Remade } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_captures.rs", 32, 51);
 function dropGlue0(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
-function dropGlue2(value: ((arg0: number) => undefined)[]): void {
+function dropGlue2(value: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+}["call"][]): void {
 	Vec.dropEach(value, (element) => {
 		Closure.drop(element);
 	});
@@ -41,15 +43,21 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 type Bus = {
-	listeners: ((arg0: number) => undefined)[];
+	listeners: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"][];
 };
 const Bus = {
-	subscribe: function<Parameter0 extends (arg0: number) => undefined>(self: Bus, listener: Parameter0, drop0?: (value: Parameter0) => void): undefined {
+	subscribe: function<Parameter0 extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>(self: Bus, listener: Parameter0, layout0: SortLayout, drop0?: (value: Parameter0) => void): undefined {
 		let live = true;
 		{
 			let unwound = false;
 			try {
-				const s: ((arg0: number) => undefined)[] = self.listeners;
+				const s: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				}["call"][] = self.listeners;
 				live = false;
 				Vec.push(s, listener);
 				return;
@@ -76,8 +84,10 @@ const Bus = {
 	},
 	emit: function(self: Bus, value: number): undefined {
 		loop: for (const item of self.listeners) {
-			const listener: (arg0: number) => undefined = item;
-			listener(value);
+			const listener: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] = item;
+			listener(value, Location.std().library.fnCall, Location.std().library.fnCall);
 		}
 		return;
 	}
@@ -99,9 +109,11 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<dyn core::ops::function::Fn(i32)>",
-				identity: "72382be2d0585083aa38d46a021e7978",
+				identity: "11f2fc8cd3606cb80f0c73c114b33e2d",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}) satisfies ((arg0: number) => undefined)[] } satisfies Bus;
+			}) satisfies {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"][] } satisfies Bus;
 			let live = true;
 			{
 				let unwound16 = false;
@@ -113,7 +125,9 @@ export function main(): undefined {
 						try {
 							const s: Bus = bus;
 							live2 = false;
-							const make = (listenerTotal2: Rc<Cell<number>>): Remade<(arg0: number) => undefined> => {
+							const make = (listenerTotal2: Rc<Cell<number>>): Remade<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: number): undefined => {
 									return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), value, panicSite0));
@@ -121,12 +135,32 @@ export function main(): undefined {
 									if (owned) {
 										dropGlue0(listenerTotal2);
 									}
-								}), (): Remade<(arg0: number) => undefined> => {
-									const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0]).clone([listenerTotal2]);
+								}), (): Remade<{
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+								}["call"]> => {
+									const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([listenerTotal2]);
 									return make(made[0]);
 								});
 							};
-							Bus.subscribe<Remade<(arg0: number) => undefined>>(s, make(listenerTotal), (value: Remade<(arg0: number) => undefined>): void => {
+							Bus.subscribe<Remade<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+							}["call"]>>(s, make(listenerTotal), {
+								size: 8,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "fixtures::closure_captures::main::{{closure}}",
+								identity: "4294080700c76c2e71c03f151bfcce17",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}, (value: Remade<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+							}["call"]>): void => {
 								Closure.drop(value);
 							});
 							const tag: Noisy = { 0: "tag" } satisfies Noisy;
@@ -135,7 +169,9 @@ export function main(): undefined {
 								try {
 									const s2: Bus = bus;
 									const tag2: string = tag[0];
-									Bus.subscribe<(arg0: number) => undefined>(s2, (value2: number): undefined => {
+									Bus.subscribe<{
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+									}["call"]>(s2, (value2: number): undefined => {
 										let v!: Arguments;
 										const args: [string, number] = [tag2, value2] satisfies [string, number];
 										const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -166,9 +202,23 @@ export function main(): undefined {
 										}]);
 										print(v);
 										return;
+									}, {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: true,
+										freeze: true,
+										name: "fixtures::closure_captures::main::{{closure}}",
+										identity: "7d13d965a1f9f5ddefda7e8fcb45c89a",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v2!: Arguments;
-									const args3: [number] = [Rc.strongCount(total)] satisfies [number];
+									const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(total))] satisfies [number | bigint];
 									const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 									v2 = Fmt.compose(["count ", "\n"], args4, [{
 										arg: 0,
@@ -202,7 +252,7 @@ export function main(): undefined {
 									live = false;
 									dropGlue1(bus);
 									let v4!: Arguments;
-									const args7: [number] = [Rc.strongCount(total)] satisfies [number];
+									const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(total))] satisfies [number | bigint];
 									const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 									v4 = Fmt.compose(["count ", "\n"], args8, [{
 										arg: 0,
@@ -225,7 +275,9 @@ export function main(): undefined {
 												let unwound12 = false;
 												try {
 													const first2: string = first[0];
-													const holder: () => undefined = (): undefined => {
+													const holder: {
+														"call"(caller0?: Location, traitCaller?: Location): undefined;
+													}["call"] = (): undefined => {
 														let v5!: Arguments;
 														const args9: [string] = [first2] satisfies [string];
 														const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
@@ -245,9 +297,12 @@ export function main(): undefined {
 													};
 													holder();
 													print(Fmt.compose(["before scope end\n"], [], []));
-													const borrowed: () => undefined = (): undefined => {
+													const second2: string = second[0];
+													const borrowed: {
+														"call"(caller0?: Location, traitCaller?: Location): undefined;
+													}["call"] = (): undefined => {
 														let v6!: Arguments;
-														const args11: [string] = [second[0]] satisfies [string];
+														const args11: [string] = [second2] satisfies [string];
 														const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
 														v6 = Fmt.compose(["borrowing ", "\n"], args12, [{
 															arg: 0,
@@ -272,7 +327,9 @@ export function main(): undefined {
 															live3 = false;
 															const once2: Noisy = once;
 															let owned2 = true;
-															const consume: () => undefined = Closure.owning((): undefined => {
+															const consume: {
+																"call"(caller0?: Location, traitCaller?: Location): undefined;
+															}["call"] = Closure.owning((): undefined => {
 																owned2 = false;
 																const taken: Noisy = once2;
 																{
@@ -316,7 +373,9 @@ export function main(): undefined {
 																let unwound10 = false;
 																try {
 																	live4 = false;
-																	const once3: () => undefined = consume;
+																	const once3: {
+																		"call"(caller0?: Location, traitCaller?: Location): undefined;
+																	}["call"] = consume;
 																	{
 																		let unwound2 = false;
 																		try {
@@ -349,7 +408,9 @@ export function main(): undefined {
 																					const moved2: Noisy = moved;
 																					let owned3 = true;
 																					let owned4 = true;
-																					const finish: () => undefined = Closure.owning((): undefined => {
+																					const finish: {
+																						"call"(caller0?: Location, traitCaller?: Location): undefined;
+																					}["call"] = Closure.owning((): undefined => {
 																						const _borrow: Noisy = kept2;
 																						owned4 = false;
 																						dropGlue3(moved2);
@@ -369,7 +430,9 @@ export function main(): undefined {
 																						try {
 																							print(Fmt.compose(["before finish\n"], [], []));
 																							live7 = false;
-																							const once4: () => undefined = finish;
+																							const once4: {
+																								"call"(caller0?: Location, traitCaller?: Location): undefined;
+																							}["call"] = finish;
 																							{
 																								let unwound3 = false;
 																								try {
@@ -387,7 +450,9 @@ export function main(): undefined {
 																								}
 																							}
 																							print(Fmt.compose(["after finish\n"], [], []));
-																							let v8!: () => number;
+																							let v8!: {
+																								"call"(caller0?: Location, traitCaller?: Location): number;
+																							}["call"];
 																							const held: Noisy = { 0: "held" } satisfies Noisy;
 																							let live8 = true;
 																							{
@@ -420,19 +485,23 @@ export function main(): undefined {
 																									}
 																								}
 																							}
-																							const boxed: () => number = v8;
+																							const boxed: {
+																								"call"(caller0?: Location, traitCaller?: Location): number;
+																							}["call"] = v8;
 																							let live9 = true;
 																							{
 																								let unwound6 = false;
 																								try {
 																									let v9!: Arguments;
 																									live9 = false;
-																									const once5: () => number = boxed;
+																									const once5: {
+																										"call"(caller0?: Location, traitCaller?: Location): number;
+																									}["call"] = boxed;
 																									let v10!: number;
 																									{
 																										let unwound5 = false;
 																										try {
-																											v10 = once5();
+																											v10 = once5(Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
 																										} catch (thrown5) {
 																											unwound5 = true;
 																											unwinding(thrown5, () => {

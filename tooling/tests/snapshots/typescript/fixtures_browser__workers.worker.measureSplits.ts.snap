@@ -1,0 +1,25 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { Iter, Wire, SkipIter } from "@rydshift/mirror";
+import { measureSplits as measureSplits2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(measureSplits2, Island.of<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>]>({
+	encode: (writer, value) => {
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).encode(writer, value[0]);
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<SkipIter<string>>).encode(writer, value[1]);
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).encode(writer, value[2]);
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).encode(writer, value[3]);
+	},
+	decode: (reader) => {
+		return [
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<SkipIter<string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).decode(reader)
+		];
+	}
+}), Island.u32);

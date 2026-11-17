@@ -1,0 +1,10 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Fmt, print } from "@rydshift/mirror";
+export function main(): undefined {
+	print(Fmt.compose(["before\n"], [], []));
+	print(Fmt.compose(["after\n"], [], []));
+	return;
+}

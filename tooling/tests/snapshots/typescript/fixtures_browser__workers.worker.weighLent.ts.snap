@@ -1,0 +1,46 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { IntegerCrossing, Island, Browser } from "@rydshift/mirror";
+import type { Wire, ZipIter } from "@rydshift/mirror";
+import { weighLent as weighLent2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(weighLent2, Island.steppedIter(Island.items(Island.of<[[number | bigint, string], number]>({
+	encode: (writer2, value2) => {
+		Island.of<[number | bigint, string]>({
+			encode: (writer3, value3) => {
+				Island.usize.encode(writer3, value3[0]);
+				Island.char.encode(writer3, value3[1]);
+			},
+			decode: (reader3) => {
+				return [Island.usize.decode(reader3), Island.char.decode(reader3)];
+			}
+		}).encode(writer2, value2[0]);
+		Island.u32.encode(writer2, value2[1]);
+	},
+	decode: (reader2) => {
+		return [Island.of<[number | bigint, string]>({
+			encode: (writer4, value4) => {
+				Island.usize.encode(writer4, value4[0]);
+				Island.char.encode(writer4, value4[1]);
+			},
+			decode: (reader4) => {
+				return [Island.usize.decode(reader4), Island.char.decode(reader4)];
+			}
+		}).decode(reader2), Island.u32.decode(reader2)];
+	}
+}), void 0, void 0, [Island.zipped(Island.items(Island.of<[number | bigint, string]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+		Island.char.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader), Island.char.decode(reader)];
+	}
+}), void 0, void 0, [Island.charIndicesCrossed((crossed) => {
+	return IntegerCrossing.pair(crossed, (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	}, IntegerCrossing.same);
+})]), Island.items(Island.u32, void 0, void 0, [Island.chained(Island.items(Island.u32, void 0, void 0, []), Island.items(Island.u32, void 0, void 0, []))]))])) as Wire<ZipIter<[number | bigint, string], number>>, Island.u32);

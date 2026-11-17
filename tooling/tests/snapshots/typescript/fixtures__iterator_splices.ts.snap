@@ -1,0 +1,1047 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, RangeFrom, deref, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SpliceIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_splices.rs", 18, 9);
+const panicSite1 = Location.at("fixtures/src/iterator_splices.rs", 19, 14);
+const panicSite2 = Location.at("fixtures/src/iterator_splices.rs", 95, 26);
+const panicSite3 = Location.at("fixtures/src/iterator_splices.rs", 118, 13);
+const panicSite4 = Location.at("fixtures/src/iterator_splices.rs", 119, 13);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Option<Loud>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue2(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+type Counted = {
+	left: number;
+	hint: number | bigint;
+};
+export function next(self: Counted): Option<number> {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["next ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.left, 0)) {
+		return null;
+	}
+	self.left = I32.sub(self.left, 1, panicSite0);
+	return some(I32.Mul.mul(self.left, 10, panicSite1));
+}
+export function sizeHint(self: Counted): [number | bigint, Option<number | bigint>] {
+	let v!: Arguments;
+	const args: [number | bigint] = [self.hint] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["size_hint ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return [self.hint, null] satisfies [number | bigint, Option<number | bigint>];
+}
+type Loud = {
+	0: number;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function lazy(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s: number[] = values;
+	const s2 = IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	});
+	const iterable = {
+		intoIter: (value: Counted) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Counted) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Counted) => {
+				return sizeHint(iterator);
+			}
+		}
+	};
+	const spliced: SpliceIter<number> = Vec.splice(s, s2, Iter.fromRecordHybrid(iterable.intoIter({
+		left: 4,
+		hint: 1
+	} satisfies Counted), iterable.intoIter_0));
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["made\n"], [], []));
+			live = false;
+			const taken: number[] = Iter.collectVec(spliced, void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v!: Arguments;
+			const args: [number | bigint, number[], number[]] = [
+				IntegerCrossing.wideHybrid(Vec.capacity(values)),
+				taken,
+				values
+			] satisfies [number | bigint, number[], number[]];
+			const args2: Argument[] = [
+				Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args[2], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args[0], Usize.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(spliced);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(spliced);
+				}
+			}
+		}
+	}
+}
+function exactHint(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let tmp!: SpliceIter<number> | undefined;
+	{
+		let unwound = false;
+		try {
+			const s: number[] = values;
+			const s2 = IntegerCrossing.range(Range.new<number | bigint>(1, 2), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			});
+			const iterable = {
+				intoIter: (value: Counted) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: Counted) => {
+						return next(iterator);
+					},
+					sizeHint: (iterator: Counted) => {
+						return sizeHint(iterator);
+					}
+				}
+			};
+			const t: SpliceIter<number> = Vec.splice(s, s2, Iter.fromRecordHybrid(iterable.intoIter({
+				left: 5,
+				hint: 5
+			} satisfies Counted), iterable.intoIter_0));
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			}
+		}
+	}
+	let v!: Arguments;
+	const args: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(values)), values] satisfies [number | bigint, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function shorter(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let tmp!: SpliceIter<number> | undefined;
+	{
+		let unwound = false;
+		try {
+			const s: number[] = values;
+			const s2 = IntegerCrossing.range(Range.new<number | bigint>(0, 4), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			});
+			const iterable = {
+				intoIter: (value: Counted) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: Counted) => {
+						return next(iterator);
+					},
+					sizeHint: (iterator: Counted) => {
+						return sizeHint(iterator);
+					}
+				}
+			};
+			const t: SpliceIter<number> = Vec.splice(s, s2, Iter.fromRecordHybrid(iterable.intoIter({
+				left: 2,
+				hint: 0
+			} satisfies Counted), iterable.intoIter_0));
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			}
+		}
+	}
+	let v!: Arguments;
+	const args: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(values)), values] satisfies [number | bigint, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function atEnd(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let tmp!: SpliceIter<number> | undefined;
+	{
+		let unwound = false;
+		try {
+			const s: number[] = values;
+			const s2 = IntegerCrossing.range(RangeFrom.new<number | bigint>(3, Usize.MAX), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			});
+			const iterable = {
+				intoIter: (value: Counted) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: Counted) => {
+						return next(iterator);
+					},
+					sizeHint: (iterator: Counted) => {
+						return sizeHint(iterator);
+					}
+				}
+			};
+			const t: SpliceIter<number> = Vec.splice(s, s2, Iter.fromRecordHybrid(iterable.intoIter({
+				left: 3,
+				hint: 0
+			} satisfies Counted), iterable.intoIter_0));
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			}
+		}
+	}
+	let v!: Arguments;
+	const args: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(values)), values] satisfies [number | bigint, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function arrays(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let spliced: SpliceIter<number> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(1, 2), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), [
+		7,
+		8,
+		9,
+		10
+	] satisfies number[]);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [Option<number>] = [Iter.next(spliced)] satisfies [Option<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			Iter.drop(spliced);
+			let v2!: Arguments;
+			const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(values)), values] satisfies [number | bigint, number[]];
+			const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let more: number[] = Vec.withCapacity(10, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			Vec.extend(more, [
+				1,
+				2,
+				3
+			] satisfies number[]);
+			const replaced: number[] = Iter.collectVec(Vec.splice(more, RangeFull.new(), Vec.made([4, 5] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v3!: Arguments;
+			const args5: [number | bigint, number[], number[]] = [
+				IntegerCrossing.wideHybrid(Vec.capacity(more)),
+				replaced,
+				more
+			] satisfies [number | bigint, number[], number[]];
+			const args6: Argument[] = [
+				Fmt.arg(args5[1], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args5[2], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args5[0], Usize.Display.fmt)
+			] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args6, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v3);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(spliced);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(spliced);
+				}
+			}
+		}
+	}
+}
+function dropped(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Loud = { 0: 1 } satisfies Loud;
+	let s2!: Loud;
+	let s3!: Loud;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Loud = { 0: 2 } satisfies Loud;
+			let s!: Loud;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 3 } satisfies Loud;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	let values: Loud[] = Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Loud[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_splices::Loud",
+		identity: "7af131b8309f4534fce6c556fa1ed68c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound5 = false;
+		try {
+			let spliced: SpliceIter<Loud> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			}), [{ 0: 4 } satisfies Loud] satisfies Loud[], dropGlue0);
+			let live3 = true;
+			{
+				let unwound4 = false;
+				try {
+					const first: Option<Loud> = Iter.next(spliced);
+					let live4 = true;
+					{
+						let unwound3 = false;
+						try {
+							let v!: Arguments;
+							const args: [number] = [Option.mapOr(Option.asRef(first), 0, (loud: Loud): number => {
+								return loud[0];
+							})] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["took ", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							live3 = false;
+							Iter.drop(spliced);
+							print(Fmt.compose(["spliced\n"], [], []));
+							live4 = false;
+							dropGlue1(first);
+							let v2!: Arguments;
+							const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
+									dropGlue1(first);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live4) {
+									dropGlue1(first);
+								}
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live3) {
+							Iter.drop(spliced);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live3) {
+							Iter.drop(spliced);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue2(values);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+function mapped(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const source: number[] = Vec.made([
+		5,
+		6,
+		7
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let tmp!: SpliceIter<number> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: SpliceIter<number> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			}), Iter.filter(Iter.map(Vec.iter(source), (value: number): number => {
+				return I32.mul(value, 2, panicSite2);
+			}), (value2: number): boolean => {
+				return Cmp.gt(I32.PartialOrd, value2, 10);
+			}));
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			}
+		}
+	}
+	let v!: Arguments;
+	const args: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(values)), values] satisfies [number | bigint, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	lazy();
+	exactHint();
+	shorter();
+	atEnd();
+	arrays();
+	dropped();
+	mapped();
+	return;
+}
+export function panicCaseReplacementPanics(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Loud = { 0: 1 } satisfies Loud;
+	let s2!: Loud;
+	let s3!: Loud;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Loud = { 0: 2 } satisfies Loud;
+			let s!: Loud;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 3 } satisfies Loud;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	let values: Loud[] = Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Loud[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_splices::Loud",
+		identity: "7af131b8309f4534fce6c556fa1ed68c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound4 = false;
+		try {
+			let made: number = 10;
+			let tmp!: SpliceIter<Loud> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const t: SpliceIter<Loud> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed) => {
+						return IntegerCrossing.narrowHybrid(crossed);
+					}), Iter.fromFn((): Option<Loud> => {
+						made = I32.add(made, 1, panicSite3);
+						if (!Cmp.lt(I32.PartialOrd, made, 13)) {
+							let v!: Arguments;
+							const args: [number] = [made] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["replacement ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite4);
+						}
+						return some({ 0: made } satisfies Loud);
+					}), dropGlue0);
+					tmp = t;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							Iter.drop(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							Iter.drop(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(values);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+export const impl0 = {
+	next: (arg0: Counted | Ref<Counted>) => {
+		return next(deref(arg0));
+	},
+	sizeHint: (arg0: Counted) => {
+		return sizeHint(arg0);
+	}
+};

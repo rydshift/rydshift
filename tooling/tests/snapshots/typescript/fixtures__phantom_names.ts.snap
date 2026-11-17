@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, Isize, U8, Char, Str, Fmt, Formatter, format, print, Vec, Discriminant, Layouts } from "@rydshift/mirror";
+import { I64, Isize, U8, Char, RustString, Fmt, Formatter, print, Vec, Discriminant, Layouts } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -11,8 +11,8 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): string {
-	let v!: string;
+function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [undefined] = [marker] satisfies [undefined];
 	const args2: Argument[] = [Fmt.arg(args[0], { fmt: (value: undefined, formatter: Formatter) => {
@@ -29,7 +29,7 @@ function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) =>
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type Tagged<T> = {
@@ -37,21 +37,13 @@ type Tagged<T> = {
 	marker: undefined;
 };
 export function fmt<T>(self: Tagged<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Tagged", ["value", "marker"], [self.value, self.marker], [U8.Debug, { fmt: (value: undefined, formatter: Formatter) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
 	} }]);
-}
-export function impl0<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, layout0: SortLayout, drop0?: (value: T) => void): {
-	readonly fmt: (value: Tagged<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Tagged<T>, arg1: Formatter) => {
-		return fmt<T>(arg0, arg1, dictionary1, layout0, drop0);
-	} };
-	return record;
 }
 function tagged<T>(value: number, drop0?: (value: T) => void): Tagged<T> {
 	return {
@@ -59,7 +51,7 @@ function tagged<T>(value: number, drop0?: (value: T) => void): Tagged<T> {
 		marker: void 0
 	} satisfies Tagged<T>;
 }
-function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
+function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustString {
 	return marked<T[]>(void 0, Layouts.laid({
 		size: 24,
 		align: 8,
@@ -79,7 +71,7 @@ function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [marked<number>(void 0, {
+	const args: [RustString] = [marked<number>(void 0, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -87,8 +79,8 @@ export function main(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -102,7 +94,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [marked<string>(void 0, {
+	const args3: [RustString] = [marked<RustString>(void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -114,10 +106,10 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -131,13 +123,13 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [marked<Option<[number, string]>>(void 0, {
+	const args5: [RustString] = [marked<Option<[number, string]>>(void 0, {
 		size: 24,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<(u8, &str)>",
-		identity: "02beda352f30b90480a079a5fe87eae8",
+		identity: "19293f8e81b816b006c275a97572b3db",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -145,8 +137,8 @@ export function main(): undefined {
 			name: "Some",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	})] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -230,7 +222,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [nested<number>({
+	const args11: [RustString] = [nested<number>({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -238,8 +230,8 @@ export function main(): undefined {
 		name: "u16",
 		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -253,4 +245,18 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	return;
+}
+export function impl0<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"fmt"(value: Tagged<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Tagged<T>, arg1: Formatter) => {
+		return fmt<T>(arg0, arg1, dictionary1, layout0, drop0);
+	} };
+	return record;
 }

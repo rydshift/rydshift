@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, Str, Fmt, print, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { Bool, Str, Fmt, print, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/partial_moves.rs", 165, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -1228,4 +1229,95 @@ export function main(): undefined {
 	ifLet(null);
 	reassignField();
 	return;
+}
+export function panicCaseAggregatePartialMove(): undefined {
+	const held: Noisy = { 0: "panic-left" } satisfies Noisy;
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: "panic-right" } satisfies Noisy;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const pair: Pair = {
+		left: held,
+		right: s
+	} satisfies Pair;
+	let moved = false;
+	{
+		let unwound3 = false;
+		try {
+			moved = true;
+			let left!: Noisy;
+			const patternValue = pair;
+			true && (left = patternValue.left, true);
+			{
+				let unwound2 = false;
+				try {
+					let v!: Arguments;
+					const args: [string] = [left[0]] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["panicking with ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					panicArguments(Fmt.compose(["panic after aggregate partial move"], [], []), panicSite0);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(left);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(left);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				{
+					if (!moved) {
+						dropGlue0(pair.left);
+					}
+					dropGlue0(pair.right);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				{
+					if (!moved) {
+						dropGlue0(pair.left);
+					}
+					dropGlue0(pair.right);
+				}
+			}
+		}
+	}
 }

@@ -2,9 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, F32, F64, Str, RustString, Fmt, print, Vec, unwinding, Range, Discriminant, Iter } from "@rydshift/mirror";
+import { U8, IntegerCrossing, F32, F64, Str, RustString, Fmt, print, Island, Vec, unwinding, Option, Range, Discriminant, Iter } from "@rydshift/mirror";
 import { Kernels } from "@rydshift/mirror/kernels";
-import type { Option, Arguments, Argument, Formatter, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, ArrayIter, MapIter, StepByIter, Location } from "@rydshift/mirror";
 function inputs(): number[] {
 	let values: number[] = Vec.made([
 		0,
@@ -32,24 +32,38 @@ function inputs(): number[] {
 		identity: "1f814bf16f812452b283244dea52bee6",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.extend(values, Iter.map(Range.new(0, 41), (step: number): number => {
+	Vec.extend(values, Iter.map(Range.new<number>(0, 41), (step: number): number => {
 		return Math.fround(Math.fround(Math.fround(step) - 20) / 3.700000047683716);
 	}));
 	return values;
 }
-type Unary = [string, (arg0: number) => number];
+type Unary = [string, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]];
 function shown<
 	T,
 	Parameter1
 >(values: Parameter1, dictionary2: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary3: {
 	readonly next: (iterator: Parameter1) => Option<T>;
-	readonly sizeHint?: ((iterator: Parameter1) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: Parameter1) => number) | undefined;
+	readonly sizeHint?: ((iterator: Parameter1) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter1) => number | bigint) | undefined;
 	readonly last?: ((iterator: Parameter1) => Option<T>) | undefined;
-	readonly nth?: ((iterator: Parameter1, index: number) => Option<T>) | undefined;
+	readonly nth?: ((iterator: Parameter1, index: number | bigint) => Option<T>) | undefined;
 	"fold"?<Folded>(iterator: Parameter1, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: Parameter1, value: unknown): boolean;
+	"all"?(iterator: Parameter1, value: unknown): boolean;
+	"find"?(iterator: Parameter1, value: unknown): Option<T>;
+	"rfind"?(iterator: Parameter1, value: unknown): Option<T>;
+	"position"?(iterator: Parameter1, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter1, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter1, value: unknown): undefined;
+	"reduce"?(iterator: Parameter1, value: unknown): Option<T>;
+	"maxBy"?(iterator: Parameter1, value: unknown): Option<T>;
+	"minBy"?(iterator: Parameter1, value: unknown): Option<T>;
+	"nthBack"?(iterator: Parameter1, index: number | bigint): Option<T>;
+	"findMap"?<Mapped>(iterator: Parameter1, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): RustString {
@@ -59,7 +73,9 @@ function shown<
 		try {
 			live = false;
 			const held: Parameter1 = values;
-			let s!: (arg0: T) => RustString;
+			let s!: {
+				"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound2 = false;
@@ -123,7 +139,7 @@ function shown<
 					}
 				}
 			}
-			return RustString.join(Iter.collectVec(Iter.map(Iter.fromRecord(held, dictionary3, drop1), s), void 0, {
+			return RustString.joinBorrowed(Iter.collectVec(Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -135,9 +151,11 @@ function shown<
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}), " ");
+			}), " ", { borrow: (value: RustString) => {
+				return value.text;
+			} });
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
@@ -161,59 +179,73 @@ function shown<
 }
 export function main(): undefined {
 	const values: number[] = inputs();
-	const unary: [string, (arg0: number) => number][] = [
-		["acos", (argument0_: number): number => {
-			return Kernels.f32Acos(argument0_);
-		}] satisfies [string, (arg0: number) => number],
-		["atan", (argument0_2: number): number => {
-			return Kernels.f32Atan(argument0_2);
-		}] satisfies [string, (arg0: number) => number],
-		["sinh", (argument0_3: number): number => {
-			return Kernels.f32Sinh(argument0_3);
-		}] satisfies [string, (arg0: number) => number],
-		["cosh", (argument0_4: number): number => {
-			return Kernels.f32Cosh(argument0_4);
-		}] satisfies [string, (arg0: number) => number],
-		["tanh", (argument0_5: number): number => {
-			return Kernels.f32Tanh(argument0_5);
-		}] satisfies [string, (arg0: number) => number],
-		["asinh", (argument0_6: number): number => {
-			return Kernels.f32Asinh(argument0_6);
-		}] satisfies [string, (arg0: number) => number],
-		["atanh", (argument0_7: number): number => {
-			return Kernels.f32Atanh(argument0_7);
-		}] satisfies [string, (arg0: number) => number],
-		["exp", (argument0_8: number): number => {
-			return Kernels.f32Exp(argument0_8);
-		}] satisfies [string, (arg0: number) => number],
-		["exp_m1", (argument0_9: number): number => {
-			return Kernels.f32ExpM1(argument0_9);
-		}] satisfies [string, (arg0: number) => number],
-		["ln_1p", (argument0_10: number): number => {
-			return Kernels.f32Ln1p(argument0_10);
-		}] satisfies [string, (arg0: number) => number],
-		["log2", (argument0_11: number): number => {
-			return Kernels.f32Log2(argument0_11);
-		}] satisfies [string, (arg0: number) => number],
-		["log10", (argument0_12: number): number => {
-			return Kernels.f32Log10(argument0_12);
-		}] satisfies [string, (arg0: number) => number]
-	] satisfies [string, (arg0: number) => number][];
+	const unary: [string, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]][] = [
+		["acos", pointed$10339373281095750559_13116] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["atan", pointed$10339373281095750559_13123] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["sinh", pointed$10339373281095750559_13130] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["cosh", pointed$10339373281095750559_13137] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["tanh", pointed$10339373281095750559_13144] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["asinh", pointed$10339373281095750559_13151] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["atanh", pointed$10339373281095750559_13158] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["exp", pointed$10339373281095750559_13165] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["exp_m1", pointed$10339373281095750559_13172] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["ln_1p", pointed$10339373281095750559_13179] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["log2", pointed$10339373281095750559_13186] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["log10", pointed$10339373281095750559_13193] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]]
+	] satisfies [string, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]][];
 	loop: for (const item of unary.slice()) {
-		const item2: [string, (arg0: number) => number] = item;
+		const item2: [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]] = item;
 		let name!: string;
-		let function_!: (arg0: number) => number;
+		let function_!: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"];
 		const patternValue = item2;
 		true && (name = patternValue[0], true) && (function_ = patternValue[1], true);
 		let v!: Arguments;
-		const args: [RustString, string] = [shown(Iter.map(Vec.iter(values), (value: number): number => {
+		const args: [RustString, string] = [shown<number, MapIter<number, number>>(Iter.map(Vec.iter(values), (value: number): number => {
 			return function_(value);
 		}), F32.LowerExp, {
 			next: (iterator: MapIter<number, number>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: MapIter<number, number>) => {
-				return Iter.sizeHint(iterator);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
 			}
 		}), name] satisfies [RustString, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -244,9 +276,11 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	const pairs: [number, number][] = Iter.collectVec(Iter.flatMap<number, MapIter<number, [number, number]>, [number, number]>(Iter.stepBy(Vec.iter(values), 5), (value2: number): MapIter<number, [number, number]> => {
-		return Iter.map(Iter.stepBy(Vec.iter(values), 7), (other: number): [number, number] => {
-			return [value2, other] satisfies [number, number];
+	const pairs: [number, number][] = Iter.collectVec(Iter.flatMap<number, MapIter<number, [number, number]>, [number, number]>(Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(5)), (value2: number): MapIter<number, [number, number]> => {
+		const s: StepByIter<number> = Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(7));
+		const value3: number = value2;
+		return Iter.map(s, (other: number): [number, number] => {
+			return [value3, other] satisfies [number, number];
 		});
 	}, "keeps"), void 0, {
 		size: 8,
@@ -258,18 +292,24 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
-	const args3: [RustString] = [shown(Iter.map(Vec.iter(pairs), (parameter: [number, number]): number => {
-		let value3!: number;
+	const args3: [RustString] = [shown<number, MapIter<[number, number], number>>(Iter.map(Vec.iter(pairs), (parameter: [number, number]): number => {
+		let value4!: number;
 		let other2!: number;
 		const patternValue2 = parameter;
-		true && (value3 = patternValue2[0], true) && (other2 = patternValue2[1], true);
-		return Kernels.f32Atan2(value3, other2);
+		true && (value4 = patternValue2[0], true) && (other2 = patternValue2[1], true);
+		return Kernels.f32Atan2(value4, other2);
 	}), F32.LowerExp, {
 		next: (iterator: MapIter<[number, number], number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapIter<[number, number], number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
 		}
 	})] satisfies [RustString];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
@@ -286,18 +326,24 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [shown(Iter.map(Vec.iter(pairs), (parameter2: [number, number]): number => {
-		let value4!: number;
+	const args5: [RustString] = [shown<number, MapIter<[number, number], number>>(Iter.map(Vec.iter(pairs), (parameter2: [number, number]): number => {
+		let value5!: number;
 		let other3!: number;
 		const patternValue3 = parameter2;
-		true && (value4 = patternValue3[0], true) && (other3 = patternValue3[1], true);
-		return Kernels.f32Log(value4, other3);
+		true && (value5 = patternValue3[0], true) && (other3 = patternValue3[1], true);
+		return Kernels.f32Log(value5, other3);
 	}), F32.LowerExp, {
 		next: (iterator: MapIter<[number, number], number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapIter<[number, number], number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
 		}
 	})] satisfies [RustString];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
@@ -314,18 +360,24 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString] = [shown(Iter.map(Vec.iter(pairs), (parameter3: [number, number]): number => {
-		let value5!: number;
+	const args7: [RustString] = [shown<number, MapIter<[number, number], number>>(Iter.map(Vec.iter(pairs), (parameter3: [number, number]): number => {
+		let value6!: number;
 		let other4!: number;
 		const patternValue4 = parameter3;
-		true && (value5 = patternValue4[0], true) && (other4 = patternValue4[1], true);
-		return Kernels.f32Powf(value5, other4);
+		true && (value6 = patternValue4[0], true) && (other4 = patternValue4[1], true);
+		return Kernels.f32Powf(value6, other4);
 	}), F32.LowerExp, {
 		next: (iterator: MapIter<[number, number], number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapIter<[number, number], number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
 		}
 	})] satisfies [RustString];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
@@ -341,8 +393,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const wide: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value6: number): number => {
-		return F64.Mul.mul(value6, 1.75);
+	const wide: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value7: number): number => {
+		return F64.Mul.mul(value7, 1.75);
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -353,14 +405,20 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [RustString] = [shown(Iter.map(Vec.iter(wide), (value7: number): number => {
-		return Kernels.f64Exp2(value7);
+	const args9: [RustString] = [shown<number, MapIter<number, number>>(Iter.map(Vec.iter(wide), (value8: number): number => {
+		return Kernels.f64Exp2(value8);
 	}), F64.LowerExp, {
 		next: (iterator: MapIter<number, number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
 		}
 	})] satisfies [RustString];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
@@ -377,14 +435,20 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [shown(Iter.map(Iter.stepBy(Vec.iter(wide), 3), (value8: number): number => {
-		return Kernels.f64MulAdd(value8, 1 / 3, -.1);
+	const args11: [RustString] = [shown<number, MapIter<number, number>>(Iter.map(Iter.stepBy(Vec.iter(wide), IntegerCrossing.narrowHybrid(3)), (value9: number): number => {
+		return Kernels.f64MulAdd(value9, 1 / 3, -.1);
 	}), F64.LowerExp, {
 		next: (iterator: MapIter<number, number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: MapIter<number, number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
 		}
 	})] satisfies [RustString];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
@@ -400,16 +464,22 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const tanh: (arg0: number) => number = (argument0_13: number): number => {
-		return Kernels.f32Tanh(argument0_13);
-	};
+	const tanh: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$10339373281095750559_13503;
 	let v7!: Arguments;
-	const args13: [RustString] = [shown(Vec.intoIter(Vec.map([.25, 3] satisfies number[], tanh), void 0, "positional"), F32.LowerExp, {
+	const args13: [RustString] = [shown<number, ArrayIter<number>>(Vec.intoIter<number>(Vec.map([.25, 3] satisfies number[], tanh), void 0, "positional"), F32.LowerExp, {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
 		}
 	})] satisfies [RustString];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
@@ -427,3 +497,133 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
+const pointed$10339373281095750559_13115: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number): number => {
+	return Kernels.f32Acos(argument0_);
+};
+Island.registerValue("10339373281095750559:13115", pointed$10339373281095750559_13115);
+const pointed$10339373281095750559_13116: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13115;
+Island.registerValue("10339373281095750559:13116", pointed$10339373281095750559_13116);
+const pointed$10339373281095750559_13122: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_2: number): number => {
+	return Kernels.f32Atan(argument0_2);
+};
+Island.registerValue("10339373281095750559:13122", pointed$10339373281095750559_13122);
+const pointed$10339373281095750559_13123: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13122;
+Island.registerValue("10339373281095750559:13123", pointed$10339373281095750559_13123);
+const pointed$10339373281095750559_13129: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_3: number): number => {
+	return Kernels.f32Sinh(argument0_3);
+};
+Island.registerValue("10339373281095750559:13129", pointed$10339373281095750559_13129);
+const pointed$10339373281095750559_13130: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13129;
+Island.registerValue("10339373281095750559:13130", pointed$10339373281095750559_13130);
+const pointed$10339373281095750559_13136: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_4: number): number => {
+	return Kernels.f32Cosh(argument0_4);
+};
+Island.registerValue("10339373281095750559:13136", pointed$10339373281095750559_13136);
+const pointed$10339373281095750559_13137: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13136;
+Island.registerValue("10339373281095750559:13137", pointed$10339373281095750559_13137);
+const pointed$10339373281095750559_13143: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_5: number): number => {
+	return Kernels.f32Tanh(argument0_5);
+};
+Island.registerValue("10339373281095750559:13143", pointed$10339373281095750559_13143);
+const pointed$10339373281095750559_13144: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13143;
+Island.registerValue("10339373281095750559:13144", pointed$10339373281095750559_13144);
+const pointed$10339373281095750559_13150: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_6: number): number => {
+	return Kernels.f32Asinh(argument0_6);
+};
+Island.registerValue("10339373281095750559:13150", pointed$10339373281095750559_13150);
+const pointed$10339373281095750559_13151: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13150;
+Island.registerValue("10339373281095750559:13151", pointed$10339373281095750559_13151);
+const pointed$10339373281095750559_13157: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_7: number): number => {
+	return Kernels.f32Atanh(argument0_7);
+};
+Island.registerValue("10339373281095750559:13157", pointed$10339373281095750559_13157);
+const pointed$10339373281095750559_13158: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13157;
+Island.registerValue("10339373281095750559:13158", pointed$10339373281095750559_13158);
+const pointed$10339373281095750559_13164: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_8: number): number => {
+	return Kernels.f32Exp(argument0_8);
+};
+Island.registerValue("10339373281095750559:13164", pointed$10339373281095750559_13164);
+const pointed$10339373281095750559_13165: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13164;
+Island.registerValue("10339373281095750559:13165", pointed$10339373281095750559_13165);
+const pointed$10339373281095750559_13171: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_9: number): number => {
+	return Kernels.f32ExpM1(argument0_9);
+};
+Island.registerValue("10339373281095750559:13171", pointed$10339373281095750559_13171);
+const pointed$10339373281095750559_13172: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13171;
+Island.registerValue("10339373281095750559:13172", pointed$10339373281095750559_13172);
+const pointed$10339373281095750559_13178: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_10: number): number => {
+	return Kernels.f32Ln1p(argument0_10);
+};
+Island.registerValue("10339373281095750559:13178", pointed$10339373281095750559_13178);
+const pointed$10339373281095750559_13179: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13178;
+Island.registerValue("10339373281095750559:13179", pointed$10339373281095750559_13179);
+const pointed$10339373281095750559_13185: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_11: number): number => {
+	return Kernels.f32Log2(argument0_11);
+};
+Island.registerValue("10339373281095750559:13185", pointed$10339373281095750559_13185);
+const pointed$10339373281095750559_13186: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13185;
+Island.registerValue("10339373281095750559:13186", pointed$10339373281095750559_13186);
+const pointed$10339373281095750559_13192: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_12: number): number => {
+	return Kernels.f32Log10(argument0_12);
+};
+Island.registerValue("10339373281095750559:13192", pointed$10339373281095750559_13192);
+const pointed$10339373281095750559_13193: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13192;
+Island.registerValue("10339373281095750559:13193", pointed$10339373281095750559_13193);
+const pointed$10339373281095750559_13502: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_13: number): number => {
+	return Kernels.f32Tanh(argument0_13);
+};
+Island.registerValue("10339373281095750559:13502", pointed$10339373281095750559_13502);
+const pointed$10339373281095750559_13503: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = pointed$10339373281095750559_13502;
+Island.registerValue("10339373281095750559:13503", pointed$10339373281095750559_13503);

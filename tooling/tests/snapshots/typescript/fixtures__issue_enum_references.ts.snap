@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, IntegerCrossing, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_enum_references.rs", 90, 15);
 type Direction = "North" | "East" | "South" | "West";
@@ -31,27 +31,18 @@ export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> 
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Direction): Direction {
 	return self;
 }
-export const impl2 = { clone: (arg0: Direction) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Direction): Direction => {
-	return value;
-} };
 export function eq(self: Direction, other: Direction): boolean {
 	const enum_: Direction = self;
-	const s: number = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
+	const s: number | bigint = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
 	const enum_2: Direction = other;
-	return Isize.PartialEq.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
-export const impl5 = { eq: (arg0: Direction, arg1: Direction) => {
-	return eq(arg0, arg1);
-} };
 type Ship = {
 	heading: Direction;
 	log: Direction[];
@@ -81,9 +72,6 @@ const Ship = {
 export function fmt2(self: Ship, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Ship", ["heading", "log"], [self.heading, self.log], [impl0, Vec.Debug(impl0)]);
 }
-export const impl6 = { fmt: (arg0: Ship, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 function turn(direction: Ref<Direction>): undefined {
 	let v!: Direction;
 	let matched: boolean = false;
@@ -350,7 +338,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	turn(Vec.indexMut(directions, 0, panicSite0));
+	turn(Vec.indexMut(directions, IntegerCrossing.narrowHybrid(0), panicSite0));
 	let v8!: Arguments;
 	const args15: [Direction[]] = [directions] satisfies [Direction[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -366,7 +354,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let list: Direction[] = Vec.made(Vec.fromElem(("East" satisfies Direction) as Direction, 2, impl2), {
+	let list: Direction[] = Vec.made(Vec.fromElem(("East" satisfies Direction) as Direction, IntegerCrossing.narrowHybrid(2), impl2), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -378,7 +366,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::issue_enum_references::Direction",
-		identity: "93b61fbe7de90e28bc78501eaaf0c7a4",
+		identity: "965c41e04243ad60b2af3c4176905646",
 		discriminant: Discriminant.reader([
 			{
 				name: "North",
@@ -474,7 +462,7 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "fixtures::issue_enum_references::Direction",
-			identity: "93b61fbe7de90e28bc78501eaaf0c7a4",
+			identity: "965c41e04243ad60b2af3c4176905646",
 			discriminant: Discriminant.reader([
 				{
 					name: "North",
@@ -567,3 +555,18 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
+export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Direction, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Direction): Direction => {
+	return value;
+} };
+export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Ship, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };

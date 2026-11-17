@@ -1,0 +1,87 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Fmt, print, unwinding, ref, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/box_as_mut.rs", 4, 5);
+const panicSite1 = Location.at("fixtures/src/box_as_mut.rs", 10, 5);
+function increment<T>(value: T, dictionary1: {
+	"asMut"(value: T | Ref<T>): Ref<number>;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const place: Ref<number> = dictionary1.asMut(ref(() => {
+				return value;
+			}, (value2: T) => {
+				value = value2;
+			}));
+			place.v = U32.add(place.v, 1, panicSite0);
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let boxed: number = 4;
+	const place: Ref<number> = ref(() => {
+		return boxed;
+	}, (value: number) => {
+		boxed = value;
+	});
+	place.v = U32.add(place.v, 2, panicSite1);
+	let v!: Arguments;
+	const args: [number] = [boxed] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const boxed2: number = increment<number>(8, { asMut: (value: Ref<number>) => {
+		return value;
+	} });
+	let v2!: Arguments;
+	const args3: [number] = [boxed2] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

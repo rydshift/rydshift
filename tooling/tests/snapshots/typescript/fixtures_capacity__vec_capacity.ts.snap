@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_capacity.std-locations.ts";
-import { U8, U16, U32, U64, Usize, RustString, Fmt, print, Vec, unwrapSome, unwinding, Tuple, Unit, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwrapSome, unwinding, Tuple, Unit, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/capacity/src/vec_capacity.rs", 12, 27);
 const panicSite1 = Location.at("fixtures/capacity/src/vec_capacity.rs", 24, 23);
 const panicSite2 = Location.at("fixtures/capacity/src/vec_capacity.rs", 33, 12);
@@ -40,9 +40,11 @@ function dropGlue2<T>(value: Option<T>, drop0?: (value: T) => void): void {
 		}
 	}
 }
-function pushed<T>(value: T, count: number, dictionary1: {
+function pushed<T>(value: T, count: number | bigint, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): number[] {
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	{
 		let unwound2 = false;
 		try {
@@ -50,7 +52,7 @@ function pushed<T>(value: T, count: number, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					let caps: number[] = Vec.made(Vec.new(), {
+					let caps: (number | bigint)[] = Vec.made(Vec.new(), {
 						size: 8,
 						align: 8,
 						copy: true,
@@ -58,11 +60,11 @@ function pushed<T>(value: T, count: number, dictionary1: {
 						name: "usize",
 						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}) satisfies number[];
-					loop: for (const item of Range.new(0, count)) {
-						const _: number = item;
+					}) satisfies (number | bigint)[];
+					loop: for (const item of Range.new<number | bigint>(0, count)) {
+						const _: number | bigint = item;
 						Vec.push(vector, dictionary1.clone(value, panicSite0));
-						Vec.push(caps, Vec.capacity(vector));
+						Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					}
 					return caps;
 				} catch (thrown) {
@@ -96,7 +98,9 @@ function pushed<T>(value: T, count: number, dictionary1: {
 }
 function reserved<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): number[] {
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -105,7 +109,7 @@ function reserved<T>(value: T, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					let caps: number[] = Vec.made([Vec.capacity(vector)] satisfies number[], {
+					let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(Vec.capacity(vector))] satisfies (number | bigint)[], {
 						size: 8,
 						align: 8,
 						copy: true,
@@ -115,22 +119,23 @@ function reserved<T>(value: T, dictionary1: {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					Vec.reserve(vector, 1, layout0);
-					Vec.push(caps, Vec.capacity(vector));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					Vec.push(vector, dictionary1.clone(value, panicSite1));
 					Vec.reserve(vector, 10, layout0);
-					Vec.push(caps, Vec.capacity(vector));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					Vec.reserveExact(vector, 40, layout0);
-					Vec.push(caps, Vec.capacity(vector));
-					Vec.shrinkTo(vector, 20);
-					Vec.push(caps, Vec.capacity(vector));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.shrinkTo(vector, IntegerCrossing.narrowHybrid(20));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					Vec.shrinkToFit(vector);
-					Vec.push(caps, Vec.capacity(vector));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					const s: T[] = vector;
+					const s2 = IntegerCrossing.narrowHybrid(0);
 					live = false;
-					Vec.insert(s, 0, value, panicSite2);
-					Vec.push(caps, Vec.capacity(vector));
+					Vec.insert(s, s2, value, panicSite2);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					Vec.clear(vector, drop0);
-					Vec.push(caps, Vec.capacity(vector));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 					return caps;
 				} catch (thrown) {
 					unwound = true;
@@ -167,16 +172,18 @@ function reserved<T>(value: T, dictionary1: {
 }
 function changed<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): number[] {
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	let live = true;
 	{
-		let unwound6 = false;
+		let unwound7 = false;
 		try {
 			let vector: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 			{
-				let unwound5 = false;
+				let unwound6 = false;
 				try {
-					let caps: number[] = Vec.made(Vec.new(), {
+					let caps: (number | bigint)[] = Vec.made(Vec.new(), {
 						size: 8,
 						align: 8,
 						copy: true,
@@ -184,51 +191,79 @@ function changed<T>(value: T, dictionary1: {
 						name: "usize",
 						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}) satisfies number[];
-					Vec.extend(vector, Iter.map(Range.new(0, 5), (_: number): T => {
+					}) satisfies (number | bigint)[];
+					Vec.extend(vector, Iter.map(Range.new<number>(0, 5), (_: number): T => {
 						return dictionary1.clone(value, panicSite3);
 					}));
-					Vec.push(caps, Vec.capacity(vector));
-					Vec.extend(vector, Iter.map(Iter.filter(Range.new(0, 9), (_2: number): boolean => {
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.extend(vector, Iter.map(Iter.filter(Range.new<number>(0, 9), (_2: number): boolean => {
 						return true;
 					}), (_3: number): T => {
 						return dictionary1.clone(value, panicSite4);
 					}));
-					Vec.push(caps, Vec.capacity(vector));
-					const other: T[] = Vec.splitOff(vector, 10, panicSite5);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					const other: T[] = Vec.splitOff(vector, IntegerCrossing.narrowHybrid(10), panicSite5);
 					{
-						let unwound4 = false;
+						let unwound5 = false;
 						try {
-							Vec.push(caps, Vec.capacity(vector));
-							Vec.push(caps, Vec.capacity(other));
-							let appended: T[] = Vec.made(Vec.fromElem(dictionary1.clone(value, panicSite6), 3, dictionary1, drop0), layout0);
+							Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+							Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(other)));
+							const held: T = dictionary1.clone(value, panicSite6);
+							let s!: number;
+							let live2 = true;
 							{
-								let unwound3 = false;
+								let unwound = false;
 								try {
-									Vec.push(caps, Vec.capacity(appended));
+									s = IntegerCrossing.narrowHybrid(3);
+									live2 = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(held);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(held);
+											}
+										}
+									}
+								}
+							}
+							let appended: T[] = Vec.made(Vec.fromElem(held, s, dictionary1, drop0), layout0);
+							{
+								let unwound4 = false;
+								try {
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(appended)));
 									Vec.append(vector, appended);
-									Vec.push(caps, Vec.capacity(vector));
-									Vec.resize(vector, 40, dictionary1.clone(value, panicSite7), dictionary1, drop0);
-									Vec.push(caps, Vec.capacity(vector));
-									Vec.truncate(vector, 2, drop0);
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+									Vec.resize(vector, IntegerCrossing.narrowHybrid(40), dictionary1.clone(value, panicSite7), dictionary1, drop0);
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+									Vec.truncate(vector, IntegerCrossing.narrowCountHybrid(2), drop0);
 									let tmp!: T[] | undefined;
 									{
-										let unwound = false;
+										let unwound2 = false;
 										try {
-											const s: number[] = caps;
-											const t: T[] = Vec.Clone(dictionary1, drop0).clone(vector);
+											const s2: (number | bigint)[] = caps;
+											const t: T[] = Vec.Clone(dictionary1, drop0, Location.std().collections.vecCloneElement).clone(vector);
 											tmp = t;
-											Vec.push(s, Vec.capacity(t));
-										} catch (thrown) {
-											unwound = true;
-											unwinding(thrown, () => {
+											Vec.push(s2, IntegerCrossing.wideHybrid(Vec.capacity(t)));
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
 												if (tmp !== void 0) {
 													dropGlue0(tmp, drop0);
 												}
 											});
-											throw thrown;
+											throw thrown2;
 										} finally {
-											if (!unwound) {
+											if (!unwound2) {
 												if (tmp !== void 0) {
 													dropGlue0(tmp, drop0);
 												}
@@ -237,80 +272,80 @@ function changed<T>(value: T, dictionary1: {
 									}
 									let tmp2!: T[] | undefined;
 									{
-										let unwound2 = false;
+										let unwound3 = false;
 										try {
-											const s3: T[] = vector;
-											const s2: T = dictionary1.clone(value, panicSite8);
+											const s4: T[] = vector;
+											const s3: T = dictionary1.clone(value, panicSite8);
 											live = false;
-											const t2: T[] = [s2, value] satisfies T[];
+											const t2: T[] = [s3, value] satisfies T[];
 											tmp2 = t2;
-											Vec.extendFromSlice(s3, t2, dictionary1);
-										} catch (thrown2) {
-											unwound2 = true;
-											unwinding(thrown2, () => {
+											Vec.extendFromSlice(s4, t2, dictionary1);
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
 												if (tmp2 !== void 0) {
 													dropGlue1(tmp2, drop0);
 												}
 											});
-											throw thrown2;
+											throw thrown3;
 										} finally {
-											if (!unwound2) {
+											if (!unwound3) {
 												if (tmp2 !== void 0) {
 													dropGlue1(tmp2, drop0);
 												}
 											}
 										}
 									}
-									Vec.push(caps, Vec.capacity(vector));
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
 									return caps;
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
 										dropGlue0(appended, drop0);
 									});
-									throw thrown3;
+									throw thrown4;
 								} finally {
-									if (!unwound3) {
+									if (!unwound4) {
 										dropGlue0(appended, drop0);
 									}
 								}
 							}
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
 								dropGlue0(other, drop0);
 							});
-							throw thrown4;
+							throw thrown5;
 						} finally {
-							if (!unwound4) {
+							if (!unwound5) {
 								dropGlue0(other, drop0);
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
 						dropGlue0(vector, drop0);
 					});
-					throw thrown5;
+					throw thrown6;
 				} finally {
-					if (!unwound5) {
+					if (!unwound6) {
 						dropGlue0(vector, drop0);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(value);
 					}
 				}
 			});
-			throw thrown6;
+			throw thrown7;
 		} finally {
-			if (!unwound6) {
+			if (!unwound7) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(value);
@@ -322,17 +357,19 @@ function changed<T>(value: T, dictionary1: {
 }
 function collected<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): number[] {
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	{
 		let unwound7 = false;
 		try {
-			const exact: T[] = Iter.collectVec(Iter.map(Range.new(0, 7), (_: number): T => {
+			const exact: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, 7), (_: number): T => {
 				return dictionary1.clone(value, panicSite9);
 			}), drop0, layout0);
 			{
 				let unwound6 = false;
 				try {
-					const inexact: T[] = Iter.collectVec(Iter.map(Iter.filter(Range.new(0, 6), (_2: number): boolean => {
+					const inexact: T[] = Iter.collectVec(Iter.map(Iter.filter(Range.new<number>(0, 6), (_2: number): boolean => {
 						return true;
 					}), (_3: number): T => {
 						return dictionary1.clone(value, panicSite10);
@@ -340,7 +377,7 @@ function collected<T>(value: T, dictionary1: {
 					{
 						let unwound5 = false;
 						try {
-							let caps: number[] = Vec.made([Vec.capacity(exact), Vec.capacity(inexact)] satisfies number[], {
+							let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(Vec.capacity(exact)), IntegerCrossing.wideHybrid(Vec.capacity(inexact))] satisfies (number | bigint)[], {
 								size: 8,
 								align: 8,
 								copy: true,
@@ -360,16 +397,16 @@ function collected<T>(value: T, dictionary1: {
 								{
 									let unwound4 = false;
 									try {
-										Vec.extend(source, Iter.map(Range.new(0, 8), (_4: number): T => {
+										Vec.extend(source, Iter.map(Range.new<number>(0, 8), (_4: number): T => {
 											return dictionary1.clone(value, panicSite11);
 										}));
 										live = false;
-										let given: ArrayIter<T> = Vec.intoIter(source, drop0);
+										let given: ArrayIter<T> = Vec.intoIter<T>(source, drop0);
 										let live2 = true;
 										{
 											let unwound3 = false;
 											try {
-												loop2: for (const item2 of Range.new(0, advanced)) {
+												loop2: for (const item2 of Range.new<number>(0, advanced)) {
 													const _5: number = item2;
 													let tmp!: Option<T> | undefined;
 													{
@@ -399,7 +436,7 @@ function collected<T>(value: T, dictionary1: {
 												{
 													let unwound2 = false;
 													try {
-														Vec.push(caps, Vec.capacity(kept));
+														Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(kept)));
 													} catch (thrown2) {
 														unwound2 = true;
 														unwinding(thrown2, () => {
@@ -487,7 +524,7 @@ function collected<T>(value: T, dictionary1: {
 		}
 	}
 }
-function inPlace(): number[] {
+function inPlace(): (number | bigint)[] {
 	const wide: bigint[] = Vec.withCapacity(10, {
 		size: 8,
 		align: 8,
@@ -497,7 +534,7 @@ function inPlace(): number[] {
 		identity: "9110c405939d5d41da31bd531a9a1255",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const halves: number[] = Iter.collectVec(Iter.map(Vec.intoIter(wide, void 0, "positional"), (_: bigint): number => {
+	const halves: number[] = Iter.collectVec(Iter.map(Vec.intoIter<bigint>(wide, void 0, "positional"), (_: bigint): number => {
 		return 0;
 	}), void 0, {
 		size: 4,
@@ -508,7 +545,7 @@ function inPlace(): number[] {
 		identity: "79f19461b401588885a89e43144b08f1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let caps: number[] = Vec.made([Vec.capacity(halves)] satisfies number[], {
+	let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(Vec.capacity(halves))] satisfies (number | bigint)[], {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -526,9 +563,12 @@ function inPlace(): number[] {
 		identity: "9110c405939d5d41da31bd531a9a1255",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.extend(values, Range.new(0n, 6n));
-	const kept: bigint[] = Iter.collectVec(Iter.filter(Vec.intoIter(values, void 0, "positional"), (value: bigint): boolean => {
-		return U64.PartialEq.eq(U64.rem(value, 2n, panicSite12), 0n);
+	Vec.extend(values, Range.new<bigint>(0n, 6n));
+	const kept: bigint[] = Iter.collectVec(Iter.filter(Vec.intoIter<bigint>(values, void 0, "positional"), (value: bigint): boolean => {
+		return {
+			...U64.PartialEq,
+			isEq: true
+		}.eq(U64.rem(value, 2n, panicSite12), 0n);
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -538,8 +578,8 @@ function inPlace(): number[] {
 		identity: "9110c405939d5d41da31bd531a9a1255",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.push(caps, Vec.capacity(kept));
-	const paired: [number, number][] = Iter.collectVec(Iter.map(Vec.intoIter(Iter.collectVec(Range.new(0n, 3n), void 0, {
+	Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(kept)));
+	const paired: [number, number][] = Iter.collectVec(Iter.map(Vec.intoIter<bigint>(Iter.collectVec(Range.new<bigint>(0n, 3n), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -558,14 +598,16 @@ function inPlace(): number[] {
 		identity: "92de6572f8073b9fca574f34de45756d",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.push(caps, Vec.capacity(paired));
+	Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(paired)));
 	return caps;
 }
 function made<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, dictionary2: {
 	readonly default: () => T;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): number[] {
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	let live = true;
 	{
 		let unwound5 = false;
@@ -574,7 +616,7 @@ function made<T>(value: T, dictionary1: {
 			{
 				let unwound4 = false;
 				try {
-					const s4: T[] = Vec.new() satisfies T[];
+					const s4: unknown = Vec.new() satisfies unknown;
 					const held: T = dictionary1.clone(value, panicSite13);
 					let s2!: T;
 					let s3!: T;
@@ -620,10 +662,10 @@ function made<T>(value: T, dictionary1: {
 								let unwound2 = false;
 								try {
 									return Vec.made([
-										Vec.capacity(empty),
-										Vec.capacity(listed),
-										Vec.capacity(defaulted)
-									] satisfies number[], {
+										IntegerCrossing.wideHybrid(Vec.capacity(empty)),
+										IntegerCrossing.wideHybrid(Vec.capacity(listed)),
+										IntegerCrossing.wideHybrid(Vec.capacity(defaulted))
+									] satisfies (number | bigint)[], {
 										size: 8,
 										align: 8,
 										copy: true,
@@ -691,7 +733,7 @@ function made<T>(value: T, dictionary1: {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number[]] = [pushed<number>(1, 18, U8.Clone, {
+	const args: [(number | bigint)[]] = [pushed<number>(1, 18, U8.Clone, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -699,7 +741,7 @@ export function main(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
+	})] satisfies [(number | bigint)[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["u8 ", "\n"], args2, [{
 		arg: 0,
@@ -714,7 +756,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number[]] = [pushed<number>(1, 10, U16.Clone, {
+	const args3: [(number | bigint)[]] = [pushed<number>(1, 10, U16.Clone, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -722,7 +764,7 @@ export function main(): undefined {
 		name: "u16",
 		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
+	})] satisfies [(number | bigint)[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["u16 ", "\n"], args4, [{
 		arg: 0,
@@ -737,7 +779,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number[]] = [pushed<bigint>(1n, 10, U64.Clone, {
+	const args5: [(number | bigint)[]] = [pushed<bigint>(1n, 10, U64.Clone, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -745,7 +787,7 @@ export function main(): undefined {
 		name: "u64",
 		identity: "9110c405939d5d41da31bd531a9a1255",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
+	})] satisfies [(number | bigint)[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["u64 ", "\n"], args6, [{
 		arg: 0,
@@ -761,9 +803,9 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const repeat: number = 0;
-	const args7: [number[]] = [pushed<number[]>(Array.from({ length: 2e3 }, () => {
+	const args7: [(number | bigint)[]] = [pushed<number[]>(Array.from({ length: 2e3 }, () => {
 		return repeat;
-	}), 5, Vec.Clone(U8.Clone), {
+	}), 5, Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), {
 		size: 2e3,
 		align: 1,
 		copy: true,
@@ -771,7 +813,7 @@ export function main(): undefined {
 		name: "[u8; 2000]",
 		identity: "8167d246a1e72a18164ecc40772770f6",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
+	})] satisfies [(number | bigint)[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["large ", "\n"], args8, [{
 		arg: 0,
@@ -786,7 +828,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number[]] = [pushed<undefined>(void 0, 3, Unit.Clone, {
+	const args9: [(number | bigint)[]] = [pushed<undefined>(void 0, 3, Unit.Clone, {
 		size: 0,
 		align: 1,
 		copy: true,
@@ -794,7 +836,7 @@ export function main(): undefined {
 		name: "()",
 		identity: "05fc01408e45e7cddf9e041e3391eafc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
+	})] satisfies [(number | bigint)[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["unit ", "\n"], args10, [{
 		arg: 0,
@@ -809,7 +851,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const s: number[] = reserved<number>(1, U8.Clone, {
+	const s: (number | bigint)[] = reserved<number>(1, U8.Clone, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -819,9 +861,9 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const repeat2: number = 0;
-	const args11: [number[], number[]] = [s, reserved<number[]>(Array.from({ length: 600 }, () => {
+	const args11: [(number | bigint)[], (number | bigint)[]] = [s, reserved<number[]>(Array.from({ length: 600 }, () => {
 		return repeat2;
-	}), Vec.Clone(U16.Clone), {
+	}), Vec.Clone(U16.Clone, void 0, Location.std().slices.arrayCloneElement), {
 		size: 1200,
 		align: 2,
 		copy: true,
@@ -829,7 +871,7 @@ export function main(): undefined {
 		name: "[u16; 600]",
 		identity: "7afe094e2ea30bb44949d37237f5f096",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[], number[]];
+	})] satisfies [(number | bigint)[], (number | bigint)[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args11[1], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -858,7 +900,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number[], number[]] = [changed<number>(1, U32.Clone, {
+	const args13: [(number | bigint)[], (number | bigint)[]] = [changed<number>(1, U32.Clone, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -882,7 +924,7 @@ export function main(): undefined {
 		name: "(u8, u8, u8)",
 		identity: "886db8ebf2838c726be16be823f8935f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[], number[]];
+	})] satisfies [(number | bigint)[], (number | bigint)[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args13[1], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -911,7 +953,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number[], number[]] = [collected<number>(7, U8.Clone, {
+	const args15: [(number | bigint)[], (number | bigint)[]] = [collected<number>(7, U8.Clone, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -931,9 +973,9 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[], number[]];
+	})] satisfies [(number | bigint)[], (number | bigint)[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args15[1], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -962,7 +1004,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number[]] = [inPlace()] satisfies [number[]];
+	const args17: [(number | bigint)[]] = [inPlace()] satisfies [(number | bigint)[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -977,7 +1019,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [number[], number[]] = [made<number>(0, U8.Clone, U8.Default, {
+	const args19: [(number | bigint)[], (number | bigint)[]] = [made<number>(0, U8.Clone, U8.Default, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -993,7 +1035,7 @@ export function main(): undefined {
 		name: "u64",
 		identity: "9110c405939d5d41da31bd531a9a1255",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[], number[]];
+	})] satisfies [(number | bigint)[], (number | bigint)[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args19[1], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -1032,7 +1074,7 @@ export function main(): undefined {
 	}) satisfies number[];
 	Vec.push(direct, 1);
 	let v11!: Arguments;
-	const args21: [number, number] = [Vec.capacity(direct), Vec.capacity(Vec.made(Vec.new(), {
+	const args21: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.capacity(direct)), IntegerCrossing.wideHybrid(Vec.capacity(Vec.made(Vec.new(), {
 		size: 0,
 		align: 1,
 		copy: true,
@@ -1040,7 +1082,7 @@ export function main(): undefined {
 		name: "()",
 		identity: "05fc01408e45e7cddf9e041e3391eafc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies undefined[])] satisfies [number, number];
+	}) satisfies undefined[]))] satisfies [number | bigint, number | bigint];
 	const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt), Fmt.arg(args21[1], Usize.Display.fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
@@ -1079,7 +1121,7 @@ export function main(): undefined {
 	});
 	Vec.push(roomy, 1);
 	let v12!: Arguments;
-	const args23: [number] = [Vec.capacity(Vec.made(roomy, {
+	const args23: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.capacity(Vec.made(roomy, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1087,7 +1129,7 @@ export function main(): undefined {
 		name: "u16",
 		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [number];
+	})))] satisfies [number | bigint];
 	const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
@@ -1113,7 +1155,7 @@ export function panicCaseCapacityOverflow(): undefined {
 		identity: "9110c405939d5d41da31bd531a9a1255",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies bigint[];
-	Vec.reserve(huge, 0x10000000000000000, {
+	Vec.reserve(huge, 18446744073709551615n, {
 		size: 8,
 		align: 8,
 		copy: true,

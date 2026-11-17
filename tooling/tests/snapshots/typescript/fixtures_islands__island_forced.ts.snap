@@ -3,14 +3,14 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { U8, U32, U64, F64, Fmt, print, Island, Vec, assignInPlace, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { dot, scale } from "./island_forced/kernels.ts";
 import { at } from "./island_forced/kernels/checked.ts";
 import { island } from "./fixtures_islands.island.ts";
-export function checksum(bytes: number[]): number {
+export function checksum(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:78", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:81", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -41,7 +41,7 @@ export const Accumulator = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, value);
-		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:82", call, (changed) => {
+		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:85", call, (changed) => {
 			assignInPlace(self, Island.of<Accumulator>({
 				encode: (writer, value2) => {
 					Island.u64.encode(writer, value2.total);

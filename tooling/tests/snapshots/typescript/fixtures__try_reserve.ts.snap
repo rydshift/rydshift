@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, TryReserveError, Vec, Cmp, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, TryReserveError, Vec, Cmp, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/try_reserve.rs", 20, 53);
 const panicSite1 = Location.at("fixtures/src/try_reserve.rs", 24, 56);
 const panicSite2 = Location.at("fixtures/src/try_reserve.rs", 39, 59);
@@ -151,22 +151,22 @@ export function main(): undefined {
 		identity: "79f19461b401588885a89e43144b08f1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	let text: string = "ab";
-	report("string", Str.tryReserve(ref(() => {
+	let text: RustString = RustString.from("ab");
+	report("string", RustString.tryReserve(ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
-	}).v, 5));
-	report("string huge", Str.tryReserve(ref(() => {
+	}), 5));
+	report("string huge", RustString.tryReserve(ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
-	}).v, 18446744073709551615n));
-	report("string exact huge", Str.tryReserve(ref(() => {
+	}), 18446744073709551615n));
+	report("string exact huge", RustString.tryReserveExact(ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
-	}).v, Usize.sub(18446744073709551615n, 1, panicSite1)));
+	}), Usize.sub(18446744073709551615n, 1, panicSite1)));
 	let deque: VecDeque<number> = VecDeque.new({
 		size: 1,
 		align: 1,
@@ -322,12 +322,13 @@ export function panicCaseMapReserveOverflow(): undefined {
 	return;
 }
 export function panicCaseStringReserveOverflow(): undefined {
-	let text: string = "";
-	Str.reserve(ref(() => {
+	let text: RustString = RustString.new();
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
-	}).v, Usize.sub(18446744073709551615n, 1, panicSite4));
+	});
+	string_.v = RustString.reserveExact(string_.v, Usize.sub(18446744073709551615n, 1, panicSite4));
 	return;
 }
 export function panicCaseMapWithCapacityOverflow(): undefined {

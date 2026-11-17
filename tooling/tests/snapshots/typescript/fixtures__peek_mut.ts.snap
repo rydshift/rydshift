@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Bool, Str, Fmt, print, LocalKey, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/peek_mut.rs", 47, 13);
 function dropGlue0(value: Ranked): void {
 	drop(value);
@@ -43,9 +43,6 @@ type Ranked = {
 export function fmt(self: Ranked, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Ranked", [self[0], self[1]], [U32.Debug, Str.Debug]);
 }
-export const impl0 = { fmt: (arg0: Ranked, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function drop(self: Ranked): undefined {
 	let v!: Arguments;
 	const args: [number, string] = [self[0], self[1]] satisfies [number, string];
@@ -79,17 +76,14 @@ export function drop(self: Ranked): undefined {
 	return;
 }
 export function eq(self: Ranked, other: Ranked): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Ranked, arg1: Ranked) => {
-	return eq(arg0, arg1);
-} };
 export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl4 = { partialCmp: (arg0: Ranked, arg1: Ranked) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Ranked, other: Ranked): OrderingType {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -120,8 +114,17 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		debugHex: null
 	}]);
 	print(v);
-	if (Option.isSomeAnd(LocalKey.get(PANICKING()), (rank: number): boolean => {
-		return U32.PartialEq.eq(rank, self[0]) || U32.PartialEq.eq(rank, other[0]);
+	const s: Option<number> = LocalKey.get(PANICKING());
+	const self2: Ranked = self;
+	const other2: Ranked = other;
+	if (Option.isSomeAnd(s, (rank: number): boolean => {
+		return {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(rank, self2[0]) || {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(rank, other2[0]);
 	})) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
@@ -141,10 +144,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 	}
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked) => {
-	return cmp(arg0, arg1);
-} };
-function heap(ranks: [number, string][]): BinaryHeap<Ranked> {
+function heap(ranks: [number, string][] | SliceMut<[number, string]>): BinaryHeap<Ranked> {
 	return Iter.collectBinaryHeap(Iter.map(Vec.iter(ranks), (parameter: [number, string]): Ranked => {
 		let rank!: number;
 		let name!: string;
@@ -166,22 +166,22 @@ function heap(ranks: [number, string][]): BinaryHeap<Ranked> {
 		copy: false,
 		freeze: true,
 		name: "fixtures::peek_mut::Ranked",
-		identity: "51c44bf712c839e87c7bd8e70ee9d491",
+		identity: "d4c3523ed135ac129bb4fefd3026ad8e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 }
-function kSmallest(k: number, items: Ranked[]): Ranked[] {
+function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 	let live = true;
 	{
 		let unwound8 = false;
 		try {
 			live = false;
-			let iter: ArrayIter<Ranked> = Vec.intoIter(items, dropGlue0);
+			let iter: ArrayIter<Ranked> = Vec.intoIter<Ranked>(items, dropGlue0);
 			let live2 = true;
 			{
 				let unwound7 = false;
 				try {
-					let heap2: BinaryHeap<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), k), impl4, {
+					let heap2: BinaryHeap<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), IntegerCrossing.narrowHybrid(k)), impl4, {
 						size: 24,
 						align: 8,
 						niche: {
@@ -193,7 +193,7 @@ function kSmallest(k: number, items: Ranked[]): Ranked[] {
 						copy: false,
 						freeze: true,
 						name: "fixtures::peek_mut::Ranked",
-						identity: "51c44bf712c839e87c7bd8e70ee9d491",
+						identity: "d4c3523ed135ac129bb4fefd3026ad8e",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					let live3 = true;
@@ -354,7 +354,7 @@ function kSmallest(k: number, items: Ranked[]): Ranked[] {
 	}
 }
 export function main(): undefined {
-	const s11: Ranked[] = Vec.new() satisfies Ranked[];
+	const s11: unknown = Vec.new() satisfies unknown;
 	const held4: Ranked = {
 		0: 5,
 		1: "e"
@@ -496,7 +496,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::peek_mut::Ranked",
-		identity: "51c44bf712c839e87c7bd8e70ee9d491",
+		identity: "d4c3523ed135ac129bb4fefd3026ad8e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let live5 = true;
@@ -795,7 +795,7 @@ export function main(): undefined {
 								}
 							}
 							let v8!: Arguments;
-							const args15: [number] = [BinaryHeap.len(single)] satisfies [number];
+							const args15: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(single))] satisfies [number | bigint];
 							const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 							v8 = Fmt.compose(["single ", "\n"], args16, [{
 								arg: 0,
@@ -823,7 +823,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::peek_mut::Ranked",
-								identity: "51c44bf712c839e87c7bd8e70ee9d491",
+								identity: "d4c3523ed135ac129bb4fefd3026ad8e",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies BinaryHeap<Ranked>;
 							{
@@ -866,7 +866,7 @@ export function main(): undefined {
 											}
 										}
 									}
-									let bounded: BinaryHeap<number> = Iter.collectBinaryHeap(Range.new(0, 12), U32.PartialOrd, {
+									let bounded: BinaryHeap<number> = Iter.collectBinaryHeap(Range.new<number>(0, 12), U32.PartialOrd, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -965,7 +965,7 @@ export function main(): undefined {
 												}
 											}
 											let v12!: Arguments;
-											const args23: [number] = [BinaryHeap.len(leaked)] satisfies [number];
+											const args23: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(leaked))] satisfies [number | bigint];
 											const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 											v12 = Fmt.compose(["leaked ", "\n"], args24, [{
 												arg: 0,
@@ -1084,7 +1084,7 @@ export function panicCaseComparisonPanicsAsTheGuardSifts(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number] = [BinaryHeap.len(heap2)] satisfies [number];
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(heap2))] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["unreached ", "\n"], args2, [{
 				arg: 0,
@@ -1112,3 +1112,16 @@ export function panicCaseComparisonPanicsAsTheGuardSifts(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: Ranked, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked) => {
+	return cmp(arg0, arg1);
+} };
+Island.registerValue("14629720482148429004:4580", PANICKING());

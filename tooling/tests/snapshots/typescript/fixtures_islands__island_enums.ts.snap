@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { Isize, U8, F32, F64, Bool, RustString, Fmt, Formatter, print, Island, Vec, panicLiteral, Option, RefRecord } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 type Direction = "North" | "East" | "South" | "West";
 export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
@@ -31,27 +31,18 @@ export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> 
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Direction): Direction {
 	return self;
 }
-export const impl2 = { clone: (arg0: Direction) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Direction): Direction => {
-	return value;
-} };
 export function eq(self: Direction, other: Direction): boolean {
 	const enum_: Direction = self;
-	const s: number = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
+	const s: number | bigint = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
 	const enum_2: Direction = other;
-	return Isize.PartialEq.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
-export const impl5 = { eq: (arg0: Direction, arg1: Direction) => {
-	return eq(arg0, arg1);
-} };
 type Shape = {
 	readonly tag: "Empty";
 } | {
@@ -91,9 +82,6 @@ export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: Shape): Shape {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
@@ -130,14 +118,14 @@ export function clone2(self: Shape): Shape {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl7 = { clone: (arg0: Shape) => {
-	return clone2(arg0);
-} };
 export function eq2(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
-	const s: number = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : enum_.tag === "Rectangle" ? 2 : 3;
+	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : enum_.tag === "Rectangle" ? 2 : 3;
 	const enum_2: Shape = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rectangle" ? 2 : 3);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rectangle" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -154,15 +142,45 @@ export function eq2(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(F64.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...F64.PartialEq,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(F32.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(F32.PartialEq).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...F32.PartialEq,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...F32.PartialEq,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Label" && (__self0_3 = patternValue[0][0], true) && (__self1_2 = patternValue[0][1], true) && true && patternValue[1].tag === "Label" && (__arg10_3 = patternValue[1][0], true) && (__arg11_2 = patternValue[1][1], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(RustString.PartialEq).eq(__self0_3, __arg10_3) && RefRecord.sharedPartialEq(impl5).eq(__self1_2, __arg11_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_3, __arg10_3) && {
+				...RefRecord.sharedPartialEq({
+					...impl5,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1_2, __arg11_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -175,9 +193,6 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-export const impl9 = { eq: (arg0: Shape, arg1: Shape) => {
-	return eq2(arg0, arg1);
-} };
 type Only = {
 	readonly tag: "One";
 	value: number;
@@ -191,9 +206,6 @@ export function fmt3(self: Only, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl10 = { fmt: (arg0: Only, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 type Level = "Low" | "High";
 export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -212,9 +224,6 @@ export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
 	}
 	return Formatter.writeStr(s, v);
 }
-export const impl11 = { fmt: (arg0: Level, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 type Sign = {
 	facing: Direction;
 	shape: Shape;
@@ -235,9 +244,6 @@ export function fmt5(self: Sign, f: Formatter): Result<undefined, FmtError> {
 		Vec.Debug(impl11)
 	]);
 }
-export const impl12 = { fmt: (arg0: Sign, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 function turned(direction: Direction): Direction {
 	const call = Island.begin();
 	Island.names<Direction>([
@@ -246,7 +252,7 @@ function turned(direction: Direction): Direction {
 		"South",
 		"West"
 	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:48", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:51", call);
 	const value = Island.names<Direction>([
 		"North",
 		"East",
@@ -264,7 +270,7 @@ function opposite(direction: Direction): Direction {
 		"South",
 		"West"
 	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:49", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:52", call);
 	const value = Island.names<Direction>([
 		"North",
 		"East",
@@ -277,7 +283,7 @@ function opposite(direction: Direction): Direction {
 function heading(degrees: number): Option<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:50", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:53", call);
 	const value = Island.option(Island.names<Direction>([
 		"North",
 		"East",
@@ -344,7 +350,7 @@ function area(shape: Shape): number {
 			]);
 		}
 	}).encode(call, shape);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:51", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:54", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -407,7 +413,7 @@ function scaled(shape: Shape, factor: number): Shape {
 		}
 	}).encode(call, shape);
 	Island.f32.encode(call, factor);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:52", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:55", call);
 	const value2 = Island.of<Shape>({
 		encode: (writer2, value3) => {
 			if (value3.tag === "Empty") {
@@ -468,7 +474,7 @@ function scaled(shape: Shape, factor: number): Shape {
 }
 function everyShape(): Shape[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:53", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:56", call);
 	const value = Island.ownedVec(Island.of<Shape>({
 		encode: (writer, value2) => {
 			if (value2.tag === "Empty") {
@@ -543,7 +549,7 @@ function bumped(only: Only): Only {
 			}]);
 		}
 	}).encode(call, only);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:54", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:57", call);
 	const value2 = Island.of<Only>({
 		encode: (writer2, value3) => {
 			Island.writeVariant(writer2, 0);
@@ -564,7 +570,7 @@ function bumped(only: Only): Only {
 function raised(level: Level): Level {
 	const call = Island.begin();
 	Island.names<Level>(["Low", "High"]).encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:55", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:58", call);
 	const value = Island.names<Level>(["Low", "High"]).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -572,7 +578,7 @@ function raised(level: Level): Level {
 function numberOf(level: Level): number {
 	const call = Island.begin();
 	Island.names<Level>(["Low", "High"]).encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:56", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:59", call);
 	const value = Island.u8.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -586,7 +592,7 @@ function posted(facing: Direction, text: string): Sign {
 		"West"
 	]).encode(call, facing);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:57", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:60", call);
 	const value = Island.of<Sign>({
 		encode: (writer, value2) => {
 			Island.names<Direction>([
@@ -856,7 +862,7 @@ function read(sign: Sign): RustString {
 			};
 		}
 	}).encode(call, sign);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:58", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:61", call);
 	const value4 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value4;
@@ -1303,3 +1309,33 @@ export function panicCaseOverflowInAVariant(): undefined {
 	} satisfies Only);
 	return;
 }
+export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Direction, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Direction): Direction => {
+	return value;
+} };
+export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: Shape, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl9 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl10 = { fmt: (arg0: Only, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl11 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl12 = { fmt: (arg0: Sign, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };

@@ -1,0 +1,117 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+type Value = {};
+export function value(self: Value): number {
+	return 7;
+}
+function throughParent<Parameter0>(value2: Parameter0, dictionary1: {
+	"value"(arg0: Parameter0): number;
+}, drop0?: (value: Parameter0) => void): number {
+	return dictionary1.value(value2);
+}
+function direct<Parameter0>(value2: Parameter0, dictionary1: {
+	readonly parent: {
+		"value"(arg0: Parameter0): number;
+	};
+}, drop0?: (value: Parameter0) => void): number {
+	return throughParent<Parameter0>(value2, dictionary1.parent, drop0);
+}
+function whereBound<Parameter0>(value2: Parameter0, dictionary1: {
+	readonly parent: {
+		"value"(arg0: Parameter0): number;
+	};
+}, drop0?: (value: Parameter0) => void): number {
+	return throughParent<Parameter0>(value2, dictionary1.parent, drop0);
+}
+function split<Parameter0>(value2: Parameter0, dictionary1: {
+	readonly parent: {
+		"value"(arg0: Parameter0): number;
+	};
+}, drop0?: (value: Parameter0) => void): number {
+	return throughParent<Parameter0>(value2, dictionary1.parent, drop0);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [direct<Value>({} satisfies Value, impl1(impl0))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [whereBound<Value>({} satisfies Value, impl2(impl0))] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [split<Value>({} satisfies Value, impl3(impl0))] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export const impl0 = { value: (arg0: Value) => {
+	return value(arg0);
+} };
+export function impl1(supertrait0: {
+	"value"(arg0: Value): number;
+}): {
+	readonly parent: {
+		"value"(arg0: Value): number;
+	};
+} {
+	const record = { parent: supertrait0 };
+	return record;
+}
+export function impl2(supertrait0: {
+	"value"(arg0: Value): number;
+}): {
+	readonly parent: {
+		"value"(arg0: Value): number;
+	};
+} {
+	const record2 = { parent: supertrait0 };
+	return record2;
+}
+export function impl3(supertrait0: {
+	"value"(arg0: Value): number;
+}): {
+	readonly parent: {
+		"value"(arg0: Value): number;
+	};
+} {
+	const record3 = { parent: supertrait0 };
+	return record3;
+}

@@ -2,42 +2,43 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, RangeFull, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, BTreeEntry, Hasher, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/standard_patterns.rs", 24, 46);
-const panicSite1 = Location.at("fixtures/src/standard_patterns.rs", 84, 17);
-const panicSite2 = Location.at("fixtures/src/standard_patterns.rs", 88, 17);
-const panicSite3 = Location.at("fixtures/src/standard_patterns.rs", 106, 5);
-const panicSite4 = Location.at("fixtures/src/standard_patterns.rs", 107, 5);
-const panicSite5 = Location.at("fixtures/src/standard_patterns.rs", 114, 9);
-const panicSite6 = Location.at("fixtures/src/standard_patterns.rs", 116, 12);
-const panicSite7 = Location.at("fixtures/src/standard_patterns.rs", 125, 21);
-const panicSite8 = Location.at("fixtures/src/standard_patterns.rs", 125, 13);
-const panicSite9 = Location.at("fixtures/src/standard_patterns.rs", 132, 40);
-const panicSite10 = Location.at("fixtures/src/standard_patterns.rs", 146, 5);
-const panicSite11 = Location.at("fixtures/src/standard_patterns.rs", 147, 5);
-const panicSite12 = Location.at("fixtures/src/standard_patterns.rs", 153, 5);
-const panicSite13 = Location.at("fixtures/src/standard_patterns.rs", 161, 5);
-const panicSite14 = Location.at("fixtures/src/standard_patterns.rs", 214, 38);
+const panicSite0 = Location.at("fixtures/src/standard_patterns.rs", 25, 46);
+const panicSite1 = Location.at("fixtures/src/standard_patterns.rs", 85, 17);
+const panicSite2 = Location.at("fixtures/src/standard_patterns.rs", 89, 17);
+const panicSite3 = Location.at("fixtures/src/standard_patterns.rs", 107, 5);
+const panicSite4 = Location.at("fixtures/src/standard_patterns.rs", 108, 5);
+const panicSite5 = Location.at("fixtures/src/standard_patterns.rs", 115, 9);
+const panicSite6 = Location.at("fixtures/src/standard_patterns.rs", 117, 12);
+const panicSite7 = Location.at("fixtures/src/standard_patterns.rs", 126, 21);
+const panicSite8 = Location.at("fixtures/src/standard_patterns.rs", 126, 13);
+const panicSite9 = Location.at("fixtures/src/standard_patterns.rs", 133, 40);
+const panicSite10 = Location.at("fixtures/src/standard_patterns.rs", 147, 5);
+const panicSite11 = Location.at("fixtures/src/standard_patterns.rs", 148, 5);
+const panicSite12 = Location.at("fixtures/src/standard_patterns.rs", 154, 5);
+const panicSite13 = Location.at("fixtures/src/standard_patterns.rs", 162, 5);
+const panicSite14 = Location.at("fixtures/src/standard_patterns.rs", 207, 13);
+const panicSite15 = Location.at("fixtures/src/standard_patterns.rs", 242, 38);
 function dropGlue0(value: Key): void {
 	drop(value);
 }
-function dropGlue1(value: Entry<Key, string>): void {
+function dropGlue1(value: Entry<Key, RustString>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue2(value: Entry<Key, string>): void {
+function dropGlue2(value: Entry<Key, RustString>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue3(value: Entry<Key, string>): void {
+function dropGlue3(value: Entry<Key, RustString>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue4(value: HashMap<Key, string, RandomState>): void {
+function dropGlue4(value: HashMap<Key, RustString, RandomState>): void {
 	for (const entry of value) {
 		dropGlue0(entry[0]);
 	}
@@ -60,7 +61,7 @@ function dropGlue7(value: BTreeMap<Key, number>): void {
 function dropGlue8(value: [Key, number]): void {
 	dropGlue0(value[0]);
 }
-function dropGlue9(value: Rc<[number, string]>): void {
+function dropGlue9(value: Rc<[number, RustString]>): void {
 	Rc.drop(value);
 }
 type Key = {
@@ -69,42 +70,30 @@ type Key = {
 export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [Str.Debug]);
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Key, other: Key): boolean {
-	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Key, arg1: Key) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
 export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
-export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
-	return hash(arg0, arg1, drop0);
-} };
 export function partialCmp(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl5 = { partialCmp: (arg0: Key, arg1: Key) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Key, other: Key): OrderingType {
 	return Str.Ord.cmp(self[0], other[0]);
 }
-export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
-	return cmp(arg0, arg1);
-} };
 export function clone(self: Key): Key {
 	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Key;
 }
-export const impl7 = { clone: (arg0: Key) => {
-	return clone(arg0);
-} };
 export function drop(self: Key): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -123,8 +112,14 @@ export function drop(self: Key): undefined {
 	print(v);
 	return;
 }
-function tally(words: string[]): [string, number][] {
-	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
+function tally(words: string[] | SliceMut<string>): [string, number | bigint][] {
+	let counts: HashMap<string, number | bigint, RandomState> = HashMap.new(Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -138,18 +133,18 @@ function tally(words: string[]): [string, number][] {
 		name: "(&str, usize)",
 		identity: "a50841467abcb5670c8abe4e3b89b2e2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMap<string, number | bigint, RandomState>;
 	loop: for (const item of words) {
 		const word: string = item;
-		let patternValue: Entry<string, number> = HashMap.entry(counts, word);
+		let patternValue: Entry<string, number | bigint> = HashMap.entry(counts, word);
 		let matched: boolean = false;
-		let occupied!: Entry<string, number>;
+		let occupied!: Entry<string, number | bigint>;
 		if (!matched && true && HashMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
 			matched = true;
-			const place: Ref<number> = HashMap.occupiedGetMut(occupied);
+			const place: Ref<number | bigint> = HashMap.occupiedGetMut(occupied);
 			place.v = Usize.add(place.v, 1, panicSite0);
 		}
-		let vacant!: Entry<string, number>;
+		let vacant!: Entry<string, number | bigint>;
 		if (!matched && true && !HashMap.isOccupied(patternValue) && (vacant = patternValue, true)) {
 			matched = true;
 			HashMap.orInsert(vacant, 1);
@@ -158,7 +153,7 @@ function tally(words: string[]): [string, number][] {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
-	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
+	let sorted: [string, number | bigint][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -173,7 +168,7 @@ function tally(words: string[]): [string, number][] {
 		identity: "a50841467abcb5670c8abe4e3b89b2e2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sort(sorted, Tuple.PartialOrd<[string, number]>([RefRecord.sharedPartialOrd(Str.PartialOrd), Usize.PartialOrd]), {
+	Vec.sort(sorted, Tuple.PartialOrd<[string, number | bigint]>([RefRecord.sharedPartialOrd(Str.PartialOrd), Usize.PartialOrd]), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -191,7 +186,10 @@ function tally(words: string[]): [string, number][] {
 	return sorted;
 }
 function hashEntries(): undefined {
-	let map: HashMap<Key, string, RandomState> = HashMap.new(impl4, impl2, {
+	let map: HashMap<Key, RustString, RandomState> = HashMap.new(impl4, {
+		...impl2,
+		isEq: true
+	}, {
 		size: 40,
 		align: 8,
 		niche: {
@@ -203,23 +201,48 @@ function hashEntries(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::standard_patterns::Key, alloc::string::String)",
-		identity: "7d2a0954ebb7b7de6d3d20857af4f6bc",
+		identity: "8b33699861d7a8e691e029a89107da62",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Key, string, RandomState>;
+	}, HashMap.WIDE) satisfies HashMap<Key, RustString, RandomState>;
 	{
-		let unwound12 = false;
+		let unwound14 = false;
 		try {
-			HashMap.insert(map, { 0: "kept" } satisfies Key, "first", { key: dropGlue0 });
-			let occupied!: Entry<Key, string>;
-			let live = false;
-			let patternValue: Entry<Key, string> = HashMap.entry(map, { 0: "kept" } satisfies Key, { key: dropGlue0 });
-			if (true && HashMap.isOccupied(patternValue) && (occupied = patternValue, live = true, true)) {
+			const s: HashMap<Key, RustString, RandomState> = map;
+			const held: Key = { 0: "kept" } satisfies Key;
+			let s2!: RustString;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s2 = RustString.from("first");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			HashMap.insert(s, held, s2, { key: dropGlue0 });
+			let occupied!: Entry<Key, RustString>;
+			let live2 = false;
+			let patternValue: Entry<Key, RustString> = HashMap.entry(map, { 0: "kept" } satisfies Key, { key: dropGlue0 });
+			if (true && HashMap.isOccupied(patternValue) && (occupied = patternValue, live2 = true, true)) {
 				{
-					let unwound = false;
+					let unwound2 = false;
 					try {
 						let v!: Arguments;
-						const args: [Key, string] = [HashMap.entryKey(occupied), HashMap.occupiedGet(occupied)] satisfies [Key, string];
-						const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+						const args: [Key, RustString] = [HashMap.entryKey(occupied), HashMap.occupiedGet(occupied)] satisfies [Key, RustString];
+						const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 						v = Fmt.compose([
 							"occupied ",
 							" ",
@@ -246,34 +269,34 @@ function hashEntries(): undefined {
 							debugHex: null
 						}]);
 						print(v);
-						live = false;
-						const value: Ref<string> = HashMap.occupiedGetMut(occupied);
-						const string_: Ref<string> = value;
-						string_.v = Str.pushStr(string_.v, " and more");
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
+						live2 = false;
+						const value: Ref<RustString> = HashMap.occupiedGetMut(occupied);
+						const string_: Ref<RustString> = value;
+						string_.v = RustString.pushStr(string_.v, " and more");
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
 								dropGlue1(occupied);
 							}
 						});
-						throw thrown;
+						throw thrown2;
 					} finally {
-						if (!unwound) {
-							if (live) {
+						if (!unwound2) {
+							if (live2) {
 								dropGlue1(occupied);
 							}
 						}
 					}
 				}
 			}
-			let patternValue2: Entry<Key, string> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
+			let patternValue2: Entry<Key, RustString> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
 			let matched: boolean = false;
-			let vacant!: Entry<Key, string>;
-			let live2 = false;
-			if (!matched && true && !HashMap.isOccupied(patternValue2) && (vacant = patternValue2, live2 = true, true)) {
+			let vacant!: Entry<Key, RustString>;
+			let live3 = false;
+			if (!matched && true && !HashMap.isOccupied(patternValue2) && (vacant = patternValue2, live3 = true, true)) {
 				{
-					let unwound3 = false;
+					let unwound5 = false;
 					try {
 						matched = true;
 						let v2!: Arguments;
@@ -291,14 +314,38 @@ function hashEntries(): undefined {
 							debugHex: null
 						}]);
 						print(v2);
-						live2 = false;
-						const occupied2: Entry<Key, string> = HashMap.insertEntry(vacant, "made");
+						live3 = false;
+						const held2: Entry<Key, RustString> = vacant;
+						let s3!: RustString;
+						let live4 = true;
 						{
-							let unwound2 = false;
+							let unwound3 = false;
+							try {
+								s3 = RustString.from("made");
+								live4 = false;
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									if (live4) {
+										dropGlue2(held2);
+									}
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									if (live4) {
+										dropGlue2(held2);
+									}
+								}
+							}
+						}
+						const occupied2: Entry<Key, RustString> = HashMap.insertEntry(held2, s3);
+						{
+							let unwound4 = false;
 							try {
 								let v3!: Arguments;
-								const args5: [Key, string] = [HashMap.entryKey(occupied2), HashMap.occupiedGet(occupied2)] satisfies [Key, string];
-								const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
+								const args5: [Key, RustString] = [HashMap.entryKey(occupied2), HashMap.occupiedGet(occupied2)] satisfies [Key, RustString];
+								const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 								v3 = Fmt.compose([
 									"inserted ",
 									" ",
@@ -325,29 +372,29 @@ function hashEntries(): undefined {
 									debugHex: null
 								}]);
 								print(v3);
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
 									dropGlue1(occupied2);
 								});
-								throw thrown2;
+								throw thrown4;
 							} finally {
-								if (!unwound2) {
+								if (!unwound4) {
 									dropGlue1(occupied2);
 								}
 							}
 						}
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live2) {
+					} catch (thrown5) {
+						unwound5 = true;
+						unwinding(thrown5, () => {
+							if (live3) {
 								dropGlue2(vacant);
 							}
 						});
-						throw thrown3;
+						throw thrown5;
 					} finally {
-						if (!unwound3) {
-							if (live2) {
+						if (!unwound5) {
+							if (live3) {
 								dropGlue2(vacant);
 							}
 						}
@@ -361,28 +408,28 @@ function hashEntries(): undefined {
 			if (!matched) {
 				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
-			let temporary!: Entry<Key, string>;
-			let live3 = false;
+			let temporary!: Entry<Key, RustString>;
+			let live5 = false;
 			let moved = false;
 			{
-				let unwound6 = false;
+				let unwound8 = false;
 				try {
 					temporary = HashMap.entry(map, { 0: "kept" } satisfies Key, { key: dropGlue0 });
-					live3 = true;
-					let patternValue3: Entry<Key, string> = temporary;
+					live5 = true;
+					let patternValue3: Entry<Key, RustString> = temporary;
 					let matched2: boolean = false;
-					let occupied3!: Entry<Key, string>;
-					let live4 = false;
-					if (!matched2 && true && HashMap.isOccupied(patternValue3) && (occupied3 = patternValue3, live4 = true, true)) {
+					let occupied3!: Entry<Key, RustString>;
+					let live6 = false;
+					if (!matched2 && true && HashMap.isOccupied(patternValue3) && (occupied3 = patternValue3, live6 = true, true)) {
 						{
-							let unwound5 = false;
+							let unwound7 = false;
 							try {
 								matched2 = true;
 								moved = true;
-								const old: string = HashMap.occupiedInsert(occupied3, "replaced");
+								const old: RustString = HashMap.occupiedInsert(occupied3, RustString.from("replaced"));
 								let v4!: Arguments;
-								const args7: [string] = [old] satisfies [string];
-								const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+								const args7: [RustString] = [old] satisfies [RustString];
+								const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 								v4 = Fmt.compose(["replaced ", "\n"], args8, [{
 									arg: 0,
 									fill: " ",
@@ -395,17 +442,17 @@ function hashEntries(): undefined {
 									debugHex: null
 								}]);
 								print(v4);
-								live4 = false;
+								live6 = false;
 								let key!: Key;
-								let value2!: string;
+								let value2!: RustString;
 								const patternValue4 = HashMap.occupiedRemoveEntry(occupied3);
 								true && (key = patternValue4[0], true) && (value2 = patternValue4[1], true);
 								{
-									let unwound4 = false;
+									let unwound6 = false;
 									try {
 										let v5!: Arguments;
-										const args9: [Key, string] = [key, value2] satisfies [Key, string];
-										const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+										const args9: [Key, RustString] = [key, value2] satisfies [Key, RustString];
+										const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 										v5 = Fmt.compose([
 											"removed ",
 											" ",
@@ -432,29 +479,29 @@ function hashEntries(): undefined {
 											debugHex: null
 										}]);
 										print(v5);
-									} catch (thrown4) {
-										unwound4 = true;
-										unwinding(thrown4, () => {
+									} catch (thrown6) {
+										unwound6 = true;
+										unwinding(thrown6, () => {
 											dropGlue0(key);
 										});
-										throw thrown4;
+										throw thrown6;
 									} finally {
-										if (!unwound4) {
+										if (!unwound6) {
 											dropGlue0(key);
 										}
 									}
 								}
-							} catch (thrown5) {
-								unwound5 = true;
-								unwinding(thrown5, () => {
-									if (live4) {
+							} catch (thrown7) {
+								unwound7 = true;
+								unwinding(thrown7, () => {
+									if (live6) {
 										dropGlue1(occupied3);
 									}
 								});
-								throw thrown5;
+								throw thrown7;
 							} finally {
-								if (!unwound5) {
-									if (live4) {
+								if (!unwound7) {
+									if (live6) {
 										dropGlue1(occupied3);
 									}
 								}
@@ -468,10 +515,10 @@ function hashEntries(): undefined {
 					if (!matched2) {
 						panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
-						if (live3) {
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						if (live5) {
 							if (HashMap.isOccupied(temporary)) {
 								if (!moved) {
 									dropGlue1(temporary);
@@ -481,10 +528,10 @@ function hashEntries(): undefined {
 							}
 						}
 					});
-					throw thrown6;
+					throw thrown8;
 				} finally {
-					if (!unwound6) {
-						if (live3) {
+					if (!unwound8) {
+						if (live5) {
 							if (HashMap.isOccupied(temporary)) {
 								if (!moved) {
 									dropGlue1(temporary);
@@ -496,19 +543,19 @@ function hashEntries(): undefined {
 					}
 				}
 			}
-			let patternValue5: Entry<Key, string> = HashMap.entry(map, { 0: "absent" } satisfies Key, { key: dropGlue0 });
+			let patternValue5: Entry<Key, RustString> = HashMap.entry(map, { 0: "absent" } satisfies Key, { key: dropGlue0 });
 			let matched3: boolean = false;
-			let vacant2!: Entry<Key, string>;
-			let live5 = false;
-			if (!matched3 && true && !HashMap.isOccupied(patternValue5) && (vacant2 = patternValue5, live5 = true, true)) {
+			let vacant2!: Entry<Key, RustString>;
+			let live7 = false;
+			if (!matched3 && true && !HashMap.isOccupied(patternValue5) && (vacant2 = patternValue5, live7 = true, true)) {
 				{
-					let unwound8 = false;
+					let unwound10 = false;
 					try {
 						matched3 = true;
-						live5 = false;
+						live7 = false;
 						const key2: Key = HashMap.vacantIntoKey(vacant2);
 						{
-							let unwound7 = false;
+							let unwound9 = false;
 							try {
 								let v6!: Arguments;
 								const args11: [Key] = [key2] satisfies [Key];
@@ -525,29 +572,29 @@ function hashEntries(): undefined {
 									debugHex: null
 								}]);
 								print(v6);
-							} catch (thrown7) {
-								unwound7 = true;
-								unwinding(thrown7, () => {
+							} catch (thrown9) {
+								unwound9 = true;
+								unwinding(thrown9, () => {
 									dropGlue0(key2);
 								});
-								throw thrown7;
+								throw thrown9;
 							} finally {
-								if (!unwound7) {
+								if (!unwound9) {
 									dropGlue0(key2);
 								}
 							}
 						}
-					} catch (thrown8) {
-						unwound8 = true;
-						unwinding(thrown8, () => {
-							if (live5) {
+					} catch (thrown10) {
+						unwound10 = true;
+						unwinding(thrown10, () => {
+							if (live7) {
 								dropGlue2(vacant2);
 							}
 						});
-						throw thrown8;
+						throw thrown10;
 					} finally {
-						if (!unwound8) {
-							if (live5) {
+						if (!unwound10) {
+							if (live7) {
 								dropGlue2(vacant2);
 							}
 						}
@@ -561,11 +608,11 @@ function hashEntries(): undefined {
 			if (!matched3) {
 				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
-			let vacant3!: Entry<Key, string>;
-			let patternValue6: Entry<Key, string> = HashMap.entry(map, { 0: "unused" } satisfies Key, { key: dropGlue0 });
+			let vacant3!: Entry<Key, RustString>;
+			let patternValue6: Entry<Key, RustString> = HashMap.entry(map, { 0: "unused" } satisfies Key, { key: dropGlue0 });
 			if (true && !HashMap.isOccupied(patternValue6) && (vacant3 = patternValue6, true)) {
 				{
-					let unwound9 = false;
+					let unwound11 = false;
 					try {
 						let v7!: Arguments;
 						const args13: [Key] = [HashMap.entryKey(vacant3)] satisfies [Key];
@@ -582,47 +629,47 @@ function hashEntries(): undefined {
 							debugHex: null
 						}]);
 						print(v7);
-					} catch (thrown9) {
-						unwound9 = true;
-						unwinding(thrown9, () => {
+					} catch (thrown11) {
+						unwound11 = true;
+						unwinding(thrown11, () => {
 							dropGlue2(vacant3);
 						});
-						throw thrown9;
+						throw thrown11;
 					} finally {
-						if (!unwound9) {
+						if (!unwound11) {
 							dropGlue2(vacant3);
 						}
 					}
 				}
 			}
-			const entry: Entry<Key, string> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
+			const entry: Entry<Key, RustString> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
 			let moved2 = false;
 			{
-				let unwound11 = false;
+				let unwound13 = false;
 				try {
-					let v8!: Option<string>;
+					let v8!: Option<RustString>;
 					let matched4: boolean = false;
-					let occupied4!: Entry<Key, string>;
-					let live6 = false;
-					if (!matched4 && true && HashMap.isOccupied(entry) && (occupied4 = entry, live6 = true, true)) {
+					let occupied4!: Entry<Key, RustString>;
+					let live8 = false;
+					if (!matched4 && true && HashMap.isOccupied(entry) && (occupied4 = entry, live8 = true, true)) {
 						{
-							let unwound10 = false;
+							let unwound12 = false;
 							try {
 								matched4 = true;
 								moved2 = true;
-								live6 = false;
+								live8 = false;
 								v8 = some(HashMap.occupiedRemove(occupied4, dropGlue0));
-							} catch (thrown10) {
-								unwound10 = true;
-								unwinding(thrown10, () => {
-									if (live6) {
+							} catch (thrown12) {
+								unwound12 = true;
+								unwinding(thrown12, () => {
+									if (live8) {
 										dropGlue1(occupied4);
 									}
 								});
-								throw thrown10;
+								throw thrown12;
 							} finally {
-								if (!unwound10) {
-									if (live6) {
+								if (!unwound12) {
+									if (live8) {
 										dropGlue1(occupied4);
 									}
 								}
@@ -636,10 +683,10 @@ function hashEntries(): undefined {
 					if (!matched4) {
 						v8 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-					const removed: Option<string> = v8;
+					const removed: Option<RustString> = v8;
 					let v9!: Arguments;
-					const args15: [number, Option<string>] = [HashMap.len(map), removed] satisfies [number, Option<string>];
-					const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+					const args15: [number | bigint, Option<RustString>] = [IntegerCrossing.wideHybrid(HashMap.len(map)), removed] satisfies [number | bigint, Option<RustString>];
+					const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 					v9 = Fmt.compose([
 						"",
 						" ",
@@ -667,9 +714,9 @@ function hashEntries(): undefined {
 					}]);
 					print(v9);
 					return;
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
 						if (HashMap.isOccupied(entry)) {
 							if (!moved2) {
 								dropGlue1(entry);
@@ -678,9 +725,9 @@ function hashEntries(): undefined {
 							dropGlue3(entry);
 						}
 					});
-					throw thrown11;
+					throw thrown13;
 				} finally {
-					if (!unwound11) {
+					if (!unwound13) {
 						if (HashMap.isOccupied(entry)) {
 							if (!moved2) {
 								dropGlue1(entry);
@@ -691,14 +738,14 @@ function hashEntries(): undefined {
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
 				dropGlue4(map);
 			});
-			throw thrown12;
+			throw thrown14;
 		} finally {
-			if (!unwound12) {
+			if (!unwound14) {
 				dropGlue4(map);
 			}
 		}
@@ -966,7 +1013,7 @@ function treeEntries(): undefined {
 		}
 	}
 }
-function bumpRest(held: number[]): number {
+function bumpRest(held: number[]): number | bigint {
 	let first!: Ref<number>;
 	let rest!: number[];
 	let rest2!: number[];
@@ -976,9 +1023,9 @@ function bumpRest(held: number[]): number {
 		return Vec.setIndex(held, 0, value);
 	}), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (rest = rest2, true) && true;
 	first.v = I32.add(first.v, 1, panicSite3);
-	const index = Vec.indexMut(rest, 0, panicSite4);
+	const index = Vec.indexMut(rest, IntegerCrossing.narrowHybrid(0), panicSite4);
 	index.v = I32.add(index.v, 10, panicSite4);
-	return Vec.len(rest);
+	return IntegerCrossing.wideHybrid(Vec.len(rest));
 }
 function doubledMiddle(held: number[]): undefined {
 	let last!: Ref<number>;
@@ -995,7 +1042,7 @@ function doubledMiddle(held: number[]): undefined {
 		value2.v = I32.mul(value2.v, 2, panicSite5);
 	}
 	const slice2: number[] = middle;
-	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 0, 2, panicSite6);
+	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(2), panicSite6);
 	last.v = 0;
 	return;
 }
@@ -1009,7 +1056,10 @@ function sortedTail(held: number[]): number {
 	}, (value: number) => {
 		return Vec.setIndex(held, 0, value);
 	}), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest, true) && true) {
-		if (Usize.PartialEq.eq(Vec.len(tail), 4)) {
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(IntegerCrossing.wideHybrid(Vec.len(tail)), 4)) {
 			matched = true;
 			const slice: number[] = tail;
 			Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), I32.PartialOrd, {
@@ -1023,7 +1073,7 @@ function sortedTail(held: number[]): number {
 			});
 			const slice2: number[] = tail;
 			Vec.reverse(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
-			return I32.Add.add(head.v, Vec.index(tail, 0, panicSite7), panicSite8);
+			return I32.Add.add(head.v, Vec.index(tail, IntegerCrossing.narrowHybrid(0), panicSite7), panicSite8);
 		}
 	}
 	if (!matched && true && held.length >= 0) {
@@ -1047,7 +1097,7 @@ function restArrays(): undefined {
 		4
 	] satisfies number[];
 	let v!: Arguments;
-	const args: [number, number[]] = [bumpRest(held), held] satisfies [number, number[]];
+	const args: [number | bigint, number[]] = [bumpRest(held), held] satisfies [number | bigint, number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1148,7 +1198,7 @@ function restArrays(): undefined {
 		return Vec.setIndex(owned, 0, value);
 	}), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
 	head.v = I32.add(head.v, 1, panicSite10);
-	Vec.indexMut(tail, 1, panicSite11).v = 99;
+	Vec.indexMut(tail, IntegerCrossing.narrowHybrid(1), panicSite11).v = 99;
 	const slice: number[] = tail;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	const total: number = summed(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
@@ -1283,7 +1333,7 @@ function restArrays(): undefined {
 				return Vec.setIndex(Vec.index(patternValue, 0), 0, value3);
 			}), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row = rest2, true) && true;
 			corner.v = 0;
-			Vec.indexMut(row, 1, panicSite13).v = 7;
+			Vec.indexMut(row, IntegerCrossing.narrowHybrid(1), panicSite13).v = 7;
 			let v7!: Arguments;
 			const args13: [number[][]] = [grid] satisfies [number[][]];
 			const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1319,28 +1369,22 @@ type Stack = {
 export function deref(self: Stack): number[] {
 	return self[0];
 }
-export const impl9 = { deref: (arg0: Stack) => {
-	return deref(arg0);
-} };
 export function derefMut(self: Stack): number[] {
 	let v!: number[];
 	v = self[0];
 	return v;
 }
-export const impl10 = { derefMut: (arg0: Stack | Ref<Stack>) => {
-	return derefMut(mirrorDeref(arg0));
-} };
-function greeting(text: string): string {
+function greeting(text: RustString): string {
 	let matched: boolean = false;
-	let derefed!: string;
+	let derefed!: RustString;
 	let derefed2!: string;
-	if (!matched && true && (derefed = text, derefed2 = derefed, true) && derefed2 === "hello") {
+	if (!matched && true && (derefed = text, derefed2 = derefed.text, true) && derefed2 === "hello") {
 		matched = true;
 		return "greeted";
 	}
-	let derefed3!: string;
+	let derefed3!: RustString;
 	let derefed4!: string;
-	if (!matched && true && (derefed3 = text, derefed4 = derefed3, true) && derefed4 === "") {
+	if (!matched && true && (derefed3 = text, derefed4 = derefed3.text, true) && derefed4 === "") {
 		matched = true;
 		return "empty";
 	}
@@ -1354,53 +1398,111 @@ function firstByte(values: number[]): number {
 	let matched: boolean = false;
 	let derefed!: number[];
 	let first!: number;
-	let derefed2!: number[];
+	let derefed2!: number[] | SliceMut<number>;
 	if (!matched && true && (derefed = values, derefed2 = derefed, true) && true && derefed2.length >= 1 && (first = Vec.index(derefed2, 0), true)) {
 		matched = true;
 		return first;
 	}
 	let derefed3!: number[];
-	let derefed4!: number[];
+	let derefed4!: number[] | SliceMut<number>;
 	if (!matched && true && (derefed3 = values, derefed4 = derefed3, true) && true && derefed4.length === 0) {
 		matched = true;
 		return 0;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Parcel = {
-	contents: Option<string>;
-};
-function unboxed(parcel: Parcel): string {
+function derefAlternative(value: RustString): boolean {
 	let matched: boolean = false;
-	let text!: string;
+	let derefed!: RustString;
+	let derefed2!: RustString;
+	let derefed3!: string;
+	let derefed4!: string;
+	if (!matched && (false || true && (derefed = value, derefed3 = derefed.text, true) && derefed3 === "alpha" || true && (derefed2 = value, derefed4 = derefed2.text, true) && derefed4 === "beta")) {
+		matched = true;
+		return true;
+	}
+	if (!matched && true) {
+		matched = true;
+		return false;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function derefAlternativeBindings(value: number[]): number {
+	let matched: boolean = false;
+	let derefed!: number[];
+	let first!: number;
+	let second!: number;
+	let derefed2!: number[];
+	let derefed3!: number[] | SliceMut<number>;
+	let derefed4!: number[] | SliceMut<number>;
+	if (!matched && (false || true && (derefed = value, derefed3 = derefed, true) && true && derefed3.length >= 3 && Vec.index(derefed3, 0) === 0 && (first = Vec.index(derefed3, 1), true) && (second = Vec.index(derefed3, 2), true) || true && (derefed2 = value, derefed4 = derefed2, true) && true && derefed4.length >= 3 && (first = Vec.index(derefed4, derefed4.length - 3), true) && (second = Vec.index(derefed4, derefed4.length - 2), true) && Vec.index(derefed4, derefed4.length - 1) === 0)) {
+		matched = true;
+		return U16.Add.add(U16.Mul.mul(U16.cast(first, "u8"), 10, panicSite14), U16.cast(second, "u8"), panicSite14);
+	}
+	if (!matched && true) {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function assertionKind(kind: "Eq" | "Ne" | "Match"): string {
+	let matched: boolean = false;
+	if (!matched && true && kind === "Eq") {
+		matched = true;
+		return "equal";
+	}
+	if (!matched && true && kind === "Ne") {
+		matched = true;
+		return "not equal";
+	}
+	if (!matched && true && kind === "Match") {
+		matched = true;
+		return "matches";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function rangeFull(value: RangeFull): string {
+	let matched: boolean = false;
+	if (!matched && true && true) {
+		matched = true;
+		return "full";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Parcel = {
+	contents: Option<RustString>;
+};
+function unboxed(parcel: Parcel): RustString {
+	let matched: boolean = false;
+	let text!: RustString;
 	if (!matched && true && parcel.contents !== null && (text = parcel.contents, true)) {
 		matched = true;
 		return text;
 	}
 	if (!matched && true && parcel.contents === null) {
 		matched = true;
-		return "none";
+		return RustString.from("none");
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function shared(value: Rc<[number, string]>): number {
+function shared(value: Rc<[number, RustString]>): number | bigint {
 	{
 		let unwound = false;
 		try {
 			let matched: boolean = false;
-			let derefed!: Rc<[number, string]>;
-			let derefed2!: [number, string];
+			let derefed!: Rc<[number, RustString]>;
+			let derefed2!: [number, RustString];
 			if (!matched && true && (derefed = value, derefed2 = derefed.value, true) && true && derefed2[0] === 0 && true) {
 				matched = true;
 				return 0;
 			}
-			let derefed3!: Rc<[number, string]>;
+			let derefed3!: Rc<[number, RustString]>;
 			let count!: number;
-			let text!: string;
-			let derefed4!: [number, string];
+			let text!: RustString;
+			let derefed4!: [number, RustString];
 			if (!matched && true && (derefed3 = value, derefed4 = derefed3.value, true) && true && (count = derefed4[0], true) && (text = derefed4[1], true)) {
 				matched = true;
-				return Usize.Add.add(Usize.cast(count, "u8"), Str.len(text), panicSite14);
+				return Usize.Add.add(Usize.cast(count, "u8"), IntegerCrossing.wideHybrid(RustString.len(text)), panicSite15);
 			}
 			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown) {
@@ -1421,7 +1523,7 @@ function stacked(stack: Stack): number {
 	let derefed!: Stack;
 	let derefed2!: number[];
 	let derefed3!: number[];
-	let derefed4!: number[];
+	let derefed4!: number[] | SliceMut<number>;
 	if (!matched && true && (derefed = stack, derefed3 = deref(derefed), true) && true && (derefed2 = derefed3, derefed4 = derefed2, true) && true && derefed4.length === 0) {
 		matched = true;
 		return -1;
@@ -1432,7 +1534,7 @@ function stacked(stack: Stack): number {
 	if (!matched && true && (derefed5 = stack, derefed6 = derefMut(derefed5), true) && (values = derefed6, true)) {
 		matched = true;
 		Vec.push(values, 4);
-		return I32.cast(Vec.len(values), "usize");
+		return I32.cast(IntegerCrossing.wideHybrid(Vec.len(values)), "usize");
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -1442,7 +1544,7 @@ function top(stack: Stack): Option<number> {
 	let derefed2!: number[];
 	let last!: number;
 	let derefed3!: number[];
-	let derefed4!: number[];
+	let derefed4!: number[] | SliceMut<number>;
 	if (!matched && true && (derefed = stack, derefed3 = deref(derefed), true) && true && (derefed2 = derefed3, derefed4 = derefed2, true) && true && derefed4.length >= 1 && (last = Vec.index(derefed4, derefed4.length - 1), true)) {
 		matched = true;
 		return some(last);
@@ -1456,9 +1558,9 @@ function top(stack: Stack): Option<number> {
 function derefs(): undefined {
 	let v!: Arguments;
 	const args: [string, string, string] = [
-		greeting("hello"),
-		greeting(""),
-		greeting("hi")
+		greeting(RustString.from("hello")),
+		greeting(RustString.new()),
+		greeting(RustString.from("hi"))
 	] satisfies [string, string, string];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
@@ -1552,131 +1654,22 @@ function derefs(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string, string] = [unboxed({ contents: some("boxed") } satisfies Parcel), unboxed({ contents: null } satisfies Parcel)] satisfies [string, string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
+	const args5: [boolean, boolean, boolean] = [
+		derefAlternative(RustString.from("alpha")),
+		derefAlternative(RustString.from("beta")),
+		derefAlternative(RustString.from("gamma"))
+	] satisfies [boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
 		" ",
-		"\n"
-	], args6, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v3);
-	let v4!: Arguments;
-	const args7: [number, number] = [shared(Rc.new([0, "zero"] satisfies [number, string])), shared(Rc.new([3, "four"] satisfies [number, string]))] satisfies [number, number];
-	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
 		" ",
 		"\n"
-	], args8, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v4);
-	let stack: Stack = { 0: Vec.made([
-		1,
-		2,
-		3
-	] satisfies number[], {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Stack;
-	let v5!: Arguments;
-	const args9: [number, Option<number>] = [stacked(stack), top(stack)] satisfies [number, Option<number>];
-	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt), Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v5 = Fmt.compose([
-		"",
-		" ",
-		"\n"
-	], args10, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v5);
-	let empty: Stack = { 0: Vec.made(Vec.new(), {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies number[] } satisfies Stack;
-	let v6!: Arguments;
-	const args11: [number, Option<number>, number[]] = [
-		stacked(empty),
-		top(empty),
-		empty[0]
-	] satisfies [number, Option<number>, number[]];
-	const args12: Argument[] = [
-		Fmt.arg(args11[0], I32.Display.fmt),
-		Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt),
-		Fmt.arg(args11[2], Vec.Debug(I32.Debug).fmt)
-	] satisfies Argument[];
-	v6 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		"\n"
-	], args12, [
+	], args6, [
 		{
 			arg: 0,
 			fill: " ",
@@ -1711,20 +1704,337 @@ function derefs(): undefined {
 			debugHex: null
 		}
 	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number, number] = [
+		derefAlternativeBindings(Vec.made([
+			0,
+			1,
+			2
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		derefAlternativeBindings(Vec.made([
+			9,
+			7,
+			8,
+			0
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		derefAlternativeBindings(Vec.made([
+			1,
+			2,
+			3
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))
+	] satisfies [number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], U16.Display.fmt),
+		Fmt.arg(args7[1], U16.Display.fmt),
+		Fmt.arg(args7[2], U16.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [RustString, RustString] = [unboxed({ contents: some(RustString.from("boxed")) } satisfies Parcel), unboxed({ contents: null } satisfies Parcel)] satisfies [RustString, RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number | bigint, number | bigint] = [shared(Rc.new([0, RustString.from("zero")] satisfies [number, RustString])), shared(Rc.new([3, RustString.from("four")] satisfies [number, RustString]))] satisfies [number | bigint, number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
 	print(v6);
+	let stack: Stack = { 0: Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Stack;
+	let v7!: Arguments;
+	const args13: [number, Option<number>] = [stacked(stack), top(stack)] satisfies [number, Option<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let empty: Stack = { 0: Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[] } satisfies Stack;
+	let v8!: Arguments;
+	const args15: [number, Option<number>, number[]] = [
+		stacked(empty),
+		top(empty),
+		empty[0]
+	] satisfies [number, Option<number>, number[]];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], I32.Display.fmt),
+		Fmt.arg(args15[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args15[2], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [string, string, string] = [
+		assertionKind("Eq"),
+		assertionKind("Ne"),
+		assertionKind("Match")
+	] satisfies [string, string, string];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Str.Display.fmt),
+		Fmt.arg(args17[1], Str.Display.fmt),
+		Fmt.arg(args17[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [string] = [rangeFull(RangeFull.new())] satisfies [string];
+	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
 	return;
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [[string, number][]] = [tally([
+	const args: [[string, number | bigint][]] = [tally([
 		"a",
 		"b",
 		"a",
 		"c",
 		"a",
 		"b"
-	] satisfies string[])] satisfies [[string, number][]];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, Usize.Debug])).fmt)] satisfies Argument[];
+	] satisfies string[])] satisfies [[string, number | bigint][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number | bigint]>([Str.Debug, Usize.Debug])).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -1743,3 +2053,27 @@ export function main(): undefined {
 	derefs();
 	return;
 }
+export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: Key, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl9 = { deref: (arg0: Stack) => {
+	return deref(arg0);
+} };
+export const impl10 = { derefMut: (arg0: Stack | Ref<Stack>) => {
+	return derefMut(mirrorDeref(arg0));
+} };

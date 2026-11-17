@@ -2,25 +2,32 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Discriminant, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/impl_selection.rs", 103, 17);
-const panicSite1 = Location.at("fixtures/src/impl_selection.rs", 107, 10);
-const panicSite2 = Location.at("fixtures/src/impl_selection.rs", 140, 20);
-const panicSite3 = Location.at("fixtures/src/impl_selection.rs", 142, 12);
-const panicSite4 = Location.at("fixtures/src/impl_selection.rs", 171, 5);
-const panicSite5 = Location.at("fixtures/src/impl_selection.rs", 179, 9);
-const panicSite6 = Location.at("fixtures/src/impl_selection.rs", 195, 13);
-const panicSite7 = Location.at("fixtures/src/impl_selection.rs", 210, 9);
-const panicSite8 = Location.at("fixtures/src/impl_selection.rs", 216, 9);
-const panicSite9 = Location.at("fixtures/src/impl_selection.rs", 222, 9);
-const panicSite10 = Location.at("fixtures/src/impl_selection.rs", 238, 9);
-const panicSite11 = Location.at("fixtures/src/impl_selection.rs", 269, 21);
-const panicSite12 = Location.at("fixtures/src/impl_selection.rs", 279, 36);
-const panicSite13 = Location.at("fixtures/src/impl_selection.rs", 283, 13);
-const panicSite14 = Location.at("fixtures/src/impl_selection.rs", 340, 5);
-const panicSite15 = Location.at("fixtures/src/impl_selection.rs", 341, 27);
-const panicSite16 = Location.at("fixtures/src/impl_selection.rs", 341, 39);
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Option, Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/impl_selection.rs", 15, 18);
+const panicSite1 = Location.at("fixtures/src/impl_selection.rs", 53, 35);
+const panicSite2 = Location.at("fixtures/src/impl_selection.rs", 103, 17);
+const panicSite3 = Location.at("fixtures/src/impl_selection.rs", 107, 10);
+const panicSite4 = Location.at("fixtures/src/impl_selection.rs", 136, 16);
+const panicSite5 = Location.at("fixtures/src/impl_selection.rs", 136, 35);
+const panicSite6 = Location.at("fixtures/src/impl_selection.rs", 140, 20);
+const panicSite7 = Location.at("fixtures/src/impl_selection.rs", 142, 12);
+const panicSite8 = Location.at("fixtures/src/impl_selection.rs", 150, 5);
+const panicSite9 = Location.at("fixtures/src/impl_selection.rs", 171, 5);
+const panicSite10 = Location.at("fixtures/src/impl_selection.rs", 179, 9);
+const panicSite11 = Location.at("fixtures/src/impl_selection.rs", 195, 13);
+const panicSite12 = Location.at("fixtures/src/impl_selection.rs", 210, 9);
+const panicSite13 = Location.at("fixtures/src/impl_selection.rs", 216, 9);
+const panicSite14 = Location.at("fixtures/src/impl_selection.rs", 222, 9);
+const panicSite15 = Location.at("fixtures/src/impl_selection.rs", 238, 9);
+const panicSite16 = Location.at("fixtures/src/impl_selection.rs", 269, 21);
+const panicSite17 = Location.at("fixtures/src/impl_selection.rs", 279, 36);
+const panicSite18 = Location.at("fixtures/src/impl_selection.rs", 283, 13);
+const panicSite19 = Location.at("fixtures/src/impl_selection.rs", 297, 9);
+const panicSite20 = Location.at("fixtures/src/impl_selection.rs", 315, 33);
+const panicSite21 = Location.at("fixtures/src/impl_selection.rs", 359, 5);
+const panicSite22 = Location.at("fixtures/src/impl_selection.rs", 360, 27);
+const panicSite23 = Location.at("fixtures/src/impl_selection.rs", 360, 39);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -52,24 +59,31 @@ function dropGlue1<
 	}
 }
 export function describe<Self>(self: Self, dictionary1: {
-	readonly fmt: (value: Self, formatter: Formatter) => unknown;
-}, dictionary2: {
-	"area"(arg0: Self): number;
-	"describe"(arg0: Self): string;
+	"fmt"(value: Self, formatter: Formatter): unknown;
+}, dictionary2: DynBound<Self, {
+	"area"(arg0: Self, caller0?: Location): number;
+	"describe"(arg0: Self, caller0?: Location): RustString;
 	readonly SIDES: () => number;
 	readonly Display: {
-		readonly fmt: (value: Self, formatter: Formatter) => unknown;
+		"fmt"(value: Self, formatter: Formatter): unknown;
 	};
-}, drop0?: (value: Self) => void): string {
-	let v!: string;
+}, {
+	"area"(arg0: Self, caller0?: Location): number;
+	"describe"(arg0: Self, caller0?: Location): RustString;
+	readonly SIDES: () => number;
+	readonly Display: {
+		"fmt"(value: Self, formatter: Formatter): unknown;
+	};
+}>, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [Self, number, number] = [
 		self,
 		dictionary2.SIDES(),
-		dictionary2.area(self)
+		dictionary2.area(self, panicSite0)
 	] satisfies [Self, number, number];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], dictionary1.fmt),
+		Fmt.arg(args[0], RustString.unspecialized(dictionary1).fmt),
 		Fmt.arg(args[1], U32.Display.fmt),
 		Fmt.arg(args[2], F64.Display.fmt)
 	] satisfies Argument[];
@@ -113,7 +127,7 @@ export function describe<Self>(self: Self, dictionary1: {
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export type Square = {
@@ -141,9 +155,6 @@ export function fmt(self: Square, formatter: Formatter): Result<undefined, FmtEr
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl0 = { fmt: (arg0: Square, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function fmt2(self: Triangle, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
 	let v!: Arguments;
@@ -176,9 +187,6 @@ export function fmt2(self: Triangle, formatter: Formatter): Result<undefined, Fm
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl1 = { fmt: (arg0: Triangle, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function area(self: Square): number {
 	return F64.Mul.mul(self[0], self[0]);
 }
@@ -191,36 +199,14 @@ export function SIDES(): number {
 	}
 	return SIDESCell.v;
 }
-export function impl2(supertrait0: {
-	readonly fmt: (value: Square, formatter: Formatter) => unknown;
-}): {
-	"area"(arg0: Square): number;
-	"describe"(arg0: Square): string;
-	readonly SIDES: () => number;
-	readonly Display: {
-		readonly fmt: (value: Square, formatter: Formatter) => unknown;
-	};
-} {
-	const record = {
-		area: (arg0: Square) => {
-			return area(arg0);
-		},
-		describe: (arg0: Square) => {
-			return describe<Square>(arg0, supertrait0, record);
-		},
-		SIDES,
-		Display: supertrait0
-	};
-	return record;
-}
 export function area2(self: Triangle): number {
 	return F64.Mul.mul(self[0], self[1]) / 2;
 }
-export function describe2(self: Triangle): string {
-	let v!: string;
+export function describe2(self: Triangle): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [Triangle] = [self] satisfies [Triangle];
-	const args2: Argument[] = [Fmt.arg(args[0], impl1.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(impl1).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["a ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -232,7 +218,7 @@ export function describe2(self: Triangle): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 var SIDES2Cell: {
@@ -244,40 +230,18 @@ export function SIDES2(): number {
 	}
 	return SIDES2Cell.v;
 }
-export function impl3(supertrait0: {
-	readonly fmt: (value: Triangle, formatter: Formatter) => unknown;
-}): {
-	"area"(arg0: Triangle): number;
-	"describe"(arg0: Triangle): string;
-	readonly SIDES: () => number;
-	readonly Display: {
-		readonly fmt: (value: Triangle, formatter: Formatter) => unknown;
-	};
-} {
-	const record = {
-		area: (arg0: Triangle) => {
-			return area2(arg0);
-		},
-		describe: (arg0: Triangle) => {
-			return describe2(arg0);
-		},
-		SIDES: SIDES2,
-		Display: supertrait0
-	};
-	return record;
-}
 function show<S>(shape: S, dictionary1: {
-	"area"(arg0: S): number;
-	"describe"(arg0: S): string;
+	"area"(arg0: S, caller0?: Location): number;
+	"describe"(arg0: S, caller0?: Location): RustString;
 	readonly SIDES: () => number;
 	readonly Display: {
-		readonly fmt: (value: S, formatter: Formatter) => unknown;
+		"fmt"(value: S, formatter: Formatter): unknown;
 	};
-}, drop0?: (value: S) => void): string {
-	let v!: string;
+}, drop0?: (value: S) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, S] = [dictionary1.describe(shape), shape] satisfies [string, S];
-	const args2: Argument[] = [Fmt.arg(args[1], dictionary1.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, S] = [dictionary1.describe(shape, panicSite1), shape] satisfies [RustString, S];
+	const args2: Argument[] = [Fmt.arg(args[1], RustString.unspecialized(dictionary1.Display).fmt), Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"[",
 		"] ",
@@ -303,14 +267,14 @@ function show<S>(shape: S, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export type Wrapper<T> = {
 	0: T;
 };
 export function fmt3<T>(self: Wrapper<T>, formatter: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
 	let v!: Arguments;
@@ -329,23 +293,13 @@ export function fmt3<T>(self: Wrapper<T>, formatter: Formatter, dictionary1: {
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export function impl4<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: Wrapper<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Wrapper<T>, arg1: Formatter) => {
-		return fmt3<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
-}
 export function text<T>(self: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
-	let v!: string;
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [T] = [self] satisfies [T];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(dictionary1).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["described ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -357,18 +311,8 @@ export function text<T>(self: T, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
-}
-export function impl5<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	"text"(arg0: T): string;
-} {
-	const record = { text: (arg0: T) => {
-		return text<T>(arg0, dictionary1, drop0);
-	} };
-	return record;
 }
 export type Meters = {
 	0: number;
@@ -376,27 +320,18 @@ export type Meters = {
 export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [F64.Debug]);
 }
-export const impl6 = { fmt: (arg0: Meters, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 export function eq(self: Meters, other: Meters): boolean {
-	return F64.PartialEq.eq(self[0], other[0]);
+	return {
+		...F64.PartialEq,
+		isEq: false
+	}.eq(self[0], other[0]);
 }
-export const impl8 = { eq: (arg0: Meters, arg1: Meters) => {
-	return eq(arg0, arg1);
-} };
 export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
 }
-export const impl9 = { from: (arg0: number) => {
-	return from(arg0);
-} };
 export function from2(value: string): Meters {
-	return { 0: Str.len(value) } satisfies Meters;
+	return { 0: Number(IntegerCrossing.wideHybrid(Str.len(value))) } satisfies Meters;
 }
-export const impl10 = { from: (arg0: string) => {
-	return from2(arg0);
-} };
 export type Feet = {
 	0: number;
 };
@@ -404,24 +339,15 @@ export function eq2(self: Meters, other: Feet): boolean {
 	const difference: number = self[0] - F64.Mul.mul(other[0], .3048);
 	return Cmp.lt(F64.PartialOrd, difference, .001) && Cmp.gt(F64.PartialOrd, difference, -.001);
 }
-export const impl11 = { eq: (arg0: Meters, arg1: Feet) => {
-	return eq2(arg0, arg1);
-} };
 export type Counted = {
 	0: number;
 };
 export function fmt5(self: Counted, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Counted", [self[0]], [U32.Debug]);
 }
-export const impl12 = { fmt: (arg0: Counted, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 export function clone(self: Counted): Counted {
-	return { 0: U32.Add.add(self[0], 1, panicSite0) } satisfies Counted;
+	return { 0: U32.Add.add(self[0], 1, panicSite2) } satisfies Counted;
 }
-export const impl13 = { clone: (arg0: Counted) => {
-	return clone(arg0);
-} };
 export type Holder<T> = {
 	first: Counted;
 	second: T;
@@ -429,15 +355,17 @@ export type Holder<T> = {
 };
 export function clone2<T>(self: Holder<T>, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Holder<T> {
 	const s: Counted = clone(self.first);
-	const held: T = dictionary1.clone(self.second, panicSite1);
+	const held: T = dictionary1.clone(self.second, panicSite3);
 	let s2!: Counted[];
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			s2 = Vec.Clone(impl13).clone(self.rest);
+			s2 = Vec.Clone(impl13, void 0, Location.std().collections.vecCloneElement).clone(self.rest);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -465,18 +393,10 @@ export function clone2<T>(self: Holder<T>, dictionary1: {
 		rest: s2
 	} satisfies Holder<T>;
 }
-export function impl14<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
-}, drop0?: (value: T) => void): {
-	readonly clone: (value: Holder<T>, at?: Location) => Holder<T>;
-} {
-	const record = { clone: (arg0: Holder<T>) => {
-		return clone2<T>(arg0, dictionary1, drop0);
-	} };
-	return record;
-}
 export function fmt6<T>(self: Holder<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", [
 		"first",
@@ -492,16 +412,6 @@ export function fmt6<T>(self: Holder<T>, f: Formatter, dictionary1: {
 		Vec.Debug(impl12)
 	]);
 }
-export function impl15<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: Holder<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Holder<T>, arg1: Formatter) => {
-		return fmt6<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
-}
 export type Pair = {
 	0: number;
 	1: number;
@@ -509,29 +419,23 @@ export type Pair = {
 export function first(self: Pair): number {
 	return self[0];
 }
-export const impl16 = { first: (arg0: Pair) => {
-	return first(arg0);
-} };
-export function first2(self: Wrapper<string>): string {
-	return Str.toUppercase(self[0]);
+export function first2(self: Wrapper<string>): RustString {
+	return RustString.toUppercase(self[0]);
 }
-export const impl17 = { first: (arg0: Wrapper<string>) => {
-	return first2(arg0);
-} };
 function firstTwice<
 	C,
 	Associated0
 >(container: C, dictionary1: {
-	"first"(arg0: C): Associated0;
+	"first"(arg0: C, caller0?: Location): Associated0;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: C) => void): [Associated0, Associated0] {
-	const held: Associated0 = dictionary1.first(container);
+	const held: Associated0 = dictionary1.first(container, panicSite4);
 	let s!: Associated0;
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			s = dictionary1.first(container);
+			s = dictionary1.first(container, panicSite5);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -555,22 +459,26 @@ function firstTwice<
 	}
 	return [held, s] satisfies [Associated0, Associated0];
 }
-function largest<T>(values: T[], dictionary1: {
+function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): T {
-	let best: T = dictionary3.clone(Vec.index(values, 0, panicSite2));
+	let best: T = dictionary3.clone(Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite6));
 	loop: for (const item of values) {
 		const item2: T = item;
 		let value!: T;
 		const patternValue = item2;
 		value = dictionary3.clone(patternValue), true;
-		if (Cmp.gt(dictionary1, value, best, panicSite3)) {
+		if (Cmp.gt(dictionary1, value, best, panicSite7)) {
 			best = dictionary3.clone(value);
 		}
 	}
@@ -580,14 +488,14 @@ function convert<
 	T,
 	U
 >(value: T, dictionary2: {
-	readonly from: (value: T) => U;
+	readonly from: (value: T, at?: Location) => U;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): U {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary2.from(value);
+			return dictionary2.from(value, panicSite8);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -620,32 +528,24 @@ export function clone3(self: Point): Point {
 		y: copy.y
 	} satisfies Point;
 }
-export const impl19 = { clone: (arg0: Point) => {
-	return clone3(arg0);
-} };
-export const impl20 = { clone: (value: Point): Point => {
-	const copy2: Point = value;
-	return {
-		x: copy2.x,
-		y: copy2.y
-	} satisfies Point;
-} };
 export function fmt7(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl21 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt7(arg0, arg1);
-} };
 export function eq3(self: Point, other: Point): boolean {
-	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
 }
-export const impl23 = { eq: (arg0: Point, arg1: Point) => {
-	return eq3(arg0, arg1);
-} };
 function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
@@ -653,6 +553,8 @@ function overwrite<T>(pair: [T, T], replacement: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [[T, T], [T, T]] {
 	const copy: [T, T] = pair;
 	let changed: [T, T] = [dictionary1.clone(copy[0]), dictionary1.clone(copy[1])] as [T, T];
@@ -667,23 +569,28 @@ function replaceFirst<T>(values: T[], replacement: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T[], T[]] {
 	let changed: T[] = values.map((element: T): T => {
 		return dictionary1.clone(element);
 	});
 	const value: T = dictionary1.clone(replacement);
-	Vec.indexMut(changed, 0, panicSite4).v = value;
+	Vec.indexMut(changed, IntegerCrossing.narrowHybrid(0), panicSite9).v = value;
 	return [values.map((element2: T): T => {
 		return dictionary1.clone(element2);
 	}), changed.map((element3: T): T => {
 		return dictionary1.clone(element3);
 	})] satisfies [T[], T[]];
 }
-export function doubled<Self>(self: Self, dictionary1: {
+export function doubled<Self>(self: Self, dictionary1: DynBound<Self, {
 	"weight"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
-}, drop0?: (value: Self) => void): number {
-	return I32.Mul.mul(dictionary1.weight(self), 2, panicSite5);
+}, {
+	"weight"(arg0: Self): number;
+	"doubled"(arg0: Self): number;
+}>, drop0?: (value: Self) => void): number {
+	return I32.Mul.mul(dictionary1.weight(self), 2, panicSite10);
 }
 type Parcel = {
 	0: number;
@@ -691,14 +598,6 @@ type Parcel = {
 export function weight(self: Parcel): number {
 	return self[0];
 }
-export const impl24 = {
-	weight: (arg0: Parcel) => {
-		return weight(arg0);
-	},
-	doubled: (arg0: Parcel) => {
-		return doubled<Parcel>(arg0, impl24);
-	}
-};
 export function weight2<T>(self: T[], dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
@@ -706,28 +605,9 @@ export function weight2<T>(self: T[], dictionary1: {
 	let total: number = 0;
 	loop: for (const item of self) {
 		const item2: T = item;
-		total = I32.add(total, dictionary1.weight(item2), panicSite6);
+		total = I32.add(total, dictionary1.weight(item2), panicSite11);
 	}
 	return total;
-}
-export function impl25<T>(dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): {
-	"weight"(arg0: T[]): number;
-	"doubled"(arg0: T[]): number;
-} {
-	const record = {
-		weight: (arg0: T[]) => {
-			return weight2<T>(arg0, dictionary1, drop0);
-		},
-		doubled: (arg0: T[]) => {
-			return doubled<T[]>(arg0, record, (value: T[]): void => {
-				dropGlue0(value, drop0);
-			});
-		}
-	};
-	return record;
 }
 export function weight3<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;
@@ -749,47 +629,13 @@ export function doubled2<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Mul.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite7);
-}
-export function impl26<T>(dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): {
-	"weight"(arg0: Option<T>): number;
-	"doubled"(arg0: Option<T>): number;
-} {
-	const record = {
-		weight: (arg0: Option<T>) => {
-			return weight3<T>(arg0, dictionary1, drop0);
-		},
-		doubled: (arg0: Option<T>) => {
-			return doubled2<T>(arg0, dictionary1, drop0);
-		}
-	};
-	return record;
+	return I32.Mul.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite12);
 }
 export function weight4<T>(self: T, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Add.add(dictionary1.weight(self), 1, panicSite8);
-}
-export function impl27<T>(dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-} {
-	const record = {
-		weight: (arg0: T) => {
-			return weight4<T>(arg0, dictionary1, drop0);
-		},
-		doubled: (arg0: T) => {
-			return doubled<T>(arg0, record);
-		}
-	};
-	return record;
+	return I32.Add.add(dictionary1.weight(self), 1, panicSite13);
 }
 export function weight5<
 	First,
@@ -801,41 +647,16 @@ export function weight5<
 	"weight"(arg0: Second): number;
 	"doubled"(arg0: Second): number;
 }, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
-	return I32.Add.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite9);
-}
-export function impl28<
-	First,
-	Second
->(dictionary2: {
-	"weight"(arg0: First): number;
-	"doubled"(arg0: First): number;
-}, dictionary3: {
-	"weight"(arg0: Second): number;
-	"doubled"(arg0: Second): number;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
-	"weight"(arg0: [First, Second]): number;
-	"doubled"(arg0: [First, Second]): number;
-} {
-	const record = {
-		weight: (arg0: [First, Second]) => {
-			return weight5<First, Second>(arg0, dictionary2, dictionary3, drop0, drop1);
-		},
-		doubled: (arg0: [First, Second]) => {
-			return doubled<[First, Second]>(arg0, record, (value: [First, Second]): void => {
-				dropGlue1(value, drop0, drop1);
-			});
-		}
-	};
-	return record;
+	return I32.Add.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite14);
 }
 function weigh<T>(value: T, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): string {
+}, drop0?: (value: T) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number, number] = [dictionary1.weight(value), dictionary1.doubled(value)] satisfies [number, number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -864,7 +685,7 @@ function weigh<T>(value: T, dictionary1: {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} catch (thrown) {
 			unwound = true;
@@ -887,13 +708,10 @@ type Celsius = {
 	0: number;
 };
 export function render(self: Celsius): number {
-	return I32.Add.add(I32.div(I32.Mul.mul(self[0], 9, panicSite10), 5, panicSite10), 32, panicSite10);
+	return I32.Add.add(I32.div(I32.Mul.mul(self[0], 9, panicSite15), 5, panicSite15), 32, panicSite15);
 }
-export const impl29 = { render: (arg0: Celsius) => {
-	return render(arg0);
-} };
-export function render2(self: Celsius): string {
-	let v!: string;
+export function render2(self: Celsius): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -908,23 +726,20 @@ export function render2(self: Celsius): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export const impl30 = { render: (arg0: Celsius) => {
-	return render2(arg0);
-} };
 function renderBoth<T>(value: T, dictionary1: {
 	"render"(arg0: T): number;
 }, dictionary2: {
-	"render"(arg0: T): string;
-}, drop0?: (value: T) => void): string {
+	"render"(arg0: T): RustString;
+}, drop0?: (value: T) => void): RustString {
 	const number_: number = dictionary1.render(value);
-	const text2: string = dictionary2.render(value);
-	let v!: string;
+	const text2: RustString = dictionary2.render(value);
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [number, string] = [number_, text2] satisfies [number, string];
-	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [number, RustString] = [number_, text2] satisfies [number, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -950,7 +765,7 @@ function renderBoth<T>(value: T, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type Token = {
@@ -959,29 +774,20 @@ type Token = {
 export function fmt8(self: Token, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Token", ["id"], [self.id], [I32.Debug]);
 }
-export const impl31 = { fmt: (arg0: Token, arg1: Formatter) => {
-	return fmt8(arg0, arg1);
-} };
 export function default_(): Token {
 	return { id: I32.Default.default() } satisfies Token;
 }
-export const impl32 = { default: () => {
-	return default_();
-} };
 export function clone4(self: Token): Token {
 	return { id: I32.Clone.clone(self.id) } satisfies Token;
 }
-export const impl33 = { clone: (arg0: Token) => {
-	return clone4(arg0);
-} };
 export function eq4(self: Token, other: Token): boolean {
-	return I32.PartialEq.eq(self.id, other.id);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.id, other.id);
 }
-export const impl35 = { eq: (arg0: Token, arg1: Token) => {
-	return eq4(arg0, arg1);
-} };
 export function make(seed: number): Token {
-	return { id: I32.Mul.mul(seed, 10, panicSite11) } satisfies Token;
+	return { id: I32.Mul.mul(seed, 10, panicSite16) } satisfies Token;
 }
 var LIMITCell: {
 	v: number;
@@ -992,12 +798,6 @@ export function LIMIT(): number {
 	}
 	return LIMITCell.v;
 }
-export const impl36 = {
-	make: (arg0: number) => {
-		return make(arg0);
-	},
-	LIMIT
-};
 function makeAll<T>(dictionary1: {
 	"make"(arg0: number): T;
 	readonly LIMIT: () => number;
@@ -1005,14 +805,18 @@ function makeAll<T>(dictionary1: {
 	readonly default: () => T;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary4: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): string {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): RustString {
 	let made: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 	{
 		let unwound2 = false;
 		try {
-			loop: for (const item of Range.new(0, dictionary1.LIMIT())) {
+			loop: for (const item of Range.new<number>(0, dictionary1.LIMIT())) {
 				const seed: number = item;
 				Vec.push(made, dictionary1.make(seed));
 			}
@@ -1020,17 +824,19 @@ function makeAll<T>(dictionary1: {
 			{
 				let unwound = false;
 				try {
-					const isEmpty: (arg0: T) => boolean = (candidate: T): boolean => {
-						return dictionary3.eq(candidate, empty, panicSite12);
+					const isEmpty: {
+						"call"(arg0: T, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = (candidate: T): boolean => {
+						return dictionary3.eq(candidate, empty, panicSite17);
 					};
 					let defaults: number = 0;
 					loop2: for (const item2 of made) {
 						const candidate2: T = item2;
 						if (isEmpty(candidate2)) {
-							defaults = I32.add(defaults, 1, panicSite13);
+							defaults = I32.add(defaults, 1, panicSite18);
 						}
 					}
-					let v!: string;
+					let v!: RustString;
 					let v2!: Arguments;
 					const args: [T[], number] = [made, defaults] satisfies [T[], number];
 					const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(dictionary4).fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -1059,7 +865,7 @@ function makeAll<T>(dictionary1: {
 						precision: null,
 						debugHex: null
 					}]);
-					v = format(v2);
+					v = RustString.format(v2);
 					return v;
 				} catch (thrown) {
 					unwound = true;
@@ -1090,10 +896,25 @@ function makeAll<T>(dictionary1: {
 		}
 	}
 }
+type Selected<T> = {
+	0: T;
+};
+const Selected = {
+	take: function(self: Selected<number>): number {
+		return self[0];
+	},
+	add: function(self: Selected<number>, amount: number): number {
+		self[0] = U8.add(self[0], amount, panicSite19);
+		return self[0];
+	},
+	length: function<T>(self: Selected<T[]>, drop0?: (value: T) => void): number | bigint {
+		return IntegerCrossing.wideHybrid(Vec.len(self[0]));
+	}
+};
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [show<Square>({ 0: 2 } satisfies Square, impl2(impl0))] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [show<Square>({ 0: 2 } satisfies Square, impl2(impl0))] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -1107,11 +928,11 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [show<Triangle>({
+	const args3: [RustString] = [show<Triangle>({
 		0: 3,
 		1: 4
-	} satisfies Triangle, impl3(impl1))] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	} satisfies Triangle, impl3(impl1))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -1140,8 +961,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [text<Wrapper<string>>({ 0: "text" } satisfies Wrapper<string>, impl4<string>(Str.Display))] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [text<Wrapper<string>>({ 0: "text" } satisfies Wrapper<string>, impl4<string>(Str.Display))] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -1155,8 +976,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [text<number>(7, I32.Display)] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [text<number>(7, I32.Display)] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -1169,7 +990,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const fromNumber: Meters = impl9.from(3);
+	const fromNumber: Meters = impl9.from(3, panicSite20);
 	const fromText: Meters = from2("four");
 	const converted: Meters = convert<number, Meters>(9, impl9);
 	let v6!: Arguments;
@@ -1285,7 +1106,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::impl_selection::Counted",
-			identity: "7a1bec9f3cab9ecaebfd3966d5a88403",
+			identity: "3acaeb512cb5120314686eb73e7edf5d",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	} satisfies Holder<Counted>;
@@ -1321,11 +1142,11 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [[number, number], [string, string]] = [firstTwice({
+	const args19: [[number, number], [RustString, RustString]] = [firstTwice<Pair, number>({
 		0: 4,
 		1: 5
-	} satisfies Pair, impl16), firstTwice({ 0: "ab" } satisfies Wrapper<string>, impl17)] satisfies [[number, number], [string, string]];
-	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args19[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	} satisfies Pair, impl16), firstTwice<Wrapper<string>, RustString>({ 0: "ab" } satisfies Wrapper<string>, impl17)] satisfies [[number, number], [RustString, RustString]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args19[1], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
 		" ",
@@ -1358,13 +1179,22 @@ export function main(): undefined {
 			3,
 			9,
 			4
-		] satisfies number[], I32.PartialOrd, I32.PartialEq, I32.Clone, I32.Clone),
-		largest<number>([1.5, .5] satisfies number[], F64.PartialOrd, F64.PartialEq, F64.Clone, F64.Clone),
+		] satisfies number[], I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}, I32.Clone, I32.Clone),
+		largest<number>([1.5, .5] satisfies number[], F64.PartialOrd, {
+			...F64.PartialEq,
+			isEq: false
+		}, F64.Clone, F64.Clone),
 		largest<string>([
 			"a",
 			"z",
 			"q"
-		] satisfies string[], Char.PartialOrd, Char.PartialEq, Char.Clone, Char.Clone)
+		] satisfies string[], Char.PartialOrd, {
+			...Char.PartialEq,
+			isEq: true
+		}, Char.Clone, Char.Clone)
 	] satisfies [number, number, string];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], I32.Display.fmt),
@@ -1663,9 +1493,9 @@ export function main(): undefined {
 			} satisfies Point;
 		});
 	});
-	Vec.indexMut(Vec.indexMut(other, 0, panicSite14).v, 0, panicSite14).v.x = 5;
+	Vec.indexMut(Vec.indexMut(other, IntegerCrossing.narrowHybrid(0), panicSite21).v, IntegerCrossing.narrowHybrid(0), panicSite21).v.x = 5;
 	let v16!: Arguments;
-	const args31: [Point, Point] = [Vec.index(Vec.index(grid, 0, panicSite15), 0, panicSite15), Vec.index(Vec.index(other, 0, panicSite16), 0, panicSite16)] satisfies [Point, Point];
+	const args31: [Point, Point] = [Vec.index(Vec.index(grid, IntegerCrossing.narrowHybrid(0), panicSite22), IntegerCrossing.narrowHybrid(0), panicSite22), Vec.index(Vec.index(other, IntegerCrossing.narrowHybrid(0), panicSite23), IntegerCrossing.narrowHybrid(0), panicSite23)] satisfies [Point, Point];
 	const args32: Argument[] = [Fmt.arg(args31[0], impl21.fmt), Fmt.arg(args31[1], impl21.fmt)] satisfies Argument[];
 	v16 = Fmt.compose([
 		"",
@@ -1696,8 +1526,8 @@ export function main(): undefined {
 	const parcel: Parcel = { 0: 6 } satisfies Parcel;
 	const twiceBorrowed: Parcel = parcel;
 	let v17!: Arguments;
-	const args33: [string, string] = [weigh<Parcel>(parcel, impl27<Parcel>(impl24)), weigh<Parcel>(twiceBorrowed, impl27<Parcel>(impl27<Parcel>(impl24)))] satisfies [string, string];
-	const args34: Argument[] = [Fmt.arg(args33[0], Str.Display.fmt), Fmt.arg(args33[1], Str.Display.fmt)] satisfies Argument[];
+	const args33: [RustString, RustString] = [weigh<Parcel>(parcel, impl27<Parcel>(impl24)), weigh<Parcel>(twiceBorrowed, impl27<Parcel>(impl27<Parcel>(impl24)))] satisfies [RustString, RustString];
+	const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt), Fmt.arg(args33[1], RustString.Display.fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
 		"",
 		" | ",
@@ -1725,16 +1555,16 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [string] = [weigh<Parcel[]>(Vec.made([{ 0: 1 } satisfies Parcel, { 0: 4 } satisfies Parcel] satisfies Parcel[], {
+	const args35: [RustString] = [weigh<Parcel[]>(Vec.made([{ 0: 1 } satisfies Parcel, { 0: 4 } satisfies Parcel] satisfies Parcel[], {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::impl_selection::Parcel",
-		identity: "855c853e77fb7857704cad76b212d197",
+		identity: "6fbc23637b94faf9f88dad56ecb68558",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl25<Parcel>(impl24))] satisfies [string];
-	const args36: Argument[] = [Fmt.arg(args35[0], Str.Display.fmt)] satisfies Argument[];
+	}), impl25<Parcel>(impl24))] satisfies [RustString];
+	const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,
 		fill: " ",
@@ -1748,8 +1578,8 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [string, string] = [weigh<Option<Parcel>>(some({ 0: 16 } satisfies Parcel), impl26<Parcel>(impl24)), weigh<Option<Parcel>>(null, impl26<Parcel>(impl24))] satisfies [string, string];
-	const args38: Argument[] = [Fmt.arg(args37[0], Str.Display.fmt), Fmt.arg(args37[1], Str.Display.fmt)] satisfies Argument[];
+	const args37: [RustString, RustString] = [weigh<Option<Parcel>>(some({ 0: 16 } satisfies Parcel), impl26<Parcel>(impl24)), weigh<Option<Parcel>>(null, impl26<Parcel>(impl24))] satisfies [RustString, RustString];
+	const args38: Argument[] = [Fmt.arg(args37[0], RustString.Display.fmt), Fmt.arg(args37[1], RustString.Display.fmt)] satisfies Argument[];
 	v19 = Fmt.compose([
 		"",
 		" | ",
@@ -1777,7 +1607,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [string] = [weigh<[Option<Parcel>, Option<Parcel>[]]>([some(parcel), Vec.made([some({ 0: 5 } satisfies Parcel)] satisfies Option<Parcel>[], {
+	const args39: [RustString] = [weigh<[Option<Parcel>, Option<Parcel>[]]>([some(parcel), Vec.made([some({ 0: 5 } satisfies Parcel)] satisfies Option<Parcel>[], {
 		size: 8,
 		align: 4,
 		niche: {
@@ -1789,7 +1619,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<fixtures::impl_selection::Parcel>",
-		identity: "fb54c0f44e4b4333741df525135ac7cc",
+		identity: "0919c640bbb8deccd03d0ff90b3f44bd",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1797,8 +1627,8 @@ export function main(): undefined {
 			name: "Some",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	})] satisfies [Option<Parcel>, Option<Parcel>[]], impl28<Option<Parcel>, Option<Parcel>[]>(impl26<Parcel>(impl27<Parcel>(impl24)), impl25<Option<Parcel>>(impl26<Parcel>(impl24))))] satisfies [string];
-	const args40: Argument[] = [Fmt.arg(args39[0], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [Option<Parcel>, Option<Parcel>[]], impl28<Option<Parcel>, Option<Parcel>[]>(impl26<Parcel>(impl27<Parcel>(impl24)), impl25<Option<Parcel>>(impl26<Parcel>(impl24))))] satisfies [RustString];
+	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
 		fill: " ",
@@ -1812,8 +1642,8 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [string] = [renderBoth<Celsius>({ 0: 100 } satisfies Celsius, impl29, impl30)] satisfies [string];
-	const args42: Argument[] = [Fmt.arg(args41[0], Str.Display.fmt)] satisfies Argument[];
+	const args41: [RustString] = [renderBoth<Celsius>({ 0: 100 } satisfies Celsius, impl29, impl30)] satisfies [RustString];
+	const args42: Argument[] = [Fmt.arg(args41[0], RustString.Display.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args42, [{
 		arg: 0,
 		fill: " ",
@@ -1827,16 +1657,19 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [string] = [makeAll<Token>(impl36, impl32, impl35, impl31, {
+	const args43: [RustString] = [makeAll<Token>(impl36, impl32, {
+		...impl35,
+		isEq: false
+	}, impl31, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::impl_selection::Token",
-		identity: "ec3ac87d76214ce6f1647cb137aa1529",
+		identity: "66bc79f4b773fe90c740743866300ccd",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string];
-	const args44: Argument[] = [Fmt.arg(args43[0], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [RustString];
+	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["", "\n"], args44, [{
 		arg: 0,
 		fill: " ",
@@ -1849,5 +1682,329 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v22);
+	const take: {
+		"call"(arg0: Selected<number>, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = Selected.take;
+	let v23!: Arguments;
+	const args45: [number] = [Selected.take({ 0: 7 } satisfies Selected<number>)] satisfies [number];
+	const args46: Argument[] = [Fmt.arg(args45[0], U8.Display.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["selected ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	const add: {
+		"call"(arg0: Selected<number>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = Selected.add;
+	let selected: Selected<number> = { 0: 4 } satisfies Selected<number>;
+	let v24!: Arguments;
+	const args47: [number] = [Selected.add(selected, 3)] satisfies [number];
+	const args48: Argument[] = [Fmt.arg(args47[0], U8.Display.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["selected ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	const length: {
+		"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"] = pointed$14629720482148429004_105587;
+	let v25!: Arguments;
+	const args49: [number | bigint] = [Selected.length<number>({ 0: Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Selected<number[]>)] satisfies [number | bigint];
+	const args50: Argument[] = [Fmt.arg(args49[0], Usize.Display.fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["selected ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
 	return;
 }
+export const impl0 = { fmt: (arg0: Square, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Triangle, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function impl2(supertrait0: {
+	"fmt"(value: Square, formatter: Formatter): unknown;
+}): {
+	"area"(arg0: Square, caller0?: Location): number;
+	"describe"(arg0: Square, caller0?: Location): RustString;
+	readonly SIDES: () => number;
+	readonly Display: {
+		"fmt"(value: Square, formatter: Formatter): unknown;
+	};
+} {
+	const record = {
+		area: (arg0: Square, caller0?: Location) => {
+			return area(arg0);
+		},
+		describe: (arg0: Square, caller0?: Location) => {
+			return describe<Square>(arg0, supertrait0, record);
+		},
+		SIDES,
+		Display: supertrait0
+	};
+	return record;
+}
+export function impl3(supertrait0: {
+	"fmt"(value: Triangle, formatter: Formatter): unknown;
+}): {
+	"area"(arg0: Triangle, caller0?: Location): number;
+	"describe"(arg0: Triangle, caller0?: Location): RustString;
+	readonly SIDES: () => number;
+	readonly Display: {
+		"fmt"(value: Triangle, formatter: Formatter): unknown;
+	};
+} {
+	const record2 = {
+		area: (arg0: Triangle, caller0?: Location) => {
+			return area2(arg0);
+		},
+		describe: (arg0: Triangle, caller0?: Location) => {
+			return describe2(arg0);
+		},
+		SIDES: SIDES2,
+		Display: supertrait0
+	};
+	return record2;
+}
+export function impl4<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Wrapper<T>, formatter: Formatter): unknown;
+} {
+	const record3 = { fmt: (arg0: Wrapper<T>, arg1: Formatter) => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}
+export function impl5<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): {
+	"text"(arg0: T, caller0?: Location): RustString;
+} {
+	const record4 = { text: (arg0: T, caller0?: Location) => {
+		return text<T>(arg0, dictionary1, drop0);
+	} };
+	return record4;
+}
+export const impl6 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl8 = { eq: (arg0: Meters, arg1: Meters, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl9 = { from: (arg0: number, _at?: Location) => {
+	return from(arg0);
+} };
+export const impl10 = { from: (arg0: string, _at?: Location) => {
+	return from2(arg0);
+} };
+export const impl11 = { eq: (arg0: Meters, arg1: Feet, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl12 = { fmt: (arg0: Counted, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl13 = { clone: (arg0: Counted, _at?: Location) => {
+	return clone(arg0);
+} };
+export function impl14<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Holder<T>, at?: Location) => Holder<T>;
+} & {
+	"cloneFrom"?(target: Holder<T>, source: Holder<T>, at?: Location): undefined;
+} {
+	const record5 = { clone: (arg0: Holder<T>, _at?: Location) => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record5;
+}
+export function impl15<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Holder<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record6 = { fmt: (arg0: Holder<T>, arg1: Formatter) => {
+		return fmt6<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record6;
+}
+export const impl16 = { first: (arg0: Pair, caller0?: Location) => {
+	return first(arg0);
+} };
+export const impl17 = { first: (arg0: Wrapper<string>, caller0?: Location) => {
+	return first2(arg0);
+} };
+export const impl19 = { clone: (arg0: Point, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl20 = { clone: (value: Point): Point => {
+	const copy25: Point = value;
+	return {
+		x: copy25.x,
+		y: copy25.y
+	} satisfies Point;
+} };
+export const impl21 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export const impl23 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl24 = {
+	weight: (arg0: Parcel) => {
+		return weight(arg0);
+	},
+	doubled: (arg0: Parcel) => {
+		return doubled<Parcel>(arg0, impl24);
+	}
+};
+export function impl25<T>(dictionary1: {
+	"weight"(arg0: T): number;
+	"doubled"(arg0: T): number;
+}, drop0?: (value: T) => void): {
+	"weight"(arg0: T[]): number;
+	"doubled"(arg0: T[]): number;
+} {
+	const record7 = {
+		weight: (arg0: T[]) => {
+			return weight2<T>(arg0, dictionary1, drop0);
+		},
+		doubled: (arg0: T[]) => {
+			return doubled<T[]>(arg0, record7, (value: T[]): void => {
+				dropGlue0(value, drop0);
+			});
+		}
+	};
+	return record7;
+}
+export function impl26<T>(dictionary1: {
+	"weight"(arg0: T): number;
+	"doubled"(arg0: T): number;
+}, drop0?: (value: T) => void): {
+	"weight"(arg0: Option<T>): number;
+	"doubled"(arg0: Option<T>): number;
+} {
+	const record8 = {
+		weight: (arg0: Option<T>) => {
+			return weight3<T>(arg0, dictionary1, drop0);
+		},
+		doubled: (arg0: Option<T>) => {
+			return doubled2<T>(arg0, dictionary1, drop0);
+		}
+	};
+	return record8;
+}
+export function impl27<T>(dictionary1: {
+	"weight"(arg0: T): number;
+	"doubled"(arg0: T): number;
+}, drop0?: (value: T) => void): {
+	"weight"(arg0: T): number;
+	"doubled"(arg0: T): number;
+} {
+	const record9 = {
+		weight: (arg0: T) => {
+			return weight4<T>(arg0, dictionary1, drop0);
+		},
+		doubled: (arg0: T) => {
+			return doubled<T>(arg0, record9);
+		}
+	};
+	return record9;
+}
+export function impl28<
+	First,
+	Second
+>(dictionary2: {
+	"weight"(arg0: First): number;
+	"doubled"(arg0: First): number;
+}, dictionary3: {
+	"weight"(arg0: Second): number;
+	"doubled"(arg0: Second): number;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
+	"weight"(arg0: [First, Second]): number;
+	"doubled"(arg0: [First, Second]): number;
+} {
+	const record10 = {
+		weight: (arg0: [First, Second]) => {
+			return weight5<First, Second>(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		doubled: (arg0: [First, Second]) => {
+			return doubled<[First, Second]>(arg0, record10, (value: [First, Second]): void => {
+				dropGlue1(value, drop0, drop1);
+			});
+		}
+	};
+	return record10;
+}
+export const impl29 = { render: (arg0: Celsius) => {
+	return render(arg0);
+} };
+export const impl30 = { render: (arg0: Celsius) => {
+	return render2(arg0);
+} };
+export const impl31 = { fmt: (arg0: Token, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export const impl32 = { default: () => {
+	return default_();
+} };
+export const impl33 = { clone: (arg0: Token, _at?: Location) => {
+	return clone4(arg0);
+} };
+export const impl35 = { eq: (arg0: Token, arg1: Token, _at?: Location) => {
+	return eq4(arg0, arg1);
+} };
+export const impl36 = {
+	make: (arg0: number) => {
+		return make(arg0);
+	},
+	LIMIT
+};
+const pointed$14629720482148429004_105587: {
+	"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0: Selected<number[]>): number | bigint => {
+	return Selected.length<number>(argument0);
+};
+Island.registerValue("14629720482148429004:105587", pointed$14629720482148429004_105587);

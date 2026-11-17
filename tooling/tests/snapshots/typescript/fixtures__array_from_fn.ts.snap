@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, format, print, Vec, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import { I32, Usize, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/array_from_fn.rs", 16, 33);
 const panicSite1 = Location.at("fixtures/src/array_from_fn.rs", 20, 59);
@@ -22,11 +22,11 @@ function dropGlue2(value: Loud[]): void {
 	});
 }
 type Loud = {
-	0: number;
+	0: number | bigint;
 };
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
-	const args: [number] = [self[0]] satisfies [number];
+	const args: [number | bigint] = [self[0]] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["drop loud ", "\n"], args2, [{
 		arg: 0,
@@ -42,17 +42,25 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function doubled(N: number): number[] {
-	return Vec.fromFn(N, (index: number): number => {
+function doubled(N: number | bigint): (number | bigint)[] {
+	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number | bigint => {
 		return Usize.Mul.mul(index, 2, panicSite0);
-	});
+	}, (call) => {
+		return (argument) => {
+			return call(IntegerCrossing.wideHybrid(argument));
+		};
+	}));
 }
 export function main(): undefined {
-	const squares: number[] = Vec.fromFn(5, (index: number): number => {
+	const squares: (number | bigint)[] = Vec.fromFn(5, Closure.crossed((index: number | bigint): number | bigint => {
 		return Usize.Mul.mul(index, index, panicSite1);
-	});
+	}, (call) => {
+		return (argument) => {
+			return call(IntegerCrossing.wideHybrid(argument));
+		};
+	}));
 	let v!: Arguments;
-	const args: [number[]] = [squares] satisfies [number[]];
+	const args: [(number | bigint)[]] = [squares] satisfies [(number | bigint)[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -67,11 +75,11 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let calls: number = 0;
-	const counted: string[] = Vec.fromFn(3, (index2: number): string => {
+	const counted: RustString[] = Vec.fromFn(3, Closure.crossed((index2: number | bigint): RustString => {
 		calls = I32.add(calls, 1, panicSite2);
-		let v2!: string;
+		let v2!: RustString;
 		let v3!: Arguments;
-		const args3: [number, number] = [index2, calls] satisfies [number, number];
+		const args3: [number | bigint, number] = [index2, calls] satisfies [number | bigint, number];
 		const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"",
@@ -98,12 +106,16 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		v2 = format(v3);
+		v2 = RustString.format(v3);
 		return v2;
-	});
+	}, (call2) => {
+		return (argument_2) => {
+			return call2(IntegerCrossing.wideHybrid(argument_2));
+		};
+	}));
 	let v4!: Arguments;
-	const args5: [string[], number] = [counted, calls] satisfies [string[], number];
-	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	const args5: [RustString[], number] = [counted, calls] satisfies [RustString[], number];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
 		" ",
@@ -131,7 +143,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args7: [number[], number[]] = [doubled(4), doubled(0)] satisfies [number[], number[]];
+	const args7: [(number | bigint)[], (number | bigint)[]] = [doubled(4), doubled(0)] satisfies [(number | bigint)[], (number | bigint)[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args7[1], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -163,11 +175,11 @@ export function main(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const tag2: number = tag[0];
-			const tagged: string[] = Vec.fromFn(2, (index3: number): string => {
-				let v6!: string;
+			const tag2: number | bigint = tag[0];
+			const tagged: RustString[] = Vec.fromFn(2, Closure.crossed((index3: number | bigint): RustString => {
+				let v6!: RustString;
 				let v7!: Arguments;
-				const args9: [number, number] = [tag2, index3] satisfies [number, number];
+				const args9: [number | bigint, number | bigint] = [tag2, index3] satisfies [number | bigint, number | bigint];
 				const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
 				v7 = Fmt.compose([
 					"",
@@ -194,12 +206,16 @@ export function main(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				v6 = format(v7);
+				v6 = RustString.format(v7);
 				return v6;
-			});
+			}, (call3) => {
+				return (argument_3) => {
+					return call3(IntegerCrossing.wideHybrid(argument_3));
+				};
+			}));
 			let v8!: Arguments;
-			const args11: [string[]] = [tagged] satisfies [string[]];
-			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+			const args11: [RustString[]] = [tagged] satisfies [RustString[]];
+			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v8 = Fmt.compose(["", "\n"], args12, [{
 				arg: 0,
 				fill: " ",
@@ -212,15 +228,17 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v8);
-			const louds: Loud[] = Vec.fromFn(3, (argument0) => {
-				return { 0: argument0 };
-			}, dropGlue0);
+			const louds: Loud[] = Vec.fromFn(3, Closure.crossed(pointed$14629720482148429004_9793, (call4) => {
+				return (argument_4) => {
+					return call4(IntegerCrossing.wideHybrid(argument_4));
+				};
+			}), dropGlue0);
 			let live = true;
 			{
 				let unwound = false;
 				try {
 					let v9!: Arguments;
-					const args13: [number] = [Vec.len(louds)] satisfies [number];
+					const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(louds))] satisfies [number | bigint];
 					const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 					v9 = Fmt.compose(["made ", "\n"], args14, [{
 						arg: 0,
@@ -268,12 +286,19 @@ export function main(): undefined {
 	}
 }
 export function panicCaseDropsWhatWasMade(): undefined {
-	const _louds: Loud[] = Vec.fromFn(4, (index: number): Loud => {
-		if (Usize.PartialEq.eq(index, 2)) {
+	const _louds: Loud[] = Vec.fromFn(4, Closure.crossed((index: number | bigint): Loud => {
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(index, 2)) {
 			panicArguments(Fmt.compose(["the third"], [], []), panicSite3);
 		}
 		return { 0: index } satisfies Loud;
-	}, dropGlue0);
+	}, (call) => {
+		return (argument) => {
+			return call(IntegerCrossing.wideHybrid(argument));
+		};
+	}), dropGlue0);
 	{
 		let unwound = false;
 		try {
@@ -291,3 +316,9 @@ export function panicCaseDropsWhatWasMade(): undefined {
 		}
 	}
 }
+const pointed$14629720482148429004_9793: {
+	"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): Loud;
+}["call"] = (argument0: number | bigint) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:9793", pointed$14629720482148429004_9793);

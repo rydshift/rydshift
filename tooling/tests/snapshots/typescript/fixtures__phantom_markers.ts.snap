@@ -3,23 +3,14 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Formatter, print, some, Option } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
 type Marker = {};
 export function fmt(self: Marker, f: Formatter): Result<undefined, FmtError> {
 	return Formatter.writeStr(f, "Marker");
 }
-export const impl0 = { fmt: (arg0: Marker, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Marker): Marker {
 	return self;
 }
-export const impl2 = { clone: (arg0: Marker) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Marker): Marker => {
-	return value;
-} };
 type Tagged = {
 	id: number;
 	marker: undefined;
@@ -29,9 +20,6 @@ export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
 		return Formatter.writeStr(formatter, "PhantomData<" + "fixtures::phantom_markers::Marker" + ">");
 	} }]);
 }
-export const impl4 = { fmt: (arg0: Tagged, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: Tagged): Tagged {
 	const copy: Tagged = self;
 	return {
@@ -39,16 +27,6 @@ export function clone2(self: Tagged): Tagged {
 		marker: copy.marker
 	} satisfies Tagged;
 }
-export const impl6 = { clone: (arg0: Tagged) => {
-	return clone2(arg0);
-} };
-export const impl7 = { clone: (value: Tagged): Tagged => {
-	const copy2: Tagged = value;
-	return {
-		id: copy2.id,
-		marker: copy2.marker
-	} satisfies Tagged;
-} };
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [undefined] = [void 0] satisfies [undefined];
@@ -258,3 +236,25 @@ export function main(): undefined {
 	print(v11);
 	return;
 }
+export const impl0 = { fmt: (arg0: Marker, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Marker, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Marker): Marker => {
+	return value;
+} };
+export const impl4 = { fmt: (arg0: Tagged, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl6 = { clone: (arg0: Tagged, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl7 = { clone: (value: Tagged): Tagged => {
+	const copy2: Tagged = value;
+	return {
+		id: copy2.id,
+		marker: copy2.marker
+	} satisfies Tagged;
+} };

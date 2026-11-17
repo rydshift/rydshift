@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, Isize, U8, Usize, F64, Str, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, SliceMut, FmtError, ArrayIter, Location } from "@rydshift/mirror";
 function dropGlue0(value: Money): void {
 	drop(value);
 }
@@ -27,7 +27,7 @@ function dropGlue4(value: Option<Money>): void {
 		dropGlue0(value);
 	}
 }
-function dropGlue5(value: Result<Money, string>): void {
+function dropGlue5(value: Result<Money, RustString>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {}
@@ -43,9 +43,6 @@ type Money = {
 export function fmt(self: Money, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Money", [self[0]], [I64.Debug]);
 }
-export const impl0 = { fmt: (arg0: Money, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function drop(self: Money): undefined {
 	let v!: Arguments;
 	const args: [bigint] = [self[0]] satisfies [bigint];
@@ -66,11 +63,23 @@ export function drop(self: Money): undefined {
 }
 export function sum<I>(iter: I, dictionary1: {
 	readonly next: (iterator: I) => Option<Money>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money {
@@ -81,7 +90,9 @@ export function sum<I>(iter: I, dictionary1: {
 			print(Fmt.compose(["summing money\n"], [], []));
 			live = false;
 			const held: I = iter;
-			let s!: (arg0: Money) => bigint;
+			let s!: {
+				"call"(arg0: Money, caller0?: Location, traitCaller?: Location): bigint;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound2 = false;
@@ -125,7 +136,7 @@ export function sum<I>(iter: I, dictionary1: {
 					}
 				}
 			}
-			return { 0: Iter.sum(Iter.map(Iter.fromRecord(held, dictionary1, drop0), s), I64) } satisfies Money;
+			return { 0: Iter.sum(Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s), I64) } satisfies Money;
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
@@ -147,25 +158,25 @@ export function sum<I>(iter: I, dictionary1: {
 		}
 	}
 }
-export const impl2 = { sum: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Money>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<Money>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
-} & {
-	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
-	return sum(arg0, dictionary1, drop0);
-} };
 export function sum2<I>(iter: I, dictionary1: {
 	readonly next: (iterator: I) => Option<Money>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money {
@@ -176,7 +187,9 @@ export function sum2<I>(iter: I, dictionary1: {
 			print(Fmt.compose(["summing borrowed money\n"], [], []));
 			live = false;
 			const held: I = iter;
-			let s!: (arg0: Money) => bigint;
+			let s!: {
+				"call"(arg0: Money, caller0?: Location, traitCaller?: Location): bigint;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound = false;
@@ -205,7 +218,7 @@ export function sum2<I>(iter: I, dictionary1: {
 					}
 				}
 			}
-			return { 0: Iter.sum(Iter.map(Iter.fromRecord(held, dictionary1, drop0), s), I64) } satisfies Money;
+			return { 0: Iter.sum(Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s), I64) } satisfies Money;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -227,25 +240,25 @@ export function sum2<I>(iter: I, dictionary1: {
 		}
 	}
 }
-export const impl3 = { sum: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Money>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<Money>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
-} & {
-	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
-	return sum2(arg0, dictionary1, drop0);
-} };
 export function product<I>(iter: I, dictionary1: {
 	readonly next: (iterator: I) => Option<Money>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money {
@@ -256,7 +269,9 @@ export function product<I>(iter: I, dictionary1: {
 			print(Fmt.compose(["multiplying money\n"], [], []));
 			live = false;
 			const held: I = iter;
-			let s!: (arg0: Money) => bigint;
+			let s!: {
+				"call"(arg0: Money, caller0?: Location, traitCaller?: Location): bigint;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound2 = false;
@@ -300,7 +315,7 @@ export function product<I>(iter: I, dictionary1: {
 					}
 				}
 			}
-			return { 0: Iter.product(Iter.map(Iter.fromRecord(held, dictionary1, drop0), s), I64) } satisfies Money;
+			return { 0: Iter.product(Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s), I64) } satisfies Money;
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
@@ -322,18 +337,6 @@ export function product<I>(iter: I, dictionary1: {
 		}
 	}
 }
-export const impl4 = { product: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Money>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<Money>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
-} & {
-	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
-	return product(arg0, dictionary1, drop0);
-} };
 type Noisy = {
 	0: string;
 };
@@ -355,7 +358,7 @@ export function drop_2(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function noisy(names: string[]): Noisy[] {
+function noisy(names: string[] | SliceMut<string>): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
 	}), dropGlue1, {
@@ -370,14 +373,14 @@ function noisy(names: string[]): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sum_wrapped::Noisy",
-		identity: "ed3dc72fb2a8934b222e30fa157ab587",
+		identity: "606275701d4af58c5c809576075ecc62",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 function summed<T>(values: Option<T>[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken) => Option<T>;
-		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
 		readonly Item_drop?: ((value: T) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): T;
 }, drop0?: (value: T) => void): Option<T> {
@@ -386,7 +389,7 @@ function summed<T>(values: Option<T>[], dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.shuntedSome<T, T>(Vec.intoIter(values, (value: Option<T>): void => {
+			return Iter.shuntedSome<T, T>(Vec.intoIter<Option<T>>(values, (value: Option<T>): void => {
 				dropGlue2(value, drop0);
 			}), (payloads: Iter<T>) => {
 				return dictionary1.sum(payloads, {
@@ -394,7 +397,13 @@ function summed<T>(values: Option<T>[], dictionary1: {
 						return Iter.next(iterator);
 					},
 					sizeHint: (iterator: Iter<T>) => {
-						return Iter.sizeHint(iterator);
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
 					},
 					Item_drop: drop0
 				}, Iter.drop);
@@ -417,7 +426,7 @@ function summed<T>(values: Option<T>[], dictionary1: {
 	}
 }
 export function main(): undefined {
-	const s2: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+	const s2: unknown = Vec.new() satisfies unknown;
 	const held: Option<Money> = some({ 0: 1n } satisfies Money);
 	let s!: Option<Money>;
 	let live = true;
@@ -442,7 +451,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const some2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter(Vec.made([held, s] satisfies Option<Money>[], {
+	const some2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter<Option<Money>>(Vec.made([held, s] satisfies Option<Money>[], {
 		size: 16,
 		align: 8,
 		niche: {
@@ -454,7 +463,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<fixtures::sum_wrapped::Money>",
-		identity: "e140f243b0388b9a677494a9d79a1bfc",
+		identity: "a1c58796efa54a4572bd78c70ac047f2",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -468,7 +477,13 @@ export function main(): undefined {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: Iter<Money>) => {
-				return Iter.sizeHint(iterator);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
 			},
 			Item_drop: dropGlue0
 		}, Iter.drop);
@@ -494,7 +509,7 @@ export function main(): undefined {
 			print(v);
 			live2 = false;
 			dropGlue4(some2);
-			const s6: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+			const s6: unknown = Vec.new() satisfies unknown;
 			const held3: Option<Money> = some({ 0: 3n } satisfies Money);
 			let s4!: Option<Money>;
 			let s5!: Option<Money>;
@@ -545,7 +560,7 @@ export function main(): undefined {
 					}
 				}
 			}
-			const none: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter(Vec.made([
+			const none: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter<Option<Money>>(Vec.made([
 				held3,
 				s4,
 				s5
@@ -561,7 +576,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "core::option::Option<fixtures::sum_wrapped::Money>",
-				identity: "e140f243b0388b9a677494a9d79a1bfc",
+				identity: "a1c58796efa54a4572bd78c70ac047f2",
 				discriminant: Discriminant.reader([{
 					name: "None",
 					value: 0
@@ -575,7 +590,13 @@ export function main(): undefined {
 						return Iter.next(iterator);
 					},
 					sizeHint: (iterator: Iter<Money>) => {
-						return Iter.sizeHint(iterator);
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+							return IntegerCrossing.wideHybrid(crossed4);
+						}, (crossed5) => {
+							return Option.map(crossed5, (crossed6) => {
+								return IntegerCrossing.wideHybrid(crossed6);
+							});
+						});
 					},
 					Item_drop: dropGlue0
 				}, Iter.drop);
@@ -598,16 +619,16 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					const s10: Result<Money, string>[] = Vec.new() satisfies Result<Money, string>[];
-					const held5: Result<Money, string> = ok({ 0: 5n } satisfies Money);
-					let s8!: Result<Money, string>;
-					let s9!: Result<Money, string>;
+					const s10: unknown = Vec.new() satisfies unknown;
+					const held5: Result<Money, RustString> = ok({ 0: 5n } satisfies Money);
+					let s8!: Result<Money, RustString>;
+					let s9!: Result<Money, RustString>;
 					let live6 = true;
 					{
 						let unwound5 = false;
 						try {
-							const held4: Result<Money, string> = err(Fmt.display("short", Str.Display.fmt));
-							let s7!: Result<Money, string>;
+							const held4: Result<Money, RustString> = err(RustString.toString("short", Str.Display));
+							let s7!: Result<Money, RustString>;
 							let live5 = true;
 							{
 								let unwound4 = false;
@@ -649,11 +670,11 @@ export function main(): undefined {
 							}
 						}
 					}
-					const failed: Result<Money, string> = Iter.shuntedOk<Money, string, Money>(Vec.intoIter(Vec.made([
+					const failed: Result<Money, RustString> = Iter.shuntedOk<Money, RustString, Money>(Vec.intoIter<Result<Money, RustString>>(Vec.made([
 						held5,
 						s8,
 						s9
-					] satisfies Result<Money, string>[], {
+					] satisfies Result<Money, RustString>[], {
 						size: 24,
 						align: 8,
 						niche: {
@@ -665,7 +686,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "core::result::Result<fixtures::sum_wrapped::Money, alloc::string::String>",
-						identity: "dcfb15049b0ce61475d12760e40f6a3e",
+						identity: "4620cd384a0df8d5a7e55e73730ec4dd",
 						discriminant: Discriminant.reader([{
 							name: "Ok",
 							value: 0
@@ -679,7 +700,13 @@ export function main(): undefined {
 								return Iter.next(iterator);
 							},
 							sizeHint: (iterator: Iter<Money>) => {
-								return Iter.sizeHint(iterator);
+								return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+									return IntegerCrossing.wideHybrid(crossed7);
+								}, (crossed8) => {
+									return Option.map(crossed8, (crossed9) => {
+										return IntegerCrossing.wideHybrid(crossed9);
+									});
+								});
 							},
 							Item_drop: dropGlue0
 						}, Iter.drop);
@@ -689,8 +716,8 @@ export function main(): undefined {
 						let unwound18 = false;
 						try {
 							let v3!: Arguments;
-							const args5: [Result<Money, string>] = [failed] satisfies [Result<Money, string>];
-							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(impl0, Str.Debug).fmt)] satisfies Argument[];
+							const args5: [Result<Money, RustString>] = [failed] satisfies [Result<Money, RustString>];
+							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(impl0, RustString.Debug).fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["failed ", "\n"], args6, [{
 								arg: 0,
 								fill: " ",
@@ -705,7 +732,7 @@ export function main(): undefined {
 							print(v3);
 							live7 = false;
 							dropGlue5(failed);
-							const s12: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+							const s12: unknown = Vec.new() satisfies unknown;
 							const held6: Option<Money> = some({ 0: 2n } satisfies Money);
 							let s11!: Option<Money>;
 							let live8 = true;
@@ -730,7 +757,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const product2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter(Vec.made([held6, s11] satisfies Option<Money>[], {
+							const product2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter<Option<Money>>(Vec.made([held6, s11] satisfies Option<Money>[], {
 								size: 16,
 								align: 8,
 								niche: {
@@ -742,7 +769,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "core::option::Option<fixtures::sum_wrapped::Money>",
-								identity: "e140f243b0388b9a677494a9d79a1bfc",
+								identity: "a1c58796efa54a4572bd78c70ac047f2",
 								discriminant: Discriminant.reader([{
 									name: "None",
 									value: 0
@@ -756,7 +783,13 @@ export function main(): undefined {
 										return Iter.next(iterator);
 									},
 									sizeHint: (iterator: Iter<Money>) => {
-										return Iter.sizeHint(iterator);
+										return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+											return IntegerCrossing.wideHybrid(crossed10);
+										}, (crossed11) => {
+											return Option.map(crossed11, (crossed12) => {
+												return IntegerCrossing.wideHybrid(crossed12);
+											});
+										});
 									},
 									Item_drop: dropGlue0
 								}, Iter.drop);
@@ -819,7 +852,13 @@ export function main(): undefined {
 														return Iter.next(iterator);
 													},
 													sizeHint: (iterator: Iter<Money>) => {
-														return Iter.sizeHint(iterator);
+														return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+															return IntegerCrossing.wideHybrid(crossed13);
+														}, (crossed14) => {
+															return Option.map(crossed14, (crossed15) => {
+																return IntegerCrossing.wideHybrid(crossed15);
+															});
+														});
 													}
 												}, Iter.drop);
 											}, dropGlue0);
@@ -846,7 +885,7 @@ export function main(): undefined {
 													dropGlue4(borrowed);
 													live11 = false;
 													dropGlue6(held8);
-													const nested: Option<Option<number>> = Iter.shuntedSome<Option<number>, Option<number>>(Vec.intoIter([
+													const nested: Option<Option<number>> = Iter.shuntedSome<Option<number>, Option<number>>(Vec.intoIter<Option<Option<number>>>([
 														some(some(1)),
 														some(null),
 														some(some(2))
@@ -870,7 +909,7 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v6);
-													const outer: Option<Option<number>> = Iter.shuntedSome<Option<number>, Option<number>>(Vec.intoIter([some(some(1)), null] satisfies Option<Option<number>>[], void 0, "positional"), (payloads: Iter<Option<number>>) => {
+													const outer: Option<Option<number>> = Iter.shuntedSome<Option<number>, Option<number>>(Vec.intoIter<Option<Option<number>>>([some(some(1)), null] satisfies Option<Option<number>>[], void 0, "positional"), (payloads: Iter<Option<number>>) => {
 														return Iter.shuntedSome<number, number>(payloads, (payloads: Iter<number>) => {
 															return Iter.sum(payloads, I32);
 														});
@@ -890,7 +929,7 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v7);
-													const mixed: Result<Option<number>, string> = Iter.shuntedOk<Option<number>, string, Option<number>>(Vec.intoIter(Vec.made([ok(some(200)), ok(some(50))] satisfies Result<Option<number>, string>[], {
+													const mixed: Result<Option<number>, RustString> = Iter.shuntedOk<Option<number>, RustString, Option<number>>(Vec.intoIter<Result<Option<number>, RustString>>(Vec.made([ok(some(200)), ok(some(50))] satisfies Result<Option<number>, RustString>[], {
 														size: 24,
 														align: 8,
 														niche: {
@@ -902,7 +941,7 @@ export function main(): undefined {
 														copy: false,
 														freeze: true,
 														name: "core::result::Result<core::option::Option<u8>, alloc::string::String>",
-														identity: "40bca0916d1d154aec9f3e1d7c7d91b4",
+														identity: "1c653565648a3a23f650ea71ef780a8f",
 														discriminant: Discriminant.reader([{
 															name: "Ok",
 															value: 0
@@ -916,8 +955,8 @@ export function main(): undefined {
 														});
 													});
 													let v8!: Arguments;
-													const args15: [Result<Option<number>, string>] = [mixed] satisfies [Result<Option<number>, string>];
-													const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Option.Debug(U8.Debug), Str.Debug).fmt)] satisfies Argument[];
+													const args15: [Result<Option<number>, RustString>] = [mixed] satisfies [Result<Option<number>, RustString>];
+													const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Option.Debug(U8.Debug), RustString.Debug).fmt)] satisfies Argument[];
 													v8 = Fmt.compose(["mixed ", "\n"], args16, [{
 														arg: 0,
 														fill: " ",
@@ -930,7 +969,7 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v8);
-													const durations: Option<Option<Duration>> = Iter.shuntedSome<Option<Duration>, Option<Duration>>(Vec.intoIter([some(some(Duration.fromMillis(1500n))), some(some(Duration.fromMillis(700n)))] satisfies Option<Option<Duration>>[]), (payloads: Iter<Option<Duration>>) => {
+													const durations: Option<Option<Duration>> = Iter.shuntedSome<Option<Duration>, Option<Duration>>(Vec.intoIter<Option<Option<Duration>>>([some(some(Duration.fromMillis(1500n))), some(some(Duration.fromMillis(700n)))] satisfies Option<Option<Duration>>[]), (payloads: Iter<Option<Duration>>) => {
 														return Iter.shuntedSome<Duration, Duration>(payloads, (payloads: Iter<Duration>) => {
 															return Duration.sum(payloads);
 														});
@@ -950,21 +989,23 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v9);
-													const held9: ArrayIter<Noisy> = Vec.intoIter(noisy([
+													const held9: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy([
 														"ab",
 														"",
 														"cde"
 													] satisfies string[]), dropGlue1);
-													let s14!: (arg0: Noisy) => Option<number>;
+													let s14!: {
+														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<number | bigint>;
+													}["call"];
 													let live13 = true;
 													{
 														let unwound9 = false;
 														try {
-															s14 = (name: Noisy): Option<number> => {
+															s14 = (name: Noisy): Option<number | bigint> => {
 																{
 																	let unwound8 = false;
 																	try {
-																		return !Str.isEmpty(name[0]) ? some(Str.len(name[0])) : null;
+																		return !Str.isEmpty(name[0]) ? some(IntegerCrossing.wideHybrid(Str.len(name[0]))) : null;
 																	} catch (thrown8) {
 																		unwound8 = true;
 																		unwinding(thrown8, () => {
@@ -995,9 +1036,9 @@ export function main(): undefined {
 															}
 														}
 													}
-													const lengths: Option<number> = Iter.sumOptions(Iter.map(held9, s14), Usize);
+													const lengths: Option<number | bigint> = Iter.sumOptions(Iter.map(held9, s14), Usize);
 													let v10!: Arguments;
-													const args19: [Option<number>] = [lengths] satisfies [Option<number>];
+													const args19: [Option<number | bigint>] = [lengths] satisfies [Option<number | bigint>];
 													const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 													v10 = Fmt.compose(["lengths ", "\n"], args20, [{
 														arg: 0,
@@ -1011,17 +1052,19 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v10);
-													const held10: ArrayIter<Noisy> = Vec.intoIter(noisy(["f", "gh"] satisfies string[]), dropGlue1);
-													let s15!: (arg0: Noisy) => number;
+													const held10: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(["f", "gh"] satisfies string[]), dropGlue1);
+													let s15!: {
+														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number | bigint;
+													}["call"];
 													let live14 = true;
 													{
 														let unwound11 = false;
 														try {
-															s15 = (name2: Noisy): number => {
+															s15 = (name2: Noisy): number | bigint => {
 																{
 																	let unwound10 = false;
 																	try {
-																		return Str.len(name2[0]);
+																		return IntegerCrossing.wideHybrid(Str.len(name2[0]));
 																	} catch (thrown10) {
 																		unwound10 = true;
 																		unwinding(thrown10, () => {
@@ -1052,9 +1095,9 @@ export function main(): undefined {
 															}
 														}
 													}
-													const total: number = Iter.sum(Iter.map(held10, s15), Usize);
+													const total: number | bigint = Iter.sum(Iter.map(held10, s15), Usize);
 													let v11!: Arguments;
-													const args21: [number] = [total] satisfies [number];
+													const args21: [number | bigint] = [total] satisfies [number | bigint];
 													const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 													v11 = Fmt.compose(["total ", "\n"], args22, [{
 														arg: 0,
@@ -1073,7 +1116,7 @@ export function main(): undefined {
 														let unwound13 = false;
 														try {
 															let v12!: Arguments;
-															const s17: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+															const s17: unknown = Vec.new() satisfies unknown;
 															const held11: Option<Money> = some({ 0: 10n } satisfies Money);
 															let s16!: Option<Money>;
 															let live15 = true;
@@ -1110,7 +1153,7 @@ export function main(): undefined {
 																copy: false,
 																freeze: true,
 																name: "core::option::Option<fixtures::sum_wrapped::Money>",
-																identity: "e140f243b0388b9a677494a9d79a1bfc",
+																identity: "a1c58796efa54a4572bd78c70ac047f2",
 																discriminant: Discriminant.reader([{
 																	name: "None",
 																	value: 0
@@ -1167,7 +1210,7 @@ export function main(): undefined {
 																copy: false,
 																freeze: true,
 																name: "core::option::Option<fixtures::sum_wrapped::Money>",
-																identity: "e140f243b0388b9a677494a9d79a1bfc",
+																identity: "a1c58796efa54a4572bd78c70ac047f2",
 																discriminant: Discriminant.reader([{
 																	name: "None",
 																	value: 0
@@ -1220,7 +1263,7 @@ export function main(): undefined {
 														copy: true,
 														freeze: true,
 														name: "core::option::Option<f64>",
-														identity: "7a7a864d76f5ea269ccb1cdb6ec11a6f",
+														identity: "bd6b7ad5c3e9dea4d7302d5005c483ee",
 														discriminant: Discriminant.reader([{
 															name: "None",
 															value: 0
@@ -1230,10 +1273,10 @@ export function main(): undefined {
 														}], Isize.Debug, Isize.Hash)
 													}), { sum: <Taken>(iterator: Taken, takenRecord: {
 														readonly next: (iterator: Taken) => Option<number>;
-														readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
+														readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
 														readonly Item_drop?: ((value: number) => void) | undefined;
 													}, dropTaken?: (value: Taken) => void): number => {
-														return Iter.sum(Iter.fromRecord(iterator, takenRecord, dropTaken), F64);
+														return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), F64);
 													} })] satisfies [Option<number>];
 													const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
 													v14 = Fmt.compose(["bound numbers ", "\n"], args28, [{
@@ -1343,12 +1386,14 @@ export function main(): undefined {
 	}
 }
 export function panicCaseOverflowDropsWhatTheIteratorHolds(): undefined {
-	const held: ArrayIter<Noisy> = Vec.intoIter(noisy([
+	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy([
 		"x",
 		"y",
 		"z"
 	] satisfies string[]), dropGlue1);
-	let s!: (arg0: Noisy) => Option<number>;
+	let s!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"];
 	let live = true;
 	{
 		let unwound2 = false;
@@ -1357,7 +1402,13 @@ export function panicCaseOverflowDropsWhatTheIteratorHolds(): undefined {
 				{
 					let unwound = false;
 					try {
-						const c: boolean = RefRecord.sharedPartialEq(Str.PartialEq).eq(name[0], "y");
+						const c: boolean = {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}.eq(name[0], "y");
 						let v3!: number;
 						if (c) {
 							v3 = 250;
@@ -1413,3 +1464,78 @@ export function panicCaseOverflowDropsWhatTheIteratorHolds(): undefined {
 	print(v4);
 	return;
 }
+export const impl0 = { fmt: (arg0: Money, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money => {
+	return sum(arg0, dictionary1, drop0);
+} };
+export const impl3 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money => {
+	return sum2(arg0, dictionary1, drop0);
+} };
+export const impl4 = { product: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money => {
+	return product(arg0, dictionary1, drop0);
+} };

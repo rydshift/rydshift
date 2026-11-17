@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter, EnumerateIter } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Bool, Char, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/collect_fallible.rs", 107, 34);
 const panicSite1 = Location.at("fixtures/src/collect_fallible.rs", 115, 29);
 const panicSite2 = Location.at("fixtures/src/collect_fallible.rs", 115, 46);
@@ -28,7 +28,7 @@ function dropGlue3(value: Option<Noisy>): void {
 		dropGlue0(value);
 	}
 }
-function dropGlue4(value: Result<Noisy, string>): void {
+function dropGlue4(value: Result<Noisy, RustString>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {}
@@ -43,7 +43,7 @@ function dropGlue7(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue6(value: Result<Noisy[], string>): void {
+function dropGlue6(value: Result<Noisy[], RustString>): void {
 	if (value.ok) {
 		dropGlue7(value.value);
 	} else {}
@@ -107,18 +107,12 @@ export function fmt(self: Noisy, formatter: Formatter): Result<undefined, FmtErr
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl1 = { fmt: (arg0: Noisy, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type Loud = {
 	0: number;
 };
 export function fmt2(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
-export const impl2 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function eq(self: Loud, other: Loud): boolean {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -149,17 +143,14 @@ export function eq(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl3 = { eq: (arg0: Loud, arg1: Loud) => {
-	return eq(arg0, arg1);
-} };
 export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl5 = { partialCmp: (arg0: Loud, arg1: Loud) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Loud, other: Loud): OrderingType {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
@@ -192,38 +183,31 @@ export function cmp(self: Loud, other: Loud): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl6 = { cmp: (arg0: Loud, arg1: Loud) => {
-	return cmp(arg0, arg1);
-} };
-function items(stop: number): MapIter<[number, number], Option<[number, Noisy]>> {
-	const s: EnumerateIter<number> = Iter.enumerate(Vec.intoIter([
+function items(stop: number): MapIter<[number | bigint, number], Option<[number, Noisy]>> {
+	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<number>([
 		5,
 		2,
 		7,
 		2,
 		9,
 		4
-	] satisfies number[], void 0, "positional"));
-	const stop2: number = stop;
-	return Iter.map(s, (parameter: [number, number]): Option<[number, Noisy]> => {
-		let index!: number;
-		let key!: number;
-		const patternValue = parameter;
-		true && (index = patternValue[0], true) && (key = patternValue[1], true);
-		const value: number = Result.unwrapOr(U32.tryCast(index, "usize"), 0);
-		return Option.boolThen(Cmp.ne(U32.PartialEq, value, stop2), (): [number, Noisy] => {
-			return [key, { 0: value } satisfies Noisy] satisfies [number, Noisy];
-		});
-	});
+	] satisfies number[], void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), closureOf$14629720482148429004_32218(stop));
 }
 export function main(): undefined {
-	const found: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, U32.PartialEq, {
+	const found: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
 		size: 8,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::collect_fallible::Noisy)",
-		identity: "6df8b3354f5f6b2b9916fd55af3d9126",
+		identity: "28c41bd4cddd9d5c32dc0c0161a7272f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	let live = true;
@@ -247,13 +231,16 @@ export function main(): undefined {
 			print(v);
 			live = false;
 			dropGlue1(found);
-			const stopped: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(4), U32.Ord, U32.PartialEq, {
+			const stopped: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(4), U32.Ord, {
+				...U32.PartialEq,
+				isEq: true
+			}, {
 				size: 8,
 				align: 4,
 				copy: false,
 				freeze: true,
 				name: "(u32, fixtures::collect_fallible::Noisy)",
-				identity: "6df8b3354f5f6b2b9916fd55af3d9126",
+				identity: "28c41bd4cddd9d5c32dc0c0161a7272f",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, { value: dropGlue0 });
 			{
@@ -274,13 +261,16 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					const stopped2: Option<HashMap<number, Noisy, RandomState>> = Iter.collectOptionHashMap(items(1), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+					const stopped2: Option<HashMap<number, Noisy, RandomState>> = Iter.collectOptionHashMap(items(1), U32.Hash, {
+						...U32.PartialEq,
+						isEq: true
+					}, RandomState.Default, RandomState.BuildHasher, {
 						size: 8,
 						align: 4,
 						copy: false,
 						freeze: true,
 						name: "(u32, fixtures::collect_fallible::Noisy)",
-						identity: "6df8b3354f5f6b2b9916fd55af3d9126",
+						identity: "28c41bd4cddd9d5c32dc0c0161a7272f",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue0 });
 					{
@@ -301,11 +291,14 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v3);
-							const set: Option<BTreeSet<number>> = Iter.collectOptionBTreeSet(Vec.intoIter([
+							const set: Option<BTreeSet<number>> = Iter.collectOptionBTreeSet(Vec.intoIter<Option<number>>([
 								some(3),
 								some(1),
 								some(3)
-							] satisfies Option<number>[], void 0, "positional"), U32.Ord, U32.PartialOrd, U32.PartialEq, {
+							] satisfies Option<number>[], void 0, "positional"), U32.Ord, U32.PartialOrd, {
+								...U32.PartialEq,
+								isEq: true
+							}, {
 								size: 4,
 								align: 4,
 								copy: true,
@@ -329,7 +322,10 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v4);
-							const hashed: Option<HashSet<number, RandomState>> = Iter.collectOptionHashSet(Vec.intoIter([some(3), null] satisfies Option<number>[], void 0, "positional"), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+							const hashed: Option<HashSet<number, RandomState>> = Iter.collectOptionHashSet(Vec.intoIter<Option<number>>([some(3), null] satisfies Option<number>[], void 0, "positional"), U32.Hash, {
+								...U32.PartialEq,
+								isEq: true
+							}, RandomState.Default, RandomState.BuildHasher, {
 								size: 4,
 								align: 4,
 								copy: true,
@@ -403,7 +399,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const deque: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(Vec.intoIter([
+							const deque: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(Vec.intoIter<Option<Noisy>>([
 								held2,
 								s2,
 								s3
@@ -413,7 +409,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::collect_fallible::Noisy",
-								identity: "32142b9324d2fda15ae80d4d54f52d76",
+								identity: "17f5524056983833e4e61c0e00eabd2b",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
@@ -434,7 +430,7 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v6);
-									const heap: Option<BinaryHeap<number>> = Iter.collectOptionBinaryHeap(Vec.intoIter([
+									const heap: Option<BinaryHeap<number>> = Iter.collectOptionBinaryHeap(Vec.intoIter<Option<number>>([
 										some(4),
 										some(9),
 										some(1)
@@ -462,11 +458,14 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v7);
-									const result: Result<BTreeSet<number>, string> = Iter.collectResultBTreeSet(Vec.intoIter([
+									const result: Result<BTreeSet<number>, RustString> = Iter.collectResultBTreeSet(Vec.intoIter<Result<number, RustString>>([
 										ok(2),
-										err("two"),
+										err(RustString.from("two")),
 										ok(1)
-									] satisfies Result<number, string>[]), U32.Ord, U32.PartialOrd, U32.PartialEq, {
+									] satisfies Result<number, RustString>[]), U32.Ord, U32.PartialOrd, {
+										...U32.PartialEq,
+										isEq: true
+									}, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -476,8 +475,8 @@ export function main(): undefined {
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v8!: Arguments;
-									const args15: [Result<BTreeSet<number>, string>] = [result] satisfies [Result<BTreeSet<number>, string>];
-									const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(BTreeSet.Debug(U32.Debug), Str.Debug).fmt)] satisfies Argument[];
+									const args15: [Result<BTreeSet<number>, RustString>] = [result] satisfies [Result<BTreeSet<number>, RustString>];
+									const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(BTreeSet.Debug(U32.Debug), RustString.Debug).fmt)] satisfies Argument[];
 									v8 = Fmt.compose(["", "\n"], args16, [{
 										arg: 0,
 										fill: " ",
@@ -490,20 +489,20 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v8);
-									const held4: Result<Noisy, string> = ok({ 0: 20 } satisfies Noisy);
-									let s5!: Result<Noisy, string>;
-									let s6!: Result<Noisy, string>;
+									const held4: Result<Noisy, RustString> = ok({ 0: 20 } satisfies Noisy);
+									let s5!: Result<Noisy, RustString>;
+									let s6!: Result<Noisy, RustString>;
 									let live5 = true;
 									{
 										let unwound4 = false;
 										try {
-											const held3: Result<Noisy, string> = ok({ 0: 21 } satisfies Noisy);
-											let s4!: Result<Noisy, string>;
+											const held3: Result<Noisy, RustString> = ok({ 0: 21 } satisfies Noisy);
+											let s4!: Result<Noisy, RustString>;
 											let live4 = true;
 											{
 												let unwound3 = false;
 												try {
-													s4 = err("stop");
+													s4 = err(RustString.from("stop"));
 													live4 = false;
 												} catch (thrown3) {
 													unwound3 = true;
@@ -540,25 +539,25 @@ export function main(): undefined {
 											}
 										}
 									}
-									const result2: Result<Noisy[], string> = Iter.collectResultVec(Vec.intoIter([
+									const result2: Result<Noisy[], RustString> = Iter.collectResultVec(Vec.intoIter<Result<Noisy, RustString>>([
 										held4,
 										s5,
 										s6
-									] satisfies Result<Noisy, string>[], dropGlue4), dropGlue0, {
+									] satisfies Result<Noisy, RustString>[], dropGlue4), dropGlue0, {
 										size: 4,
 										align: 4,
 										copy: false,
 										freeze: true,
 										name: "fixtures::collect_fallible::Noisy",
-										identity: "32142b9324d2fda15ae80d4d54f52d76",
+										identity: "17f5524056983833e4e61c0e00eabd2b",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
 										let unwound8 = false;
 										try {
 											let v9!: Arguments;
-											const args17: [Result<Noisy[], string>] = [result2] satisfies [Result<Noisy[], string>];
-											const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Vec.Debug(impl1), Str.Debug).fmt)] satisfies Argument[];
+											const args17: [Result<Noisy[], RustString>] = [result2] satisfies [Result<Noisy[], RustString>];
+											const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Vec.Debug(impl1), RustString.Debug).fmt)] satisfies Argument[];
 											v9 = Fmt.compose(["", "\n"], args18, [{
 												arg: 0,
 												fill: " ",
@@ -571,12 +570,12 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v9);
-											const text: Option<string> = Iter.collectOptionString(Iter.map(Vec.intoIter(["ab", "cd"] satisfies string[], void 0, "positional"), (value: string): Option<string> => {
+											const text: Option<RustString> = RustString.collectOptionStrs(Iter.map(Vec.intoIter<string>(["ab", "cd"] satisfies string[], void 0, "positional"), (value: string): Option<string> => {
 												return some(value);
 											}));
 											let v10!: Arguments;
-											const args19: [Option<string>] = [text] satisfies [Option<string>];
-											const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+											const args19: [Option<RustString>] = [text] satisfies [Option<RustString>];
+											const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 											v10 = Fmt.compose(["", "\n"], args20, [{
 												arg: 0,
 												fill: " ",
@@ -589,14 +588,14 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v10);
-											const text2: Result<string, number> = Iter.collectResultString(Vec.intoIter([
+											const text2: Result<RustString, number> = RustString.collectResultChars(Vec.intoIter<Result<string, number>>([
 												ok("x"),
 												err(3),
 												ok("y")
 											] satisfies Result<string, number>[]));
 											let v11!: Arguments;
-											const args21: [Result<string, number>] = [text2] satisfies [Result<string, number>];
-											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(Str.Debug, U8.Debug).fmt)] satisfies Argument[];
+											const args21: [Result<RustString, number>] = [text2] satisfies [Result<RustString, number>];
+											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(RustString.Debug, U8.Debug).fmt)] satisfies Argument[];
 											v11 = Fmt.compose(["", "\n"], args22, [{
 												arg: 0,
 												fill: " ",
@@ -609,7 +608,7 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v11);
-											const checked: Option<undefined> = Iter.collectOptionUnit(Vec.intoIter([
+											const checked: Option<undefined> = Iter.collectOptionUnit(Vec.intoIter<Option<undefined>>([
 												some(void 0),
 												null,
 												some(void 0)
@@ -629,14 +628,14 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v12);
-											const checked2: Result<undefined, string> = Iter.collectResultUnit(Vec.intoIter([
+											const checked2: Result<undefined, RustString> = Iter.collectResultUnit(Vec.intoIter<Result<undefined, RustString>>([
 												ok(void 0),
-												err("no"),
+												err(RustString.from("no")),
 												ok(void 0)
-											] satisfies Result<undefined, string>[]));
+											] satisfies Result<undefined, RustString>[]));
 											let v13!: Arguments;
-											const args25: [Result<undefined, string>] = [checked2] satisfies [Result<undefined, string>];
-											const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(Unit.Debug, Str.Debug).fmt)] satisfies Argument[];
+											const args25: [Result<undefined, RustString>] = [checked2] satisfies [Result<undefined, RustString>];
+											const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 											v13 = Fmt.compose(["", "\n"], args26, [{
 												arg: 0,
 												fill: " ",
@@ -649,18 +648,21 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v13);
-											const tree: BTreeMap<Loud, number> = Iter.collectBTreeMap(Vec.intoIter([
+											const tree: BTreeMap<Loud, number> = Iter.collectBTreeMap(Vec.intoIter<[Loud, number]>([
 												[{ 0: 3 } satisfies Loud, 0] satisfies [Loud, number],
 												[{ 0: 1 } satisfies Loud, 1] satisfies [Loud, number],
 												[{ 0: 3 } satisfies Loud, 2] satisfies [Loud, number],
 												[{ 0: 2 } satisfies Loud, 3] satisfies [Loud, number]
-											] satisfies [Loud, number][]), impl6, impl3, {
+											] satisfies [Loud, number][]), impl6, {
+												...impl3,
+												isEq: true
+											}, {
 												size: 8,
 												align: 4,
 												copy: false,
 												freeze: true,
 												name: "(fixtures::collect_fallible::Loud, u32)",
-												identity: "02e963f6b60287b79d6096dd2182f6a9",
+												identity: "a058f8b437b0f568d020c5a09d3ab9df",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v14!: Arguments;
@@ -678,7 +680,10 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v14);
-											const tree2: BTreeMap<Loud, string> = BTreeMap.from([[{ 0: 8 } satisfies Loud, "a"] satisfies [Loud, string], [{ 0: 8 } satisfies Loud, "b"] satisfies [Loud, string]] satisfies [Loud, string][], impl6, impl3, {
+											const tree2: BTreeMap<Loud, string> = BTreeMap.from([[{ 0: 8 } satisfies Loud, "a"] satisfies [Loud, string], [{ 0: 8 } satisfies Loud, "b"] satisfies [Loud, string]] satisfies [Loud, string][], impl6, {
+												...impl3,
+												isEq: true
+											}, {
 												size: 8,
 												align: 4,
 												niche: {
@@ -690,7 +695,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(fixtures::collect_fallible::Loud, char)",
-												identity: "395869d7c8c12d69ab43d37f28c9097b",
+												identity: "f957a08651c5e0a6395536085e100a17",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v15!: Arguments;
@@ -708,17 +713,20 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v15);
-											const set2: BTreeSet<Loud> = Iter.collectBTreeSet(Vec.intoIter([
+											const set2: BTreeSet<Loud> = Iter.collectBTreeSet(Vec.intoIter<Loud>([
 												{ 0: 4 } satisfies Loud,
 												{ 0: 1 } satisfies Loud,
 												{ 0: 4 } satisfies Loud
-											] satisfies Loud[]), impl6, impl5, impl3, {
+											] satisfies Loud[]), impl6, impl5, {
+												...impl3,
+												isEq: true
+											}, {
 												size: 4,
 												align: 4,
 												copy: false,
 												freeze: true,
 												name: "fixtures::collect_fallible::Loud",
-												identity: "60456e7ef082a401f55d2979fc5ecfd6",
+												identity: "c3e99c8e9c1fb931619b4c69fd25ba17",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v16!: Arguments;
@@ -1030,3 +1038,44 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 export function panicCaseReadyPolledTwice(): Promise<undefined> {
 	return Future.promise(panicCaseReadyPolledTwiceFuture());
 }
+export const impl1 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl6 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+const closureOf$14629720482148429004_32218 = (stop2: number): {
+	"call"(arg0: [number | bigint, number], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
+}["call"] => {
+	const stop3: number = stop2;
+	return Island.closureMade("14629720482148429004:32218", [stop2], (parameter: [number | bigint, number]): Option<[number, Noisy]> => {
+		let index!: number | bigint;
+		let key!: number;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (key = patternValue[1], true);
+		const value: number = Result.unwrapOr(U32.tryCast(index, "usize"), 0);
+		return Option.boolThen(Cmp.ne({
+			...U32.PartialEq,
+			isEq: true
+		}, value, stop3), (): [number, Noisy] => {
+			return [key, { 0: value } satisfies Noisy] satisfies [number, Noisy];
+		});
+	});
+};
+Island.registerClosure("14629720482148429004:32218", Island.of<[number]>({
+	encode: (writer, value2) => {
+		Island.u32.encode(writer, value2[0]);
+	},
+	decode: (reader) => {
+		return [Island.u32.decode(reader)];
+	}
+}), closureOf$14629720482148429004_32218);

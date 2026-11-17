@@ -1,0 +1,505 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_callable_drops.rs", 13, 9);
+const panicSite1 = Location.at("fixtures/src/generic_callable_drops.rs", 27, 13);
+const panicSite2 = Location.at("fixtures/src/generic_callable_drops.rs", 46, 9);
+const panicSite3 = Location.at("fixtures/src/generic_callable_drops.rs", 54, 5);
+const panicSite4 = Location.at("fixtures/src/generic_callable_drops.rs", 60, 5);
+function dropGlue0<Call>(value: Holder<Call>, drop0?: (value: Call) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue1(value: Loud): void {
+	drop(value);
+}
+function dropGlue3(value: Option<{
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>): void {
+	if (value !== null) {
+		Closure.drop(value);
+	}
+}
+function dropGlue2(value: DroppingHolder<{
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>): void {
+	let failure!: unknown;
+	try {
+		drop_2(value, (value: {
+			"call"(caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]): void => {
+			Closure.drop(value);
+		});
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue3(value[0]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4(value: Holder<{
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>): void {
+	Closure.drop(value[0]);
+}
+export type Loud = {
+	0: string;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Holder<Call> = {
+	0: Call;
+};
+const Holder = {
+	run: function<Call extends {
+		"call"(caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
+		let moved = false;
+		{
+			let unwound2 = false;
+			try {
+				moved = true;
+				const once: Call = self[0];
+				{
+					let unwound = false;
+					try {
+						once(panicSite0, Location.std().library.fnOnceCallOnce);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(once);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(once);
+							}
+						}
+					}
+				}
+				return;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self[0]);
+						}
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self[0]);
+						}
+					}
+				}
+			}
+		}
+	},
+	ignore: function<Call extends {
+		"call"(caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
+		{
+			let unwound = false;
+			try {
+				print(Fmt.compose(["ignored holder\n"], [], []));
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(self, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(self, drop0);
+				}
+			}
+		}
+	}
+};
+type DroppingHolder<Call> = {
+	0: Option<Call>;
+};
+export function drop_2<Call extends {
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>(self: DroppingHolder<Call>, drop0?: (value: Call) => void): undefined {
+	print(Fmt.compose(["dropping holder\n"], [], []));
+	let call!: Call;
+	let live = false;
+	const place: DroppingHolder<Call> = self;
+	let patternValue: Option<Call> = Option.take(ref(() => {
+		return place[0];
+	}, (value: Option<Call>) => {
+		place[0] = value;
+	}));
+	if (true && patternValue !== null && (call = unwrapSome<Call>(patternValue), live = true, true)) {
+		{
+			let unwound2 = false;
+			try {
+				live = false;
+				const once: Call = call;
+				{
+					let unwound = false;
+					try {
+						once(panicSite1, Location.std().library.fnOnceCallOnce);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(once);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(once);
+							}
+						}
+					}
+				}
+				return;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(call);
+						}
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(call);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const loud: Loud = { 0: "normal" } satisfies Loud;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const loud2: Loud = loud;
+			let owned = true;
+			Holder.run<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>({ 0: Closure.owning((): undefined => {
+				owned = false;
+				dropGlue1(loud2);
+				return;
+			}, (): void => {
+				if (owned) {
+					dropGlue1(loud2);
+				}
+			}) } satisfies Holder<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>, (value: {
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]): void => {
+				Closure.drop(value);
+			});
+			const ignored: Loud = { 0: "ignored" } satisfies Loud;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					const ignored2: Loud = ignored;
+					let owned2 = true;
+					Holder.ignore<{
+						"call"(caller0?: Location, traitCaller?: Location): undefined;
+					}["call"]>({ 0: Closure.owning((): undefined => {
+						owned2 = false;
+						dropGlue1(ignored2);
+						return;
+					}, (): void => {
+						if (owned2) {
+							dropGlue1(ignored2);
+						}
+					}) } satisfies Holder<{
+						"call"(caller0?: Location, traitCaller?: Location): undefined;
+					}["call"]>, (value: {
+						"call"(caller0?: Location, traitCaller?: Location): undefined;
+					}["call"]): void => {
+						Closure.drop(value);
+					});
+					const dropped: Loud = { 0: "destructor" } satisfies Loud;
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							live3 = false;
+							const dropped2: Loud = dropped;
+							let owned3 = true;
+							dropGlue2({ 0: some(Closure.owning((): undefined => {
+								owned3 = false;
+								dropGlue1(dropped2);
+								return;
+							}, (): void => {
+								if (owned3) {
+									dropGlue1(dropped2);
+								}
+							})) } satisfies DroppingHolder<{
+								"call"(caller0?: Location, traitCaller?: Location): undefined;
+							}["call"]>);
+							print(Fmt.compose(["ran\n"], [], []));
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue1(dropped);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue1(dropped);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue1(ignored);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(ignored);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue1(loud);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue1(loud);
+				}
+			}
+		}
+	}
+}
+export function panicCaseGenericCallableDrop(): undefined {
+	const loud: Loud = { 0: "panic" } satisfies Loud;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const loud2: Loud = loud;
+			let owned = true;
+			Holder.run<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>({ 0: Closure.owning((): never => {
+				owned = false;
+				const _held: Loud = loud2;
+				{
+					let unwound = false;
+					try {
+						panicArguments(Fmt.compose(["generic callable panic"], [], []), panicSite2);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue1(_held);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue1(_held);
+						}
+					}
+				}
+			}, (): void => {
+				if (owned) {
+					dropGlue1(loud2);
+				}
+			}) } satisfies Holder<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>, (value: {
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]): void => {
+				Closure.drop(value);
+			});
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue1(loud);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue1(loud);
+				}
+			}
+		}
+	}
+}
+export function panicCaseGenericCallableHolderDrop(): undefined {
+	const loud: Loud = { 0: "holder panic" } satisfies Loud;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const loud2: Loud = loud;
+			let owned = true;
+			const _holder: Holder<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> = { 0: Closure.owning((): undefined => {
+				owned = false;
+				dropGlue1(loud2);
+				return;
+			}, (): void => {
+				if (owned) {
+					dropGlue1(loud2);
+				}
+			}) } satisfies Holder<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>;
+			{
+				let unwound = false;
+				try {
+					panicArguments(Fmt.compose(["generic holder panic"], [], []), panicSite3);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue4(_holder);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue4(_holder);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue1(loud);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue1(loud);
+				}
+			}
+		}
+	}
+}
+export function panicCaseGenericCallableDestructor(): undefined {
+	const loud: Loud = { 0: "destructor panic" } satisfies Loud;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const loud2: Loud = loud;
+			let owned = true;
+			const _holder: DroppingHolder<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> = { 0: some(Closure.owning((): undefined => {
+				owned = false;
+				dropGlue1(loud2);
+				return;
+			}, (): void => {
+				if (owned) {
+					dropGlue1(loud2);
+				}
+			})) } satisfies DroppingHolder<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>;
+			{
+				let unwound = false;
+				try {
+					panicArguments(Fmt.compose(["generic destructor panic"], [], []), panicSite4);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue2(_holder);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue2(_holder);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue1(loud);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue1(loud);
+				}
+			}
+		}
+	}
+}

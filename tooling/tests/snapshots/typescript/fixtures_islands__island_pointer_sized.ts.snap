@@ -1,0 +1,304 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { Isize, U8, U64, Usize, Fmt, print, Island, Vec, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_pointer_sized.rs", 74, 9);
+const panicSite1 = Location.at("fixtures/islands/src/island_pointer_sized.rs", 86, 9);
+function bump(value: number | bigint): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:337", Island.usize.lower(value)));
+}
+function bumpSigned(value: number | bigint): number | bigint {
+	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:338", Island.isize.lower(value)));
+}
+function largest(): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:339"));
+}
+function lowest(): number | bigint {
+	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:340"));
+}
+function unitsCapacity(): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:341"));
+}
+function pointerBytes(): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:342"));
+}
+function totalSizes(sizes: [number, number | bigint][]): bigint {
+	const call = Island.begin();
+	Island.ownedVec(Island.of<[number, number | bigint]>({
+		encode: (writer, value) => {
+			Island.u8.encode(writer, value[0]);
+			Island.usize.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return [Island.u8.decode(reader), Island.usize.decode(reader)];
+		}
+	})).encode(call, sizes);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:343", call);
+	const value2 = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export type Span = {
+	start: number | bigint;
+	length: number;
+};
+function spanEnd(span: Span): number | bigint {
+	const call = Island.begin();
+	Island.of<Span>({
+		encode: (writer, value) => {
+			Island.isize.encode(writer, value.start);
+			Island.u32.encode(writer, value.length);
+		},
+		decode: (reader) => {
+			return {
+				start: Island.isize.decode(reader),
+				length: Island.u32.decode(reader)
+			};
+		}
+	}).encode(call, span);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:345", call);
+	const value2 = Island.isize.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function halves(value: number | bigint): (number | bigint)[] {
+	const call = Island.begin();
+	Island.usize.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:346", call);
+	const value2 = Island.ownedVec(Island.usize).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function main(): undefined {
+	const unsigned: (number | bigint)[] = [
+		0,
+		1,
+		4294967295,
+		4294967296,
+		9007199254740991,
+		9007199254740992,
+		9007199254740993n,
+		Usize.sub(18446744073709551615n, 1, panicSite0),
+		18446744073709551615n
+	] satisfies (number | bigint)[];
+	loop: for (const item of unsigned.slice()) {
+		const value: number | bigint = item;
+		let v!: Arguments;
+		const args: [number | bigint, (number | bigint)[], number | bigint] = [
+			bump(value),
+			halves(value),
+			value
+		] satisfies [number | bigint, (number | bigint)[], number | bigint];
+		const args2: Argument[] = [
+			Fmt.arg(args[2], Usize.Display.fmt),
+			Fmt.arg(args[0], Usize.Display.fmt),
+			Fmt.arg(args[1], Vec.Debug(Usize.Debug).fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"usize ",
+			": bump ",
+			" halves ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	const signed: (number | bigint)[] = [
+		-9223372036854775808n,
+		Isize.Add.add(-9223372036854775808n, 1, panicSite1),
+		-9007199254740993n,
+		-1,
+		0,
+		9007199254740993n,
+		9223372036854775807n
+	] satisfies (number | bigint)[];
+	loop2: for (const item2 of signed.slice()) {
+		const value2: number | bigint = item2;
+		let v2!: Arguments;
+		const args3: [number | bigint, number | bigint] = [bumpSigned(value2), value2] satisfies [number | bigint, number | bigint];
+		const args4: Argument[] = [Fmt.arg(args3[1], Isize.Display.fmt), Fmt.arg(args3[0], Isize.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"isize ",
+			": bump ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint] = [largest(), lowest()] satisfies [number | bigint, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Isize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"edges: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint] = [unitsCapacity(), pointerBytes()] satisfies [number | bigint, number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"units capacity ",
+		", pointer bytes ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [bigint] = [totalSizes(Vec.made([
+		[1, 2] satisfies [number, number | bigint],
+		[3, 4294967296] satisfies [number, number | bigint],
+		[2, 18446744073709551615n] satisfies [number, number | bigint]
+	] satisfies [number, number | bigint][], {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(u8, usize)",
+		identity: "47bfd929b22ce7a23b26a1f02f5a6f6e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["sizes ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number | bigint, number | bigint] = [spanEnd({
+		start: -5,
+		length: 3
+	} satisfies Span), spanEnd({
+		start: 9223372036854775807n,
+		length: 1
+	} satisfies Span)] satisfies [number | bigint, number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Isize.Display.fmt), Fmt.arg(args11[1], Isize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"spans ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

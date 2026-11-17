@@ -1,0 +1,294 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Isize, U8, U64, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Vec, panicLiteral, Range, ref, ParseIntError, TryFromIntError, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, SliceMut, AtomicType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/pointer_integers.rs", 15, 6);
+const panicSite1 = Location.at("fixtures/src/pointer_integers.rs", 23, 16);
+const panicSite2 = Location.at("fixtures/src/pointer_integers.rs", 24, 20);
+const panicSite3 = Location.at("fixtures/src/pointer_integers.rs", 40, 18);
+const panicSite4 = Location.at("fixtures/src/pointer_integers.rs", 40, 30);
+const panicSite5 = Location.at("fixtures/src/pointer_integers.rs", 45, 19);
+const panicSite6 = Location.at("fixtures/src/pointer_integers.rs", 45, 10);
+const panicSite7 = Location.at("fixtures/src/pointer_integers.rs", 47, 35);
+const panicSite8 = Location.at("fixtures/src/pointer_integers.rs", 56, 34);
+function hash(text: string): number | bigint {
+	let value: number | bigint = 0;
+	loop: for (const item of Str.bytes(text)) {
+		const byte: number = item;
+		value = Usize.bitXor(Usize.rotateLeft(value, 5), Usize.cast(byte, "u8"));
+		value = Usize.wrappingMul(value, 5871781006564002453n);
+	}
+	return value;
+}
+function indexed(values: number[] | SliceMut<number>, index: number | bigint): number {
+	return Vec.index(values, index, panicSite0);
+}
+export function main(): undefined {
+	loop: for (const item of [
+		"",
+		"a",
+		"rydshift",
+		"FxHash-style"
+	] satisfies string[]) {
+		const text: string = item;
+		let v!: Arguments;
+		const args: [number | bigint, string] = [hash(text), text] satisfies [number | bigint, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			": ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint] = [18446744073709551615n, -9223372036854775808n] satisfies [number | bigint, number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Isize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const safe: number | bigint = Usize.shl(1, 53, panicSite1);
+	let v3!: Arguments;
+	const args5: [number | bigint] = [Usize.Add.add(safe, 17, panicSite2)] satisfies [number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: number | bigint;
+	let patternValue: Result<number | bigint, ParseIntError> = Usize.fromStr("9007199254740995");
+	let matched: boolean = false;
+	let value!: number | bigint;
+	if (!matched && true && patternValue.ok && (value = patternValue.value, true)) {
+		matched = true;
+		v4 = value;
+	}
+	let error!: ParseIntError;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		matched = true;
+		let v5!: Arguments;
+		const args7: [ParseIntError] = [error] satisfies [ParseIntError];
+		const args8: Argument[] = [Fmt.arg(args7[0], ParseIntError.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+		return;
+	}
+	if (!matched) {
+		v4 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const parsed: number | bigint = v4;
+	let v6!: bigint;
+	let patternValue2: Result<bigint, TryFromIntError> = U64.tryCast(parsed, "usize");
+	let matched2: boolean = false;
+	let value2!: bigint;
+	if (!matched2 && true && patternValue2.ok && (value2 = patternValue2.value, true)) {
+		matched2 = true;
+		v6 = value2;
+	}
+	let error2!: TryFromIntError;
+	if (!matched2 && true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
+		matched2 = true;
+		let v7!: Arguments;
+		const args9: [TryFromIntError] = [error2] satisfies [TryFromIntError];
+		const args10: Argument[] = [Fmt.arg(args9[0], TryFromIntError.Display.fmt)] satisfies Argument[];
+		v7 = Fmt.compose(["", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+		return;
+	}
+	if (!matched2) {
+		v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const converted: bigint = v6;
+	let v8!: Arguments;
+	const args11: [number | bigint, bigint] = [parsed, converted] satisfies [number | bigint, bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], U64.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite3), Usize.Add.add(safe, 2, panicSite4))) {
+		const value3: number | bigint = item2;
+		let v9!: Arguments;
+		const args13: [number | bigint] = [value3] satisfies [number | bigint];
+		const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["", " "], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	print(Fmt.compose(["\n"], [], []));
+	let text2: RustString = RustString.from("exact");
+	const string_: Ref<RustString> = ref(() => {
+		return text2;
+	}, (value4: RustString) => {
+		text2 = value4;
+	});
+	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.Add.add(safe, 1, panicSite5)), panicSite6);
+	let v10!: Arguments;
+	const args15: [RustString] = [text2] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.Add.add(safe, 1, panicSite7), Usize);
+	let v11!: Arguments;
+	const args17: [number | bigint, number | bigint] = [Atomic.fetchAdd(atomic, 2, AtomicOrdering.Relaxed), Atomic.load(atomic, AtomicOrdering.Relaxed)] satisfies [number | bigint, number | bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+export function panicCaseIndexPastNumber(): undefined {
+	let v!: Arguments;
+	const args: [number] = [indexed([7] satisfies number[], Usize.Add.add(Usize.shl(1, 53, panicSite8), 1, panicSite8))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

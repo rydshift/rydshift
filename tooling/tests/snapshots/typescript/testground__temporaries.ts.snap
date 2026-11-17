@@ -249,6 +249,7 @@ function borrowsInConditions(items: RefCell<number[]>, cache: RefCell<HashMap<Ru
 			break loop;
 		}
 	}
+	const items2: RefCell<number[]> = items;
 	const push: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"] = (value: number): undefined => {
@@ -256,7 +257,7 @@ function borrowsInConditions(items: RefCell<number[]>, cache: RefCell<HashMap<Ru
 		{
 			let unwound6 = false;
 			try {
-				const t6: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite6);
+				const t6: BorrowRefMut<number[]> = RefCell.borrowMut(items2, panicSite6);
 				tmp6 = t6;
 				return Vec.push(t6.v, value);
 			} catch (thrown6) {
@@ -277,6 +278,7 @@ function borrowsInConditions(items: RefCell<number[]>, cache: RefCell<HashMap<Ru
 		}
 	};
 	push(7);
+	const items3: RefCell<number[]> = items;
 	const length: {
 		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 	}["call"] = (): number | bigint => {
@@ -284,7 +286,7 @@ function borrowsInConditions(items: RefCell<number[]>, cache: RefCell<HashMap<Ru
 		{
 			let unwound7 = false;
 			try {
-				const t7: BorrowRef<number[]> = RefCell.borrow(items, panicSite7);
+				const t7: BorrowRef<number[]> = RefCell.borrow(items3, panicSite7);
 				tmp7 = t7;
 				return IntegerCrossing.wideHybrid(Vec.len(t7.v));
 			} catch (thrown7) {
@@ -2150,7 +2152,7 @@ export function mainFuture(): Future<undefined> {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, i32)",
-			identity: "357aba87ccf40fd77864bef27d0ea6ed",
+			identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>));
 		let v!: Arguments;

@@ -1,0 +1,735 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Str, Closure, Island, Vec, some, ok, err, unwinding, Option, Result, Tuple, LazyCell, Discriminant, HashMap, HashSet, BTreeSet, Iter, Layouts, Location, RandomState, Browser, OsStr, Path, PathAncestors, Env } from "@rydshift/mirror";
+import type { PathComponent, PathComponents, SplitPaths, SliceMut, Wire, Host, SpawnedWorker, WorkerScope, SortLayout, EncodeUtf16, MapIter, FilterIter, ChainIter, TakeIter, FlatMapIter, BTreeSetDifference, Remade } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import { EventListener } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/events.ts";
+import { onMessage2 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker.ts";
+import { impl1 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/worker/sides.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+const panicSite0 = Location.at("fixtures/browser/src/adapted_workers.rs", 22, 5);
+const panicSite1 = Location.at("fixtures/browser/src/adapted_workers.rs", 72, 36);
+const panicSite2 = Location.at("fixtures/browser/src/adapted_workers.rs", 72, 65);
+const panicSite3 = Location.at("fixtures/browser/src/adapted_workers.rs", 107, 18);
+const panicSite4 = Location.at("fixtures/browser/src/adapted_workers.rs", 108, 39);
+const panicSite5 = Location.at("fixtures/browser/src/adapted_workers.rs", 109, 39);
+const panicSite6 = Location.at("fixtures/browser/src/adapted_workers.rs", 110, 44);
+const panicSite7 = Location.at("fixtures/browser/src/adapted_workers.rs", 111, 43);
+const panicSite8 = Location.at("fixtures/browser/src/adapted_workers.rs", 112, 39);
+const panicSite9 = Location.at("fixtures/browser/src/adapted_workers.rs", 147, 28);
+function dropGlue0<F>(value: [LazyCell<number>, number[] | SliceMut<number>, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"], F], drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[3]);
+	}
+}
+function doubled(value: number): number {
+	return U32.saturatingMul(value, 2);
+}
+function even(value: number): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(U32.rem(value, 2, panicSite0), 0);
+}
+type Adapted = [MapIter<number, number>, FilterIter<number>, TakeIter<number>];
+function nextPower(value: number): Option<number> {
+	return U32.checkedMul(value, 2);
+}
+export function summed(scope: WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>): undefined {
+	const replying: WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number> = scope;
+	const s: WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number> = scope;
+	const make = (replying2: WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>): Remade<{
+		"call"(arg0: [MapIter<number, number>, FilterIter<number>, TakeIter<number>], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]> => {
+		return Closure.remade((parameter: [MapIter<number, number>, FilterIter<number>, TakeIter<number>]): undefined => {
+			let mapped!: MapIter<number, number>;
+			let filtered!: FilterIter<number>;
+			let powers!: TakeIter<number>;
+			const patternValue = parameter;
+			true && (mapped = patternValue[0], true) && (filtered = patternValue[1], true) && (powers = patternValue[2], true);
+			const sum: number = Iter.fold(Iter.chain(Iter.chain(mapped, filtered), powers), 0, pointed$7698322454115903063_308);
+			Browser.postMessage(replying2, sum);
+			return;
+		}, (): Remade<{
+			"call"(arg0: [MapIter<number, number>, FilterIter<number>, TakeIter<number>], caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]> => {
+			const made: [WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>] = Tuple.Clone<[WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>]>([impl1<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			return make(made[0]);
+		});
+	};
+	EventListener.forget(onMessage2<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number, Remade<{
+		"call"(arg0: [MapIter<number, number>, FilterIter<number>, TakeIter<number>], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>>(s, make(replying), {
+		size: 104,
+		align: 8,
+		niche: {
+			offset: 80,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "(core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<u32>, fn(u32) -> u32>, core::iter::adapters::filter::Filter<alloc::vec::into_iter::IntoIter<u32>, fn(&'_ u32) -> bool>, core::iter::adapters::take::Take<core::iter::sources::successors::Successors<u32, fn(&'_ u32) -> core::option::Option<u32>>>)",
+		identity: "45f5abc386ae1a922356166730b74a3b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		uninhabited: true,
+		copy: false,
+		freeze: true,
+		name: "fixtures_browser::adapted_workers::summed::{{closure}}",
+		identity: "15ba44a898a804640018120444dd7469",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	return;
+}
+export function adaptersThrough(scope: Host.Global): Result<SpawnedWorker<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>, Error_> {
+	const try_: Result<SpawnedWorker<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>, unknown> = Browser.attempt(() => {
+		return Browser.spawnWorker(Browser.workerEntry(summed, () => {
+			return new Worker(new URL("./adapted_workers.worker.summed.ts", import.meta.url), { type: "module" });
+		}), Island.of<[MapIter<number, number>, FilterIter<number>, TakeIter<number>]>({
+			encode: (writer, value) => {
+				(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.mapped(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>(), void 0, void 0)])) as Wire<MapIter<number, number>>).encode(writer, value[0]);
+				(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.filtered(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				}["call"]>(), void 0)])) as Wire<FilterIter<number>>).encode(writer, value[1]);
+				(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.successors(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+				}["call"]>(), void 0)])) as Wire<TakeIter<number>>).encode(writer, value[2]);
+			},
+			decode: (reader) => {
+				return [
+					(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.mapped(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(), void 0, void 0)])) as Wire<MapIter<number, number>>).decode(reader),
+					(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.filtered(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"]>(), void 0)])) as Wire<FilterIter<number>>).decode(reader),
+					(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.successors(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+					}["call"]>(), void 0)])) as Wire<TakeIter<number>>).decode(reader)
+				];
+			}
+		}), Island.u32);
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	const worker: SpawnedWorker<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number> = try_.value;
+	let mapped: MapIter<number, number> = Iter.map(Vec.intoIter<number>(Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), doubled);
+	Iter.next(mapped);
+	const filtered: FilterIter<number> = Iter.filter(Vec.intoIter<number>(Vec.made([
+		4,
+		5,
+		6
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), even);
+	const powers: TakeIter<number> = Iter.take(Iter.successors(some(1), nextPower), IntegerCrossing.narrowHybrid(5));
+	Browser.postMessage(worker, [
+		mapped,
+		filtered,
+		powers
+	] satisfies [MapIter<number, number>, FilterIter<number>, TakeIter<number>]);
+	return ok(worker);
+}
+type Operated = [BTreeSetDifference<number>, ChainIter<number>];
+export function countedSets(scope: WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>): undefined {
+	const replying: WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number> = scope;
+	const s: WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number> = scope;
+	const make = (replying2: WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>): Remade<{
+		"call"(arg0: [BTreeSetDifference<number>, ChainIter<number>], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]> => {
+		return Closure.remade((parameter: [BTreeSetDifference<number>, ChainIter<number>]): undefined => {
+			let difference!: BTreeSetDifference<number>;
+			let union!: ChainIter<number>;
+			const patternValue = parameter;
+			true && (difference = patternValue[0], true) && (union = patternValue[1], true);
+			const count: number | bigint = Usize.saturatingAdd(IntegerCrossing.wideHybrid(Iter.count(difference, void 0, panicSite1)), IntegerCrossing.wideHybrid(Iter.count(union, void 0, panicSite2)));
+			Browser.postMessage(replying2, Result.unwrapOr(U32.tryCast(count, "usize"), 4294967295));
+			return;
+		}, (): Remade<{
+			"call"(arg0: [BTreeSetDifference<number>, ChainIter<number>], caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]> => {
+			const made: [WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>] = Tuple.Clone<[WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>]>([impl1<[BTreeSetDifference<number>, ChainIter<number>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			return make(made[0]);
+		});
+	};
+	EventListener.forget(onMessage2<[BTreeSetDifference<number>, ChainIter<number>], number, Remade<{
+		"call"(arg0: [BTreeSetDifference<number>, ChainIter<number>], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>>(s, make(replying), {
+		size: 248,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 3n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::collections::btree::set::Difference<'_, u32>, std::collections::hash::set::Union<'_, u32, std::hash::random::RandomState>)",
+		identity: "ea9e43aae04142ffe8d83838bc5166eb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		uninhabited: true,
+		copy: false,
+		freeze: true,
+		name: "fixtures_browser::adapted_workers::counted_sets::{{closure}}",
+		identity: "ef5a423efd5369cd828ab02589f8d38d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	return;
+}
+export function setsThrough(scope: Host.Global): Result<SpawnedWorker<[BTreeSetDifference<number>, ChainIter<number>], number>, Error_> {
+	const try_: Result<SpawnedWorker<[BTreeSetDifference<number>, ChainIter<number>], number>, unknown> = Browser.attempt(() => {
+		return Browser.spawnWorker(Browser.workerEntry(countedSets, () => {
+			return new Worker(new URL("./adapted_workers.worker.countedSets.ts", import.meta.url), { type: "module" });
+		}), Island.of<[BTreeSetDifference<number>, ChainIter<number>]>({
+			encode: (writer, value) => {
+				(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.btreeDifference(Island.u32, Island.btreeSet(Island.u32, U32.Ord))])) as Wire<BTreeSetDifference<number>>).encode(writer, value[0]);
+				(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.hashSetOperation(Island.u32, Island.copiedHashSet(Island.u32, Island.randomState, U32.Hash, {
+					...U32.PartialEq,
+					isEq: true
+				}, RandomState.BuildHasher, HashMap.WIDE))])) as Wire<ChainIter<number>>).encode(writer, value[1]);
+			},
+			decode: (reader) => {
+				return [(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.btreeDifference(Island.u32, Island.btreeSet(Island.u32, U32.Ord))])) as Wire<BTreeSetDifference<number>>).decode(reader), (Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.hashSetOperation(Island.u32, Island.copiedHashSet(Island.u32, Island.randomState, U32.Hash, {
+					...U32.PartialEq,
+					isEq: true
+				}, RandomState.BuildHasher, HashMap.WIDE))])) as Wire<ChainIter<number>>).decode(reader)];
+			}
+		}), Island.u32);
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	const worker: SpawnedWorker<[BTreeSetDifference<number>, ChainIter<number>], number> = try_.value;
+	const first: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+		1,
+		2,
+		3,
+		4
+	] satisfies number[], void 0, "positional"), U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const second: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([2, 4] satisfies number[], void 0, "positional"), U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let difference: BTreeSetDifference<number> = BTreeSet.difference(first, second);
+	Iter.next(difference);
+	const left: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([5, 6] satisfies number[], void 0, "positional"), U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const right: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([6, 7] satisfies number[], void 0, "positional"), U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	Browser.postMessage(worker, [difference, HashSet.union(left, right)] satisfies [BTreeSetDifference<number>, ChainIter<number>]);
+	return ok(worker);
+}
+type Texts = [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths];
+export function measuredTexts(scope: WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>): undefined {
+	const replying: WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number> = scope;
+	const s: WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number> = scope;
+	const make = (replying2: WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>): Remade<{
+		"call"(arg0: [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]> => {
+		return Closure.remade((parameter: [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths]): undefined => {
+			let escaped!: FlatMapIter<string, Iterable<string>, string>;
+			let units!: EncodeUtf16;
+			let ascii!: FlatMapIter<number, Iterable<number>, number>;
+			let components!: PathComponents;
+			let ancestors!: PathAncestors;
+			let paths!: SplitPaths;
+			const patternValue = parameter;
+			true && (escaped = patternValue[0], true) && (units = patternValue[1], true) && (ascii = patternValue[2], true) && (components = patternValue[3], true) && (ancestors = PathAncestors.Clone.clone(patternValue[4]), true) && (paths = patternValue[5], true);
+			const total: number | bigint = Usize.saturatingAdd(Usize.saturatingAdd(Usize.saturatingAdd(Usize.saturatingAdd(Usize.saturatingAdd(IntegerCrossing.wideHybrid(Iter.count(escaped, void 0, panicSite3)), IntegerCrossing.wideHybrid(Iter.count(units, void 0, panicSite4))), IntegerCrossing.wideHybrid(Iter.count(ascii, void 0, panicSite5))), IntegerCrossing.wideHybrid(Iter.count(components, void 0, panicSite6))), IntegerCrossing.wideHybrid(Iter.count(PathAncestors.Clone.clone(ancestors), void 0, panicSite7))), IntegerCrossing.wideHybrid(Iter.count(paths, void 0, panicSite8)));
+			Browser.postMessage(replying2, Result.unwrapOr(U32.tryCast(total, "usize"), 4294967295));
+			return;
+		}, (): Remade<{
+			"call"(arg0: [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]> => {
+			const made: [WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>] = Tuple.Clone<[WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>]>([impl1<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			return make(made[0]);
+		});
+	};
+	EventListener.forget(onMessage2<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number, Remade<{
+		"call"(arg0: [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>>(s, make(replying), {
+		size: 224,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "(core::str::iter::EscapeDefault<'_>, core::str::iter::EncodeUtf16<'_>, core::slice::ascii::EscapeAscii<'_>, std::path::Components<'_>, std::path::Ancestors<'_>, std::env::SplitPaths<'_>)",
+		identity: "afde7e0c48dbbc9cb38d95534b5d175e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		uninhabited: true,
+		copy: false,
+		freeze: true,
+		name: "fixtures_browser::adapted_workers::measured_texts::{{closure}}",
+		identity: "b59509177e5d00e4ee571970b10f6b9c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	return;
+}
+export function textThrough(scope: Host.Global): Result<SpawnedWorker<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>, Error_> {
+	const try_: Result<SpawnedWorker<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>, unknown> = Browser.attempt(() => {
+		return Browser.spawnWorker(Browser.workerEntry(measuredTexts, () => {
+			return new Worker(new URL("./adapted_workers.worker.measuredTexts.ts", import.meta.url), { type: "module" });
+		}), Island.of<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths]>({
+			encode: (writer, value) => {
+				(Island.steppedIter(Island.items(Island.char, void 0, void 0, [Island.flatMapped(Island.items(Island.char, void 0, void 0, []), Island.fixed(Island.escapeCharDefault), Island.items(Island.char, void 0, void 0, []), {
+					into: Island.iterableItself,
+					dropInner: void 0,
+					holds: void 0
+				}, Island.cloneShared())])) as Wire<FlatMapIter<string, Iterable<string>, string>>).encode(writer, value[0]);
+				(Island.steppedIter(Island.items(Island.u16, void 0, void 0, [Island.encodedUtf16()])) as Wire<EncodeUtf16>).encode(writer, value[1]);
+				(Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.flatMapped(Island.items(Island.u8, void 0, void 0, []), Island.fixed(Island.escapeByte), Island.items(Island.u8, void 0, void 0, []), {
+					into: Island.iterableItself,
+					dropInner: void 0,
+					holds: void 0
+				}, Island.cloneShared())])) as Wire<FlatMapIter<number, Iterable<number>, number>>).encode(writer, value[2]);
+				(Island.steppedIter(Island.items(Island.pathComponent, void 0, void 0, [Island.pathComponents()])) as Wire<PathComponents>).encode(writer, value[3]);
+				(Island.steppedIter(Island.items(Island.osBytes, void 0, void 0, [Island.pathAncestors()])) as Wire<PathAncestors>).encode(writer, value[4]);
+				(Island.steppedIter(Island.items(Island.osBuffer, void 0, void 0, [Island.splitPaths()])) as Wire<SplitPaths>).encode(writer, value[5]);
+			},
+			decode: (reader) => {
+				return [
+					(Island.steppedIter(Island.items(Island.char, void 0, void 0, [Island.flatMapped(Island.items(Island.char, void 0, void 0, []), Island.fixed(Island.escapeCharDefault), Island.items(Island.char, void 0, void 0, []), {
+						into: Island.iterableItself,
+						dropInner: void 0,
+						holds: void 0
+					}, Island.cloneShared())])) as Wire<FlatMapIter<string, Iterable<string>, string>>).decode(reader),
+					(Island.steppedIter(Island.items(Island.u16, void 0, void 0, [Island.encodedUtf16()])) as Wire<EncodeUtf16>).decode(reader),
+					(Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.flatMapped(Island.items(Island.u8, void 0, void 0, []), Island.fixed(Island.escapeByte), Island.items(Island.u8, void 0, void 0, []), {
+						into: Island.iterableItself,
+						dropInner: void 0,
+						holds: void 0
+					}, Island.cloneShared())])) as Wire<FlatMapIter<number, Iterable<number>, number>>).decode(reader),
+					(Island.steppedIter(Island.items(Island.pathComponent, void 0, void 0, [Island.pathComponents()])) as Wire<PathComponents>).decode(reader),
+					(Island.steppedIter(Island.items(Island.osBytes, void 0, void 0, [Island.pathAncestors()])) as Wire<PathAncestors>).decode(reader),
+					(Island.steppedIter(Island.items(Island.osBuffer, void 0, void 0, [Island.splitPaths()])) as Wire<SplitPaths>).decode(reader)
+				];
+			}
+		}), Island.u32);
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	const worker: SpawnedWorker<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number> = try_.value;
+	let escaped: FlatMapIter<string, Iterable<string>, string> = Str.escapeDefault("tab	quote\"");
+	Iter.next(escaped);
+	let units: EncodeUtf16 = Str.encodeUtf16("é😀");
+	Iter.next(units);
+	const ascii: FlatMapIter<number, Iterable<number>, number> = Vec.escapeAscii([
+		0,
+		111,
+		107
+	]);
+	let components: PathComponents = Path.components(OsStr.ofText("/usr/local/bin"));
+	Iter.next(components);
+	const ancestors: PathAncestors = Path.ancestors(OsStr.ofText("/a/b/c"));
+	const paths: SplitPaths = Env.splitPaths(OsStr.ofText("/one:/two"));
+	Browser.postMessage(worker, [
+		escaped,
+		units,
+		ascii,
+		components,
+		PathAncestors.Clone.clone(ancestors),
+		paths
+	] satisfies [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths]);
+	return ok(worker);
+}
+type Values<F> = [LazyCell<number>, number[] | SliceMut<number>, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"], F];
+function fortyTwo(): number {
+	return 42;
+}
+export function applied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(scope: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"], F], number>, layout0: SortLayout, drop0?: (value: F) => void): undefined {
+	const replying: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], F], number> = scope;
+	const s: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], F], number> = scope;
+	const make = (replying2: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], F], number>): Remade<{
+		"call"(arg0: [LazyCell<number>, number[] | SliceMut<number>, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		}["call"], F], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]> => {
+		return Closure.remade((parameter: [LazyCell<number>, number[] | SliceMut<number>, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		}["call"], F]): undefined => {
+			let moved = false;
+			moved = true;
+			let lazy!: LazyCell<number>;
+			let bytes!: number[] | SliceMut<number>;
+			let wrapped!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"];
+			let captured!: F;
+			const patternValue = parameter;
+			true && (lazy = patternValue[0], true) && (bytes = patternValue[1], true) && (wrapped = patternValue[2], true) && (captured = patternValue[3], true);
+			{
+				let unwound2 = false;
+				try {
+					{
+						let unwound = false;
+						try {
+							const made: number = Option.unwrapOr(wrapped(LazyCell.force(lazy)), 0);
+							Browser.postMessage(replying2, captured(U32.saturatingAdd(made, Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Vec.len(bytes)), "usize"), 0)), panicSite9, Location.std().library.fnCall));
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop0 !== void 0) {
+									drop0(captured);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop0 !== void 0) {
+									drop0(captured);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (!moved) {
+							if (drop0 !== void 0) {
+								drop0(parameter[3]);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (!moved) {
+							if (drop0 !== void 0) {
+								drop0(parameter[3]);
+							}
+						}
+					}
+				}
+			}
+		}, (): Remade<{
+			"call"(arg0: [LazyCell<number>, number[] | SliceMut<number>, {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"], F], caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]> => {
+			const made2: [WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"], F], number>] = Tuple.Clone<[WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"], F], number>]>([impl1<[LazyCell<number>, number[] | SliceMut<number>, {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"], F], number>((value: [LazyCell<number>, number[] | SliceMut<number>, {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"], F]): void => {
+				dropGlue0(value, drop0);
+			})], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			return make(made2[0]);
+		});
+	};
+	EventListener.forget(onMessage2<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], F], number, Remade<{
+		"call"(arg0: [LazyCell<number>, number[] | SliceMut<number>, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		}["call"], F], caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>>(s, make(replying), Layouts.tuple([
+		{
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: false,
+			name: "core::cell::lazy::LazyCell<u32>",
+			identity: "a2c3f2e6778ff4bc089577a9a7b0746e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		{
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::io::io_slice::IoSlice<'_>",
+			identity: "cedb83ac1414e9830ebc4952ec01df23",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		{
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "fn(u32) -> core::option::Option<u32>",
+			identity: "5904ee757cbaa6b48203d93eeca3bb92",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		layout0
+	]), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Layouts.laid({
+		size: 0,
+		align: 1,
+		uninhabited: true
+	}, false, true, [
+		"fixtures_browser::adapted_workers::applied<",
+		layout0,
+		">::{{closure}}"
+	]), (value: [LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], F]): void => {
+		dropGlue0(value, drop0);
+	}));
+	return;
+}
+export function valuesThrough(scope: Host.Global): Result<undefined, Error_> {
+	const offset: number = 7;
+	const step: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = closureOf$7698322454115903063_683(offset);
+	const try_: Result<SpawnedWorker<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]], number>, unknown> = Browser.attempt(() => {
+		return Browser.spawnWorker(Browser.workerEntry(pointed$7698322454115903063_694, () => {
+			return new Worker(new URL("./adapted_workers.worker.made694.ts", import.meta.url), { type: "module" });
+		}), Island.of<[LazyCell<number>, number[] | SliceMut<number>, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		}["call"], {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]]>({
+			encode: (writer2, value3) => {
+				Island.lazyCell(Island.u32, Island.functionValue<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>()).encode(writer2, value3[0]);
+				Island.vec(Island.u8).encode(writer2, value3[1]);
+				Island.functionValue<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+				}["call"]>().encode(writer2, value3[2]);
+				Island.functionValue<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>().encode(writer2, value3[3]);
+			},
+			decode: (reader2) => {
+				return [
+					Island.lazyCell(Island.u32, Island.functionValue<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>()).decode(reader2),
+					Island.vec(Island.u8).decode(reader2),
+					Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+					}["call"]>().decode(reader2),
+					Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>().decode(reader2)
+				];
+			}
+		}), Island.u32);
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	const worker: SpawnedWorker<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]], number> = try_.value;
+	const lazy: LazyCell<number> = LazyCell.new(fortyTwo);
+	const bytes: number[] | SliceMut<number> = [
+		108,
+		101,
+		110,
+		116
+	];
+	Browser.postMessage(worker, [
+		lazy,
+		bytes,
+		pointed$7698322454115903063_718,
+		step
+	] satisfies [LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]]);
+	return ok(void 0);
+}
+Island.registerValue("7698322454115903063:0", doubled);
+Island.registerValue("7698322454115903063:1", even);
+Island.registerValue("7698322454115903063:3", nextPower);
+Island.registerValue("7698322454115903063:4", summed);
+Island.registerValue("7698322454115903063:7", countedSets);
+Island.registerValue("7698322454115903063:10", measuredTexts);
+Island.registerValue("7698322454115903063:13", fortyTwo);
+const pointed$7698322454115903063_308: {
+	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number, argument1_: number): number => {
+	return U32.wrappingAdd(argument0_, argument1_);
+};
+Island.registerValue("7698322454115903063:308", pointed$7698322454115903063_308);
+const closureOf$7698322454115903063_683 = (offset2: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const offset3: number = offset2;
+	return Island.closureMade("7698322454115903063:683", [offset2], (value: number): number => {
+		return U32.saturatingAdd(value, offset3);
+	});
+};
+Island.registerClosure("7698322454115903063:683", Island.of<[number]>({
+	encode: (writer, value2) => {
+		Island.u32.encode(writer, value2[0]);
+	},
+	decode: (reader) => {
+		return [Island.u32.decode(reader)];
+	}
+}), closureOf$7698322454115903063_683);
+const pointed$7698322454115903063_694: {
+	"call"(arg0: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]], number>, caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"], {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]], number>): undefined => {
+	return applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures_browser::adapted_workers::values_through::{{closure}}",
+		identity: "04c27c05f20942632dd83d6e6cecb910",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+};
+Island.registerValue("7698322454115903063:694", pointed$7698322454115903063_694);
+const pointed$7698322454115903063_718: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"] = (value4: number): Option<number> => {
+	return some(value4);
+};
+Island.registerValue("7698322454115903063:718", pointed$7698322454115903063_718);

@@ -64,7 +64,7 @@ export function main(): undefined {
 		Duration.fromMicros(250n)
 	] satisfies Duration[];
 	const total: Duration = Duration.sum(Vec.iter(parts));
-	const owned: Duration = Duration.sum(Vec.intoIter(parts.map((element: Duration): Duration => {
+	const owned: Duration = Duration.sum(Vec.intoIter<Duration>(parts.map((element: Duration): Duration => {
 		return element;
 	})));
 	let v2!: Arguments;

@@ -2,54 +2,54 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I64, U8, U32, U64, F32, F64, Char, RustString, Fmt, print, Island, Vec, unwinding, Range, Discriminant, RangeTo, Location } from "@rydshift/mirror";
+import { I64, U8, U32, U64, IntegerCrossing, F32, F64, Char, RustString, Fmt, print, Island, Vec, unwinding, Range, Discriminant, RangeTo, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_slices.rs", 107, 49);
-const panicSite1 = Location.at("fixtures/islands/src/island_slices.rs", 115, 65);
-const panicSite2 = Location.at("fixtures/islands/src/island_slices.rs", 127, 23);
-const panicSite3 = Location.at("fixtures/islands/src/island_slices.rs", 130, 22);
-const panicSite4 = Location.at("fixtures/islands/src/island_slices.rs", 138, 35);
-const panicSite5 = Location.at("fixtures/islands/src/island_slices.rs", 145, 35);
+const panicSite0 = Location.at("fixtures/islands/src/island_slices.rs", 109, 49);
+const panicSite1 = Location.at("fixtures/islands/src/island_slices.rs", 117, 65);
+const panicSite2 = Location.at("fixtures/islands/src/island_slices.rs", 129, 23);
+const panicSite3 = Location.at("fixtures/islands/src/island_slices.rs", 132, 22);
+const panicSite4 = Location.at("fixtures/islands/src/island_slices.rs", 140, 35);
+const panicSite5 = Location.at("fixtures/islands/src/island_slices.rs", 147, 35);
 function dropGlue0(value: Holder): void {
 	drop(value);
 }
-function total(bytes: number[]): bigint {
+function total(bytes: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:359", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:380", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function spread(values: bigint[]): bigint {
+function spread(values: bigint[] | SliceMut<bigint>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.i64).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:360", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:381", call);
 	const value = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function mean(values: number[]): number {
+function mean(values: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:361", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:382", call);
 	const value = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function lastLetter(letters: string[]): string {
+function lastLetter(letters: string[] | SliceMut<string>): string {
 	const call = Island.begin();
 	Island.vec(Island.char).encode(call, letters);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:362", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:383", call);
 	const value = Island.char.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function countSet(flags: boolean[]): number {
+function countSet(flags: boolean[] | SliceMut<boolean>): number {
 	const call = Island.begin();
 	Island.vec(Island.bool).encode(call, flags);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:363", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:384", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -57,16 +57,16 @@ function countSet(flags: boolean[]): number {
 function widest(text: string): number {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:364", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:385", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function common(left: number[], right: number[]): number {
+function common(left: number[] | SliceMut<number>, right: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, left);
 	Island.vec(Island.u16).encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:365", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:386", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -74,7 +74,7 @@ function common(left: number[], right: number[]): number {
 function halve(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.f32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:366", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:387", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.f32).decode(changed));
 	});
 	Island.finish(answer);
@@ -83,7 +83,7 @@ function scale(values: number[] | SliceMut<number>, by: number): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
 	Island.u32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:367", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:388", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);
@@ -91,7 +91,7 @@ function scale(values: number[] | SliceMut<number>, by: number): undefined {
 function shout(letters: string[] | SliceMut<string>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.char).encode(call, Vec.toVec(letters));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:368", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:389", call, (changed) => {
 		Vec.copyFromSlice(letters, Island.vec(Island.char).decode(changed));
 	});
 	Island.finish(answer);
@@ -99,16 +99,16 @@ function shout(letters: string[] | SliceMut<string>): undefined {
 function doubleEach(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:369", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:390", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);
 }
-function labelled(values: number[], label: string): RustString {
+function labelled(values: number[] | SliceMut<number>, label: string): RustString {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, values);
 	Island.text.encode(call, label);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:370", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:391", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -165,7 +165,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [bigint] = [total(Vec.indexRange(bytes, Range.new(1, 3), panicSite0))] satisfies [bigint];
+	const args3: [bigint] = [total(Vec.indexRange(bytes, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite0))] satisfies [bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["total of a part: ", "\n"], args4, [{
 		arg: 0,
@@ -284,7 +284,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string] = [lastLetter(Vec.indexRange(letters, RangeTo.new(1), panicSite1))] satisfies [string];
+	const args17: [string] = [lastLetter(Vec.indexRange(letters, IntegerCrossing.narrowRangeHybrid(RangeTo.new(1)), panicSite1))] satisfies [string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Char.Debug.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["last letter of a part: ", "\n"], args18, [{
 		arg: 0,
@@ -441,7 +441,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v16);
-	scale(Vec.indexMutRange(numbers, Range.new(1, 4), panicSite2), 10);
+	scale(Vec.indexMutRange(numbers, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 4)), panicSite2), 10);
 	let v17!: Arguments;
 	const args33: [number[]] = [numbers] satisfies [number[]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -462,7 +462,7 @@ export function main(): undefined {
 		8,
 		9
 	] satisfies number[];
-	scale(Vec.indexMutRange(counts, RangeTo.new(2), panicSite3), 2);
+	scale(Vec.indexMutRange(counts, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite3), 2);
 	let v18!: Arguments;
 	const args35: [number[]] = [counts] satisfies [number[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -522,7 +522,7 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [RustString] = [labelled(Vec.indexRange(bytes, RangeTo.new(2), panicSite4), "first")] satisfies [RustString];
+	const args41: [RustString] = [labelled(Vec.indexRange(bytes, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite4), "first")] satisfies [RustString];
 	const args42: Argument[] = [Fmt.arg(args41[0], RustString.Display.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args42, [{
 		arg: 0,
@@ -556,7 +556,7 @@ export function panicCaseWhatASliceHadChangedBeforeAPanicStaysChanged(): undefin
 	{
 		let unwound = false;
 		try {
-			doubleEach(Vec.indexMutRange(holder.values, RangeTo.new(2), panicSite5));
+			doubleEach(Vec.indexMutRange(holder.values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite5));
 			let v!: Arguments;
 			const args: [number[]] = [holder.values] satisfies [number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];

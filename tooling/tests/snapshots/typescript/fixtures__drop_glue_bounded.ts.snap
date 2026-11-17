@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, F64, Char, Str, Fmt, Destructor, format, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Discriminant, Reverse, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, F64, Char, Str, RustString, Fmt, Destructor, print, Island, Vec, panicLiteral, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_glue_bounded.rs", 42, 25);
 function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
@@ -74,10 +75,10 @@ function dropGlue8(value: Guard<number>[]): void {
 		dropGlue7(element);
 	});
 }
-function dropGlue10(value: Guard<string>): void {
+function dropGlue10(value: Guard<RustString>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue9(value: Holder<string>): void {
+function dropGlue9(value: Holder<RustString>): void {
 	let failure!: unknown;
 	try {
 		dropGlue1(value.fixed);
@@ -105,11 +106,11 @@ function dropGlue13(value: Pair<string, number>): void {
 export type Guard<T> = {
 	0: T;
 	readonly [Destructor.RECORDS]: [{
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
 	}];
 };
 export function drop<T>(self: Guard<T>, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, drop0?: (value: T) => void): undefined {
 	let v!: Arguments;
 	const args: [T] = [self[0]] satisfies [T];
@@ -128,11 +129,11 @@ export function drop<T>(self: Guard<T>, dictionary1: {
 	print(v);
 	return;
 }
-export function describe(self: number): string {
-	let v!: string;
+export function describe(self: number): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["byte ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -144,12 +145,9 @@ export function describe(self: number): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export const impl1 = { describe: (arg0: number) => {
-	return describe(arg0);
-} };
 export type Pair<
 	A,
 	B
@@ -157,33 +155,39 @@ export type Pair<
 	first: A;
 	second: B;
 	readonly [Destructor.RECORDS]: [{
-		readonly fmt: (value: B, formatter: Formatter) => unknown;
+		"fmt"(value: B, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, DynBound<B, {
+		"describe"(arg0: B, caller0?: Location): RustString;
 	}, {
-		"describe"(arg0: B): string;
-	}, {
-		readonly fmt: (value: A, formatter: Formatter) => unknown;
+		"describe"(arg0: B, caller0?: Location): RustString;
+	}>, {
+		"fmt"(value: A, formatter: Formatter): unknown;
 	}];
 };
 export function drop_2<
 	B,
 	A
 >(self: Pair<A, B>, dictionary2: {
-	readonly fmt: (value: B, formatter: Formatter) => unknown;
+	"fmt"(value: B, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
-	"describe"(arg0: B): string;
+	"describe"(arg0: B, caller0?: Location): RustString;
 }, dictionary4: {
-	readonly fmt: (value: A, formatter: Formatter) => unknown;
+	"fmt"(value: A, formatter: Formatter): unknown;
 }, drop0?: (value: B) => void, drop1?: (value: A) => void): undefined {
 	let v!: Arguments;
-	const args: [A, B, string] = [
+	const args: [A, B, RustString] = [
 		self.first,
 		self.second,
-		dictionary3.describe(self.second)
-	] satisfies [A, B, string];
+		dictionary3.describe(self.second, panicSite0)
+	] satisfies [A, B, RustString];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], dictionary4.fmt),
 		Fmt.arg(args[1], dictionary2.fmt),
-		Fmt.arg(args[2], Str.Display.fmt)
+		Fmt.arg(args[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
 		"pair ",
@@ -231,17 +235,23 @@ export function drop_2<
 export type Slot<T> = {
 	readonly tag: "Empty";
 	readonly [Destructor.RECORDS]: [{
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	}];
 } | {
 	readonly tag: "Full";
 	0: T;
 	readonly [Destructor.RECORDS]: [{
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	}];
 };
 export function drop_3<T>(self: Slot<T>, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
@@ -297,7 +307,7 @@ export function drop_4(self: Noisy): undefined {
 	return;
 }
 function genericGuard<T>(value: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
@@ -347,9 +357,11 @@ function genericGuard<T>(value: T, dictionary1: {
 	}
 }
 function genericHolder<T>(value: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Holder<T> {
 	let live = true;
 	{
@@ -633,18 +645,13 @@ export function main(): undefined {
 		}
 	}
 	genericGuard<string>("x", Char.Display);
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new(1, 4), (argument0) => {
-		return {
-			0: argument0,
-			[Destructor.RECORDS]: [U32.Display]
-		};
-	}), dropGlue7, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$14629720482148429004_61057), dropGlue7, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_glue_bounded::Guard<u32>",
-		identity: "af3869dc0d0db7ac69a3b88ee7b55e14",
+		identity: "0d0ab4004df50092fc596f8bb2da4bcb",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live = true;
@@ -653,7 +660,7 @@ export function main(): undefined {
 		try {
 			live = false;
 			dropGlue8(guards);
-			const holder: Holder<string> = genericHolder<string>("own", Str.Display, Str.Clone);
+			const holder: Holder<RustString> = genericHolder<RustString>(RustString.from("own"), RustString.Display, RustString.Clone);
 			let live2 = true;
 			{
 				let unwound7 = false;
@@ -773,7 +780,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const args5: [number] = [rangeStart(Range.bounds(held, s))] satisfies [number];
+							const args5: [number] = [rangeStart(Range.bounds<Noisy>(held, s))] satisfies [number];
 							const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["", "\n"], args6, [{
 								arg: 0,
@@ -834,3 +841,15 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl1 = { describe: (arg0: number, caller0?: Location) => {
+	return describe(arg0);
+} };
+const pointed$14629720482148429004_61057: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
+}["call"] = (argument0: number) => {
+	return {
+		0: argument0,
+		[Destructor.RECORDS]: [U32.Display]
+	};
+};
+Island.registerValue("14629720482148429004:61057", pointed$14629720482148429004_61057);

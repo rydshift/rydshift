@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, ToLowercase, ToUppercase, Vec, Cmp, some, unwrapSome, unwinding, Option, Result, RangeInclusive, Range, ref, deref as mirrorDeref, Rc, RefCell, BorrowRefMut, ParseIntError, TryFromIntError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, DefaultHasher, RandomState } from "@rydshift/mirror";
+import { I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, ToLowercase, ToUppercase, Vec, Cmp, some, unwrapSome, unwinding, Option, Result, RangeInclusive, Range, ref, deref as mirrorDeref, Rc, RefCell, BorrowRefMut, ParseIntError, TryFromIntError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/std_bounds_extra.rs", 54, 33);
 const panicSite1 = Location.at("tooling/testground/src/std_bounds_extra.rs", 75, 11);
@@ -488,6 +488,18 @@ export function fromIter<
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: number) => void) | undefined;
@@ -537,6 +549,18 @@ export function extend<
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: number) => void) | undefined;
@@ -618,6 +642,18 @@ export function extend2<
 		readonly last?: ((iterator: Associated0) => Option<string>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<string>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<string>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<string>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<string>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<string>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<string>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<string>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: string) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: string) => void) | undefined;
@@ -718,7 +754,7 @@ export function source(self: Failure): Option<Dyn<ErrorVtable>> {
 				copy: false,
 				freeze: true,
 				name: "testground::std_bounds_extra::Failure",
-				identity: "f1aa702243f40e054267b33247a98828",
+				identity: "853a568584b0ac920fca892c189abf27",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -760,7 +796,7 @@ function chain<E>(error: E, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let current: Option<Dyn<ErrorVtable>> = dictionary1.source(error);
@@ -1238,7 +1274,7 @@ function indexes(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	appended<number[][]>(nested, 1, { indexMut: (left: number[][], right: number | bigint, at?: Location) => {
@@ -1499,7 +1535,7 @@ function indexes(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u8)",
-		identity: "e54898c4a256890b71c7fe828cb0a087",
+		identity: "e076d07b1b8013c389416e6efe2cffa1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const ordered: BTreeMap<RustString, number> = BTreeMap.from([[RustString.from("two"), 2] satisfies [RustString, number]] satisfies [RustString, number][], RustString.Ord, {
@@ -1517,7 +1553,7 @@ function indexes(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u8)",
-		identity: "e54898c4a256890b71c7fe828cb0a087",
+		identity: "e076d07b1b8013c389416e6efe2cffa1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -1903,7 +1939,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "d0dcaa86553186347735b7be082b5c89",
+		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1946,7 +1982,7 @@ function conversions(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "d0dcaa86553186347735b7be082b5c89",
+		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -2332,11 +2368,7 @@ function errors(): undefined {
 	const args: [RustString[], RustString[], Option<RustString>] = [
 		chain<Failure>(chained, impl12, impl11, impl10),
 		chain<Plain>({} satisfies Plain, impl15, impl14, impl13),
-		Option.map(source(chained), (argument0_: Dyn<ErrorVtable>): RustString => {
-			return RustString.toString(argument0_, Dyn.Display as {
-				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-			});
-		})
+		Option.map(source(chained), pointed$1743228593190514389_195057)
 	] satisfies [RustString[], RustString[], Option<RustString>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt),
@@ -2394,7 +2426,7 @@ function errors(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_bounds_extra::Failure",
-			identity: "f1aa702243f40e054267b33247a98828",
+			identity: "853a568584b0ac920fca892c189abf27",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2413,7 +2445,7 @@ function errors(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_bounds_extra::Plain",
-			identity: "d63b4419f105582f12e8e571edcde062",
+			identity: "202786aca537ecae56d2a8f555d7b1bd",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2454,11 +2486,7 @@ function errors(): undefined {
 	let v3!: Arguments;
 	const args5: [Option<RustString>] = [Option.map({ source: (value: Failure) => {
 		return impl12.source(value);
-	} }.source(boxedSource), (argument0_2: Dyn<ErrorVtable>): RustString => {
-		return RustString.toString(argument0_2, Dyn.Display as {
-			"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-		});
-	})] satisfies [Option<RustString>];
+	} }.source(boxedSource), pointed$1743228593190514389_195143)] satisfies [Option<RustString>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["forwarded ", "\n"], args6, [{
 		arg: 0,
@@ -2481,7 +2509,7 @@ function errors(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_bounds_extra::Failure",
-			identity: "f1aa702243f40e054267b33247a98828",
+			identity: "853a568584b0ac920fca892c189abf27",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2499,11 +2527,7 @@ function errors(): undefined {
 				return { source: (value: Dyn<ErrorVtable>) => {
 					return value.vtable.Error.source(value.data);
 				} }.source(Dyn.unwrapRc(value));
-			} }.source(sharedSource), (argument0_3: Dyn<ErrorVtable>): RustString => {
-				return RustString.toString(argument0_3, Dyn.Display as {
-					"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-				});
-			})] satisfies [Option<RustString>];
+			} }.source(sharedSource), pointed$1743228593190514389_195181)] satisfies [Option<RustString>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["shared ", "\n"], args8, [{
 				arg: 0,
@@ -2572,7 +2596,7 @@ function errors(): undefined {
 					copy: false,
 					freeze: true,
 					name: "core::num::error::ParseIntError",
-					identity: "0003eea988e0105f64dd70dcd1abc5c7",
+					identity: "11763fab497f8c985c4edb5ba352c3ad",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2655,7 +2679,7 @@ function errors(): undefined {
 						copy: false,
 						freeze: true,
 						name: "core::num::error::ParseIntError",
-						identity: "0003eea988e0105f64dd70dcd1abc5c7",
+						identity: "11763fab497f8c985c4edb5ba352c3ad",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					},
 					vtable: {
@@ -2795,7 +2819,7 @@ function errors(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::std_bounds_extra::Failure",
-					identity: "f1aa702243f40e054267b33247a98828",
+					identity: "853a568584b0ac920fca892c189abf27",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2817,7 +2841,7 @@ function errors(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::std_bounds_extra::Plain",
-							identity: "d63b4419f105582f12e8e571edcde062",
+							identity: "202786aca537ecae56d2a8f555d7b1bd",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -2830,20 +2854,7 @@ function errors(): undefined {
 					{
 						let unwound5 = false;
 						try {
-							const text: Dyn<ErrorVtable> = {
-								data: "broken",
-								layout: void 0,
-								vtable: {
-									source: (value: string) => {
-										return null;
-									},
-									Error: { source: (value: string) => {
-										return null;
-									} },
-									Debug: Str.Debug,
-									Display: Str.Display
-								}
-							};
+							const text: Dyn<ErrorVtable> = Dyn.textError("broken");
 							{
 								let unwound4 = false;
 								try {
@@ -3035,6 +3046,18 @@ export const impl5 = { fromIter: <
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: number) => void) | undefined;
@@ -3056,6 +3079,18 @@ export const impl6 = { extend: <
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: number) => void) | undefined;
@@ -3083,6 +3118,18 @@ export const impl9 = { extend: <
 		readonly last?: ((iterator: Associated0) => Option<string>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<string>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<string>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<string>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<string>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<string>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<string>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<string>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: string) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: string) => void) | undefined;
@@ -3110,3 +3157,27 @@ export const impl14 = { fmt: (arg0: Plain, arg1: Formatter) => {
 export const impl15 = { source: (value: Plain) => {
 	return null;
 } };
+const pointed$1743228593190514389_195057: {
+	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
+	return RustString.toString(argument0_, Dyn.Display as {
+		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+	});
+};
+Island.registerValue("1743228593190514389:195057", pointed$1743228593190514389_195057);
+const pointed$1743228593190514389_195143: {
+	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
+	return RustString.toString(argument0_2, Dyn.Display as {
+		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+	});
+};
+Island.registerValue("1743228593190514389:195143", pointed$1743228593190514389_195143);
+const pointed$1743228593190514389_195181: {
+	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
+	return RustString.toString(argument0_3, Dyn.Display as {
+		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+	});
+};
+Island.registerValue("1743228593190514389:195181", pointed$1743228593190514389_195181);

@@ -2,23 +2,23 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, F64, Bool, Str, Fmt, format, print, Cmp, some, ok, err, panicLiteral, Result, Location } from "@rydshift/mirror";
+import { I32, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Cmp, some, ok, err, panicLiteral, Result, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/complete_example.rs", 9, 5);
 export function calculateUserScore(basePoints: number, bonusMultiplier: number, timeFactor: number): number {
 	const calculatedBonus: number = I32.cast(F64.Mul.mul(F64.Mul.mul(basePoints, bonusMultiplier), timeFactor), "f64");
 	return I32.Add.add(basePoints, calculatedBonus, panicSite0);
 }
-export function validateEmailAddress(emailInput: string, requireDomain: boolean): boolean {
-	const hasAtSymbol: boolean = Str.contains(emailInput, "@");
-	const hasDotCom: boolean = Str.contains(emailInput, ".com");
+export function validateEmailAddress(emailInput: RustString, requireDomain: boolean): boolean {
+	const hasAtSymbol: boolean = Str.contains(emailInput.text, "@");
+	const hasDotCom: boolean = Str.contains(emailInput.text, ".com");
 	if (requireDomain) {
 		return hasAtSymbol && hasDotCom;
 	} else {
 		return hasAtSymbol;
 	}
 }
-export function processPaymentRequest(paymentAmount: number, currencyCode: string, userAccountId: number): PaymentResult {
+export function processPaymentRequest(paymentAmount: number, currencyCode: RustString, userAccountId: number): PaymentResult {
 	const processingFee: number = calculateProcessingFee(paymentAmount);
 	const totalAmount: number = F64.Add.add(paymentAmount, processingFee);
 	return {
@@ -34,17 +34,17 @@ export function processPaymentRequest(paymentAmount: number, currencyCode: strin
 }
 export type UserAccount = {
 	userId: number;
-	userName: string;
-	emailAddress: string;
-	firstName: string;
-	lastName: string;
-	dateOfBirth: Option<string>;
-	phoneNumber: Option<string>;
-	profilePictureUrl: Option<string>;
+	userName: RustString;
+	emailAddress: RustString;
+	firstName: RustString;
+	lastName: RustString;
+	dateOfBirth: Option<RustString>;
+	phoneNumber: Option<RustString>;
+	profilePictureUrl: Option<RustString>;
 	accountType: AccountType;
 	subscriptionStatus: SubscriptionStatus;
-	createdAt: string;
-	lastLoginTime: Option<string>;
+	createdAt: RustString;
+	lastLoginTime: Option<RustString>;
 	accountBalance: number;
 	loyaltyPoints: number;
 	isEmailVerified: boolean;
@@ -52,7 +52,7 @@ export type UserAccount = {
 	notificationPreferences: NotificationPreferences;
 };
 export const UserAccount = {
-	make: function(userName: string, emailAddress: string, firstName: string, lastName: string): UserAccount {
+	make: function(userName: RustString, emailAddress: RustString, firstName: RustString, lastName: RustString): UserAccount {
 		return {
 			userId: generateUserId(),
 			userName,
@@ -73,34 +73,34 @@ export const UserAccount = {
 			notificationPreferences: NotificationPreferences.make()
 		} satisfies UserAccount;
 	},
-	updatePersonalInformation: function(self: UserAccount, newFirstName: Option<string>, newLastName: Option<string>, newPhoneNumber: Option<string>): undefined {
-		let firstName!: string;
+	updatePersonalInformation: function(self: UserAccount, newFirstName: Option<RustString>, newLastName: Option<RustString>, newPhoneNumber: Option<RustString>): undefined {
+		let firstName!: RustString;
 		if (true && newFirstName !== null && (firstName = newFirstName, true)) {
 			self.firstName = firstName;
 		}
-		let lastName!: string;
+		let lastName!: RustString;
 		if (true && newLastName !== null && (lastName = newLastName, true)) {
 			self.lastName = lastName;
 		}
-		let phoneNumber!: string;
+		let phoneNumber!: RustString;
 		if (true && newPhoneNumber !== null && (phoneNumber = newPhoneNumber, true)) {
-			const value: Option<string> = some(phoneNumber);
+			const value: Option<RustString> = some(phoneNumber);
 			self.phoneNumber = value;
 			return;
 		}
 	},
-	getFullDisplayName: function(self: UserAccount): string {
-		let v!: string;
+	getFullDisplayName: function(self: UserAccount): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, string, string] = [
+		const args: [RustString, RustString, RustString] = [
 			self.firstName,
 			self.lastName,
 			self.userName
-		] satisfies [string, string, string];
+		] satisfies [RustString, RustString, RustString];
 		const args2: Argument[] = [
-			Fmt.arg(args[0], Str.Display.fmt),
-			Fmt.arg(args[1], Str.Display.fmt),
-			Fmt.arg(args[2], Str.Display.fmt)
+			Fmt.arg(args[0], RustString.Display.fmt),
+			Fmt.arg(args[1], RustString.Display.fmt),
+			Fmt.arg(args[2], RustString.Display.fmt)
 		] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -142,7 +142,7 @@ export const UserAccount = {
 				debugHex: null
 			}
 		]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
 	calculateLoyaltyRewardPoints: function(self: UserAccount, purchaseAmount: number): number {
@@ -207,8 +207,8 @@ export const UserAccount = {
 		self.notificationPreferences = newPreferences;
 		return;
 	},
-	recordLoginActivity: function(self: UserAccount, loginTimestamp: string): undefined {
-		const value: Option<string> = some(loginTimestamp);
+	recordLoginActivity: function(self: UserAccount, loginTimestamp: RustString): undefined {
+		const value: Option<RustString> = some(loginTimestamp);
 		self.lastLoginTime = value;
 		return;
 	},
@@ -252,62 +252,59 @@ export const NotificationPreferences = {
 	}
 };
 export type PaymentResult = {
-	transactionId: string;
+	transactionId: RustString;
 	originalAmount: number;
 	processingFee: number;
 	totalAmount: number;
-	currencyCode: string;
+	currencyCode: RustString;
 	userAccountId: number;
 	isSuccessful: boolean;
-	errorMessage: Option<string>;
+	errorMessage: Option<RustString>;
 };
 export type AccountType = "BasicUser" | "PremiumUser" | "BusinessUser" | "AdminUser";
 export type SubscriptionStatus = "ActiveSubscription" | "ExpiredSubscription" | "CancelledSubscription" | "PendingPayment";
 export type PaymentMethod = {
 	readonly tag: "CreditCard";
-	cardNumber: string;
-	expiryDate: string;
-	cardholderName: string;
+	cardNumber: RustString;
+	expiryDate: RustString;
+	cardholderName: RustString;
 } | {
 	readonly tag: "BankTransfer";
-	accountNumber: string;
-	routingNumber: string;
-	bankName: string;
+	accountNumber: RustString;
+	routingNumber: RustString;
+	bankName: RustString;
 } | {
 	readonly tag: "DigitalWallet";
-	walletType: string;
-	walletId: string;
+	walletType: RustString;
+	walletId: RustString;
 };
 export type NotificationEvent = {
 	readonly tag: "UserRegistration";
 	userId: number;
-	registrationTime: string;
+	registrationTime: RustString;
 } | {
 	readonly tag: "PaymentProcessed";
-	transactionId: string;
+	transactionId: RustString;
 	paymentAmount: number;
 } | {
 	readonly tag: "AccountUpgrade";
 	userId: number;
 	newAccountType: AccountType;
-	upgradeTime: string;
+	upgradeTime: RustString;
 } | {
 	readonly tag: "SecurityAlert";
 	userId: number;
-	alertType: string;
-	alertMessage: string;
+	alertType: RustString;
+	alertMessage: RustString;
 };
 export function default_(): NotificationPreferences {
 	return NotificationPreferences.make();
 }
-export const impl1 = { default: () => {
-	return default_();
-} };
 export function generateUserId(): number {
 	return 424242;
 }
-export function generateTransactionId(): string {
-	let v!: string;
+export function generateTransactionId(): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [generateUserId()] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -322,23 +319,23 @@ export function generateTransactionId(): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export function getCurrentTimestamp(): string {
-	return Fmt.display("2024-01-01T00:00:00Z", Str.Display.fmt);
+export function getCurrentTimestamp(): RustString {
+	return RustString.toString("2024-01-01T00:00:00Z", Str.Display);
 }
 export function calculateProcessingFee(paymentAmount: number): number {
 	const feePercentage: number = .029;
 	const fixedFee: number = .3;
 	return F64.Add.add(F64.Mul.mul(paymentAmount, feePercentage), fixedFee);
 }
-export function sendNotificationEmail(recipientEmail: string, emailSubject: string, emailBody: string): boolean {
-	const isValidEmail: boolean = validateEmailAddress(Str.Clone.clone(recipientEmail), true);
+export function sendNotificationEmail(recipientEmail: RustString, emailSubject: RustString, emailBody: RustString): boolean {
+	const isValidEmail: boolean = validateEmailAddress(RustString.Clone.clone(recipientEmail), true);
 	if (isValidEmail) {
 		let v!: Arguments;
-		const args: [string] = [recipientEmail] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [recipientEmail] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["Sending email to: ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -352,8 +349,8 @@ export function sendNotificationEmail(recipientEmail: string, emailSubject: stri
 		}]);
 		print(v);
 		let v2!: Arguments;
-		const args3: [string] = [emailSubject] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [emailSubject] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Subject: ", "\n"], args4, [{
 			arg: 0,
 			fill: " ",
@@ -367,8 +364,8 @@ export function sendNotificationEmail(recipientEmail: string, emailSubject: stri
 		}]);
 		print(v2);
 		let v3!: Arguments;
-		const args5: [string] = [emailBody] satisfies [string];
-		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		const args5: [RustString] = [emailBody] satisfies [RustString];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 		v3 = Fmt.compose(["Body: ", "\n"], args6, [{
 			arg: 0,
 			fill: " ",
@@ -386,32 +383,32 @@ export function sendNotificationEmail(recipientEmail: string, emailSubject: stri
 		return false;
 	}
 }
-export function processUserRegistrationWorkflow(registrationData: UserRegistrationData): Result<UserAccount, string> {
-	const userName: string = registrationData.preferredUsername;
-	const emailAddress: string = registrationData.emailAddress;
-	const firstName: string = registrationData.firstName;
-	const lastName: string = registrationData.lastName;
-	if (!validateEmailAddress(Str.Clone.clone(emailAddress), true)) {
-		return err(Fmt.display("Invalid email address format", Str.Display.fmt));
+export function processUserRegistrationWorkflow(registrationData: UserRegistrationData): Result<UserAccount, RustString> {
+	const userName: RustString = registrationData.preferredUsername;
+	const emailAddress: RustString = registrationData.emailAddress;
+	const firstName: RustString = registrationData.firstName;
+	const lastName: RustString = registrationData.lastName;
+	if (!validateEmailAddress(RustString.Clone.clone(emailAddress), true)) {
+		return err(RustString.toString("Invalid email address format", Str.Display));
 	}
-	if (Cmp.lt(Usize.PartialOrd, Str.len(userName), 3)) {
-		return err(Fmt.display("Username too short", Str.Display.fmt));
+	if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(RustString.len(userName)), 3)) {
+		return err(RustString.toString("Username too short", Str.Display));
 	}
-	let newAccount: UserAccount = UserAccount.make(userName, Str.Clone.clone(emailAddress), firstName, lastName);
-	let phoneNumber!: string;
+	let newAccount: UserAccount = UserAccount.make(userName, RustString.Clone.clone(emailAddress), firstName, lastName);
+	let phoneNumber!: RustString;
 	if (true && registrationData.phoneNumber !== null && (phoneNumber = registrationData.phoneNumber, true)) {
-		const value: Option<string> = some(phoneNumber);
+		const value: Option<RustString> = some(phoneNumber);
 		newAccount.phoneNumber = value;
 	}
-	let dateOfBirth!: string;
+	let dateOfBirth!: RustString;
 	if (true && registrationData.dateOfBirth !== null && (dateOfBirth = registrationData.dateOfBirth, true)) {
-		const value2: Option<string> = some(dateOfBirth);
+		const value2: Option<RustString> = some(dateOfBirth);
 		newAccount.dateOfBirth = value2;
 	}
-	let v!: string;
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string] = [newAccount.firstName] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [newAccount.firstName] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["Welcome to our platform, ", "!"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -423,12 +420,12 @@ export function processUserRegistrationWorkflow(registrationData: UserRegistrati
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
-	const welcomeSubject: string = v;
-	let v3!: string;
+	v = RustString.format(v2);
+	const welcomeSubject: RustString = v;
+	let v3!: RustString;
 	let v4!: Arguments;
-	const args3: [string] = [UserAccount.getFullDisplayName(newAccount)] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [UserAccount.getFullDisplayName(newAccount)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["Hello ", ", thank you for joining us! Your account has been created successfully."], args4, [{
 		arg: 0,
 		fill: " ",
@@ -440,22 +437,22 @@ export function processUserRegistrationWorkflow(registrationData: UserRegistrati
 		precision: null,
 		debugHex: null
 	}]);
-	v3 = format(v4);
-	const welcomeMessage: string = v3;
+	v3 = RustString.format(v4);
+	const welcomeMessage: RustString = v3;
 	const emailSent: boolean = sendNotificationEmail(emailAddress, welcomeSubject, welcomeMessage);
 	if (emailSent) {
 		return ok(newAccount);
 	} else {
-		return err(Fmt.display("Failed to send welcome email", Str.Display.fmt));
+		return err(RustString.toString("Failed to send welcome email", Str.Display));
 	}
 }
 export type UserRegistrationData = {
-	preferredUsername: string;
-	emailAddress: string;
-	firstName: string;
-	lastName: string;
-	phoneNumber: Option<string>;
-	dateOfBirth: Option<string>;
+	preferredUsername: RustString;
+	emailAddress: RustString;
+	firstName: RustString;
+	lastName: RustString;
+	phoneNumber: Option<RustString>;
+	dateOfBirth: Option<RustString>;
 	marketingOptIn: boolean;
 };
 export function main(): undefined {
@@ -490,7 +487,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [boolean] = [validateEmailAddress(Fmt.display("a@example.com", Str.Display.fmt), true)] satisfies [boolean];
+	const args5: [boolean] = [validateEmailAddress(RustString.toString("a@example.com", Str.Display), true)] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["validate_email_address(valid, true) = ", "\n"], args6, [{
 		arg: 0,
@@ -505,7 +502,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [boolean] = [validateEmailAddress(Fmt.display("a@b", Str.Display.fmt), false)] satisfies [boolean];
+	const args7: [boolean] = [validateEmailAddress(RustString.toString("a@b", Str.Display), false)] satisfies [boolean];
 	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Debug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["validate_email_address(short, false) = ", "\n"], args8, [{
 		arg: 0,
@@ -520,7 +517,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [boolean] = [validateEmailAddress(Fmt.display("invalid", Str.Display.fmt), true)] satisfies [boolean];
+	const args9: [boolean] = [validateEmailAddress(RustString.toString("invalid", Str.Display), true)] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["validate_email_address(invalid, true) = ", "\n"], args10, [{
 		arg: 0,
@@ -550,8 +547,8 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string] = [generateTransactionId()] satisfies [string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+	const args13: [RustString] = [generateTransactionId()] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["generate_transaction_id() = ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -565,8 +562,8 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [string] = [getCurrentTimestamp()] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	const args15: [RustString] = [getCurrentTimestamp()] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["get_current_timestamp() = ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -610,7 +607,7 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [boolean] = [sendNotificationEmail(Fmt.display("invalid", Str.Display.fmt), Fmt.display("subject", Str.Display.fmt), Fmt.display("body", Str.Display.fmt))] satisfies [boolean];
+	const args21: [boolean] = [sendNotificationEmail(RustString.toString("invalid", Str.Display), RustString.toString("subject", Str.Display), RustString.toString("body", Str.Display))] satisfies [boolean];
 	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["send_notification_email(invalid) = ", "\n"], args22, [{
 		arg: 0,
@@ -625,23 +622,23 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	const registrationInfo: UserRegistrationData = {
-		preferredUsername: Fmt.display("john_doe_2024", Str.Display.fmt),
-		emailAddress: Fmt.display("john.doe@example.com", Str.Display.fmt),
-		firstName: Fmt.display("John", Str.Display.fmt),
-		lastName: Fmt.display("Doe", Str.Display.fmt),
-		phoneNumber: some(Fmt.display("+1-555-123-4567", Str.Display.fmt)),
-		dateOfBirth: some(Fmt.display("1990-01-01", Str.Display.fmt)),
+		preferredUsername: RustString.toString("john_doe_2024", Str.Display),
+		emailAddress: RustString.toString("john.doe@example.com", Str.Display),
+		firstName: RustString.toString("John", Str.Display),
+		lastName: RustString.toString("Doe", Str.Display),
+		phoneNumber: some(RustString.toString("+1-555-123-4567", Str.Display)),
+		dateOfBirth: some(RustString.toString("1990-01-01", Str.Display)),
 		marketingOptIn: false
 	} satisfies UserRegistrationData;
-	let patternValue: Result<UserAccount, string> = processUserRegistrationWorkflow(registrationInfo);
+	let patternValue: Result<UserAccount, RustString> = processUserRegistrationWorkflow(registrationInfo);
 	let matched: boolean = false;
 	let userAccount!: UserAccount;
 	if (!matched && true && patternValue.ok && (userAccount = patternValue.value, true)) {
 		matched = true;
 		print(Fmt.compose(["Account created successfully!\n"], [], []));
 		let v12!: Arguments;
-		const args23: [string] = [UserAccount.getFullDisplayName(userAccount)] satisfies [string];
-		const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+		const args23: [RustString] = [UserAccount.getFullDisplayName(userAccount)] satisfies [RustString];
+		const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
 		v12 = Fmt.compose(["User: ", "\n"], args24, [{
 			arg: 0,
 			fill: " ",
@@ -687,12 +684,12 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		print(v14);
-		const paymentResult: PaymentResult = processPaymentRequest(purchaseAmount, Fmt.display("USD", Str.Display.fmt), userAccount.userId);
+		const paymentResult: PaymentResult = processPaymentRequest(purchaseAmount, RustString.toString("USD", Str.Display), userAccount.userId);
 		if (paymentResult.isSuccessful) {
 			print(Fmt.compose(["Payment processed successfully!\n"], [], []));
 			let v15!: Arguments;
-			const args29: [string] = [paymentResult.transactionId] satisfies [string];
-			const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+			const args29: [RustString] = [paymentResult.transactionId] satisfies [RustString];
+			const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
 			v15 = Fmt.compose(["Transaction ID: ", "\n"], args30, [{
 				arg: 0,
 				fill: " ",
@@ -724,10 +721,10 @@ export function main(): undefined {
 		let newPreferences: NotificationPreferences = NotificationPreferences.make();
 		NotificationPreferences.disableMarketingCommunications(newPreferences);
 		UserAccount.updateNotificationSettings(userAccount, newPreferences);
-		UserAccount.updatePersonalInformation(userAccount, some(Fmt.display("Augusta", Str.Display.fmt)), null, some(Fmt.display("555-0100", Str.Display.fmt)));
+		UserAccount.updatePersonalInformation(userAccount, some(RustString.toString("Augusta", Str.Display)), null, some(RustString.toString("555-0100", Str.Display)));
 		let v17!: Arguments;
-		const args33: [string] = [UserAccount.getFullDisplayName(userAccount)] satisfies [string];
-		const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+		const args33: [RustString] = [UserAccount.getFullDisplayName(userAccount)] satisfies [RustString];
+		const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt)] satisfies Argument[];
 		v17 = Fmt.compose(["user_account.get_full_display_name() = ", "\n"], args34, [{
 			arg: 0,
 			fill: " ",
@@ -788,7 +785,7 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		print(v20);
-		UserAccount.recordLoginActivity(userAccount, Fmt.display("2024-01-01T12:00:00Z", Str.Display.fmt));
+		UserAccount.recordLoginActivity(userAccount, RustString.toString("2024-01-01T12:00:00Z", Str.Display));
 		print(Fmt.compose(["User setup completed successfully!\n"], [], []));
 		loop: for (const item of [
 			("BasicUser" satisfies AccountType) as AccountType,
@@ -815,12 +812,12 @@ export function main(): undefined {
 			print(v21);
 		}
 	}
-	let errorMessage!: string;
+	let errorMessage!: RustString;
 	if (!matched && true && !patternValue.ok && (errorMessage = patternValue.error, true)) {
 		matched = true;
 		let v22!: Arguments;
-		const args43: [string] = [errorMessage] satisfies [string];
-		const args44: Argument[] = [Fmt.arg(args43[0], Str.Display.fmt)] satisfies Argument[];
+		const args43: [RustString] = [errorMessage] satisfies [RustString];
+		const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
 		v22 = Fmt.compose(["Registration failed: ", "\n"], args44, [{
 			arg: 0,
 			fill: " ",
@@ -838,10 +835,10 @@ export function main(): undefined {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const invalidRegistration: UserRegistrationData = {
-		preferredUsername: Fmt.display("ab", Str.Display.fmt),
-		emailAddress: Fmt.display("invalid", Str.Display.fmt),
-		firstName: Fmt.display("A", Str.Display.fmt),
-		lastName: Fmt.display("B", Str.Display.fmt),
+		preferredUsername: RustString.toString("ab", Str.Display),
+		emailAddress: RustString.toString("invalid", Str.Display),
+		firstName: RustString.toString("A", Str.Display),
+		lastName: RustString.toString("B", Str.Display),
 		phoneNumber: null,
 		dateOfBirth: null,
 		marketingOptIn: true
@@ -864,42 +861,42 @@ export function main(): undefined {
 	const paymentMethods: PaymentMethod[] = [
 		({
 			tag: "CreditCard",
-			cardNumber: Fmt.display("1111", Str.Display.fmt),
-			expiryDate: Fmt.display("12/30", Str.Display.fmt),
-			cardholderName: Fmt.display("Ada", Str.Display.fmt)
+			cardNumber: RustString.toString("1111", Str.Display),
+			expiryDate: RustString.toString("12/30", Str.Display),
+			cardholderName: RustString.toString("Ada", Str.Display)
 		} satisfies PaymentMethod) as PaymentMethod,
 		({
 			tag: "BankTransfer",
-			accountNumber: Fmt.display("2222", Str.Display.fmt),
-			routingNumber: Fmt.display("3333", Str.Display.fmt),
-			bankName: Fmt.display("Bank", Str.Display.fmt)
+			accountNumber: RustString.toString("2222", Str.Display),
+			routingNumber: RustString.toString("3333", Str.Display),
+			bankName: RustString.toString("Bank", Str.Display)
 		} satisfies PaymentMethod) as PaymentMethod,
 		({
 			tag: "DigitalWallet",
-			walletType: Fmt.display("Example", Str.Display.fmt),
-			walletId: Fmt.display("wallet", Str.Display.fmt)
+			walletType: RustString.toString("Example", Str.Display),
+			walletId: RustString.toString("wallet", Str.Display)
 		} satisfies PaymentMethod) as PaymentMethod
 	] satisfies PaymentMethod[];
 	loop2: for (const item2 of paymentMethods) {
 		const method: PaymentMethod = item2;
-		let v24!: string;
+		let v24!: RustString;
 		let matched2: boolean = false;
-		let cardNumber!: string;
-		let expiryDate!: string;
-		let cardholderName!: string;
+		let cardNumber!: RustString;
+		let expiryDate!: RustString;
+		let cardholderName!: RustString;
 		if (!matched2 && true && method.tag === "CreditCard" && (cardNumber = method.cardNumber, true) && (expiryDate = method.expiryDate, true) && (cardholderName = method.cardholderName, true)) {
 			matched2 = true;
-			let v25!: string;
+			let v25!: RustString;
 			let v26!: Arguments;
-			const args47: [string, string, string] = [
+			const args47: [RustString, RustString, RustString] = [
 				cardNumber,
 				expiryDate,
 				cardholderName
-			] satisfies [string, string, string];
+			] satisfies [RustString, RustString, RustString];
 			const args48: Argument[] = [
-				Fmt.arg(args47[0], Str.Display.fmt),
-				Fmt.arg(args47[1], Str.Display.fmt),
-				Fmt.arg(args47[2], Str.Display.fmt)
+				Fmt.arg(args47[0], RustString.Display.fmt),
+				Fmt.arg(args47[1], RustString.Display.fmt),
+				Fmt.arg(args47[2], RustString.Display.fmt)
 			] satisfies Argument[];
 			v26 = Fmt.compose([
 				"card:",
@@ -941,25 +938,25 @@ export function main(): undefined {
 					debugHex: null
 				}
 			]);
-			v25 = format(v26);
+			v25 = RustString.format(v26);
 			v24 = v25;
 		}
-		let accountNumber!: string;
-		let routingNumber!: string;
-		let bankName!: string;
+		let accountNumber!: RustString;
+		let routingNumber!: RustString;
+		let bankName!: RustString;
 		if (!matched2 && true && method.tag === "BankTransfer" && (accountNumber = method.accountNumber, true) && (routingNumber = method.routingNumber, true) && (bankName = method.bankName, true)) {
 			matched2 = true;
-			let v27!: string;
+			let v27!: RustString;
 			let v28!: Arguments;
-			const args49: [string, string, string] = [
+			const args49: [RustString, RustString, RustString] = [
 				accountNumber,
 				routingNumber,
 				bankName
-			] satisfies [string, string, string];
+			] satisfies [RustString, RustString, RustString];
 			const args50: Argument[] = [
-				Fmt.arg(args49[0], Str.Display.fmt),
-				Fmt.arg(args49[1], Str.Display.fmt),
-				Fmt.arg(args49[2], Str.Display.fmt)
+				Fmt.arg(args49[0], RustString.Display.fmt),
+				Fmt.arg(args49[1], RustString.Display.fmt),
+				Fmt.arg(args49[2], RustString.Display.fmt)
 			] satisfies Argument[];
 			v28 = Fmt.compose([
 				"bank:",
@@ -1001,17 +998,17 @@ export function main(): undefined {
 					debugHex: null
 				}
 			]);
-			v27 = format(v28);
+			v27 = RustString.format(v28);
 			v24 = v27;
 		}
-		let walletType!: string;
-		let walletId!: string;
+		let walletType!: RustString;
+		let walletId!: RustString;
 		if (!matched2 && true && method.tag === "DigitalWallet" && (walletType = method.walletType, true) && (walletId = method.walletId, true)) {
 			matched2 = true;
-			let v29!: string;
+			let v29!: RustString;
 			let v30!: Arguments;
-			const args51: [string, string] = [walletType, walletId] satisfies [string, string];
-			const args52: Argument[] = [Fmt.arg(args51[0], Str.Display.fmt), Fmt.arg(args51[1], Str.Display.fmt)] satisfies Argument[];
+			const args51: [RustString, RustString] = [walletType, walletId] satisfies [RustString, RustString];
+			const args52: Argument[] = [Fmt.arg(args51[0], RustString.Display.fmt), Fmt.arg(args51[1], RustString.Display.fmt)] satisfies Argument[];
 			v30 = Fmt.compose([
 				"wallet:",
 				":",
@@ -1037,16 +1034,16 @@ export function main(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			v29 = format(v30);
+			v29 = RustString.format(v30);
 			v24 = v29;
 		}
 		if (!matched2) {
 			v24 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const description: string = v24;
+		const description: RustString = v24;
 		let v31!: Arguments;
-		const args53: [string] = [description] satisfies [string];
-		const args54: Argument[] = [Fmt.arg(args53[0], Str.Debug.fmt)] satisfies Argument[];
+		const args53: [RustString] = [description] satisfies [RustString];
+		const args54: Argument[] = [Fmt.arg(args53[0], RustString.Debug.fmt)] satisfies Argument[];
 		v31 = Fmt.compose(["payment_method = ", "\n"], args54, [{
 			arg: 0,
 			fill: " ",
@@ -1109,38 +1106,38 @@ export function main(): undefined {
 		({
 			tag: "UserRegistration",
 			userId: 1,
-			registrationTime: Fmt.display("now", Str.Display.fmt)
+			registrationTime: RustString.toString("now", Str.Display)
 		} satisfies NotificationEvent) as NotificationEvent,
 		({
 			tag: "PaymentProcessed",
-			transactionId: Fmt.display("txn", Str.Display.fmt),
+			transactionId: RustString.toString("txn", Str.Display),
 			paymentAmount: 1
 		} satisfies NotificationEvent) as NotificationEvent,
 		({
 			tag: "AccountUpgrade",
 			userId: 2,
 			newAccountType: ("BusinessUser" satisfies AccountType) as AccountType,
-			upgradeTime: Fmt.display("later", Str.Display.fmt)
+			upgradeTime: RustString.toString("later", Str.Display)
 		} satisfies NotificationEvent) as NotificationEvent,
 		({
 			tag: "SecurityAlert",
 			userId: 3,
-			alertType: Fmt.display("login", Str.Display.fmt),
-			alertMessage: Fmt.display("new device", Str.Display.fmt)
+			alertType: RustString.toString("login", Str.Display),
+			alertMessage: RustString.toString("new device", Str.Display)
 		} satisfies NotificationEvent) as NotificationEvent
 	] satisfies NotificationEvent[];
 	loop4: for (const item4 of events) {
 		const event: NotificationEvent = item4;
-		let v34!: string;
+		let v34!: RustString;
 		let matched4: boolean = false;
 		let userId!: number;
-		let registrationTime!: string;
+		let registrationTime!: RustString;
 		if (!matched4 && true && event.tag === "UserRegistration" && (userId = event.userId, true) && (registrationTime = event.registrationTime, true)) {
 			matched4 = true;
-			let v35!: string;
+			let v35!: RustString;
 			let v36!: Arguments;
-			const args57: [number, string] = [userId, registrationTime] satisfies [number, string];
-			const args58: Argument[] = [Fmt.arg(args57[0], U32.Display.fmt), Fmt.arg(args57[1], Str.Display.fmt)] satisfies Argument[];
+			const args57: [number, RustString] = [userId, registrationTime] satisfies [number, RustString];
+			const args58: Argument[] = [Fmt.arg(args57[0], U32.Display.fmt), Fmt.arg(args57[1], RustString.Display.fmt)] satisfies Argument[];
 			v36 = Fmt.compose([
 				"registered:",
 				":",
@@ -1166,17 +1163,17 @@ export function main(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			v35 = format(v36);
+			v35 = RustString.format(v36);
 			v34 = v35;
 		}
-		let transactionId!: string;
+		let transactionId!: RustString;
 		let paymentAmount!: number;
 		if (!matched4 && true && event.tag === "PaymentProcessed" && (transactionId = event.transactionId, true) && (paymentAmount = event.paymentAmount, true)) {
 			matched4 = true;
-			let v37!: string;
+			let v37!: RustString;
 			let v38!: Arguments;
-			const args59: [string, number] = [transactionId, paymentAmount] satisfies [string, number];
-			const args60: Argument[] = [Fmt.arg(args59[0], Str.Display.fmt), Fmt.arg(args59[1], F64.Display.fmt)] satisfies Argument[];
+			const args59: [RustString, number] = [transactionId, paymentAmount] satisfies [RustString, number];
+			const args60: Argument[] = [Fmt.arg(args59[0], RustString.Display.fmt), Fmt.arg(args59[1], F64.Display.fmt)] satisfies Argument[];
 			v38 = Fmt.compose([
 				"payment:",
 				":",
@@ -1202,12 +1199,12 @@ export function main(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			v37 = format(v38);
+			v37 = RustString.format(v38);
 			v34 = v37;
 		}
 		let userId2!: number;
 		let newAccountType!: AccountType;
-		let upgradeTime!: string;
+		let upgradeTime!: RustString;
 		if (!matched4 && true && event.tag === "AccountUpgrade" && (userId2 = event.userId, true) && (newAccountType = event.newAccountType, true) && (upgradeTime = event.upgradeTime, true)) {
 			matched4 = true;
 			let v39!: string;
@@ -1232,17 +1229,17 @@ export function main(): undefined {
 				v39 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			const kind: string = v39;
-			let v40!: string;
+			let v40!: RustString;
 			let v41!: Arguments;
-			const args61: [number, string, string] = [
+			const args61: [number, string, RustString] = [
 				userId2,
 				kind,
 				upgradeTime
-			] satisfies [number, string, string];
+			] satisfies [number, string, RustString];
 			const args62: Argument[] = [
 				Fmt.arg(args61[0], U32.Display.fmt),
 				Fmt.arg(args61[1], Str.Display.fmt),
-				Fmt.arg(args61[2], Str.Display.fmt)
+				Fmt.arg(args61[2], RustString.Display.fmt)
 			] satisfies Argument[];
 			v41 = Fmt.compose([
 				"upgrade:",
@@ -1284,25 +1281,25 @@ export function main(): undefined {
 					debugHex: null
 				}
 			]);
-			v40 = format(v41);
+			v40 = RustString.format(v41);
 			v34 = v40;
 		}
 		let userId3!: number;
-		let alertType!: string;
-		let alertMessage!: string;
+		let alertType!: RustString;
+		let alertMessage!: RustString;
 		if (!matched4 && true && event.tag === "SecurityAlert" && (userId3 = event.userId, true) && (alertType = event.alertType, true) && (alertMessage = event.alertMessage, true)) {
 			matched4 = true;
-			let v42!: string;
+			let v42!: RustString;
 			let v43!: Arguments;
-			const args63: [number, string, string] = [
+			const args63: [number, RustString, RustString] = [
 				userId3,
 				alertType,
 				alertMessage
-			] satisfies [number, string, string];
+			] satisfies [number, RustString, RustString];
 			const args64: Argument[] = [
 				Fmt.arg(args63[0], U32.Display.fmt),
-				Fmt.arg(args63[1], Str.Display.fmt),
-				Fmt.arg(args63[2], Str.Display.fmt)
+				Fmt.arg(args63[1], RustString.Display.fmt),
+				Fmt.arg(args63[2], RustString.Display.fmt)
 			] satisfies Argument[];
 			v43 = Fmt.compose([
 				"security:",
@@ -1344,16 +1341,16 @@ export function main(): undefined {
 					debugHex: null
 				}
 			]);
-			v42 = format(v43);
+			v42 = RustString.format(v43);
 			v34 = v42;
 		}
 		if (!matched4) {
 			v34 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const label2: string = v34;
+		const label2: RustString = v34;
 		let v44!: Arguments;
-		const args65: [string] = [label2] satisfies [string];
-		const args66: Argument[] = [Fmt.arg(args65[0], Str.Debug.fmt)] satisfies Argument[];
+		const args65: [RustString] = [label2] satisfies [RustString];
+		const args66: Argument[] = [Fmt.arg(args65[0], RustString.Debug.fmt)] satisfies Argument[];
 		v44 = Fmt.compose(["notification_event = ", "\n"], args66, [{
 			arg: 0,
 			fill: " ",
@@ -1369,3 +1366,6 @@ export function main(): undefined {
 	}
 	return;
 }
+export const impl1 = { default: () => {
+	return default_();
+} };

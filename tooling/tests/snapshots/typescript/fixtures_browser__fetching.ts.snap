@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, ref, deref, Discriminant, Location, Future, Browser } from "@rydshift/mirror";
 import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
-import { getFuture } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/net.ts";
-import { impl1612, impl11396 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
-import type { RequestInit, RequestInfo, HeadersInit, BodyInit, TypeError } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import { getFuture } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/net.ts";
+import { impl1612, impl11396 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import type { RequestInit, RequestInfo, HeadersInit, BodyInit, TypeError } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
 const panicSite0 = Location.at("fixtures/browser/src/fetching.rs", 28, 56);
 export function postFuture(scope: Host.Global, url: string, body: string): Future<Result<[number, string], Error_>> {
 	const scope2: Host.Global = scope;
@@ -33,7 +33,7 @@ export function postFuture(scope: Host.Global, url: string, body: string): Futur
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, alloc::string::String)",
-				identity: "84efcd552259036f5fe7dd6adaf73d6e",
+				identity: "f64c986491949d6563ff70454fa59d1e",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies HeadersInit) as HeadersInit);

@@ -46,18 +46,16 @@ type Yield = {
 };
 export function poll(self: Yield, context: Context): Poll<undefined> {
 	if (self[0]) {
-		return {
+		const variant: Poll<undefined> = {
 			tag: "Ready",
 			0: void 0
 		};
+		return variant;
 	}
 	self[0] = true;
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-export const impl1 = { poll: (arg0: Yield, arg1: Context) => {
-	return poll(arg0, arg1);
-} };
 function suspended(name: string): Future<number> {
 	const name2: string = name;
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
@@ -165,7 +163,10 @@ function sumTo(limit: number): Future<number> {
 				let total: number = 0;
 				let index: number = 0;
 				loop: while (true) {
-					if (U32.PartialEq.eq(index, limit3)) {
+					if ({
+						...U32.PartialEq,
+						isEq: true
+					}.eq(index, limit3)) {
 						break loop;
 					}
 					let v!: number;
@@ -582,7 +583,7 @@ export function mainFuture(): Future<undefined> {
 			debugHex: null
 		}]);
 		print(v6);
-		loop: for (const item of Range.new(0, 3)) {
+		loop: for (const item of Range.new<number>(0, 3)) {
 			const limit: number = item;
 			let v9!: Arguments;
 			let v10!: number;
@@ -717,7 +718,11 @@ export function mainFuture(): Future<undefined> {
 				let context: Context = Context.fromWaker(Waker.noop());
 				const polled8: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 					return Future.Future.poll(value, deref(right), at);
-				} }.poll(future, context, panicSite12);
+				} }.poll(ref(() => {
+					return future;
+				}, (value8: Future<number>) => {
+					future = value8;
+				}), context, panicSite12);
 				let v13!: Arguments;
 				const args11: [boolean] = [deref(polled8).tag === "Pending"] satisfies [boolean];
 				const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
@@ -758,3 +763,6 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
+export const impl1 = { poll: (arg0: Yield, arg1: Context) => {
+	return poll(arg0, arg1);
+} };

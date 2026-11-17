@@ -1,0 +1,116 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U8, U32, Fmt, print, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { beforeMoreCode } from "./island_places/crowded.ts";
+import { inAModuleFromAMacro } from "./island_places/expanded.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_places.rs", 39, 20);
+var WIDTHCell: {
+	v: number;
+} | undefined;
+export function WIDTH(): number {
+	if (WIDTHCell === void 0) {
+		let v!: number;
+		v = inAConstant();
+		WIDTHCell = { v };
+	}
+	return WIDTHCell.v;
+}
+function inAConstant(): number {
+	return U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
+}
+export function after(): undefined {
+	return;
+}
+export function asksForItsCaller(caller0: Location): number {
+	return U32.Add.add(Location.line(caller0), U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), caller0);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		WIDTH(),
+		inAModuleFromAMacro(),
+		beforeMoreCode()
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [asksForItsCaller(panicSite0)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	after();
+	return;
+}

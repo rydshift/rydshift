@@ -1,0 +1,949 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, RustString, Fmt, Formatter, Dyn, print, unwinding, deref, Rc, Discriminant } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, RcValue, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: Rc<Tag>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Dyn<{
+	"name"(arg0: unknown): RustString;
+	"sharedName"(arg0: unknown): RustString;
+	"pinned"(arg0: unknown): number | bigint;
+} & {
+	readonly Named: {
+		"name"(arg0: unknown): RustString;
+		"sharedName"(arg0: unknown): RustString;
+		"pinned"(arg0: unknown): number | bigint;
+	};
+	readonly Debug: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+type Tag = {
+	0: RustString;
+};
+export function fmt(self: Tag, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Tag", [self[0]], [RustString.Debug]);
+}
+export function fmt2(self: Tag, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [RustString] = [self[0]] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["#", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function name(self: Tag): RustString {
+	return RustString.Clone.clone(self[0]);
+}
+export function sharedName(self: Rc<Tag>): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [RustString, number | bigint] = [self.value[0], IntegerCrossing.wideHybrid(Rc.strongCount(self))] satisfies [RustString, number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				"x",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+export function pinned(self: Tag): number | bigint {
+	return IntegerCrossing.wideHybrid(RustString.len(self[0]));
+}
+export function describe(self: Dyn<{
+	"name"(arg0: unknown): RustString;
+	"sharedName"(arg0: unknown): RustString;
+	"pinned"(arg0: unknown): number | bigint;
+} & {
+	readonly Named: {
+		"name"(arg0: unknown): RustString;
+		"sharedName"(arg0: unknown): RustString;
+		"pinned"(arg0: unknown): number | bigint;
+	};
+	readonly Debug: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Dyn<{
+		"name"(arg0: unknown): RustString;
+		"sharedName"(arg0: unknown): RustString;
+		"pinned"(arg0: unknown): number | bigint;
+	} & {
+		readonly Named: {
+			"name"(arg0: unknown): RustString;
+			"sharedName"(arg0: unknown): RustString;
+			"pinned"(arg0: unknown): number | bigint;
+		};
+		readonly Debug: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>] = [self] satisfies [Dyn<{
+		"name"(arg0: unknown): RustString;
+		"sharedName"(arg0: unknown): RustString;
+		"pinned"(arg0: unknown): number | bigint;
+	} & {
+		readonly Named: {
+			"name"(arg0: unknown): RustString;
+			"sharedName"(arg0: unknown): RustString;
+			"pinned"(arg0: unknown): number | bigint;
+		};
+		readonly Debug: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Dyn.Display as {
+		"fmt"(value: Dyn<{
+			"name"(arg0: unknown): RustString;
+			"sharedName"(arg0: unknown): RustString;
+			"pinned"(arg0: unknown): number | bigint;
+		} & {
+			readonly Named: {
+				"name"(arg0: unknown): RustString;
+				"sharedName"(arg0: unknown): RustString;
+				"pinned"(arg0: unknown): number | bigint;
+			};
+			readonly Debug: {
+				"fmt"(value: unknown, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Display: {
+				"fmt"(value: unknown, formatter: Formatter): unknown;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, formatter: Formatter): unknown;
+	}).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["named ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function genericName<T>(value: T, dictionary1: DynBound<T, {
+	"name"(arg0: T): RustString;
+	"sharedName"(arg0: RcValue<T>): RustString;
+	"pinned"(arg0: T | Ref<T>): number | bigint;
+	readonly Debug: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	};
+}, {
+	"name"(arg0: T): RustString;
+	"sharedName"(arg0: RcValue<T>): RustString;
+	"pinned"(arg0: T | Ref<T>): number | bigint;
+	readonly Debug: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: T, formatter: Formatter): unknown;
+	};
+}>, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString, T] = [dictionary1.name(value), value] satisfies [RustString, T];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], dictionary1.Debug.fmt),
+		Fmt.arg(args[1], RustString.unspecialized(dictionary1.Display).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+function shown<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
+	return RustString.toString(value, dictionary1);
+}
+export function main(): undefined {
+	const vt = impl2(impl0, impl1);
+	const shared: Dyn<{
+		"name"(arg0: unknown): RustString;
+		"sharedName"(arg0: unknown): RustString;
+		"pinned"(arg0: unknown): number | bigint;
+	} & {
+		readonly Named: {
+			"name"(arg0: unknown): RustString;
+			"sharedName"(arg0: unknown): RustString;
+			"pinned"(arg0: unknown): number | bigint;
+		};
+		readonly Debug: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}, Rc<unknown>> = {
+		data: Rc.new({ 0: RustString.from("c") } satisfies Tag),
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::formatted_objects::Tag",
+			identity: "307fc6650d002e0fdd91c9636921c881",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Named: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	};
+	{
+		let unwound2 = false;
+		try {
+			const vt2 = impl2(impl0, impl1);
+			const boxed: Dyn<{
+				"name"(arg0: unknown): RustString;
+				"sharedName"(arg0: unknown): RustString;
+				"pinned"(arg0: unknown): number | bigint;
+			} & {
+				readonly Named: {
+					"name"(arg0: unknown): RustString;
+					"sharedName"(arg0: unknown): RustString;
+					"pinned"(arg0: unknown): number | bigint;
+				};
+				readonly Debug: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				};
+				readonly Display: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: { 0: RustString.from("b") } satisfies Tag,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::formatted_objects::Tag",
+					identity: "307fc6650d002e0fdd91c9636921c881",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Named: vt2,
+					Debug: impl0,
+					Display: impl1
+				}
+			};
+			{
+				let unwound = false;
+				try {
+					let pinned2: Tag = { 0: RustString.from("ppp") } satisfies Tag;
+					const vt3 = impl2(impl0, impl1);
+					const pinnedDyn: Dyn<{
+						"name"(arg0: unknown): RustString;
+						"sharedName"(arg0: unknown): RustString;
+						"pinned"(arg0: unknown): number | bigint;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = {
+						data: pinned2,
+						layout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "fixtures::formatted_objects::Tag",
+							identity: "307fc6650d002e0fdd91c9636921c881",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt3,
+							Named: vt3,
+							Debug: impl0,
+							Display: impl1
+						}
+					};
+					let v!: Arguments;
+					const fat: Dyn<{
+						"name"(arg0: unknown): RustString;
+						"sharedName"(arg0: unknown): RustString;
+						"pinned"(arg0: unknown): number | bigint;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = shared;
+					const args: [RustString, RustString, RustString] = [
+						genericName<Dyn<{
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						} & {
+							readonly Named: {
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							};
+							readonly Debug: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							};
+							readonly Display: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>>({
+							data: fat.data.value,
+							layout: fat.layout,
+							vtable: fat.vtable
+						}, {
+							name: (arg0: Dyn<{
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							} & {
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+									"sharedName"(arg0: unknown): RustString;
+									"pinned"(arg0: unknown): number | bigint;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>): RustString => {
+								return arg0.vtable.name(arg0.data);
+							},
+							sharedName: (arg0: Dyn<{
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							} & {
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+									"sharedName"(arg0: unknown): RustString;
+									"pinned"(arg0: unknown): number | bigint;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}, Rc<unknown>>): RustString => {
+								return arg0.vtable.sharedName(arg0.data);
+							},
+							pinned: (arg0: Dyn<{
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							} & {
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+									"sharedName"(arg0: unknown): RustString;
+									"pinned"(arg0: unknown): number | bigint;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>): number | bigint => {
+								return arg0.vtable.pinned(arg0.data);
+							},
+							Debug: { fmt: (value: Dyn<{
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							} & {
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+									"sharedName"(arg0: unknown): RustString;
+									"pinned"(arg0: unknown): number | bigint;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>, formatter: Formatter) => {
+								return value.vtable.Debug.fmt(value.data, formatter);
+							} },
+							Display: { fmt: (value: Dyn<{
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							} & {
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+									"sharedName"(arg0: unknown): RustString;
+									"pinned"(arg0: unknown): number | bigint;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>, formatter: Formatter) => {
+								return value.vtable.Display.fmt(value.data, formatter);
+							} }
+						}, (value: Dyn<{
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						} & {
+							readonly Named: {
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							};
+							readonly Debug: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							};
+							readonly Display: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>): void => {
+							Dyn.drop(value);
+						}),
+						shown<Dyn<{
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						} & {
+							readonly Named: {
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							};
+							readonly Debug: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							};
+							readonly Display: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>>(boxed, Dyn.Display as {
+							"fmt"(value: Dyn<{
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							} & {
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+									"sharedName"(arg0: unknown): RustString;
+									"pinned"(arg0: unknown): number | bigint;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>, formatter: Formatter): unknown;
+						}, (value: Dyn<{
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						} & {
+							readonly Named: {
+								"name"(arg0: unknown): RustString;
+								"sharedName"(arg0: unknown): RustString;
+								"pinned"(arg0: unknown): number | bigint;
+							};
+							readonly Debug: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							};
+							readonly Display: {
+								"fmt"(value: unknown, formatter: Formatter): unknown;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>): void => {
+							Dyn.drop(value);
+						}),
+						describe(boxed)
+					] satisfies [RustString, RustString, RustString];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], RustString.Display.fmt),
+						Fmt.arg(args[1], RustString.Display.fmt),
+						Fmt.arg(args[2], RustString.Display.fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					let v2!: Arguments;
+					const dyn: Dyn<{
+						"name"(arg0: unknown): RustString;
+						"sharedName"(arg0: unknown): RustString;
+						"pinned"(arg0: unknown): number | bigint;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(pinnedDyn);
+					const s: number | bigint = dyn.vtable.pinned(dyn.data);
+					const fat2: Dyn<{
+						"name"(arg0: unknown): RustString;
+						"sharedName"(arg0: unknown): RustString;
+						"pinned"(arg0: unknown): number | bigint;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = shared;
+					const dyn2: Dyn<{
+						"name"(arg0: unknown): RustString;
+						"sharedName"(arg0: unknown): RustString;
+						"pinned"(arg0: unknown): number | bigint;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+							"sharedName"(arg0: unknown): RustString;
+							"pinned"(arg0: unknown): number | bigint;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = deref({
+						data: Rc.Clone<unknown>().clone(fat2.data),
+						layout: fat2.layout,
+						vtable: fat2.vtable
+					});
+					const args3: [number | bigint, RustString] = [s, dyn2.vtable.sharedName(dyn2.data)] satisfies [number | bigint, RustString];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Dyn.drop(boxed);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Dyn.drop(boxed);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(shared);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(shared);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Tag, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Tag, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function impl2(supertrait0: {
+	"fmt"(value: Tag, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, supertrait1: {
+	"fmt"(value: Tag, formatter: Formatter): unknown;
+}): {
+	"name"(arg0: Tag): RustString;
+	"sharedName"(arg0: Rc<Tag>): RustString;
+	"pinned"(arg0: Tag): number | bigint;
+	readonly Debug: {
+		"fmt"(value: Tag, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: Tag, formatter: Formatter): unknown;
+	};
+} {
+	const record = {
+		name: (arg0: Tag) => {
+			return name(arg0);
+		},
+		sharedName: (arg0: Rc<Tag>) => {
+			return sharedName(arg0);
+		},
+		pinned: (arg0: Tag) => {
+			return pinned(arg0);
+		},
+		Debug: supertrait0,
+		Display: supertrait1
+	};
+	return record;
+}
+export const impl3 = { describe: (arg0: Dyn<{
+	"name"(arg0: unknown): RustString;
+	"sharedName"(arg0: unknown): RustString;
+	"pinned"(arg0: unknown): number | bigint;
+} & {
+	readonly Named: {
+		"name"(arg0: unknown): RustString;
+		"sharedName"(arg0: unknown): RustString;
+		"pinned"(arg0: unknown): number | bigint;
+	};
+	readonly Debug: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>) => {
+	return describe(arg0);
+} };

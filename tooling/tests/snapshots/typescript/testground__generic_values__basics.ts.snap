@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, panicLiteral, unwinding, Tuple, RangeFrom, deref, Duration, Ordering, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Tuple, RangeFrom, deref, Duration, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Option, Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/generic_values/basics.rs", 21, 14);
 const panicSite1 = Location.at("tooling/testground/src/generic_values/basics.rs", 27, 9);
@@ -34,6 +34,7 @@ function dropGlue0(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -637,10 +638,7 @@ export function partialCmp3(self: Priority, other: Priority): Option<OrderingTyp
 function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	const amount2: number = amount;
-	return (value2: number): number => {
-		return I32.Add.add(value2, amount2, panicSite12);
-	};
+	return closureOf$1743228593190514389_76935(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -896,7 +894,7 @@ export function moreBasics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::generic_values::basics::Ranked",
-		identity: "cc4b99ac8033cfca48a5c42fc12c5e67",
+		identity: "99a5bd3672c17095c77ab4a9f8ff792f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(ranked, impl29, {
@@ -911,7 +909,7 @@ export function moreBasics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::generic_values::basics::Ranked",
-		identity: "cc4b99ac8033cfca48a5c42fc12c5e67",
+		identity: "99a5bd3672c17095c77ab4a9f8ff792f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
@@ -941,6 +939,7 @@ export function moreBasics(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 3 } satisfies Scalar,
 		layout: {
@@ -949,7 +948,7 @@ export function moreBasics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::generic_values::basics::Scalar",
-			identity: "e9b85684bf76948c83c379e89437a15b",
+			identity: "d0520b6ddff909eb7d735dabd6e53145",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -967,6 +966,7 @@ export function moreBasics(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let live = true;
 	{
@@ -981,7 +981,7 @@ export function moreBasics(): undefined {
 					copy: true,
 					freeze: true,
 					name: "testground::generic_values::basics::Scalar",
-					identity: "e9b85684bf76948c83c379e89437a15b",
+					identity: "d0520b6ddff909eb7d735dabd6e53145",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1016,6 +1016,7 @@ export function moreBasics(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"name"(arg0: unknown): string;
 		"description"(arg0: unknown): RustString;
@@ -1026,6 +1027,7 @@ export function moreBasics(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1038,7 +1040,7 @@ export function moreBasics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn testground::generic_values::basics::Describe>",
-		identity: "aa41dad494a61ac50626ab764e165bd7",
+		identity: "4a6456f33982b592086f04e77fafc073",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -1056,6 +1058,7 @@ export function moreBasics(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[] = shapes;
 			let taken = 0;
 			{
@@ -1073,6 +1076,7 @@ export function moreBasics(): undefined {
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = item;
 						{
 							let unwound2 = false;
@@ -1088,6 +1092,7 @@ export function moreBasics(): undefined {
 									};
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
 								}> = deref(shape);
 								const args9: [RustString] = [dyn.vtable.description(dyn.data)] satisfies [RustString];
 								const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1438,6 +1443,7 @@ export function basics(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: scalar,
 		layout: {
@@ -1446,7 +1452,7 @@ export function basics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::generic_values::basics::Scalar",
-			identity: "e9b85684bf76948c83c379e89437a15b",
+			identity: "d0520b6ddff909eb7d735dabd6e53145",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1465,6 +1471,7 @@ export function basics(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 10 } satisfies Scalar,
 		layout: {
@@ -1473,7 +1480,7 @@ export function basics(): undefined {
 			copy: true,
 			freeze: true,
 			name: "testground::generic_values::basics::Scalar",
-			identity: "e9b85684bf76948c83c379e89437a15b",
+			identity: "d0520b6ddff909eb7d735dabd6e53145",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1497,6 +1504,7 @@ export function basics(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(described);
 			const s3: RustString = s;
 			const s4: Scalar = s2;
@@ -1511,6 +1519,7 @@ export function basics(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(boxed);
 			const args9: [RustString, Scalar, RustString, RustString] = [
 				s3,
@@ -1770,3 +1779,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
+const closureOf$1743228593190514389_76935 = (amount2: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const amount3: number = amount2;
+	return Island.closureMade("1743228593190514389:76935", [amount2], (value2: number): number => {
+		return I32.Add.add(value2, amount3, panicSite12);
+	});
+};
+Island.registerClosure("1743228593190514389:76935", Island.of<[number]>({
+	encode: (writer, value3) => {
+		Island.i32.encode(writer, value3[0]);
+	},
+	decode: (reader) => {
+		return [Island.i32.decode(reader)];
+	}
+}), closureOf$1743228593190514389_76935);

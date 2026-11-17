@@ -62,6 +62,7 @@ function dropGlue8(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -80,6 +81,18 @@ function listed<
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
@@ -127,6 +140,18 @@ function counted<
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
@@ -1038,7 +1063,7 @@ function witnesses(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1196,7 +1221,7 @@ function witnesses(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), { extend: <
 				Taken,
@@ -1501,7 +1526,7 @@ function witnesses(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Tick",
-				identity: "0bfd127cc32dd230684238183f76b188",
+				identity: "7e692ca8ef05ac5065efccea18810208",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue1);
 			let s3!: Tick[];
@@ -1515,7 +1540,7 @@ function witnesses(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Tick",
-						identity: "0bfd127cc32dd230684238183f76b188",
+						identity: "7e692ca8ef05ac5065efccea18810208",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					live2 = false;
@@ -1580,7 +1605,7 @@ function witnesses(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(i32, testground::kit::Tick)",
-						identity: "c8b4c01aebe8b2ca0d06c638869c6b03",
+						identity: "f2deebe647ab58e550b21b190521f778",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue1 });
 					let s4!: [number, Tick][];
@@ -1594,7 +1619,7 @@ function witnesses(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(i32, testground::kit::Tick)",
-								identity: "c8b4c01aebe8b2ca0d06c638869c6b03",
+								identity: "f2deebe647ab58e550b21b190521f778",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							live4 = false;
@@ -1972,7 +1997,7 @@ function witnesses(): undefined {
 												copy: false,
 												freeze: true,
 												name: "alloc::string::String",
-												identity: "90c70f3e06d18d6052b04a255d7175ff",
+												identity: "bfabbf69c127423b5f0a6b59740603b4",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}));
 											const tree2: BTreeSet<number> = BTreeSet.from([
@@ -2081,7 +2106,7 @@ function witnesses(): undefined {
 													copy: false,
 													freeze: true,
 													name: "alloc::string::String",
-													identity: "90c70f3e06d18d6052b04a255d7175ff",
+													identity: "bfabbf69c127423b5f0a6b59740603b4",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}),
 												Iter.collectVec(cloned<ArrayIter<number>>(walk, Iter.cloneArray<number>()), void 0, {
@@ -2580,6 +2605,7 @@ function bumpObject(counter: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): undefined {
 	const dyn: Dyn<{
 		"bump"(arg0: unknown, arg1: number): undefined;
@@ -2591,6 +2617,7 @@ function bumpObject(counter: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(counter);
 	dyn.vtable.bump(dyn.data, 2);
 	return;
@@ -2714,7 +2741,7 @@ function lent(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::std_witnesses::Shape",
-		identity: "faab2526399fff404425edd2b506d8c7",
+		identity: "206a330da62d7f633e6a64b75c310952",
 		discriminant: Discriminant.reader([
 			{
 				name: "Dot",
@@ -2836,7 +2863,7 @@ function lent(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, alloc::vec::Vec<u8>)",
-		identity: "490d75b577a4960ed4ecd2f9c9be8449",
+		identity: "e68b3d0183811ee252fcb5470e635059",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, number[], RandomState>;
 	fill(map, 4);
@@ -2907,7 +2934,7 @@ function lent(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_witnesses::Tally",
-			identity: "9a891eba3bcf81c7137c9e5c16ee827b",
+			identity: "c80b6712ad95c9f67248e3730b2a70d4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2926,6 +2953,7 @@ function lent(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 10 } satisfies Tally,
 		layout: {
@@ -2934,7 +2962,7 @@ function lent(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::std_witnesses::Tally",
-			identity: "9a891eba3bcf81c7137c9e5c16ee827b",
+			identity: "c80b6712ad95c9f67248e3730b2a70d4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -2955,6 +2983,7 @@ function lent(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(boxed);
 			dyn.vtable.bump(dyn.data, 5);
 			bumpObject(boxed);
@@ -2970,6 +2999,7 @@ function lent(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[] = Vec.made([{
 				data: { 0: 0 } satisfies Tally,
 				layout: {
@@ -2978,7 +3008,7 @@ function lent(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::std_witnesses::Tally",
-					identity: "9a891eba3bcf81c7137c9e5c16ee827b",
+					identity: "c80b6712ad95c9f67248e3730b2a70d4",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -2995,6 +3025,7 @@ function lent(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -3007,7 +3038,7 @@ function lent(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<dyn testground::std_witnesses::Counter>",
-				identity: "6338f4a49a9a992fce78d30a21b8e875",
+				identity: "987402054f78454cb30a49f49ab61bec",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -3024,6 +3055,7 @@ function lent(): undefined {
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = item;
 						const dyn2: Dyn<{
 							"bump"(arg0: unknown, arg1: number): undefined;
@@ -3035,6 +3067,7 @@ function lent(): undefined {
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = deref(counter);
 						dyn2.vtable.bump(dyn2.data, 7);
 					}
@@ -3050,6 +3083,7 @@ function lent(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(boxed);
 					const s3: number = s2;
 					const s4: number = dyn3.vtable.total(dyn3.data);
@@ -3063,6 +3097,7 @@ function lent(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(Vec.index(counters, 0, panicSite11));
 					const args13: [number, number, number] = [
 						s3,

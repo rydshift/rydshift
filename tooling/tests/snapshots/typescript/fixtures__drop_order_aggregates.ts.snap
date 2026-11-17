@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Str, Fmt, format, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Discriminant } from "@rydshift/mirror";
+import { U8, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -115,13 +115,13 @@ type Holder = {
 	readonly tag: "Named";
 	only: Noisy;
 };
-const Holder = { names: function(self: Holder): string {
+const Holder = { names: function(self: Holder): RustString {
 	let matched: boolean = false;
 	let first!: Noisy;
 	let second!: Noisy;
 	if (!matched && true && self.tag === "Two" && (first = self[0], true) && (second = self[1], true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [string, string] = [first[0], second[0]] satisfies [string, string];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
@@ -150,13 +150,13 @@ const Holder = { names: function(self: Holder): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	let only!: Noisy;
 	if (!matched && true && self.tag === "Named" && (only = self.only, true)) {
 		matched = true;
-		return only[0];
+		return RustString.from(only[0]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
@@ -297,7 +297,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "fixtures::drop_order_aggregates::Noisy",
-												identity: "93bc02b3c0a568f1fbc32970bde71a44",
+												identity: "8df1719cce4051c9a7a65a38a47802af",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											{
@@ -344,8 +344,8 @@ export function main(): undefined {
 																let unwound5 = false;
 																try {
 																	let v2!: Arguments;
-																	const args3: [string, string] = [Holder.names(two), Holder.names(named)] satisfies [string, string];
-																	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+																	const args3: [RustString, RustString] = [Holder.names(two), Holder.names(named)] satisfies [RustString, RustString];
+																	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 																	v2 = Fmt.compose([
 																		"holding ",
 																		" and ",

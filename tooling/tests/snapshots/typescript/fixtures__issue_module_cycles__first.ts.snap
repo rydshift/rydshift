@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { U32, Str, Fmt, format, Location } from "@rydshift/mirror";
+import { U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { OFFSET, describeShort } from "./second.ts";
 const panicSite0 = Location.at("fixtures/src/issue_module_cycles.rs", 6, 30);
@@ -24,18 +24,18 @@ export function DOUBLED(): number {
 	}
 	return DOUBLEDCell.v;
 }
-export function describe(): string {
-	let v!: string;
+export function describe(): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [number, number, string] = [
+	const args: [number, number, RustString] = [
 		BASE(),
 		DOUBLED(),
 		describeShort()
-	] satisfies [number, number, string];
+	] satisfies [number, number, RustString];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], U32.Display.fmt),
 		Fmt.arg(args[1], U32.Display.fmt),
-		Fmt.arg(args[2], Str.Display.fmt)
+		Fmt.arg(args[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
 		"first ",
@@ -77,6 +77,6 @@ export function describe(): string {
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }

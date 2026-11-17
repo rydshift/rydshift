@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, IntegerCrossing, F64, Bool, RustString, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, F64, Bool, RustString, Fmt, print, Island, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/generic_ops.rs", 24, 16);
 const panicSite1 = Location.at("tooling/testground/src/generic_ops.rs", 25, 16);
@@ -1923,7 +1923,7 @@ function references(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::generic_ops::Counter",
-		identity: "9af2d35266218dba22bec70fa26589e1",
+		identity: "5da1e2a0b6c252e9b9eecac7f35c8c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	fill<Counter>(filled, counter(9, "same"), impl28);
@@ -2040,9 +2040,7 @@ function references(): undefined {
 	});
 	twice<Counter, {
 		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"]>(held2, (argument0: Counter): undefined => {
-		return impl33.bump(argument0);
-	});
+	}["call"]>(held2, pointed$1743228593190514389_73792);
 	let selected: number[] = Vec.made([
 		1,
 		2,
@@ -2279,3 +2277,9 @@ export const impl36 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<nu
 export const impl37 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
 	return value(deref(arg0));
 } };
+const pointed$1743228593190514389_73792: {
+	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: Counter): undefined => {
+	return impl33.bump(argument0);
+};
+Island.registerValue("1743228593190514389:73792", pointed$1743228593190514389_73792);

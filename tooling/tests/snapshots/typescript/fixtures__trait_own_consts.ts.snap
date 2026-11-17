@@ -2,103 +2,113 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Fmt, print, Vec, Result, Tuple, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_own_consts.rs", 10, 9);
-const panicSite1 = Location.at("fixtures/src/trait_own_consts.rs", 37, 9);
-const panicSite2 = Location.at("fixtures/src/trait_own_consts.rs", 41, 37);
-const panicSite3 = Location.at("fixtures/src/trait_own_consts.rs", 58, 24);
-const panicSite4 = Location.at("fixtures/src/trait_own_consts.rs", 58, 9);
-export function scaled<Self>(self: Self, N: number, dictionary1: {
+import { U32, IntegerCrossing, Fmt, Closure, print, Island, Vec, Result, Tuple, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_own_consts.rs", 9, 9);
+const panicSite1 = Location.at("fixtures/src/trait_own_consts.rs", 26, 9);
+const panicSite2 = Location.at("fixtures/src/trait_own_consts.rs", 53, 9);
+const panicSite3 = Location.at("fixtures/src/trait_own_consts.rs", 57, 37);
+const panicSite4 = Location.at("fixtures/src/trait_own_consts.rs", 78, 24);
+const panicSite5 = Location.at("fixtures/src/trait_own_consts.rs", 78, 9);
+export function scaled<Self>(self: Self, N: number, dictionary1: DynBound<Self, {
 	"value"(arg0: Self): number;
 	"scaled"(arg0: Self, N: number): number;
-	"padded"(arg0: Self, N: number): number[];
-}, drop0?: (value: Self) => void): number {
+	"padded"(arg0: Self, N: number | bigint): number[];
+}, {
+	"value"(arg0: Self): number;
+	"scaled"(arg0: Self, N: number): number;
+	"padded"(arg0: Self, N: number | bigint): number[];
+}>, drop0?: (value: Self) => void): number {
 	return U32.Mul.mul(dictionary1.value(self), N, panicSite0);
 }
 type Plain = {
 	0: number;
 };
-export function value(self: Plain): number {
-	return self[0];
+type Increment = {
+	amount: number;
+};
+export function eq(self: Increment, other: Increment): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.amount, other.amount);
 }
-export function padded(self: Plain, N: number): number[] {
-	const repeat: number = self[0];
-	return Array.from({ length: N }, () => {
+export function assertFieldsAreEq(self: Increment): undefined {
+	return;
+}
+type Increased = {
+	0: number;
+};
+export function value(self: Increased, BY: Increment): number {
+	return U32.Add.add(self[0], BY.amount, panicSite1);
+}
+export function padded(self: Increased, BY: Increment, N: number | bigint): number[] {
+	const repeat: number = value(self, BY);
+	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
 		return repeat;
 	});
 }
-export const impl0 = {
-	value: (arg0: Plain) => {
-		return value(arg0);
-	},
-	padded: (arg0: Plain, N: number) => {
-		return padded(arg0, N);
-	},
-	scaled: (arg0: Plain, N: number) => {
-		return scaled<Plain>(arg0, N, impl0);
-	}
-};
+export function value2(self: Plain): number {
+	return self[0];
+}
+export function padded2(self: Plain, N: number | bigint): number[] {
+	const repeat: number = self[0];
+	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
+		return repeat;
+	});
+}
 type Offset = {
 	0: number;
 };
-export function value2(self: Offset): number {
+export function value3(self: Offset): number {
 	return self[0];
 }
 export function scaled2(self: Offset, N: number): number {
-	return U32.Add.add(U32.Mul.mul(self[0], N, panicSite1), 1, panicSite1);
+	return U32.Add.add(U32.Mul.mul(self[0], N, panicSite2), 1, panicSite2);
 }
-export function padded2(self: Offset, N: number): number[] {
-	return Vec.fromFn(N, (index: number): number => {
-		return U32.Add.add(self[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite2);
-	});
+export function padded3(self: Offset, N: number | bigint): number[] {
+	const self2: Offset = self;
+	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number => {
+		return U32.Add.add(self2[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite3);
+	}, (call) => {
+		return (argument) => {
+			return call(IntegerCrossing.wideHybrid(argument));
+		};
+	}));
 }
-export const impl1 = {
-	value: (arg0: Offset) => {
-		return value2(arg0);
-	},
-	scaled: (arg0: Offset, N: number) => {
-		return scaled2(arg0, N);
-	},
-	padded: (arg0: Offset, N: number) => {
-		return padded2(arg0, N);
-	}
-};
 function through<S>(scaled3: S, dictionary1: {
 	"value"(arg0: S): number;
 	"scaled"(arg0: S, N: number): number;
-	"padded"(arg0: S, N: number): number[];
+	"padded"(arg0: S, N: number | bigint): number[];
 }, drop0?: (value: S) => void): [number, number[]] {
 	return [dictionary1.scaled(scaled3, 3), dictionary1.padded(scaled3, 2)] satisfies [number, number[]];
 }
 function handedOn<S>(scaled3: S, N: number, dictionary1: {
 	"value"(arg0: S): number;
 	"scaled"(arg0: S, N: number): number;
-	"padded"(arg0: S, N: number): number[];
+	"padded"(arg0: S, N: number | bigint): number[];
 }, drop0?: (value: S) => void): number {
 	return dictionary1.scaled(scaled3, N);
 }
-export function stepped<Self>(self: Self, STEP: number, TIMES: number, dictionary1: {
+function structural(value4: Increased, BY: Increment): number {
+	return scaled<Increased>(value4, 2, impl4(BY));
+}
+export function stepped<Self>(self: Self, STEP: number, TIMES: number, dictionary1: DynBound<Self, {
 	"start"(arg0: Self): number;
 	"stepped"(arg0: Self, TIMES: number): number;
-}, drop0?: (value: Self) => void): number {
-	return U32.Add.add(dictionary1.start(self), U32.Mul.mul(STEP, TIMES, panicSite3), panicSite4);
+}, {
+	"start"(arg0: Self): number;
+	"stepped"(arg0: Self, TIMES: number): number;
+}>, drop0?: (value: Self) => void): number {
+	return U32.Add.add(dictionary1.start(self), U32.Mul.mul(STEP, TIMES, panicSite4), panicSite5);
 }
 export function start(self: Plain): number {
 	return self[0];
 }
-export const impl2 = {
-	start: (arg0: Plain) => {
-		return start(arg0);
-	},
-	stepped: (arg0: Plain, TIMES: number) => {
-		return stepped<Plain>(arg0, 5, TIMES, impl2);
-	}
-};
 export function main(): undefined {
 	const plain: Plain = { 0: 7 } satisfies Plain;
 	let v!: Arguments;
-	const args: [number, number[]] = [scaled<Plain>(plain, 2, impl0), padded(plain, 3)] satisfies [number, number[]];
+	const args: [number, number[]] = [scaled<Plain>(plain, 2, impl5), padded2(plain, 3)] satisfies [number, number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -127,7 +137,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number, number[]], [number, number[]]] = [through<Plain>(plain, impl0), through<Offset>({ 0: 4 } satisfies Offset, impl1)] satisfies [[number, number[]], [number, number[]]];
+	const args3: [[number, number[]], [number, number[]]] = [through<Plain>(plain, impl5), through<Offset>({ 0: 4 } satisfies Offset, impl6)] satisfies [[number, number[]], [number, number[]]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number, number[]]>([U32.Debug, Vec.Debug(U32.Debug)]).fmt), Fmt.arg(args3[1], Tuple.Debug<[number, number[]]>([U32.Debug, Vec.Debug(U32.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -156,7 +166,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, number] = [handedOn<Plain>(plain, 6, impl0), handedOn<Offset>({ 0: 2 } satisfies Offset, 6, impl1)] satisfies [number, number];
+	const args5: [number, number] = [handedOn<Plain>(plain, 6, impl5), handedOn<Offset>({ 0: 2 } satisfies Offset, 6, impl6)] satisfies [number, number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -184,9 +194,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const taken: (arg0: Plain) => number = (argument0: Plain): number => {
-		return impl0.scaled(argument0, 4);
-	};
+	const taken: {
+		"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$14629720482148429004_272970;
 	let v4!: Arguments;
 	const args7: [number] = [taken(plain)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
@@ -203,7 +213,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [stepped<Plain>(plain, 5, 3, impl2)] satisfies [number];
+	const args9: [number] = [stepped<Plain>(plain, 5, 3, impl7)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -217,5 +227,92 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
+	const increased: Increased = { 0: 7 } satisfies Increased;
+	let v6!: Arguments;
+	const args11: [number, number] = [scaled<Increased>(increased, 2, impl4({ amount: 5 } satisfies Increment)), structural(increased, { amount: 5 } satisfies Increment)] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
 	return;
 }
+export const impl1 = { eq: (arg0: Increment, arg1: Increment, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export function impl4(BY: Increment): {
+	"value"(arg0: Increased): number;
+	"scaled"(arg0: Increased, N: number): number;
+	"padded"(arg0: Increased, N: number | bigint): number[];
+} {
+	const record = {
+		value: (arg0: Increased) => {
+			return value(arg0, BY);
+		},
+		padded: (arg0: Increased, N: number | bigint) => {
+			return padded(arg0, BY, N);
+		},
+		scaled: (arg0: Increased, N: number) => {
+			return scaled<Increased>(arg0, N, record);
+		}
+	};
+	return record;
+}
+export const impl5 = {
+	value: (arg0: Plain) => {
+		return value2(arg0);
+	},
+	padded: (arg0: Plain, N: number | bigint) => {
+		return padded2(arg0, N);
+	},
+	scaled: (arg0: Plain, N: number) => {
+		return scaled<Plain>(arg0, N, impl5);
+	}
+};
+export const impl6 = {
+	value: (arg0: Offset) => {
+		return value3(arg0);
+	},
+	scaled: (arg0: Offset, N: number) => {
+		return scaled2(arg0, N);
+	},
+	padded: (arg0: Offset, N: number | bigint) => {
+		return padded3(arg0, N);
+	}
+};
+export const impl7 = {
+	start: (arg0: Plain) => {
+		return start(arg0);
+	},
+	stepped: (arg0: Plain, TIMES: number) => {
+		return stepped<Plain>(arg0, 5, TIMES, impl7);
+	}
+};
+const pointed$14629720482148429004_272970: {
+	"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Plain): number => {
+	return impl5.scaled(argument0, 4);
+};
+Island.registerValue("14629720482148429004:272970", pointed$14629720482148429004_272970);

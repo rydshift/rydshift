@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { Isize, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeFrom, RefRecord, deref, Cell, TypeId, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { Isize, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeFrom, RefRecord, deref, Cell, TypeId, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, RustLayout, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/layouts.rs", 95, 24);
 const panicSite1 = Location.at("tooling/testground/src/layouts.rs", 174, 10);
@@ -219,6 +219,7 @@ function dynamic(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): [number | bigint, number | bigint] {
 	return [Dyn.layout(value).size, Dyn.layout(value).align] satisfies [number | bigint, number | bigint];
 }
@@ -282,7 +283,7 @@ function queries(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::layouts::Record",
-			identity: "5b3e0370998b4b3ab18310227e79f370",
+			identity: "a0ec3b1481b171abf3ea09a4b68fc385",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}.size,
 		{
@@ -291,7 +292,7 @@ function queries(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::layouts::Record",
-			identity: "5b3e0370998b4b3ab18310227e79f370",
+			identity: "a0ec3b1481b171abf3ea09a4b68fc385",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}.align,
 		4,
@@ -370,7 +371,7 @@ function queries(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::layouts::Choice",
-			identity: "39fc8b18e93d5cc914f75f82dfa747d6",
+			identity: "52a365dabe32b7afd77fd62eb75d8c29",
 			discriminant: Discriminant.reader([
 				{
 					name: "Empty",
@@ -398,7 +399,7 @@ function queries(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::layouts::Choice",
-			identity: "39fc8b18e93d5cc914f75f82dfa747d6",
+			identity: "52a365dabe32b7afd77fd62eb75d8c29",
 			discriminant: Discriminant.reader([
 				{
 					name: "Empty",
@@ -448,7 +449,7 @@ function queries(): undefined {
 			copy: true,
 			freeze: true,
 			name: "core::option::Option<&u8>",
-			identity: "48cc8ea68b5116578af063729759cead",
+			identity: "ef61c93f2bfcb07c0d544b6ec46cc3f3",
 			discriminant: Discriminant.reader([{
 				name: "None",
 				value: 0
@@ -551,7 +552,7 @@ function queries(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<&u8>",
-		identity: "48cc8ea68b5116578af063729759cead",
+		identity: "ef61c93f2bfcb07c0d544b6ec46cc3f3",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1512,16 +1513,18 @@ function built<
 						let key2!: K;
 						const patternValue = parameter;
 						true && (index = patternValue[0], true) && (key2 = patternValue[1], true);
-						return Option.boolThen(Cmp.ne({
+						const s2: boolean = Cmp.ne({
 							...Usize.PartialEq,
 							isEq: true
-						}, Usize.rem(index, 4, panicSite8), 0), (): Tagged<K> => {
+						}, Usize.rem(index, 4, panicSite8), 0);
+						const key3: K = key2;
+						return Option.boolThen(s2, (): Tagged<K> => {
 							return {
 								tag: {
 									...Usize.PartialEq,
 									isEq: true
 								}.eq(Usize.rem(index, 3, panicSite9), 0),
-								value: dictionary5.clone(key2, panicSite10)
+								value: dictionary5.clone(key3, panicSite10)
 							} satisfies Tagged<K>;
 						});
 					}), (value: Option<Tagged<K>>): void => {
@@ -1609,17 +1612,17 @@ function built<
 								}, IntegerCrossing.same);
 							}), (parameter2: [number | bigint, [K, V]]): Either<K, V> => {
 								let index2!: number | bigint;
-								let key3!: K;
+								let key4!: K;
 								let value!: V;
 								const patternValue2 = parameter2;
-								true && (index2 = patternValue2[0], true) && true && (key3 = patternValue2[1][0], true) && (value = patternValue2[1][1], true);
+								true && (index2 = patternValue2[0], true) && true && (key4 = patternValue2[1][0], true) && (value = patternValue2[1][1], true);
 								if ({
 									...Usize.PartialEq,
 									isEq: true
 								}.eq(Usize.rem(index2, 2, panicSite11), 0)) {
 									return ({
 										tag: "Left",
-										0: dictionary5.clone(key3, panicSite12)
+										0: dictionary5.clone(key4, panicSite12)
 									} satisfies Either<K, V>) as Either<K, V>;
 								} else {
 									return ({
@@ -1683,17 +1686,17 @@ function built<
 									}));
 									print(Fmt.compose(["\n"], [], []));
 									let nested: [[K, number], Option<V>][] = Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys2), values, void 0, "coercible"), (parameter3: [K, V]): [[K, number], Option<V>] => {
-										let key4!: K;
+										let key5!: K;
 										let value2!: V;
 										const patternValue3 = parameter3;
-										true && (key4 = patternValue3[0], true) && (value2 = patternValue3[1], true);
-										const held2: [K, number] = [dictionary5.clone(key4, panicSite14), 1] satisfies [K, number];
-										let s2!: Option<V>;
+										true && (key5 = patternValue3[0], true) && (value2 = patternValue3[1], true);
+										const held2: [K, number] = [dictionary5.clone(key5, panicSite14), 1] satisfies [K, number];
+										let s3!: Option<V>;
 										let live2 = true;
 										{
 											let unwound2 = false;
 											try {
-												s2 = some(dictionary10.clone(value2, panicSite15));
+												s3 = some(dictionary10.clone(value2, panicSite15));
 												live2 = false;
 											} catch (thrown2) {
 												unwound2 = true;
@@ -1711,7 +1714,7 @@ function built<
 												}
 											}
 										}
-										return [held2, s2] satisfies [[K, number], Option<V>];
+										return [held2, s3] satisfies [[K, number], Option<V>];
 									}), (value: [[K, number], Option<V>]): void => {
 										dropGlue6(value, drop0, drop1);
 									}, Layouts.tuple([Layouts.tuple([layout0, {
@@ -2091,6 +2094,18 @@ export function sortedItems<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -2119,6 +2134,18 @@ export function sortedItems<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -2192,6 +2219,18 @@ export function sortedPositions<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -2220,6 +2259,18 @@ export function sortedPositions<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -2479,7 +2530,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const wide: Wide[] = keys<Wide, {
@@ -2499,7 +2550,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::layouts::Wide",
-		identity: "f1477b9f80b040e8041ac6865f91e75e",
+		identity: "7d288cd5738f80e9ba931241635ef3af",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const counted: Counted[] = keys<Counted, {
@@ -2515,7 +2566,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "testground::layouts::Counted",
-		identity: "59f15265d53ceae7f24bdd0c3d8a341b",
+		identity: "03c7a18206e19b8ff8ea1d5c673ddf12",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Logged, Logged>(small, small, impl9, impl8, {
@@ -2530,7 +2581,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -2538,7 +2589,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Logged, Wide>(small, wide, impl9, impl8, {
@@ -2553,7 +2604,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 56,
@@ -2561,7 +2612,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::layouts::Wide",
-		identity: "f1477b9f80b040e8041ac6865f91e75e",
+		identity: "7d288cd5738f80e9ba931241635ef3af",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Wide, Counted>(wide, counted, impl16, impl15, {
@@ -2576,7 +2627,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::layouts::Wide",
-		identity: "f1477b9f80b040e8041ac6865f91e75e",
+		identity: "7d288cd5738f80e9ba931241635ef3af",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 8,
@@ -2584,7 +2635,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "testground::layouts::Counted",
-		identity: "59f15265d53ceae7f24bdd0c3d8a341b",
+		identity: "03c7a18206e19b8ff8ea1d5c673ddf12",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Counted, Logged>(counted, small, impl22, impl21, {
@@ -2599,7 +2650,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "testground::layouts::Counted",
-		identity: "59f15265d53ceae7f24bdd0c3d8a341b",
+		identity: "03c7a18206e19b8ff8ea1d5c673ddf12",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
@@ -2607,7 +2658,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let values: Logged[] = keys<Logged, {
@@ -2620,7 +2671,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arrangeWith<Logged, number>(values, keys<number, {
@@ -2650,7 +2701,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 2,
@@ -2671,7 +2722,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl37<Logged>(impl9, impl8, {
 		...impl7,
@@ -2682,7 +2733,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl9, impl8, {
 		...impl7,
@@ -2693,7 +2744,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
@@ -2706,9 +2757,9 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), "3cfe492a65758f33f7dbcf92935d1e84"), {
+	})), "2ec2d848c0872152b5b76131e917f17a"), {
 		...TypeId.PartialEq,
 		isEq: true
 	}.eq(named<Logged[]>(values, impl38<Logged>({
@@ -2717,9 +2768,9 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), "cbcd93c9cd8969fb4821ffa8f47288dd")] satisfies [boolean, boolean];
+	})), "381d57b95a899c77fa248bbd2e61fbe2")] satisfies [boolean, boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -2749,9 +2800,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>((argument0_: number): bigint => {
-		return U64.cast(argument0_, "u32");
-	}, {
+	}["call"]>(pointed$1743228593190514389_121033, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -2789,7 +2838,7 @@ export function main(): undefined {
 			isEq: true
 		}, Location.std().slices.sliceNeElement),
 		isEq: true
-	}, Vec.Clone(U32.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Clone(U32.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U32.Debug), {
+	}, Vec.Clone(U32.Clone), Vec.Clone(U32.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U32.Debug), {
 		size: 8,
 		align: 4,
 		copy: true,
@@ -2809,7 +2858,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), {
 		next: (iterator: ArrayIter<Logged>) => {
@@ -2856,7 +2905,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl9, impl8, {
 		...impl7,
@@ -2867,7 +2916,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::layouts::Logged",
-		identity: "b6542f1fa6bd185dfe8ffd1fac2fbaa6",
+		identity: "e1e97c614e5c1223cc632d9de306a31f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number | bigint, Logged][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number | bigint, Logged]>([Usize.Debug, impl4])).fmt)] satisfies Argument[];
@@ -2901,7 +2950,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::layouts::Wide",
-		identity: "f1477b9f80b040e8041ac6865f91e75e",
+		identity: "7d288cd5738f80e9ba931241635ef3af",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		next: (iterator: ArrayIter<Wide>) => {
@@ -2948,7 +2997,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::layouts::Wide",
-		identity: "f1477b9f80b040e8041ac6865f91e75e",
+		identity: "7d288cd5738f80e9ba931241635ef3af",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl16, impl15, {
 		...impl14,
@@ -2959,7 +3008,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::layouts::Wide",
-		identity: "f1477b9f80b040e8041ac6865f91e75e",
+		identity: "7d288cd5738f80e9ba931241635ef3af",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [Option<[number | bigint, Wide]>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Tuple.Debug<[number | bigint, Wide]>([Usize.Debug, impl11])).fmt)] satisfies Argument[];
@@ -3296,6 +3345,18 @@ export function impl39<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, supertrait0: {
@@ -3305,6 +3366,18 @@ export function impl39<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): {
@@ -3333,6 +3406,18 @@ export function impl39<
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -3364,3 +3449,9 @@ export function impl39<
 	};
 	return record13;
 }
+const pointed$1743228593190514389_121033: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
+}["call"] = (argument0_: number): bigint => {
+	return U64.cast(argument0_, "u32");
+};
+Island.registerValue("1743228593190514389:121033", pointed$1743228593190514389_121033);

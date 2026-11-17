@@ -1,0 +1,10 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { Cell } from "@rydshift/mirror";
+import { countWith as countWith2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(countWith2, Island.localKey<Cell<number>>(), Island.u32);

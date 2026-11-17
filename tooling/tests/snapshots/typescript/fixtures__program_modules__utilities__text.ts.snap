@@ -2,19 +2,19 @@
 source: tooling/tests/generated.rs
 ---
 import "../../fixtures.std-locations.ts";
-import { I32, Str, Fmt, format } from "@rydshift/mirror";
+import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { scale, label } from "./math.ts";
 import { impl1 } from "./math/detail.ts";
 import type { Label } from "./math/detail.ts";
 export function headline<T>(value: T, dictionary1: {
-	"summary"(arg0: T): string;
+	"summary"(arg0: T): RustString;
 	readonly KIND: () => string;
-}, drop0?: (value: T) => void): string {
-	let v!: string;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string] = [dictionary1.KIND(), dictionary1.summary(value)] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [string, RustString] = [dictionary1.KIND(), dictionary1.summary(value)] satisfies [string, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"[",
 		"] ",
@@ -40,13 +40,13 @@ export function headline<T>(value: T, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export function scaledLabel(value: number): string {
-	let v!: string;
+export function scaledLabel(value: number): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [Label] = [label(Fmt.display(scale(value), I32.Display.fmt))] satisfies [Label];
+	const args: [Label] = [label(RustString.toString(scale(value), I32.Display).text)] satisfies [Label];
 	const args2: Argument[] = [Fmt.arg(args[0], impl1.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", ""], args2, [{
 		arg: 0,
@@ -59,6 +59,6 @@ export function scaledLabel(value: number): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }

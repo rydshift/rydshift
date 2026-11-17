@@ -41,13 +41,16 @@ export function main(): undefined {
 		{
 			let unwound3 = false;
 			try {
-				loop: for (const item of Range.new(0, 3)) {
+				loop: for (const item of Range.new<number>(0, 3)) {
 					const index: number = item;
 					const _b: Noisy = { 0: U32.Add.add(10, index, panicSite0) } satisfies Noisy;
 					{
 						let unwound = false;
 						try {
-							if (U32.PartialEq.eq(index, 1)) {
+							if ({
+								...U32.PartialEq,
+								isEq: true
+							}.eq(index, 1)) {
 								v = U32.Mul.mul(index, 100, panicSite1);
 								break block;
 							}
@@ -124,10 +127,16 @@ export function main(): undefined {
 							let unwound4 = false;
 							try {
 								count = U32.add(count, 1, panicSite5);
-								if (U32.PartialEq.eq(count, 3)) {
+								if ({
+									...U32.PartialEq,
+									isEq: true
+								}.eq(count, 3)) {
 									continue loop2;
 								}
-								if (U32.PartialEq.eq(count, 5)) {
+								if ({
+									...U32.PartialEq,
+									isEq: true
+								}.eq(count, 5)) {
 									break loop2;
 								}
 							} catch (thrown4) {

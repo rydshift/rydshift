@@ -173,17 +173,19 @@ export function larger(left: Cell, right: Cell): Cell {
 	}
 }
 export function parse(label: string, text: string): Result<Cell, string> {
-	const held: Result<Cell, ParseIntError> = Result.map(I64.fromStr(text), (value: bigint): Cell => {
-		return Cell.make(label, value);
+	const s: Result<bigint, ParseIntError> = I64.fromStr(text);
+	const label2: string = label;
+	const held: Result<Cell, ParseIntError> = Result.map(s, (value: bigint): Cell => {
+		return Cell.make(label2, value);
 	});
-	let s!: {
+	let s2!: {
 		"call"(arg0: ParseIntError, caller0?: Location, traitCaller?: Location): string;
 	}["call"];
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			s = (error: ParseIntError): string => {
+			s2 = (error: ParseIntError): string => {
 				let v!: string;
 				let v2!: Arguments;
 				const args: [string, ParseIntError] = [text, error] satisfies [string, ParseIntError];
@@ -233,14 +235,16 @@ export function parse(label: string, text: string): Result<Cell, string> {
 			}
 		}
 	}
-	return Result.mapErr(held, s);
+	return Result.mapErr(held, s2);
 }
 export function holding(label: string, value: bigint): Option<Cell> {
-	return Option.boolThen(Cmp.ne({
+	const s: boolean = Cmp.ne({
 		...I64.PartialEq,
 		isEq: true
-	}, value, 0n), (): Cell => {
-		return Cell.make(label, value);
+	}, value, 0n);
+	const label2: string = label;
+	return Option.boolThen(s, (): Cell => {
+		return Cell.make(label2, value);
 	});
 }
 export function total(cells: Cell[] | SliceMut<Cell>): bigint {
@@ -434,7 +438,7 @@ function handles(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground_islands::held_in_island::Cell",
-				identity: "5d7f1f77fcc52b2f117dc799e17fe867",
+				identity: "9d44638ccdade03efd8d37148757c5b0",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live2 = true;
@@ -485,7 +489,7 @@ function handles(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground_islands::held_in_island::Cell",
-						identity: "5d7f1f77fcc52b2f117dc799e17fe867",
+						identity: "9d44638ccdade03efd8d37148757c5b0",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v5!: Arguments;
@@ -501,7 +505,7 @@ function handles(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::string::String",
-						identity: "90c70f3e06d18d6052b04a255d7175ff",
+						identity: "bfabbf69c127423b5f0a6b59740603b4",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [string[]];
 					const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -870,7 +874,7 @@ function handles(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground_islands::held_in_island::Cell",
-																		identity: "5d7f1f77fcc52b2f117dc799e17fe867",
+																		identity: "9d44638ccdade03efd8d37148757c5b0",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	});
 																	let live8 = true;
@@ -1753,6 +1757,7 @@ function methods(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 2 } satisfies Square,
 		layout: {
@@ -1761,7 +1766,7 @@ function methods(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground_islands::held_in_island::Square",
-			identity: "9385dd94c271bfb7e795b69c5ad03169",
+			identity: "d3ad5b739e3397d7110ce7fce838cc04",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1784,6 +1789,7 @@ function methods(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = [s, {
 		data: { radius: 1 } satisfies Circle,
 		layout: {
@@ -1792,7 +1798,7 @@ function methods(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground_islands::held_in_island::Circle",
-			identity: "24fc5abba4c41ccedec359bee69cb91c",
+			identity: "c16b257c03e6d53e37cb9b1f7a3965fa",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1813,6 +1819,7 @@ function methods(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[];
 	loop: for (const item of shapes.slice()) {
 		const shape: Dyn<{
@@ -1829,6 +1836,7 @@ function methods(): undefined {
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = item;
 		let v4!: Arguments;
 		const dyn: Dyn<{
@@ -1845,6 +1853,7 @@ function methods(): undefined {
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = deref(shape);
 		const s2: string = dyn.vtable.name(dyn.data);
 		const dyn2: Dyn<{
@@ -1861,6 +1870,7 @@ function methods(): undefined {
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = deref(shape);
 		const args7: [string, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
 		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Str, Fmt, print, unwinding, Result, RefCell, BorrowRefMut, Mutex, MutexGuard, PoisonError, ParseIntError, Location } from "@rydshift/mirror";
+import { I32, Str, RustString, Fmt, print, unwinding, Result, RefCell, BorrowRefMut, Mutex, MutexGuard, PoisonError, ParseIntError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/giga_complex.rs", 26, 16);
 const panicSite1 = Location.at("fixtures/src/giga_complex.rs", 27, 16);
@@ -25,9 +25,6 @@ type Vector2 = {
 export function fmt(self: Vector2, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Vector2", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Vector2, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Vector2): Vector2 {
 	const copy: Vector2 = self;
 	return {
@@ -35,25 +32,12 @@ export function clone(self: Vector2): Vector2 {
 		y: copy.y
 	} satisfies Vector2;
 }
-export const impl2 = { clone: (arg0: Vector2) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Vector2): Vector2 => {
-	const copy2: Vector2 = value;
-	return {
-		x: copy2.x,
-		y: copy2.y
-	} satisfies Vector2;
-} };
 export function add(self: Vector2, other: Vector2): Vector2 {
 	return {
 		x: I32.Add.add(self.x, other.x, panicSite0),
 		y: I32.Add.add(self.y, other.y, panicSite1)
 	} satisfies Vector2;
 }
-export const impl4 = { add: (arg0: Vector2, arg1: Vector2) => {
-	return add(arg0, arg1);
-} };
 function level1(): undefined {
 	const v1: Vector2 = {
 		x: 1,
@@ -96,21 +80,13 @@ type SmartBox<T> = {
 export function deref<T>(self: SmartBox<T>, drop0?: (value: T) => void): T {
 	return self.value;
 }
-export function impl5<T>(drop0?: (value: T) => void): {
-	"deref"(value: SmartBox<T>): T;
-} {
-	const record = { deref: (arg0: SmartBox<T>) => {
-		return deref<T>(arg0, drop0);
-	} };
-	return record;
-}
 type User = {
-	name: string;
+	name: RustString;
 };
 const User = { sayHello: function(self: User): undefined {
 	let v!: Arguments;
-	const args: [string] = [self.name] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [self.name] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Hello ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -126,7 +102,7 @@ const User = { sayHello: function(self: User): undefined {
 	return;
 } };
 function level2(): undefined {
-	const myBox: SmartBox<User> = { value: { name: Fmt.display("Rust", Str.Display.fmt) } satisfies User } satisfies SmartBox<User>;
+	const myBox: SmartBox<User> = { value: { name: RustString.toString("Rust", Str.Display) } satisfies User } satisfies SmartBox<User>;
 	User.sayHello(deref<User>(myBox));
 	return;
 }
@@ -346,4 +322,33 @@ export function main(): undefined {
 		}
 	}
 	return;
+}
+export const impl0 = { fmt: (arg0: Vector2, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Vector2, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Vector2): Vector2 => {
+	const copy: Vector2 = value;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Vector2;
+} };
+export const impl4 = { add: (arg0: Vector2, arg1: Vector2) => {
+	return add(arg0, arg1);
+} };
+export function impl5<T>(drop0?: (value: T) => void): {
+	"deref"(value: SmartBox<T>): T;
+} & {
+	readonly Target_drop?: ((value: T) => void) | undefined;
+} {
+	const record = {
+		deref: (arg0: SmartBox<T>) => {
+			return deref<T>(arg0, drop0);
+		},
+		Target_drop: drop0
+	};
+	return record;
 }

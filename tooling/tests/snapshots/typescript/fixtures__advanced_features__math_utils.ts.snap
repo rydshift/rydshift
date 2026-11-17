@@ -13,5 +13,8 @@ export function multiply(a: number, b: number): number {
 	return I32.Mul.mul(a, b, panicSite1);
 }
 export function isEven(n: number): boolean {
-	return I32.PartialEq.eq(I32.rem(n, 2, panicSite2), 0);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(I32.rem(n, 2, panicSite2), 0);
 }

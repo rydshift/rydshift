@@ -1,0 +1,99 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Usize, Str, Fmt, print, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Buffer, const0: number | bigint): void {
+	drop(value, const0);
+}
+function dropGlue1(value: Buffer, const0: number | bigint): void {
+	drop(value, const0);
+}
+export type Buffer = {
+	label: string;
+};
+export function drop(self: Buffer, N: number | bigint): undefined {
+	let v!: Arguments;
+	const args: [string, number | bigint] = [self.label, N] satisfies [string, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop ",
+		" of ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function make(label: string, N: number | bigint): Buffer {
+	return { label } satisfies Buffer;
+}
+export function main(): undefined {
+	const small: Buffer = make("small", 3);
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const large: Buffer = make("large", 64);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					dropGlue0(small, 3);
+					live2 = false;
+					dropGlue1(large, 64);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue1(large, 64);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue1(large, 64);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(small, 3);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(small, 3);
+				}
+			}
+		}
+	}
+}

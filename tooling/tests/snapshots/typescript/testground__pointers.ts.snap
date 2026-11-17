@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, ref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, ref, cell, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, impl1 as impl1_2, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/pointers.rs", 33, 40);
@@ -15,13 +15,15 @@ const panicSite5 = Location.at("tooling/testground/src/pointers.rs", 120, 25);
 const panicSite6 = Location.at("tooling/testground/src/pointers.rs", 159, 5);
 const panicSite7 = Location.at("tooling/testground/src/pointers.rs", 160, 16);
 const panicSite8 = Location.at("tooling/testground/src/pointers.rs", 181, 9);
-const panicSite9 = Location.at("tooling/testground/src/pointers.rs", 212, 14);
-const panicSite10 = Location.at("tooling/testground/src/pointers.rs", 218, 18);
-const panicSite11 = Location.at("tooling/testground/src/pointers.rs", 323, 9);
-const panicSite12 = Location.at("tooling/testground/src/pointers.rs", 331, 28);
-const panicSite13 = Location.at("tooling/testground/src/pointers.rs", 429, 24);
-const panicSite14 = Location.at("tooling/testground/src/pointers.rs", 430, 25);
-const panicSite15 = Location.at("tooling/testground/src/pointers.rs", 437, 9);
+const panicSite9 = Location.at("tooling/testground/src/pointers.rs", 200, 5);
+const panicSite10 = Location.at("tooling/testground/src/pointers.rs", 217, 9);
+const panicSite11 = Location.at("tooling/testground/src/pointers.rs", 247, 14);
+const panicSite12 = Location.at("tooling/testground/src/pointers.rs", 253, 18);
+const panicSite13 = Location.at("tooling/testground/src/pointers.rs", 358, 9);
+const panicSite14 = Location.at("tooling/testground/src/pointers.rs", 366, 28);
+const panicSite15 = Location.at("tooling/testground/src/pointers.rs", 465, 24);
+const panicSite16 = Location.at("tooling/testground/src/pointers.rs", 466, 25);
+const panicSite17 = Location.at("tooling/testground/src/pointers.rs", 473, 9);
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
@@ -1041,6 +1043,187 @@ function boxes(): undefined {
 		}
 	}
 }
+function leaked(): undefined {
+	const count: Ref<number> = cell(4);
+	count.v = U32.add(count.v, 1, panicSite9);
+	const again: number = count.v;
+	let v!: Arguments;
+	const args: [number] = [again] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["leaked ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const words: string[] = Vec.made(["a"] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(words, "b");
+	let v2!: Arguments;
+	const args3: [string[]] = [words] satisfies [string[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["leaked ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const slice: number[] | SliceMut<number> = Vec.made([
+		3,
+		1,
+		2
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortUnstable(slice, U8.PartialOrd, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let first!: Ref<number>;
+	let patternValue: Option<Ref<number>> = Vec.firstMut(slice);
+	if (true && patternValue !== null && (first = patternValue, true)) {
+		first.v = 9;
+	}
+	let v3!: Arguments;
+	const args5: [number[] | SliceMut<number>] = [slice] satisfies [number[] | SliceMut<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["leaked ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const vector: number[] | SliceMut<number> = Vec.made([5, 4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortUnstable(vector, U8.PartialOrd, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number[] | SliceMut<number>] = [vector] satisfies [number[] | SliceMut<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["leaked ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let calls: number = 0;
+	const make = (calls2: number): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			calls2 = U32.add(calls2, 1, panicSite10);
+			return calls2;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([calls2]);
+			return make(made[0]);
+		});
+	};
+	const counting: Ref<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = cell(make(calls));
+	counting.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	let v5!: Arguments;
+	const args9: [number] = [counting.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["leaked ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [calledTwice(counting)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["leaked ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function calledTwice(function_: Ref<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>): number {
+	function_.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	return function_.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+}
 function counted(): undefined {
 	loop: for (const item of Range.new<number>(0, 2)) {
 		const _: number = item;
@@ -1130,7 +1313,7 @@ function counted(): undefined {
 					{
 						let unwound = false;
 						try {
-							const t: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed, panicSite9);
+							const t: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed, panicSite11);
 							tmp = t;
 							Vec.push(t.v, 3);
 						} catch (thrown) {
@@ -1172,7 +1355,7 @@ function counted(): undefined {
 								try {
 									let v4!: Arguments;
 									const s: number = Cell.get(cell2);
-									const t2: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite10);
+									const t2: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite12);
 									tmp2 = t2;
 									const args7: [number, BorrowRef<number[]>, number | bigint, boolean, number | bigint, RustString] = [
 										s,
@@ -1764,7 +1947,7 @@ function cows(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const variant: Cow<RustString[] | SliceMut<RustString>, RustString[]> = {
@@ -1786,7 +1969,7 @@ function cows(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	};
@@ -2010,7 +2193,7 @@ function cows(): undefined {
 			owned_0: { borrow: (value: Point) => {
 				return value;
 			} }
-		}).y, panicSite11),
+		}).y, panicSite13),
 		kind<Point, Point>(moved, {
 			toOwned: (value: Point) => {
 				return impl9.clone(value);
@@ -2186,7 +2369,7 @@ function cows(): undefined {
 	const args7: [string, string, string, string, Cow<number[] | SliceMut<number>, number[]>] = [
 		kind<number[] | SliceMut<number>, number[]>({
 			tag: "Borrowed",
-			0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite12)
+			0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite14)
 		}, {
 			toOwned: (value: number[] | SliceMut<number>) => {
 				return Vec.toVec(value, U8.Clone);
@@ -3046,7 +3229,7 @@ function cowText(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::borrow::Cow<'_, str>",
-		identity: "33c00501c7dfc3daae93a624c76caa8f",
+		identity: "c3027c241275fc41e1c826458a3508ce",
 		discriminant: Discriminant.reader([{
 			name: "Borrowed",
 			value: 0
@@ -3067,7 +3250,7 @@ function cowText(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), (value2: RustString): Cow<string, RustString> => {
 		const variant7: Cow<string, RustString> = {
@@ -3087,7 +3270,7 @@ function cowText(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::borrow::Cow<'_, str>",
-		identity: "33c00501c7dfc3daae93a624c76caa8f",
+		identity: "c3027c241275fc41e1c826458a3508ce",
 		discriminant: Discriminant.reader([{
 			name: "Borrowed",
 			value: 0
@@ -3258,6 +3441,7 @@ function cowText(): undefined {
 }
 export function main(): undefined {
 	boxes();
+	leaked();
 	counted();
 	cows();
 	cowText();
@@ -3265,11 +3449,11 @@ export function main(): undefined {
 }
 export function panicCaseRefcellDoubleBorrow(): undefined {
 	const value: RefCell<number> = RefCell.new(1);
-	const _first: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite13);
+	const _first: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite15);
 	{
 		let unwound2 = false;
 		try {
-			const _second: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite14);
+			const _second: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite16);
 			{
 				let unwound = false;
 				try {
@@ -3323,7 +3507,7 @@ export function panicCaseBoxedValueWhileUnwinding(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite15);
+				panicArguments(v, panicSite17);
 			}
 		} catch (thrown) {
 			unwound = true;

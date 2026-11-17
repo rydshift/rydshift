@@ -2,39 +2,43 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U16, U64, Usize, Str, Fmt, print, Vec, Option, ref, Discriminant, VecDeque, BinaryHeap } from "@rydshift/mirror";
+import { I32, U8, U16, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Option, ref, Discriminant, VecDeque, BinaryHeap } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 export function main(): undefined {
-	let text: string = Str.withCapacity(4);
-	const string_: Ref<string> = ref(() => {
+	let text: RustString = RustString.withCapacity(4);
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
 	});
-	string_.v = Str.pushStr(string_.v, "room");
-	Str.reserve(ref(() => {
+	string_.v = RustString.pushStr(string_.v, "room");
+	const string_2: Ref<RustString> = ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
-	}).v, 16);
-	Str.reserve(ref(() => {
+	});
+	string_2.v = RustString.reserve(string_2.v, 16);
+	const string_3: Ref<RustString> = ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
-	}).v, 2);
-	ref(() => {
+	});
+	string_3.v = RustString.reserveExact(string_3.v, 2);
+	const string_4: Ref<RustString> = ref(() => {
 		return text;
-	}, (value4: string) => {
+	}, (value4: RustString) => {
 		text = value4;
 	});
-	ref(() => {
+	string_4.v = RustString.shrinkToFit(string_4.v);
+	const string_5: Ref<RustString> = ref(() => {
 		return text;
-	}, (value5: string) => {
+	}, (value5: RustString) => {
 		text = value5;
 	});
+	string_5.v = RustString.shrinkTo(string_5.v, IntegerCrossing.narrowHybrid(1));
 	let v!: Arguments;
-	const args: [string] = [text] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [text] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -80,7 +84,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.shrinkToFit(values);
-	Vec.shrinkTo(values, 0);
+	Vec.shrinkTo(values, IntegerCrossing.narrowHybrid(0));
 	let v2!: Arguments;
 	const args3: [bigint[]] = [values] satisfies [bigint[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -148,7 +152,7 @@ export function main(): undefined {
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	BinaryHeap.shrinkTo(heap, 0);
+	BinaryHeap.shrinkTo(heap, IntegerCrossing.narrowHybrid(0));
 	let v3!: Arguments;
 	const args5: [Option<number>, VecDeque<number>] = [BinaryHeap.peek(heap), deque] satisfies [Option<number>, VecDeque<number>];
 	const args6: Argument[] = [Fmt.arg(args5[1], VecDeque.Debug(U8.Debug).fmt), Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -178,7 +182,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let units: undefined[] = Vec.withCapacity(0x10000000000000000, {
+	let units: undefined[] = Vec.withCapacity(18446744073709551615n, {
 		size: 0,
 		align: 1,
 		copy: true,
@@ -198,7 +202,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [number] = [Vec.len(units)] satisfies [number];
+	const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(units))] satisfies [number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -215,10 +219,10 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseStringPastIsize(): undefined {
-	const text: string = Str.withCapacity(0x10000000000000000);
+	const text: RustString = RustString.withCapacity(18446744073709551615n);
 	let v!: Arguments;
-	const args: [string] = [text] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [text] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -234,15 +238,16 @@ export function panicCaseStringPastIsize(): undefined {
 	return;
 }
 export function panicCaseStringReserveOverflows(): undefined {
-	let text: string = "ab";
-	Str.reserve(ref(() => {
+	let text: RustString = RustString.from("ab");
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
-	}).v, 0x10000000000000000);
+	});
+	string_.v = RustString.reserve(string_.v, 18446744073709551615n);
 	let v!: Arguments;
-	const args: [string] = [text] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [text] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -258,7 +263,7 @@ export function panicCaseStringReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseVectorPastIsize(): undefined {
-	const values: number[] = Vec.withCapacity(0x10000000000000000, {
+	const values: number[] = Vec.withCapacity(18446744073709551615n, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -268,7 +273,7 @@ export function panicCaseVectorPastIsize(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [number] = [Vec.len(values)] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -294,7 +299,7 @@ export function panicCaseVectorReservePastIsize(): undefined {
 		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.reserveExact(values, 0x10000000000000000, {
+	Vec.reserveExact(values, 18446744073709551615n, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -330,7 +335,7 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 		identity: "05fc01408e45e7cddf9e041e3391eafc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.reserve(units, 0x10000000000000000, {
+	Vec.reserve(units, 18446744073709551615n, {
 		size: 0,
 		align: 1,
 		copy: true,
@@ -340,7 +345,7 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [number] = [Vec.len(units)] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(units))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -366,7 +371,7 @@ export function panicCaseDequeReserveOverflows(): undefined {
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	VecDeque.reserve(deque, 0x10000000000000000, {
+	VecDeque.reserve(deque, 18446744073709551615n, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -393,7 +398,7 @@ export function panicCaseDequeReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseHeapPastIsize(): undefined {
-	const heap: BinaryHeap<bigint> = BinaryHeap.withCapacity(0x10000000000000000, U64.PartialOrd, {
+	const heap: BinaryHeap<bigint> = BinaryHeap.withCapacity(18446744073709551615n, U64.PartialOrd, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -403,7 +408,7 @@ export function panicCaseHeapPastIsize(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [number] = [BinaryHeap.len(heap)] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(heap))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

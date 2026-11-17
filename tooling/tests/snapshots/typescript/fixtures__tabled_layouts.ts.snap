@@ -1,0 +1,451 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, unwrapSome, unwinding, TypeId, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { DynBound, Option, Arguments, Argument, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/tabled_layouts.rs", 57, 33);
+const panicSite1 = Location.at("fixtures/src/tabled_layouts.rs", 57, 59);
+const panicSite2 = Location.at("fixtures/src/tabled_layouts.rs", 95, 28);
+const panicSite3 = Location.at("fixtures/src/tabled_layouts.rs", 95, 48);
+function dropGlue0<
+	T,
+	U,
+	Associated0
+>(value: Associated0[], drop0?: (value: Associated0) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<U>(value: [number, U, bigint], drop0?: (value: U) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[1]);
+	}
+}
+function dropGlue2<U>(value: Option<U>, drop0?: (value: U) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as U);
+		}
+	}
+}
+export type Holder<T> = {
+	0: T;
+};
+export function gather<
+	T,
+	U,
+	Associated0
+>(self: Holder<T>, dictionary2: {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): RustString {
+	let grown: Associated0[] = Vec.made(Vec.new(), layout0) satisfies Associated0[];
+	{
+		let unwound = false;
+		try {
+			Vec.reserve(grown, 3, layout0);
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [number | bigint, boolean, number | bigint] = [
+				layout0.size,
+				{
+					...TypeId.PartialEq,
+					isEq: true
+				}.eq(Layouts.identityOf(layout0), "7e3e497d5caacb771a701f53d37e4926"),
+				IntegerCrossing.wideHybrid(Vec.capacity(grown))
+			] satisfies [number | bigint, boolean, number | bigint];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Usize.Display.fmt),
+				Fmt.arg(args[1], Bool.Display.fmt),
+				Fmt.arg(args[2], Usize.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(grown, dictionary2.Out_drop);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(grown, dictionary2.Out_drop);
+			}
+		}
+	}
+}
+function through<
+	G,
+	Associated0,
+	Associated1,
+	Associated2
+>(gathered: G, dictionary1: {
+	"gather"<U>(arg0: G, dictionary3: DynBound<Associated2, {
+		readonly Out_drop?: ((value: never) => void) | undefined;
+	}, {
+		readonly Out_drop?: ((value: never) => void) | undefined;
+	}>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): RustString;
+	readonly Inner_drop?: ((value: Associated2) => void) | undefined;
+}, dictionary2: DynBound<Associated2, {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}>, dictionary3: DynBound<Associated2, {
+	readonly Out_drop?: ((value: Associated1) => void) | undefined;
+}, {
+	readonly Out_drop?: ((value: Associated1) => void) | undefined;
+}>, drop0?: (value: G) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString, RustString] = [dictionary1.gather(gathered, dictionary2, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite0), dictionary1.gather(gathered, dictionary3, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite1)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" | ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function lanes<
+	T,
+	Associated0
+>(self: Holder<T>, N: number | bigint, dictionary1: {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return layout0.size;
+}
+function laned<
+	L,
+	Associated0,
+	Associated1
+>(laned2: L, dictionary1: {
+	"lanes"(arg0: L, N: number | bigint, dictionary2: DynBound<Associated1, {
+		readonly Out_drop?: ((value: Associated0) => void) | undefined;
+	}, {
+		readonly Out_drop?: ((value: Associated0) => void) | undefined;
+	}>, required0: SortLayout, caller0?: Location): number | bigint;
+	readonly Inner_drop?: ((value: Associated1) => void) | undefined;
+}, dictionary2: DynBound<Associated1, {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}>, dictionary3: DynBound<Associated1, {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}>, drop0?: (value: L) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number | bigint, number | bigint] = [dictionary1.lanes(laned2, 3, dictionary2, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "[(); 3]",
+		identity: "fdb8a90020b981f4e94d6f9977c5cef1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite2), dictionary1.lanes(laned2, 5, dictionary3, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "[(); 5]",
+		identity: "da02a6d6c8bcbf95908eb86e20628227",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite3)] satisfies [number | bigint, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [gather({ 0: 1 } satisfies Holder<number>, impl0<number>(), {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(u16, u32, u64)",
+		identity: "a2fcd787d637c9d0c6c8c0fe372f0d26",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustString] = [through({ 0: 1 } satisfies Holder<number>, impl2<number>({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl0<number>(), impl0<number>())] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [RustString] = [through({ 0: 2 } satisfies Holder<number>, impl2<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl1<number>(), impl1<number>())] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [RustString, RustString] = [laned({ 0: 1 } satisfies Holder<number>, impl5<number>({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl3(3), impl3(5)), laned({ 0: 2 } satisfies Holder<number>, impl5<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl4(3), impl4(5))] satisfies [RustString, RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" | ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function impl0<U>(drop0?: (value: U) => void): {
+	readonly Out_drop?: ((value: [number, U, bigint]) => void) | undefined;
+} {
+	const record = { Out_drop: (value: [number, U, bigint]): void => {
+		dropGlue1(value, drop0);
+	} };
+	return record;
+}
+export function impl1<U>(drop0?: (value: U) => void): {
+	readonly Out_drop?: ((value: Option<U>) => void) | undefined;
+} {
+	const record2 = { Out_drop: (value: Option<U>): void => {
+		dropGlue2(value, drop0);
+	} };
+	return record2;
+}
+export function impl2<T>(layout0: SortLayout, drop0?: (value: T) => void): {
+	"gather"<U>(arg0: Holder<T>, dictionary3: DynBound<T, {
+		readonly Out_drop?: ((value: never) => void) | undefined;
+	}, {
+		readonly Out_drop?: ((value: never) => void) | undefined;
+	}>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): RustString;
+	readonly Inner_drop?: ((value: T) => void) | undefined;
+} {
+	const record3 = {
+		gather: <
+			U,
+			Associated0
+		>(arg0: Holder<T>, dictionary2: DynBound<never, {
+			readonly Out_drop?: ((value: never) => void) | undefined;
+		}, {
+			readonly Out_drop?: ((value: never) => void) | undefined;
+		}>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): RustString => {
+			return gather(arg0, dictionary2, Layouts.tabled("43017d6040527fcd41d00b32ebff929d", [layout0, required0]), drop0, drop1);
+		},
+		Inner_drop: drop0
+	};
+	return record3;
+}
+export function impl3(N: number | bigint): {
+	readonly Out_drop?: ((value: number[]) => void) | undefined;
+} {
+	const record4 = {};
+	return record4;
+}
+export function impl4(N: number | bigint): {
+	readonly Out_drop?: ((value: [number[], number]) => void) | undefined;
+} {
+	const record5 = {};
+	return record5;
+}
+export function impl5<T>(layout0: SortLayout, drop0?: (value: T) => void): {
+	"lanes"(arg0: Holder<T>, N: number | bigint, dictionary2: DynBound<T, {
+		readonly Out_drop?: ((value: never) => void) | undefined;
+	}, {
+		readonly Out_drop?: ((value: never) => void) | undefined;
+	}>, required0: SortLayout, caller0?: Location): number | bigint;
+	readonly Inner_drop?: ((value: T) => void) | undefined;
+} {
+	const record6 = {
+		lanes: (arg0: Holder<T>, N: number | bigint, dictionary1: DynBound<never, {
+			readonly Out_drop?: ((value: never) => void) | undefined;
+		}, {
+			readonly Out_drop?: ((value: never) => void) | undefined;
+		}>, required0: SortLayout, caller0?: Location) => {
+			return lanes<T, never>(arg0, N, dictionary1, Layouts.tabled("17d4c561018738bde9057ed0a17e59eb", [layout0, required0]), drop0);
+		},
+		Inner_drop: drop0
+	};
+	return record6;
+}

@@ -2,12 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, U32, U64, Usize, RustString, Fmt, print, Island, Vec, Tuple, ref, Discriminant } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, IntegerCrossing, RustString, Fmt, print, Island, Vec, Tuple, ref, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 function roomy(): [number[], number[], undefined[], RustString] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:15", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:16", call);
 	const value = Island.of<[number[], number[], undefined[], RustString]>({
 		encode: (writer, value2) => {
 			Island.ownedVec(Island.u32).encode(writer, value2[0]);
@@ -31,7 +31,7 @@ function capacities(words: number[], text: RustString): [bigint, bigint] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, words);
 	Island.rustString.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:16", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:17", call);
 	const value = Island.of<[bigint, bigint]>({
 		encode: (writer, value2) => {
 			Island.u64.encode(writer, value2[0]);
@@ -48,7 +48,7 @@ function grown(words: number[], text: Ref<RustString>): [bigint, bigint] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, words);
 	Island.rustString.encode(call, text.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:17", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:18", call, (changed) => {
 		Vec.adopt(words, Island.ownedVec(Island.u32).decode(changed));
 		text.v = Island.rustString.decode(changed);
 	});
@@ -72,12 +72,12 @@ export function main(): undefined {
 	const patternValue = roomy();
 	true && (words = patternValue[0], true) && (bytes = patternValue[1], true) && (units = patternValue[2], true) && (text = patternValue[3], true);
 	let v!: Arguments;
-	const args: [number, number, number, number] = [
-		Vec.capacity(words),
-		Vec.capacity(bytes),
-		Vec.capacity(units),
-		RustString.capacity(text)
-	] satisfies [number, number, number, number];
+	const args: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(Vec.capacity(words)),
+		IntegerCrossing.wideHybrid(Vec.capacity(bytes)),
+		IntegerCrossing.wideHybrid(Vec.capacity(units)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -147,12 +147,12 @@ export function main(): undefined {
 	});
 	string_.v = RustString.push(string_.v, "!");
 	let v2!: Arguments;
-	const args3: [number, number, number, number] = [
-		Vec.capacity(words),
-		Vec.capacity(bytes),
-		Vec.capacity(units),
-		RustString.capacity(text)
-	] satisfies [number, number, number, number];
+	const args3: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+		IntegerCrossing.wideHybrid(Vec.capacity(words)),
+		IntegerCrossing.wideHybrid(Vec.capacity(bytes)),
+		IntegerCrossing.wideHybrid(Vec.capacity(units)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text))
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Usize.Display.fmt),
 		Fmt.arg(args3[1], Usize.Display.fmt),
@@ -267,13 +267,13 @@ export function main(): undefined {
 		lentText = value4;
 	}));
 	let v4!: Arguments;
-	const args7: [number, number, [bigint, bigint], number[], RustString] = [
-		Vec.capacity(lentWords),
-		RustString.capacity(lentText),
+	const args7: [number | bigint, number | bigint, [bigint, bigint], number[], RustString] = [
+		IntegerCrossing.wideHybrid(Vec.capacity(lentWords)),
+		IntegerCrossing.wideHybrid(RustString.capacity(lentText)),
 		before,
 		lentWords,
 		lentText
-	] satisfies [number, number, [bigint, bigint], number[], RustString];
+	] satisfies [number | bigint, number | bigint, [bigint, bigint], number[], RustString];
 	const args8: Argument[] = [
 		Fmt.arg(args7[2], Tuple.Debug<[bigint, bigint]>([U64.Debug, U64.Debug]).fmt),
 		Fmt.arg(args7[0], Usize.Display.fmt),

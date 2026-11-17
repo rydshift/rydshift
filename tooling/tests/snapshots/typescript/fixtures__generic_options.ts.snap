@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, F64, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_options.rs", 4, 11);
 const panicSite1 = Location.at("fixtures/src/generic_options.rs", 8, 11);
 const panicSite2 = Location.at("fixtures/src/generic_options.rs", 16, 38);
@@ -183,6 +183,8 @@ function orFallback<T>(value: Option<T>, fallback: T, drop0?: (value: T) => void
 }
 function orComputed<T>(value: Option<T>, fallback: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	{
@@ -190,13 +192,16 @@ function orComputed<T>(value: Option<T>, fallback: T, dictionary1: {
 		try {
 			live = false;
 			const held: Option<T> = value;
-			let s!: () => T;
+			let s!: {
+				"call"(caller0?: Location, traitCaller?: Location): T;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound = false;
 				try {
+					const fallback2: T = fallback;
 					s = (): T => {
-						return dictionary1.clone(fallback, panicSite2);
+						return dictionary1.clone(fallback2, panicSite2);
 					};
 					live2 = false;
 				} catch (thrown) {
@@ -261,6 +266,8 @@ function orDefault<T>(value: Option<T>, dictionary1: {
 }
 function twice<T>(value: Option<T>, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Option<[T, T]> {
 	return Option.map(value, (inner: T): [T, T] => {
 		const held: T = dictionary1.clone(inner, panicSite4);
@@ -294,10 +301,12 @@ function twice<T>(value: Option<T>, dictionary1: {
 		return [held, s] satisfies [T, T];
 	});
 }
-function firstCopied<T>(values: T[], dictionary1: {
+function firstCopied<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): Option<T> {
 	const try_: Option<T> = Vec.first(values);
 	if (try_ === null) {
@@ -308,6 +317,8 @@ function firstCopied<T>(values: T[], dictionary1: {
 }
 function isWanted<T>(value: Option<T>, wanted: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Option.isSomeAnd(value, (inner: T): boolean => {
 		return RefRecord.sharedPartialEq(dictionary1).eq(inner, wanted);
@@ -315,21 +326,31 @@ function isWanted<T>(value: Option<T>, wanted: T, dictionary1: {
 }
 function isAbsentOr<T>(value: Option<T>, wanted: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Option.isNoneOr(value, (inner: T): boolean => {
 		return RefRecord.sharedPartialEq(dictionary1).eq(inner, wanted);
 	});
 }
-function firstIfLast<T>(values: T[], dictionary1: {
+function firstIfLast<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): Option<T> {
-	return Option.andThen(Vec.first(values), (first: T): Option<T> => {
-		return Option.map(Option.filter(Vec.last(values), (last: T): boolean => {
+	const s2: Option<T> = Vec.first(values);
+	const values2: T[] | SliceMut<T> = values;
+	return Option.andThen(s2, (first: T): Option<T> => {
+		const s: Option<T> = Option.filter(Vec.last(values2), (last: T): boolean => {
 			return RefRecord.sharedPartialEq(dictionary2).eq(last, first);
-		}), (_: T): T => {
-			return dictionary1.clone(first, panicSite6);
+		});
+		const first2: T = first;
+		return Option.map(s, (_: T): T => {
+			return dictionary1.clone(first2, panicSite6);
 		});
 	});
 }
@@ -436,7 +457,9 @@ function innerIsNone<T>(value: Option<Option<T>>, drop0?: (value: T) => void): b
 		try {
 			live = false;
 			const held: Option<Option<T>> = value;
-			let s!: (arg0: Option<T>) => boolean;
+			let s!: {
+				"call"(arg0: Option<T>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound2 = false;
@@ -525,10 +548,10 @@ function paired<
 	let live = true;
 	let live2 = true;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
 			{
-				let unwound = false;
+				let unwound2 = false;
 				try {
 					live = false;
 					const s: Option<Left> = left;
@@ -538,36 +561,50 @@ function paired<
 					let v!: Option<[Left, Right]>;
 					v = Option.zip(operand, operand2);
 					if (v === null) {
-						dropGlue2(operand, drop0);
-						dropGlue3(operand2, drop1);
+						{
+							let unwound = false;
+							try {
+								dropGlue2(operand, drop0);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue3(operand2, drop1);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue3(operand2, drop1);
+								}
+							}
+						}
 					}
 					return v;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live2) {
 							dropGlue3(right, drop1);
 						}
 					});
-					throw thrown;
+					throw thrown2;
 				} finally {
-					if (!unwound) {
+					if (!unwound2) {
 						if (live2) {
 							dropGlue3(right, drop1);
 						}
 					}
 				}
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					dropGlue2(left, drop0);
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				if (live) {
 					dropGlue2(left, drop0);
 				}
@@ -575,19 +612,19 @@ function paired<
 		}
 	}
 }
-function orError<T>(value: Option<T>, message: string, drop0?: (value: T) => void): Result<T, string> {
+function orError<T>(value: Option<T>, message: string, drop0?: (value: T) => void): Result<T, RustString> {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
 			const held: Option<T> = value;
-			let s!: string;
+			let s!: RustString;
 			let live2 = true;
 			{
 				let unwound = false;
 				try {
-					s = Fmt.display(message, Str.Display.fmt);
+					s = RustString.toString(message, Str.Display);
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -623,25 +660,27 @@ function orError<T>(value: Option<T>, message: string, drop0?: (value: T) => voi
 		}
 	}
 }
-function lengthOr<T>(value: Option<T[]>, fallback: number, drop0?: (value: T) => void): number {
+function lengthOr<T>(value: Option<T[]>, fallback: number | bigint, drop0?: (value: T) => void): number | bigint {
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			live = false;
 			const held: Option<T[]> = value;
-			let s!: number;
-			let s2!: (arg0: T[]) => number;
+			let s!: number | bigint;
+			let s2!: {
+				"call"(arg0: T[], caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
 					s = fallback;
-					s2 = (items: T[]): number => {
+					s2 = (items: T[]): number | bigint => {
 						{
 							let unwound = false;
 							try {
-								return Vec.len(items);
+								return IntegerCrossing.wideHybrid(Vec.len(items));
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -692,14 +731,16 @@ function lengthOr<T>(value: Option<T[]>, fallback: number, drop0?: (value: T) =>
 }
 function clonedOut<T>(value: Option<T>, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Option<T> {
 	return Option.cloned(value, dictionary1);
 }
-function count<T>(value: Option<T>, drop0?: (value: T) => void): number {
+function count<T>(value: Option<T>, drop0?: (value: T) => void): number | bigint {
 	{
 		let unwound = false;
 		try {
-			return Iter.count(Option.iter<T>(value), void 0, panicSite7);
+			return IntegerCrossing.wideHybrid(Iter.count(Option.iter<T>(value), void 0, panicSite7));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -927,12 +968,12 @@ function concrete(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<number>, Result<number, string>, number, number] = [
+	const args13: [Option<number>, Result<number, string>, number | bigint, number | bigint] = [
 		Option.or(absent, some(2)),
 		Option.okOr(absent, "absent"),
-		Iter.count(Option.iter<number>(absent), void 0, panicSite12),
-		Str.len(Option.unwrapOr(word, ""))
-	] satisfies [Option<number>, Result<number, string>, number, number];
+		IntegerCrossing.wideHybrid(Iter.count(Option.iter<number>(absent), void 0, panicSite12)),
+		IntegerCrossing.wideHybrid(Str.len(Option.unwrapOr(word, "")))
+	] satisfies [Option<number>, Result<number, string>, number | bigint, number | bigint];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args13[1], Result.Debug(I32.Debug, Str.Debug).fmt),
@@ -995,12 +1036,12 @@ function concrete(): undefined {
 	absent = some(7);
 	word = some("held");
 	let v8!: Arguments;
-	const args15: [number, Option<[number, string]>, Result<number, string>, number] = [
+	const args15: [number, Option<[number, string]>, Result<number, string>, number | bigint] = [
 		Option.unwrapOr(absent, 5),
 		Option.zip(absent, word),
 		Option.okOr(absent, "absent"),
-		Str.len(Option.unwrapOr(word, ""))
-	] satisfies [number, Option<[number, string]>, Result<number, string>, number];
+		IntegerCrossing.wideHybrid(Str.len(Option.unwrapOr(word, "")))
+	] satisfies [number, Option<[number, string]>, Result<number, string>, number | bigint];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], I32.Display.fmt),
 		Fmt.arg(args15[1], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt),
@@ -1152,8 +1193,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string, string] = [orComputed<string>(null, "made", Str.Clone), orComputed<string>(some("held"), "made", Str.Clone)] satisfies [string, string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString, RustString] = [orComputed<RustString>(null, RustString.from("made"), RustString.Clone), orComputed<RustString>(some(RustString.from("held")), RustString.from("made"), RustString.Clone)] satisfies [RustString, RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
 		" ",
@@ -1212,14 +1253,14 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string, number[], string[]] = [
+	const args11: [string, number[] | SliceMut<number>, RustString[]] = [
 		orDefault<string>(null, { default: () => {
 			return "";
 		} }),
-		orDefault<number[]>(null, { default: () => {
+		orDefault<number[] | SliceMut<number>>(null, { default: () => {
 			return [];
 		} }),
-		orDefault<string[]>(null, Vec.Default<string>({
+		orDefault<RustString[]>(null, Vec.Default<RustString>({
 			size: 24,
 			align: 8,
 			niche: {
@@ -1231,14 +1272,14 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))
-	] satisfies [string, number[], string[]];
+	] satisfies [string, number[] | SliceMut<number>, RustString[]];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Str.Debug.fmt),
 		Fmt.arg(args11[1], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args11[2], Vec.Debug(Str.Debug).fmt)
+		Fmt.arg(args11[2], Vec.Debug(RustString.Debug).fmt)
 	] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1282,8 +1323,8 @@ export function main(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<[string, string]>, Option<[number, number]>] = [twice<string>(some("a"), Str.Clone), twice<number>(null, I32.Clone)] satisfies [Option<[string, string]>, Option<[number, number]>];
-	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt), Fmt.arg(args13[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	const args13: [Option<[RustString, RustString]>, Option<[number, number]>] = [twice<RustString>(some(RustString.from("a")), RustString.Clone), twice<number>(null, I32.Clone)] satisfies [Option<[RustString, RustString]>, Option<[number, number]>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug])).fmt), Fmt.arg(args13[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -1312,9 +1353,18 @@ export function main(): undefined {
 	print(v7);
 	let v8!: Arguments;
 	const args15: [boolean, boolean, boolean] = [
-		isWanted<number>(some(5), 5, I32.PartialEq),
-		isWanted<number>(some(5), 6, I32.PartialEq),
-		isWanted<number>(null, 6, I32.PartialEq)
+		isWanted<number>(some(5), 5, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		isWanted<number>(some(5), 6, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		isWanted<number>(null, 6, {
+			...I32.PartialEq,
+			isEq: true
+		})
 	] satisfies [boolean, boolean, boolean];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Bool.Display.fmt),
@@ -1363,7 +1413,13 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [boolean, boolean] = [isAbsentOr<number>(some(5), 6, I32.PartialEq), isAbsentOr<number>(null, 6, I32.PartialEq)] satisfies [boolean, boolean];
+	const args17: [boolean, boolean] = [isAbsentOr<number>(some(5), 6, {
+		...I32.PartialEq,
+		isEq: true
+	}), isAbsentOr<number>(null, 6, {
+		...I32.PartialEq,
+		isEq: true
+	})] satisfies [boolean, boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -1397,13 +1453,22 @@ export function main(): undefined {
 			1,
 			2,
 			1
-		] satisfies number[], I32.Clone, I32.PartialEq),
+		] satisfies number[], I32.Clone, {
+			...I32.PartialEq,
+			isEq: true
+		}),
 		firstIfLast<number>([
 			1,
 			2,
 			3
-		] satisfies number[], I32.Clone, I32.PartialEq),
-		firstIfLast<number>([] satisfies number[], I32.Clone, I32.PartialEq)
+		] satisfies number[], I32.Clone, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		firstIfLast<number>([] satisfies number[], I32.Clone, {
+			...I32.PartialEq,
+			isEq: true
+		})
 	] satisfies [Option<number>, Option<number>, Option<number>];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Option.Debug(I32.Debug).fmt),
@@ -1658,8 +1723,8 @@ export function main(): undefined {
 	}]);
 	print(v16);
 	let v17!: Arguments;
-	const args33: [Result<number, string>, Result<number, string>] = [orError<number>(some(2), "absent"), orError<number>(null, "absent")] satisfies [Result<number, string>, Result<number, string>];
-	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args33[1], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args33: [Result<number, RustString>, Result<number, RustString>] = [orError<number>(some(2), "absent"), orError<number>(null, "absent")] satisfies [Result<number, RustString>, Result<number, RustString>];
+	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(I32.Debug, RustString.Debug).fmt), Fmt.arg(args33[1], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
 		"",
 		" ",
@@ -1687,7 +1752,7 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [number, number] = [lengthOr<number>(some(Vec.made([
+	const args35: [number | bigint, number | bigint] = [lengthOr<number>(some(Vec.made([
 		1,
 		2,
 		3
@@ -1699,7 +1764,7 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), 9), lengthOr<number>(null, 9)] satisfies [number, number];
+	})), 9), lengthOr<number>(null, 9)] satisfies [number | bigint, number | bigint];
 	const args36: Argument[] = [Fmt.arg(args35[0], Usize.Display.fmt), Fmt.arg(args35[1], Usize.Display.fmt)] satisfies Argument[];
 	v18 = Fmt.compose([
 		"",
@@ -1736,7 +1801,7 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), Vec.Clone(I32.Clone)), clonedOut<Option<number>>(some(null), Option.Clone(I32.Clone))] satisfies [Option<number[]>, Option<Option<number>>];
+	})), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), clonedOut<Option<number>>(some(null), Option.Clone(I32.Clone))] satisfies [Option<number[]>, Option<Option<number>>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args37[1], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v19 = Fmt.compose([
 		"",
@@ -1765,7 +1830,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [number, number] = [count<Option<number>>(some(null)), count<number>(null)] satisfies [number, number];
+	const args39: [number | bigint, number | bigint] = [count<Option<number>>(some(null)), count<number>(null)] satisfies [number | bigint, number | bigint];
 	const args40: Argument[] = [Fmt.arg(args39[0], Usize.Display.fmt), Fmt.arg(args39[1], Usize.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose([
 		"",

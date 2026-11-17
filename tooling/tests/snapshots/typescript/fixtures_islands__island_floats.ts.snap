@@ -6,52 +6,52 @@ import { I32, U32, U64, F32, F64, Bool, Fmt, print, Island } from "@rydshift/mir
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 function bitsOf(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:61", Island.f64.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:64", Island.f64.lower(value)));
 }
 function fromBits(bits: bigint): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:62", Island.u64.lower(bits)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:65", Island.u64.lower(bits)));
 }
 function singleBitsOf(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:63", Island.f32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:66", Island.f32.lower(value)));
 }
 function singleFromBits(bits: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:64", Island.u32.lower(bits)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:67", Island.u32.lower(bits)));
 }
 function halve(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:65", Island.f64.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:68", Island.f64.lower(value)));
 }
 function addSingles(left: number, right: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:66", Island.f32.lower(left), Island.f32.lower(right)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:69", Island.f32.lower(left), Island.f32.lower(right)));
 }
 function multiplySingles(left: number, right: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:67", Island.f32.lower(left), Island.f32.lower(right)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:70", Island.f32.lower(left), Island.f32.lower(right)));
 }
 function narrow(value: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:68", Island.f64.lower(value)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:71", Island.f64.lower(value)));
 }
 function widen(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:69", Island.f32.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:72", Island.f32.lower(value)));
 }
 function root(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:70", Island.f64.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:73", Island.f64.lower(value)));
 }
 function isNan(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:71", Island.f64.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:74", Island.f64.lower(value)));
 }
 function isSingleNan(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:72", Island.f32.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:75", Island.f32.lower(value)));
 }
 function notANumber(): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:73"));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:76"));
 }
 function truncate(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:74", Island.f64.lower(value)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:77", Island.f64.lower(value)));
 }
 function truncateWide(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:75", Island.f64.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:78", Island.f64.lower(value)));
 }
 function fromInteger(value: bigint): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:76", Island.i64.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:79", Island.i64.lower(value)));
 }
 export function main(): undefined {
 	const doubles: number[] = [

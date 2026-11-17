@@ -2,12 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Char, Str, Fmt, print, Vec, Tuple, Discriminant, BTreeMap, BTreeSet, VecDeque } from "@rydshift/mirror";
+import { U8, U64, Char, RustString, Fmt, print, Vec, Tuple, Discriminant, BTreeMap, BTreeSet, VecDeque } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { recorded } from "./hashers.ts";
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [[bigint, string[]]] = [recorded<VecDeque<number>>(VecDeque.from([1, 2] satisfies number[], {
+	const args: [[bigint, RustString[]]] = [recorded<VecDeque<number>>(VecDeque.from([1, 2] satisfies number[], {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -15,8 +15,8 @@ export function main(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), VecDeque.Hash(U8.Hash))] satisfies [[bigint, string[]]];
-	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	}), VecDeque.Hash(U8.Hash))] satisfies [[bigint, RustString[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -30,7 +30,10 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[bigint, string[]]] = [recorded<BTreeSet<number>>(BTreeSet.from([2, 1] satisfies number[], U8.Ord, U8.PartialOrd, U8.PartialEq, {
+	const args3: [[bigint, RustString[]]] = [recorded<BTreeSet<number>>(BTreeSet.from([2, 1] satisfies number[], U8.Ord, U8.PartialOrd, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -38,8 +41,8 @@ export function main(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), BTreeSet.Hash(U8.Hash))] satisfies [[bigint, string[]]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	}), BTreeSet.Hash(U8.Hash))] satisfies [[bigint, RustString[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -53,7 +56,10 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[bigint, string[]]] = [recorded<BTreeMap<number, string>>(BTreeMap.from([[1, "a"] satisfies [number, string]] satisfies [number, string][], U8.Ord, U8.PartialEq, {
+	const args5: [[bigint, RustString[]]] = [recorded<BTreeMap<number, string>>(BTreeMap.from([[1, "a"] satisfies [number, string]] satisfies [number, string][], U8.Ord, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -67,8 +73,8 @@ export function main(): undefined {
 		name: "(u8, char)",
 		identity: "0e8103475a21d0a976e6b4c677a259f8",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), BTreeMap.Hash(U8.Hash, Char.Hash))] satisfies [[bigint, string[]]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	}), BTreeMap.Hash(U8.Hash, Char.Hash))] satisfies [[bigint, RustString[]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",

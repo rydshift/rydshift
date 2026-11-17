@@ -8,22 +8,22 @@ import { island } from "./fixtures_islands.island.ts";
 function logInTheIsland(entry: string): undefined {
 	const call = Island.begin();
 	Island.text.encode(call, entry);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:377", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:398", call);
 	Island.finish(answer);
 }
 function readInTheProgram(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:378"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:399"));
 }
 function lastEntry(): RustString {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:379", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:400", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 type Entry = Handle;
 function holdInTheIsland(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:383");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:404");
 }
 export function main(): undefined {
 	let v!: Arguments;

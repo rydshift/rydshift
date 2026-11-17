@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, HashDrain, Remade } from "@rydshift/mirror";
 import { reset, panicAfter, hashed, impl17, impl19, drop_3, counted, tagged, drop_4, measured } from "./hash_tables.ts";
 import type { Counted, Value } from "./hash_tables.ts";
@@ -91,7 +91,7 @@ function growth(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-		identity: "40597898b90435f549d23fe91344319a",
+		identity: "045e283fa6e64580d3603349ae652804",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
 	{
@@ -327,7 +327,7 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-					identity: "40597898b90435f549d23fe91344319a",
+					identity: "045e283fa6e64580d3603349ae652804",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
 				{
@@ -473,7 +473,7 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-					identity: "40597898b90435f549d23fe91344319a",
+					identity: "045e283fa6e64580d3603349ae652804",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
 				{
@@ -595,7 +595,7 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-					identity: "40597898b90435f549d23fe91344319a",
+					identity: "045e283fa6e64580d3603349ae652804",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				{
@@ -685,7 +685,7 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-					identity: "40597898b90435f549d23fe91344319a",
+					identity: "045e283fa6e64580d3603349ae652804",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE, {
 					key: dropGlue0,
@@ -726,9 +726,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("small entries", (): undefined => {
-				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), (argument0) => {
-					return { 0: argument0 };
-				}), impl4, {
+				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$1743228593190514389_209973), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -737,7 +735,7 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::table_growth::Tiny",
-					identity: "c65641c37dc6d38cfbc369b0089b0c32",
+					identity: "30b5d0fb02fcbaca69f32fb696f41f2b",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				let v5!: Arguments;
@@ -760,9 +758,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), (argument0) => {
-					return { 0: argument0 };
-				}), impl4, {
+				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$1743228593190514389_210010), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -771,12 +767,10 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::table_growth::Tiny",
-					identity: "c65641c37dc6d38cfbc369b0089b0c32",
+					identity: "30b5d0fb02fcbaca69f32fb696f41f2b",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), (argument0) => {
-					return { 0: argument0 };
-				}), impl4, {
+				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$1743228593190514389_210017), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -785,12 +779,10 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::table_growth::Tiny",
-					identity: "c65641c37dc6d38cfbc369b0089b0c32",
+					identity: "30b5d0fb02fcbaca69f32fb696f41f2b",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), (argument0) => {
-					return { 0: argument0 };
-				}), impl4, {
+				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$1743228593190514389_210024), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -799,7 +791,7 @@ function growth(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::table_growth::Tiny",
-					identity: "c65641c37dc6d38cfbc369b0089b0c32",
+					identity: "30b5d0fb02fcbaca69f32fb696f41f2b",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				let v6!: Arguments;
@@ -879,7 +871,7 @@ function growth(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-				identity: "40597898b90435f549d23fe91344319a",
+				identity: "045e283fa6e64580d3603349ae652804",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
 			{
@@ -1278,7 +1270,7 @@ export function panicCaseInsertHash(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-		identity: "40597898b90435f549d23fe91344319a",
+		identity: "045e283fa6e64580d3603349ae652804",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
 	{
@@ -1410,7 +1402,7 @@ export function panicCaseGrowthHash(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
-		identity: "40597898b90435f549d23fe91344319a",
+		identity: "045e283fa6e64580d3603349ae652804",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
 	{
@@ -1543,3 +1535,27 @@ export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: Location) => {
 export const impl4 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
+const pointed$1743228593190514389_209973: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:209973", pointed$1743228593190514389_209973);
+const pointed$1743228593190514389_210010: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:210010", pointed$1743228593190514389_210010);
+const pointed$1743228593190514389_210017: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:210017", pointed$1743228593190514389_210017);
+const pointed$1743228593190514389_210024: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:210024", pointed$1743228593190514389_210024);

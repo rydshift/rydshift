@@ -2,21 +2,36 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, Cmp, unwinding, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ArrayIter, Glue } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/closure_taking_values.rs", 68, 44);
-const panicSite1 = Location.at("fixtures/src/closure_taking_values.rs", 73, 5);
-const panicSite2 = Location.at("fixtures/src/closure_taking_values.rs", 87, 31);
-const panicSite3 = Location.at("fixtures/src/closure_taking_values.rs", 98, 29);
-const panicSite4 = Location.at("fixtures/src/closure_taking_values.rs", 104, 32);
-const panicSite5 = Location.at("fixtures/src/closure_taking_values.rs", 110, 9);
-const panicSite6 = Location.at("fixtures/src/closure_taking_values.rs", 128, 46);
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, unwinding, Result, Tuple, Range, ref, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SortLayout, ArrayIter, Remade, Glue } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_taking_values.rs", 24, 5);
+const panicSite1 = Location.at("fixtures/src/closure_taking_values.rs", 28, 14);
+const panicSite2 = Location.at("fixtures/src/closure_taking_values.rs", 28, 5);
+const panicSite3 = Location.at("fixtures/src/closure_taking_values.rs", 32, 24);
+const panicSite4 = Location.at("fixtures/src/closure_taking_values.rs", 36, 5);
+const panicSite5 = Location.at("fixtures/src/closure_taking_values.rs", 41, 5);
+const panicSite6 = Location.at("fixtures/src/closure_taking_values.rs", 55, 9);
+const panicSite7 = Location.at("fixtures/src/closure_taking_values.rs", 84, 44);
+const panicSite8 = Location.at("fixtures/src/closure_taking_values.rs", 84, 35);
+const panicSite9 = Location.at("fixtures/src/closure_taking_values.rs", 89, 5);
+const panicSite10 = Location.at("fixtures/src/closure_taking_values.rs", 103, 31);
+const panicSite11 = Location.at("fixtures/src/closure_taking_values.rs", 101, 5);
+const panicSite12 = Location.at("fixtures/src/closure_taking_values.rs", 114, 29);
+const panicSite13 = Location.at("fixtures/src/closure_taking_values.rs", 120, 32);
+const panicSite14 = Location.at("fixtures/src/closure_taking_values.rs", 125, 33);
+const panicSite15 = Location.at("fixtures/src/closure_taking_values.rs", 130, 9);
+const panicSite16 = Location.at("fixtures/src/closure_taking_values.rs", 143, 9);
+const panicSite17 = Location.at("fixtures/src/closure_taking_values.rs", 158, 30);
+const panicSite18 = Location.at("fixtures/src/closure_taking_values.rs", 181, 46);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
 type Noisy = {
 	0: string;
 };
+const Noisy = { hasLongName: function(self: Noisy): boolean {
+	return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(self[0])), 3);
+} };
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -35,7 +50,9 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function applied<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
+function applied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -54,7 +71,7 @@ function applied<F extends (arg0: number) => number>(function_: F, value: number
 				debugHex: null
 			}]);
 			print(v);
-			return function_(value);
+			return function_(value, panicSite0, Location.std().library.fnCall);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -72,19 +89,87 @@ function applied<F extends (arg0: number) => number>(function_: F, value: number
 		}
 	}
 }
-function twice<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
-	return function_(function_(value));
+function twice<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
+	return function_(function_(value, panicSite1, Location.std().library.fnCall), panicSite2, Location.std().library.fnCall);
 }
-function repeated<F extends () => number>(function_: F, times: number, drop0?: (value: F) => void): number {
-	return Iter.sum(Iter.map(Range.new(0, times), (_: number): number => {
-		return function_();
+function repeated<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F | Ref<F>, times: number, drop0?: (value: F) => void): number {
+	return Iter.sum(Iter.map(Range.new<number>(0, times), (_: number): number => {
+		return deref(function_)(panicSite3, Location.std().library.fnMutCallMut);
 	}), U32);
+}
+function once<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return deref(ref(() => {
+				return function_;
+			}, (value: F) => {
+				function_ = value;
+			}))(panicSite4, Location.std().library.fnMutCallMut);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function replaced<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F | Ref<F>, other: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: F = Mem.replaceThrough(function_, other);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			return deref(function_)(panicSite5, Location.std().library.fnMutCallMut);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			}
+		}
+	}
 }
 type Calls<F> = {
 	function_: F;
 };
 const Calls = {
-	make: function<F extends () => number>(function_: F, drop0?: (value: F) => void): Calls<F> {
+	make: function<F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(function_: F, drop0?: (value: F) => void): Calls<F> {
 		let live = true;
 		{
 			let unwound = false;
@@ -112,22 +197,30 @@ const Calls = {
 			}
 		}
 	},
-	call: function<F extends () => number>(self: Calls<F>, drop0?: (value: F) => void): number {
-		return self.function_();
+	call: function<F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(self: Calls<F>, drop0?: (value: F) => void): number {
+		return self.function_(panicSite6, Location.std().library.fnCall);
 	}
 };
 export function summed<
 	Self,
-	F extends (arg0: number) => number
+	F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]
 >(self: Self, function_: F, dictionary1: {
 	"values"(arg0: Self): number[];
-	"summed"(arg0: Self, arg1: (arg0: number) => number, drop1?: Glue<(arg0: number) => number>): number;
+	"summed"(arg0: Self, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
 }, drop0?: (value: Self) => void, drop1?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			const s: ArrayIter<number> = Vec.intoIter(dictionary1.values(self), void 0, "positional");
+			const s: ArrayIter<number> = Vec.intoIter<number>(dictionary1.values(self), void 0, "positional");
 			live = false;
 			return Iter.sum(Iter.map(s, function_), U32);
 		} catch (thrown) {
@@ -155,28 +248,22 @@ type Numbers = {
 	0: number[];
 };
 export function values(self: Numbers): number[] {
-	return Vec.Clone(U32.Clone).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
 }
-export const impl2 = {
-	values: (arg0: Numbers) => {
-		return values(arg0);
-	},
-	summed: <F extends (arg0: number) => number>(arg0: Numbers, arg1: F, drop0?: (value: F) => void): number => {
-		return summed<Numbers, F>(arg0, arg1, impl2, void 0, drop0);
-	}
-};
 type Doubled = {
 	0: number[];
 };
 export function values2(self: Doubled): number[] {
-	return Vec.Clone(U32.Clone).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
 }
-export function summed2<F extends (arg0: number) => number>(self: Doubled, function_: F, drop0?: (value: F) => void): number {
+export function summed2<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Doubled, function_: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
 			return Iter.sum(Iter.map(Vec.iter(self[0]), (value: number): number => {
-				return function_(U32.mul(value, 2, panicSite0));
+				return function_(U32.mul(value, 2, panicSite7), panicSite8, Location.std().library.fnCall);
 			}), U32);
 		} catch (thrown) {
 			unwound = true;
@@ -195,30 +282,42 @@ export function summed2<F extends (arg0: number) => number>(self: Doubled, funct
 		}
 	}
 }
-export const impl3 = {
-	values: (arg0: Doubled) => {
-		return values2(arg0);
-	},
-	summed: <F extends (arg0: number) => number>(arg0: Doubled, arg1: F, drop0?: (value: F) => void): number => {
-		return summed2(arg0, arg1, drop0);
-	}
-};
 function plusOne(value: number): number {
-	return U32.Add.add(value, 1, panicSite1);
+	return U32.Add.add(value, 1, panicSite9);
 }
 function throughBound<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
-	"summed"(arg0: S, arg1: (arg0: number) => number, drop1?: Glue<(arg0: number) => number>): number;
-}, drop0?: (value: S) => void): number {
-	const taken: (arg0: S, arg1: (arg0: number) => number) => number = (argument0: S, argument1: (arg0: number) => number): number => {
-		return dictionary1.summed(argument0, argument1);
-	};
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): number {
+	const taken: {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (Island.instanceValue("14629720482148429004:30901:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"];
 	return dictionary1.summed(summing, plusOne);
 }
 function handedValue<
 	S,
-	Parameter1 extends (arg0: S, arg1: (arg0: number) => number) => number
->(taken: Parameter1, summing: S, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): number {
+	Parameter1 extends {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(taken: Parameter1, summing: S, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): number {
 	{
 		let unwound2 = false;
 		try {
@@ -229,8 +328,8 @@ function handedValue<
 					const s: S = summing;
 					const held2: string = held[0];
 					return taken(s, (value: number): number => {
-						return U32.Add.add(value, U32.cast(Cmp.gt(Usize.PartialOrd, Str.len(held2), 3), "bool"), panicSite2);
-					});
+						return U32.Add.add(value, U32.cast(Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(held2)), 3), "bool"), panicSite10);
+					}, panicSite11, Location.std().library.fnCall);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -261,9 +360,15 @@ function handedValue<
 	}
 }
 export function main(): undefined {
-	const taken: (arg0: (arg0: number) => number, arg1: number) => number = applied;
+	const taken: {
+		"call"(arg0: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$14629720482148429004_30941;
 	let v!: Arguments;
-	const args: [number] = [applied<(arg0: number) => number>(plusOne, 4)] satisfies [number];
+	const args: [number] = [applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(plusOne, 4)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -279,13 +384,19 @@ export function main(): undefined {
 	print(v);
 	const held: Noisy = { 0: "owned" } satisfies Noisy;
 	{
-		let unwound2 = false;
+		let unwound8 = false;
 		try {
-			const owning: (arg0: (arg0: number) => number, arg1: number) => number = applied;
+			const owning: {
+				"call"(arg0: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = pointed$14629720482148429004_30971;
 			let v2!: Arguments;
 			const held2: string = held[0];
-			const args3: [number] = [applied<(arg0: number) => number>((value: number): number => {
-				return U32.Add.add(U32.Mul.mul(value, 10, panicSite3), U32.cast(Cmp.gt(Usize.PartialOrd, Str.len(held2), 3), "bool"), panicSite3);
+			const args3: [number] = [applied<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>((value: number): number => {
+				return U32.Add.add(U32.Mul.mul(value, 10, panicSite12), U32.cast(Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(held2)), 3), "bool"), panicSite12);
 			}, 2)] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", "\n"], args4, [{
@@ -301,7 +412,11 @@ export function main(): undefined {
 			}]);
 			print(v2);
 			print(Fmt.compose(["after the owning call\n"], [], []));
-			const pointer: (arg0: (arg0: number) => number, arg1: number) => number = applied;
+			const pointer: {
+				"call"(arg0: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = pointed$14629720482148429004_31018;
 			let v3!: Arguments;
 			const args5: [number] = [pointer(plusOne, 9)] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
@@ -317,12 +432,20 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			const doubled: (arg0: number) => number = (value2: number): number => {
-				return U32.Mul.mul(value2, 2, panicSite4);
+			const doubled: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = (value2: number): number => {
+				return U32.Mul.mul(value2, 2, panicSite13);
 			};
-			const takenTwice: (arg0: (arg0: number) => number, arg1: number) => number = twice;
+			const takenTwice: {
+				"call"(arg0: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = pointed$14629720482148429004_31056;
 			let v4!: Arguments;
-			const args7: [number] = [twice<(arg0: number) => number>(doubled, 3)] satisfies [number];
+			const args7: [number] = [twice<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(doubled, 3)] satisfies [number];
 			const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["", "\n"], args8, [{
 				arg: 0,
@@ -336,14 +459,26 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			let count: number = 0;
-			let counter: () => number = (): number => {
-				count = U32.add(count, 1, panicSite5);
-				return count;
+			const borrowedValue: RustString = RustString.from("borrowed");
+			const make = (borrowedValue2: RustString): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				return Closure.remade((value3: number): number => {
+					return U32.Add.add(value3, U32.cast(Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(RustString.len(borrowedValue2)), 3), "bool"), panicSite14);
+				}, (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([borrowedValue2]);
+					return make(made[0]);
+				});
 			};
-			const takenRepeated: (arg0: () => number, arg1: number) => number = repeated;
+			const borrowed: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = make(borrowedValue);
 			let v5!: Arguments;
-			const args9: [number] = [repeated<() => number>(counter, 4)] satisfies [number];
+			const args9: [number] = [applied<Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>>(borrowed, 5)] satisfies [number];
 			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["", "\n"], args10, [{
 				arg: 0,
@@ -357,10 +492,30 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v5);
+			let count: number = 0;
+			let counter: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"] = (): number => {
+				count = U32.add(count, 1, panicSite15);
+				return count;
+			};
+			const takenRepeated: {
+				"call"(arg0: Ref<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = pointed$14629720482148429004_31136;
 			let v6!: Arguments;
-			const args11: [number] = [count] satisfies [number];
+			const args11: [number] = [repeated<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(ref(() => {
+				return counter;
+			}, (value4: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]) => {
+				counter = value4;
+			}), 4)] satisfies [number];
 			const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
-			v6 = Fmt.compose(["count ", "\n"], args12, [{
+			v6 = Fmt.compose(["", "\n"], args12, [{
 				arg: 0,
 				fill: " ",
 				align: null,
@@ -372,14 +527,10 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v6);
-			const make: (arg0: () => number) => Calls<() => number> = Calls.make;
-			const calls: Calls<() => number> = Calls.make<() => number>((): number => {
-				return 7;
-			});
 			let v7!: Arguments;
-			const args13: [number] = [Calls.call<() => number>(calls)] satisfies [number];
-			const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
-			v7 = Fmt.compose(["", "\n"], args14, [{
+			const args13: [number] = [count] satisfies [number];
+			const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["count ", "\n"], args14, [{
 				arg: 0,
 				fill: " ",
 				align: null,
@@ -391,175 +542,877 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v7);
-			const numbers: Numbers = { 0: Vec.made([
-				1,
-				2,
-				3
-			] satisfies number[], {
-				size: 4,
-				align: 4,
-				copy: true,
-				freeze: true,
-				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}) } satisfies Numbers;
-			const summed3: (arg0: Numbers, arg1: (arg0: number) => number) => number = (argument0: Numbers, argument1: (arg0: number) => number): number => {
-				return impl2.summed(argument0, argument1);
-			};
-			let v8!: Arguments;
-			const args15: [number] = [summed<Numbers, (arg0: number) => number>(numbers, plusOne, impl2)] satisfies [number];
-			const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
-			v8 = Fmt.compose(["", "\n"], args16, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v8);
-			const held3: Noisy = { 0: "summed" } satisfies Noisy;
+			const held3: Noisy = { 0: "borrowed mutable" } satisfies Noisy;
+			let live = true;
 			{
-				let unwound = false;
+				let unwound7 = false;
 				try {
-					const summedOwning: (arg0: Numbers, arg1: (arg0: number) => number) => number = (argument0: Numbers, argument1: (arg0: number) => number): number => {
-						return impl2.summed(argument0, argument1);
-					};
-					let v9!: Arguments;
-					const s: Numbers = numbers;
-					const held4: string = held3[0];
-					const args17: [number] = [summed<Numbers, (arg0: number) => number>(s, (value3: number): number => {
-						return U32.Add.add(value3, U32.cast(Cmp.gt(Usize.PartialOrd, Str.len(held4), 3), "bool"), panicSite6);
-					}, impl2)] satisfies [number];
-					const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
-					v9 = Fmt.compose(["", "\n"], args18, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v9);
-					let v10!: Arguments;
-					const args19: [number] = [throughBound<Numbers>(numbers, impl2)] satisfies [number];
-					const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
-					v10 = Fmt.compose(["", "\n"], args20, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v10);
-					let v11!: Arguments;
-					const args21: [number] = [throughBound<Doubled>({ 0: Vec.made([
-						1,
-						2,
-						3
-					] satisfies number[], {
-						size: 4,
-						align: 4,
-						copy: true,
-						freeze: true,
-						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
-						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}) } satisfies Doubled, impl3)] satisfies [number];
-					const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
-					v11 = Fmt.compose(["", "\n"], args22, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v11);
-					let v12!: Arguments;
-					const args23: [number] = [handedValue<Numbers, (arg0: Numbers, arg1: (arg0: number) => number) => number>((argument0: Numbers, argument1: (arg0: number) => number): number => {
-						return impl2.summed(argument0, argument1, (value: (arg0: number) => number): void => {
-							Closure.drop(value);
-						});
-					}, numbers)] satisfies [number];
-					const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt)] satisfies Argument[];
-					v12 = Fmt.compose(["", "\n"], args24, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v12);
-					let v13!: Arguments;
-					const args25: [number] = [handedValue<Doubled, (arg0: Doubled, arg1: (arg0: number) => number) => number>((argument0: Doubled, argument1: (arg0: number) => number): number => {
-						return impl3.summed(argument0, argument1, (value: (arg0: number) => number): void => {
-							Closure.drop(value);
-						});
-					}, { 0: Vec.made([4, 5] satisfies number[], {
-						size: 4,
-						align: 4,
-						copy: true,
-						freeze: true,
-						name: "u32",
-						identity: "79f19461b401588885a89e43144b08f1",
-						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}) } satisfies Doubled)] satisfies [number];
-					const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
-					v13 = Fmt.compose(["", "\n"], args26, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v13);
-					print(Fmt.compose(["end\n"], [], []));
-					return;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						dropGlue0(held3);
+					live = false;
+					const held4: Noisy = held3;
+					let owned = true;
+					let borrowedMut: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"] = Closure.owning((): number => {
+						return U32.cast(Noisy.hasLongName(held4), "bool");
+					}, (): void => {
+						if (owned) {
+							dropGlue0(held4);
+						}
 					});
-					throw thrown;
+					{
+						let unwound6 = false;
+						try {
+							let v8!: Arguments;
+							const args15: [number] = [once<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>(ref(() => {
+								return borrowedMut;
+							}, (value5: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]) => {
+								borrowedMut = value5;
+							}).v)] satisfies [number];
+							const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							let steps: number = 0;
+							let boxed: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"] = (): number => {
+								steps = U32.add(steps, 10, panicSite16);
+								return steps;
+							};
+							let live2 = true;
+							{
+								let unwound5 = false;
+								try {
+									let v9!: Arguments;
+									const args17: [number] = [repeated<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>(ref(() => {
+										return boxed;
+									}, (value6: {
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]) => {
+										boxed = value6;
+									}), 3, (value: {
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]): void => {
+										Closure.drop(value);
+									})] satisfies [number];
+									const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+									v9 = Fmt.compose(["", "\n"], args18, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v9);
+									let v10!: Arguments;
+									const args19: [number] = [ref(() => {
+										return boxed;
+									}, (value7: {
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]) => {
+										boxed = value7;
+									}).v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut)] satisfies [number];
+									const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+									v10 = Fmt.compose(["", "\n"], args20, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v10);
+									live2 = false;
+									Closure.drop(boxed);
+									let v11!: Arguments;
+									const args21: [number] = [steps] satisfies [number];
+									const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+									v11 = Fmt.compose(["steps ", "\n"], args22, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v11);
+									const held5: Noisy = { 0: "first box" } satisfies Noisy;
+									let live3 = true;
+									{
+										let unwound4 = false;
+										try {
+											live3 = false;
+											const held6: Noisy = held5;
+											let owned2 = true;
+											let first: {
+												"call"(caller0?: Location, traitCaller?: Location): number;
+											}["call"] = Closure.owning((): number => {
+												return U32.cast(Noisy.hasLongName(held6), "bool");
+											}, (): void => {
+												if (owned2) {
+													dropGlue0(held6);
+												}
+											});
+											let live4 = true;
+											{
+												let unwound3 = false;
+												try {
+													const other: Noisy = { 0: "second box" } satisfies Noisy;
+													let live5 = true;
+													{
+														let unwound2 = false;
+														try {
+															let v12!: Arguments;
+															const s: Ref<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> = ref(() => {
+																return first;
+															}, (value8: {
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]) => {
+																first = value8;
+															});
+															live5 = false;
+															const other2: Noisy = other;
+															let owned3 = true;
+															const args23: [number] = [replaced<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(s, Closure.owning((): number => {
+																return U32.Add.add(U32.cast(Noisy.hasLongName(other2), "bool"), 1, panicSite17);
+															}, (): void => {
+																if (owned3) {
+																	dropGlue0(other2);
+																}
+															}), (value: {
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]): void => {
+																Closure.drop(value);
+															})] satisfies [number];
+															const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt)] satisfies Argument[];
+															v12 = Fmt.compose(["", "\n"], args24, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v12);
+															let v13!: Arguments;
+															const args25: [number] = [ref(() => {
+																return first;
+															}, (value9: {
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]) => {
+																first = value9;
+															}).v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut)] satisfies [number];
+															const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
+															v13 = Fmt.compose(["after replaced ", "\n"], args26, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v13);
+															live4 = false;
+															Closure.drop(first);
+															const label: RustString = RustString.from("cloned");
+															const make2 = (label2: RustString): Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> => {
+																return Closure.remade((): number => {
+																	return Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(RustString.len(label2)), "usize"), 4294967295);
+																}, (): Remade<{
+																	"call"(caller0?: Location, traitCaller?: Location): number;
+																}["call"]> => {
+																	const made2: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([label2]);
+																	return make2(made2[0]);
+																});
+															};
+															let named: Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> = make2(label);
+															const again: Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> = Closure.cloneRemade<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>().clone(named);
+															let v14!: Arguments;
+															const args27: [number] = [replaced<Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>>(ref(() => {
+																return named;
+															}, (value10: Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>) => {
+																named = value10;
+															}), again)] satisfies [number];
+															const args28: Argument[] = [Fmt.arg(args27[0], U32.Display.fmt)] satisfies Argument[];
+															v14 = Fmt.compose(["", "\n"], args28, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v14);
+															let v15!: Arguments;
+															const args29: [number] = [named()] satisfies [number];
+															const args30: Argument[] = [Fmt.arg(args29[0], U32.Display.fmt)] satisfies Argument[];
+															v15 = Fmt.compose(["named ", "\n"], args30, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v15);
+															const make3: {
+																"call"(arg0: {
+																	"call"(caller0?: Location, traitCaller?: Location): number;
+																}["call"], caller0?: Location, traitCaller?: Location): Calls<{
+																	"call"(caller0?: Location, traitCaller?: Location): number;
+																}["call"]>;
+															}["call"] = pointed$14629720482148429004_31449;
+															const calls: Calls<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> = Calls.make<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>((): number => {
+																return 7;
+															});
+															let v16!: Arguments;
+															const args31: [number] = [Calls.call<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(calls)] satisfies [number];
+															const args32: Argument[] = [Fmt.arg(args31[0], U8.Display.fmt)] satisfies Argument[];
+															v16 = Fmt.compose(["", "\n"], args32, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v16);
+															const numbers: Numbers = { 0: Vec.made([
+																1,
+																2,
+																3
+															] satisfies number[], {
+																size: 4,
+																align: 4,
+																copy: true,
+																freeze: true,
+																name: "u32",
+																identity: "79f19461b401588885a89e43144b08f1",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}) } satisfies Numbers;
+															const summed3: {
+																"call"(arg0: Numbers, arg1: {
+																	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																}["call"], caller0?: Location, traitCaller?: Location): number;
+															}["call"] = pointed$14629720482148429004_31489;
+															let v17!: Arguments;
+															const args33: [number] = [summed<Numbers, {
+																"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(numbers, plusOne, impl3)] satisfies [number];
+															const args34: Argument[] = [Fmt.arg(args33[0], U32.Display.fmt)] satisfies Argument[];
+															v17 = Fmt.compose(["", "\n"], args34, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v17);
+															const held7: Noisy = { 0: "summed" } satisfies Noisy;
+															{
+																let unwound = false;
+																try {
+																	const summedOwning: {
+																		"call"(arg0: Numbers, arg1: {
+																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																		}["call"], caller0?: Location, traitCaller?: Location): number;
+																	}["call"] = pointed$14629720482148429004_31522;
+																	let v18!: Arguments;
+																	const s2: Numbers = numbers;
+																	const held8: string = held7[0];
+																	const args35: [number] = [summed<Numbers, {
+																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																	}["call"]>(s2, (value11: number): number => {
+																		return U32.Add.add(value11, U32.cast(Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(held8)), 3), "bool"), panicSite18);
+																	}, impl3)] satisfies [number];
+																	const args36: Argument[] = [Fmt.arg(args35[0], U32.Display.fmt)] satisfies Argument[];
+																	v18 = Fmt.compose(["", "\n"], args36, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v18);
+																	let v19!: Arguments;
+																	const args37: [number] = [throughBound<Numbers>(numbers, impl3, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::closure_taking_values::Numbers",
+																		identity: "0e716be69a572cce7bb1a7a84851492e",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	})] satisfies [number];
+																	const args38: Argument[] = [Fmt.arg(args37[0], U32.Display.fmt)] satisfies Argument[];
+																	v19 = Fmt.compose(["", "\n"], args38, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v19);
+																	let v20!: Arguments;
+																	const args39: [number] = [throughBound<Doubled>({ 0: Vec.made([
+																		1,
+																		2,
+																		3
+																	] satisfies number[], {
+																		size: 4,
+																		align: 4,
+																		copy: true,
+																		freeze: true,
+																		name: "u32",
+																		identity: "79f19461b401588885a89e43144b08f1",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}) } satisfies Doubled, impl4, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::closure_taking_values::Doubled",
+																		identity: "ce0186c3fa29df44f01b3a43d523a514",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	})] satisfies [number];
+																	const args40: Argument[] = [Fmt.arg(args39[0], U32.Display.fmt)] satisfies Argument[];
+																	v20 = Fmt.compose(["", "\n"], args40, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v20);
+																	let v21!: Arguments;
+																	const args41: [number] = [handedValue<Numbers, {
+																		"call"(arg0: Numbers, arg1: {
+																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																		}["call"], caller0?: Location, traitCaller?: Location): number;
+																	}["call"]>(pointed$14629720482148429004_31626, numbers, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::closure_taking_values::Numbers",
+																		identity: "0e716be69a572cce7bb1a7a84851492e",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}, {
+																		size: 0,
+																		align: 1,
+																		copy: true,
+																		freeze: true,
+																		name: "<fixtures::closure_taking_values::Numbers as fixtures::closure_taking_values::Summing>::summed<alloc::boxed::Box<dyn core::ops::function::Fn(u32) -> u32>>",
+																		identity: "9b8fffc1a3763a28fe7109c7ebfb63e1",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	})] satisfies [number];
+																	const args42: Argument[] = [Fmt.arg(args41[0], U32.Display.fmt)] satisfies Argument[];
+																	v21 = Fmt.compose(["", "\n"], args42, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v21);
+																	let v22!: Arguments;
+																	const args43: [number] = [handedValue<Doubled, {
+																		"call"(arg0: Doubled, arg1: {
+																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																		}["call"], caller0?: Location, traitCaller?: Location): number;
+																	}["call"]>(pointed$14629720482148429004_31653, { 0: Vec.made([4, 5] satisfies number[], {
+																		size: 4,
+																		align: 4,
+																		copy: true,
+																		freeze: true,
+																		name: "u32",
+																		identity: "79f19461b401588885a89e43144b08f1",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}) } satisfies Doubled, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::closure_taking_values::Doubled",
+																		identity: "ce0186c3fa29df44f01b3a43d523a514",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}, {
+																		size: 0,
+																		align: 1,
+																		copy: true,
+																		freeze: true,
+																		name: "<fixtures::closure_taking_values::Doubled as fixtures::closure_taking_values::Summing>::summed<alloc::boxed::Box<dyn core::ops::function::Fn(u32) -> u32>>",
+																		identity: "29484ac119ebdc01d73f2ab8fd7d7215",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	})] satisfies [number];
+																	const args44: Argument[] = [Fmt.arg(args43[0], U32.Display.fmt)] satisfies Argument[];
+																	v22 = Fmt.compose(["", "\n"], args44, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v22);
+																	print(Fmt.compose(["end\n"], [], []));
+																	return;
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		dropGlue0(held7);
+																	});
+																	throw thrown;
+																} finally {
+																	if (!unwound) {
+																		dropGlue0(held7);
+																	}
+																}
+															}
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																if (live5) {
+																	dropGlue0(other);
+																}
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																if (live5) {
+																	dropGlue0(other);
+																}
+															}
+														}
+													}
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live4) {
+															Closure.drop(first);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live4) {
+															Closure.drop(first);
+														}
+													}
+												}
+											}
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live3) {
+													dropGlue0(held5);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (live3) {
+													dropGlue0(held5);
+												}
+											}
+										}
+									}
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live2) {
+											Closure.drop(boxed);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live2) {
+											Closure.drop(boxed);
+										}
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								Closure.drop(borrowedMut);
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								Closure.drop(borrowedMut);
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live) {
+							dropGlue0(held3);
+						}
+					});
+					throw thrown7;
 				} finally {
-					if (!unwound) {
-						dropGlue0(held3);
+					if (!unwound7) {
+						if (live) {
+							dropGlue0(held3);
+						}
 					}
 				}
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				dropGlue0(held);
 			});
-			throw thrown2;
+			throw thrown8;
 		} finally {
-			if (!unwound2) {
+			if (!unwound8) {
 				dropGlue0(held);
 			}
 		}
 	}
 }
+export const impl3 = {
+	values: (arg0: Numbers) => {
+		return values(arg0);
+	},
+	summed: <F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(arg0: Numbers, arg1: F, drop0?: (value: F) => void): number => {
+		return summed<Numbers, F>(arg0, arg1, impl3, void 0, drop0);
+	}
+};
+export const impl4 = {
+	values: (arg0: Doubled) => {
+		return values2(arg0);
+	},
+	summed: <F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(arg0: Doubled, arg1: F, drop0?: (value: F) => void): number => {
+		return summed2(arg0, arg1, drop0);
+	}
+};
+Island.registerValue("14629720482148429004:631", plusOne);
+(function<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:30901:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl3, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "fixtures::closure_taking_values::Numbers",
+	identity: "0e716be69a572cce7bb1a7a84851492e",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:30901:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl4, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "fixtures::closure_taking_values::Doubled",
+	identity: "ce0186c3fa29df44f01b3a43d523a514",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:14629720482148429004:632", function<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:30901:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);
+const pointed$14629720482148429004_30941: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:30941", pointed$14629720482148429004_30941);
+const pointed$14629720482148429004_30971: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:30971", pointed$14629720482148429004_30971);
+const pointed$14629720482148429004_31018: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:31018", pointed$14629720482148429004_31018);
+const pointed$14629720482148429004_31056: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return twice<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:31056", pointed$14629720482148429004_31056);
+const pointed$14629720482148429004_31136: {
+	"call"(arg0: Ref<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Ref<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>, argument1: number): number => {
+	return repeated<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:31136", pointed$14629720482148429004_31136);
+const pointed$14629720482148429004_31449: {
+	"call"(arg0: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): Calls<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+}["call"] = (argument0: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]): Calls<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]> => {
+	return Calls.make<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0);
+};
+Island.registerValue("14629720482148429004:31449", pointed$14629720482148429004_31449);
+const pointed$14629720482148429004_31489: {
+	"call"(arg0: Numbers, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Numbers, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl3.summed(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:31489", pointed$14629720482148429004_31489);
+const pointed$14629720482148429004_31522: {
+	"call"(arg0: Numbers, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Numbers, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl3.summed(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:31522", pointed$14629720482148429004_31522);
+const pointed$14629720482148429004_31626: {
+	"call"(arg0: Numbers, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Numbers, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl3.summed(argument0, argument1, (value: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]): void => {
+		Closure.drop(value);
+	});
+};
+Island.registerValue("14629720482148429004:31626", pointed$14629720482148429004_31626);
+const pointed$14629720482148429004_31653: {
+	"call"(arg0: Doubled, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Doubled, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl4.summed(argument0, argument1, (value: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]): void => {
+		Closure.drop(value);
+	});
+};
+Island.registerValue("14629720482148429004:31653", pointed$14629720482148429004_31653);

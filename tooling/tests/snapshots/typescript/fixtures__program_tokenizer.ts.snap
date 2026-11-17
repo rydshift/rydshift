@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, Isize, U8, Usize, Char, Str, Fmt, Formatter, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ParseIntError, FmtError, RandomState } from "@rydshift/mirror";
+import { I64, Isize, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, ParseIntError, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_tokenizer.rs", 62, 28);
 const panicSite1 = Location.at("fixtures/src/program_tokenizer.rs", 64, 13);
 const panicSite2 = Location.at("fixtures/src/program_tokenizer.rs", 67, 60);
@@ -28,7 +28,7 @@ type Token = {
 	0: bigint;
 } | {
 	readonly tag: "Name";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "Plus";
 } | {
@@ -49,10 +49,10 @@ export function fmt(self: Token, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I64.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "Name" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "Name", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "Name", [__self0_2], [RustString.Debug]);
 	}
 	if (!matched && true && self.tag === "Plus") {
 		matched = true;
@@ -80,9 +80,6 @@ export function fmt(self: Token, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Token, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Token): Token {
 	let matched: boolean = false;
 	let __self0!: bigint;
@@ -93,12 +90,12 @@ export function clone(self: Token): Token {
 			0: I64.Clone.clone(__self0)
 		} satisfies Token) as Token;
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "Name" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "Name",
-			0: Str.Clone.clone(__self0_2)
+			0: RustString.Clone.clone(__self0_2)
 		} satisfies Token) as Token;
 	}
 	if (!matched && true && self.tag === "Plus") {
@@ -127,29 +124,41 @@ export function clone(self: Token): Token {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl1 = { clone: (arg0: Token) => {
-	return clone(arg0);
-} };
 export function eq(self: Token, other: Token): boolean {
 	const enum_: Token = self;
-	const s: number = enum_.tag === "Number" ? 0 : enum_.tag === "Name" ? 1 : enum_.tag === "Plus" ? 2 : enum_.tag === "Minus" ? 3 : enum_.tag === "Star" ? 4 : enum_.tag === "Slash" ? 5 : enum_.tag === "LeftParen" ? 6 : 7;
+	const s: number | bigint = enum_.tag === "Number" ? 0 : enum_.tag === "Name" ? 1 : enum_.tag === "Plus" ? 2 : enum_.tag === "Minus" ? 3 : enum_.tag === "Star" ? 4 : enum_.tag === "Slash" ? 5 : enum_.tag === "LeftParen" ? 6 : 7;
 	const enum_2: Token = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Name" ? 1 : enum_2.tag === "Plus" ? 2 : enum_2.tag === "Minus" ? 3 : enum_2.tag === "Star" ? 4 : enum_2.tag === "Slash" ? 5 : enum_2.tag === "LeftParen" ? 6 : 7);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Name" ? 1 : enum_2.tag === "Plus" ? 2 : enum_2.tag === "Minus" ? 3 : enum_2.tag === "Star" ? 4 : enum_2.tag === "Slash" ? 5 : enum_2.tag === "LeftParen" ? 6 : 7);
 	let v!: boolean;
 	let __self0!: bigint;
 	let __arg10!: bigint;
-	let __self0_2!: string;
-	let __arg10_2!: string;
+	let __self0_2!: RustString;
+	let __arg10_2!: RustString;
 	if (b) {
 		let patternValue: [Token, Token] = [self, other] satisfies [Token, Token];
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I64.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Name" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Name" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -162,31 +171,28 @@ export function eq(self: Token, other: Token): boolean {
 	}
 	return b;
 }
-export const impl3 = { eq: (arg0: Token, arg1: Token) => {
-	return eq(arg0, arg1);
-} };
 export type ParseError = {
 	readonly tag: "UnexpectedCharacter";
 	ch: string;
-	position: number;
+	position: number | bigint;
 } | {
 	readonly tag: "UnexpectedEnd";
 } | {
 	readonly tag: "UnexpectedToken";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "TrailingToken";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "DivisionByZero";
 } | {
 	readonly tag: "UnknownVariable";
-	0: string;
+	0: RustString;
 };
 export function fmt2(self: ParseError, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
 	let __self0!: string;
-	let __self1!: number;
+	let __self1!: number | bigint;
 	if (!matched && true && self.tag === "UnexpectedCharacter" && (__self0 = self.ch, true) && (__self1 = self.position, true)) {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "UnexpectedCharacter", ["ch", "position"], [__self0, __self1], [Char.Debug, Usize.Debug]);
@@ -195,34 +201,31 @@ export function fmt2(self: ParseError, f: Formatter): Result<undefined, FmtError
 		matched = true;
 		return Formatter.writeStr(f, "UnexpectedEnd");
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "UnexpectedToken" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "UnexpectedToken", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "UnexpectedToken", [__self0_2], [RustString.Debug]);
 	}
-	let __self0_3!: string;
+	let __self0_3!: RustString;
 	if (!matched && true && self.tag === "TrailingToken" && (__self0_3 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "TrailingToken", [__self0_3], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "TrailingToken", [__self0_3], [RustString.Debug]);
 	}
 	if (!matched && true && self.tag === "DivisionByZero") {
 		matched = true;
 		return Formatter.writeStr(f, "DivisionByZero");
 	}
-	let __self0_4!: string;
+	let __self0_4!: RustString;
 	if (!matched && true && self.tag === "UnknownVariable" && (__self0_4 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "UnknownVariable", [__self0_4], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "UnknownVariable", [__self0_4], [RustString.Debug]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl4 = { fmt: (arg0: ParseError, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function clone2(self: ParseError): ParseError {
 	let matched: boolean = false;
 	let __self0!: string;
-	let __self1!: number;
+	let __self1!: number | bigint;
 	if (!matched && true && self.tag === "UnexpectedCharacter" && (__self0 = self.ch, true) && (__self1 = self.position, true)) {
 		matched = true;
 		return ({
@@ -235,73 +238,103 @@ export function clone2(self: ParseError): ParseError {
 		matched = true;
 		return ({ tag: "UnexpectedEnd" } satisfies ParseError) as ParseError;
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "UnexpectedToken" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "UnexpectedToken",
-			0: Str.Clone.clone(__self0_2)
+			0: RustString.Clone.clone(__self0_2)
 		} satisfies ParseError) as ParseError;
 	}
-	let __self0_3!: string;
+	let __self0_3!: RustString;
 	if (!matched && true && self.tag === "TrailingToken" && (__self0_3 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "TrailingToken",
-			0: Str.Clone.clone(__self0_3)
+			0: RustString.Clone.clone(__self0_3)
 		} satisfies ParseError) as ParseError;
 	}
 	if (!matched && true && self.tag === "DivisionByZero") {
 		matched = true;
 		return ({ tag: "DivisionByZero" } satisfies ParseError) as ParseError;
 	}
-	let __self0_4!: string;
+	let __self0_4!: RustString;
 	if (!matched && true && self.tag === "UnknownVariable" && (__self0_4 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "UnknownVariable",
-			0: Str.Clone.clone(__self0_4)
+			0: RustString.Clone.clone(__self0_4)
 		} satisfies ParseError) as ParseError;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl5 = { clone: (arg0: ParseError) => {
-	return clone2(arg0);
-} };
 export function eq2(self: ParseError, other: ParseError): boolean {
 	const enum_: ParseError = self;
-	const s: number = enum_.tag === "UnexpectedCharacter" ? 0 : enum_.tag === "UnexpectedEnd" ? 1 : enum_.tag === "UnexpectedToken" ? 2 : enum_.tag === "TrailingToken" ? 3 : enum_.tag === "DivisionByZero" ? 4 : 5;
+	const s: number | bigint = enum_.tag === "UnexpectedCharacter" ? 0 : enum_.tag === "UnexpectedEnd" ? 1 : enum_.tag === "UnexpectedToken" ? 2 : enum_.tag === "TrailingToken" ? 3 : enum_.tag === "DivisionByZero" ? 4 : 5;
 	const enum_2: ParseError = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "UnexpectedCharacter" ? 0 : enum_2.tag === "UnexpectedEnd" ? 1 : enum_2.tag === "UnexpectedToken" ? 2 : enum_2.tag === "TrailingToken" ? 3 : enum_2.tag === "DivisionByZero" ? 4 : 5);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "UnexpectedCharacter" ? 0 : enum_2.tag === "UnexpectedEnd" ? 1 : enum_2.tag === "UnexpectedToken" ? 2 : enum_2.tag === "TrailingToken" ? 3 : enum_2.tag === "DivisionByZero" ? 4 : 5);
 	let v!: boolean;
 	let __self0!: string;
-	let __self1!: number;
+	let __self1!: number | bigint;
 	let __arg10!: string;
-	let __arg11!: number;
-	let __self0_2!: string;
-	let __arg10_2!: string;
-	let __self0_3!: string;
-	let __arg10_3!: string;
-	let __self0_4!: string;
-	let __arg10_4!: string;
+	let __arg11!: number | bigint;
+	let __self0_2!: RustString;
+	let __arg10_2!: RustString;
+	let __self0_3!: RustString;
+	let __arg10_3!: RustString;
+	let __self0_4!: RustString;
+	let __arg10_4!: RustString;
 	if (b) {
 		let patternValue: [ParseError, ParseError] = [self, other] satisfies [ParseError, ParseError];
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "UnexpectedCharacter" && (__self0 = patternValue[0].ch, true) && (__self1 = patternValue[0].position, true) && true && patternValue[1].tag === "UnexpectedCharacter" && (__arg10 = patternValue[1].ch, true) && (__arg11 = patternValue[1].position, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(Char.PartialEq).eq(__self0, __arg10) && RefRecord.sharedPartialEq(Usize.PartialEq).eq(__self1, __arg11);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...Char.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10) && {
+				...RefRecord.sharedPartialEq({
+					...Usize.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "UnexpectedToken" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "UnexpectedToken" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "TrailingToken" && (__self0_3 = patternValue[0][0], true) && true && patternValue[1].tag === "TrailingToken" && (__arg10_3 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_3, __arg10_3);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_3, __arg10_3);
 		}
 		if (!matched && true && true && patternValue[0].tag === "UnknownVariable" && (__self0_4 = patternValue[0][0], true) && true && patternValue[1].tag === "UnknownVariable" && (__arg10_4 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_4, __arg10_4);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_4, __arg10_4);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -314,19 +347,16 @@ export function eq2(self: ParseError, other: ParseError): boolean {
 	}
 	return b;
 }
-export const impl7 = { eq: (arg0: ParseError, arg1: ParseError) => {
-	return eq2(arg0, arg1);
-} };
 export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
 	let ch!: string;
-	let position!: number;
+	let position!: number | bigint;
 	if (!matched && true && self.tag === "UnexpectedCharacter" && (ch = self.ch, true) && (position = self.position, true)) {
 		matched = true;
 		const s: Formatter = formatter;
 		let v!: Arguments;
-		const args: [string, number] = [ch, position] satisfies [string, number];
-		const args2: Argument[] = [Fmt.arg(args[0], Char.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+		const args: [string, number | bigint] = [ch, position] satisfies [string, number | bigint];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Char.Display).fmt), Fmt.arg(args[1], RustString.unspecialized(Usize.Display).fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"unexpected character '",
 			"' at ",
@@ -358,13 +388,13 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["unexpected end of input"], [], []));
 	}
-	let token!: string;
+	let token!: RustString;
 	if (!matched && true && self.tag === "UnexpectedToken" && (token = self[0], true)) {
 		matched = true;
 		const s2: Formatter = formatter;
 		let v2!: Arguments;
-		const args3: [string] = [token] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [token] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["unexpected token ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -378,13 +408,13 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 		}]);
 		return Formatter.writeFmt(s2, v2);
 	}
-	let token2!: string;
+	let token2!: RustString;
 	if (!matched && true && self.tag === "TrailingToken" && (token2 = self[0], true)) {
 		matched = true;
 		const s3: Formatter = formatter;
 		let v3!: Arguments;
-		const args5: [string] = [token2] satisfies [string];
-		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		const args5: [RustString] = [token2] satisfies [RustString];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v3 = Fmt.compose(["trailing token ", ""], args6, [{
 			arg: 0,
 			fill: " ",
@@ -402,13 +432,13 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["division by zero"], [], []));
 	}
-	let name!: string;
+	let name!: RustString;
 	if (!matched && true && self.tag === "UnknownVariable" && (name = self[0], true)) {
 		matched = true;
 		const s4: Formatter = formatter;
 		let v4!: Arguments;
-		const args7: [string] = [name] satisfies [string];
-		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+		const args7: [RustString] = [name] satisfies [RustString];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["unknown variable ", ""], args8, [{
 			arg: 0,
 			fill: " ",
@@ -424,47 +454,41 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl8 = { fmt: (arg0: ParseError, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
-export const impl9 = { source: (value: ParseError) => {
-	return null;
-} };
-function tokenName(token: Token): string {
+function tokenName(token: Token): RustString {
 	let matched: boolean = false;
 	let value!: bigint;
 	if (!matched && true && token.tag === "Number" && (value = token[0], true)) {
 		matched = true;
-		return Fmt.display(value, I64.Display.fmt);
+		return RustString.toString(value, I64.Display);
 	}
-	let name!: string;
+	let name!: RustString;
 	if (!matched && true && token.tag === "Name" && (name = token[0], true)) {
 		matched = true;
-		return Str.Clone.clone(name);
+		return RustString.Clone.clone(name);
 	}
 	if (!matched && true && token.tag === "Plus") {
 		matched = true;
-		return "+";
+		return RustString.from("+");
 	}
 	if (!matched && true && token.tag === "Minus") {
 		matched = true;
-		return "-";
+		return RustString.from("-");
 	}
 	if (!matched && true && token.tag === "Star") {
 		matched = true;
-		return "*";
+		return RustString.from("*");
 	}
 	if (!matched && true && token.tag === "Slash") {
 		matched = true;
-		return "/";
+		return RustString.from("/");
 	}
 	if (!matched && true && token.tag === "LeftParen") {
 		matched = true;
-		return "(";
+		return RustString.from("(");
 	}
 	if (!matched && true && token.tag === "RightParen") {
 		matched = true;
-		return ")";
+		return RustString.from(")");
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -496,7 +520,7 @@ function lex(source: string): Result<Token[], ParseError> {
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_tokenizer::Token",
-		identity: "68caff64f2822544ef3809dc86cbc603",
+		identity: "ebb4e8bc8e427dea32290842baba4b7b",
 		discriminant: Discriminant.reader([
 			{
 				name: "Number",
@@ -532,26 +556,26 @@ function lex(source: string): Result<Token[], ParseError> {
 			}
 		], Isize.Debug, Isize.Hash)
 	}) satisfies Token[];
-	let position: number = 0;
+	let position: number | bigint = 0;
 	loop: while (true) {
-		if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters))) {
+		if (Cmp.lt(Usize.PartialOrd, position, IntegerCrossing.wideHybrid(Vec.len(characters)))) {
 			const ch: string = Vec.index(characters, position, panicSite0);
 			if (Char.isWhitespace(ch)) {
 				position = Usize.add(position, 1, panicSite1);
 			} else if (Char.isAsciiDigit(ch)) {
-				const start: number = position;
+				const start: number | bigint = position;
 				loop2: while (true) {
-					if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters)) && Char.isAsciiDigit(Vec.index(characters, position, panicSite2))) {
+					if (Cmp.lt(Usize.PartialOrd, position, IntegerCrossing.wideHybrid(Vec.len(characters))) && Char.isAsciiDigit(Vec.index(characters, position, panicSite2))) {
 						position = Usize.add(position, 1, panicSite3);
 					} else {
 						break loop2;
 					}
 				}
-				const digits: string = Iter.collectString(Vec.iter(Vec.indexRange(characters, Range.new(start, position), panicSite4)));
-				const try_: Result<bigint, ParseError> = Result.mapErr(I64.fromStr(digits), (_: ParseIntError): ParseError => {
+				const digits: RustString = RustString.collectChars(Vec.iter(Vec.indexRange(characters, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(start, position)), panicSite4)));
+				const try_: Result<bigint, ParseError> = Result.mapErr(I64.fromStr(digits.text), (_: ParseIntError): ParseError => {
 					return ({
 						tag: "UnexpectedToken",
-						0: Str.Clone.clone(digits)
+						0: RustString.Clone.clone(digits)
 					} satisfies ParseError) as ParseError;
 				});
 				if (!try_.ok) {
@@ -562,10 +586,16 @@ function lex(source: string): Result<Token[], ParseError> {
 					tag: "Number",
 					0: value
 				} satisfies Token) as Token);
-			} else if (Char.isAlphabetic(ch) || Char.PartialEq.eq(ch, "_")) {
-				const start2: number = position;
+			} else if (Char.isAlphabetic(ch) || {
+				...Char.PartialEq,
+				isEq: true
+			}.eq(ch, "_")) {
+				const start2: number | bigint = position;
 				loop3: while (true) {
-					if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters)) && (Char.isAlphanumeric(Vec.index(characters, position, panicSite5)) || Char.PartialEq.eq(Vec.index(characters, position, panicSite6), "_"))) {
+					if (Cmp.lt(Usize.PartialOrd, position, IntegerCrossing.wideHybrid(Vec.len(characters))) && (Char.isAlphanumeric(Vec.index(characters, position, panicSite5)) || {
+						...Char.PartialEq,
+						isEq: true
+					}.eq(Vec.index(characters, position, panicSite6), "_"))) {
 						position = Usize.add(position, 1, panicSite7);
 					} else {
 						break loop3;
@@ -573,7 +603,7 @@ function lex(source: string): Result<Token[], ParseError> {
 				}
 				Vec.push(tokens, ({
 					tag: "Name",
-					0: Iter.collectString(Vec.iter(Vec.indexRange(characters, Range.new(start2, position), panicSite8)))
+					0: RustString.collectChars(Vec.iter(Vec.indexRange(characters, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(start2, position)), panicSite8)))
 				} satisfies Token) as Token);
 			} else {
 				let v!: Token;
@@ -628,7 +658,7 @@ type Expr = {
 	0: bigint;
 } | {
 	readonly tag: "Variable";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "Negate";
 	0: Expr;
@@ -645,10 +675,10 @@ export function fmt4(self: Expr, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I64.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "Variable" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "Variable", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "Variable", [__self0_2], [RustString.Debug]);
 	}
 	let __self0_3!: Expr;
 	if (!matched && true && self.tag === "Negate" && (__self0_3 = self[0], true)) {
@@ -676,9 +706,6 @@ export function fmt4(self: Expr, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl10 = { fmt: (arg0: Expr, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 export function clone3(self: Expr): Expr {
 	let matched: boolean = false;
 	let __self0!: bigint;
@@ -689,12 +716,12 @@ export function clone3(self: Expr): Expr {
 			0: I64.Clone.clone(__self0)
 		} satisfies Expr) as Expr;
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "Variable" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return ({
 			tag: "Variable",
-			0: Str.Clone.clone(__self0_2)
+			0: RustString.Clone.clone(__self0_2)
 		} satisfies Expr) as Expr;
 	}
 	let __self0_3!: Expr;
@@ -702,7 +729,9 @@ export function clone3(self: Expr): Expr {
 		matched = true;
 		return ({
 			tag: "Negate",
-			0: impl11.clone(__self0_3)
+			0: { clone: (value: Expr) => {
+				return impl11.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self0_3)
 		} satisfies Expr) as Expr;
 	}
 	let __self0_4!: Expr;
@@ -712,26 +741,30 @@ export function clone3(self: Expr): Expr {
 		matched = true;
 		return ({
 			tag: "Binary",
-			left: impl11.clone(__self0_4),
+			left: { clone: (value: Expr) => {
+				return impl11.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self0_4),
 			operator: impl1.clone(__self1),
-			right: impl11.clone(__self2)
+			right: { clone: (value: Expr) => {
+				return impl11.clone(value, Location.std().library.boxCloneValue);
+			} }.clone(__self2)
 		} satisfies Expr) as Expr;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl11 = { clone: (arg0: Expr) => {
-	return clone3(arg0);
-} };
 export function eq3(self: Expr, other: Expr): boolean {
 	const enum_: Expr = self;
-	const s: number = enum_.tag === "Number" ? 0 : enum_.tag === "Variable" ? 1 : enum_.tag === "Negate" ? 2 : 3;
+	const s: number | bigint = enum_.tag === "Number" ? 0 : enum_.tag === "Variable" ? 1 : enum_.tag === "Negate" ? 2 : 3;
 	const enum_2: Expr = other;
-	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Variable" ? 1 : enum_2.tag === "Negate" ? 2 : 3);
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Variable" ? 1 : enum_2.tag === "Negate" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: bigint;
 	let __arg10!: bigint;
-	let __self0_2!: string;
-	let __arg10_2!: string;
+	let __self0_2!: RustString;
+	let __arg10_2!: RustString;
 	let __self0_3!: Expr;
 	let __arg10_3!: Expr;
 	let __self0_4!: Expr;
@@ -745,19 +778,64 @@ export function eq3(self: Expr, other: Expr): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0, __arg10);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I64.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Variable" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Variable" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Negate" && (__self0_3 = patternValue[0][0], true) && true && patternValue[1].tag === "Negate" && (__arg10_3 = patternValue[1][0], true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl13).eq(__self0_3, __arg10_3);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl13,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_3, __arg10_3);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Binary" && (__self0_4 = patternValue[0].left, true) && (__self1 = patternValue[0].operator, true) && (__self2 = patternValue[0].right, true) && true && patternValue[1].tag === "Binary" && (__arg10_4 = patternValue[1].left, true) && (__arg11 = patternValue[1].operator, true) && (__arg12 = patternValue[1].right, true)) {
 			matched = true;
-			v = RefRecord.sharedPartialEq(impl13).eq(__self0_4, __arg10_4) && RefRecord.sharedPartialEq(impl3).eq(__self1, __arg11) && RefRecord.sharedPartialEq(impl13).eq(__self2, __arg12);
+			v = {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl13,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_4, __arg10_4) && {
+				...RefRecord.sharedPartialEq({
+					...impl3,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1, __arg11) && {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl13,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self2, __arg12);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -770,12 +848,9 @@ export function eq3(self: Expr, other: Expr): boolean {
 	}
 	return b;
 }
-export const impl13 = { eq: (arg0: Expr, arg1: Expr) => {
-	return eq3(arg0, arg1);
-} };
 type Parser = {
 	tokens: Token[];
-	position: number;
+	position: number | bigint;
 };
 const Parser = {
 	make: function(tokens: Token[]): Parser {
@@ -927,7 +1002,7 @@ const Parser = {
 				0: value
 			} satisfies Expr) as Expr);
 		}
-		let name!: string;
+		let name!: RustString;
 		if (!matched && true && patternValue !== null && true && patternValue.tag === "Name" && (name = patternValue[0], true)) {
 			matched = true;
 			return ok(({
@@ -977,29 +1052,36 @@ const Parser = {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	},
 	peek: function(self: Parser): Option<Token> {
-		return Vec.get(self.tokens, self.position);
+		return Vec.get(self.tokens, IntegerCrossing.narrowHybrid(self.position));
 	},
 	take: function(self: Parser): Option<Token> {
-		const token: Option<Token> = Option.cloned(Vec.get(self.tokens, self.position), impl1);
-		const value: number = Usize.cast(Option.isSome(token), "bool");
+		const token: Option<Token> = Option.cloned(Vec.get(self.tokens, IntegerCrossing.narrowHybrid(self.position)), impl1);
+		const value: number | bigint = Usize.cast(Option.isSome(token), "bool");
 		self.position = Usize.add(self.position, value, panicSite10);
 		return token;
 	}
 };
-function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomState>): Result<bigint, ParseError> {
+function evaluate(expression: Expr, environment: HashMap<RustString, bigint, RandomState>): Result<bigint, ParseError> {
 	let matched: boolean = false;
 	let value!: bigint;
 	if (!matched && true && expression.tag === "Number" && (value = expression[0], true)) {
 		matched = true;
 		return ok(value);
 	}
-	let name!: string;
+	let name!: RustString;
 	if (!matched && true && expression.tag === "Variable" && (name = expression[0], true)) {
 		matched = true;
-		return Option.okOrElse(Option.copied(HashMap.get(environment, name)), (): ParseError => {
+		const s: Option<bigint> = Option.copied(HashMap.getBorrowed(environment, name, { borrow: (value: RustString) => {
+			return value;
+		} }, RustString.Hash, {
+			...RustString.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher));
+		const name2: RustString = name;
+		return Option.okOrElse(s, (): ParseError => {
 			return ({
 				tag: "UnknownVariable",
-				0: Str.Clone.clone(name)
+				0: RustString.Clone.clone(name2)
 			} satisfies ParseError) as ParseError;
 		});
 	}
@@ -1041,7 +1123,10 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 			return ok(I64.Mul.mul(leftValue, rightValue, panicSite14));
 		}
 		if (!matched2 && true && operator.tag === "Slash") {
-			if (I64.PartialEq.eq(rightValue, 0n)) {
+			if ({
+				...I64.PartialEq,
+				isEq: true
+			}.eq(rightValue, 0n)) {
 				matched2 = true;
 				return err(({ tag: "DivisionByZero" } satisfies ParseError) as ParseError);
 			}
@@ -1058,7 +1143,7 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function calculate(source: string, environment: HashMap<string, bigint, RandomState>): Result<bigint, ParseError> {
+function calculate(source: string, environment: HashMap<RustString, bigint, RandomState>): Result<bigint, ParseError> {
 	const try_: Result<Token[], ParseError> = lex(source);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -1071,11 +1156,14 @@ function calculate(source: string, environment: HashMap<string, bigint, RandomSt
 	return evaluate(expression, environment);
 }
 export function main(): undefined {
-	const environment: HashMap<string, bigint, RandomState> = HashMap.from([
-		["apples", 12n] satisfies [string, bigint],
-		["boxes", 4n] satisfies [string, bigint],
-		["tax", 3n] satisfies [string, bigint]
-	] satisfies [string, bigint][], Str.Hash, Str.PartialEq, {
+	const environment: HashMap<RustString, bigint, RandomState> = HashMap.from([
+		[RustString.from("apples"), 12n] satisfies [RustString, bigint],
+		[RustString.from("boxes"), 4n] satisfies [RustString, bigint],
+		[RustString.from("tax"), 3n] satisfies [RustString, bigint]
+	] satisfies [RustString, bigint][], RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -1087,7 +1175,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
-		identity: "b11b939fe053163bfd8cc7b15b932307",
+		identity: "683e9deaec46aa96fa4effab40eeee4f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	loop: for (const item of [
@@ -1169,7 +1257,10 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseParseError(): undefined {
-	const environment: HashMap<string, bigint, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	const environment: HashMap<RustString, bigint, RandomState> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -1181,9 +1272,9 @@ export function panicCaseParseError(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
-		identity: "b11b939fe053163bfd8cc7b15b932307",
+		identity: "683e9deaec46aa96fa4effab40eeee4f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, bigint, RandomState>;
+	}, HashMap.WIDE) satisfies HashMap<RustString, bigint, RandomState>;
 	const error: ParseError = Result.unwrapErr(calculate("(1 + 2", environment), I64.Debug, panicSite17);
 	let v!: Arguments;
 	const args: [ParseError] = [error] satisfies [ParseError];
@@ -1201,3 +1292,36 @@ export function panicCaseParseError(): undefined {
 	}]);
 	panicArguments(v, panicSite18);
 }
+export const impl0 = { fmt: (arg0: Token, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Token, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Token, arg1: Token, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: ParseError, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { clone: (arg0: ParseError, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl7 = { eq: (arg0: ParseError, arg1: ParseError, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl8 = { fmt: (arg0: ParseError, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl9 = { source: (value: ParseError) => {
+	return null;
+} };
+export const impl10 = { fmt: (arg0: Expr, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl11 = { clone: (arg0: Expr, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl13 = { eq: (arg0: Expr, arg1: Expr, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };

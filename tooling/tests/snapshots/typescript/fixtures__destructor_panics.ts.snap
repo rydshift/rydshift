@@ -311,7 +311,7 @@ export function panicCaseElementPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::destructor_panics::Bomb",
-		identity: "e93cfe721ac00d159e12414675f8f3fc",
+		identity: "3abe625c1007d745294a2d945835f07c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -429,7 +429,10 @@ export function panicCaseEntryPanics(): undefined {
 		held2,
 		s2,
 		s3
-	] satisfies [number, Bomb][], I32.Ord, I32.PartialEq, {
+	] satisfies [number, Bomb][], I32.Ord, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
 		size: 12,
 		align: 4,
 		niche: {
@@ -441,7 +444,7 @@ export function panicCaseEntryPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::destructor_panics::Bomb)",
-		identity: "57cb1a54e2809619e28a9eccac3dd49e",
+		identity: "f4ee810ab2b666b9829932eeb2b6b3ca",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
@@ -497,8 +500,11 @@ export function panicCaseLocalPanics(): undefined {
 	}
 }
 export function panicCaseCollectPanics(): undefined {
-	const _values: Bomb[] = Iter.collectVec(Iter.map(Range.new(14, 18), (name: number): Bomb => {
-		if (U32.PartialEq.eq(name, 16)) {
+	const _values: Bomb[] = Iter.collectVec(Iter.map(Range.new<number>(14, 18), (name: number): Bomb => {
+		if ({
+			...U32.PartialEq,
+			isEq: true
+		}.eq(name, 16)) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -528,7 +534,7 @@ export function panicCaseCollectPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::destructor_panics::Bomb",
-		identity: "e93cfe721ac00d159e12414675f8f3fc",
+		identity: "3abe625c1007d745294a2d945835f07c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -549,8 +555,11 @@ export function panicCaseCollectPanics(): undefined {
 	}
 }
 export function panicCaseCollectDequePanics(): undefined {
-	const _values: VecDeque<Bomb> = Iter.collectVecDeque(Iter.map(Range.new(18, 21), (name: number): Bomb => {
-		if (U32.PartialEq.eq(name, 20)) {
+	const _values: VecDeque<Bomb> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Bomb => {
+		if ({
+			...U32.PartialEq,
+			isEq: true
+		}.eq(name, 20)) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -580,7 +589,7 @@ export function panicCaseCollectDequePanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::destructor_panics::Bomb",
-		identity: "e93cfe721ac00d159e12414675f8f3fc",
+		identity: "3abe625c1007d745294a2d945835f07c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{

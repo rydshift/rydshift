@@ -2,13 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, format, print, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
+import { I32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_types.rs", 64, 24);
-export function testBasicIfLetSome(maybeNumber: Option<number>): string {
+export function testBasicIfLetSome(maybeNumber: Option<number>): RustString {
 	let value!: number;
 	if (true && maybeNumber !== null && (value = maybeNumber, true)) {
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -23,28 +23,28 @@ export function testBasicIfLetSome(maybeNumber: Option<number>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	} else {
-		return Fmt.display("No number", Str.Display.fmt);
+		return RustString.toString("No number", Str.Display);
 	}
 }
-export function testBasicIfLetNone(maybeNumber: Option<number>): string {
+export function testBasicIfLetNone(maybeNumber: Option<number>): RustString {
 	if (Option.isNone(maybeNumber)) {
-		return Fmt.display("Value is None", Str.Display.fmt);
+		return RustString.toString("Value is None", Str.Display);
 	} else {
-		return Fmt.display("Value exists", Str.Display.fmt);
+		return RustString.toString("Value exists", Str.Display);
 	}
 }
-export function testMatchOptionSimple(maybeText: Option<string>): string {
+export function testMatchOptionSimple(maybeText: Option<RustString>): RustString {
 	let matched: boolean = false;
-	let text!: string;
+	let text!: RustString;
 	if (!matched && true && maybeText !== null && (text = maybeText, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string] = [text] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustString] = [text] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Text: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -56,35 +56,35 @@ export function testMatchOptionSimple(maybeText: Option<string>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	if (!matched && true && maybeText === null) {
 		matched = true;
-		return Fmt.display("No text", Str.Display.fmt);
+		return RustString.toString("No text", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testMatchOptionWithGuard(maybeAge: Option<number>): string {
+export function testMatchOptionWithGuard(maybeAge: Option<number>): RustString {
 	let matched: boolean = false;
 	let age!: number;
 	if (!matched && true && maybeAge !== null && (age = maybeAge, true)) {
 		if (Cmp.ge(I32.PartialOrd, age, 18)) {
 			matched = true;
-			return Fmt.display("Adult", Str.Display.fmt);
+			return RustString.toString("Adult", Str.Display);
 		}
 	}
 	let age2!: number;
 	if (!matched && true && maybeAge !== null && (age2 = maybeAge, true)) {
 		if (Cmp.lt(I32.PartialOrd, age2, 18)) {
 			matched = true;
-			return Fmt.display("Minor", Str.Display.fmt);
+			return RustString.toString("Minor", Str.Display);
 		}
 	}
 	let age3!: number;
 	if (!matched && true && maybeAge !== null && (age3 = maybeAge, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [age3] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -99,21 +99,21 @@ export function testMatchOptionWithGuard(maybeAge: Option<number>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	if (!matched && true && maybeAge === null) {
 		matched = true;
-		return Fmt.display("Age unknown", Str.Display.fmt);
+		return RustString.toString("Age unknown", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testNestedOption(maybeMaybeValue: Option<Option<number>>): string {
+export function testNestedOption(maybeMaybeValue: Option<Option<number>>): RustString {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && maybeMaybeValue !== null && true && unwrapSome<Option<number>>(maybeMaybeValue) !== null && (value = unwrapSome<number>(unwrapSome<Option<number>>(maybeMaybeValue)), true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -128,29 +128,29 @@ export function testNestedOption(maybeMaybeValue: Option<Option<number>>): strin
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	if (!matched && true && maybeMaybeValue !== null && true && unwrapSome<Option<number>>(maybeMaybeValue) === null) {
 		matched = true;
-		return Fmt.display("Inner None", Str.Display.fmt);
+		return RustString.toString("Inner None", Str.Display);
 	}
 	if (!matched && true && maybeMaybeValue === null) {
 		matched = true;
-		return Fmt.display("Outer None", Str.Display.fmt);
+		return RustString.toString("Outer None", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testOptionTuple(maybePair: Option<[number, string]>): string {
+export function testOptionTuple(maybePair: Option<[number, RustString]>): RustString {
 	let matched: boolean = false;
 	let number_!: number;
-	let text!: string;
+	let text!: RustString;
 	if (!matched && true && maybePair !== null && true && (number_ = maybePair[0], true) && (text = maybePair[1], true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [number, string] = [number_, text] satisfies [number, string];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		const args: [number, RustString] = [number_, text] satisfies [number, RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"Pair: ",
 			" and ",
@@ -176,24 +176,24 @@ export function testOptionTuple(maybePair: Option<[number, string]>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	if (!matched && true && maybePair === null) {
 		matched = true;
-		return Fmt.display("No pair", Str.Display.fmt);
+		return RustString.toString("No pair", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testOptionInIfLetChain(first: Option<number>, second: Option<string>): string {
+export function testOptionInIfLetChain(first: Option<number>, second: Option<RustString>): RustString {
 	let num!: number;
 	if (true && first !== null && (num = first, true)) {
-		let text!: string;
+		let text!: RustString;
 		if (true && second !== null && (text = second, true)) {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
-			const args: [number, string] = [num, text] satisfies [number, string];
-			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+			const args: [number, RustString] = [num, text] satisfies [number, RustString];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"Both: ",
 				" and ",
@@ -219,10 +219,10 @@ export function testOptionInIfLetChain(first: Option<number>, second: Option<str
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} else {
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
 			const args3: [number] = [num] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -237,11 +237,11 @@ export function testOptionInIfLetChain(first: Option<number>, second: Option<str
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		}
 	} else {
-		return Fmt.display("No number", Str.Display.fmt);
+		return RustString.toString("No number", Str.Display);
 	}
 }
 export function testOptionParameterDestructuring(option: Option<number>): number {
@@ -257,14 +257,14 @@ export function testOptionParameterDestructuring(option: Option<number>): number
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testMultipleOptionMatch(first: Option<number>, second: Option<number>): string {
+export function testMultipleOptionMatch(first: Option<number>, second: Option<number>): RustString {
 	let patternValue: [Option<number>, Option<number>] = [first, second] satisfies [Option<number>, Option<number>];
 	let matched: boolean = false;
 	let a!: number;
 	let b!: number;
 	if (!matched && true && true && patternValue[0] !== null && (a = unwrapSome<number>(patternValue[0]), true) && true && patternValue[1] !== null && (b = unwrapSome<number>(patternValue[1]), true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number] = [a, b] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -293,13 +293,13 @@ export function testMultipleOptionMatch(first: Option<number>, second: Option<nu
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	let a2!: number;
 	if (!matched && true && true && patternValue[0] !== null && (a2 = unwrapSome<number>(patternValue[0]), true) && true && patternValue[1] === null) {
 		matched = true;
-		let v3!: string;
+		let v3!: RustString;
 		let v4!: Arguments;
 		const args3: [number] = [a2] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -314,13 +314,13 @@ export function testMultipleOptionMatch(first: Option<number>, second: Option<nu
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	}
 	let b2!: number;
 	if (!matched && true && true && patternValue[0] === null && true && patternValue[1] !== null && (b2 = unwrapSome<number>(patternValue[1]), true)) {
 		matched = true;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
 		const args5: [number] = [b2] satisfies [number];
 		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -335,30 +335,30 @@ export function testMultipleOptionMatch(first: Option<number>, second: Option<nu
 			precision: null,
 			debugHex: null
 		}]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	}
 	if (!matched && true && true && patternValue[0] === null && true && patternValue[1] === null) {
 		matched = true;
-		return Fmt.display("No values", Str.Display.fmt);
+		return RustString.toString("No values", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testOptionUnwrapOr(maybeValue: Option<number>): number {
 	return Option.unwrapOr(maybeValue, 0);
 }
-export function testOptionMapLike(maybeString: Option<string>): Option<number> {
-	return Option.map(maybeString, (s: string): number => {
-		return Str.len(s);
+export function testOptionMapLike(maybeString: Option<RustString>): Option<number | bigint> {
+	return Option.map(maybeString, (s: RustString): number | bigint => {
+		return IntegerCrossing.wideHybrid(RustString.len(s));
 	});
 }
-export function testOptionAndThenLike(maybeNum: Option<number>): Option<string> {
+export function testOptionAndThenLike(maybeNum: Option<number>): Option<RustString> {
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && maybeNum !== null && (n = maybeNum, true)) {
 		if (Cmp.gt(I32.PartialOrd, n, 0)) {
 			matched = true;
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number] = [n] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -373,13 +373,13 @@ export function testOptionAndThenLike(maybeNum: Option<number>): Option<string> 
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return some(v);
 		}
 	}
 	if (!matched && true && maybeNum !== null && true) {
 		matched = true;
-		return some(Fmt.display("Non-positive", Str.Display.fmt));
+		return some(RustString.toString("Non-positive", Str.Display));
 	}
 	if (!matched && true && maybeNum === null) {
 		matched = true;
@@ -387,16 +387,16 @@ export function testOptionAndThenLike(maybeNum: Option<number>): Option<string> 
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testOptionWithStruct(maybeUser: Option<User>): string {
+export function testOptionWithStruct(maybeUser: Option<User>): RustString {
 	let matched: boolean = false;
-	let name!: string;
+	let name!: RustString;
 	let age!: number;
 	if (!matched && true && maybeUser !== null && true && (name = maybeUser.name, true) && (age = maybeUser.age, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number] = [name, age] satisfies [string, number];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		const args: [RustString, number] = [name, age] satisfies [RustString, number];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"User: ",
 			" (",
@@ -422,17 +422,17 @@ export function testOptionWithStruct(maybeUser: Option<User>): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	if (!matched && true && maybeUser === null) {
 		matched = true;
-		return Fmt.display("No user", Str.Display.fmt);
+		return RustString.toString("No user", Str.Display);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type User = {
-	name: string;
+	name: RustString;
 	age: number;
 };
 export function testOptionIsSomeNone(maybeValue: Option<number>): [boolean, boolean] {
@@ -458,8 +458,8 @@ export function main(): undefined {
 	loop: for (const item of [some(42), null] satisfies Option<number>[]) {
 		const value: Option<number> = item;
 		let v!: Arguments;
-		const args: [string, Option<number>] = [testBasicIfLetSome(value), value] satisfies [string, Option<number>];
-		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+		const args: [RustString, Option<number>] = [testBasicIfLetSome(value), value] satisfies [RustString, Option<number>];
+		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"test_basic_if_let_some(",
 			") = ",
@@ -487,8 +487,8 @@ export function main(): undefined {
 		}]);
 		print(v);
 		let v2!: Arguments;
-		const args3: [string, Option<number>] = [testBasicIfLetNone(value), value] satisfies [string, Option<number>];
-		const args4: Argument[] = [Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+		const args3: [RustString, Option<number>] = [testBasicIfLetNone(value), value] satisfies [RustString, Option<number>];
+		const args4: Argument[] = [Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"test_basic_if_let_none(",
 			") = ",
@@ -603,11 +603,11 @@ export function main(): undefined {
 		}]);
 		print(v5);
 	}
-	loop2: for (const item2 of [some(Fmt.display("hello", Str.Display.fmt)), null] satisfies Option<string>[]) {
-		const value2: Option<string> = item2;
+	loop2: for (const item2 of [some(RustString.toString("hello", Str.Display)), null] satisfies Option<RustString>[]) {
+		const value2: Option<RustString> = item2;
 		let v6!: Arguments;
-		const args11: [string] = [testMatchOptionSimple(value2)] satisfies [string];
-		const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+		const args11: [RustString] = [testMatchOptionSimple(value2)] satisfies [RustString];
+		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 		v6 = Fmt.compose(["test_match_option_simple(value) = ", "\n"], args12, [{
 			arg: 0,
 			fill: " ",
@@ -629,8 +629,8 @@ export function main(): undefined {
 	] satisfies Option<number>[]) {
 		const value3: Option<number> = item3;
 		let v7!: Arguments;
-		const args13: [string, Option<number>] = [testMatchOptionWithGuard(value3), value3] satisfies [string, Option<number>];
-		const args14: Argument[] = [Fmt.arg(args13[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+		const args13: [RustString, Option<number>] = [testMatchOptionWithGuard(value3), value3] satisfies [RustString, Option<number>];
+		const args14: Argument[] = [Fmt.arg(args13[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 		v7 = Fmt.compose([
 			"test_match_option_with_guard(",
 			") = ",
@@ -665,8 +665,8 @@ export function main(): undefined {
 	] satisfies Option<Option<number>>[]) {
 		const value4: Option<Option<number>> = item4;
 		let v8!: Arguments;
-		const args15: [string, Option<Option<number>>] = [testNestedOption(value4), value4] satisfies [string, Option<Option<number>>];
-		const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+		const args15: [RustString, Option<Option<number>>] = [testNestedOption(value4), value4] satisfies [RustString, Option<Option<number>>];
+		const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 		v8 = Fmt.compose([
 			"test_nested_option(",
 			") = ",
@@ -695,8 +695,8 @@ export function main(): undefined {
 		print(v8);
 	}
 	let v9!: Arguments;
-	const args17: [string] = [testOptionTuple(some([42, Fmt.display("hello", Str.Display.fmt)] satisfies [number, string]))] satisfies [string];
-	const args18: Argument[] = [Fmt.arg(args17[0], Str.Debug.fmt)] satisfies Argument[];
+	const args17: [RustString] = [testOptionTuple(some([42, RustString.toString("hello", Str.Display)] satisfies [number, RustString]))] satisfies [RustString];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["test_option_tuple(Some) = ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -710,8 +710,8 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [string] = [testOptionTuple(null)] satisfies [string];
-	const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
+	const args19: [RustString] = [testOptionTuple(null)] satisfies [RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["test_option_tuple(None) = ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -725,8 +725,8 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [string] = [testOptionInIfLetChain(some(10), some(Fmt.display("world", Str.Display.fmt)))] satisfies [string];
-	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+	const args21: [RustString] = [testOptionInIfLetChain(some(10), some(RustString.toString("world", Str.Display)))] satisfies [RustString];
+	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["test_option_in_if_let_chain(both) = ", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -740,8 +740,8 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [string] = [testOptionInIfLetChain(some(10), null)] satisfies [string];
-	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	const args23: [RustString] = [testOptionInIfLetChain(some(10), null)] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["test_option_in_if_let_chain(first) = ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -755,8 +755,8 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [string] = [testOptionInIfLetChain(null, null)] satisfies [string];
-	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	const args25: [RustString] = [testOptionInIfLetChain(null, null)] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["test_option_in_if_let_chain(neither) = ", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -777,8 +777,8 @@ export function main(): undefined {
 	] satisfies [Option<number>, Option<number>][]) {
 		const pair: [Option<number>, Option<number>] = item5;
 		let v14!: Arguments;
-		const args27: [string, [Option<number>, Option<number>]] = [testMultipleOptionMatch(pair[0], pair[1]), pair] satisfies [string, [Option<number>, Option<number>]];
-		const args28: Argument[] = [Fmt.arg(args27[1], Tuple.Debug<[Option<number>, Option<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+		const args27: [RustString, [Option<number>, Option<number>]] = [testMultipleOptionMatch(pair[0], pair[1]), pair] satisfies [RustString, [Option<number>, Option<number>]];
+		const args28: Argument[] = [Fmt.arg(args27[1], Tuple.Debug<[Option<number>, Option<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 		v14 = Fmt.compose([
 			"test_multiple_option_match(",
 			") = ",
@@ -807,7 +807,7 @@ export function main(): undefined {
 		print(v14);
 	}
 	let v15!: Arguments;
-	const args29: [Option<number>] = [testOptionMapLike(some(Fmt.display("abc", Str.Display.fmt)))] satisfies [Option<number>];
+	const args29: [Option<number | bigint>] = [testOptionMapLike(some(RustString.toString("abc", Str.Display)))] satisfies [Option<number | bigint>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["test_option_map_like(Some) = ", "\n"], args30, [{
 		arg: 0,
@@ -822,7 +822,7 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [Option<number>] = [testOptionMapLike(null)] satisfies [Option<number>];
+	const args31: [Option<number | bigint>] = [testOptionMapLike(null)] satisfies [Option<number | bigint>];
 	const args32: Argument[] = [Fmt.arg(args31[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["test_option_map_like(None) = ", "\n"], args32, [{
 		arg: 0,
@@ -843,8 +843,8 @@ export function main(): undefined {
 	] satisfies Option<number>[]) {
 		const value5: Option<number> = item6;
 		let v17!: Arguments;
-		const args33: [Option<string>, Option<number>] = [testOptionAndThenLike(value5), value5] satisfies [Option<string>, Option<number>];
-		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+		const args33: [Option<RustString>, Option<number>] = [testOptionAndThenLike(value5), value5] satisfies [Option<RustString>, Option<number>];
+		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v17 = Fmt.compose([
 			"test_option_and_then_like(",
 			") = ",
@@ -873,11 +873,11 @@ export function main(): undefined {
 		print(v17);
 	}
 	let v18!: Arguments;
-	const args35: [string] = [testOptionWithStruct(some({
-		name: Fmt.display("Ada", Str.Display.fmt),
+	const args35: [RustString] = [testOptionWithStruct(some({
+		name: RustString.toString("Ada", Str.Display),
 		age: 30
-	} satisfies User))] satisfies [string];
-	const args36: Argument[] = [Fmt.arg(args35[0], Str.Debug.fmt)] satisfies Argument[];
+	} satisfies User))] satisfies [RustString];
+	const args36: Argument[] = [Fmt.arg(args35[0], RustString.Debug.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["test_option_with_struct(Some) = ", "\n"], args36, [{
 		arg: 0,
 		fill: " ",
@@ -891,8 +891,8 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [string] = [testOptionWithStruct(null)] satisfies [string];
-	const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt)] satisfies Argument[];
+	const args37: [RustString] = [testOptionWithStruct(null)] satisfies [RustString];
+	const args38: Argument[] = [Fmt.arg(args37[0], RustString.Debug.fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["test_option_with_struct(None) = ", "\n"], args38, [{
 		arg: 0,
 		fill: " ",

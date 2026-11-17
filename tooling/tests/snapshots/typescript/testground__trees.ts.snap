@@ -413,7 +413,7 @@ function filled(count: number): BTreeMap<Key, Value> {
 		copy: false,
 		freeze: true,
 		name: "(testground::trees::Key, testground::trees::Value)",
-		identity: "fee76a9098ab72d1a9509e0a2d0efbf0",
+		identity: "a1e55f7b994ce1167348dcfb8c3851bd",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue0,
@@ -809,7 +809,7 @@ function compared(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(testground::trees::Key, testground::trees::Value)",
-					identity: "fee76a9098ab72d1a9509e0a2d0efbf0",
+					identity: "a1e55f7b994ce1167348dcfb8c3851bd",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, {
 					key: dropGlue0,
@@ -1259,7 +1259,7 @@ function compared(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::trees::Key",
-						identity: "fbcd73b98707dabbdad7c3201cdce974",
+						identity: "147be76a2aaf4291bdfabb5e5c663b8f",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					{
@@ -1276,7 +1276,7 @@ function compared(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::trees::Key",
-								identity: "fbcd73b98707dabbdad7c3201cdce974",
+								identity: "147be76a2aaf4291bdfabb5e5c663b8f",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
@@ -1656,7 +1656,7 @@ function tree(): BTreeMap<Loud, Loud> {
 		copy: false,
 		freeze: true,
 		name: "(testground::kit::Loud, testground::kit::Loud)",
-		identity: "fa80d256b034748ed42d70e95b40b20e",
+		identity: "21619e7492d0be38b689094b5e74e2f2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue6,
@@ -1673,6 +1673,18 @@ function firstOf<
 	readonly last?: ((iterator: Items) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Items, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Items, value: unknown): boolean;
+	"all"?(iterator: Items, value: unknown): boolean;
+	"find"?(iterator: Items, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Items, value: unknown): Option<Associated0>;
+	"position"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown): undefined;
+	"reduce"?(iterator: Items, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Items) => void): Option<Associated0> {
@@ -1784,7 +1796,7 @@ function views(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(testground::kit::Loud, testground::kit::Loud)",
-				identity: "fa80d256b034748ed42d70e95b40b20e",
+				identity: "21619e7492d0be38b689094b5e74e2f2",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, {
 				key: dropGlue6,
@@ -2036,7 +2048,7 @@ function views(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Loud",
-										identity: "9a9c959339e2d14ff422fa11ae43a275",
+										identity: "73a8d1d3932ea33c67876ac8048cb031",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live6 = true;
@@ -2099,7 +2111,7 @@ function views(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(testground::kit::Loud, testground::kit::Loud)",
-												identity: "fa80d256b034748ed42d70e95b40b20e",
+												identity: "21619e7492d0be38b689094b5e74e2f2",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, {
 												key: dropGlue6,
@@ -2119,7 +2131,7 @@ function views(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Loud",
-												identity: "9a9c959339e2d14ff422fa11ae43a275",
+												identity: "73a8d1d3932ea33c67876ac8048cb031",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let live8 = true;
@@ -2183,7 +2195,7 @@ function views(): undefined {
 														copy: false,
 														freeze: true,
 														name: "(testground::kit::Loud, testground::kit::Loud)",
-														identity: "fa80d256b034748ed42d70e95b40b20e",
+														identity: "21619e7492d0be38b689094b5e74e2f2",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, HashMap.WIDE, {
 														key: dropGlue6,
@@ -2220,7 +2232,7 @@ function views(): undefined {
 														copy: false,
 														freeze: true,
 														name: "(i32, alloc::string::String)",
-														identity: "24242aa5628f15f3383f0ec3b6af7a5e",
+														identity: "2b0c56aa43fa9abfb326e2eec57ede12",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													})), (text: RustString): number | bigint => {
 														return IntegerCrossing.wideHybrid(RustString.len(text));
@@ -2548,7 +2560,7 @@ export function panicCaseAppendComparison(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(testground::trees::Key, testground::trees::Value)",
-				identity: "fee76a9098ab72d1a9509e0a2d0efbf0",
+				identity: "a1e55f7b994ce1167348dcfb8c3851bd",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, {
 				key: dropGlue0,
@@ -2724,7 +2736,7 @@ export function panicCaseOtherHalf(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::kit::Loud, testground::kit::Brittle)",
-		identity: "1c12ef82135fd907daf198d0a027d116",
+		identity: "46a59ae3bfbd382414f846c9992d3b25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue6,

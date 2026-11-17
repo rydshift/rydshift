@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, unwinding, Option, ref, Discriminant, ManuallyDrop, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Mem, some, unwinding, Option, ref, Discriminant, ManuallyDrop, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_forgotten.rs", 25, 5);
 const panicSite1 = Location.at("fixtures/src/drop_forgotten.rs", 27, 5);
@@ -171,7 +171,7 @@ export function main(): undefined {
 				}
 			]);
 			print(v3);
-			let labels: string[] = Vec.made(["a"] satisfies string[], {
+			let labels: RustString[] = Vec.made([RustString.from("a")] satisfies RustString[], {
 				size: 24,
 				align: 8,
 				niche: {
@@ -183,13 +183,13 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			Vec.push(labels, "b");
+			Vec.push(labels, RustString.from("b"));
 			let v4!: Arguments;
-			const args7: [string[], number] = [labels, Vec.len(labels)] satisfies [string[], number];
-			const args8: Argument[] = [Fmt.arg(args7[0], ManuallyDrop.Debug(Vec.Debug(Str.Debug)).fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+			const args7: [RustString[], number | bigint] = [labels, IntegerCrossing.wideHybrid(Vec.len(labels))] satisfies [RustString[], number | bigint];
+			const args8: Argument[] = [Fmt.arg(args7[0], ManuallyDrop.Debug(Vec.Debug(RustString.Debug)).fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose([
 				"labels ",
 				" ",

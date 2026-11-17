@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, panicArguments, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/sum_drops.rs", 26, 31);
 const panicSite1 = Location.at("fixtures/src/sum_drops.rs", 50, 20);
 const panicSite2 = Location.at("fixtures/src/sum_drops.rs", 62, 17);
@@ -47,18 +47,12 @@ export function next(self: Names): Option<Noisy> {
 	if (Vec.isEmpty(self[0])) {
 		return null;
 	} else {
-		return some({ 0: Vec.remove(self[0], 0, panicSite0) } satisfies Noisy);
+		return some({ 0: Vec.remove(self[0], IntegerCrossing.narrowHybrid(0), panicSite0) } satisfies Noisy);
 	}
 }
-export const impl1 = {
-	next: (arg0: Names | Ref<Names>) => {
-		return next(deref(arg0));
-	},
-	Item_drop: dropGlue0
-};
 export function drop_2(self: Names): undefined {
 	let v!: Arguments;
-	const args: [number] = [Vec.len(self[0])] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(self[0]))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["drop names, ", " left\n"], args2, [{
 		arg: 0,
@@ -75,24 +69,36 @@ export function drop_2(self: Names): undefined {
 	return;
 }
 type First = {
-	0: number;
+	0: number | bigint;
 };
 export function sum<I>(iter: I, dictionary1: {
-	readonly next: (iterator: I) => Option<number>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): First {
 	{
 		let unwound = false;
 		try {
-			const first: number = Option.unwrapOr(Iter.next(Iter.fromRecord(iter, dictionary1)), 0);
+			const first: number | bigint = Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(iter, dictionary1)), 0);
 			let v!: Arguments;
-			const args: [number] = [first] satisfies [number];
+			const args: [number | bigint] = [first] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["took ", "\n"], args2, [{
 				arg: 0,
@@ -124,25 +130,25 @@ export function sum<I>(iter: I, dictionary1: {
 		}
 	}
 }
-export const impl3 = { sum: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I) => Option<number>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}, drop0?: (value: I) => void): First => {
-	return sum(arg0, dictionary1, drop0);
-} };
 export function sum2<I>(iter: I, dictionary1: {
 	readonly next: (iterator: I) => Option<Noisy>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
 	readonly last?: ((iterator: I) => Option<Noisy>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Noisy>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Noisy>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Noisy>;
+	"rfind"?(iterator: I, value: unknown): Option<Noisy>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Noisy>;
+	"maxBy"?(iterator: I, value: unknown): Option<Noisy>;
+	"minBy"?(iterator: I, value: unknown): Option<Noisy>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Noisy>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Noisy) => void) | undefined;
 }, drop0?: (value: I) => void): First {
@@ -151,7 +157,7 @@ export function sum2<I>(iter: I, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return { 0: Iter.count(Iter.fromRecord(iter, dictionary1, drop0), dictionary1.Item_drop, panicSite1) } satisfies First;
+			return { 0: IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(iter, dictionary1, drop0), dictionary1.Item_drop, panicSite1)) } satisfies First;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -173,44 +179,47 @@ export function sum2<I>(iter: I, dictionary1: {
 		}
 	}
 }
-export const impl4 = { sum: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Noisy>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<Noisy>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Noisy>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
-} & {
-	readonly Item_drop?: ((value: Noisy) => void) | undefined;
-}, drop0?: (value: I) => void): First => {
-	return sum2(arg0, dictionary1, drop0);
-} };
 type Checked = {
-	0: number;
+	0: number | bigint;
 };
 export function product<I>(iter: I, dictionary1: {
-	readonly next: (iterator: I) => Option<number>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): Checked {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			let total: number = 1;
+			let total: number | bigint = 1;
 			live = false;
 			const iterator: I = iter;
 			{
 				let unwound = false;
 				try {
-					loop: for (const item of Iter.fromRecord(iterator, dictionary1)) {
-						const item2: number = item;
-						if (Usize.PartialEq.eq(item2, 0)) {
+					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1)) {
+						const item2: number | bigint = item;
+						if ({
+							...Usize.PartialEq,
+							isEq: true
+						}.eq(item2, 0)) {
 							panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
 						}
 						total = Usize.mul(total, item2, panicSite3);
@@ -253,19 +262,7 @@ export function product<I>(iter: I, dictionary1: {
 		}
 	}
 }
-export const impl5 = { product: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I) => Option<number>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
-	readonly last?: ((iterator: I) => Option<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}, drop0?: (value: I) => void): Checked => {
-	return product(arg0, dictionary1, drop0);
-} };
-function noisy(names: string[]): Noisy[] {
+function noisy(names: string[] | SliceMut<string>): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
 	}), dropGlue0, {
@@ -280,40 +277,25 @@ function noisy(names: string[]): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sum_drops::Noisy",
-		identity: "7cf30ee41e9732bcc1d3f66e4533d233",
+		identity: "a75fa4024cdfa147252a368ec31c813f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function lengths(names: Noisy[]): MapIter<Noisy, number> {
+function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			live = false;
-			const held: ArrayIter<Noisy> = Vec.intoIter(names, dropGlue0);
-			let s!: (arg0: Noisy) => number;
+			const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(names, dropGlue0);
+			let s!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
-					s = (noisy2: Noisy): number => {
-						{
-							let unwound = false;
-							try {
-								return Str.len(noisy2[0]);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									dropGlue0(noisy2);
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									dropGlue0(noisy2);
-								}
-							}
-						}
-					};
+					s = closureOf$14629720482148429004_260845();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -351,9 +333,9 @@ function lengths(names: Noisy[]): MapIter<Noisy, number> {
 }
 function summed<S>(names: Noisy[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken) => Option<number>;
-		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
 	let live = true;
@@ -362,13 +344,19 @@ function summed<S>(names: Noisy[], dictionary1: {
 		try {
 			live = false;
 			return dictionary1.sum(lengths(names), {
-				next: (iterator: MapIter<Noisy, number>) => {
+				next: (iterator: MapIter<Noisy, number | bigint>) => {
 					return Iter.next(iterator);
 				},
-				sizeHint: (iterator: MapIter<Noisy, number>) => {
-					return Iter.sizeHint(iterator);
+				sizeHint: (iterator: MapIter<Noisy, number | bigint>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
 				}
-			}, (value: MapIter<Noisy, number>): void => {
+			}, (value: MapIter<Noisy, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -390,9 +378,9 @@ function summed<S>(names: Noisy[], dictionary1: {
 }
 function multiplied<P>(names: Noisy[], dictionary1: {
 	"product"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken) => Option<number>;
-		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): P;
 }, drop0?: (value: P) => void): P {
 	let live = true;
@@ -401,13 +389,19 @@ function multiplied<P>(names: Noisy[], dictionary1: {
 		try {
 			live = false;
 			return dictionary1.product(lengths(names), {
-				next: (iterator: MapIter<Noisy, number>) => {
+				next: (iterator: MapIter<Noisy, number | bigint>) => {
 					return Iter.next(iterator);
 				},
-				sizeHint: (iterator: MapIter<Noisy, number>) => {
-					return Iter.sizeHint(iterator);
+				sizeHint: (iterator: MapIter<Noisy, number | bigint>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
 				}
-			}, (value: MapIter<Noisy, number>): void => {
+			}, (value: MapIter<Noisy, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -428,18 +422,24 @@ function multiplied<P>(names: Noisy[], dictionary1: {
 	}
 }
 export function main(): undefined {
-	const total: number = Iter.sum(Iter.fromRecord(lengths(noisy(["ab", "cde"] satisfies string[])), {
-		next: (iterator: MapIter<Noisy, number>) => {
+	const total: number | bigint = Iter.sum(Iter.fromRecordHybrid(lengths(noisy(["ab", "cde"] satisfies string[])), {
+		next: (iterator: MapIter<Noisy, number | bigint>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: MapIter<Noisy, number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: MapIter<Noisy, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
-	}, (value: MapIter<Noisy, number>): void => {
+	}, (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	}), Usize);
 	let v!: Arguments;
-	const args: [number] = [total] satisfies [number];
+	const args: [number | bigint] = [total] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["std sum ", "\n"], args2, [{
 		arg: 0,
@@ -458,17 +458,23 @@ export function main(): undefined {
 		"z",
 		"uvw"
 	] satisfies string[])), {
-		next: (iterator: MapIter<Noisy, number>) => {
+		next: (iterator: MapIter<Noisy, number | bigint>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: MapIter<Noisy, number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: MapIter<Noisy, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
 		}
-	}, (value: MapIter<Noisy, number>): void => {
+	}, (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v2!: Arguments;
-	const args3: [number] = [first[0]] satisfies [number];
+	const args3: [number | bigint] = [first[0]] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["first ", "\n"], args4, [{
 		arg: 0,
@@ -488,7 +494,7 @@ export function main(): undefined {
 		"s"
 	] satisfies string[]), impl3);
 	let v3!: Arguments;
-	const args5: [number] = [first2[0]] satisfies [number];
+	const args5: [number | bigint] = [first2[0]] satisfies [number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["through a bound ", "\n"], args6, [{
 		arg: 0,
@@ -502,15 +508,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const total2: number = summed<number>(noisy(["k", "lm"] satisfies string[]), { sum: <Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken) => Option<number>;
-		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number => {
-		return Iter.sum(Iter.fromRecord(iterator, takenRecord, dropTaken), Usize);
+	const total2: number | bigint = summed<number | bigint>(noisy(["k", "lm"] satisfies string[]), { sum: <Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): number | bigint => {
+		return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
 	let v4!: Arguments;
-	const args7: [number] = [total2] satisfies [number];
+	const args7: [number | bigint] = [total2] satisfies [number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["std through a bound ", "\n"], args8, [{
 		arg: 0,
@@ -526,7 +532,7 @@ export function main(): undefined {
 	print(v4);
 	const product2: Checked = multiplied<Checked>(noisy(["ab", "cde"] satisfies string[]), impl5);
 	let v5!: Arguments;
-	const args9: [number] = [product2[0]] satisfies [number];
+	const args9: [number | bigint] = [product2[0]] satisfies [number | bigint];
 	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["product ", "\n"], args10, [{
 		arg: 0,
@@ -540,15 +546,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const total3: number = multiplied<number>(noisy(["ab", "c"] satisfies string[]), { product: <Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken) => Option<number>;
-		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number => {
-		return Iter.product(Iter.fromRecord(iterator, takenRecord, dropTaken), Usize);
+	const total3: number | bigint = multiplied<number | bigint>(noisy(["ab", "c"] satisfies string[]), { product: <Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): number | bigint => {
+		return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
 	let v6!: Arguments;
-	const args11: [number] = [total3] satisfies [number];
+	const args11: [number | bigint] = [total3] satisfies [number | bigint];
 	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["std product ", "\n"], args12, [{
 		arg: 0,
@@ -581,16 +587,18 @@ export function main(): undefined {
 		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Names;
-	let s!: (arg0: Noisy) => number;
+	let s!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"];
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			s = (noisy2: Noisy): number => {
+			s = (noisy2: Noisy): number | bigint => {
 				{
 					let unwound = false;
 					try {
-						return Str.len(noisy2[0]);
+						return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -621,23 +629,29 @@ export function main(): undefined {
 			}
 		}
 	}
-	const first3: First = impl3.sum(Iter.map(Iter.fromRecord(held, {
+	const first3: First = impl3.sum(Iter.map(Iter.fromRecordHybrid(held, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
 		Item_drop: dropGlue0
 	}, dropGlue2), s), {
-		next: (iterator: MapIter<Noisy, number>) => {
+		next: (iterator: MapIter<Noisy, number | bigint>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: MapIter<Noisy, number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: MapIter<Noisy, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
 		}
-	}, (value: MapIter<Noisy, number>): void => {
+	}, (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v7!: Arguments;
-	const args13: [number] = [first3[0]] satisfies [number];
+	const args13: [number | bigint] = [first3[0]] satisfies [number | bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["names ", "\n"], args14, [{
 		arg: 0,
@@ -660,11 +674,17 @@ export function main(): undefined {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<Noisy>) => {
-					return Iter.sizeHint(iterator);
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+						return IntegerCrossing.wideHybrid(crossed10);
+					}, (crossed11) => {
+						return Option.map(crossed11, (crossed12) => {
+							return IntegerCrossing.wideHybrid(crossed12);
+						});
+					});
 				}
 			});
 			let v8!: Arguments;
-			const args15: [number] = [counted[0]] satisfies [number];
+			const args15: [number | bigint] = [counted[0]] satisfies [number | bigint];
 			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 			v8 = Fmt.compose(["borrowed ", "\n"], args16, [{
 				arg: 0,
@@ -712,16 +732,18 @@ export function panicCaseProductPanicsHoldingTheIterator(): undefined {
 		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Names;
-	let s!: (arg0: Noisy) => number;
+	let s!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"];
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			s = (noisy2: Noisy): number => {
+			s = (noisy2: Noisy): number | bigint => {
 				{
 					let unwound = false;
 					try {
-						return Str.len(noisy2[0]);
+						return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -752,23 +774,29 @@ export function panicCaseProductPanicsHoldingTheIterator(): undefined {
 			}
 		}
 	}
-	const product2: Checked = impl5.product(Iter.map(Iter.fromRecord(held, {
+	const product2: Checked = impl5.product(Iter.map(Iter.fromRecordHybrid(held, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
 		Item_drop: dropGlue0
 	}, dropGlue2), s), {
-		next: (iterator: MapIter<Noisy, number>) => {
+		next: (iterator: MapIter<Noisy, number | bigint>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: MapIter<Noisy, number>) => {
-			return Iter.sizeHint(iterator);
+		sizeHint: (iterator: MapIter<Noisy, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
-	}, (value: MapIter<Noisy, number>): void => {
+	}, (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v!: Arguments;
-	const args: [number] = [product2[0]] satisfies [number];
+	const args: [number | bigint] = [product2[0]] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["product ", "\n"], args2, [{
 		arg: 0,
@@ -784,3 +812,109 @@ export function panicCaseProductPanicsHoldingTheIterator(): undefined {
 	print(v);
 	return;
 }
+export const impl1 = {
+	next: (arg0: Names | Ref<Names>) => {
+		return next(deref(arg0));
+	},
+	Item_drop: dropGlue0
+};
+export const impl3 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+}, drop0?: (value: I) => void): First => {
+	return sum(arg0, dictionary1, drop0);
+} };
+export const impl4 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Noisy>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Noisy>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Noisy>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Noisy>;
+	"rfind"?(iterator: I, value: unknown): Option<Noisy>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Noisy>;
+	"maxBy"?(iterator: I, value: unknown): Option<Noisy>;
+	"minBy"?(iterator: I, value: unknown): Option<Noisy>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Noisy>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+}, drop0?: (value: I) => void): First => {
+	return sum2(arg0, dictionary1, drop0);
+} };
+export const impl5 = { product: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rfind"?(iterator: I, value: unknown): Option<number | bigint>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"minBy"?(iterator: I, value: unknown): Option<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+}, drop0?: (value: I) => void): Checked => {
+	return product(arg0, dictionary1, drop0);
+} };
+const closureOf$14629720482148429004_260845 = (): {
+	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] => {
+	return Island.closureMade("14629720482148429004:260845", [], (noisy2: Noisy): number | bigint => {
+		{
+			let unwound = false;
+			try {
+				return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(noisy2);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(noisy2);
+				}
+			}
+		}
+	});
+};
+Island.registerClosure("14629720482148429004:260845", Island.of<[]>({
+	encode: (writer, value) => {},
+	decode: (reader) => {
+		return [];
+	}
+}), closureOf$14629720482148429004_260845);

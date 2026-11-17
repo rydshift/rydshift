@@ -1,0 +1,71 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Fmt, Dyn, print, deref, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+type Number_ = {
+	0: number;
+};
+export function value(self: Number_): number {
+	return self[0];
+}
+function read(value2: Dyn<{
+	"value"(arg0: unknown): number;
+} & {
+	readonly Visible: {
+		"value"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): number {
+	const dyn: Dyn<{
+		"value"(arg0: unknown): number;
+	} & {
+		readonly Visible: {
+			"value"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(value2);
+	return dyn.vtable.value(dyn.data);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const vt = impl0;
+	const args: [number] = [read({
+		data: { 0: 7 } satisfies Number_,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::trait_object_sized_associated::Number",
+			identity: "60c987dcf3a00ecbcd3bbd7f44c80ced",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Visible: vt
+		}
+	})] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export const impl0 = { value: (arg0: Number_) => {
+	return value(arg0);
+} };

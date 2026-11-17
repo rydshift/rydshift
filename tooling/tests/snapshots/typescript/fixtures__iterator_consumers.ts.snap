@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { Isize, U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_consumers.rs", 11, 35);
 function dropGlue0(value: Noisy): void {
@@ -18,7 +18,7 @@ function dropGlue2(value: Option<Noisy[]>): void {
 		dropGlue1(value);
 	}
 }
-function dropGlue3(value: Result<Noisy[], string>): void {
+function dropGlue3(value: Result<Noisy[], RustString>): void {
 	if (value.ok) {
 		dropGlue1(value.value);
 	} else {}
@@ -27,26 +27,20 @@ type Noisy = {
 	0: number;
 };
 export function eq(self: Noisy, other: Noisy): boolean {
-	return U32.PartialEq.eq(self[0], other[0]);
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl1 = { eq: (arg0: Noisy, arg1: Noisy) => {
-	return eq(arg0, arg1);
-} };
 export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl2 = { partialCmp: (arg0: Noisy, arg1: Noisy) => {
-	return partialCmp(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Noisy): undefined {
 	return;
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
-export const impl4 = { cmp: (arg0: Noisy, arg1: Noisy) => {
-	return cmp(arg0, arg1);
-} };
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -66,7 +60,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function items(base: number, count: number): Noisy[] {
-	return Iter.collectVec(Iter.map(Range.new(0, count), (offset: number): Noisy => {
+	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (offset: number): Noisy => {
 		return { 0: U32.Add.add(base, offset, panicSite0) } satisfies Noisy;
 	}), dropGlue0, {
 		size: 4,
@@ -74,13 +68,13 @@ function items(base: number, count: number): Noisy[] {
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_consumers::Noisy",
-		identity: "4447e3560f2710435e161b38214034cd",
+		identity: "0a574fd67e3cc0988038d541c29c4299",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const held: ArrayIter<Noisy> = Vec.intoIter(items(10, 2), dropGlue0);
+	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(10, 2), dropGlue0);
 	let s!: Noisy[];
 	let live = true;
 	{
@@ -104,7 +98,10 @@ export function main(): undefined {
 			}
 		}
 	}
-	const args: [boolean] = [Iter.eq(held, s, impl1, dropGlue0, dropGlue0)] satisfies [boolean];
+	const args: [boolean] = [Iter.eq(held, s, {
+		...impl1,
+		isEq: true
+	}, dropGlue0, dropGlue0)] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["eq same ", "\n"], args2, [{
 		arg: 0,
@@ -119,7 +116,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const held2: ArrayIter<Noisy> = Vec.intoIter(items(20, 3), dropGlue0);
+	const held2: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(20, 3), dropGlue0);
 	let s2!: Noisy[];
 	let live2 = true;
 	{
@@ -143,7 +140,10 @@ export function main(): undefined {
 			}
 		}
 	}
-	const args3: [boolean] = [Iter.eq(held2, s2, impl1, dropGlue0, dropGlue0)] satisfies [boolean];
+	const args3: [boolean] = [Iter.eq(held2, s2, {
+		...impl1,
+		isEq: true
+	}, dropGlue0, dropGlue0)] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["eq differ ", "\n"], args4, [{
 		arg: 0,
@@ -158,7 +158,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const held3: ArrayIter<Noisy> = Vec.intoIter(items(30, 2), dropGlue0);
+	const held3: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(30, 2), dropGlue0);
 	let s3!: Noisy[];
 	let live3 = true;
 	{
@@ -182,7 +182,10 @@ export function main(): undefined {
 			}
 		}
 	}
-	const args5: [boolean] = [Iter.ne(held3, s3, impl1, dropGlue0, dropGlue0)] satisfies [boolean];
+	const args5: [boolean] = [Iter.ne(held3, s3, {
+		...impl1,
+		isEq: true
+	}, dropGlue0, dropGlue0)] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["ne ", "\n"], args6, [{
 		arg: 0,
@@ -197,7 +200,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const held4: ArrayIter<Noisy> = Vec.intoIter(items(40, 2), dropGlue0);
+	const held4: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(40, 2), dropGlue0);
 	let s4!: Noisy[];
 	let live4 = true;
 	{
@@ -236,7 +239,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const held5: ArrayIter<Noisy> = Vec.intoIter(items(50, 2), dropGlue0);
+	const held5: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(50, 2), dropGlue0);
 	let s5!: Noisy[];
 	let live5 = true;
 	{
@@ -275,7 +278,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const held6: ArrayIter<Noisy> = Vec.intoIter(items(60, 1), dropGlue0);
+	const held6: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(60, 1), dropGlue0);
 	let s6!: Noisy[];
 	let live6 = true;
 	{
@@ -314,7 +317,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const held7: ArrayIter<Noisy> = Vec.intoIter(items(70, 2), dropGlue0);
+	const held7: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(70, 2), dropGlue0);
 	let s7!: Noisy[];
 	let live7 = true;
 	{
@@ -353,7 +356,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [boolean] = [Iter.isSorted(Vec.intoIter(items(80, 3), dropGlue0), impl2, dropGlue0)] satisfies [boolean];
+	const args15: [boolean] = [Iter.isSorted(Vec.intoIter<Noisy>(items(80, 3), dropGlue0), impl2, dropGlue0)] satisfies [boolean];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["sorted ", "\n"], args16, [{
 		arg: 0,
@@ -367,7 +370,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const s11: Noisy[] = Vec.new() satisfies Noisy[];
+	const s11: unknown = Vec.new() satisfies unknown;
 	const held9: Noisy = { 0: 92 } satisfies Noisy;
 	let s9!: Noisy;
 	let s10!: Noisy;
@@ -428,7 +431,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_consumers::Noisy",
-		identity: "4447e3560f2710435e161b38214034cd",
+		identity: "0a574fd67e3cc0988038d541c29c4299",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live10 = true;
@@ -437,7 +440,7 @@ export function main(): undefined {
 		try {
 			let v9!: Arguments;
 			live10 = false;
-			const args17: [boolean] = [Iter.isSorted(Vec.intoIter(unsorted, dropGlue0), impl2, dropGlue0)] satisfies [boolean];
+			const args17: [boolean] = [Iter.isSorted(Vec.intoIter<Noisy>(unsorted, dropGlue0), impl2, dropGlue0)] satisfies [boolean];
 			const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
 			v9 = Fmt.compose(["unsorted ", "\n"], args18, [{
 				arg: 0,
@@ -451,8 +454,10 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v9);
-			const held10: ArrayIter<Noisy> = Vec.intoIter(items(100, 3), dropGlue0);
-			let s12!: (arg0: Noisy) => number;
+			const held10: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(100, 3), dropGlue0);
+			let s12!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
 			let live11 = true;
 			{
 				let unwound11 = false;
@@ -508,8 +513,10 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v10);
-			const held11: ArrayIter<Noisy> = Vec.intoIter(items(2, 2), dropGlue0);
-			let s13!: (arg0: Noisy) => number;
+			const held11: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(2, 2), dropGlue0);
+			let s13!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
 			let live12 = true;
 			{
 				let unwound13 = false;
@@ -565,8 +572,10 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v11);
-			const held12: ArrayIter<Noisy> = Vec.intoIter(items(110, 3), dropGlue0);
-			let s14!: (arg0: Noisy) => Option<Noisy>;
+			const held12: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(110, 3), dropGlue0);
+			let s14!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<Noisy>;
+			}["call"];
 			let live14 = true;
 			{
 				let unwound15 = false;
@@ -618,7 +627,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::iterator_consumers::Noisy",
-				identity: "4447e3560f2710435e161b38214034cd",
+				identity: "0a574fd67e3cc0988038d541c29c4299",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let live15 = true;
@@ -628,16 +637,18 @@ export function main(): undefined {
 					let v12!: Arguments;
 					live15 = false;
 					const held13: Option<Noisy[]> = all;
-					let s15!: (arg0: Noisy[]) => number;
+					let s15!: {
+						"call"(arg0: Noisy[], caller0?: Location, traitCaller?: Location): number | bigint;
+					}["call"];
 					let live16 = true;
 					{
 						let unwound17 = false;
 						try {
-							s15 = (gathered: Noisy[]): number => {
+							s15 = (gathered: Noisy[]): number | bigint => {
 								{
 									let unwound16 = false;
 									try {
-										return Vec.len(gathered);
+										return IntegerCrossing.wideHybrid(Vec.len(gathered));
 									} catch (thrown16) {
 										unwound16 = true;
 										unwinding(thrown16, () => {
@@ -668,7 +679,7 @@ export function main(): undefined {
 							}
 						}
 					}
-					const args23: [number] = [Option.mapOr(held13, 0, s15)] satisfies [number];
+					const args23: [number | bigint] = [Option.mapOr(held13, 0, s15)] satisfies [number | bigint];
 					const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 					v12 = Fmt.compose(["all ", "\n"], args24, [{
 						arg: 0,
@@ -682,8 +693,10 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v12);
-					const held14: ArrayIter<Noisy> = Vec.intoIter(items(120, 4), dropGlue0);
-					let s16!: (arg0: Noisy) => Option<Noisy>;
+					const held14: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(120, 4), dropGlue0);
+					let s16!: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<Noisy>;
+					}["call"];
 					let live18 = true;
 					{
 						let unwound19 = false;
@@ -693,7 +706,10 @@ export function main(): undefined {
 								{
 									let unwound18 = false;
 									try {
-										if (U32.PartialEq.eq(item3[0], 122)) {
+										if ({
+											...U32.PartialEq,
+											isEq: true
+										}.eq(item3[0], 122)) {
 											return null;
 										} else {
 											live17 = false;
@@ -739,7 +755,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::iterator_consumers::Noisy",
-						identity: "4447e3560f2710435e161b38214034cd",
+						identity: "0a574fd67e3cc0988038d541c29c4299",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -760,19 +776,24 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v13);
-							const held15: ArrayIter<Noisy> = Vec.intoIter(items(130, 4), dropGlue0);
-							let s17!: (arg0: Noisy) => Result<Noisy, string>;
+							const held15: ArrayIter<Noisy> = Vec.intoIter<Noisy>(items(130, 4), dropGlue0);
+							let s17!: {
+								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Result<Noisy, RustString>;
+							}["call"];
 							let live20 = true;
 							{
 								let unwound21 = false;
 								try {
-									s17 = (item4: Noisy): Result<Noisy, string> => {
+									s17 = (item4: Noisy): Result<Noisy, RustString> => {
 										let live19 = true;
 										{
 											let unwound20 = false;
 											try {
-												if (U32.PartialEq.eq(item4[0], 131)) {
-													let v14!: string;
+												if ({
+													...U32.PartialEq,
+													isEq: true
+												}.eq(item4[0], 131)) {
+													let v14!: RustString;
 													let v15!: Arguments;
 													const args27: [number] = [item4[0]] satisfies [number];
 													const args28: Argument[] = [Fmt.arg(args27[0], U32.Display.fmt)] satisfies Argument[];
@@ -787,7 +808,7 @@ export function main(): undefined {
 														precision: null,
 														debugHex: null
 													}]);
-													v14 = format(v15);
+													v14 = RustString.format(v15);
 													return err(v14);
 												} else {
 													live19 = false;
@@ -827,13 +848,13 @@ export function main(): undefined {
 									}
 								}
 							}
-							const failed: Result<Noisy[], string> = Iter.collectResultVec(Iter.map(held15, s17), dropGlue0, {
+							const failed: Result<Noisy[], RustString> = Iter.collectResultVec(Iter.map(held15, s17), dropGlue0, {
 								size: 4,
 								align: 4,
 								copy: false,
 								freeze: true,
 								name: "fixtures::iterator_consumers::Noisy",
-								identity: "4447e3560f2710435e161b38214034cd",
+								identity: "0a574fd67e3cc0988038d541c29c4299",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let moved = false;
@@ -849,7 +870,7 @@ export function main(): undefined {
 												matched = true;
 												moved = true;
 												let v16!: Arguments;
-												const args29: [number] = [Vec.len(gathered2)] satisfies [number];
+												const args29: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(gathered2))] satisfies [number | bigint];
 												const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
 												v16 = Fmt.compose(["gathered ", "\n"], args30, [{
 													arg: 0,
@@ -876,12 +897,12 @@ export function main(): undefined {
 											}
 										}
 									}
-									let message!: string;
+									let message!: RustString;
 									if (!matched && true && !failed.ok && (message = failed.error, true)) {
 										matched = true;
 										let v17!: Arguments;
-										const args31: [string] = [message] satisfies [string];
-										const args32: Argument[] = [Fmt.arg(args31[0], Str.Display.fmt)] satisfies Argument[];
+										const args31: [RustString] = [message] satisfies [RustString];
+										const args32: Argument[] = [Fmt.arg(args31[0], RustString.Display.fmt)] satisfies Argument[];
 										v17 = Fmt.compose(["failed ", "\n"], args32, [{
 											arg: 0,
 											fill: " ",
@@ -898,7 +919,7 @@ export function main(): undefined {
 									if (!matched) {
 										panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									const wrapped: Result<number, string>[] = Iter.collectVec(Iter.map(Vec.intoIter([1, 2] satisfies number[], void 0, "positional"), (value2: number): Result<number, string> => {
+									const wrapped: Result<number, RustString>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), (value2: number): Result<number, RustString> => {
 										return ok(value2);
 									}), void 0, {
 										size: 24,
@@ -912,7 +933,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "core::result::Result<u32, alloc::string::String>",
-										identity: "12c76956373d6c835247df859e945565",
+										identity: "922faa2896060fb1477a5e386ae01ece",
 										discriminant: Discriminant.reader([{
 											name: "Ok",
 											value: 0
@@ -921,7 +942,7 @@ export function main(): undefined {
 											value: 1
 										}], Isize.Debug, Isize.Hash)
 									});
-									const errors: Result<number, number>[] = Iter.collectVec(Iter.map(Vec.intoIter([3] satisfies number[], void 0, "positional"), (value3: number): Result<number, number> => {
+									const errors: Result<number, number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([3] satisfies number[], void 0, "positional"), (value3: number): Result<number, number> => {
 										return err(value3);
 									}), void 0, {
 										size: 8,
@@ -935,7 +956,7 @@ export function main(): undefined {
 										copy: true,
 										freeze: true,
 										name: "core::result::Result<u32, u32>",
-										identity: "f073e4ee4f2d2fce17c233c4e659fe51",
+										identity: "169e29b1d1ba02b645aefd6606ff6118",
 										discriminant: Discriminant.reader([{
 											name: "Ok",
 											value: 0
@@ -945,8 +966,8 @@ export function main(): undefined {
 										}], Isize.Debug, Isize.Hash)
 									});
 									let v18!: Arguments;
-									const args33: [Result<number, string>[], Result<number, number>[]] = [wrapped, errors] satisfies [Result<number, string>[], Result<number, number>[]];
-									const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Result.Debug(U32.Debug, Str.Debug)).fmt), Fmt.arg(args33[1], Vec.Debug(Result.Debug(U32.Debug, U32.Debug)).fmt)] satisfies Argument[];
+									const args33: [Result<number, RustString>[], Result<number, number>[]] = [wrapped, errors] satisfies [Result<number, RustString>[], Result<number, number>[]];
+									const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Result.Debug(U32.Debug, RustString.Debug)).fmt), Fmt.arg(args33[1], Vec.Debug(Result.Debug(U32.Debug, U32.Debug)).fmt)] satisfies Argument[];
 									v18 = Fmt.compose([
 										"",
 										" ",
@@ -1044,3 +1065,12 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl1 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl2 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl4 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+	return cmp(arg0, arg1);
+} };

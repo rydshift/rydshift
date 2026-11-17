@@ -257,14 +257,17 @@ function reassign(): undefined {
 	}
 }
 function looped(): undefined {
-	loop: for (const item of Range.new(0, 3)) {
+	loop: for (const item of Range.new<number>(0, 3)) {
 		const round: number = item;
 		const value: Noisy = { 0: "loop" } satisfies Noisy;
 		let live = true;
 		{
 			let unwound = false;
 			try {
-				if (I32.PartialEq.eq(round, 1)) {
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(round, 1)) {
 					live = false;
 					consume(value);
 					continue loop;
@@ -598,7 +601,10 @@ function loopBreak(): undefined {
 			let round: number = 0;
 			loop: while (true) {
 				round = I32.add(round, 1, panicSite0);
-				if (I32.PartialEq.eq(round, 2)) {
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(round, 2)) {
 					live = false;
 					consume(value);
 					break loop;

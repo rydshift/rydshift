@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Cmp, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, Cmp, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Range, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/kit.rs", 77, 13);
 const panicSite1 = Location.at("tooling/testground/src/kit.rs", 132, 13);
@@ -377,15 +377,13 @@ export function drop_4(self: Tick): undefined {
 	return;
 }
 export function ticks(range: Range<number>): Tick[] {
-	return Iter.collectVec(Iter.map(range, (argument0) => {
-		return { 0: argument0 };
-	}), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$1743228593190514389_117333), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Tick",
-		identity: "0bfd127cc32dd230684238183f76b188",
+		identity: "7e692ca8ef05ac5065efccea18810208",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -524,6 +522,7 @@ export function main(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: { 0: "boxed" } satisfies Loud,
 				layout: {
@@ -538,7 +537,7 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::kit::Loud",
-					identity: "9a9c959339e2d14ff422fa11ae43a275",
+					identity: "73a8d1d3932ea33c67876ac8048cb031",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -560,6 +559,7 @@ export function main(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(boxed);
 					const args5: [string] = [dyn.vtable.get(dyn.data)] satisfies [string];
 					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
@@ -686,3 +686,9 @@ export const impl33 = { cmp: (arg0: Tick, arg1: Tick) => {
 export const impl38 = { get: (arg0: Loud, caller0?: Location) => {
 	return get(arg0);
 } };
+const pointed$1743228593190514389_117333: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("1743228593190514389:117333", pointed$1743228593190514389_117333);

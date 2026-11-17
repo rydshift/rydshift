@@ -1,0 +1,18 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Dyn, Island, Browser } from "@rydshift/mirror";
+import { measure as measure2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(measure2, Island.dynObject<Dyn<{
+	"area"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>(), Island.u32);

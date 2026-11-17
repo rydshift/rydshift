@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Vec, Cmp, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
+import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Island, Vec, Cmp, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
 import type { ErrorKind, IoError, FsMetadata, FsDirEntry, Arguments, Argument, SeekFrom } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/files.rs", 15, 31);
 const panicSite1 = Location.at("tooling/testground/src/files.rs", 16, 29);
@@ -1449,7 +1449,7 @@ function directories(base2: number[]): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	loop2: for (const item2 of Result.unwrap(Fs.readDir(Path.join(base2, OsStr.ofText("tree"))), Io.Debug, panicSite59)) {
@@ -1545,7 +1545,7 @@ function directories(base2: number[]): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
@@ -1881,7 +1881,7 @@ function buffered(base2: number[]): undefined {
 	let writer: BufWriter<FsFile> = Result.unwrap(Fs.fileCreateBuffered(path), Io.Debug, panicSite75);
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			loop: for (const item of [
 				"one",
@@ -1908,35 +1908,7 @@ function buffered(base2: number[]): undefined {
 			}
 			live = false;
 			dropGlue3(writer);
-			const held: Iter<Result<RustString, IoError>> = Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4);
-			let s2!: {
-				"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s2 = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
-						return Result.unwrap(argument0_, Io.Debug, Location.std().library.fnMutCallMut);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							Iter.drop(held);
-						}
-					}
-				}
-			}
-			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(held, s2), void 0, {
+			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$1743228593190514389_57811), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1948,7 +1920,7 @@ function buffered(base2: number[]): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v2!: Arguments;
@@ -2051,16 +2023,16 @@ function buffered(base2: number[]): undefined {
 			}]);
 			print(v6);
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					dropGlue3(writer);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					dropGlue3(writer);
 				}
@@ -2094,3 +2066,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
+const pointed$1743228593190514389_57811: {
+	"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
+	return Result.unwrap(argument0_, Io.Debug, Location.std().library.fnMutCallMut);
+};
+Island.registerValue("1743228593190514389:57811", pointed$1743228593190514389_57811);

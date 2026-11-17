@@ -1,0 +1,57 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { U8, Island, Discriminant, Browser } from "@rydshift/mirror";
+import type { Option, LazyCell, SliceMut, WorkerScope, Location } from "@rydshift/mirror";
+import { applied as applied2 } from "./adapted_workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((argument0: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"], {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]], number>): undefined => {
+	return applied2<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures_browser::adapted_workers::values_through::{{closure}}",
+		identity: "04c27c05f20942632dd83d6e6cecb910",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}, Island.of<[LazyCell<number>, number[] | SliceMut<number>, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"], {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]]>({
+	encode: (writer, value) => {
+		Island.lazyCell(Island.u32, Island.functionValue<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>()).encode(writer, value[0]);
+		Island.vec(Island.u8).encode(writer, value[1]);
+		Island.functionValue<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		}["call"]>().encode(writer, value[2]);
+		Island.functionValue<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().encode(writer, value[3]);
+	},
+	decode: (reader) => {
+		return [
+			Island.lazyCell(Island.u32, Island.functionValue<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>()).decode(reader),
+			Island.vec(Island.u8).decode(reader),
+			Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]>().decode(reader),
+			Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().decode(reader)
+		];
+	}
+}), Island.u32);

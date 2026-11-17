@@ -2,21 +2,26 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/object_traits.rs", 45, 9);
-const panicSite1 = Location.at("fixtures/src/object_traits.rs", 57, 9);
-const panicSite2 = Location.at("fixtures/src/object_traits.rs", 65, 9);
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, SliceMut, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/object_traits.rs", 45, 14);
+const panicSite1 = Location.at("fixtures/src/object_traits.rs", 45, 26);
+const panicSite2 = Location.at("fixtures/src/object_traits.rs", 45, 9);
+const panicSite3 = Location.at("fixtures/src/object_traits.rs", 90, 9);
+const panicSite4 = Location.at("fixtures/src/object_traits.rs", 98, 9);
+const panicSite5 = Location.at("fixtures/src/object_traits.rs", 111, 11);
+const panicSite6 = Location.at("fixtures/src/object_traits.rs", 127, 55);
 function dropGlue0(value: Dyn<{
 	"get"(arg0: unknown): number;
-	"count"(arg0: unknown): number;
+	"count"(arg0: unknown): number | bigint;
 } & {
 	readonly Source: {
 		"get"(arg0: unknown): number;
-		"count"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -24,14 +29,15 @@ function dropGlue0(value: Dyn<{
 }
 function dropGlue1(value: Dyn<{
 	"area"(arg0: unknown): number;
-	"name"(arg0: unknown): string;
+	"name"(arg0: unknown): RustString;
 } & {
 	readonly Shape: {
 		"area"(arg0: unknown): number;
-		"name"(arg0: unknown): string;
+		"name"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -40,61 +46,51 @@ function dropGlue1(value: Dyn<{
 export function count<
 	Self,
 	Associated0
->(self: Self, dictionary1: {
-	"get"(arg0: Self): Associated0;
-	"count"(arg0: Self): number;
+>(self: Self, dictionary1: DynBound<Self, {
+	"get"(arg0: Self, caller0?: Location): Associated0;
+	"count"(arg0: Self, caller0?: Location): number | bigint;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Self) => void): number {
+}, {
+	"get"(arg0: Self, caller0?: Location): Associated0;
+	"count"(arg0: Self, caller0?: Location): number | bigint;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}>, drop0?: (value: Self) => void): number | bigint {
 	return 1;
 }
 type One = {};
 export function get(self: One): number {
 	return 1;
 }
-export const impl0 = {
-	get: (arg0: One) => {
-		return get(arg0);
-	},
-	count: (arg0: One) => {
-		return count<One, number>(arg0, impl0);
-	}
-};
 type Words = {
-	0: string[];
+	0: RustString[];
 };
-export function get2(self: Words): string {
-	return Str.join(self[0], " ");
+export function get2(self: Words): RustString {
+	return RustString.joinBorrowed(self[0], " ", { borrow: (value: RustString) => {
+		return value.text;
+	} });
 }
-export function count2(self: Words): number {
-	return Vec.len(self[0]);
+export function count2(self: Words): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
 }
-export const impl1 = {
-	get: (arg0: Words) => {
-		return get2(arg0);
-	},
-	count: (arg0: Words) => {
-		return count2(arg0);
-	}
-};
 export function scaled<
 	Self,
 	T
 >(self: Self, by: T, dictionary1: {
-	"area"(arg0: Self): number;
+	"area"(arg0: Self, caller0?: Location): number;
 	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
-		readonly into: (value: T) => number;
-	}, drop1?: (value: T) => void): number;
-	"name"(arg0: Self): string;
+		readonly into: (value: T, at?: Location) => number;
+	}, required0: SortLayout, caller0?: Location, drop1?: (value: T) => void): number;
+	"name"(arg0: Self, caller0?: Location): RustString;
 }, dictionary3: {
-	readonly into: (value: T) => number;
+	readonly into: (value: T, at?: Location) => number;
 }, drop0?: (value: Self) => void, drop1?: (value: T) => void): number {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			const s: number = dictionary1.area(self);
+			const s: number = dictionary1.area(self, panicSite0);
 			live = false;
-			return U32.Mul.mul(s, dictionary3.into(by), panicSite0);
+			return U32.Mul.mul(s, dictionary3.into(by, panicSite1), panicSite2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -116,106 +112,275 @@ export function scaled<
 		}
 	}
 }
-export function name<Self>(self: Self, dictionary1: {
-	"area"(arg0: Self): number;
+export function name<Self>(self: Self, dictionary1: DynBound<Self, {
+	"area"(arg0: Self, caller0?: Location): number;
+	"name"(arg0: Self, caller0?: Location): RustString;
+}, {
+	"area"(arg0: Self, caller0?: Location): number;
 	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
-		readonly into: (value: T) => number;
-	}, drop1?: (value: T) => void): number;
-	"name"(arg0: Self): string;
-}, drop0?: (value: Self) => void): string {
-	return "shape";
+		readonly into: (value: T, at?: Location) => number;
+	}, required0: SortLayout, caller0?: Location, drop1?: (value: T) => void): number;
+	"name"(arg0: Self, caller0?: Location): RustString;
+}>, drop0?: (value: Self) => void): RustString {
+	return RustString.from("shape");
+}
+type Family = {};
+export function parent(self: Family, value: number): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["parent ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function child(self: Family): string {
+	return "child";
+}
+function inheritedObjectMembers(): undefined {
+	const vt = impl3(impl2);
+	const child2: Dyn<{
+		"child"(arg0: unknown): string;
+	} & {
+		readonly Child: {
+			"child"(arg0: unknown): string;
+		};
+		readonly Parent: {
+			"parent"(arg0: unknown, arg1: number): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: {} satisfies Family,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::object_traits::Family",
+			identity: "935f25763af5e675358dfc4f9cffc154",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Child: vt,
+			Parent: impl2
+		}
+	};
+	let v!: Arguments;
+	const dyn: Dyn<{
+		"child"(arg0: unknown): string;
+	} & {
+		readonly Child: {
+			"child"(arg0: unknown): string;
+		};
+		readonly Parent: {
+			"parent"(arg0: unknown, arg1: number): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(child2);
+	const s: string = dyn.vtable.child(dyn.data);
+	const dyn2: Dyn<{
+		"child"(arg0: unknown): string;
+	} & {
+		readonly Child: {
+			"child"(arg0: unknown): string;
+		};
+		readonly Parent: {
+			"parent"(arg0: unknown, arg1: number): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(child2);
+	const args: [string, RustString] = [s, dyn2.vtable.Parent.parent(dyn2.data, 7)] satisfies [string, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const dyn3 = child2;
+	const parent2: Dyn<{
+		"parent"(arg0: unknown, arg1: number): RustString;
+	} & {
+		readonly Parent: {
+			"parent"(arg0: unknown, arg1: number): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: dyn3.data,
+		layout: dyn3.layout,
+		vtable: {
+			...dyn3.vtable,
+			...dyn3.vtable.Parent
+		}
+	};
+	let v2!: Arguments;
+	const dyn4: Dyn<{
+		"parent"(arg0: unknown, arg1: number): RustString;
+	} & {
+		readonly Parent: {
+			"parent"(arg0: unknown, arg1: number): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(parent2);
+	const args3: [RustString] = [dyn4.vtable.parent(dyn4.data, 8)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["upcast ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
 }
 type Square = {
 	0: number;
 };
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0], panicSite1);
+	return U32.Mul.mul(self[0], self[0], panicSite3);
 }
-export const impl2 = {
-	area: (arg0: Square) => {
-		return area(arg0);
-	},
-	scaled: <T>(arg0: Square, arg1: T, dictionary1: {
-		readonly into: (value: T) => number;
-	}, drop0?: (value: T) => void): number => {
-		return scaled<Square, T>(arg0, arg1, impl2, dictionary1, void 0, drop0);
-	},
-	name: (arg0: Square) => {
-		return name<Square>(arg0, impl2);
-	}
-};
 type Circle = {
 	0: number;
 };
 export function area2(self: Circle): number {
-	return U32.Mul.mul(U32.Mul.mul(3, self[0], panicSite2), self[0], panicSite2);
+	return U32.Mul.mul(U32.Mul.mul(3, self[0], panicSite4), self[0], panicSite4);
 }
-export function name2(self: Circle): string {
-	return "circle";
+export function name2(self: Circle): RustString {
+	return RustString.from("circle");
 }
-export const impl3 = {
-	area: (arg0: Circle) => {
-		return area2(arg0);
-	},
-	name: (arg0: Circle) => {
-		return name2(arg0);
-	},
-	scaled: <T>(arg0: Circle, arg1: T, dictionary1: {
-		readonly into: (value: T) => number;
-	}, drop0?: (value: T) => void): number => {
-		return scaled<Circle, T>(arg0, arg1, impl3, dictionary1, void 0, drop0);
-	}
-};
 function total(sources: Dyn<{
 	"get"(arg0: unknown): number;
-	"count"(arg0: unknown): number;
+	"count"(arg0: unknown): number | bigint;
 } & {
 	readonly Source: {
 		"get"(arg0: unknown): number;
-		"count"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
-}>[]): number {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>[] | SliceMut<Dyn<{
+	"get"(arg0: unknown): number;
+	"count"(arg0: unknown): number | bigint;
+} & {
+	readonly Source: {
+		"get"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>): number {
 	return Iter.sum(Iter.map(Vec.iter(sources), (source: Dyn<{
 		"get"(arg0: unknown): number;
-		"count"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
 	} & {
 		readonly Source: {
 			"get"(arg0: unknown): number;
-			"count"(arg0: unknown): number;
+			"count"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>): number => {
 		const dyn: Dyn<{
 			"get"(arg0: unknown): number;
-			"count"(arg0: unknown): number;
+			"count"(arg0: unknown): number | bigint;
 		} & {
 			readonly Source: {
 				"get"(arg0: unknown): number;
-				"count"(arg0: unknown): number;
+				"count"(arg0: unknown): number | bigint;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: never): void;
-		}> = source;
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}> = deref(source);
 		return U32.cast(dyn.vtable.get(dyn.data), "u8");
 	}), U32);
 }
+function genericArea<T>(shape: T, dictionary1: DynBound<T, {
+	"area"(arg0: T, caller0?: Location): number;
+	"name"(arg0: T, caller0?: Location): RustString;
+}, {
+	"area"(arg0: T, caller0?: Location): number;
+	"scaled"<T_>(arg0: T, arg1: T_, dictionary3: {
+		readonly into: (value: T_, at?: Location) => number;
+	}, required0: SortLayout, caller0?: Location, drop1?: (value: T_) => void): number;
+	"name"(arg0: T, caller0?: Location): RustString;
+}>, drop0?: (value: T) => void): number {
+	return dictionary1.area(shape, panicSite5);
+}
 export function main(): undefined {
+	inheritedObjectMembers();
 	const vt = impl0;
 	const one: Dyn<{
 		"get"(arg0: unknown): number;
-		"count"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
 	} & {
 		readonly Source: {
 			"get"(arg0: unknown): number;
-			"count"(arg0: unknown): number;
+			"count"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: {} satisfies One,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::object_traits::One",
+			identity: "04c24f5511fc781d28eed2b892377a87",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Source: vt
@@ -224,28 +389,30 @@ export function main(): undefined {
 	let v!: Arguments;
 	const dyn: Dyn<{
 		"get"(arg0: unknown): number;
-		"count"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
 	} & {
 		readonly Source: {
 			"get"(arg0: unknown): number;
-			"count"(arg0: unknown): number;
+			"count"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}> = one;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(one);
 	const s: number = dyn.vtable.get(dyn.data);
 	const dyn2: Dyn<{
 		"get"(arg0: unknown): number;
-		"count"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
 	} & {
 		readonly Source: {
 			"get"(arg0: unknown): number;
-			"count"(arg0: unknown): number;
+			"count"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}> = one;
-	const args: [number, number] = [s, dyn2.vtable.count(dyn2.data)] satisfies [number, number];
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(one);
+	const args: [number, number | bigint] = [s, dyn2.vtable.count(dyn2.data)] satisfies [number, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -275,17 +442,18 @@ export function main(): undefined {
 	print(v);
 	const vt2 = impl1;
 	const words: Dyn<{
-		"get"(arg0: unknown): string;
-		"count"(arg0: unknown): number;
+		"get"(arg0: unknown): RustString;
+		"count"(arg0: unknown): number | bigint;
 	} & {
 		readonly Source: {
-			"get"(arg0: unknown): string;
-			"count"(arg0: unknown): number;
+			"get"(arg0: unknown): RustString;
+			"count"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
-		data: { 0: Vec.made(["a", "b"] satisfies string[], {
+		data: { 0: Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustString[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -297,9 +465,24 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) } satisfies Words,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::object_traits::Words",
+			identity: "04a53d27906cd6d8db1c75d84cfd97f3",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Source: vt2
@@ -310,30 +493,32 @@ export function main(): undefined {
 		try {
 			let v2!: Arguments;
 			const dyn3: Dyn<{
-				"get"(arg0: unknown): string;
-				"count"(arg0: unknown): number;
+				"get"(arg0: unknown): RustString;
+				"count"(arg0: unknown): number | bigint;
 			} & {
 				readonly Source: {
-					"get"(arg0: unknown): string;
-					"count"(arg0: unknown): number;
+					"get"(arg0: unknown): RustString;
+					"count"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
-			}> = words;
-			const s2: string = dyn3.vtable.get(dyn3.data);
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(words);
+			const s2: RustString = dyn3.vtable.get(dyn3.data);
 			const dyn4: Dyn<{
-				"get"(arg0: unknown): string;
-				"count"(arg0: unknown): number;
+				"get"(arg0: unknown): RustString;
+				"count"(arg0: unknown): number | bigint;
 			} & {
 				readonly Source: {
-					"get"(arg0: unknown): string;
-					"count"(arg0: unknown): number;
+					"get"(arg0: unknown): RustString;
+					"count"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
-			}> = words;
-			const args3: [string, number] = [s2, dyn4.vtable.count(dyn4.data)] satisfies [string, number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(words);
+			const args3: [RustString, number | bigint] = [s2, dyn4.vtable.count(dyn4.data)] satisfies [RustString, number | bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
 				" ",
@@ -362,14 +547,15 @@ export function main(): undefined {
 			print(v2);
 			let tmp!: Dyn<{
 				"get"(arg0: unknown): number;
-				"count"(arg0: unknown): number;
+				"count"(arg0: unknown): number | bigint;
 			} & {
 				readonly Source: {
 					"get"(arg0: unknown): number;
-					"count"(arg0: unknown): number;
+					"count"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[] | undefined;
 			{
 				let unwound2 = false;
@@ -378,16 +564,26 @@ export function main(): undefined {
 					const vt3 = impl0;
 					const held: Dyn<{
 						"get"(arg0: unknown): number;
-						"count"(arg0: unknown): number;
+						"count"(arg0: unknown): number | bigint;
 					} & {
 						readonly Source: {
 							"get"(arg0: unknown): number;
-							"count"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: {} satisfies One,
+						layout: {
+							size: 0,
+							align: 1,
+							copy: false,
+							freeze: true,
+							name: "fixtures::object_traits::One",
+							identity: "04c24f5511fc781d28eed2b892377a87",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
 						vtable: {
 							...vt3,
 							Source: vt3
@@ -395,14 +591,15 @@ export function main(): undefined {
 					};
 					let s3!: Dyn<{
 						"get"(arg0: unknown): number;
-						"count"(arg0: unknown): number;
+						"count"(arg0: unknown): number | bigint;
 					} & {
 						readonly Source: {
 							"get"(arg0: unknown): number;
-							"count"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>;
 					let live = true;
 					{
@@ -411,6 +608,15 @@ export function main(): undefined {
 							const vt4 = impl0;
 							s3 = {
 								data: {} satisfies One,
+								layout: {
+									size: 0,
+									align: 1,
+									copy: false,
+									freeze: true,
+									name: "fixtures::object_traits::One",
+									identity: "04c24f5511fc781d28eed2b892377a87",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
 								vtable: {
 									...vt4,
 									Source: vt4
@@ -435,24 +641,26 @@ export function main(): undefined {
 					}
 					const t: Dyn<{
 						"get"(arg0: unknown): number;
-						"count"(arg0: unknown): number;
+						"count"(arg0: unknown): number | bigint;
 					} & {
 						readonly Source: {
 							"get"(arg0: unknown): number;
-							"count"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>[] = [held, s3] satisfies Dyn<{
 						"get"(arg0: unknown): number;
-						"count"(arg0: unknown): number;
+						"count"(arg0: unknown): number | bigint;
 					} & {
 						readonly Source: {
 							"get"(arg0: unknown): number;
-							"count"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>[];
 					tmp = t;
 					const args5: [number] = [total(t)] satisfies [number];
@@ -485,40 +693,30 @@ export function main(): undefined {
 					}
 				}
 			}
-			const s5: Dyn<{
-				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
-			} & {
-				readonly Shape: {
-					"area"(arg0: unknown): number;
-					"name"(arg0: unknown): string;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
-			}>[] = Vec.new() satisfies Dyn<{
-				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
-			} & {
-				readonly Shape: {
-					"area"(arg0: unknown): number;
-					"name"(arg0: unknown): string;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
-			}>[];
-			const vt5 = impl2;
+			const s5: unknown = Vec.new() satisfies unknown;
+			const vt5 = impl4;
 			const held2: Dyn<{
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustString;
 			} & {
 				readonly Shape: {
 					"area"(arg0: unknown): number;
-					"name"(arg0: unknown): string;
+					"name"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: { 0: 2 } satisfies Square,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					name: "fixtures::object_traits::Square",
+					identity: "6f3939ec00bd9e85a2815a7d1896f77a",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt5,
 					Shape: vt5
@@ -526,22 +724,32 @@ export function main(): undefined {
 			};
 			let s4!: Dyn<{
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustString;
 			} & {
 				readonly Shape: {
 					"area"(arg0: unknown): number;
-					"name"(arg0: unknown): string;
+					"name"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let live2 = true;
 			{
 				let unwound3 = false;
 				try {
-					const vt6 = impl3;
+					const vt6 = impl5;
 					s4 = {
 						data: { 0: 1 } satisfies Circle,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "fixtures::object_traits::Circle",
+							identity: "40a62c2d0f890d391f3849cec9ea0f06",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
 						vtable: {
 							...vt6,
 							Shape: vt6
@@ -566,24 +774,26 @@ export function main(): undefined {
 			}
 			const shapes: Dyn<{
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustString;
 			} & {
 				readonly Shape: {
 					"area"(arg0: unknown): number;
-					"name"(arg0: unknown): string;
+					"name"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[] = Vec.made([held2, s4] satisfies Dyn<{
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustString;
 			} & {
 				readonly Shape: {
 					"area"(arg0: unknown): number;
-					"name"(arg0: unknown): string;
+					"name"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -596,7 +806,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<dyn fixtures::object_traits::Shape>",
-				identity: "8e7c206002a9d7189bc3ee747bc99dc0",
+				identity: "85676ce1183153632f72b6592c718225",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -605,41 +815,44 @@ export function main(): undefined {
 					loop: for (const item of shapes) {
 						const shape: Dyn<{
 							"area"(arg0: unknown): number;
-							"name"(arg0: unknown): string;
+							"name"(arg0: unknown): RustString;
 						} & {
 							readonly Shape: {
 								"area"(arg0: unknown): number;
-								"name"(arg0: unknown): string;
+								"name"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
 						}> = item;
 						let v4!: Arguments;
 						const dyn5: Dyn<{
 							"area"(arg0: unknown): number;
-							"name"(arg0: unknown): string;
+							"name"(arg0: unknown): RustString;
 						} & {
 							readonly Shape: {
 								"area"(arg0: unknown): number;
-								"name"(arg0: unknown): string;
+								"name"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = shape;
-						const s6: string = dyn5.vtable.name(dyn5.data);
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(shape);
+						const s6: RustString = dyn5.vtable.name(dyn5.data);
 						const dyn6: Dyn<{
 							"area"(arg0: unknown): number;
-							"name"(arg0: unknown): string;
+							"name"(arg0: unknown): RustString;
 						} & {
 							readonly Shape: {
 								"area"(arg0: unknown): number;
-								"name"(arg0: unknown): string;
+								"name"(arg0: unknown): RustString;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: never): void;
-						}> = shape;
-						const args7: [string, number] = [s6, dyn6.vtable.area(dyn6.data)] satisfies [string, number];
-						const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(shape);
+						const args7: [RustString, number] = [s6, dyn6.vtable.area(dyn6.data)] satisfies [RustString, number];
+						const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
 						v4 = Fmt.compose([
 							"",
 							" ",
@@ -668,11 +881,62 @@ export function main(): undefined {
 						print(v4);
 					}
 					let v5!: Arguments;
-					const args9: [number] = [scaled<Square, number>({ 0: 3 } satisfies Square, 2, impl2, { into: (value: number) => {
-						return U32.cast(value, "u8");
-					} })] satisfies [number];
+					const args9: [number] = [genericArea<Dyn<{
+						"area"(arg0: unknown): number;
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>>(Vec.index(shapes, 0, panicSite6), {
+						area: (arg0: Dyn<{
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						} & {
+							readonly Shape: {
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>): number => {
+							return arg0.vtable.area(arg0.data);
+						},
+						name: (arg0: Dyn<{
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						} & {
+							readonly Shape: {
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>): RustString => {
+							return arg0.vtable.name(arg0.data);
+						}
+					}, (value: Dyn<{
+						"area"(arg0: unknown): number;
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>): void => {
+						Dyn.drop(value);
+					})] satisfies [number];
 					const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
-					v5 = Fmt.compose(["", "\n"], args10, [{
+					v5 = Fmt.compose(["generic dyn = ", "\n"], args10, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -684,6 +948,23 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v5);
+					let v6!: Arguments;
+					const args11: [number] = [scaled<Square, number>({ 0: 3 } satisfies Square, 2, impl4, { into: (value: number, at?: Location) => {
+						return U32.cast(value, "u8");
+					} })] satisfies [number];
+					const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
 					return;
 				} catch (thrown4) {
 					unwound4 = true;
@@ -710,3 +991,66 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl0 = {
+	get: (arg0: One, caller0?: Location) => {
+		return get(arg0);
+	},
+	count: (arg0: One, caller0?: Location) => {
+		return count<One, number>(arg0, impl0);
+	}
+};
+export const impl1 = {
+	get: (arg0: Words, caller0?: Location) => {
+		return get2(arg0);
+	},
+	count: (arg0: Words, caller0?: Location) => {
+		return count2(arg0);
+	}
+};
+export const impl2 = { parent: (arg0: Family, arg1: number) => {
+	return parent(arg0, arg1);
+} };
+export function impl3(supertrait0: {
+	"parent"(arg0: Family, arg1: number): RustString;
+	readonly Answer_drop?: ((value: RustString) => void) | undefined;
+}): {
+	"child"(arg0: Family): string;
+	readonly parent: {
+		"parent"(arg0: Family, arg1: number): RustString;
+		readonly Answer_drop?: ((value: RustString) => void) | undefined;
+	};
+} {
+	const record = {
+		child: (arg0: Family) => {
+			return child(arg0);
+		},
+		parent: supertrait0
+	};
+	return record;
+}
+export const impl4 = {
+	area: (arg0: Square, caller0?: Location) => {
+		return area(arg0);
+	},
+	scaled: <T>(arg0: Square, arg1: T, dictionary1: {
+		readonly into: (value: T, at?: Location) => number;
+	}, required0: SortLayout, caller0?: Location, drop0?: (value: T) => void): number => {
+		return scaled<Square, T>(arg0, arg1, impl4, dictionary1, void 0, drop0);
+	},
+	name: (arg0: Square, caller0?: Location) => {
+		return name<Square>(arg0, impl4);
+	}
+};
+export const impl5 = {
+	area: (arg0: Circle, caller0?: Location) => {
+		return area2(arg0);
+	},
+	name: (arg0: Circle, caller0?: Location) => {
+		return name2(arg0);
+	},
+	scaled: <T>(arg0: Circle, arg1: T, dictionary1: {
+		readonly into: (value: T, at?: Location) => number;
+	}, required0: SortLayout, caller0?: Location, drop0?: (value: T) => void): number => {
+		return scaled<Circle, T>(arg0, arg1, impl5, dictionary1, void 0, drop0);
+	}
+};

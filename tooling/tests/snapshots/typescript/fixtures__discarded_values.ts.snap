@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/discarded_values.rs", 23, 11);
 const panicSite1 = Location.at("fixtures/src/discarded_values.rs", 48, 19);
@@ -91,7 +91,7 @@ type Node = {
 	children: RefCell<Rc<Node>[]>;
 };
 export function main(): undefined {
-	const s4: Noisy[] = Vec.new() satisfies Noisy[];
+	const s4: unknown = Vec.new() satisfies unknown;
 	const held2: Noisy = { 0: "a" } satisfies Noisy;
 	let s2!: Noisy;
 	let s3!: Noisy;
@@ -158,7 +158,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::discarded_values::Noisy",
-		identity: "fa84a7b362971d4d3bb15b6a9d3a7d32",
+		identity: "a9a31a7467183057f11609ccead87745",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -168,7 +168,7 @@ export function main(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					const t: Noisy = Vec.remove(items, 0, panicSite0);
+					const t: Noisy = Vec.remove(items, IntegerCrossing.narrowHybrid(0), panicSite0);
 					tmp = t;
 				} catch (thrown3) {
 					unwound3 = true;
@@ -265,7 +265,7 @@ export function main(): undefined {
 					{
 						let unwound7 = false;
 						try {
-							const t5: Noisy = Vec.swapRemove(items, 0);
+							const t5: Noisy = Vec.swapRemove(items, IntegerCrossing.narrowHybrid(0));
 							tmp5 = t5;
 						} catch (thrown7) {
 							unwound7 = true;
@@ -284,7 +284,7 @@ export function main(): undefined {
 						}
 					}
 					let v!: Arguments;
-					const args: [number] = [Vec.len(items)] satisfies [number];
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(items))] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["after swap_remove ", "\n"], args2, [{
 						arg: 0,
@@ -316,7 +316,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
-								identity: "8f1e8d8b1e9bbae75bb455dd425dcda3",
+								identity: "0893325d0f5fe8c5557381cedf55ed5b",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies Rc<Node>[]);
 							live3 = false;
@@ -361,7 +361,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
-										identity: "8f1e8d8b1e9bbae75bb455dd425dcda3",
+										identity: "0893325d0f5fe8c5557381cedf55ed5b",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}) satisfies Rc<Node>[]);
 									live4 = false;
@@ -407,7 +407,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
-												identity: "8f1e8d8b1e9bbae75bb455dd425dcda3",
+												identity: "0893325d0f5fe8c5557381cedf55ed5b",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}) satisfies Rc<Node>[]);
 											live6 = false;
@@ -603,7 +603,7 @@ export function main(): undefined {
 												}
 											}
 											let v2!: Arguments;
-											const args3: [number, number] = [Rc.strongCount(child), Rc.weakCount(child)] satisfies [number, number];
+											const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(child)), IntegerCrossing.wideHybrid(Rc.weakCount(child))] satisfies [number | bigint, number | bigint];
 											const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 											v2 = Fmt.compose([
 												"counts ",
@@ -638,7 +638,7 @@ export function main(): undefined {
 												try {
 													const t10: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
 													tmp10 = t10;
-													const t11: Rc<Node> = Vec.remove(t10.v, 0, panicSite6);
+													const t11: Rc<Node> = Vec.remove(t10.v, IntegerCrossing.narrowHybrid(0), panicSite6);
 													tmp11 = t11;
 												} catch (thrown19) {
 													unwound19 = true;
@@ -687,7 +687,7 @@ export function main(): undefined {
 												}
 											}
 											let v3!: Arguments;
-											const args5: [number, number] = [Rc.strongCount(child), Rc.weakCount(child)] satisfies [number, number];
+											const args5: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(child)), IntegerCrossing.wideHybrid(Rc.weakCount(child))] satisfies [number | bigint, number | bigint];
 											const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 											v3 = Fmt.compose([
 												"counts ",
@@ -803,7 +803,7 @@ export function main(): undefined {
 														copy: false,
 														freeze: true,
 														name: "fixtures::discarded_values::Noisy",
-														identity: "fa84a7b362971d4d3bb15b6a9d3a7d32",
+														identity: "a9a31a7467183057f11609ccead87745",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}));
 													tmp14 = t14;

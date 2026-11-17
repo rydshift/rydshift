@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter, FilterIter } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -18,6 +18,7 @@ function dropGlue0(value: Loud): void {
 }
 function dropGlue1(value: Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -33,6 +34,7 @@ function dropGlue2(value: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 } & {
 	readonly Component: {
@@ -45,6 +47,7 @@ function dropGlue2(value: Dyn<{
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>;
 	};
 	readonly Any: {
@@ -52,6 +55,7 @@ function dropGlue2(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -65,6 +69,7 @@ function dropGlue3(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -97,17 +102,21 @@ export function nextBack(self: Bounds): Option<number> {
 }
 function kept(loud: boolean): Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }> {
 	let v!: Dyn<{
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	const c: boolean = loud;
 	let v4!: Dyn<{
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	if (c) {
 		let v5!: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>;
 		v5 = {
 			data: { 0: "kept" } satisfies Loud,
@@ -123,10 +132,13 @@ function kept(loud: boolean): Dyn<{
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Loud",
-				identity: "9a9c959339e2d14ff422fa11ae43a275",
+				identity: "73a8d1d3932ea33c67876ac8048cb031",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: { [Dyn.DROP_GLUE]: dropGlue0 }
+			vtable: {
+				[Dyn.DROP_GLUE]: dropGlue0,
+				[Dyn.COPY_KEY]: "1743228593190514389:8630"
+			}
 		};
 		v4 = {
 			data: v5,
@@ -136,14 +148,18 @@ function kept(loud: boolean): Dyn<{
 				copy: false,
 				freeze: false,
 				name: "dyn core::marker::Send + core::marker::Sync",
-				identity: "71711108634ad4446192da606bbd73e6",
+				identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
-				[Dyn.DROP_GLUE]?(value: unknown): void;
-			}>): void => {
-				Dyn.drop(value);
-			} }
+			vtable: {
+				[Dyn.DROP_GLUE]: (value: Dyn<{
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>): void => {
+					Dyn.drop(value);
+				},
+				[Dyn.COPY_KEY]: "1743228593190514389:8632"
+			}
 		};
 	} else {
 		v4 = {
@@ -157,7 +173,7 @@ function kept(loud: boolean): Dyn<{
 				identity: "79f19461b401588885a89e43144b08f1",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: {}
+			vtable: { [Dyn.COPY_KEY]: "1743228593190514389:8635" }
 		};
 	}
 	v = {
@@ -168,14 +184,18 @@ function kept(loud: boolean): Dyn<{
 			copy: false,
 			freeze: false,
 			name: "dyn core::marker::Send + core::marker::Sync",
-			identity: "71711108634ad4446192da606bbd73e6",
+			identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
-		vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
-			[Dyn.DROP_GLUE]?(value: unknown): void;
-		}>): void => {
-			Dyn.drop(value);
-		} }
+		vtable: {
+			[Dyn.DROP_GLUE]: (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>): void => {
+				Dyn.drop(value);
+			},
+			[Dyn.COPY_KEY]: "1743228593190514389:8638"
+		}
 	};
 	return {
 		data: v,
@@ -185,14 +205,18 @@ function kept(loud: boolean): Dyn<{
 			copy: false,
 			freeze: false,
 			name: "dyn core::marker::Send + core::marker::Sync",
-			identity: "71711108634ad4446192da606bbd73e6",
+			identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
-		vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
-			[Dyn.DROP_GLUE]?(value: unknown): void;
-		}>): void => {
-			Dyn.drop(value);
-		} }
+		vtable: {
+			[Dyn.DROP_GLUE]: (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>): void => {
+				Dyn.drop(value);
+			},
+			[Dyn.COPY_KEY]: "1743228593190514389:8640"
+		}
 	};
 }
 function described(value: Dyn<{
@@ -203,6 +227,7 @@ function described(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): RustString {
 	let number_!: number;
 	const object_: Dyn<{
@@ -213,6 +238,7 @@ function described(value: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = value;
 	const identity = "79f19461b401588885a89e43144b08f1";
 	let patternValue: Option<number> = Dyn.holds<number>(object_.data, object_.vtable, identity) ? some(object_.data) : null;
@@ -244,8 +270,9 @@ function described(value: Dyn<{
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = value;
-		const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+		const identity2 = "bfabbf69c127423b5f0a6b59740603b4";
 		let patternValue2: Option<RustString> = Dyn.holds<RustString>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null;
 		if (true && patternValue2 !== null && (text = patternValue2, true)) {
 			let v3!: RustString;
@@ -274,8 +301,9 @@ function described(value: Dyn<{
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = value;
-			const identity3 = "87a9a04302f875732e5169e3610efa2f";
+			const identity3 = "298f1b696f48a1f05fae3cbc29e54607";
 			if (Dyn.holds<Countdown>(object_3.data, object_3.vtable, identity3)) {
 				return RustString.from("a countdown");
 			} else {
@@ -319,6 +347,7 @@ export function asAny(self: Health): Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }> {
 	let v!: Dyn<{
 		readonly typeId: string;
@@ -328,8 +357,9 @@ export function asAny(self: Health): Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
-	const vt = { typeId: "bb50e6185a26743af4fa428cc96f516d" };
+	const vt = { typeId: "d1e744bd740bab1c52f393a1dc9afa28" };
 	v = {
 		data: self,
 		layout: {
@@ -338,7 +368,7 @@ export function asAny(self: Health): Dyn<{
 			copy: false,
 			freeze: true,
 			name: "testground::any_objects::Health",
-			identity: "bb50e6185a26743af4fa428cc96f516d",
+			identity: "d1e744bd740bab1c52f393a1dc9afa28",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -352,23 +382,27 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }> {
 	let v!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	const c: boolean = even;
 	let v4!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	if (c) {
 		let v5!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 			readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>;
 		const vt3 = {
 			next: (iterator: FilterIter<number>) => {
@@ -397,7 +431,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 				copy: false,
 				freeze: true,
 				name: "core::iter::adapters::filter::Filter<core::ops::range::Range<u32>, testground::any_objects::chosen::{{closure}}>",
-				identity: "508efe109e4907690e5a30f2130cc41c",
+				identity: "166e5689f9b48c97aedf7e9320b66f51",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -416,7 +450,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 				copy: false,
 				freeze: true,
 				name: "testground::any_objects::Countdown",
-				identity: "87a9a04302f875732e5169e3610efa2f",
+				identity: "298f1b696f48a1f05fae3cbc29e54607",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -432,13 +466,15 @@ function total(items: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): number {
 	const dyn: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(items);
-	return Iter.sum(Iter.fromRecordHybrid(dyn.data, dyn.vtable.Iterator), U32);
+	return Iter.sum(Iter.byRef(Iter.fromRecordHybrid(dyn.data, dyn.vtable.Iterator)), U32);
 }
 function iterators(): undefined {
 	loop: for (const item of [true, false] satisfies boolean[]) {
@@ -448,6 +484,7 @@ function iterators(): undefined {
 			readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = deref(chosen(even));
 		const args: [number[]] = [Iter.collectVec(Iter.fromRecordHybrid(dyn.data, dyn.vtable.Iterator), void 0, {
 			size: 4,
@@ -477,6 +514,7 @@ function iterators(): undefined {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: { 0: 4 } satisfies Countdown,
 		layout: {
@@ -485,7 +523,7 @@ function iterators(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::any_objects::Countdown",
-			identity: "87a9a04302f875732e5169e3610efa2f",
+			identity: "298f1b696f48a1f05fae3cbc29e54607",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -501,12 +539,14 @@ function iterators(): undefined {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(stepped);
 			const s: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn2.data, dyn2.vtable.Iterator));
 			const dyn3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(stepped);
 			const args3: [Option<number>, Option<number>, number] = [
 				s,
@@ -570,7 +610,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::any_objects::Countdown",
-					identity: "87a9a04302f875732e5169e3610efa2f",
+					identity: "298f1b696f48a1f05fae3cbc29e54607",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -624,6 +664,7 @@ function iterators(): undefined {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: sharedRange,
 				layout: {
@@ -632,7 +673,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "core::ops::range::Range<u32>",
-					identity: "8b7d862c1ca311b8daebd01e0a363109",
+					identity: "e5e54aaeeebb6e348c2cff4ba6a44cb9",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -646,6 +687,7 @@ function iterators(): undefined {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: sharedCountdown,
 				layout: {
@@ -654,7 +696,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::any_objects::Countdown",
-					identity: "87a9a04302f875732e5169e3610efa2f",
+					identity: "298f1b696f48a1f05fae3cbc29e54607",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -667,6 +709,7 @@ function iterators(): undefined {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(shared);
 			const s2: [number | bigint, Option<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn4.data, dyn4.vtable.Iterator)), (crossed4) => {
 				return IntegerCrossing.wideHybrid(crossed4);
@@ -679,6 +722,7 @@ function iterators(): undefined {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = deref(sharedCustom);
 			const args7: [[number | bigint, Option<number | bigint>], [number | bigint, Option<number | bigint>]] = [s2, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn5.data, dyn5.vtable.Iterator)), (crossed7) => {
 				return IntegerCrossing.wideHybrid(crossed7);
@@ -784,6 +828,7 @@ function iterators(): undefined {
 				readonly Iterator: ErasedIteratorRecord<Loud, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: Vec.intoIter<Loud>(Vec.made([
 					held2,
@@ -801,7 +846,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground::kit::Loud",
-					identity: "9a9c959339e2d14ff422fa11ae43a275",
+					identity: "73a8d1d3932ea33c67876ac8048cb031",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}), dropGlue0),
 				layout: {
@@ -816,7 +861,7 @@ function iterators(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::vec::into_iter::IntoIter<testground::kit::Loud>",
-					identity: "c6c31469d09890d1cf97be4102e489d8",
+					identity: "8df758f192f41a795f3618caa5ee138e",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -836,6 +881,7 @@ function iterators(): undefined {
 						readonly Iterator: ErasedIteratorRecord<Loud, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(owning);
 					let patternValue: Option<Loud> = Iter.next(Iter.fromRecordHybrid(dyn6.data, dyn6.vtable.Iterator));
 					if (true && patternValue !== null && (first = patternValue, true)) {
@@ -884,6 +930,7 @@ function iterators(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: Vec.intoIter<number>(Vec.made([
 							1,
@@ -910,7 +957,7 @@ function iterators(): undefined {
 							copy: false,
 							freeze: true,
 							name: "alloc::vec::into_iter::IntoIter<u32>",
-							identity: "cf7ce0fa4da9f44e53a6b4c80f57ab1e",
+							identity: "ee5f07a1c829aac46d4527f7e0df86f3",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -946,6 +993,7 @@ function iterators(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}> = {
 								data: {
 									low: 0,
@@ -957,7 +1005,7 @@ function iterators(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::any_objects::Bounds",
-									identity: "16dd433c73c45103e6cd5177dbfb6f89",
+									identity: "074c7e74018bda2b73365ee35894bd76",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -981,6 +1029,7 @@ function iterators(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = deref(back);
 									const s7: number[] = Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(dyn7.data, {
 										...dyn7.vtable.Iterator,
@@ -1004,6 +1053,7 @@ function iterators(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = deref(spanned);
 									const args11: [number[], number[]] = [s7, Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(dyn8.data, {
 										...dyn8.vtable.Iterator,
@@ -1047,6 +1097,7 @@ function iterators(): undefined {
 									const s9: unknown = Vec.new() satisfies unknown;
 									const held3: Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = {
 										data: kept(true),
 										layout: {
@@ -1055,17 +1106,22 @@ function iterators(): undefined {
 											copy: false,
 											freeze: false,
 											name: "dyn core::marker::Send + core::marker::Sync",
-											identity: "71711108634ad4446192da606bbd73e6",
+											identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
-										vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
-											[Dyn.DROP_GLUE]?(value: unknown): void;
-										}>): void => {
-											Dyn.drop(value);
-										} }
+										vtable: {
+											[Dyn.DROP_GLUE]: (value: Dyn<{
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+											}>): void => {
+												Dyn.drop(value);
+											},
+											[Dyn.COPY_KEY]: "1743228593190514389:9048"
+										}
 									};
 									let s8!: Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>;
 									let live6 = true;
 									{
@@ -1079,14 +1135,18 @@ function iterators(): undefined {
 													copy: false,
 													freeze: false,
 													name: "dyn core::marker::Send + core::marker::Sync",
-													identity: "71711108634ad4446192da606bbd73e6",
+													identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
-												vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
-													[Dyn.DROP_GLUE]?(value: unknown): void;
-												}>): void => {
-													Dyn.drop(value);
-												} }
+												vtable: {
+													[Dyn.DROP_GLUE]: (value: Dyn<{
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+													}>): void => {
+														Dyn.drop(value);
+													},
+													[Dyn.COPY_KEY]: "1743228593190514389:9051"
+												}
 											};
 											live6 = false;
 										} catch (thrown4) {
@@ -1107,8 +1167,10 @@ function iterators(): undefined {
 									}
 									const held4: Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>[] = Vec.made([held3, s8] satisfies Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>[], {
 										size: 16,
 										align: 8,
@@ -1121,7 +1183,7 @@ function iterators(): undefined {
 										copy: false,
 										freeze: true,
 										name: "alloc::boxed::Box<dyn core::marker::Send + core::marker::Sync>",
-										identity: "e9cbecc4ea21f6587e67e6f533252d10",
+										identity: "e462a0c5a2d59b94bc625d85b8988c7d",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live7 = true;
@@ -1147,6 +1209,7 @@ function iterators(): undefined {
 											dropGlue1(held4);
 											const quiet: Dyn<{
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}> = {
 												data: RustString.from("quiet"),
 												layout: {
@@ -1161,10 +1224,10 @@ function iterators(): undefined {
 													copy: false,
 													freeze: true,
 													name: "alloc::string::String",
-													identity: "90c70f3e06d18d6052b04a255d7175ff",
+													identity: "bfabbf69c127423b5f0a6b59740603b4",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
-												vtable: {}
+												vtable: { [Dyn.COPY_KEY]: "1743228593190514389:9085" }
 											};
 											let live8 = true;
 											{
@@ -1277,6 +1340,7 @@ function anys(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: 7,
 		layout: {
@@ -1301,6 +1365,7 @@ function anys(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let s5!: Dyn<{
 		readonly typeId: string;
@@ -1310,6 +1375,7 @@ function anys(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let s6!: Dyn<{
 		readonly typeId: string;
@@ -1319,12 +1385,13 @@ function anys(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let live3 = true;
 	{
 		let unwound3 = false;
 		try {
-			const vt2 = { typeId: "90c70f3e06d18d6052b04a255d7175ff" };
+			const vt2 = { typeId: "bfabbf69c127423b5f0a6b59740603b4" };
 			const held2: Dyn<{
 				readonly typeId: string;
 			} & {
@@ -1333,6 +1400,7 @@ function anys(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: RustString.from("seven"),
 				layout: {
@@ -1347,7 +1415,7 @@ function anys(): undefined {
 					copy: false,
 					freeze: true,
 					name: "alloc::string::String",
-					identity: "90c70f3e06d18d6052b04a255d7175ff",
+					identity: "bfabbf69c127423b5f0a6b59740603b4",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1363,6 +1431,7 @@ function anys(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let s3!: Dyn<{
 				readonly typeId: string;
@@ -1372,12 +1441,13 @@ function anys(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
-					const vt3 = { typeId: "87a9a04302f875732e5169e3610efa2f" };
+					const vt3 = { typeId: "298f1b696f48a1f05fae3cbc29e54607" };
 					const held: Dyn<{
 						readonly typeId: string;
 					} & {
@@ -1386,6 +1456,7 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: { 0: 1 } satisfies Countdown,
 						layout: {
@@ -1394,7 +1465,7 @@ function anys(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::any_objects::Countdown",
-							identity: "87a9a04302f875732e5169e3610efa2f",
+							identity: "298f1b696f48a1f05fae3cbc29e54607",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1410,6 +1481,7 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>;
 					let live = true;
 					{
@@ -1496,6 +1568,7 @@ function anys(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = Vec.made([
 		held3,
 		s4,
@@ -1509,6 +1582,7 @@ function anys(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1521,7 +1595,7 @@ function anys(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn core::any::Any>",
-		identity: "5ccb6cf5010c05c16366438f5c609227",
+		identity: "0bb493a057d69204c374fc66992b4f64",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1536,6 +1610,7 @@ function anys(): undefined {
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}> = item;
 				let v!: Arguments;
 				const args: [RustString] = [described(value)] satisfies [RustString];
@@ -1562,6 +1637,7 @@ function anys(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: 41,
 				layout: {
@@ -1591,6 +1667,7 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = counter;
 					const identity = "79f19461b401588885a89e43144b08f1";
 					let patternValue: Option<Ref<number>> = Dyn.downcastMut<number>(object_, identity);
@@ -1621,8 +1698,9 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = counter;
-					const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+					const identity2 = "bfabbf69c127423b5f0a6b59740603b4";
 					let patternValue2: Result<RustString, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -1631,6 +1709,7 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>> = Dyn.holds<RustString>(object_2.data, object_2.vtable, identity2) ? ok(object_2.data) : err(object_2);
 					let matched: boolean = false;
 					let text!: RustString;
@@ -1660,6 +1739,7 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>;
 					if (!matched && true && !patternValue2.ok && (other = patternValue2.error, true)) {
 						{
@@ -1697,7 +1777,7 @@ function anys(): undefined {
 					if (!matched) {
 						panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-					const vt6 = { typeId: "90c70f3e06d18d6052b04a255d7175ff" };
+					const vt6 = { typeId: "bfabbf69c127423b5f0a6b59740603b4" };
 					const text2: Dyn<{
 						readonly typeId: string;
 					} & {
@@ -1706,6 +1786,7 @@ function anys(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = {
 						data: RustString.from("kept"),
 						layout: {
@@ -1720,7 +1801,7 @@ function anys(): undefined {
 							copy: false,
 							freeze: true,
 							name: "alloc::string::String",
-							identity: "90c70f3e06d18d6052b04a255d7175ff",
+							identity: "bfabbf69c127423b5f0a6b59740603b4",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1742,8 +1823,9 @@ function anys(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}> = text2;
-							const identity3 = "90c70f3e06d18d6052b04a255d7175ff";
+							const identity3 = "bfabbf69c127423b5f0a6b59740603b4";
 							let patternValue3: Result<RustString, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -1752,6 +1834,7 @@ function anys(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>> = Dyn.holds<RustString>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
 							if (true && patternValue3.ok && (kept2 = patternValue3.value, true)) {
 								let v5!: Arguments;
@@ -1774,7 +1857,7 @@ function anys(): undefined {
 							const args11: [boolean, boolean, boolean] = [
 								same<number, number>({ typeId: "79f19461b401588885a89e43144b08f1" }, { typeId: "79f19461b401588885a89e43144b08f1" }),
 								same<number, number>({ typeId: "79f19461b401588885a89e43144b08f1" }, { typeId: "a77070c6165673104bf2e9da707ee6e0" }),
-								ownIdentity<Health>({ 0: 3 } satisfies Health, { typeId: "bb50e6185a26743af4fa428cc96f516d" })
+								ownIdentity<Health>({ 0: 3 } satisfies Health, { typeId: "d1e744bd740bab1c52f393a1dc9afa28" })
 							] satisfies [boolean, boolean, boolean];
 							const args12: Argument[] = [
 								Fmt.arg(args11[0], Bool.Display.fmt),
@@ -1823,7 +1906,7 @@ function anys(): undefined {
 							]);
 							print(v6);
 							const s8: unknown = Vec.new() satisfies unknown;
-							const vt7 = impl3({ typeId: "bb50e6185a26743af4fa428cc96f516d" });
+							const vt7 = impl3({ typeId: "d1e744bd740bab1c52f393a1dc9afa28" });
 							const components: Dyn<{
 								"name"(arg0: unknown): RustString;
 								"asAny"(arg0: unknown): Dyn<{
@@ -1834,6 +1917,7 @@ function anys(): undefined {
 									};
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
 								}>;
 							} & {
 								readonly Component: {
@@ -1846,6 +1930,7 @@ function anys(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>;
 								};
 								readonly Any: {
@@ -1853,6 +1938,7 @@ function anys(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>[] = Vec.made([{
 								data: { 0: 10 } satisfies Health,
 								layout: {
@@ -1861,13 +1947,13 @@ function anys(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::any_objects::Health",
-									identity: "bb50e6185a26743af4fa428cc96f516d",
+									identity: "d1e744bd740bab1c52f393a1dc9afa28",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
 									...vt7,
 									Component: vt7,
-									Any: { typeId: "bb50e6185a26743af4fa428cc96f516d" }
+									Any: { typeId: "d1e744bd740bab1c52f393a1dc9afa28" }
 								}
 							}] satisfies Dyn<{
 								"name"(arg0: unknown): RustString;
@@ -1879,6 +1965,7 @@ function anys(): undefined {
 									};
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
 								}>;
 							} & {
 								readonly Component: {
@@ -1891,6 +1978,7 @@ function anys(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>;
 								};
 								readonly Any: {
@@ -1898,6 +1986,7 @@ function anys(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>[], {
 								size: 16,
 								align: 8,
@@ -1910,7 +1999,7 @@ function anys(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::boxed::Box<dyn testground::any_objects::Component>",
-								identity: "fbf01ce0d09c656d560458a904caadbe",
+								identity: "7926fb90340e556a6da9ef39c27fc2e5",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							{
@@ -1927,6 +2016,7 @@ function anys(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}>;
 										} & {
 											readonly Component: {
@@ -1939,6 +2029,7 @@ function anys(): undefined {
 													};
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
+													readonly [Dyn.COPY_KEY]?: string;
 												}>;
 											};
 											readonly Any: {
@@ -1946,6 +2037,7 @@ function anys(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}> = item2;
 										let health!: Health;
 										const dyn: Dyn<{
@@ -1958,6 +2050,7 @@ function anys(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}>;
 										} & {
 											readonly Component: {
@@ -1970,6 +2063,7 @@ function anys(): undefined {
 													};
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
+													readonly [Dyn.COPY_KEY]?: string;
 												}>;
 											};
 											readonly Any: {
@@ -1977,6 +2071,7 @@ function anys(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}> = deref(component);
 										const object_4: Dyn<{
 											readonly typeId: string;
@@ -1986,8 +2081,9 @@ function anys(): undefined {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}> = dyn.vtable.asAny(dyn.data);
-										const identity4 = "bb50e6185a26743af4fa428cc96f516d";
+										const identity4 = "d1e744bd740bab1c52f393a1dc9afa28";
 										let patternValue4: Option<Health> = Dyn.holds<Health>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null;
 										if (true && patternValue4 !== null && (health = patternValue4, true)) {
 											let v7!: Arguments;
@@ -2001,6 +2097,7 @@ function anys(): undefined {
 													};
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
+													readonly [Dyn.COPY_KEY]?: string;
 												}>;
 											} & {
 												readonly Component: {
@@ -2013,6 +2110,7 @@ function anys(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}>;
 												};
 												readonly Any: {
@@ -2020,6 +2118,7 @@ function anys(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}> = deref(component);
 											const args13: [RustString, number] = [dyn2.vtable.name(dyn2.data), health[0]] satisfies [RustString, number];
 											const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], U32.Display.fmt)] satisfies Argument[];
@@ -2051,7 +2150,7 @@ function anys(): undefined {
 											print(v7);
 										}
 									}
-									const vt8 = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
+									const vt9 = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
 									const sendable: Dyn<{
 										readonly typeId: string;
 									} & {
@@ -2060,6 +2159,7 @@ function anys(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = {
 										data: 5,
 										layout: {
@@ -2072,8 +2172,9 @@ function anys(): undefined {
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
-											...vt8,
-											Any: vt8
+											...vt9,
+											Any: vt9,
+											[Dyn.COPY_KEY]: "1743228593190514389:9375"
 										}
 									};
 									{
@@ -2088,6 +2189,7 @@ function anys(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}> = sendable;
 											const identity5 = "cfb1622e7734f8af272d8d182905dc25";
 											const s9: Option<number> = Dyn.holds<number>(object_5.data, object_5.vtable, identity5) ? some(object_5.data) : null;
@@ -2099,6 +2201,7 @@ function anys(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}> = sendable;
 											const identity6 = "20eff0baf1c4a6b94cfebd6565ec4c14";
 											const args15: [Option<number>, Option<number>] = [s9, Dyn.holds<number>(object_6.data, object_6.vtable, identity6) ? some(object_6.data) : null] satisfies [Option<number>, Option<number>];
@@ -2225,6 +2328,7 @@ export function impl3(supertrait0: {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	readonly Any: {
 		readonly typeId: string;
@@ -2241,3 +2345,184 @@ export function impl3(supertrait0: {
 	};
 	return record;
 }
+Island.registerObject("1743228593190514389:8630", Island.of<Loud>({
+	encode: (writer, value) => {
+		Island.text.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return { 0: Island.text.decode(reader) };
+	}
+}), () => {
+	return {
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "1743228593190514389:8630"
+	};
+}, {
+	size: 16,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 1n,
+		end: 18446744073709551615n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::kit::Loud",
+	identity: "73a8d1d3932ea33c67876ac8048cb031",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:8632", Island.dynObject<Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>(), () => {
+	return {
+		[Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>): void => {
+			Dyn.drop(value);
+		},
+		[Dyn.COPY_KEY]: "1743228593190514389:8632"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: false,
+	name: "dyn core::marker::Send + core::marker::Sync",
+	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:8635", Island.u32, () => {
+	return { [Dyn.COPY_KEY]: "1743228593190514389:8635" };
+}, {
+	size: 4,
+	align: 4,
+	copy: true,
+	freeze: true,
+	name: "u32",
+	identity: "79f19461b401588885a89e43144b08f1",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:8638", Island.dynObject<Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>(), () => {
+	return {
+		[Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>): void => {
+			Dyn.drop(value);
+		},
+		[Dyn.COPY_KEY]: "1743228593190514389:8638"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: false,
+	name: "dyn core::marker::Send + core::marker::Sync",
+	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:8640", Island.dynObject<Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>(), () => {
+	return {
+		[Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>): void => {
+			Dyn.drop(value);
+		},
+		[Dyn.COPY_KEY]: "1743228593190514389:8640"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: false,
+	name: "dyn core::marker::Send + core::marker::Sync",
+	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:9048", Island.dynObject<Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>(), () => {
+	return {
+		[Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>): void => {
+			Dyn.drop(value);
+		},
+		[Dyn.COPY_KEY]: "1743228593190514389:9048"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: false,
+	name: "dyn core::marker::Send + core::marker::Sync",
+	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:9051", Island.dynObject<Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>(), () => {
+	return {
+		[Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>): void => {
+			Dyn.drop(value);
+		},
+		[Dyn.COPY_KEY]: "1743228593190514389:9051"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: false,
+	name: "dyn core::marker::Send + core::marker::Sync",
+	identity: "6a0e6dcae304d1a8a4b01c2eb3f953bc",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:9085", Island.rustString, () => {
+	return { [Dyn.COPY_KEY]: "1743228593190514389:9085" };
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "bfabbf69c127423b5f0a6b59740603b4",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("1743228593190514389:9375", Island.u8, () => {
+	const vt8 = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
+	return {
+		...vt8,
+		Any: vt8,
+		[Dyn.COPY_KEY]: "1743228593190514389:9375"
+	};
+}, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

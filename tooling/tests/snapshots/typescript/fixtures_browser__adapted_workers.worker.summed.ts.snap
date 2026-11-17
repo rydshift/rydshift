@@ -1,0 +1,35 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { Option, Wire, MapIter, FilterIter, TakeIter, Location } from "@rydshift/mirror";
+import { summed as summed2 } from "./adapted_workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(summed2, Island.of<[MapIter<number, number>, FilterIter<number>, TakeIter<number>]>({
+	encode: (writer, value) => {
+		(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.mapped(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(), void 0, void 0)])) as Wire<MapIter<number, number>>).encode(writer, value[0]);
+		(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.filtered(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]>(), void 0)])) as Wire<FilterIter<number>>).encode(writer, value[1]);
+		(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.successors(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		}["call"]>(), void 0)])) as Wire<TakeIter<number>>).encode(writer, value[2]);
+	},
+	decode: (reader) => {
+		return [
+			(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.mapped(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(), void 0, void 0)])) as Wire<MapIter<number, number>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.filtered(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]>(), void 0)])) as Wire<FilterIter<number>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.successors(Island.items(Island.u32, void 0, void 0, []), Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]>(), void 0)])) as Wire<TakeIter<number>>).decode(reader)
+		];
+	}
+}), Island.u32);

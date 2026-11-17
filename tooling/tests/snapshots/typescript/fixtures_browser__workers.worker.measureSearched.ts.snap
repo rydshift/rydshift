@@ -1,0 +1,97 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { IntegerCrossing, Island, Browser } from "@rydshift/mirror";
+import type { Iter, Wire, ZipIter } from "@rydshift/mirror";
+import { measureSearched as measureSearched2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(measureSearched2, Island.of<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>]>({
+	encode: (writer, value) => {
+		(Island.steppedIter(Island.items(Island.of<[[number | bigint, string], string]>({
+			encode: (writer3, value3) => {
+				Island.of<[number | bigint, string]>({
+					encode: (writer4, value4) => {
+						Island.usize.encode(writer4, value4[0]);
+						Island.text.encode(writer4, value4[1]);
+					},
+					decode: (reader4) => {
+						return [Island.usize.decode(reader4), Island.text.decode(reader4)];
+					}
+				}).encode(writer3, value3[0]);
+				Island.text.encode(writer3, value3[1]);
+			},
+			decode: (reader3) => {
+				return [Island.of<[number | bigint, string]>({
+					encode: (writer5, value5) => {
+						Island.usize.encode(writer5, value5[0]);
+						Island.text.encode(writer5, value5[1]);
+					},
+					decode: (reader5) => {
+						return [Island.usize.decode(reader5), Island.text.decode(reader5)];
+					}
+				}).decode(reader3), Island.text.decode(reader3)];
+			}
+		}), void 0, void 0, [Island.zipped(Island.items(Island.of<[number | bigint, string]>({
+			encode: (writer2, value2) => {
+				Island.usize.encode(writer2, value2[0]);
+				Island.text.encode(writer2, value2[1]);
+			},
+			decode: (reader2) => {
+				return [Island.usize.decode(reader2), Island.text.decode(reader2)];
+			}
+		}), void 0, void 0, [Island.matchIndicesCrossed((crossed) => {
+			return IntegerCrossing.pair(crossed, (crossed2) => {
+				return IntegerCrossing.wideHybrid(crossed2);
+			}, IntegerCrossing.same);
+		})]), Island.items(Island.text, void 0, void 0, [Island.textSplits()]))])) as Wire<ZipIter<[number | bigint, string], string>>).encode(writer, value[0]);
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).encode(writer, value[1]);
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).encode(writer, value[2]);
+		(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).encode(writer, value[3]);
+	},
+	decode: (reader) => {
+		return [
+			(Island.steppedIter(Island.items(Island.of<[[number | bigint, string], string]>({
+				encode: (writer7, value7) => {
+					Island.of<[number | bigint, string]>({
+						encode: (writer8, value8) => {
+							Island.usize.encode(writer8, value8[0]);
+							Island.text.encode(writer8, value8[1]);
+						},
+						decode: (reader8) => {
+							return [Island.usize.decode(reader8), Island.text.decode(reader8)];
+						}
+					}).encode(writer7, value7[0]);
+					Island.text.encode(writer7, value7[1]);
+				},
+				decode: (reader7) => {
+					return [Island.of<[number | bigint, string]>({
+						encode: (writer9, value9) => {
+							Island.usize.encode(writer9, value9[0]);
+							Island.text.encode(writer9, value9[1]);
+						},
+						decode: (reader9) => {
+							return [Island.usize.decode(reader9), Island.text.decode(reader9)];
+						}
+					}).decode(reader7), Island.text.decode(reader7)];
+				}
+			}), void 0, void 0, [Island.zipped(Island.items(Island.of<[number | bigint, string]>({
+				encode: (writer6, value6) => {
+					Island.usize.encode(writer6, value6[0]);
+					Island.text.encode(writer6, value6[1]);
+				},
+				decode: (reader6) => {
+					return [Island.usize.decode(reader6), Island.text.decode(reader6)];
+				}
+			}), void 0, void 0, [Island.matchIndicesCrossed((crossed3) => {
+				return IntegerCrossing.pair(crossed3, (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, IntegerCrossing.same);
+			})]), Island.items(Island.text, void 0, void 0, [Island.textSplits()]))])) as Wire<ZipIter<[number | bigint, string], string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.text, void 0, void 0, [Island.textSplits()])) as Wire<Iter<string>>).decode(reader)
+		];
+	}
+}), Island.u32);

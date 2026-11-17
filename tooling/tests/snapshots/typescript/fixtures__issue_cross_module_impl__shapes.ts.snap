@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { I64, U32, Fmt, format, Cmp, Location } from "@rydshift/mirror";
+import { I64, U32, RustString, Fmt, Cmp, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded } from "./shapes/scaling.ts";
@@ -35,8 +35,8 @@ export const Meter = {
 	calls: function(self: Meter): number {
 		return self.calls;
 	},
-	summary: function(self: Meter): string {
-		let v!: string;
+	summary: function(self: Meter): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [bigint, number] = [Meter2.scaled(self), Meter.calls(self)] satisfies [bigint, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -65,7 +65,7 @@ export const Meter = {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
 	scaled: function(self: Meter): bigint {
@@ -82,15 +82,15 @@ export const Meter = {
 export function fmt(self: Meter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Meter", ["reading", "calls"], [self.reading, self.calls], [I64.Debug, U32.Debug]);
 }
-export const impl0 = { fmt: (arg0: Meter, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Meter): Meter {
 	return {
 		reading: I64.Clone.clone(self.reading),
 		calls: U32.Clone.clone(self.calls)
 	} satisfies Meter;
 }
-export const impl1 = { clone: (arg0: Meter) => {
+export const impl0 = { fmt: (arg0: Meter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Meter, _at?: Location) => {
 	return clone(arg0);
 } };

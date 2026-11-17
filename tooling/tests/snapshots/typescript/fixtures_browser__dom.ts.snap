@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Discriminant, Iter, Location, Browser } from "@rydshift/mirror";
 import type { Host } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
-import { dynInto } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/host.ts";
-import { impl7180, impl7183, impl7184, impl7701, impl7704, impl7705, impl8164, impl8167, impl8168, impl11003, impl11412, impl11473, impl11495, impl11516 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
-import type { NodeOrString, SyntaxError, NoModificationAllowedError, DocumentCreateElementError, ElementReplaceChildrenError, DomTokenListAddError } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import { dynInto } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/host.ts";
+import { impl7180, impl7183, impl7184, impl7701, impl7704, impl7705, impl8164, impl8167, impl8168, impl11003, impl11412, impl11473, impl11495, impl11516 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import type { NodeOrString, SyntaxError, NoModificationAllowedError, DocumentCreateElementError, ElementReplaceChildrenError, DomTokenListAddError } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
 const panicSite0 = Location.at("fixtures/browser/src/dom.rs", 13, 44);
 export function appendItem(document: Host.Document, list: Host.Element, text: string): Result<Host.Element, Error_> {
 	const try_: Result<Host.Element, DocumentCreateElementError> = Browser.attempt(() => {
@@ -95,7 +95,7 @@ export function texts(document: Host.Document, selectors: string): Result<string
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 }

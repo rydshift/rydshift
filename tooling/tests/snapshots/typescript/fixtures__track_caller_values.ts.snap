@@ -1,0 +1,502 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, RustString, Fmt, Closure, print, Island, unwinding, ref, deref, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/track_caller_values.rs", 15, 5);
+const panicSite1 = Location.at("fixtures/src/track_caller_values.rs", 19, 5);
+const panicSite2 = Location.at("fixtures/src/track_caller_values.rs", 23, 5);
+const panicSite3 = Location.at("fixtures/src/track_caller_values.rs", 52, 5);
+const panicSite4 = Location.at("fixtures/src/track_caller_values.rs", 60, 5);
+const panicSite5 = Location.at("fixtures/src/track_caller_values.rs", 65, 5);
+const panicSite6 = Location.at("fixtures/src/track_caller_values.rs", 79, 5);
+const panicSite7 = Location.at("fixtures/src/track_caller_values.rs", 80, 5);
+const panicSite8 = Location.at("fixtures/src/track_caller_values.rs", 81, 5);
+const panicSite9 = Location.at("fixtures/src/track_caller_values.rs", 9, 1);
+const panicSite10 = Location.at("fixtures/src/track_caller_values.rs", 86, 5);
+const panicSite11 = Location.at("fixtures/src/track_caller_values.rs", 45, 5);
+function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.held);
+	}
+}
+function tracked(value: number, caller0: Location): number {
+	let v!: Arguments;
+	const args: [Location, number] = [caller0, value] satisfies [Location, number];
+	const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"tracked ",
+		" at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return value;
+}
+function throughFn<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(1, panicSite0, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function throughFnMut<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return deref(ref(() => {
+				return function_;
+			}, (value: F) => {
+				function_ = value;
+			}))(2, panicSite1, Location.std().library.fnMutCallMut);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function throughFnOnce<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const once: F = function_;
+			let v!: number;
+			{
+				let unwound = false;
+				try {
+					v = once(3, panicSite2, Location.std().library.fnOnceCallOnce);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function answered(): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return pointed$14629720482148429004_270826;
+}
+function returned(early: boolean): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	if (early) {
+		return pointed$14629720482148429004_270831;
+	}
+	return pointed$14629720482148429004_270835;
+}
+type Counter = {};
+export function tally(self: Counter, value: number, caller0: Location): number {
+	let v!: Arguments;
+	const args: [Location, number] = [caller0, value] satisfies [Location, number];
+	const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"tally ",
+		" at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return value;
+}
+function tallied<F extends {
+	"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_({} satisfies Counter, 9, panicSite3, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+type Holder<F> = {
+	held: F;
+};
+function throughHolder<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(holder: Holder<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return holder.held(14, panicSite4, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(holder, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(holder, drop0);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const held: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$14629720482148429004_270891;
+	tracked(0, panicSite5);
+	throughFn<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(pointed$14629720482148429004_270896);
+	throughFnMut<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(pointed$14629720482148429004_270898);
+	throughFnOnce<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(pointed$14629720482148429004_270900);
+	throughFn<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(pointed$14629720482148429004_270902);
+	const boxed: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$14629720482148429004_270904;
+	{
+		let unwound3 = false;
+		try {
+			boxed(4, Location.std().library.fnCall, Location.std().library.fnCall);
+			const once: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = pointed$14629720482148429004_270912;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const once2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = once;
+					let v!: number;
+					{
+						let unwound = false;
+						try {
+							v = once2(5, Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(once2);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(once2);
+							}
+						}
+					}
+					const borrowed: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = pointed$14629720482148429004_270919;
+					borrowed(6, Location.std().library.fnCall, Location.std().library.fnCall);
+					let again: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = pointed$14629720482148429004_270929;
+					let borrow: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = pointed$14629720482148429004_270932;
+					const changed: Ref<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = ref(() => {
+						return borrow;
+					}, (value: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						borrow = value;
+					});
+					changed.v(7, Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+					answered()(8, panicSite6, Location.std().library.fnCall);
+					let borrow2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = returned(true);
+					ref(() => {
+						return borrow2;
+					}, (value2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						borrow2 = value2;
+					}).v(10, panicSite7, Location.std().library.fnMutCallMut);
+					let borrow3: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = returned(false);
+					ref(() => {
+						return borrow3;
+					}, (value3: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						borrow3 = value3;
+					}).v(11, panicSite8, Location.std().library.fnMutCallMut);
+					const pointer: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = (argument0: number): number => {
+						return tracked(argument0, panicSite9);
+					};
+					pointer(12);
+					tallied<{
+						"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(pointed$14629720482148429004_270965);
+					const method: {
+						"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = pointed$14629720482148429004_270967;
+					tally({} satisfies Counter, 13, panicSite10);
+					tallied<{
+						"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(pointed$14629720482148429004_270976);
+					throughHolder<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>({ held: pointed$14629720482148429004_270978 } satisfies Holder<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							Closure.drop(once);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							Closure.drop(once);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Closure.drop(boxed);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Closure.drop(boxed);
+			}
+		}
+	}
+}
+export const impl0 = { tally: (arg0: Counter, arg1: number, caller0?: Location) => {
+	return tally(arg0, arg1, caller0 ?? panicSite11);
+} };
+Island.registerValue("14629720482148429004:6744", tracked);
+const pointed$14629720482148429004_270826: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270826", pointed$14629720482148429004_270826);
+const pointed$14629720482148429004_270831: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270831", pointed$14629720482148429004_270831);
+const pointed$14629720482148429004_270835: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270835", pointed$14629720482148429004_270835);
+const pointed$14629720482148429004_270891: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270891", pointed$14629720482148429004_270891);
+const pointed$14629720482148429004_270896: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270896", pointed$14629720482148429004_270896);
+const pointed$14629720482148429004_270898: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270898", pointed$14629720482148429004_270898);
+const pointed$14629720482148429004_270900: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270900", pointed$14629720482148429004_270900);
+const pointed$14629720482148429004_270902: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270902", pointed$14629720482148429004_270902);
+const pointed$14629720482148429004_270904: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270904", pointed$14629720482148429004_270904);
+const pointed$14629720482148429004_270912: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270912", pointed$14629720482148429004_270912);
+const pointed$14629720482148429004_270919: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270919", pointed$14629720482148429004_270919);
+const pointed$14629720482148429004_270929: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270929", pointed$14629720482148429004_270929);
+const pointed$14629720482148429004_270932: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270932", pointed$14629720482148429004_270932);
+const pointed$14629720482148429004_270965: {
+	"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Counter, argument1: number, callSite: Location, caller0: Location): number => {
+	return impl0.tally(argument0, argument1, caller0);
+};
+Island.registerValue("14629720482148429004:270965", pointed$14629720482148429004_270965);
+const pointed$14629720482148429004_270967: {
+	"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Counter, argument1: number, callSite: Location, caller0: Location): number => {
+	return impl0.tally(argument0, argument1, caller0);
+};
+Island.registerValue("14629720482148429004:270967", pointed$14629720482148429004_270967);
+const pointed$14629720482148429004_270976: {
+	"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Counter, argument1: number, callSite: Location, caller0: Location): number => {
+	return impl0.tally(argument0, argument1, caller0);
+};
+Island.registerValue("14629720482148429004:270976", pointed$14629720482148429004_270976);
+const pointed$14629720482148429004_270978: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
+	return tracked(argument0, caller0);
+};
+Island.registerValue("14629720482148429004:270978", pointed$14629720482148429004_270978);

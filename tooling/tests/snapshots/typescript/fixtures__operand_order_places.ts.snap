@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/operand_order_places.rs", 11, 16);
 const panicSite1 = Location.at("fixtures/src/operand_order_places.rs", 16, 29);
@@ -72,15 +72,17 @@ const Log = {
 			}
 		}
 	},
-	take: function(self: Log): string {
-		let v!: string;
+	take: function(self: Log): RustString {
+		let v!: RustString;
 		let tmp!: BorrowRef<string[]> | undefined;
 		{
 			let unwound = false;
 			try {
 				const t: BorrowRef<string[]> = RefCell.borrow(self[0], panicSite1);
 				tmp = t;
-				v = Str.join(t.v, " ");
+				v = RustString.joinBorrowed(t.v, " ", { borrow: (value: string) => {
+					return value;
+				} });
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -97,7 +99,7 @@ const Log = {
 				}
 			}
 		}
-		const joined: string = v;
+		const joined: RustString = v;
 		let tmp2!: BorrowRefMut<string[]> | undefined;
 		{
 			let unwound2 = false;
@@ -130,28 +132,15 @@ type Meters = {
 export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U32.Debug]);
 }
-export const impl1 = { fmt: (arg0: Meters, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Meters): Meters {
 	const copy: Meters = self;
 	return { 0: copy[0] } satisfies Meters;
 }
-export const impl3 = { clone: (arg0: Meters) => {
-	return clone(arg0);
-} };
-export const impl4 = { clone: (value: Meters): Meters => {
-	const copy2: Meters = value;
-	return { 0: copy2[0] } satisfies Meters;
-} };
 export function addAssign(self: Meters, other: Meters): undefined {
 	const value: number = other[0];
 	self[0] = U32.add(self[0], value, panicSite3);
 	return;
 }
-export const impl5 = { addAssign: (arg0: Meters | Ref<Meters>, arg1: Meters) => {
-	return addAssign(deref(arg0), arg1);
-} };
 type Pair = {
 	first: number;
 	second: number;
@@ -180,11 +169,11 @@ export function main(): undefined {
 		return repeat;
 	});
 	const value: number = Log.note<number>(log, "value", 5);
-	const index = Vec.indexMut(cells, Log.note<number>(log, "index", 1), panicSite5);
+	const index = Vec.indexMut(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 1)), panicSite5);
 	index.v = U32.add(index.v, value, panicSite5);
 	let v!: Arguments;
-	const args: [string, number[]] = [Log.take(log), cells] satisfies [string, number[]];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	const args: [RustString, number[]] = [Log.take(log), cells] satisfies [RustString, number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"primitive compound: ",
 		" ",
@@ -212,10 +201,10 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let lengths: Meters[] = [{ 0: 0 } satisfies Meters, { 0: 0 } satisfies Meters] satisfies Meters[];
-	addAssign(Vec.index(lengths, Log.note<number>(log, "index", 0), panicSite6), Log.note<Meters>(log, "value", { 0: 3 } satisfies Meters));
+	addAssign(Vec.index(lengths, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 0)), panicSite6), Log.note<Meters>(log, "value", { 0: 3 } satisfies Meters));
 	let v2!: Arguments;
-	const args3: [string, Meters[]] = [Log.take(log), lengths] satisfies [string, Meters[]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Vec.Debug(impl1).fmt)] satisfies Argument[];
+	const args3: [RustString, Meters[]] = [Log.take(log), lengths] satisfies [RustString, Meters[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Vec.Debug(impl1).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"overloaded compound: ",
 		" ",
@@ -243,10 +232,10 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	const value2: number = Log.note<number>(log, "value", 7);
-	Vec.indexMut(cells, Log.note<number>(log, "index", 2), panicSite7).v = value2;
+	Vec.indexMut(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 2)), panicSite7).v = value2;
 	let v3!: Arguments;
-	const args5: [string, number[]] = [Log.take(log), cells] satisfies [string, number[]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	const args5: [RustString, number[]] = [Log.take(log), cells] satisfies [RustString, number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"assignment: ",
 		" ",
@@ -275,8 +264,8 @@ export function main(): undefined {
 	print(v3);
 	const total: number = I32.Add.add(Log.note<number>(log, "left", 1), I32.Mul.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3), panicSite8), panicSite9);
 	let v4!: Arguments;
-	const args7: [string, number] = [Log.take(log), total] satisfies [string, number];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
+	const args7: [RustString, number] = [Log.take(log), total] satisfies [RustString, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"binary: ",
 		" ",
@@ -305,8 +294,8 @@ export function main(): undefined {
 	print(v4);
 	const summed: number = sum3(Log.note<number>(log, "a", 1), Log.note<number>(log, "b", 2), Log.note<number>(log, "c", 3));
 	let v5!: Arguments;
-	const args9: [string, number] = [Log.take(log), summed] satisfies [string, number];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+	const args9: [RustString, number] = [Log.take(log), summed] satisfies [RustString, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"arguments: ",
 		" ",
@@ -338,13 +327,13 @@ export function main(): undefined {
 		first: Log.note<number>(log, "first", 1)
 	} satisfies Pair;
 	let v6!: Arguments;
-	const args11: [string, number, number] = [
+	const args11: [RustString, number, number] = [
 		Log.take(log),
 		pair.first,
 		pair.second
-	] satisfies [string, number, number];
+	] satisfies [RustString, number, number];
 	const args12: Argument[] = [
-		Fmt.arg(args11[0], Str.Display.fmt),
+		Fmt.arg(args11[0], RustString.Display.fmt),
 		Fmt.arg(args11[1], U32.Display.fmt),
 		Fmt.arg(args11[2], U32.Display.fmt)
 	] satisfies Argument[];
@@ -391,8 +380,8 @@ export function main(): undefined {
 	print(v6);
 	const tuple: [number, number] = [Log.note<number>(log, "zero", 0), Log.note<number>(log, "one", 1)] satisfies [number, number];
 	let v7!: Arguments;
-	const args13: [string, [number, number]] = [Log.take(log), tuple] satisfies [string, [number, number]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	const args13: [RustString, [number, number]] = [Log.take(log), tuple] satisfies [RustString, [number, number]];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"tuple: ",
 		" ",
@@ -428,10 +417,10 @@ export function main(): undefined {
 		identity: "79f19461b401588885a89e43144b08f1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.push(items, Result.unwrapOr(U32.tryCast(Log.note<number>(log, "pushed", Vec.len(items)), "usize"), 0));
+	Vec.push(items, Result.unwrapOr(U32.tryCast(Log.note<number | bigint>(log, "pushed", IntegerCrossing.wideHybrid(Vec.len(items))), "usize"), 0));
 	let v8!: Arguments;
-	const args15: [string, number[]] = [Log.take(log), items] satisfies [string, number[]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt), Fmt.arg(args15[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	const args15: [RustString, number[]] = [Log.take(log), items] satisfies [RustString, number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt), Fmt.arg(args15[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"two-phase: ",
 		" ",
@@ -460,8 +449,8 @@ export function main(): undefined {
 	print(v8);
 	const compared: boolean = Cmp.lt(I32.PartialOrd, Log.note<number>(log, "lhs", 2), Log.note<number>(log, "rhs", 3)) && Log.note<boolean>(log, "and", true);
 	let v9!: Arguments;
-	const args17: [string, boolean] = [Log.take(log), compared] satisfies [string, boolean];
-	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
+	const args17: [RustString, boolean] = [Log.take(log), compared] satisfies [RustString, boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"logical: ",
 		" ",
@@ -496,11 +485,11 @@ export function main(): undefined {
 		return repeat3.slice();
 	});
 	const value3: number = Log.note<number>(log, "amount", 4);
-	const index2 = Vec.indexMut(Vec.indexMut(grid, Log.note<number>(log, "row", 1), panicSite10).v, Log.note<number>(log, "column", 0), panicSite10);
+	const index2 = Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "row", 1)), panicSite10).v, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "column", 0)), panicSite10);
 	index2.v = U32.add(index2.v, value3, panicSite10);
 	let v10!: Arguments;
-	const args19: [string, number[][]] = [Log.take(log), grid] satisfies [string, number[][]];
-	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+	const args19: [RustString, number[][]] = [Log.take(log), grid] satisfies [RustString, number[][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"nested index: ",
 		" ",
@@ -531,8 +520,8 @@ export function main(): undefined {
 	shift = U32.shl(shift, Log.note<number>(log, "shift", 3), panicSite11);
 	shift = U32.sub(shift, Log.note<number>(log, "minus", 2), panicSite12);
 	let v11!: Arguments;
-	const args21: [string, number] = [Log.take(log), shift] satisfies [string, number];
-	const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
+	const args21: [RustString, number] = [Log.take(log), shift] satisfies [RustString, number];
+	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"operators: ",
 		" ",
@@ -561,3 +550,16 @@ export function main(): undefined {
 	print(v11);
 	return;
 }
+export const impl1 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { clone: (arg0: Meters, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl4 = { clone: (value: Meters): Meters => {
+	const copy: Meters = value;
+	return { 0: copy[0] } satisfies Meters;
+} };
+export const impl5 = { addAssign: (arg0: Meters | Ref<Meters>, arg1: Meters) => {
+	return addAssign(deref(arg0), arg1);
+} };

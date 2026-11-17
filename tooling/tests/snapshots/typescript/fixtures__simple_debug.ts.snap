@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { F64, Str, Fmt, print } from "@rydshift/mirror";
+import { F64, Str, RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function testSingleVariable(): undefined {
 	const userName: string = "Alice";
@@ -77,16 +77,16 @@ export function testTwoVariables(): undefined {
 	return;
 }
 export type SimpleStruct = {
-	fieldName: string;
+	fieldName: RustString;
 };
-export const SimpleStruct = { getName: function(self: SimpleStruct): string {
-	return Str.Clone.clone(self.fieldName);
+export const SimpleStruct = { getName: function(self: SimpleStruct): RustString {
+	return RustString.Clone.clone(self.fieldName);
 } };
 export function testFieldAccess(): undefined {
-	const obj: SimpleStruct = { fieldName: Fmt.display("test", Str.Display.fmt) } satisfies SimpleStruct;
+	const obj: SimpleStruct = { fieldName: RustString.toString("test", Str.Display) } satisfies SimpleStruct;
 	let v!: Arguments;
-	const args: [string] = [obj.fieldName] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [obj.fieldName] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Field: ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -102,10 +102,10 @@ export function testFieldAccess(): undefined {
 	return;
 }
 export function testMethodCall(): undefined {
-	const obj: SimpleStruct = { fieldName: Fmt.display("test", Str.Display.fmt) } satisfies SimpleStruct;
+	const obj: SimpleStruct = { fieldName: RustString.toString("test", Str.Display) } satisfies SimpleStruct;
 	let v!: Arguments;
-	const args: [string] = [SimpleStruct.getName(obj)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [SimpleStruct.getName(obj)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Method: ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",

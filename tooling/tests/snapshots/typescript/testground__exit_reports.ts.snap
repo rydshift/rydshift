@@ -1,0 +1,179 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, ExitCode, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/exit_reports.rs", 39, 5);
+type Outcome = {
+	failed: boolean;
+};
+export function report(self: Outcome): number {
+	let v!: Arguments;
+	const args: [boolean] = [self.failed] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["reporting ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.failed) {
+		return 3;
+	} else {
+		return 0;
+	}
+}
+function reported<T>(value: T, dictionary1: {
+	readonly report: (value: T) => number;
+}, drop0?: (value: T) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.report(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [reported<undefined>(void 0, Process.TerminationUnit)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [reported<number>(7, Process.TerminationExitCode)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [reported<Outcome>({ failed: true } satisfies Outcome, impl0)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [reported<Outcome>({ failed: false } satisfies Outcome, impl0)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [reported<Result<undefined, RustString>>(ok(void 0), Process.terminationResult(Process.TerminationUnit, RustString.Debug))] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean] = [{
+		...ExitCode.PartialEq,
+		isEq: false
+	}.eq(reported<number>(0, Process.TerminationExitCode), 0)] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function panicCaseReportedError(): undefined {
+	let v!: Arguments;
+	const args: [number] = [reported<Result<undefined, RustString>>(err(RustString.from("refused")), Process.terminationResult(Process.TerminationUnit, RustString.Debug))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	panicArguments(Fmt.compose(["reported"], [], []), panicSite0);
+}
+export const impl0 = { report: (arg0: Outcome) => {
+	return report(arg0);
+} };

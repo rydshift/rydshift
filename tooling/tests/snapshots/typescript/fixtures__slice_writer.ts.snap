@@ -1,0 +1,262 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Fmt, print, Io, Vec, Option, Result, Unit, RangeFrom, ref, Discriminant, Location } from "@rydshift/mirror";
+import type { ErrorKind, IoError, Arguments, Argument, Ref, SliceMut, IoWriteRecord } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/slice_writer.rs", 26, 44);
+function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
+	return Result.unwrapOr(dictionary1.write(out, [
+		97,
+		98,
+		99
+	]), 0);
+}
+export function main(): undefined {
+	const repeat: number = 0;
+	let storage: number[] = Array.from({ length: 5 }, () => {
+		return repeat;
+	});
+	const slice: number[] = storage;
+	let slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	let v!: Arguments;
+	const args: [number | bigint] = [fill<number[] | SliceMut<number>>(ref(() => {
+		return slice2;
+	}, (value: number[] | SliceMut<number>) => {
+		slice2 = value;
+	}), Io.SliceWrite)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(slice2))] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<undefined, ErrorKind>] = [Result.mapErr(Io.SliceWrite.writeAll(ref(() => {
+		return slice2;
+	}, (value2: number[] | SliceMut<number>) => {
+		slice2 = value2;
+	}), [
+		120,
+		121,
+		122
+	]), (error: IoError): ErrorKind => {
+		return Io.kind(error);
+	})] satisfies [Result<undefined, ErrorKind>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number | bigint, Option<number | bigint>] = [IntegerCrossing.wideHybrid(Vec.len(slice2)), Result.ok(Result.map(Io.SliceWrite.write(ref(() => {
+		return slice2;
+	}, (value3: number[] | SliceMut<number>) => {
+		slice2 = value3;
+	}), [
+		109,
+		111,
+		114,
+		101
+	]), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}))] satisfies [number | bigint, Option<number | bigint>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[]] = [storage] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const repeat2: number = 0;
+	let buffer: number[] = Array.from({ length: 4 }, () => {
+		return repeat2;
+	});
+	const slice3: number[] = buffer;
+	let cursor: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
+	const written: Result<undefined, IoError> = Io.SliceWrite.writeFmt(ref(() => {
+		return cursor;
+	}, (value4: number[] | SliceMut<number>) => {
+		cursor = value4;
+	}), Fmt.compose(["12"], [], []));
+	let v6!: Arguments;
+	const args11: [number | bigint, number[], Result<undefined, IoError>] = [
+		IntegerCrossing.wideHybrid(Vec.len(cursor)),
+		buffer,
+		written
+	] satisfies [number | bigint, number[], Result<undefined, IoError>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[2], Result.Debug(Unit.Debug, Io.Debug).fmt),
+		Fmt.arg(args11[0], Usize.Display.fmt),
+		Fmt.arg(args11[1], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let vector: number[] = Vec.made(Vec.fromElem(7, IntegerCrossing.narrowHybrid(3), U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let window: number[] | SliceMut<number> = Vec.indexMutRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite0);
+	let v7!: Arguments;
+	const args13: [Option<undefined>, number | bigint] = [Result.ok(Io.SliceWrite.flush(ref(() => {
+		return window;
+	}, (value5: number[] | SliceMut<number>) => {
+		window = value5;
+	}))), fill<number[] | SliceMut<number>>(ref(() => {
+		return window;
+	}, (value6: number[] | SliceMut<number>) => {
+		window = value6;
+	}), Io.SliceWrite)] satisfies [Option<undefined>, number | bigint];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Unit.Debug).fmt), Fmt.arg(args13[1], Usize.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number[]] = [vector] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}

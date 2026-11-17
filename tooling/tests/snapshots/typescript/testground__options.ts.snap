@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, deref as mirrorDeref, ParseIntError, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, deref as mirrorDeref, ParseIntError, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/options.rs", 38, 9);
 const panicSite1 = Location.at("tooling/testground/src/options.rs", 153, 26);
@@ -1328,9 +1328,7 @@ function owned(): undefined {
 				return RustString.toUppercase(text.text);
 			}),
 			Option.andThen(Option.Clone(RustString.Clone).clone(value), (text2: RustString): Option<RustString> => {
-				return Option.map(Str.stripPrefix(text2.text, "r"), (argument0_: string): RustString => {
-					return RustString.from(argument0_);
-				});
+				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$1743228593190514389_147570);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustString): boolean => {
 				return {
@@ -2304,3 +2302,9 @@ export const impl0 = { deref: (arg0: Wrapped) => {
 export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>) => {
 	return derefMut(mirrorDeref(arg0));
 } };
+const pointed$1743228593190514389_147570: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: string): RustString => {
+	return RustString.from(argument0_);
+};
+Island.registerValue("1743228593190514389:147570", pointed$1743228593190514389_147570);

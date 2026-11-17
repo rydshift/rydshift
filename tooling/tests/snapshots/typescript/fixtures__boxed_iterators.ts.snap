@@ -1,0 +1,515 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Usize, IntegerCrossing, Fmt, print, some, unwrapSome, unwinding, Option, Result, Tuple, Range, ref, deref, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/boxed_iterators.rs", 15, 9);
+const panicSite1 = Location.at("fixtures/src/boxed_iterators.rs", 33, 27);
+const panicSite2 = Location.at("fixtures/src/boxed_iterators.rs", 45, 9);
+const panicSite3 = Location.at("fixtures/src/boxed_iterators.rs", 68, 44);
+const panicSite4 = Location.at("fixtures/src/boxed_iterators.rs", 76, 40);
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): Option<number> {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["next ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], 0)) {
+		return null;
+	}
+	self[0] = U32.sub(self[0], 1, panicSite0);
+	return some(self[0]);
+}
+export function sizeHint(self: Countdown): [number | bigint, Option<number | bigint>] {
+	const left: number | bigint = Result.unwrapOr(Usize.tryCast(self[0], "u32"), 18446744073709551615n);
+	return [left, some(left)] satisfies [number | bigint, Option<number | bigint>];
+}
+export function nth(self: Countdown, n: number | bigint): Option<number> {
+	let v!: Arguments;
+	const args: [number | bigint] = [n] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["nth ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of Range.new<number | bigint>(0, n)) {
+		const _: number | bigint = item;
+		const try_: Option<number> = next(self);
+		if (try_ === null) {
+			return null;
+		}
+		unwrapSome<number>(try_);
+	}
+	return next(self);
+}
+export function fold<
+	B,
+	F extends {
+		"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
+	}["call"]
+>(self: Countdown, init: B, f: F, drop0?: (value: B) => void, drop1?: (value: F) => void): B {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					print(Fmt.compose(["own fold\n"], [], []));
+					live = false;
+					let accumulated: B = init;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							loop: for (const item of Iter.rev(Range.new<number>(0, self[0]))) {
+								const value: number = item;
+								live2 = false;
+								const old: B = accumulated;
+								const was = live2;
+								accumulated = deref(ref(() => {
+									return f;
+								}, (value2: F) => {
+									f = value2;
+								}))(accumulated, value, panicSite1, Location.std().library.fnMutCallMut);
+								live2 = true;
+								if (was) {
+									if (drop0 !== void 0) {
+										drop0(old);
+									}
+								}
+							}
+							live2 = false;
+							return accumulated;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(accumulated);
+									}
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(accumulated);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (drop1 !== void 0) {
+							drop1(f);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (drop1 !== void 0) {
+							drop1(f);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(init);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(init);
+					}
+				}
+			}
+		}
+	}
+}
+export function nextBack(self: Countdown): Option<number> {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["next_back ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], 0)) {
+		return null;
+	}
+	self[0] = U32.sub(self[0], 1, panicSite2);
+	return some(0);
+}
+export function main(): undefined {
+	let boxed: Countdown = { 0: 5 } satisfies Countdown;
+	let v!: Arguments;
+	const args: [Option<number>] = [Iter.next(Iter.boxed(Iter.fromRecordHybrid(boxed, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	})))] satisfies [Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<number>] = [Iter.nth(Iter.boxed(Iter.fromRecordHybrid(boxed, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	})), IntegerCrossing.narrowHybrid(1))] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.boxed(Iter.fromRecordHybrid(boxed, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	}))), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	})] satisfies [[number | bigint, Option<number | bigint>]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number>] = [Iter.nextBack(Iter.boxed(Iter.fromRecordHybrid(boxed, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	})))] satisfies [Option<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const total: number = Iter.fold(Iter.boxed(Iter.fromRecordHybrid(boxed, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	})), 0, (sum: number, value: number): number => {
+		return U32.Add.add(sum, value, panicSite3);
+	});
+	let v5!: Arguments;
+	const args9: [number] = [total] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let held: Countdown = { 0: 3 } satisfies Countdown;
+	loop: while (true) {
+		let value2!: number;
+		let patternValue: Option<number> = Iter.next(Iter.boxed(Iter.fromRecordHybrid(held, {
+			...{
+				next: (iterator: Countdown) => {
+					return next(iterator);
+				},
+				sizeHint: (iterator: Countdown) => {
+					return sizeHint(iterator);
+				},
+				nth: (iterator: Countdown, index: number | bigint) => {
+					return nth(iterator, index);
+				},
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+					return fold(iterator, initial, folder);
+				}
+			},
+			...impl1
+		})));
+		if (true && patternValue !== null && (value2 = patternValue, true)) {
+			let v6!: Arguments;
+			const args11: [number] = [value2] satisfies [number];
+			const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["got ", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+		} else {
+			break loop;
+		}
+	}
+	const summed: number = Iter.sum(Iter.boxed(Iter.fromRecordHybrid({ 0: 3 } satisfies Countdown, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	})), U32);
+	let v7!: Arguments;
+	const args13: [number] = [summed] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Option<number>] = [Iter.last(Iter.fromRecordHybrid({ 0: 3 } satisfies Countdown, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			},
+			nth: (iterator: Countdown, index: number | bigint) => {
+				return nth(iterator, index);
+			},
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				return fold(iterator, initial, folder);
+			}
+		},
+		...impl1
+	}), void 0, panicSite4)] satisfies [Option<number>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["last ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const iterator: Countdown = { 0: 2 } satisfies Countdown;
+	loop2: for (const item of Iter.boxed(Iter.fromRecordHybrid(iterator, {
+		next: (iterator: Countdown) => {
+			return next(iterator);
+		},
+		sizeHint: (iterator: Countdown) => {
+			return sizeHint(iterator);
+		},
+		nth: (iterator: Countdown, index: number | bigint) => {
+			return nth(iterator, index);
+		},
+		fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+			return fold(iterator, initial, folder);
+		}
+	}))) {
+		const value3: number = item;
+		let v9!: Arguments;
+		const args17: [number] = [value3] satisfies [number];
+		const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["loop ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	return;
+}
+export const impl0 = {
+	next: (arg0: Countdown | Ref<Countdown>) => {
+		return next(deref(arg0));
+	},
+	sizeHint: (arg0: Countdown) => {
+		return sizeHint(arg0);
+	},
+	nth: (arg0: Countdown | Ref<Countdown>, arg1: number | bigint) => {
+		return nth(deref(arg0), arg1);
+	},
+	fold: <
+		B,
+		F extends {
+			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
+		}["call"]
+	>(arg0: Countdown, arg1: B, arg2: F, foldCodecs?: unknown, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
+		return fold(arg0, arg1, arg2, drop0, drop1);
+	}
+};
+export const impl1 = { nextBack: (arg0: Countdown | Ref<Countdown>) => {
+	return nextBack(deref(arg0));
+} };

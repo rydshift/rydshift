@@ -3,16 +3,16 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { I32, Isize, U8, U16, U32, Bool, Char, RustString, Fmt, print, Island, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, Unit, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_options.rs", 100, 8);
-const panicSite1 = Location.at("fixtures/islands/src/island_options.rs", 172, 13);
-const panicSite2 = Location.at("fixtures/islands/src/island_options.rs", 176, 20);
-const panicSite3 = Location.at("fixtures/islands/src/island_options.rs", 180, 16);
+const panicSite0 = Location.at("fixtures/islands/src/island_options.rs", 102, 8);
+const panicSite1 = Location.at("fixtures/islands/src/island_options.rs", 174, 13);
+const panicSite2 = Location.at("fixtures/islands/src/island_options.rs", 178, 20);
+const panicSite3 = Location.at("fixtures/islands/src/island_options.rs", 182, 16);
 function half(value: number): Option<number> {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:268", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:271", call);
 	const value2 = Island.option(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -20,7 +20,7 @@ function half(value: number): Option<number> {
 function orZero(value: Option<number>): number {
 	const call = Island.begin();
 	Island.option(Island.u32).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:269", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:272", call);
 	const value2 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -28,7 +28,7 @@ function orZero(value: Option<number>): number {
 function named(value: Option<string>): RustString {
 	const call = Island.begin();
 	Island.option(Island.text).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:270", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:273", call);
 	const value2 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -36,7 +36,7 @@ function named(value: Option<string>): RustString {
 function firstLetter(text: string): Option<string> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:271", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:274", call);
 	const value = Island.option(Island.char).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -44,7 +44,7 @@ function firstLetter(text: string): Option<string> {
 function deeper(value: Option<Option<boolean>>): Option<Option<boolean>> {
 	const call = Island.begin();
 	Island.option(Island.option(Island.bool)).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:272", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:275", call);
 	const value2 = Island.option(Island.option(Island.bool)).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -52,7 +52,7 @@ function deeper(value: Option<Option<boolean>>): Option<Option<boolean>> {
 function ofNothing(present: boolean): Option<undefined> {
 	const call = Island.begin();
 	Island.bool.encode(call, present);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:273", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:276", call);
 	const value = Island.option(Island.unit).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -60,16 +60,16 @@ function ofNothing(present: boolean): Option<undefined> {
 function longest(words: Option<RustString>[]): Option<RustString> {
 	const call = Island.begin();
 	Island.ownedVec(Island.option(Island.rustString)).encode(call, words);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:274", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:277", call);
 	const value = Island.option(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function found(numbers: number[], wanted: number): Option<[number, number]> {
+function found(numbers: number[] | SliceMut<number>, wanted: number): Option<[number, number]> {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, wanted);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:275", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:278", call);
 	const value = Island.option(Island.of<[number, number]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -85,7 +85,7 @@ function found(numbers: number[], wanted: number): Option<[number, number]> {
 function parsed(text: string): Result<number, RustString> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:276", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:279", call);
 	const value = Island.result(Island.i32, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -93,7 +93,7 @@ function parsed(text: string): Result<number, RustString> {
 function checked(value: number): Result<undefined, number> {
 	const call = Island.begin();
 	Island.u8.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:277", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:280", call);
 	const value2 = Island.result(Island.unit, Island.u8).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -101,15 +101,15 @@ function checked(value: number): Result<undefined, number> {
 function both(value: Result<Option<number>, Option<RustString>>): Result<Option<RustString>, Option<number>> {
 	const call = Island.begin();
 	Island.result(Island.option(Island.u8), Island.option(Island.rustString)).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:278", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:281", call);
 	const value2 = Island.result(Island.option(Island.rustString), Island.option(Island.u8)).decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function each(texts: RustString[]): Result<number, RustString>[] {
+function each(texts: RustString[] | SliceMut<RustString>): Result<number, RustString>[] {
 	const call = Island.begin();
 	Island.vec(Island.rustString).encode(call, texts);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:279", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:282", call);
 	const value = Island.ownedVec(Island.result(Island.u16, Island.rustString)).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -117,7 +117,7 @@ function each(texts: RustString[]): Result<number, RustString>[] {
 function total(texts: RustString[]): Result<number, [number, RustString]> {
 	const call = Island.begin();
 	Island.ownedVec(Island.rustString).encode(call, texts);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:280", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:283", call);
 	const value = Island.result(Island.u32, Island.of<[number, RustString]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -338,7 +338,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<alloc::string::String>",
-		identity: "78ef3f6b39dcf181309310cee8cad0ef",
+		identity: "ab1f2ceb3661a36bee9642f488aef921",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -358,7 +358,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<alloc::string::String>",
-		identity: "78ef3f6b39dcf181309310cee8cad0ef",
+		identity: "ab1f2ceb3661a36bee9642f488aef921",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -608,7 +608,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), total(Vec.made([
 		RustString.from("1"),
@@ -626,7 +626,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [Result<number, [number, RustString]>, Result<number, [number, RustString]>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(U32.Debug, Tuple.Debug<[number, RustString]>([U32.Debug, RustString.Debug])).fmt), Fmt.arg(args25[1], Result.Debug(U32.Debug, Tuple.Debug<[number, RustString]>([U32.Debug, RustString.Debug])).fmt)] satisfies Argument[];

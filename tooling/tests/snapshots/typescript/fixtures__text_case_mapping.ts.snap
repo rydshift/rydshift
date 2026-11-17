@@ -2,13 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Bool, Char, Str, Fmt, print, ToLowercase, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, ToLowercase, ref, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/text_case_mapping.rs", 10, 36);
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [Str.toUppercase("straße")] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [RustString.toUppercase("straße")] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -22,8 +22,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [Str.toUppercase("ﬁx")] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [RustString.toUppercase("ﬁx")] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -37,8 +37,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string, number] = [Str.toLowercase("İ"), Iter.count(Str.chars(Str.toLowercase("İ")), void 0, panicSite0)] satisfies [string, number];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	const args5: [RustString, number | bigint] = [RustString.toLowercase("İ"), IntegerCrossing.wideHybrid(Iter.count(Str.chars(RustString.toLowercase("İ").text), void 0, panicSite0))] satisfies [RustString, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
 		" ",
@@ -66,8 +66,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [Str.toLowercase("ΣΑΣ ΟΔΟΣ")] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [RustString.toLowercase("ΣΑΣ ΟΔΟΣ")] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -81,8 +81,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [Iter.collectString(Char.toUppercase("ß"))] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+	const args9: [RustString] = [RustString.collectChars(Char.toUppercase("ß"))] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -111,8 +111,8 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string, string] = [Str.toAsciiUppercase("Hello, Wörld"), Str.toAsciiLowercase("ÀB")] satisfies [string, string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+	const args13: [RustString, RustString] = [RustString.toAsciiUppercase("Hello, Wörld"), RustString.toAsciiLowercase("ÀB")] satisfies [RustString, RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -140,8 +140,8 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [string] = [Str.toUppercase("ꞵ")] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	const args15: [RustString] = [RustString.toUppercase("ꞵ")] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -183,5 +183,48 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
+	let changed: RustString = RustString.from("Rust Àb");
+	const string_: Ref<string> = RustString.lentStr(ref(() => {
+		return changed;
+	}, (value: RustString) => {
+		changed = value;
+	}));
+	string_.v = Str.toAsciiUppercase(string_.v);
+	let v10!: Arguments;
+	const args19: [RustString] = [changed] satisfies [RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const string_2: Ref<string> = RustString.lentStr(ref(() => {
+		return changed;
+	}, (value2: RustString) => {
+		changed = value2;
+	}));
+	string_2.v = Str.toAsciiLowercase(string_2.v);
+	let v11!: Arguments;
+	const args21: [RustString] = [changed] satisfies [RustString];
+	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
 	return;
 }

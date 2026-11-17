@@ -1,0 +1,1196 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, U64, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Tuple, deref, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_trait_objects.rs", 58, 27);
+const panicSite1 = Location.at("fixtures/src/generic_trait_objects.rs", 71, 5);
+const panicSite2 = Location.at("fixtures/src/generic_trait_objects.rs", 93, 35);
+function dropGlue0(value: Dyn<{
+	"convert"(arg0: unknown): RustString;
+	"name"(arg0: unknown): RustString;
+	"pair"(arg0: unknown): [RustString, RustString];
+} & {
+	readonly Convert: {
+		"convert"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [RustString, RustString];
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue1(value: Dyn<{
+	"convert"(arg0: unknown): bigint;
+	"name"(arg0: unknown): RustString;
+	"pair"(arg0: unknown): [bigint, bigint];
+} & {
+	readonly Convert: {
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+export function name<
+	Self,
+	T
+>(self: Self, dictionary2: DynBound<Self, {
+	"convert"(arg0: Self): T;
+	"name"(arg0: Self): RustString;
+	"pair"(arg0: Self): [T, T];
+}, {
+	"convert"(arg0: Self): T;
+	"name"(arg0: Self): RustString;
+	"pair"(arg0: Self): [T, T];
+}>, drop0?: (value: Self) => void, drop1?: (value: T) => void): RustString {
+	return RustString.from("convert");
+}
+export function pair<
+	Self,
+	T
+>(self: Self, dictionary2: DynBound<Self, {
+	"convert"(arg0: Self): T;
+	"name"(arg0: Self): RustString;
+	"pair"(arg0: Self): [T, T];
+}, {
+	"convert"(arg0: Self): T;
+	"name"(arg0: Self): RustString;
+	"pair"(arg0: Self): [T, T];
+}>, drop0?: (value: Self) => void, drop1?: (value: T) => void): [T, T] {
+	const held: T = dictionary2.convert(self);
+	let s!: T;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = dictionary2.convert(self);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [T, T];
+}
+type Seven = {};
+export function convert(self: Seven): bigint {
+	return 7n;
+}
+export function convert2(self: Seven): number {
+	return 8;
+}
+export function name2(self: Seven): RustString {
+	return RustString.from("byte");
+}
+type Label = {
+	0: string;
+};
+export function convert3(self: Label): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Table = {
+	offset: number;
+};
+export function get(self: Table, key: number): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number] = [U32.Add.add(key, self.offset, panicSite0)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["row ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function wide(value: Dyn<{
+	"convert"(arg0: unknown): bigint;
+	"name"(arg0: unknown): RustString;
+	"pair"(arg0: unknown): [bigint, bigint];
+} & {
+	readonly Convert: {
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): bigint {
+	const dyn: Dyn<{
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	} & {
+		readonly Convert: {
+			"convert"(arg0: unknown): bigint;
+			"name"(arg0: unknown): RustString;
+			"pair"(arg0: unknown): [bigint, bigint];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(value);
+	return dyn.vtable.convert(dyn.data);
+}
+function narrow(value: Dyn<{
+	"convert"(arg0: unknown): number;
+	"name"(arg0: unknown): RustString;
+	"pair"(arg0: unknown): [number, number];
+} & {
+	readonly Convert: {
+		"convert"(arg0: unknown): number;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [number, number];
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): number {
+	{
+		let unwound = false;
+		try {
+			const dyn: Dyn<{
+				"convert"(arg0: unknown): number;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [number, number];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): number;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [number, number];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(value);
+			return dyn.vtable.convert(dyn.data);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(value);
+			}
+		}
+	}
+}
+function through<C>(value: C, dictionary1: DynBound<C, {
+	"convert"(arg0: C): bigint;
+	"name"(arg0: C): RustString;
+	"pair"(arg0: C): [bigint, bigint];
+}, {
+	"convert"(arg0: C): bigint;
+	"name"(arg0: C): RustString;
+	"pair"(arg0: C): [bigint, bigint];
+}>, drop0?: (value: C) => void): bigint {
+	return U64.Add.add(dictionary1.convert(value), 1n, panicSite1);
+}
+function lookup<
+	K,
+	T,
+	Associated0
+>(table: T, key: K, dictionary2: {
+	readonly clone: (value: K) => K;
+}, dictionary3: {
+	readonly clone: (value: K, at?: Location) => K;
+} & {
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+}, dictionary4: DynBound<T, {
+	"get"(arg0: T, arg1: K): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+}, {
+	"get"(arg0: T, arg1: K): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+}>, drop0?: (value: T) => void): Associated0 {
+	return dictionary4.get(table, dictionary2.clone(key));
+}
+export function main(): undefined {
+	const seven: Seven = {} satisfies Seven;
+	let v!: Arguments;
+	const vt = impl0;
+	const args: [bigint] = [wide({
+		data: seven,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::generic_trait_objects::Seven",
+			identity: "c6dde2c782f7f41d799bee2bc6300d32",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Convert: vt
+		}
+	})] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const vt2 = impl1;
+	const args3: [number] = [narrow({
+		data: {} satisfies Seven,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::generic_trait_objects::Seven",
+			identity: "c6dde2c782f7f41d799bee2bc6300d32",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Convert: vt2
+		}
+	})] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const s2: unknown = Vec.new() satisfies unknown;
+	const vt3 = impl0;
+	const held: Dyn<{
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	} & {
+		readonly Convert: {
+			"convert"(arg0: unknown): bigint;
+			"name"(arg0: unknown): RustString;
+			"pair"(arg0: unknown): [bigint, bigint];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: {} satisfies Seven,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::generic_trait_objects::Seven",
+			identity: "c6dde2c782f7f41d799bee2bc6300d32",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Convert: vt3
+		}
+	};
+	let s!: Dyn<{
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	} & {
+		readonly Convert: {
+			"convert"(arg0: unknown): bigint;
+			"name"(arg0: unknown): RustString;
+			"pair"(arg0: unknown): [bigint, bigint];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt4 = impl0;
+			s = {
+				data: {} satisfies Seven,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "fixtures::generic_trait_objects::Seven",
+					identity: "c6dde2c782f7f41d799bee2bc6300d32",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt4,
+					Convert: vt4
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	const objects: Dyn<{
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	} & {
+		readonly Convert: {
+			"convert"(arg0: unknown): bigint;
+			"name"(arg0: unknown): RustString;
+			"pair"(arg0: unknown): [bigint, bigint];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>[] = Vec.made([held, s] satisfies Dyn<{
+		"convert"(arg0: unknown): bigint;
+		"name"(arg0: unknown): RustString;
+		"pair"(arg0: unknown): [bigint, bigint];
+	} & {
+		readonly Convert: {
+			"convert"(arg0: unknown): bigint;
+			"name"(arg0: unknown): RustString;
+			"pair"(arg0: unknown): [bigint, bigint];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn fixtures::generic_trait_objects::Convert<u64>>",
+		identity: "b647f37d7b43f625d1543b39e4c0f03a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound5 = false;
+		try {
+			loop: for (const item of objects) {
+				const item2: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}> = item;
+				let v3!: Arguments;
+				const dyn: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}> = deref(item2);
+				const s3: RustString = dyn.vtable.name(dyn.data);
+				const dyn2: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}> = deref(item2);
+				const s4: RustString = s3;
+				const s5: bigint = dyn2.vtable.convert(dyn2.data);
+				const dyn3: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}> = deref(item2);
+				const args5: [RustString, bigint, [bigint, bigint]] = [
+					s4,
+					s5,
+					dyn3.vtable.pair(dyn3.data)
+				] satisfies [RustString, bigint, [bigint, bigint]];
+				const args6: Argument[] = [
+					Fmt.arg(args5[0], RustString.Display.fmt),
+					Fmt.arg(args5[1], U64.Display.fmt),
+					Fmt.arg(args5[2], Tuple.Debug<[bigint, bigint]>([U64.Debug, U64.Debug]).fmt)
+				] satisfies Argument[];
+				v3 = Fmt.compose([
+					"",
+					" ",
+					" ",
+					"\n"
+				], args6, [
+					{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 2,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}
+				]);
+				print(v3);
+			}
+			const vt5 = impl1;
+			const narrowRef: Dyn<{
+				"convert"(arg0: unknown): number;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [number, number];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): number;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [number, number];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: seven,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "fixtures::generic_trait_objects::Seven",
+					identity: "c6dde2c782f7f41d799bee2bc6300d32",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt5,
+					Convert: vt5
+				}
+			};
+			let v4!: Arguments;
+			const dyn4: Dyn<{
+				"convert"(arg0: unknown): number;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [number, number];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): number;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [number, number];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(narrowRef);
+			const s6: RustString = dyn4.vtable.name(dyn4.data);
+			const dyn5: Dyn<{
+				"convert"(arg0: unknown): number;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [number, number];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): number;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [number, number];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(narrowRef);
+			const s7: RustString = s6;
+			const s8: number = dyn5.vtable.convert(dyn5.data);
+			const dyn6: Dyn<{
+				"convert"(arg0: unknown): number;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [number, number];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): number;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [number, number];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(narrowRef);
+			const args7: [RustString, number, [number, number]] = [
+				s7,
+				s8,
+				dyn6.vtable.pair(dyn6.data)
+			] satisfies [RustString, number, [number, number]];
+			const args8: Argument[] = [
+				Fmt.arg(args7[0], RustString.Display.fmt),
+				Fmt.arg(args7[1], U8.Display.fmt),
+				Fmt.arg(args7[2], Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]).fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args8, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v4);
+			let v5!: Arguments;
+			const args9: [bigint] = [through<Dyn<{
+				"convert"(arg0: unknown): bigint;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [bigint, bigint];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>>(Vec.index(objects, 0, panicSite2), {
+				convert: (arg0: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>): bigint => {
+					return arg0.vtable.convert(arg0.data);
+				},
+				name: (arg0: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>): RustString => {
+					return arg0.vtable.name(arg0.data);
+				},
+				pair: (arg0: Dyn<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustString;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>): [bigint, bigint] => {
+					return arg0.vtable.pair(arg0.data);
+				}
+			}, (value: Dyn<{
+				"convert"(arg0: unknown): bigint;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [bigint, bigint];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [bigint, bigint];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [bigint];
+			const args10: Argument[] = [Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			const s10: unknown = Vec.new() satisfies unknown;
+			const vt6 = impl2;
+			const held2: Dyn<{
+				"convert"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [RustString, RustString];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [RustString, RustString];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: { 0: "a" } satisfies Label,
+				layout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::generic_trait_objects::Label",
+					identity: "469ab2bfb357dfc9d9b316c9955212b5",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt6,
+					Convert: vt6
+				}
+			};
+			let s9!: Dyn<{
+				"convert"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [RustString, RustString];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [RustString, RustString];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const vt7 = impl2;
+					s9 = {
+						data: { 0: "b" } satisfies Label,
+						layout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: false,
+							freeze: true,
+							name: "fixtures::generic_trait_objects::Label",
+							identity: "469ab2bfb357dfc9d9b316c9955212b5",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt7,
+							Convert: vt7
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Dyn.drop(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Dyn.drop(held2);
+						}
+					}
+				}
+			}
+			const labels: Dyn<{
+				"convert"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [RustString, RustString];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [RustString, RustString];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>[] = Vec.made([held2, s9] satisfies Dyn<{
+				"convert"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustString;
+				"pair"(arg0: unknown): [RustString, RustString];
+			} & {
+				readonly Convert: {
+					"convert"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustString;
+					"pair"(arg0: unknown): [RustString, RustString];
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::boxed::Box<dyn fixtures::generic_trait_objects::Convert<alloc::string::String>>",
+				identity: "879aa709cc7b4cf454779f4f90b95f83",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound4 = false;
+				try {
+					loop2: for (const item3 of labels) {
+						const label: Dyn<{
+							"convert"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustString;
+							"pair"(arg0: unknown): [RustString, RustString];
+						} & {
+							readonly Convert: {
+								"convert"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustString;
+								"pair"(arg0: unknown): [RustString, RustString];
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = item3;
+						const dyn7: Dyn<{
+							"convert"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustString;
+							"pair"(arg0: unknown): [RustString, RustString];
+						} & {
+							readonly Convert: {
+								"convert"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustString;
+								"pair"(arg0: unknown): [RustString, RustString];
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(label);
+						let first!: RustString;
+						let second!: RustString;
+						const patternValue = dyn7.vtable.pair(dyn7.data);
+						true && (first = patternValue[0], true) && (second = patternValue[1], true);
+						let v6!: Arguments;
+						const dyn8: Dyn<{
+							"convert"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustString;
+							"pair"(arg0: unknown): [RustString, RustString];
+						} & {
+							readonly Convert: {
+								"convert"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustString;
+								"pair"(arg0: unknown): [RustString, RustString];
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> = deref(label);
+						const args11: [RustString, RustString, RustString] = [
+							dyn8.vtable.convert(dyn8.data),
+							first,
+							second
+						] satisfies [RustString, RustString, RustString];
+						const args12: Argument[] = [
+							Fmt.arg(args11[0], RustString.Display.fmt),
+							Fmt.arg(args11[1], RustString.Display.fmt),
+							Fmt.arg(args11[2], RustString.Display.fmt)
+						] satisfies Argument[];
+						v6 = Fmt.compose([
+							"",
+							" ",
+							" ",
+							"\n"
+						], args12, [
+							{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							},
+							{
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							},
+							{
+								arg: 2,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}
+						]);
+						print(v6);
+					}
+					const vt8 = impl3;
+					const table: Dyn<{
+						"get"(arg0: unknown, arg1: number): RustString;
+					} & {
+						readonly Keyed: {
+							"get"(arg0: unknown, arg1: number): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = {
+						data: { offset: 10 } satisfies Table,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "fixtures::generic_trait_objects::Table",
+							identity: "01e0925831dd8690f3318eb9b3161503",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt8,
+							Keyed: vt8
+						}
+					};
+					{
+						let unwound3 = false;
+						try {
+							let v7!: Arguments;
+							const dyn9: Dyn<{
+								"get"(arg0: unknown, arg1: number): RustString;
+							} & {
+								readonly Keyed: {
+									"get"(arg0: unknown, arg1: number): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}> = deref(table);
+							const args13: [RustString] = [dyn9.vtable.get(dyn9.data, 1)] satisfies [RustString];
+							const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
+							v7 = Fmt.compose(["", "\n"], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v7);
+							let v8!: Arguments;
+							const args15: [RustString] = [lookup<number, Dyn<{
+								"get"(arg0: unknown, arg1: number): RustString;
+							} & {
+								readonly Keyed: {
+									"get"(arg0: unknown, arg1: number): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>, RustString>(table, 5, U32.Clone, U32.Clone, { get: (arg0: Dyn<{
+								"get"(arg0: unknown, arg1: number): RustString;
+							} & {
+								readonly Keyed: {
+									"get"(arg0: unknown, arg1: number): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>, arg1: number): RustString => {
+								return arg0.vtable.get(arg0.data, arg1);
+							} }, (value: Dyn<{
+								"get"(arg0: unknown, arg1: number): RustString;
+							} & {
+								readonly Keyed: {
+									"get"(arg0: unknown, arg1: number): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}>): void => {
+								Dyn.drop(value);
+							})] satisfies [RustString];
+							const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								Dyn.drop(table);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								Dyn.drop(table);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue0(labels);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						dropGlue0(labels);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue1(objects);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue1(objects);
+			}
+		}
+	}
+}
+export const impl0 = {
+	convert: (arg0: Seven) => {
+		return convert(arg0);
+	},
+	name: (arg0: Seven) => {
+		return name<Seven, bigint>(arg0, impl0);
+	},
+	pair: (arg0: Seven) => {
+		return pair<Seven, bigint>(arg0, impl0);
+	}
+};
+export const impl1 = {
+	convert: (arg0: Seven) => {
+		return convert2(arg0);
+	},
+	name: (arg0: Seven) => {
+		return name2(arg0);
+	},
+	pair: (arg0: Seven) => {
+		return pair<Seven, number>(arg0, impl1);
+	}
+};
+export const impl2 = {
+	convert: (arg0: Label) => {
+		return convert3(arg0);
+	},
+	name: (arg0: Label) => {
+		return name<Label, RustString>(arg0, impl2);
+	},
+	pair: (arg0: Label) => {
+		return pair<Label, RustString>(arg0, impl2);
+	}
+};
+export const impl3 = { get: (arg0: Table, arg1: number) => {
+	return get(arg0, arg1);
+} };

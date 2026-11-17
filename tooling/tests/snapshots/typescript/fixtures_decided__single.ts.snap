@@ -9,7 +9,7 @@ function scaled(value: number): number {
 }
 function drifted(): number {
 	let total: number = 0;
-	loop: for (const item of Range.new(0, 10)) {
+	loop: for (const item of Range.new<number>(0, 10)) {
 		const _: number = item;
 		total = Math.fround(total + .10000000149011612);
 	}

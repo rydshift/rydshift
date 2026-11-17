@@ -1,0 +1,57 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Fmt, print, Discriminant, Layouts } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout, Location } from "@rydshift/mirror";
+export type Holder<T> = {
+	0: T;
+};
+export function combinedLayout<
+	T,
+	U
+>(self: Holder<T>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): number | bigint {
+	return Layouts.tuple([layout0, layout1]).size;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [combinedLayout<number, bigint>({ 0: 3 } satisfies Holder<number>, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["combined layout ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function impl0<T>(layout0: SortLayout, drop0?: (value: T) => void): {
+	"combinedLayout"<U>(arg0: Holder<T>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): number | bigint;
+} {
+	const record = { combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): number | bigint => {
+		return combinedLayout(arg0, layout0, required0, drop0, drop1);
+	} };
+	return record;
+}

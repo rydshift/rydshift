@@ -1,0 +1,11 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { FmtError, WorkerScope } from "@rydshift/mirror";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((argument0_: WorkerScope<FmtError, FmtError>): undefined => {
+	return;
+}, Island.fmtError, Island.fmtError);

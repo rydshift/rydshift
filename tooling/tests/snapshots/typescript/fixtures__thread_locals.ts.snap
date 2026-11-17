@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, U64, Usize, Fmt, print, LocalKey, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, IntegerCrossing, Fmt, print, LocalKey, Island, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/thread_locals.rs", 34, 28);
 const panicSite1 = Location.at("fixtures/src/thread_locals.rs", 39, 36);
@@ -274,9 +274,11 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	const nested: number = LocalKey.with(COUNTER(), (counter3: Cell<number>): number => {
-		return LocalKey.with(DEPTH(), (depth: Cell<number>): number => {
+		const s: LocalKey<Cell<number>> = DEPTH();
+		const counter4: Cell<number> = counter3;
+		return LocalKey.with(s, (depth: Cell<number>): number => {
 			Cell.set(depth, U32.Add.add(Cell.get(depth), 1, panicSite4));
-			return U32.Add.add(Cell.get(counter3), Cell.get(depth), panicSite5);
+			return U32.Add.add(Cell.get(counter4), Cell.get(depth), panicSite5);
 		});
 	});
 	let v11!: Arguments;
@@ -312,9 +314,9 @@ export function main(): undefined {
 		return Vec.push(names, 3);
 	});
 	let v12!: Arguments;
-	const args23: [number] = [LocalKey.withBorrow(NAMES(), (names2: number[]): number => {
-		return Vec.len(names2);
-	})] satisfies [number];
+	const args23: [number | bigint] = [LocalKey.withBorrow(NAMES(), (names2: number[]): number | bigint => {
+		return IntegerCrossing.wideHybrid(Vec.len(names2));
+	})] satisfies [number | bigint];
 	const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["names ", "\n"], args24, [{
 		arg: 0,
@@ -329,14 +331,14 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [number] = [LocalKey.with(NAMES(), (names3: RefCell<number[]>): number => {
+	const args25: [number | bigint] = [LocalKey.with(NAMES(), (names3: RefCell<number[]>): number | bigint => {
 		let tmp!: BorrowRef<number[]> | undefined;
 		{
 			let unwound = false;
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(names3, panicSite6);
 				tmp = t;
-				return Vec.len(t.v);
+				return IntegerCrossing.wideHybrid(Vec.len(t.v));
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -353,7 +355,7 @@ export function main(): undefined {
 				}
 			}
 		}
-	})] satisfies [number];
+	})] satisfies [number | bigint];
 	const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["names through with ", "\n"], args26, [{
 		arg: 0,
@@ -519,3 +521,9 @@ export function panicCaseWithBorrowMutWhileBorrowed(): undefined {
 	});
 	return;
 }
+Island.registerValue("14629720482148429004:6713", COUNTER());
+Island.registerValue("14629720482148429004:6714", PRESET());
+Island.registerValue("14629720482148429004:6715", DEPTH());
+Island.registerValue("14629720482148429004:6716", NAMES());
+Island.registerValue("14629720482148429004:6717", TOTAL());
+Island.registerValue("14629720482148429004:6718", GUARDED());

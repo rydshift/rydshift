@@ -5,11 +5,11 @@ import "../fixtures_islands.std-locations.ts";
 import { Island, Vec } from "@rydshift/mirror";
 import type { SliceMut } from "@rydshift/mirror";
 import { island } from "../fixtures_islands.island.ts";
-export function dot(left: number[], right: number[]): number {
+export function dot(left: number[] | SliceMut<number>, right: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, left);
 	Island.vec(Island.f64).encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:86", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:89", call);
 	const value = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -18,7 +18,7 @@ export function scale(values: number[] | SliceMut<number>, by: number): undefine
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, Vec.toVec(values));
 	Island.f64.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:87", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:90", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.f64).decode(changed));
 	});
 	Island.finish(answer);

@@ -129,6 +129,7 @@ function dropGlue16(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -216,6 +217,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }> {
 	let v!: Dyn<{
 		"area"(arg0: unknown): number;
@@ -227,6 +229,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	const c: boolean = loud;
 	let v4!: Dyn<{
@@ -239,6 +242,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	if (c) {
 		let v5!: Dyn<{
@@ -251,6 +255,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}>;
 		const vt3 = impl2;
 		v5 = {
@@ -267,7 +272,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Loud",
-				identity: "9a9c959339e2d14ff422fa11ae43a275",
+				identity: "73a8d1d3932ea33c67876ac8048cb031",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -287,7 +292,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 				copy: false,
 				freeze: true,
 				name: "testground::owned_containers::Square",
-				identity: "b0c293a711d4961422a9ce15dbb2abdd",
+				identity: "979b879fdb13d90624f9c4b287ed1d1d",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
@@ -309,6 +314,7 @@ function describe(shape: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>): number {
 	let v!: Arguments;
 	const dyn: Dyn<{
@@ -321,6 +327,7 @@ function describe(shape: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(shape);
 	const s: string = dyn.vtable.name(dyn.data);
 	const dyn2: Dyn<{
@@ -333,6 +340,7 @@ function describe(shape: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(shape);
 	const args: [string, number] = [s, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -372,6 +380,7 @@ function describe(shape: Dyn<{
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = deref(shape);
 	return dyn3.vtable.area(dyn3.data);
 }
@@ -622,7 +631,7 @@ function shapes(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Loud",
-												identity: "9a9c959339e2d14ff422fa11ae43a275",
+												identity: "73a8d1d3932ea33c67876ac8048cb031",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											{
@@ -1073,7 +1082,7 @@ function counts(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::rcs::rc::Rc<testground::owned_containers::Node>",
-								identity: "d3d0454966478985d1dbbb408b8492ea",
+								identity: "e71f9a1be536160ac49fcd67d7b9e6dc",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies Rc<Node>[]);
 							live2 = false;
@@ -1119,7 +1128,7 @@ function counts(): undefined {
 										copy: false,
 										freeze: true,
 										name: "alloc::rcs::rc::Rc<testground::owned_containers::Node>",
-										identity: "d3d0454966478985d1dbbb408b8492ea",
+										identity: "e71f9a1be536160ac49fcd67d7b9e6dc",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}));
 									live3 = false;
@@ -1459,6 +1468,7 @@ function objects(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = boxed(true, "first object");
 	{
 		let unwound7 = false;
@@ -1473,6 +1483,7 @@ function objects(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = boxed(false, "second object");
 			{
 				let unwound6 = false;
@@ -1512,7 +1523,7 @@ function objects(): undefined {
 									copy: false,
 									freeze: true,
 									name: "testground::kit::Loud",
-									identity: "9a9c959339e2d14ff422fa11ae43a275",
+									identity: "73a8d1d3932ea33c67876ac8048cb031",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								},
 								vtable: {
@@ -1543,6 +1554,7 @@ function objects(): undefined {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}> = boxed(true, "consumed object");
 							let live = true;
 							{
@@ -1559,6 +1571,7 @@ function objects(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = deref(consumed);
 									const s: string = dyn.vtable.name(dyn.data);
 									const dyn2: Dyn<{
@@ -1571,6 +1584,7 @@ function objects(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = deref(consumed);
 									const args5: [string, number] = [s, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
 									const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
@@ -1612,6 +1626,7 @@ function objects(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}> = boxed(true, "object in array");
 									let s2!: Dyn<{
 										"area"(arg0: unknown): number;
@@ -1623,6 +1638,7 @@ function objects(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>;
 									let live2 = true;
 									{
@@ -1656,6 +1672,7 @@ function objects(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>[] = [held, s2] satisfies Dyn<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
@@ -1666,6 +1683,7 @@ function objects(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}>[];
 									{
 										let unwound3 = false;
@@ -1695,6 +1713,7 @@ function objects(): undefined {
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}> = boxed(true, "old object");
 											{
 												let unwound2 = false;
@@ -1710,6 +1729,7 @@ function objects(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}> = deref(slot);
 													const args9: [string] = [dyn3.vtable.name(dyn3.data)] satisfies [string];
 													const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
@@ -1735,6 +1755,7 @@ function objects(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}> = slot;
 													slot = boxed(true, "new object");
 													Dyn.drop(old);
@@ -1749,6 +1770,7 @@ function objects(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}> = deref(slot);
 													const args11: [string] = [dyn4.vtable.name(dyn4.data)] satisfies [string];
 													const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];

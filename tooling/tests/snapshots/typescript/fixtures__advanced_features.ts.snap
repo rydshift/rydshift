@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panicLiteral, unwinding, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+import { I32, I64, U8, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 import { add, multiply, isEven } from "./advanced_features/math_utils.ts";
 const panicSite0 = Location.at("fixtures/src/advanced_features.rs", 29, 5);
 const panicSite1 = Location.at("fixtures/src/advanced_features.rs", 304, 35);
@@ -68,24 +68,24 @@ export type Message = {
 	y: number;
 } | {
 	readonly tag: "Write";
-	0: string;
+	0: RustString;
 } | {
 	readonly tag: "ChangeColor";
 	r: number;
 	g: number;
 	b: number;
 };
-export function processMessage(msg: Message): string {
+export function processMessage(msg: Message): RustString {
 	let matched: boolean = false;
 	if (!matched && true && msg.tag === "Quit") {
 		matched = true;
-		return Fmt.display("Quit message", Str.Display.fmt);
+		return RustString.toString("Quit message", Str.Display);
 	}
 	let x!: number;
 	let y!: number;
 	if (!matched && true && msg.tag === "Move" && (x = msg.x, true) && (y = msg.y, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [number, number] = [x, y] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -114,16 +114,16 @@ export function processMessage(msg: Message): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
-	let text!: string;
+	let text!: RustString;
 	if (!matched && true && msg.tag === "Write" && (text = msg[0], true)) {
 		matched = true;
-		let v3!: string;
+		let v3!: RustString;
 		let v4!: Arguments;
-		const args3: [string] = [text] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustString] = [text] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Write: ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -135,7 +135,7 @@ export function processMessage(msg: Message): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	}
 	let r!: number;
@@ -143,7 +143,7 @@ export function processMessage(msg: Message): string {
 	let b!: number;
 	if (!matched && true && msg.tag === "ChangeColor" && (r = msg.r, true) && (g = msg.g, true) && (b = msg.b, true)) {
 		matched = true;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
 		const args5: [number, number, number] = [
 			r,
@@ -195,7 +195,7 @@ export function processMessage(msg: Message): string {
 				debugHex: null
 			}
 		]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
@@ -296,19 +296,23 @@ export function testTrafficLight(): number {
 	const light: TrafficLight = ("Red" satisfies TrafficLight) as TrafficLight;
 	return TrafficLight.duration(light);
 }
-export function name<Self>(self: Self, dictionary1: {
-	"draw"(arg0: Self): string;
-	"area"(arg0: Self): number;
-	"name"(arg0: Self): string;
-}, drop0?: (value: Self) => void): string {
-	return Fmt.display("Unnamed", Str.Display.fmt);
+export function name<Self>(self: Self, dictionary1: DynBound<Self, {
+	"draw"(arg0: Self, caller0?: Location): RustString;
+	"area"(arg0: Self, caller0?: Location): number;
+	"name"(arg0: Self, caller0?: Location): RustString;
+}, {
+	"draw"(arg0: Self, caller0?: Location): RustString;
+	"area"(arg0: Self, caller0?: Location): number;
+	"name"(arg0: Self, caller0?: Location): RustString;
+}>, drop0?: (value: Self) => void): RustString {
+	return RustString.toString("Unnamed", Str.Display);
 }
 export type Rectangle = {
 	width: number;
 	height: number;
 };
-export function draw(self: Rectangle): string {
-	let v!: string;
+export function draw(self: Rectangle): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number, number] = [self.width, self.height] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt), Fmt.arg(args[1], F64.Display.fmt)] satisfies Argument[];
@@ -337,31 +341,20 @@ export function draw(self: Rectangle): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function area(self: Rectangle): number {
 	return F64.Mul.mul(self.width, self.height);
 }
-export function name2(self: Rectangle): string {
-	return Fmt.display("Rectangle", Str.Display.fmt);
+export function name2(self: Rectangle): RustString {
+	return RustString.toString("Rectangle", Str.Display);
 }
-export const impl2 = {
-	draw: (arg0: Rectangle) => {
-		return draw(arg0);
-	},
-	area: (arg0: Rectangle) => {
-		return area(arg0);
-	},
-	name: (arg0: Rectangle) => {
-		return name2(arg0);
-	}
-};
 export type Circle = {
 	radius: number;
 };
-export function draw2(self: Circle): string {
-	let v!: string;
+export function draw2(self: Circle): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [self.radius] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
@@ -376,23 +369,12 @@ export function draw2(self: Circle): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function area2(self: Circle): number {
 	return F64.Mul.mul(F64.Mul.mul(3.141592653589793, self.radius), self.radius);
 }
-export const impl3 = {
-	draw: (arg0: Circle) => {
-		return draw2(arg0);
-	},
-	area: (arg0: Circle) => {
-		return area2(arg0);
-	},
-	name: (arg0: Circle) => {
-		return name<Circle>(arg0, impl3);
-	}
-};
 export function testDrawableRectangle(): number {
 	const rect: Rectangle = {
 		width: 10,
@@ -407,7 +389,7 @@ export function testDrawableCircle(): number {
 export type Kilometers = number;
 export type Miles = number;
 export type Point2D = [number, number];
-export type ResultString = Result<string, string>;
+export type ResultString = Result<RustString, RustString>;
 export function convertKmToMiles(km: number): number {
 	return F64.Mul.mul(km, .621371);
 }
@@ -429,38 +411,38 @@ export type Event = {
 	readonly tag: "Click";
 	x: number;
 	y: number;
-	button: string;
+	button: RustString;
 } | {
 	readonly tag: "KeyPress";
-	key: string;
-	modifiers: string[];
+	key: RustString;
+	modifiers: RustString[];
 } | {
 	readonly tag: "Scroll";
 	deltaX: number;
 	deltaY: number;
 } | {
 	readonly tag: "Custom";
-	name: string;
-	data: string;
+	name: RustString;
+	data: RustString;
 };
-export function describeEvent(event: Event): string {
+export function describeEvent(event: Event): RustString {
 	let matched: boolean = false;
 	let x!: number;
 	let y!: number;
-	let button!: string;
+	let button!: RustString;
 	if (!matched && true && event.tag === "Click" && (x = event.x, true) && (y = event.y, true) && (button = event.button, true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [number, number, string] = [
+		const args: [number, number, RustString] = [
 			x,
 			y,
 			button
-		] satisfies [number, number, string];
+		] satisfies [number, number, RustString];
 		const args2: Argument[] = [
 			Fmt.arg(args[0], I32.Display.fmt),
 			Fmt.arg(args[1], I32.Display.fmt),
-			Fmt.arg(args[2], Str.Display.fmt)
+			Fmt.arg(args[2], RustString.Display.fmt)
 		] satisfies Argument[];
 		v2 = Fmt.compose([
 			"Click at (",
@@ -502,18 +484,18 @@ export function describeEvent(event: Event): string {
 				debugHex: null
 			}
 		]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
-	let key!: string;
-	let modifiers!: string[];
+	let key!: RustString;
+	let modifiers!: RustString[];
 	if (!matched && true && event.tag === "KeyPress" && (key = event.key, true) && (modifiers = event.modifiers, true)) {
 		if (Vec.isEmpty(modifiers)) {
 			matched = true;
-			let v3!: string;
+			let v3!: RustString;
 			let v4!: Arguments;
-			const args3: [string] = [key] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustString] = [key] satisfies [RustString];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["Key press: ", ""], args4, [{
 				arg: 0,
 				fill: " ",
@@ -525,18 +507,18 @@ export function describeEvent(event: Event): string {
 				precision: null,
 				debugHex: null
 			}]);
-			v3 = format(v4);
+			v3 = RustString.format(v4);
 			return v3;
 		}
 	}
-	let key2!: string;
-	let modifiers2!: string[];
+	let key2!: RustString;
+	let modifiers2!: RustString[];
 	if (!matched && true && event.tag === "KeyPress" && (key2 = event.key, true) && (modifiers2 = event.modifiers, true)) {
 		matched = true;
-		let v5!: string;
+		let v5!: RustString;
 		let v6!: Arguments;
-		const args5: [string, string[]] = [key2, modifiers2] satisfies [string, string[]];
-		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+		const args5: [RustString, RustString[]] = [key2, modifiers2] satisfies [RustString, RustString[]];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"Key press: ",
 			" with modifiers: ",
@@ -562,14 +544,14 @@ export function describeEvent(event: Event): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	}
 	let deltaX!: number;
 	let deltaY!: number;
 	if (!matched && true && event.tag === "Scroll" && (deltaX = event.deltaX, true) && (deltaY = event.deltaY, true)) {
 		matched = true;
-		let v7!: string;
+		let v7!: RustString;
 		let v8!: Arguments;
 		const args7: [number, number] = [deltaX, deltaY] satisfies [number, number];
 		const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];
@@ -598,17 +580,17 @@ export function describeEvent(event: Event): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v7 = format(v8);
+		v7 = RustString.format(v8);
 		return v7;
 	}
-	let name3!: string;
-	let data!: string;
+	let name3!: RustString;
+	let data!: RustString;
 	if (!matched && true && event.tag === "Custom" && (name3 = event.name, true) && (data = event.data, true)) {
 		matched = true;
-		let v9!: string;
+		let v9!: RustString;
 		let v10!: Arguments;
-		const args9: [string, string] = [name3, data] satisfies [string, string];
-		const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+		const args9: [RustString, RustString] = [name3, data] satisfies [RustString, RustString];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 		v10 = Fmt.compose([
 			"Custom event '",
 			"': ",
@@ -634,34 +616,34 @@ export function describeEvent(event: Event): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v9 = format(v10);
+		v9 = RustString.format(v10);
 		return v9;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function asyncFetchDataFuture(): Future<string> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
-		return Fmt.display("fetched data", Str.Display.fmt);
+export function asyncFetchDataFuture(): Future<RustString> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
+		return RustString.toString("fetched data", Str.Display);
 	});
 }
-export function asyncFetchData(): Promise<string> {
+export function asyncFetchData(): Promise<RustString> {
 	return Future.promise(asyncFetchDataFuture());
 }
 export function asyncProcessFuture(): Future<number> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
-		let v!: string;
-		let patternValue: Future<string> = asyncFetchDataFuture();
+		let v!: RustString;
+		let patternValue: Future<RustString> = asyncFetchDataFuture();
 		let matched: boolean = false;
-		let __awaitee!: Future<string>;
+		let __awaitee!: Future<RustString>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<string>;
+			let polled!: Poll<RustString>;
 			while (true) {
-				polled = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+				polled = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value: Future<string>) => {
+				}, (value: Future<RustString>) => {
 					__awaitee = value;
 				}), _taskContext, panicSite1);
 				if (polled.tag !== "Pending") {
@@ -674,8 +656,8 @@ export function asyncProcessFuture(): Future<number> {
 		if (!matched) {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const data: string = v;
-		return I32.cast(Str.len(data), "usize");
+		const data: RustString = v;
+		return I32.cast(IntegerCrossing.wideHybrid(RustString.len(data)), "usize");
 	});
 }
 export function asyncProcess(): Promise<number> {
@@ -857,14 +839,14 @@ export function main(): undefined {
 		createMoveMessage(10, 20),
 		({
 			tag: "Write",
-			0: Fmt.display("Hello World", Str.Display.fmt)
+			0: RustString.toString("Hello World", Str.Display)
 		} satisfies Message) as Message,
 		createColorMessage(255, 128, 64)
 	] satisfies Message[]) {
 		const message: Message = item;
 		let v5!: Arguments;
-		const args9: [string] = [processMessage(message)] satisfies [string];
-		const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+		const args9: [RustString] = [processMessage(message)] satisfies [RustString];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 		v5 = Fmt.compose(["process_message(message) = ", "\n"], args10, [{
 			arg: 0,
 			fill: " ",
@@ -983,8 +965,8 @@ export function main(): undefined {
 	} satisfies Rectangle;
 	const circle: Circle = { radius: 5 } satisfies Circle;
 	let v12!: Arguments;
-	const args23: [string] = [draw(rectangle)] satisfies [string];
-	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	const args23: [RustString] = [draw(rectangle)] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["rectangle.draw() = ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -998,8 +980,8 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [string] = [name2(rectangle)] satisfies [string];
-	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	const args25: [RustString] = [name2(rectangle)] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["rectangle.name() = ", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -1013,8 +995,8 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [string] = [draw2(circle)] satisfies [string];
-	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	const args27: [RustString] = [draw2(circle)] satisfies [RustString];
+	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["circle.draw() = ", "\n"], args28, [{
 		arg: 0,
 		fill: " ",
@@ -1028,8 +1010,8 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [string] = [name<Circle>(circle, impl3)] satisfies [string];
-	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	const args29: [RustString] = [name<Circle>(circle, impl3)] satisfies [RustString];
+	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["circle.name() = ", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
@@ -1212,11 +1194,11 @@ export function main(): undefined {
 			tag: "Click",
 			x: 2,
 			y: 3,
-			button: Fmt.display("left", Str.Display.fmt)
+			button: RustString.toString("left", Str.Display)
 		} satisfies Event) as Event,
 		({
 			tag: "KeyPress",
-			key: Fmt.display("a", Str.Display.fmt),
+			key: RustString.toString("a", Str.Display),
 			modifiers: Vec.made(Vec.new(), {
 				size: 24,
 				align: 8,
@@ -1229,14 +1211,14 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}) satisfies string[]
+			}) satisfies RustString[]
 		} satisfies Event) as Event,
 		({
 			tag: "KeyPress",
-			key: Fmt.display("s", Str.Display.fmt),
-			modifiers: Vec.made([Fmt.display("ctrl", Str.Display.fmt)] satisfies string[], {
+			key: RustString.toString("s", Str.Display),
+			modifiers: Vec.made([RustString.toString("ctrl", Str.Display)] satisfies RustString[], {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1248,7 +1230,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				identity: "bfabbf69c127423b5f0a6b59740603b4",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})
 		} satisfies Event) as Event,
@@ -1259,14 +1241,14 @@ export function main(): undefined {
 		} satisfies Event) as Event,
 		({
 			tag: "Custom",
-			name: Fmt.display("ready", Str.Display.fmt),
-			data: Fmt.display("yes", Str.Display.fmt)
+			name: RustString.toString("ready", Str.Display),
+			data: RustString.toString("yes", Str.Display)
 		} satisfies Event) as Event
 	] satisfies Event[]) {
 		const event: Event = item3;
 		let v27!: Arguments;
-		const args53: [string] = [describeEvent(event)] satisfies [string];
-		const args54: Argument[] = [Fmt.arg(args53[0], Str.Debug.fmt)] satisfies Argument[];
+		const args53: [RustString] = [describeEvent(event)] satisfies [RustString];
+		const args54: Argument[] = [Fmt.arg(args53[0], RustString.Debug.fmt)] satisfies Argument[];
 		v27 = Fmt.compose(["describe_event(event) = ", "\n"], args54, [{
 			arg: 0,
 			fill: " ",
@@ -1281,10 +1263,10 @@ export function main(): undefined {
 		print(v27);
 	}
 	let v28!: Arguments;
-	const args55: [string] = [blockOn(asyncFetchDataFuture(), { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+	const args55: [RustString] = [blockOn<Future<RustString>, RustString>(asyncFetchDataFuture(), { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
 		return Future.Future.poll(value, deref(right), at);
-	} })] satisfies [string];
-	const args56: Argument[] = [Fmt.arg(args55[0], Str.Debug.fmt)] satisfies Argument[];
+	} })] satisfies [RustString];
+	const args56: Argument[] = [Fmt.arg(args55[0], RustString.Debug.fmt)] satisfies Argument[];
 	v28 = Fmt.compose(["block_on(async_fetch_data()) = ", "\n"], args56, [{
 		arg: 0,
 		fill: " ",
@@ -1298,7 +1280,7 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [number] = [blockOn(asyncProcessFuture(), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+	const args57: [number] = [blockOn<Future<number>, number>(asyncProcessFuture(), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 		return Future.Future.poll(value, deref(right), at);
 	} })] satisfies [number];
 	const args58: Argument[] = [Fmt.arg(args57[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1316,3 +1298,25 @@ export function main(): undefined {
 	print(v29);
 	return;
 }
+export const impl2 = {
+	draw: (arg0: Rectangle, caller0?: Location) => {
+		return draw(arg0);
+	},
+	area: (arg0: Rectangle, caller0?: Location) => {
+		return area(arg0);
+	},
+	name: (arg0: Rectangle, caller0?: Location) => {
+		return name2(arg0);
+	}
+};
+export const impl3 = {
+	draw: (arg0: Circle, caller0?: Location) => {
+		return draw2(arg0);
+	},
+	area: (arg0: Circle, caller0?: Location) => {
+		return area2(arg0);
+	},
+	name: (arg0: Circle, caller0?: Location) => {
+		return name<Circle>(arg0, impl3);
+	}
+};

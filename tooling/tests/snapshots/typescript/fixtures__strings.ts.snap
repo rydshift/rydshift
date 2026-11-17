@@ -2,16 +2,19 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, Option, Result, Tuple, Range, ref, RefRecord, ParseIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, Option, Result, Tuple, Range, ref, RefRecord, ParseIntError, Ordering, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/strings.rs", 5, 25);
-const panicSite1 = Location.at("fixtures/src/strings.rs", 14, 49);
-const panicSite2 = Location.at("fixtures/src/strings.rs", 24, 44);
-const panicSite3 = Location.at("fixtures/src/strings.rs", 95, 35);
+const panicSite1 = Location.at("fixtures/src/strings.rs", 18, 49);
+const panicSite2 = Location.at("fixtures/src/strings.rs", 28, 44);
+const panicSite3 = Location.at("fixtures/src/strings.rs", 66, 45);
+const panicSite4 = Location.at("fixtures/src/strings.rs", 70, 9);
+const panicSite5 = Location.at("fixtures/src/strings.rs", 80, 9);
+const panicSite6 = Location.at("fixtures/src/strings.rs", 125, 35);
 export function panicCaseSliceCharBoundary(): undefined {
 	const text: string = "é";
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, Range.new(0, 1), panicSite0)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 1)), panicSite0)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -33,7 +36,7 @@ export function comparison(left: string, right: string): OrderingType {
 export function main(): undefined {
 	const text: string = "héllo wörld";
 	let v!: Arguments;
-	const args: [number] = [Str.len(text)] satisfies [number];
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Str.len(text))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["len = ", "\n"], args2, [{
 		arg: 0,
@@ -48,7 +51,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [Iter.count(Str.chars(text), void 0, panicSite1)] satisfies [number];
+	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Str.chars(text), void 0, panicSite1))] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["chars count = ", "\n"], args4, [{
 		arg: 0,
@@ -63,8 +66,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [Iter.collectString(Iter.rev(Str.chars("a🦀é")))] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+	const args5: [RustString] = [RustString.collectChars(Iter.rev(Str.chars("a🦀é")))] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["emoji reverse = ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -78,7 +81,11 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [[number, string][]] = [Iter.collectVec(Str.charIndices(text), void 0, {
+	const args7: [[number | bigint, string][]] = [Iter.collectVec(IntegerCrossing.iterator(Str.charIndices(text), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -92,8 +99,8 @@ export function main(): undefined {
 		name: "(usize, char)",
 		identity: "2bc8edfae49e534b248c2b283918dd7c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [[number, string][]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	})] satisfies [[number | bigint, string][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["char indices = ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -130,7 +137,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [Str.sliceRange("hello", Range.new(0, 2), panicSite2)] satisfies [string];
+	const args11: [string] = [Str.sliceRange("hello", IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 2)), panicSite2)] satisfies [string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["ascii slice = ", "\n"], args12, [{
 		arg: 0,
@@ -145,7 +152,9 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<string>] = [Str.getRange("é", Range.new(0, 1))] satisfies [Option<string>];
+	const args13: [Option<string>] = [Str.getRange("é", IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed3) => {
+		return IntegerCrossing.narrowHybrid(crossed3);
+	}))] satisfies [Option<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["multibyte get bad = ", "\n"], args14, [{
 		arg: 0,
@@ -160,7 +169,9 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Option<string>] = [Str.getRange("é", Range.new(0, 2))] satisfies [Option<string>];
+	const args15: [Option<string>] = [Str.getRange("é", IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed4) => {
+		return IntegerCrossing.narrowHybrid(crossed4);
+	}))] satisfies [Option<string>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["multibyte get good = ", "\n"], args16, [{
 		arg: 0,
@@ -175,7 +186,9 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Option<number>] = [Str.find(text, "wörld")] satisfies [Option<number>];
+	const args17: [Option<number | bigint>] = [Option.map(Str.find(text, "wörld"), (crossed5) => {
+		return IntegerCrossing.wideHybrid(crossed5);
+	})] satisfies [Option<number | bigint>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["find = ", "\n"], args18, [{
 		arg: 0,
@@ -190,7 +203,9 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Option<number>] = [Str.find(text, "ö")] satisfies [Option<number>];
+	const args19: [Option<number | bigint>] = [Option.map(Str.find(text, "ö"), (crossed6) => {
+		return IntegerCrossing.wideHybrid(crossed6);
+	})] satisfies [Option<number | bigint>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["find char = ", "\n"], args20, [{
 		arg: 0,
@@ -205,7 +220,9 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>] = [Str.rfind("ababa", "ba")] satisfies [Option<number>];
+	const args21: [Option<number | bigint>] = [Option.map(Str.rfind("ababa", "ba"), (crossed7) => {
+		return IntegerCrossing.wideHybrid(crossed7);
+	})] satisfies [Option<number | bigint>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["rfind = ", "\n"], args22, [{
 		arg: 0,
@@ -220,7 +237,7 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ","), void 0, {
+	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ",", "char"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -251,7 +268,7 @@ export function main(): undefined {
 	let v13!: Arguments;
 	const args25: [string[]] = [Iter.collectVec(Str.split("a1b2c", (character: string): boolean => {
 		return Char.isAsciiDigit(character);
-	}), void 0, {
+	}, "predicate"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -428,8 +445,8 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [string] = [Str.replace("a-b-a", "a", "x")] satisfies [string];
-	const args44: Argument[] = [Fmt.arg(args43[0], Str.Debug.fmt)] satisfies Argument[];
+	const args43: [RustString] = [RustString.replace("a-b-a", "a", "x")] satisfies [RustString];
+	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Debug.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["replace = ", "\n"], args44, [{
 		arg: 0,
 		fill: " ",
@@ -443,8 +460,8 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [string] = [Str.toUppercase("straße")] satisfies [string];
-	const args46: Argument[] = [Fmt.arg(args45[0], Str.Debug.fmt)] satisfies Argument[];
+	const args45: [RustString] = [RustString.toUppercase("straße")] satisfies [RustString];
+	const args46: Argument[] = [Fmt.arg(args45[0], RustString.Debug.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["uppercase sharp s = ", "\n"], args46, [{
 		arg: 0,
 		fill: " ",
@@ -458,8 +475,8 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args47: [string] = [Str.toLowercase("ÉCOLE")] satisfies [string];
-	const args48: Argument[] = [Fmt.arg(args47[0], Str.Debug.fmt)] satisfies Argument[];
+	const args47: [RustString] = [RustString.toLowercase("ÉCOLE")] satisfies [RustString];
+	const args48: Argument[] = [Fmt.arg(args47[0], RustString.Debug.fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["lowercase = ", "\n"], args48, [{
 		arg: 0,
 		fill: " ",
@@ -531,12 +548,13 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v27);
+	const characterChoices: string[] = ["ö", "x"] satisfies string[];
 	let v28!: Arguments;
-	const args55: [boolean] = [Str.contains(text, (character2: string): boolean => {
-		return Char.isUppercase(character2);
-	})] satisfies [boolean];
-	const args56: Argument[] = [Fmt.arg(args55[0], Bool.Debug.fmt)] satisfies Argument[];
-	v28 = Fmt.compose(["contains closure = ", "\n"], args56, [{
+	const args55: [Option<number | bigint>] = [Option.map(Str.find(text, characterChoices), (crossed8) => {
+		return IntegerCrossing.wideHybrid(crossed8);
+	})] satisfies [Option<number | bigint>];
+	const args56: Argument[] = [Fmt.arg(args55[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["find char array = ", "\n"], args56, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -549,9 +567,9 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [boolean] = [Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), "a", "b")] satisfies [boolean];
+	const args57: [boolean] = [Str.endsWith("rustx", Vec.indexRange(characterChoices, RangeFull.new(), panicSite3))] satisfies [boolean];
 	const args58: Argument[] = [Fmt.arg(args57[0], Bool.Debug.fmt)] satisfies Argument[];
-	v29 = Fmt.compose(["ascii comparison = ", "\n"], args58, [{
+	v29 = Fmt.compose(["ends char slice = ", "\n"], args58, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -563,98 +581,82 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v29);
-	loop: for (const item of [
-		["é", "z"] satisfies [string, string],
-		["🦀", "é"] satisfies [string, string],
-		["same", "same"] satisfies [string, string]
-	] satisfies [string, string][]) {
-		const pair: [string, string] = item;
-		let v30!: Arguments;
-		const args59: [OrderingType, [string, string]] = [comparison(pair[0], pair[1]), pair] satisfies [OrderingType, [string, string]];
-		const args60: Argument[] = [Fmt.arg(args59[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args59[0], Ordering.Debug.fmt)] satisfies Argument[];
-		v30 = Fmt.compose([
-			"cmp ",
-			" = ",
-			"\n"
-		], args60, [{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}, {
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}]);
-		print(v30);
-	}
-	loop2: for (const item2 of [
-		"A",
-		"é",
-		"7",
-		" ",
-		"\n"
-	] satisfies string[]) {
-		const character3: string = item2;
-		let v31!: Arguments;
-		const args61: [[boolean, boolean, boolean, boolean, boolean, boolean], string] = [[
-			Char.isAlphabetic(character3),
-			Char.isNumeric(character3),
-			Char.isAlphanumeric(character3),
-			Char.isWhitespace(character3),
-			Char.isUppercase(character3),
-			Char.isLowercase(character3)
-		] satisfies [boolean, boolean, boolean, boolean, boolean, boolean], character3] satisfies [[boolean, boolean, boolean, boolean, boolean, boolean], string];
-		const args62: Argument[] = [Fmt.arg(args61[1], Char.Debug.fmt), Fmt.arg(args61[0], Tuple.Debug<[boolean, boolean, boolean, boolean, boolean, boolean]>([
-			Bool.Debug,
-			Bool.Debug,
-			Bool.Debug,
-			Bool.Debug,
-			Bool.Debug,
-			Bool.Debug
-		]).fmt)] satisfies Argument[];
-		v31 = Fmt.compose([
-			"char classes ",
-			" = ",
-			"\n"
-		], args62, [{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}, {
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}]);
-		print(v31);
-	}
+	let visits: number = 0;
+	let findsUppercase: {
+		"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"] = (character2: string): boolean => {
+		visits = I32.add(visits, 1, panicSite4);
+		return Char.isUppercase(character2);
+	};
+	let v30!: Arguments;
+	const args59: [Option<number | bigint>] = [Option.map(Str.find("abCd", ref(() => {
+		return findsUppercase;
+	}, (value: {
+		"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]) => {
+		findsUppercase = value;
+	}).v), (crossed9) => {
+		return IntegerCrossing.wideHybrid(crossed9);
+	})] satisfies [Option<number | bigint>];
+	const args60: Argument[] = [Fmt.arg(args59[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["find borrowed closure = ", "\n"], args60, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v30);
+	let v31!: Arguments;
+	const args61: [number] = [visits] satisfies [number];
+	const args62: Argument[] = [Fmt.arg(args61[0], I32.Display.fmt)] satisfies Argument[];
+	v31 = Fmt.compose(["borrowed closure visits = ", "\n"], args62, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v31);
+	let splitVisits: number = 0;
+	let splitsDigit: {
+		"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"] = (character3: string): boolean => {
+		splitVisits = I32.add(splitVisits, 1, panicSite5);
+		return Char.isAsciiDigit(character3);
+	};
 	let v32!: Arguments;
-	const args63: [Option<number>] = [Char.toDigit("f", 16)] satisfies [Option<number>];
-	const args64: Argument[] = [Fmt.arg(args63[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v32 = Fmt.compose(["to_digit = ", "\n"], args64, [{
+	const args63: [string[]] = [Iter.collectVec(Str.split("a1b2", ref(() => {
+		return splitsDigit;
+	}, (value2: {
+		"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]) => {
+		splitsDigit = value2;
+	}).v, "predicate"), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
+	const args64: Argument[] = [Fmt.arg(args63[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v32 = Fmt.compose(["split borrowed closure = ", "\n"], args64, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -667,9 +669,9 @@ export function main(): undefined {
 	}]);
 	print(v32);
 	let v33!: Arguments;
-	const args65: [Option<number>] = [Char.toDigit("g", 16)] satisfies [Option<number>];
-	const args66: Argument[] = [Fmt.arg(args65[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v33 = Fmt.compose(["to_digit invalid = ", "\n"], args66, [{
+	const args65: [number] = [splitVisits] satisfies [number];
+	const args66: Argument[] = [Fmt.arg(args65[0], I32.Display.fmt)] satisfies Argument[];
+	v33 = Fmt.compose(["split borrowed closure visits = ", "\n"], args66, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -682,9 +684,11 @@ export function main(): undefined {
 	}]);
 	print(v33);
 	let v34!: Arguments;
-	const args67: [Option<string>] = [Char.fromDigit(15, 16)] satisfies [Option<string>];
-	const args68: Argument[] = [Fmt.arg(args67[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
-	v34 = Fmt.compose(["from_digit = ", "\n"], args68, [{
+	const args67: [boolean] = [Str.contains(text, (character4: string): boolean => {
+		return Char.isUppercase(character4);
+	})] satisfies [boolean];
+	const args68: Argument[] = [Fmt.arg(args67[0], Bool.Debug.fmt)] satisfies Argument[];
+	v34 = Fmt.compose(["contains closure = ", "\n"], args68, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -697,9 +701,9 @@ export function main(): undefined {
 	}]);
 	print(v34);
 	let v35!: Arguments;
-	const args69: [Option<string>] = [Char.fromDigit(16, 16)] satisfies [Option<string>];
-	const args70: Argument[] = [Fmt.arg(args69[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
-	v35 = Fmt.compose(["from_digit invalid = ", "\n"], args70, [{
+	const args69: [boolean] = [Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), "a", "b")] satisfies [boolean];
+	const args70: Argument[] = [Fmt.arg(args69[0], Bool.Debug.fmt)] satisfies Argument[];
+	v35 = Fmt.compose(["ascii comparison = ", "\n"], args70, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -711,30 +715,98 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v35);
-	let built: string = "";
-	const string_: Ref<string> = ref(() => {
-		return built;
-	}, (value: string) => {
-		built = value;
-	});
-	string_.v = Str.pushStr(string_.v, "hello");
-	const string_2: Ref<string> = ref(() => {
-		return built;
-	}, (value2: string) => {
-		built = value2;
-	});
-	string_2.v = Str.push(string_2.v, " ");
-	const crab: string = "🦀";
-	const string_3: Ref<string> = ref(() => {
-		return built;
-	}, (value3: string) => {
-		built = value3;
-	});
-	string_3.v = Str.pushStr(string_3.v, crab);
-	let v36!: Arguments;
-	const args71: [string] = [built] satisfies [string];
-	const args72: Argument[] = [Fmt.arg(args71[0], Str.Debug.fmt)] satisfies Argument[];
-	v36 = Fmt.compose(["built = ", "\n"], args72, [{
+	loop: for (const item of [
+		["é", "z"] satisfies [string, string],
+		["🦀", "é"] satisfies [string, string],
+		["same", "same"] satisfies [string, string]
+	] satisfies [string, string][]) {
+		const pair: [string, string] = item;
+		let v36!: Arguments;
+		const args71: [OrderingType, [string, string]] = [comparison(pair[0], pair[1]), pair] satisfies [OrderingType, [string, string]];
+		const args72: Argument[] = [Fmt.arg(args71[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args71[0], Ordering.Debug.fmt)] satisfies Argument[];
+		v36 = Fmt.compose([
+			"cmp ",
+			" = ",
+			"\n"
+		], args72, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v36);
+	}
+	loop2: for (const item2 of [
+		"A",
+		"é",
+		"7",
+		" ",
+		"\n"
+	] satisfies string[]) {
+		const character5: string = item2;
+		let v37!: Arguments;
+		const args73: [[boolean, boolean, boolean, boolean, boolean, boolean], string] = [[
+			Char.isAlphabetic(character5),
+			Char.isNumeric(character5),
+			Char.isAlphanumeric(character5),
+			Char.isWhitespace(character5),
+			Char.isUppercase(character5),
+			Char.isLowercase(character5)
+		] satisfies [boolean, boolean, boolean, boolean, boolean, boolean], character5] satisfies [[boolean, boolean, boolean, boolean, boolean, boolean], string];
+		const args74: Argument[] = [Fmt.arg(args73[1], Char.Debug.fmt), Fmt.arg(args73[0], Tuple.Debug<[boolean, boolean, boolean, boolean, boolean, boolean]>([
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug
+		]).fmt)] satisfies Argument[];
+		v37 = Fmt.compose([
+			"char classes ",
+			" = ",
+			"\n"
+		], args74, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v37);
+	}
+	let v38!: Arguments;
+	const args75: [Option<number>] = [Char.toDigit("f", 16)] satisfies [Option<number>];
+	const args76: Argument[] = [Fmt.arg(args75[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v38 = Fmt.compose(["to_digit = ", "\n"], args76, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -745,28 +817,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v36);
-	let v37!: Arguments;
-	let v38!: string;
-	v38 = format(Fmt.compose(["key:7"], [], []));
-	const args73: [string] = [v38] satisfies [string];
-	const args74: Argument[] = [Fmt.arg(args73[0], Str.Debug.fmt)] satisfies Argument[];
-	v37 = Fmt.compose(["format concat = ", "\n"], args74, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v37);
+	print(v38);
 	let v39!: Arguments;
-	const args75: [string] = [Str.repeat("ab", 3)] satisfies [string];
-	const args76: Argument[] = [Fmt.arg(args75[0], Str.Debug.fmt)] satisfies Argument[];
-	v39 = Fmt.compose(["repeat = ", "\n"], args76, [{
+	const args77: [Option<number>] = [Char.toDigit("g", 16)] satisfies [Option<number>];
+	const args78: Argument[] = [Fmt.arg(args77[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v39 = Fmt.compose(["to_digit invalid = ", "\n"], args78, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -779,9 +834,9 @@ export function main(): undefined {
 	}]);
 	print(v39);
 	let v40!: Arguments;
-	const args77: [Option<[string, string]>] = [Str.splitOnce("key=value", "=")] satisfies [Option<[string, string]>];
-	const args78: Argument[] = [Fmt.arg(args77[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
-	v40 = Fmt.compose(["split_once some = ", "\n"], args78, [{
+	const args79: [Option<string>] = [Char.fromDigit(15, 16)] satisfies [Option<string>];
+	const args80: Argument[] = [Fmt.arg(args79[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v40 = Fmt.compose(["from_digit = ", "\n"], args80, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -794,9 +849,9 @@ export function main(): undefined {
 	}]);
 	print(v40);
 	let v41!: Arguments;
-	const args79: [Option<[string, string]>] = [Str.splitOnce("key", "=")] satisfies [Option<[string, string]>];
-	const args80: Argument[] = [Fmt.arg(args79[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
-	v41 = Fmt.compose(["split_once none = ", "\n"], args80, [{
+	const args81: [Option<string>] = [Char.fromDigit(16, 16)] satisfies [Option<string>];
+	const args82: Argument[] = [Fmt.arg(args81[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v41 = Fmt.compose(["from_digit invalid = ", "\n"], args82, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -808,10 +863,30 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v41);
+	let built: RustString = RustString.new();
+	const string_: Ref<RustString> = ref(() => {
+		return built;
+	}, (value3: RustString) => {
+		built = value3;
+	});
+	string_.v = RustString.pushStr(string_.v, "hello");
+	const string_2: Ref<RustString> = ref(() => {
+		return built;
+	}, (value4: RustString) => {
+		built = value4;
+	});
+	string_2.v = RustString.push(string_2.v, " ");
+	const crab: string = "🦀";
+	const string_3: Ref<RustString> = ref(() => {
+		return built;
+	}, (value5: RustString) => {
+		built = value5;
+	});
+	string_3.v = RustString.pushStr(string_3.v, crab);
 	let v42!: Arguments;
-	const args81: [Result<number, ParseIntError>] = [I32.fromStr("42")] satisfies [Result<number, ParseIntError>];
-	const args82: Argument[] = [Fmt.arg(args81[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v42 = Fmt.compose(["parse ok = ", "\n"], args82, [{
+	const args83: [RustString] = [built] satisfies [RustString];
+	const args84: Argument[] = [Fmt.arg(args83[0], RustString.Debug.fmt)] satisfies Argument[];
+	v42 = Fmt.compose(["built = ", "\n"], args84, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -824,9 +899,11 @@ export function main(): undefined {
 	}]);
 	print(v42);
 	let v43!: Arguments;
-	const args83: [Result<number, ParseIntError>] = [I32.fromStr("four")] satisfies [Result<number, ParseIntError>];
-	const args84: Argument[] = [Fmt.arg(args83[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v43 = Fmt.compose(["parse bad = ", "\n"], args84, [{
+	let v44!: RustString;
+	v44 = RustString.format(Fmt.compose(["key:7"], [], []));
+	const args85: [RustString] = [v44] satisfies [RustString];
+	const args86: Argument[] = [Fmt.arg(args85[0], RustString.Debug.fmt)] satisfies Argument[];
+	v43 = Fmt.compose(["format concat = ", "\n"], args86, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -838,40 +915,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v43);
-	let v44!: Arguments;
-	const args85: [number] = [Vec.index(Str.asBytes("é"), 0, panicSite3)] satisfies [number];
-	const args86: Argument[] = [Fmt.arg(args85[0], U8.Debug.fmt)] satisfies Argument[];
-	v44 = Fmt.compose(["first byte = ", "\n"], args86, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v44);
 	let v45!: Arguments;
-	const args87: [number, number] = [Char.lenUtf8("a"), Char.lenUtf8("🦀")] satisfies [number, number];
-	const args88: Argument[] = [Fmt.arg(args87[0], Usize.Debug.fmt), Fmt.arg(args87[1], Usize.Debug.fmt)] satisfies Argument[];
-	v45 = Fmt.compose([
-		"char len utf8 = ",
-		" ",
-		"\n"
-	], args88, [{
+	const args87: [RustString] = [RustString.repeat("ab", IntegerCrossing.narrowHybrid(3))] satisfies [RustString];
+	const args88: Argument[] = [Fmt.arg(args87[0], RustString.Debug.fmt)] satisfies Argument[];
+	v45 = Fmt.compose(["repeat = ", "\n"], args88, [{
 		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
 		fill: " ",
 		align: null,
 		sign: null,
@@ -883,13 +931,88 @@ export function main(): undefined {
 	}]);
 	print(v45);
 	let v46!: Arguments;
-	const args89: [string, string] = [Str.toAsciiUppercase("Rust"), Str.toAsciiLowercase("Rust")] satisfies [string, string];
-	const args90: Argument[] = [Fmt.arg(args89[0], Str.Debug.fmt), Fmt.arg(args89[1], Str.Debug.fmt)] satisfies Argument[];
-	v46 = Fmt.compose([
-		"ascii cases = ",
+	const args89: [Option<[string, string]>] = [Str.splitOnce("key=value", "=")] satisfies [Option<[string, string]>];
+	const args90: Argument[] = [Fmt.arg(args89[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v46 = Fmt.compose(["split_once some = ", "\n"], args90, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v46);
+	let v47!: Arguments;
+	const args91: [Option<[string, string]>] = [Str.splitOnce("key", "=")] satisfies [Option<[string, string]>];
+	const args92: Argument[] = [Fmt.arg(args91[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v47 = Fmt.compose(["split_once none = ", "\n"], args92, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v47);
+	let v48!: Arguments;
+	const args93: [Result<number, ParseIntError>] = [I32.fromStr("42")] satisfies [Result<number, ParseIntError>];
+	const args94: Argument[] = [Fmt.arg(args93[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v48 = Fmt.compose(["parse ok = ", "\n"], args94, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v48);
+	let v49!: Arguments;
+	const args95: [Result<number, ParseIntError>] = [I32.fromStr("four")] satisfies [Result<number, ParseIntError>];
+	const args96: Argument[] = [Fmt.arg(args95[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v49 = Fmt.compose(["parse bad = ", "\n"], args96, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v49);
+	let v50!: Arguments;
+	const args97: [number] = [Vec.index(Str.asBytes("é"), IntegerCrossing.narrowHybrid(0), panicSite6)] satisfies [number];
+	const args98: Argument[] = [Fmt.arg(args97[0], U8.Debug.fmt)] satisfies Argument[];
+	v50 = Fmt.compose(["first byte = ", "\n"], args98, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v50);
+	let v51!: Arguments;
+	const args99: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Char.lenUtf8("a")), IntegerCrossing.wideHybrid(Char.lenUtf8("🦀"))] satisfies [number | bigint, number | bigint];
+	const args100: Argument[] = [Fmt.arg(args99[0], Usize.Debug.fmt), Fmt.arg(args99[1], Usize.Debug.fmt)] satisfies Argument[];
+	v51 = Fmt.compose([
+		"char len utf8 = ",
 		" ",
 		"\n"
-	], args90, [{
+	], args100, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -910,11 +1033,40 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v46);
-	let v47!: Arguments;
-	const args91: [boolean] = [Str.eqIgnoreAsciiCase("Rust", "rUsT")] satisfies [boolean];
-	const args92: Argument[] = [Fmt.arg(args91[0], Bool.Debug.fmt)] satisfies Argument[];
-	v47 = Fmt.compose(["eq ignore ascii = ", "\n"], args92, [{
+	print(v51);
+	let v52!: Arguments;
+	const args101: [RustString, RustString] = [RustString.toAsciiUppercase("Rust"), RustString.toAsciiLowercase("Rust")] satisfies [RustString, RustString];
+	const args102: Argument[] = [Fmt.arg(args101[0], RustString.Debug.fmt), Fmt.arg(args101[1], RustString.Debug.fmt)] satisfies Argument[];
+	v52 = Fmt.compose([
+		"ascii cases = ",
+		" ",
+		"\n"
+	], args102, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v52);
+	let v53!: Arguments;
+	const args103: [boolean] = [Str.eqIgnoreAsciiCase("Rust", "rUsT")] satisfies [boolean];
+	const args104: Argument[] = [Fmt.arg(args103[0], Bool.Debug.fmt)] satisfies Argument[];
+	v53 = Fmt.compose(["eq ignore ascii = ", "\n"], args104, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -925,6 +1077,6 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v47);
+	print(v53);
 	return;
 }

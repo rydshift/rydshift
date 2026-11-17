@@ -1,0 +1,373 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Tuple, deref, Discriminant, HashMap, VecDeque, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RandomState, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_containers.rs", 17, 41);
+const panicSite1 = Location.at("fixtures/src/closure_containers.rs", 23, 5);
+const panicSite2 = Location.at("fixtures/src/closure_containers.rs", 27, 39);
+const panicSite3 = Location.at("fixtures/src/closure_containers.rs", 31, 41);
+const panicSite4 = Location.at("fixtures/src/closure_containers.rs", 41, 28);
+const panicSite5 = Location.at("fixtures/src/closure_containers.rs", 50, 13);
+function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<F>(value: HashMap<number, F, RandomState>, drop0?: (value: F) => void): void {
+	for (const entry of value) {
+		if (drop0 !== void 0) {
+			drop0(entry[1]);
+		}
+	}
+}
+function dropGlue2<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue3(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function each<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: F[], drop0?: (value: F) => void): [number, number | bigint] {
+	{
+		let unwound = false;
+		try {
+			return [Iter.sum(Iter.map(Vec.iter(functions), (function_: F): number => {
+				return function_(panicSite0, Location.std().library.fnCall);
+			}), U8), IntegerCrossing.wideHybrid(Vec.capacity(functions))] satisfies [number, number | bigint];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(functions, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(functions, drop0);
+			}
+		}
+	}
+}
+function boxed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(panicSite1, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function keyed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: HashMap<number, F, RandomState>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return Iter.sum(Iter.map(HashMap.values(functions), (function_: F): number => {
+				return function_(panicSite2, Location.std().library.fnCall);
+			}), U8);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(functions, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(functions, drop0);
+			}
+		}
+	}
+}
+function queued<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: VecDeque<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return Iter.sum(Iter.map(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
+				return deref(function_)(panicSite3, Location.std().library.fnMutCallMut);
+			}), U8);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(functions, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(functions, drop0);
+			}
+		}
+	}
+}
+function handedBack<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: unknown = Vec.new() satisfies unknown;
+			live = false;
+			return Vec.made([function_] satisfies F[], layout0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const owned: Noisy = { 0: 1 } satisfies Noisy;
+	{
+		let unwound2 = false;
+		try {
+			let functions: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"][] = Vec.withCapacity(4, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "fixtures::closure_containers::main::{{closure}}",
+				identity: "1c6d65b165fdc53abbd948b3251ddc99",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const s: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"][] = functions;
+			const owned2: number = owned[0];
+			Vec.push(s, (): number => {
+				return U8.Add.add(owned2, 1, panicSite4);
+			});
+			let v!: Arguments;
+			const args: [[number, number | bigint]] = [each<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(functions)] satisfies [[number, number | bigint]];
+			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([U8.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const args3: [number] = [boxed<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>((): number => {
+				return 2;
+			})] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			const captured: Noisy = { 0: 3 } satisfies Noisy;
+			{
+				let unwound = false;
+				try {
+					let v3!: Arguments;
+					const captured2: number = captured[0];
+					const args5: [number] = [keyed<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(HashMap.from([[1, (): number => {
+						return captured2;
+					}] satisfies [number, {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]]] satisfies [number, {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]][], U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, {
+						size: 2,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "(u8, fixtures::closure_containers::main::{{closure}})",
+						identity: "d6a849301b0cc5c3b695a03309ab52f4",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE))] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let counter: number = 0;
+					let v4!: Arguments;
+					const args7: [number] = [queued<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(VecDeque.from([(): number => {
+						counter = U8.add(counter, 1, panicSite5);
+						return counter;
+					}] satisfies {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"][], {
+						size: 8,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::closure_containers::main::{{closure}}",
+						identity: "47f5ab61111f35e03a7ea6760bcd4bb7",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}))] satisfies [number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const back: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"][] = handedBack<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>((): number => {
+						return 7;
+					}, {
+						size: 0,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "fixtures::closure_containers::main::{{closure}}",
+						identity: "9ee00dc2a3678d885217e0c93c56cea9",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v5!: Arguments;
+					const args9: [number] = [Option.unwrapOr(Option.map(Vec.first(back), (function_: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]): number => {
+						return function_();
+					}), 0)] satisfies [number];
+					const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", " end\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue3(captured);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue3(captured);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue3(owned);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue3(owned);
+			}
+		}
+	}
+}

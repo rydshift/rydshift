@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Cell, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Cell, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, Entry, BTreeEntry, RandomState, ArrayIter, SpliceIter, MapIter, FilterIter, TakeIter, SkipIter, ScanIter, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, impl3 as impl3_2, impl4, cmp, impl6, impl7, drop as drop_3, mark } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -233,7 +233,7 @@ function ownedClosures(): undefined {
 	let filled: Loud[] = [held, s] satisfies Loud[];
 	let live2 = true;
 	{
-		let unwound37 = false;
+		let unwound35 = false;
 		try {
 			const slice: Loud[] = filled;
 			const s2: Loud[] | SliceMut<Loud> = Vec.sliceMut(slice, 0, Vec.len(slice));
@@ -305,7 +305,7 @@ function ownedClosures(): undefined {
 			const cell2: Cell<Loud> = Cell.new({ 0: "cell old" } satisfies Loud);
 			let live4 = true;
 			{
-				let unwound36 = false;
+				let unwound34 = false;
 				try {
 					Cell.set(cell2, { 0: "cell new" } satisfies Loud, dropGlue2);
 					live4 = false;
@@ -357,7 +357,7 @@ function ownedClosures(): undefined {
 					const adapted: MapIter<number, number> = Iter.map(s3, v3);
 					let live6 = true;
 					{
-						let unwound35 = false;
+						let unwound33 = false;
 						try {
 							live6 = false;
 							Iter.drop(adapted);
@@ -483,7 +483,7 @@ function ownedClosures(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let s6!: {
@@ -517,7 +517,7 @@ function ownedClosures(): undefined {
 							const scanned: ScanIter<number, Loud[], number, Loud[]> = Iter.scan<number, Loud[], number>(s5, held2, s6, dropGlue5);
 							let live9 = true;
 							{
-								let unwound34 = false;
+								let unwound32 = false;
 								try {
 									live9 = false;
 									Iter.drop(scanned);
@@ -747,7 +747,7 @@ function ownedClosures(): undefined {
 									const made6: Loud[] = v15;
 									let live13 = true;
 									{
-										let unwound33 = false;
+										let unwound31 = false;
 										try {
 											live13 = false;
 											dropGlue3(made6);
@@ -939,7 +939,7 @@ function ownedClosures(): undefined {
 											const chosen: Loud = v17;
 											let live19 = true;
 											{
-												let unwound32 = false;
+												let unwound30 = false;
 												try {
 													let v18!: Arguments;
 													const args5: [string] = [chosen[0]] satisfies [string];
@@ -958,45 +958,46 @@ function ownedClosures(): undefined {
 													print(v18);
 													live19 = false;
 													dropGlue2(chosen);
-													const held9: Loud = { 0: "max by left" } satisfies Loud;
-													let s16!: Loud;
-													let s17!: {
+													const held8: Loud = { 0: "max by left" } satisfies Loud;
+													let s15!: Loud;
+													let s16!: {
+														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+													}["call"];
+													let live20 = true;
+													{
+														let unwound22 = false;
+														try {
+															s15 = { 0: "max by right" } satisfies Loud;
+															s16 = pointed$1743228593190514389_48094;
+															live20 = false;
+														} catch (thrown22) {
+															unwound22 = true;
+															unwinding(thrown22, () => {
+																if (live20) {
+																	dropGlue2(held8);
+																}
+															});
+															throw thrown22;
+														} finally {
+															if (!unwound22) {
+																if (live20) {
+																	dropGlue2(held8);
+																}
+															}
+														}
+													}
+													dropGlue2(Cmp.maxBy(held8, s15, s16, dropGlue2));
+													const held9: Loud = { 0: "min by left" } satisfies Loud;
+													let s17!: Loud;
+													let s18!: {
 														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
 													}["call"];
 													let live21 = true;
 													{
 														let unwound23 = false;
 														try {
-															const held8: Loud = { 0: "max by right" } satisfies Loud;
-															let s15!: {
-																"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
-															}["call"];
-															let live20 = true;
-															{
-																let unwound22 = false;
-																try {
-																	s15 = (argument0_: Loud, argument1_: Loud): OrderingType => {
-																		return cmp(argument0_, argument1_);
-																	};
-																	live20 = false;
-																} catch (thrown22) {
-																	unwound22 = true;
-																	unwinding(thrown22, () => {
-																		if (live20) {
-																			dropGlue2(held8);
-																		}
-																	});
-																	throw thrown22;
-																} finally {
-																	if (!unwound22) {
-																		if (live20) {
-																			dropGlue2(held8);
-																		}
-																	}
-																}
-															}
-															s16 = held8;
-															s17 = s15;
+															s17 = { 0: "min by right" } satisfies Loud;
+															s18 = pointed$1743228593190514389_48105;
 															live21 = false;
 														} catch (thrown23) {
 															unwound23 = true;
@@ -1014,26 +1015,26 @@ function ownedClosures(): undefined {
 															}
 														}
 													}
-													dropGlue2(Cmp.maxBy(held9, s16, s17, dropGlue2));
-													const held11: Loud = { 0: "min by left" } satisfies Loud;
-													let s19!: Loud;
-													let s20!: {
-														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+													dropGlue2(Cmp.minBy(held9, s17, s18, dropGlue2));
+													const held11: Loud = { 0: "max key left" } satisfies Loud;
+													let s20!: Loud;
+													let s21!: {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
 													}["call"];
 													let live23 = true;
 													{
 														let unwound25 = false;
 														try {
-															const held10: Loud = { 0: "min by right" } satisfies Loud;
-															let s18!: {
-																"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+															const held10: Loud = { 0: "max key right" } satisfies Loud;
+															let s19!: {
+																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
 															}["call"];
 															let live22 = true;
 															{
 																let unwound24 = false;
 																try {
-																	s18 = (argument0_2: Loud, argument1_2: Loud): OrderingType => {
-																		return cmp(argument0_2, argument1_2);
+																	s19 = (value7: Loud): Loud => {
+																		return { 0: value7[0] } satisfies Loud;
 																	};
 																	live22 = false;
 																} catch (thrown24) {
@@ -1052,8 +1053,8 @@ function ownedClosures(): undefined {
 																	}
 																}
 															}
-															s19 = held10;
-															s20 = s18;
+															s20 = held10;
+															s21 = s19;
 															live23 = false;
 														} catch (thrown25) {
 															unwound25 = true;
@@ -1071,74 +1072,17 @@ function ownedClosures(): undefined {
 															}
 														}
 													}
-													dropGlue2(Cmp.minBy(held11, s19, s20, dropGlue2));
-													const held13: Loud = { 0: "max key left" } satisfies Loud;
-													let s22!: Loud;
-													let s23!: {
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
-													}["call"];
-													let live25 = true;
-													{
-														let unwound27 = false;
-														try {
-															const held12: Loud = { 0: "max key right" } satisfies Loud;
-															let s21!: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
-															}["call"];
-															let live24 = true;
-															{
-																let unwound26 = false;
-																try {
-																	s21 = (value7: Loud): Loud => {
-																		return { 0: value7[0] } satisfies Loud;
-																	};
-																	live24 = false;
-																} catch (thrown26) {
-																	unwound26 = true;
-																	unwinding(thrown26, () => {
-																		if (live24) {
-																			dropGlue2(held12);
-																		}
-																	});
-																	throw thrown26;
-																} finally {
-																	if (!unwound26) {
-																		if (live24) {
-																			dropGlue2(held12);
-																		}
-																	}
-																}
-															}
-															s22 = held12;
-															s23 = s21;
-															live25 = false;
-														} catch (thrown27) {
-															unwound27 = true;
-															unwinding(thrown27, () => {
-																if (live25) {
-																	dropGlue2(held13);
-																}
-															});
-															throw thrown27;
-														} finally {
-															if (!unwound27) {
-																if (live25) {
-																	dropGlue2(held13);
-																}
-															}
-														}
-													}
-													dropGlue2(Cmp.maxByKey(held13, s22, s23, impl7, dropGlue2, dropGlue2));
-													const s24: Option<number> = some(1);
+													dropGlue2(Cmp.maxByKey(held11, s20, s21, impl7, dropGlue2, dropGlue2));
+													const s22: Option<number> = some(1);
 													let v19!: Remade<{
 														"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 													}["call"]>;
 													const capture13: Loud = { 0: "inspect closure" } satisfies Loud;
-													let live26 = true;
+													let live24 = true;
 													{
-														let unwound28 = false;
+														let unwound26 = false;
 														try {
-															live26 = false;
+															live24 = false;
 															const make7 = (capture14: Loud): Remade<{
 																"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 															}["call"]> => {
@@ -1157,17 +1101,17 @@ function ownedClosures(): undefined {
 																});
 															};
 															v19 = make7(capture13);
-														} catch (thrown28) {
-															unwound28 = true;
-															unwinding(thrown28, () => {
-																if (live26) {
+														} catch (thrown26) {
+															unwound26 = true;
+															unwinding(thrown26, () => {
+																if (live24) {
 																	dropGlue2(capture13);
 																}
 															});
-															throw thrown28;
+															throw thrown26;
 														} finally {
-															if (!unwound28) {
-																if (live26) {
+															if (!unwound26) {
+																if (live24) {
 																	dropGlue2(capture13);
 																}
 															}
@@ -1178,17 +1122,17 @@ function ownedClosures(): undefined {
 													}["call"]> = v19;
 													let v20!: Option<number>;
 													{
-														let unwound29 = false;
+														let unwound27 = false;
 														try {
-															v20 = Option.inspect(s24, closure6);
-														} catch (thrown29) {
-															unwound29 = true;
-															unwinding(thrown29, () => {
+															v20 = Option.inspect(s22, closure6);
+														} catch (thrown27) {
+															unwound27 = true;
+															unwinding(thrown27, () => {
 																Closure.drop(closure6);
 															});
-															throw thrown29;
+															throw thrown27;
 														} finally {
-															if (!unwound29) {
+															if (!unwound27) {
 																Closure.drop(closure6);
 															}
 														}
@@ -1200,17 +1144,17 @@ function ownedClosures(): undefined {
 														2
 													] satisfies number[];
 													const slice2: number[] = values;
-													const s25: number[] | SliceMut<number> = Vec.sliceMut(slice2, 0, Vec.len(slice2));
-													const s26 = IntegerCrossing.narrowHybrid(1);
+													const s23: number[] | SliceMut<number> = Vec.sliceMut(slice2, 0, Vec.len(slice2));
+													const s24 = IntegerCrossing.narrowHybrid(1);
 													let v21!: Remade<{
 														"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 													}["call"]>;
 													const capture15: Loud = { 0: "selection closure" } satisfies Loud;
-													let live27 = true;
+													let live25 = true;
 													{
-														let unwound30 = false;
+														let unwound28 = false;
 														try {
-															live27 = false;
+															live25 = false;
 															const make8 = (capture16: Loud): Remade<{
 																"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 															}["call"]> => {
@@ -1229,17 +1173,17 @@ function ownedClosures(): undefined {
 																});
 															};
 															v21 = make8(capture15);
-														} catch (thrown30) {
-															unwound30 = true;
-															unwinding(thrown30, () => {
-																if (live27) {
+														} catch (thrown28) {
+															unwound28 = true;
+															unwinding(thrown28, () => {
+																if (live25) {
 																	dropGlue2(capture15);
 																}
 															});
-															throw thrown30;
+															throw thrown28;
 														} finally {
-															if (!unwound30) {
-																if (live27) {
+															if (!unwound28) {
+																if (live25) {
 																	dropGlue2(capture15);
 																}
 															}
@@ -1250,9 +1194,9 @@ function ownedClosures(): undefined {
 													}["call"]> = v21;
 													let v22!: [number[] | SliceMut<number>, Ref<number>, number[] | SliceMut<number>];
 													{
-														let unwound31 = false;
+														let unwound29 = false;
 														try {
-															v22 = Vec.selectNthUnstableByKey(s25, s26, closure7, I32.PartialOrd, {
+															v22 = Vec.selectNthUnstableByKey(s23, s24, closure7, I32.PartialOrd, {
 																size: 4,
 																align: 4,
 																copy: true,
@@ -1261,14 +1205,14 @@ function ownedClosures(): undefined {
 																identity: "a77070c6165673104bf2e9da707ee6e0",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															});
-														} catch (thrown31) {
-															unwound31 = true;
-															unwinding(thrown31, () => {
+														} catch (thrown29) {
+															unwound29 = true;
+															unwinding(thrown29, () => {
 																Closure.drop(closure7);
 															});
-															throw thrown31;
+															throw thrown29;
 														} finally {
-															if (!unwound31) {
+															if (!unwound29) {
 																Closure.drop(closure7);
 															}
 														}
@@ -1306,96 +1250,96 @@ function ownedClosures(): undefined {
 													}]);
 													print(v23);
 													return;
-												} catch (thrown32) {
-													unwound32 = true;
-													unwinding(thrown32, () => {
+												} catch (thrown30) {
+													unwound30 = true;
+													unwinding(thrown30, () => {
 														if (live19) {
 															dropGlue2(chosen);
 														}
 													});
-													throw thrown32;
+													throw thrown30;
 												} finally {
-													if (!unwound32) {
+													if (!unwound30) {
 														if (live19) {
 															dropGlue2(chosen);
 														}
 													}
 												}
 											}
-										} catch (thrown33) {
-											unwound33 = true;
-											unwinding(thrown33, () => {
+										} catch (thrown31) {
+											unwound31 = true;
+											unwinding(thrown31, () => {
 												if (live13) {
 													dropGlue3(made6);
 												}
 											});
-											throw thrown33;
+											throw thrown31;
 										} finally {
-											if (!unwound33) {
+											if (!unwound31) {
 												if (live13) {
 													dropGlue3(made6);
 												}
 											}
 										}
 									}
-								} catch (thrown34) {
-									unwound34 = true;
-									unwinding(thrown34, () => {
+								} catch (thrown32) {
+									unwound32 = true;
+									unwinding(thrown32, () => {
 										if (live9) {
 											Iter.drop(scanned);
 										}
 									});
-									throw thrown34;
+									throw thrown32;
 								} finally {
-									if (!unwound34) {
+									if (!unwound32) {
 										if (live9) {
 											Iter.drop(scanned);
 										}
 									}
 								}
 							}
-						} catch (thrown35) {
-							unwound35 = true;
-							unwinding(thrown35, () => {
+						} catch (thrown33) {
+							unwound33 = true;
+							unwinding(thrown33, () => {
 								if (live6) {
 									Iter.drop(adapted);
 								}
 							});
-							throw thrown35;
+							throw thrown33;
 						} finally {
-							if (!unwound35) {
+							if (!unwound33) {
 								if (live6) {
 									Iter.drop(adapted);
 								}
 							}
 						}
 					}
-				} catch (thrown36) {
-					unwound36 = true;
-					unwinding(thrown36, () => {
+				} catch (thrown34) {
+					unwound34 = true;
+					unwinding(thrown34, () => {
 						if (live4) {
 							dropGlue6(cell2);
 						}
 					});
-					throw thrown36;
+					throw thrown34;
 				} finally {
-					if (!unwound36) {
+					if (!unwound34) {
 						if (live4) {
 							dropGlue6(cell2);
 						}
 					}
 				}
 			}
-		} catch (thrown37) {
-			unwound37 = true;
-			unwinding(thrown37, () => {
+		} catch (thrown35) {
+			unwound35 = true;
+			unwinding(thrown35, () => {
 				if (live2) {
 					dropGlue3(filled);
 				}
 			});
-			throw thrown37;
+			throw thrown35;
 		} finally {
-			if (!unwound37) {
+			if (!unwound35) {
 				if (live2) {
 					dropGlue3(filled);
 				}
@@ -1441,7 +1385,7 @@ function sequences(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Loud",
-		identity: "9a9c959339e2d14ff422fa11ae43a275",
+		identity: "73a8d1d3932ea33c67876ac8048cb031",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1516,7 +1460,7 @@ function sequences(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Loud",
-				identity: "9a9c959339e2d14ff422fa11ae43a275",
+				identity: "73a8d1d3932ea33c67876ac8048cb031",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -1561,7 +1505,7 @@ function sequences(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Loud",
-						identity: "9a9c959339e2d14ff422fa11ae43a275",
+						identity: "73a8d1d3932ea33c67876ac8048cb031",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
@@ -1669,7 +1613,7 @@ function sequences(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							{
@@ -1807,7 +1751,7 @@ function sequences(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Loud",
-										identity: "9a9c959339e2d14ff422fa11ae43a275",
+										identity: "73a8d1d3932ea33c67876ac8048cb031",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
@@ -1885,7 +1829,7 @@ function sequences(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Loud",
-												identity: "9a9c959339e2d14ff422fa11ae43a275",
+												identity: "73a8d1d3932ea33c67876ac8048cb031",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											{
@@ -2029,7 +1973,7 @@ function sequences(): undefined {
 														copy: false,
 														freeze: true,
 														name: "testground::kit::Loud",
-														identity: "9a9c959339e2d14ff422fa11ae43a275",
+														identity: "73a8d1d3932ea33c67876ac8048cb031",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													{
@@ -2143,7 +2087,7 @@ function sequences(): undefined {
 																copy: false,
 																freeze: true,
 																name: "testground::kit::Loud",
-																identity: "9a9c959339e2d14ff422fa11ae43a275",
+																identity: "73a8d1d3932ea33c67876ac8048cb031",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															});
 															{
@@ -2188,7 +2132,7 @@ function sequences(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground::kit::Loud",
-																		identity: "9a9c959339e2d14ff422fa11ae43a275",
+																		identity: "73a8d1d3932ea33c67876ac8048cb031",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	});
 																	{
@@ -2327,7 +2271,7 @@ function sequences(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "testground::kit::Loud",
-																				identity: "9a9c959339e2d14ff422fa11ae43a275",
+																				identity: "73a8d1d3932ea33c67876ac8048cb031",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			});
 																			{
@@ -2433,7 +2377,7 @@ function sequences(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "testground::kit::Loud",
-																				identity: "9a9c959339e2d14ff422fa11ae43a275",
+																				identity: "73a8d1d3932ea33c67876ac8048cb031",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			});
 																			{
@@ -2506,7 +2450,7 @@ function sequences(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "testground::kit::Loud",
-																				identity: "9a9c959339e2d14ff422fa11ae43a275",
+																				identity: "73a8d1d3932ea33c67876ac8048cb031",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			});
 																			{
@@ -2550,7 +2494,7 @@ function sequences(): undefined {
 																						copy: false,
 																						freeze: true,
 																						name: "testground::kit::Loud",
-																						identity: "9a9c959339e2d14ff422fa11ae43a275",
+																						identity: "73a8d1d3932ea33c67876ac8048cb031",
 																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																					});
 																					{
@@ -2594,7 +2538,7 @@ function sequences(): undefined {
 																								copy: false,
 																								freeze: true,
 																								name: "testground::kit::Loud",
-																								identity: "9a9c959339e2d14ff422fa11ae43a275",
+																								identity: "73a8d1d3932ea33c67876ac8048cb031",
 																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																							});
 																							{
@@ -2701,7 +2645,7 @@ function sequences(): undefined {
 																										copy: false,
 																										freeze: true,
 																										name: "testground::kit::Loud",
-																										identity: "9a9c959339e2d14ff422fa11ae43a275",
+																										identity: "73a8d1d3932ea33c67876ac8048cb031",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									});
 																									{
@@ -2805,7 +2749,7 @@ function sequences(): undefined {
 																										copy: false,
 																										freeze: true,
 																										name: "testground::kit::Loud",
-																										identity: "9a9c959339e2d14ff422fa11ae43a275",
+																										identity: "73a8d1d3932ea33c67876ac8048cb031",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									}), dropGlue2);
 																									{
@@ -2893,7 +2837,7 @@ function sequences(): undefined {
 																										copy: false,
 																										freeze: true,
 																										name: "testground::kit::Loud",
-																										identity: "9a9c959339e2d14ff422fa11ae43a275",
+																										identity: "73a8d1d3932ea33c67876ac8048cb031",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									}), dropGlue2);
 																									let s54!: number;
@@ -3005,7 +2949,7 @@ function sequences(): undefined {
 																										copy: false,
 																										freeze: true,
 																										name: "testground::kit::Loud",
-																										identity: "9a9c959339e2d14ff422fa11ae43a275",
+																										identity: "73a8d1d3932ea33c67876ac8048cb031",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									}), dropGlue2);
 																									let s59!: {
@@ -3121,7 +3065,7 @@ function sequences(): undefined {
 																										copy: false,
 																										freeze: true,
 																										name: "testground::kit::Loud",
-																										identity: "9a9c959339e2d14ff422fa11ae43a275",
+																										identity: "73a8d1d3932ea33c67876ac8048cb031",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									}), dropGlue2);
 																									let s64!: number;
@@ -3328,7 +3272,7 @@ function keyed(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::kit::Loud, testground::kit::Loud)",
-		identity: "fa80d256b034748ed42d70e95b40b20e",
+		identity: "21619e7492d0be38b689094b5e74e2f2",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Loud, Loud, RandomState>;
 	{
@@ -4056,7 +4000,7 @@ function keyed(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(testground::kit::Loud, testground::kit::Loud)",
-						identity: "fa80d256b034748ed42d70e95b40b20e",
+						identity: "21619e7492d0be38b689094b5e74e2f2",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, {
 						key: dropGlue2,
@@ -4088,7 +4032,7 @@ function keyed(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(&str, testground::kit::Loud)",
-								identity: "47ed48b1709ce50efd485029065f5618",
+								identity: "e3d3e492cb91849dc5c153a6b37213dd",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, { value: dropGlue2 });
 							{
@@ -4111,7 +4055,7 @@ function keyed(): undefined {
 										copy: false,
 										freeze: true,
 										name: "(testground::kit::Loud, i32)",
-										identity: "e32f37d80987045d8fb0f24fbe6a622e",
+										identity: "69d2bf864dd3befae5afc434ea71b046",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, { key: dropGlue2 });
 									{
@@ -4134,7 +4078,7 @@ function keyed(): undefined {
 												copy: false,
 												freeze: true,
 												name: "testground::kit::Loud",
-												identity: "9a9c959339e2d14ff422fa11ae43a275",
+												identity: "73a8d1d3932ea33c67876ac8048cb031",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, dropGlue2);
 											{
@@ -4325,7 +4269,7 @@ function keyed(): undefined {
 																copy: false,
 																freeze: true,
 																name: "testground::kit::Loud",
-																identity: "9a9c959339e2d14ff422fa11ae43a275",
+																identity: "73a8d1d3932ea33c67876ac8048cb031",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, dropGlue2);
 															{
@@ -4351,7 +4295,7 @@ function keyed(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "testground::kit::Loud",
-																				identity: "9a9c959339e2d14ff422fa11ae43a275",
+																				identity: "73a8d1d3932ea33c67876ac8048cb031",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}, dropGlue2);
 																			tmp5 = t5;
@@ -4409,7 +4353,7 @@ function keyed(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground::kit::Loud",
-																		identity: "9a9c959339e2d14ff422fa11ae43a275",
+																		identity: "73a8d1d3932ea33c67876ac8048cb031",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, dropGlue2);
 																	{
@@ -4518,7 +4462,7 @@ function keyed(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "testground::kit::Loud",
-																				identity: "9a9c959339e2d14ff422fa11ae43a275",
+																				identity: "73a8d1d3932ea33c67876ac8048cb031",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}, dropGlue2);
 																			{
@@ -4666,7 +4610,7 @@ function keyed(): undefined {
 																														copy: false,
 																														freeze: true,
 																														name: "alloc::rcs::rc::Rc<i32>",
-																														identity: "8e82a361439388aa821633b02acbab01",
+																														identity: "ca498a66bd31a90f12f501f5b4898975",
 																														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																													});
 																													{
@@ -5536,3 +5480,15 @@ export const impl3 = {
 	IntoIter_drop: dropGlue4,
 	intoIter_0: impl1
 };
+const pointed$1743228593190514389_48094: {
+	"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+}["call"] = (argument0_: Loud, argument1_: Loud): OrderingType => {
+	return cmp(argument0_, argument1_);
+};
+Island.registerValue("1743228593190514389:48094", pointed$1743228593190514389_48094);
+const pointed$1743228593190514389_48105: {
+	"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+}["call"] = (argument0_2: Loud, argument1_2: Loud): OrderingType => {
+	return cmp(argument0_2, argument1_2);
+};
+Island.registerValue("1743228593190514389:48105", pointed$1743228593190514389_48105);

@@ -1,0 +1,101 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { RustString, Fmt, print, unwinding, RefRecord, deref, Location, Waker } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_runtime_traits.rs", 8, 11);
+const panicSite1 = Location.at("fixtures/src/std_runtime_traits.rs", 34, 5);
+function cloned<T>(value: T, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): T {
+	return dictionary1.clone(value, panicSite0);
+}
+function copied<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): T {
+	return dictionary1.clone(value);
+}
+function show<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [T] = [value] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt), Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" | ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function showArguments(value: Arguments): undefined {
+	show<Arguments>(copied<Arguments>(value, Fmt.Clone, Fmt.Clone), Fmt.Debug, Fmt.Display);
+	show<Arguments>(cloned<Arguments>(value, Fmt.Clone), Fmt.Debug, Fmt.Display);
+	return;
+}
+function showLocation(caller0: Location): undefined {
+	const location: Location = caller0;
+	show<Location>(copied<Location>(location, Location.Clone, RefRecord.cloneShared<Location>()), Location.Debug, RustString.unspecialized(Location.Display));
+	show<Location>(cloned<Location>(location, RefRecord.cloneShared<Location>()), Location.Debug, RustString.unspecialized(Location.Display));
+	return;
+}
+export function main(): undefined {
+	showArguments(Fmt.compose(["fixed"], [], []));
+	showArguments(Fmt.compose(["value 7"], [], []));
+	showLocation(panicSite1);
+	const waker: Waker = cloned<Waker>(Waker.noop(), Waker.Clone);
+	Waker.wake(deref(waker));
+	print(Fmt.compose(["waker cloned\n"], [], []));
+	return;
+}

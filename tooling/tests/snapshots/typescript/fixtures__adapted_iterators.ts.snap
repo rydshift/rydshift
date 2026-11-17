@@ -1,0 +1,1229 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, cell, RefRecord, deref, FmtError, Discriminant, BTreeMap, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, WriteRecord, ArrayIter, FilterIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/adapted_iterators.rs", 22, 13);
+const panicSite1 = Location.at("fixtures/src/adapted_iterators.rs", 34, 33);
+const panicSite2 = Location.at("fixtures/src/adapted_iterators.rs", 49, 12);
+const panicSite3 = Location.at("fixtures/src/adapted_iterators.rs", 53, 27);
+const panicSite4 = Location.at("fixtures/src/adapted_iterators.rs", 130, 16);
+const panicSite5 = Location.at("fixtures/src/adapted_iterators.rs", 131, 17);
+function dropGlue0(value: Dyn<{
+	"poll"(value: unknown, right: Context): Poll<number>;
+} & {
+	readonly Future: {
+		"poll"(value: unknown, right: Context): Poll<number>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): Option<number> {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], 0)) {
+		return null;
+	} else {
+		self[0] = U8.sub(self[0], 1, panicSite0);
+		return some(self[0]);
+	}
+}
+export function sizeHint(self: Countdown): [number | bigint, Option<number | bigint>] {
+	return [Usize.cast(self[0], "u8"), some(Usize.cast(self[0], "u8"))] satisfies [number | bigint, Option<number | bigint>];
+}
+export function nextBack(self: Countdown): Option<number> {
+	return Option.map(next(self), (value: number): number => {
+		return U8.Add.add(value, 100, panicSite1);
+	});
+}
+function back<
+	I,
+	Associated0
+>(iterator: I, dictionary1: {
+	readonly nextBack: (iterator: I) => Option<Associated0>;
+}, dictionary2: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Option<Associated0> {
+	{
+		let unwound = false;
+		try {
+			return Iter.nextBack(Iter.fromRecordHybrid(iterator, {
+				...dictionary2,
+				...dictionary1
+			}));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			}
+		}
+	}
+}
+function length<
+	I,
+	Associated0
+>(iterator: I, dictionary1: {
+	readonly len?: ((iterator: I) => number | bigint) | undefined;
+}, dictionary2: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): number | bigint {
+	{
+		let unwound = false;
+		try {
+			return IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(iterator, {
+				...dictionary2,
+				...dictionary1
+			})));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			}
+		}
+	}
+}
+function polled<
+	F,
+	Associated0
+>(future: F | Ref<F>, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): Poll<Associated0> {
+	return dictionary1.poll(future, Context.fromWaker(Waker.noop()), panicSite2);
+}
+function boxed(value: number): Dyn<{
+	"poll"(value: unknown, right: Context): Poll<number>;
+} & {
+	readonly Future: {
+		"poll"(value: unknown, right: Context): Poll<number>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}> {
+	let v!: Dyn<{
+		"poll"(value: unknown, right: Context): Poll<number>;
+	} & {
+		readonly Future: {
+			"poll"(value: unknown, right: Context): Poll<number>;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>;
+	const value2: number = value;
+	const vt = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
+	} };
+	v = {
+		data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+			return U8.Add.add(value2, 1, panicSite3);
+		}),
+		layout: {
+			size: 2,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::adapted_iterators::boxed::{{closure}}",
+			identity: "c95a6039ef86372d67e706a9c3c6b8c6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Future: vt
+		}
+	};
+	return v;
+}
+type Held<F> = {
+	filtered: FilterIter<number>;
+};
+function held(threshold: number): Held<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+}["call"]> {
+	return { filtered: Iter.filter(Vec.intoIter<number>(Vec.made([
+		5,
+		10,
+		15,
+		20
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), closureOf$14629720482148429004_7571(threshold)) } satisfies Held<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>;
+}
+function heldAdapters(): undefined {
+	let held2: Held<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]> = held(9);
+	Iter.next(held2.filtered);
+	let v!: Arguments;
+	const args: [number[]] = [Iter.collectVec(held2.filtered, void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["held ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	heldAdapters();
+	const s: Countdown = { 0: 2 } satisfies Countdown;
+	const iterable = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		}
+	};
+	const zipped: [number, number][] = Iter.collectVec(Iter.rev(Iter.zip(Iter.fromRecordHybrid(s, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		},
+		...impl1,
+		...impl2
+	}), Iter.fromRecordHybrid(iterable.intoIter({ 0: 2 } satisfies Countdown), {
+		...iterable.intoIter_0,
+		...impl1,
+		...impl2
+	}))), void 0, {
+		size: 2,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "(u8, u8)",
+		identity: "7d311253455a5117c9570c9455e07dcc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s2: Countdown = { 0: 1 } satisfies Countdown;
+	const iterable2 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		}
+	};
+	const chained: number[] = Iter.collectVec(Iter.rev(Iter.chain(Iter.fromRecordHybrid(s2, {
+		...{
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		},
+		...impl1,
+		...impl2
+	}), Iter.fromRecordHybrid(iterable2.intoIter({ 0: 2 } satisfies Countdown), {
+		...iterable2.intoIter_0,
+		...impl1,
+		...impl2
+	}))), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [[number, number][], number[]] = [zipped, chained] satisfies [[number, number][], number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number]>([U8.Debug, U8.Debug])).fmt), Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const values: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let countdown: Countdown = { 0: 3 } satisfies Countdown;
+	let v2!: Arguments;
+	const args3: [Option<number>, Option<number>, Option<number>, number | bigint, number | bigint, number | bigint] = [
+		back<ArrayIter<number>, number>(Vec.iter(values), { nextBack: (iterator: ArrayIter<number>) => {
+			return Iter.nextBack(iterator);
+		} }, Iter.mutRefRecord({
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		})),
+		back<Countdown, number>({ 0: 2 } satisfies Countdown, impl1, Iter.boxedRecord({
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		})),
+		back<Countdown, number>(countdown, impl1, Iter.mutRefRecord({
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		})),
+		length(Vec.iter(values), { len: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.wideHybrid(Iter.len(iterator));
+		} }, Iter.boxedRecord({
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		})),
+		length({ 0: 4 } satisfies Countdown, impl2, Iter.mutRefRecord({
+			next: (iterator: Countdown) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Countdown) => {
+				return sizeHint(iterator);
+			}
+		})),
+		IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(countdown, {
+			...{
+				next: (iterator: Countdown) => {
+					return next(iterator);
+				},
+				sizeHint: (iterator: Countdown) => {
+					return sizeHint(iterator);
+				}
+			},
+			...impl1,
+			...impl2
+		})))
+	] satisfies [Option<number>, Option<number>, Option<number>, number | bigint, number | bigint, number | bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[1], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[2], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[3], Usize.Display.fmt),
+		Fmt.arg(args3[4], Usize.Display.fmt),
+		Fmt.arg(args3[5], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let first: Dyn<{
+		"poll"(value: unknown, right: Context): Poll<number>;
+	} & {
+		readonly Future: {
+			"poll"(value: unknown, right: Context): Poll<number>;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = boxed(1);
+	{
+		let unwound4 = false;
+		try {
+			const s4: unknown = Vec.new() satisfies unknown;
+			const held2: Dyn<{
+				"poll"(value: unknown, right: Context): Poll<number>;
+			} & {
+				readonly Future: {
+					"poll"(value: unknown, right: Context): Poll<number>;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = boxed(2);
+			let s3!: Dyn<{
+				"poll"(value: unknown, right: Context): Poll<number>;
+			} & {
+				readonly Future: {
+					"poll"(value: unknown, right: Context): Poll<number>;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const vt = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						return Future.Future.poll(value, deref(right), at);
+					} };
+					s3 = {
+						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+							return 9;
+						}),
+						layout: {
+							size: 1,
+							align: 1,
+							copy: false,
+							freeze: true,
+							name: "fixtures::adapted_iterators::main::{{closure}}",
+							identity: "dc9ec6cbc39f85b136eca79555836087",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt,
+							Future: vt
+						}
+					};
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							Dyn.drop(held2);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							Dyn.drop(held2);
+						}
+					}
+				}
+			}
+			let list: Dyn<{
+				"poll"(value: unknown, right: Context): Poll<number>;
+			} & {
+				readonly Future: {
+					"poll"(value: unknown, right: Context): Poll<number>;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>[] = Vec.made([held2, s3] satisfies Dyn<{
+				"poll"(value: unknown, right: Context): Poll<number>;
+			} & {
+				readonly Future: {
+					"poll"(value: unknown, right: Context): Poll<number>;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}>[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = u8>>>",
+				identity: "9dab9545dbaacf9d2c56f95fc1a80fb7",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound3 = false;
+				try {
+					const polls: Poll<number>[] = Iter.collectVec(Iter.map(Vec.iterMutObjects(list), (future: Dyn<{
+						"poll"(value: unknown, right: Context): Poll<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: Context): Poll<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>): Poll<number> => {
+						return polled<Dyn<{
+							"poll"(value: unknown, right: Context): Poll<number>;
+						} & {
+							readonly Future: {
+								"poll"(value: unknown, right: Context): Poll<number>;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>, number>(future, { poll: (value: Dyn<{
+							"poll"(value: unknown, right: Context): Poll<number>;
+						} & {
+							readonly Future: {
+								"poll"(value: unknown, right: Context): Poll<number>;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}> | Ref<Dyn<{
+							"poll"(value: unknown, right: Context): Poll<number>;
+						} & {
+							readonly Future: {
+								"poll"(value: unknown, right: Context): Poll<number>;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>>, right: Context) => {
+							const object_ = deref(value);
+							return object_.vtable.poll(object_.data, right);
+						} }, (value: Dyn<{
+							"poll"(value: unknown, right: Context): Poll<number>;
+						} & {
+							readonly Future: {
+								"poll"(value: unknown, right: Context): Poll<number>;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+							readonly [Dyn.COPY_KEY]?: string;
+						}>): void => {
+							Dyn.drop(value);
+						});
+					}), void 0, {
+						size: 2,
+						align: 1,
+						niche: {
+							offset: 0,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: true,
+						freeze: true,
+						name: "core::task::poll::Poll<u8>",
+						identity: "486fbba1ac7bbc8f75732670b43f9afe",
+						discriminant: Discriminant.reader([{
+							name: "Ready",
+							value: 0
+						}, {
+							name: "Pending",
+							value: 1
+						}], Isize.Debug, Isize.Hash)
+					});
+					let v3!: Arguments;
+					const args5: [Poll<number>, Poll<number>[]] = [polled<Dyn<{
+						"poll"(value: unknown, right: Context): Poll<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: Context): Poll<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>, number>(first, { poll: (value: Dyn<{
+						"poll"(value: unknown, right: Context): Poll<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: Context): Poll<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> | Ref<Dyn<{
+						"poll"(value: unknown, right: Context): Poll<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: Context): Poll<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>>, right: Context) => {
+						const object_2 = deref(value);
+						return object_2.vtable.poll(object_2.data, right);
+					} }, (value: Dyn<{
+						"poll"(value: unknown, right: Context): Poll<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: Context): Poll<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>): void => {
+						Dyn.drop(value);
+					}), polls] satisfies [Poll<number>, Poll<number>[]];
+					const args6: Argument[] = [Fmt.arg(args5[0], Poll.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(Poll.Debug(U8.Debug)).fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let v4!: Arguments;
+					const args7: [boolean, boolean, boolean, boolean, boolean] = [
+						RangeFrom.containsWith(RangeFrom.new<number>(2, I32.MAX), 1, I32.PartialOrd),
+						RangeTo.containsWith(RangeTo.new(3), 2, I32.PartialOrd),
+						RangeToInclusive.containsWith(RangeToInclusive.new(3), 3, U8.PartialOrd),
+						RangeFrom.containsWith(RangeFrom.bounds<number>(1.5), Number.NaN, F64.PartialOrd),
+						RangeFrom.containsWith(RangeFrom.bounds<string>("b"), "c", RefRecord.sharedPartialOrd(Str.PartialOrd))
+					] satisfies [boolean, boolean, boolean, boolean, boolean];
+					const args8: Argument[] = [
+						Fmt.arg(args7[0], Bool.Display.fmt),
+						Fmt.arg(args7[1], Bool.Display.fmt),
+						Fmt.arg(args7[2], Bool.Display.fmt),
+						Fmt.arg(args7[3], Bool.Display.fmt),
+						Fmt.arg(args7[4], Bool.Display.fmt)
+					] satisfies Argument[];
+					v4 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args8, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v4);
+					const tree: BTreeMap<number, string> = BTreeMap.from([
+						[1, "a"] satisfies [number, string],
+						[2, "b"] satisfies [number, string],
+						[3, "c"] satisfies [number, string]
+					] satisfies [number, string][], U8.Ord, {
+						...U8.PartialEq,
+						isEq: true
+					}, {
+						size: 8,
+						align: 4,
+						niche: {
+							offset: 4,
+							bytes: 4,
+							start: 0n,
+							end: 1114111n
+						},
+						copy: true,
+						freeze: true,
+						name: "(u8, char)",
+						identity: "0e8103475a21d0a976e6b4c677a259f8",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					const s5: BTreeMap<number, string> = tree;
+					const variant: Bound<number> = {
+						tag: "Excluded",
+						0: 1
+					};
+					const after: [number, string][] = Iter.collectVec(BTreeMap.range(s5, Bound.range([variant, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					}), void 0, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "(&u8, &char)",
+						identity: "943b71424aab041464b2395e14d4a042",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					const s7: BTreeMap<number, string> = tree;
+					const variant2: Bound<number> = {
+						tag: "Included",
+						0: 2
+					};
+					const s6: Bound<number> = variant2;
+					const variant3: Bound<number> = {
+						tag: "Included",
+						0: 3
+					};
+					const between: [number, string][] = Iter.collectVec(BTreeMap.range(s7, Bound.range([s6, variant3] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					}), void 0, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "(&u8, &char)",
+						identity: "943b71424aab041464b2395e14d4a042",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v5!: Arguments;
+					const args9: [[number, string][], [number, string][]] = [after, between] satisfies [[number, string][], [number, string][]];
+					const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt), Fmt.arg(args9[1], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
+					v5 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					const values2: number[] = Vec.made([
+						1,
+						2,
+						3,
+						4
+					] satisfies number[], {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					const variant4: Bound<number | bigint> = {
+						tag: "Included",
+						0: 1
+					};
+					const s8: Bound<number | bigint> = variant4;
+					const variant5: Bound<number | bigint> = {
+						tag: "Excluded",
+						0: 3
+					};
+					const bounds: [Bound<number | bigint>, Bound<number | bigint>] = [s8, variant5] satisfies [Bound<number | bigint>, Bound<number | bigint>];
+					const variant6: Bound<number | bigint> = {
+						tag: "Excluded",
+						0: 0
+					};
+					const s9: Bound<number | bigint> = variant6;
+					const variant7: Bound<number | bigint> = {
+						tag: "Included",
+						0: 2
+					};
+					const textBounds: [Bound<number | bigint>, Bound<number | bigint>] = [s9, variant7] satisfies [Bound<number | bigint>, Bound<number | bigint>];
+					let v6!: Arguments;
+					const s10: number[] = values2;
+					const copy: [Bound<number | bigint>, Bound<number | bigint>] = bounds;
+					const s11: number[] | SliceMut<number> = Vec.indexRange(s10, IntegerCrossing.narrowRangeHybrid(Bound.range([copy[0], copy[1]] as [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite4);
+					const copy2: [Bound<number | bigint>, Bound<number | bigint>] = textBounds;
+					const s13: number[] | SliceMut<number> = s11;
+					const s14: string = Str.sliceRange("hello", IntegerCrossing.narrowRangeHybrid(Bound.range([copy2[0], copy2[1]] as [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite5);
+					const s12: number[] | SliceMut<number> = values2;
+					const copy3: [Bound<number | bigint>, Bound<number | bigint>] = bounds;
+					const args11: [number[] | SliceMut<number>, string, Option<number[] | SliceMut<number>>] = [
+						s13,
+						s14,
+						Vec.getRange(s12, IntegerCrossing.narrowRangeHybrid(Bound.range([copy3[0], copy3[1]] as [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())))
+					] satisfies [number[] | SliceMut<number>, string, Option<number[] | SliceMut<number>>];
+					const args12: Argument[] = [
+						Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args11[1], Str.Display.fmt),
+						Fmt.arg(args11[2], Option.Debug(Vec.Debug(U8.Debug)).fmt)
+					] satisfies Argument[];
+					v6 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args12, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v6);
+					let unit: undefined = void 0;
+					ref(() => {
+						return unit;
+					}, (value: undefined) => {
+						unit = value;
+					}), Iter.collectUnit(Iter.from([void 0, void 0] satisfies undefined[]));
+					const vt2 = RustString.FmtWrite;
+					let written: Dyn<{
+						readonly FmtWrite: WriteRecord<unknown>;
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = {
+						data: cell(RustString.new()),
+						layout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "alloc::string::String",
+							identity: "bfabbf69c127423b5f0a6b59740603b4",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt2,
+							FmtWrite: vt2
+						}
+					};
+					{
+						let unwound2 = false;
+						try {
+							const s15: Dyn<{
+								readonly FmtWrite: WriteRecord<unknown>;
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}> = written;
+							let v7!: Arguments;
+							const args13: [undefined] = [unit] satisfies [undefined];
+							const args14: Argument[] = [Fmt.arg(args13[0], Unit.Debug.fmt)] satisfies Argument[];
+							v7 = Fmt.compose(["", "-7"], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							const outcome: Result<undefined, FmtError> = {
+								writeStr: (writer: Dyn<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+								}>, operand: string) => {
+									return writer.vtable.FmtWrite.writeStr(writer.data, operand);
+								},
+								writeChar: (writer: Dyn<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+								}>, operand: string) => {
+									return writer.vtable.FmtWrite.writeChar(writer.data, operand);
+								},
+								writeFmt: (writer: Dyn<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+								}>, operand: Arguments) => {
+									return writer.vtable.FmtWrite.writeFmt(writer.data, operand);
+								}
+							}.writeFmt(s15, v7);
+							let v8!: Arguments;
+							const args15: [Result<undefined, FmtError>] = [outcome] satisfies [Result<undefined, FmtError>];
+							const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							return;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								Dyn.drop(written);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								Dyn.drop(written);
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue0(list);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue0(list);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Dyn.drop(first);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Dyn.drop(first);
+			}
+		}
+	}
+}
+export const impl0 = {
+	next: (arg0: Countdown | Ref<Countdown>) => {
+		return next(deref(arg0));
+	},
+	sizeHint: (arg0: Countdown) => {
+		return sizeHint(arg0);
+	}
+};
+export const impl1 = { nextBack: (arg0: Countdown | Ref<Countdown>) => {
+	return nextBack(deref(arg0));
+} };
+export const impl2 = {};
+const closureOf$14629720482148429004_7571 = (threshold2: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] => {
+	const threshold3: number = threshold2;
+	return Island.closureMade("14629720482148429004:7571", [threshold2], (value: number): boolean => {
+		return Cmp.gt(U32.PartialOrd, value, threshold3);
+	});
+};
+Island.registerClosure("14629720482148429004:7571", Island.of<[number]>({
+	encode: (writer, value2) => {
+		Island.u32.encode(writer, value2[0]);
+	},
+	decode: (reader) => {
+		return [Island.u32.decode(reader)];
+	}
+}), closureOf$14629720482148429004_7571);

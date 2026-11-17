@@ -1,0 +1,836 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Fmt, Closure, print, Vec, Cmp, Option, Result, Tuple, RefRecord, Discriminant, RangeTo, Iter, IterDebug, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/runs.rs", 8, 29);
+const panicSite1 = Location.at("tooling/testground/src/runs.rs", 9, 29);
+const panicSite2 = Location.at("tooling/testground/src/runs.rs", 10, 29);
+const panicSite3 = Location.at("tooling/testground/src/runs.rs", 11, 27);
+const panicSite4 = Location.at("tooling/testground/src/runs.rs", 15, 26);
+const panicSite5 = Location.at("tooling/testground/src/runs.rs", 19, 26);
+const panicSite6 = Location.at("tooling/testground/src/runs.rs", 20, 9);
+const panicSite7 = Location.at("tooling/testground/src/runs.rs", 36, 37);
+const panicSite8 = Location.at("tooling/testground/src/runs.rs", 38, 100);
+const panicSite9 = Location.at("tooling/testground/src/runs.rs", 41, 43);
+const panicSite10 = Location.at("tooling/testground/src/runs.rs", 46, 13);
+const panicSite11 = Location.at("tooling/testground/src/runs.rs", 61, 44);
+const panicSite12 = Location.at("tooling/testground/src/runs.rs", 75, 33);
+const panicSite13 = Location.at("tooling/testground/src/runs.rs", 88, 20);
+const panicSite14 = Location.at("tooling/testground/src/runs.rs", 94, 20);
+function chunked(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.rchunks(values, IntegerCrossing.narrowHybrid(3), panicSite0), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.rchunksExact(values, IntegerCrossing.narrowHybrid(3), panicSite1), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[] | SliceMut<number>] = [Vec.chunksRemainder(Vec.rchunksExact(values, IntegerCrossing.narrowHybrid(3), panicSite2))] satisfies [number[] | SliceMut<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let iter: ArrayIter<number[] | SliceMut<number>> = Vec.rchunks(values, IntegerCrossing.narrowHybrid(2), panicSite3);
+	let front!: Option<number[] | SliceMut<number>>;
+	let back!: Option<number[] | SliceMut<number>>;
+	let patternValue: [Option<number[] | SliceMut<number>>, Option<number[] | SliceMut<number>>] = [Iter.next(iter), Iter.nextBack(iter)] satisfies [Option<number[] | SliceMut<number>>, Option<number[] | SliceMut<number>>];
+	true && (front = patternValue[0], true) && (back = patternValue[1], true);
+	let v4!: Arguments;
+	const args7: [Option<number[] | SliceMut<number>>, Option<number[] | SliceMut<number>>, ArrayIter<number[] | SliceMut<number>>] = [
+		front,
+		back,
+		iter
+	] satisfies [Option<number[] | SliceMut<number>>, Option<number[] | SliceMut<number>>, ArrayIter<number[] | SliceMut<number>>];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args7[1], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args7[2], {
+			...IterDebug.sliceWindows(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let changed: number[] = values.slice();
+	const slice: number[] = changed;
+	loop: for (const item of Vec.rchunksMut(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(3), panicSite4)) {
+		const chunk: number[] | SliceMut<number> = item;
+		Vec.reverse(chunk);
+	}
+	let v5!: Arguments;
+	const args9: [number[]] = [changed] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const slice2: number[] = changed;
+	loop2: for (const item2 of Vec.rchunksExactMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(2), panicSite5)) {
+		const chunk2: number[] | SliceMut<number> = item2;
+		Vec.indexMut(chunk2, IntegerCrossing.narrowHybrid(0), panicSite6).v = 0;
+	}
+	let v6!: Arguments;
+	const args11: [number[]] = [changed] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function split(): undefined {
+	const values: number[] = [
+		1,
+		0,
+		2,
+		3,
+		0,
+		0,
+		4
+	] satisfies number[];
+	const isZero: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"] = (value: number): boolean => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(value, 0);
+	};
+	let v!: Arguments;
+	const args: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.split(values, isZero), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.rsplit(values, isZero), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.splitn(values, IntegerCrossing.narrowHybrid(2), isZero), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.rsplitn(values, IntegerCrossing.narrowHybrid(2), isZero), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.splitInclusive(values, isZero), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Iter.rev(Vec.split(values, isZero)), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const pieces: Iter<number[] | SliceMut<number>> = Vec.split(values, isZero);
+	let v7!: Arguments;
+	const args13: [Iter<number[] | SliceMut<number>>] = [pieces] satisfies [Iter<number[] | SliceMut<number>>];
+	const args14: Argument[] = [Fmt.arg(args13[0], IterDebug.slicePieces(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Vec.cloneSlicePieces(Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()).clone(pieces), void 0, panicSite7))] satisfies [number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const empty: number[] = [] satisfies number[];
+	let v9!: Arguments;
+	const args17: [(number[] | SliceMut<number>)[], number | bigint] = [Iter.collectVec(Vec.split(empty, isZero), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.wideHybrid(Iter.count(Vec.splitInclusive(empty, isZero), void 0, panicSite8))] satisfies [(number[] | SliceMut<number>)[], number | bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args17[1], Usize.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let changed: number[] = values.slice();
+	const slice: number[] = changed;
+	loop: for (const item of Vec.splitMut(Vec.sliceMut(slice, 0, Vec.len(slice)), isZero)) {
+		const piece: number[] | SliceMut<number> = item;
+		Iter.forEach(Vec.iterMut(piece), (value2: Ref<number>): undefined => {
+			value2.v = I32.mul(value2.v, 10, panicSite9);
+			return;
+		});
+	}
+	let v10!: Arguments;
+	const args19: [number[]] = [changed] satisfies [number[]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const slice2: number[] = changed;
+	loop2: for (const item2 of Vec.rsplitnMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(2), (value3: number): boolean => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(value3, 0);
+	})) {
+		const piece2: number[] | SliceMut<number> = item2;
+		let first!: Ref<number>;
+		let patternValue: Option<Ref<number>> = Vec.firstMut(piece2);
+		if (true && patternValue !== null && (first = patternValue, true)) {
+			first.v = I32.add(first.v, 1, panicSite10);
+		}
+	}
+	let v11!: Arguments;
+	const args21: [number[]] = [changed] satisfies [number[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const slice3: number[] = changed;
+	loop3: for (const item3 of Vec.splitInclusiveMut(Vec.sliceMut(slice3, 0, Vec.len(slice3)), (value4: number): boolean => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(value4, 0);
+	})) {
+		const piece3: number[] | SliceMut<number> = item3;
+		Vec.reverse(piece3);
+	}
+	let v12!: Arguments;
+	const args23: [number[]] = [changed] satisfies [number[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}
+function joined(): undefined {
+	const values: number[] = [
+		1,
+		1,
+		2,
+		3,
+		3,
+		3,
+		1
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.chunkBy(values, (left: number, right: number): boolean => {
+		return {
+			...RefRecord.sharedPartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(left, right);
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Iter.rev(Vec.chunkBy(values, (left2: number, right2: number): boolean => {
+		return Cmp.le(RefRecord.sharedPartialOrd(I32.PartialOrd), left2, right2);
+	})), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&[i32]",
+		identity: "a9b565aeb8b50632686f6efad1f46042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number[] | SliceMut<number>)[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const runs: Iter<number[] | SliceMut<number>> = Vec.chunkBy(values, (left3: number, right3: number): boolean => {
+		return {
+			...RefRecord.sharedPartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(left3, right3);
+	});
+	let v3!: Arguments;
+	const args5: [Option<number[] | SliceMut<number>>, Iter<number[] | SliceMut<number>>] = [Iter.last(Vec.cloneChunkBy(Closure.cloneShared<{
+		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()).clone(runs), void 0, panicSite11), runs] satisfies [Option<number[] | SliceMut<number>>, Iter<number[] | SliceMut<number>>];
+	const args6: Argument[] = [Fmt.arg(args5[1], IterDebug.chunkBy(I32.Debug).fmt), Fmt.arg(args5[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let changed: number[] = values.slice();
+	const slice: number[] = changed;
+	loop: for (const item of Vec.chunkByMut(Vec.sliceMut(slice, 0, Vec.len(slice)), (left4: number, right4: number): boolean => {
+		return {
+			...RefRecord.sharedPartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(left4, right4);
+	})) {
+		const run: number[] | SliceMut<number> = item;
+		const length: number = Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(run)), "usize"), 0);
+		Vec.fill(run, length, I32.Clone);
+	}
+	let v4!: Arguments;
+	const args7: [number[]] = [changed] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+function arrays(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [Option<number[]>, Option<number[]>] = [Vec.firstChunk(values, 2), Vec.lastChunk(values, 2)] satisfies [Option<number[]>, Option<number[]>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args[1], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<number[]>] = [Vec.firstChunk(values, 6)] satisfies [Option<number[]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<[number[], number[] | SliceMut<number>]>, Option<[number[] | SliceMut<number>, number[]]>] = [Vec.splitFirstChunk(values, 2), Vec.splitLastChunk(values, 3)] satisfies [Option<[number[], number[] | SliceMut<number>]>, Option<[number[] | SliceMut<number>, number[]]>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Tuple.Debug<[number[], number[] | SliceMut<number>]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)])).fmt), Fmt.arg(args5[1], Option.Debug(Tuple.Debug<[number[] | SliceMut<number>, number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number[]>, Option<number[]>] = [Vec.asArray(Vec.indexRange(values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(3)), panicSite12), 3), Vec.asArray(values, 4)] satisfies [Option<number[]>, Option<number[]>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args7[1], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function main(): undefined {
+	chunked();
+	split();
+	joined();
+	arrays();
+	return;
+}
+export function panicCaseRchunksZero(): undefined {
+	const values: number[] = [1, 2] satisfies number[];
+	Vec.rchunks(values, IntegerCrossing.narrowHybrid(0), panicSite13);
+	return;
+}
+export function panicCaseRchunksExactZero(): undefined {
+	let values: number[] = [1, 2] satisfies number[];
+	const slice: number[] = values;
+	Vec.rchunksExactMut(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(0), panicSite14);
+	return;
+}

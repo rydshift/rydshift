@@ -10,19 +10,19 @@ type Countdown = {
 	from: number;
 };
 export function next(self: Countdown): Option<number> {
-	if (U32.PartialEq.eq(self.from, 0)) {
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.from, 0)) {
 		return null;
 	} else {
 		self.from = U32.sub(self.from, 1, panicSite0);
 		return some(self.from);
 	}
 }
-export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
-	return next(deref(arg0));
-} };
 export function main(): undefined {
 	const iterator: Countdown = { from: 3 } satisfies Countdown;
-	loop: for (const item of Iter.fromRecord(iterator, { next: (iterator: Countdown) => {
+	loop: for (const item of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} })) {
 		const left: number = item;
@@ -43,13 +43,15 @@ export function main(): undefined {
 		print(v);
 	}
 	let manual: Countdown = { from: 5 } satisfies Countdown;
-	const record = impl0;
 	const iterator2: Countdown = manual;
-	loop2: for (const item2 of Iter.fromRecord(iterator2, { next: (iterator: Countdown) => {
-		return record.next(iterator);
-	} })) {
+	loop2: for (const item2 of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord({ next: (iterator: Countdown) => {
+		return next(iterator);
+	} }))) {
 		const value: number = item2;
-		if (U32.PartialEq.eq(value, 3)) {
+		if ({
+			...U32.PartialEq,
+			isEq: true
+		}.eq(value, 3)) {
 			break loop2;
 		}
 		let v2!: Arguments;
@@ -83,7 +85,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecord({ from: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
+	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecordHybrid({ from: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} }), (value2: number): number => {
 		return U32.Mul.mul(value2, 2, panicSite1);
@@ -111,7 +113,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const total: number = Iter.sum(Iter.fromRecord({ from: 5 } satisfies Countdown, { next: (iterator: Countdown) => {
+	const total: number = Iter.sum(Iter.fromRecordHybrid({ from: 5 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} }), U32);
 	let v5!: Arguments;
@@ -131,3 +133,6 @@ export function main(): undefined {
 	print(v5);
 	return;
 }
+export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };

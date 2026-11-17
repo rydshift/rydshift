@@ -1,0 +1,546 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Str, RustString, Fmt, Closure, print, Vec, some, ok, err, Option, Result, Tuple, RefRecord, deref, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, ArrayIter, FromFnIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, TakeWhileIter, SkipWhileIter, MapWhileIter, ScanIter, InspectIter, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_forwarded_locations.rs", 11, 5);
+const panicSite1 = Location.at("fixtures/src/std_forwarded_locations.rs", 19, 5);
+const panicSite2 = Location.at("fixtures/src/std_forwarded_locations.rs", 33, 5);
+const panicSite3 = Location.at("fixtures/src/std_forwarded_locations.rs", 49, 5);
+type Tracked = {
+	0: string;
+};
+export function clone(self: Tracked, caller0: Location): Tracked {
+	let v!: Arguments;
+	const args: [string, Location] = [self[0], caller0] satisfies [string, Location];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" clone at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: self[0] } satisfies Tracked;
+}
+export function eq(self: Tracked, other: Tracked, caller0: Location): boolean {
+	let v!: Arguments;
+	const args: [string, Location] = [self[0], caller0] satisfies [string, Location];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" eq at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp(self: Tracked, other: Tracked, caller0: Location): Option<OrderingType> {
+	let v!: Arguments;
+	const args: [string, Location] = [self[0], caller0] satisfies [string, Location];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" partial_cmp at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return some(cmp(self, other));
+}
+export function cmp(self: Tracked, other: Tracked): OrderingType {
+	return Str.Ord.cmp(self[0], other[0]);
+}
+type Values = {};
+export function clone2(self: Values, caller0: Location): Values {
+	let v!: Arguments;
+	const args: [Location] = [caller0] satisfies [Location];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["iterator clone at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return {} satisfies Values;
+}
+export function next(self: Values): Option<Tracked> {
+	return null;
+}
+export function nextBack(self: Values): Option<Tracked> {
+	return null;
+}
+function wrapperSites(): undefined {
+	const _boxed: Tracked = { clone: (value: Tracked) => {
+		return impl0.clone(value, Location.std().library.boxCloneValue);
+	} }.clone({ 0: "box" } satisfies Tracked);
+	const _ok: Option<OrderingType> = Result.PartialOrd(impl3, impl3).partialCmp(ok({ 0: "result ok" } satisfies Tracked), ok({ 0: "result ok" } satisfies Tracked));
+	const _error: Option<OrderingType> = Result.PartialOrd(impl3, impl3).partialCmp(err({ 0: "result err" } satisfies Tracked), err({ 0: "result err" } satisfies Tracked));
+	const _vector: Tracked[] = Vec.Clone(impl0, void 0, Location.std().collections.vecCloneElement).clone(Vec.made([{ 0: "vec clone" } satisfies Tracked] satisfies Tracked[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_forwarded_locations::Tracked",
+		identity: "f8e857034922650a21183b9784f9685b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const boxedSlice: Tracked[] = Vec.made([{ 0: "slice clone" } satisfies Tracked] satisfies Tracked[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_forwarded_locations::Tracked",
+		identity: "f8e857034922650a21183b9784f9685b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const _slice: Tracked[] = Vec.Clone(impl0, void 0, Location.std().collections.vecCloneElement).clone(boxedSlice);
+	const _equal: boolean = {
+		...Vec.PartialEq({
+			...impl1,
+			isEq: true
+		}, Location.std().slices.sliceNeElement),
+		isEq: true
+	}.eq(Vec.made([{ 0: "slice eq" } satisfies Tracked] satisfies Tracked[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_forwarded_locations::Tracked",
+		identity: "f8e857034922650a21183b9784f9685b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([{ 0: "slice eq" } satisfies Tracked] satisfies Tracked[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_forwarded_locations::Tracked",
+		identity: "f8e857034922650a21183b9784f9685b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let set: BTreeSet<Tracked> = BTreeSet.new(impl4) satisfies BTreeSet<Tracked>;
+	const query: Tracked = { 0: "btree set" } satisfies Tracked;
+	const _stored: Tracked = BTreeSet.getOrInsertWith(set, query, (_: Tracked): Tracked => {
+		return { 0: "btree set" } satisfies Tracked;
+	}, {
+		...impl1,
+		isEq: true
+	});
+	return;
+}
+function ownedIteratorSites(): undefined {
+	const _vector: ArrayIter<Tracked> = Iter.cloneVecArray<Tracked>(impl0).clone(Vec.intoIter<Tracked>(Vec.made([{ 0: "vec into iter" } satisfies Tracked] satisfies Tracked[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::std_forwarded_locations::Tracked",
+		identity: "f8e857034922650a21183b9784f9685b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})));
+	const _array: ArrayIter<Tracked> = Iter.cloneRustArray<Tracked>(impl0).clone(Vec.intoIter<Tracked>([{ 0: "array into iter" } satisfies Tracked] satisfies Tracked[]));
+	const _option: ArrayIter<Tracked> = Iter.cloneOptionArray<Tracked>(impl0).clone(Option.intoIter<Tracked>(some({ 0: "option into iter" } satisfies Tracked)));
+	const _result: ArrayIter<Tracked> = Iter.cloneOptionArray<Tracked>(impl0).clone(Result.intoIter<Tracked, undefined>(ok({ 0: "result into iter" } satisfies Tracked)));
+	return;
+}
+function adapterSites(): undefined {
+	const s: Values = {} satisfies Values;
+	let v!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Tracked;
+	}["call"]>;
+	const capture: Tracked = { 0: "map closure" } satisfies Tracked;
+	const make = (capture2: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Tracked;
+	}["call"]> => {
+		return Closure.remade((value: Tracked): Tracked => {
+			const _held: Tracked = capture2;
+			return value;
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Tracked;
+		}["call"]> => {
+			const made: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture2]);
+			return make(made[0]);
+		});
+	};
+	v = make(capture);
+	const mapped: MapIter<Tracked, Tracked> = Iter.map(Iter.fromRecordHybrid(s, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v);
+	const _mapped: MapIter<Tracked, Tracked> = Iter.cloneMap<Tracked, Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Tracked;
+	}["call"]>()).clone(mapped);
+	const s2: Values = {} satisfies Values;
+	let v2!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>;
+	const capture3: Tracked = { 0: "filter closure" } satisfies Tracked;
+	const make2 = (capture4: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]> => {
+		return Closure.remade((_: Tracked): boolean => {
+			const _held2: Tracked = capture4;
+			return true;
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]> => {
+			const made2: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture4]);
+			return make2(made2[0]);
+		});
+	};
+	v2 = make2(capture3);
+	const filtered: FilterIter<Tracked> = Iter.filter(Iter.fromRecordHybrid(s2, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v2);
+	const _filtered: FilterIter<Tracked> = Iter.cloneFilter<Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()).clone(filtered);
+	const s3: Values = {} satisfies Values;
+	let v3!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>;
+	const capture5: Tracked = { 0: "filter map closure" } satisfies Tracked;
+	const make3 = (capture6: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]> => {
+		return Closure.remade((value2: Tracked): Option<Tracked> => {
+			const _held3: Tracked = capture6;
+			return some(value2);
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+		}["call"]> => {
+			const made3: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture6]);
+			return make3(made3[0]);
+		});
+	};
+	v3 = make3(capture5);
+	const filteredMap: FilterMapIter<Tracked, Tracked> = Iter.filterMap(Iter.fromRecordHybrid(s3, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v3);
+	const _filteredMap: FilterMapIter<Tracked, Tracked> = Iter.cloneFilterMap<Tracked, Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>()).clone(filteredMap);
+	const s4: Values = {} satisfies Values;
+	let v4!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>;
+	const capture7: Tracked = { 0: "take while closure" } satisfies Tracked;
+	const make4 = (capture8: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]> => {
+		return Closure.remade((_2: Tracked): boolean => {
+			const _held4: Tracked = capture8;
+			return true;
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]> => {
+			const made4: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture8]);
+			return make4(made4[0]);
+		});
+	};
+	v4 = make4(capture7);
+	const taken: TakeWhileIter<Tracked> = Iter.takeWhile(Iter.fromRecordHybrid(s4, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v4);
+	const _taken: TakeWhileIter<Tracked> = Iter.cloneTakeWhile<Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()).clone(taken);
+	const s5: Values = {} satisfies Values;
+	let v5!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>;
+	const capture9: Tracked = { 0: "skip while closure" } satisfies Tracked;
+	const make5 = (capture10: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]> => {
+		return Closure.remade((_3: Tracked): boolean => {
+			const _held5: Tracked = capture10;
+			return true;
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]> => {
+			const made5: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture10]);
+			return make5(made5[0]);
+		});
+	};
+	v5 = make5(capture9);
+	const skipped: SkipWhileIter<Tracked> = Iter.skipWhile(Iter.fromRecordHybrid(s5, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v5);
+	const _skipped: SkipWhileIter<Tracked> = Iter.cloneSkipWhile<Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()).clone(skipped);
+	const s6: Values = {} satisfies Values;
+	let v6!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>;
+	const capture11: Tracked = { 0: "map while closure" } satisfies Tracked;
+	const make6 = (capture12: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]> => {
+		return Closure.remade((value3: Tracked): Option<Tracked> => {
+			const _held6: Tracked = capture12;
+			return some(value3);
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+		}["call"]> => {
+			const made6: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture12]);
+			return make6(made6[0]);
+		});
+	};
+	v6 = make6(capture11);
+	const mappedWhile: MapWhileIter<Tracked, Tracked> = Iter.mapWhile(Iter.fromRecordHybrid(s6, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v6);
+	const _mappedWhile: MapWhileIter<Tracked, Tracked> = Iter.cloneMapWhile<Tracked, Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>()).clone(mappedWhile);
+	const s7: Values = {} satisfies Values;
+	const s8: Tracked = { 0: "scan state" } satisfies Tracked;
+	let v7!: Remade<{
+		"call"(arg0: Tracked, arg1: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>;
+	const capture13: Tracked = { 0: "scan closure" } satisfies Tracked;
+	const make7 = (capture14: Tracked): Remade<{
+		"call"(arg0: Tracked, arg1: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]> => {
+		return Closure.remade((_4: Tracked, value4: Tracked): Option<Tracked> => {
+			const _held7: Tracked = capture14;
+			return some(value4);
+		}, (): Remade<{
+			"call"(arg0: Tracked, arg1: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+		}["call"]> => {
+			const made7: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture14]);
+			return make7(made7[0]);
+		});
+	};
+	v7 = make7(capture13);
+	const scanned: ScanIter<Tracked, Tracked, Tracked, Tracked> = Iter.scan<Tracked, Tracked, Tracked>(Iter.fromRecordHybrid(s7, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), s8, v7);
+	const _scanned: ScanIter<Tracked, Tracked, Tracked, Tracked> = Iter.cloneScan<Tracked, Tracked, Tracked, Tracked>(Iter.cloneRecord(impl5), impl0, Closure.cloneRemade<{
+		"call"(arg0: Tracked, arg1: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>()).clone(scanned);
+	const s9: Values = {} satisfies Values;
+	let v8!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>;
+	const capture15: Tracked = { 0: "inspect closure" } satisfies Tracked;
+	const make8 = (capture16: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]> => {
+		return Closure.remade((_5: Tracked): undefined => {
+			const _held8: Tracked = capture16;
+			return;
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]> => {
+			const made8: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture16]);
+			return make8(made8[0]);
+		});
+	};
+	v8 = make8(capture15);
+	const inspected: InspectIter<Tracked> = Iter.inspect(Iter.fromRecordHybrid(s9, {
+		...{ next: (iterator: Values) => {
+			return next(iterator);
+		} },
+		...impl7
+	}), v8);
+	const _inspected: InspectIter<Tracked> = Iter.cloneInspect<Tracked>(Iter.cloneRecord(impl5), Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>()).clone(inspected);
+	const s10: Option<Tracked> = some({ 0: "successors value" } satisfies Tracked);
+	let v9!: Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>;
+	const capture17: Tracked = { 0: "successors closure" } satisfies Tracked;
+	const make9 = (capture18: Tracked): Remade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]> => {
+		return Closure.remade((_6: Tracked): Option<Tracked> => {
+			const _held9: Tracked = capture18;
+			return null;
+		}, (): Remade<{
+			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+		}["call"]> => {
+			const made9: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture18]);
+			return make9(made9[0]);
+		});
+	};
+	v9 = make9(capture17);
+	const successors: SuccessorsIter<Tracked> = Iter.successors(s10, v9);
+	const _successors: SuccessorsIter<Tracked> = Iter.cloneSuccessors<Tracked>(impl0, Closure.cloneRemade<{
+		"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>()).clone(successors);
+	let v10!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>;
+	const capture19: Tracked = { 0: "from fn closure" } satisfies Tracked;
+	const make10 = (capture20: Tracked): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]> => {
+		return Closure.remade((): Option<Tracked> => {
+			const _held10: Tracked = capture20;
+			return null;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): Option<Tracked>;
+		}["call"]> => {
+			const made10: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture20]);
+			return make10(made10[0]);
+		});
+	};
+	v10 = make10(capture19);
+	const fromFn: FromFnIter<Tracked> = Iter.fromFn(v10);
+	const _fromFn: FromFnIter<Tracked> = Iter.cloneFromFn<Tracked>(Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): Option<Tracked>;
+	}["call"]>()).clone(fromFn);
+	return;
+}
+export function main(): undefined {
+	wrapperSites();
+	ownedIteratorSites();
+	adapterSites();
+	return;
+}
+export const impl0 = { clone: (arg0: Tracked, caller0?: Location) => {
+	return clone(arg0, caller0 ?? panicSite0);
+} };
+export const impl1 = { eq: (arg0: Tracked, arg1: Tracked, caller0?: Location) => {
+	return eq(arg0, arg1, caller0 ?? panicSite1);
+} };
+export const impl3 = { partialCmp: (arg0: Tracked, arg1: Tracked, caller0?: Location) => {
+	return partialCmp(arg0, arg1, caller0 ?? panicSite2);
+} };
+export const impl4 = { cmp: (arg0: Tracked, arg1: Tracked) => {
+	return cmp(arg0, arg1);
+} };
+export const impl5 = { clone: (arg0: Values, caller0?: Location) => {
+	return clone2(arg0, caller0 ?? panicSite3);
+} };
+export const impl6 = { next: (arg0: Values | Ref<Values>) => {
+	return next(deref(arg0));
+} };
+export const impl7 = { nextBack: (arg0: Values | Ref<Values>) => {
+	return nextBack(deref(arg0));
+} };

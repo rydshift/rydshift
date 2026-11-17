@@ -1,0 +1,474 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, eprint, Io, Island, Vec, ok, err, Result, Tuple, Unit, ref, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import type { IoError, Arguments, Argument, Ref, SliceMut, Remade } from "@rydshift/mirror";
+function output(): Result<undefined, IoError> {
+	let out: undefined = void 0;
+	const try_: Result<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
+		return out;
+	}, (value: undefined) => {
+		out = value;
+	}), [
+		97,
+		32,
+		119,
+		104,
+		111,
+		108,
+		101,
+		32,
+		108,
+		105,
+		110,
+		101,
+		10,
+		97,
+		110,
+		100,
+		32,
+		116,
+		104,
+		101,
+		32,
+		115,
+		116,
+		97,
+		114,
+		116,
+		32,
+		111,
+		102,
+		32,
+		97,
+		110,
+		111,
+		116,
+		104,
+		101,
+		114
+	]), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const line: number | bigint = try_.value;
+	const try_2: Result<undefined, IoError> = Io.StdoutWrite.flush(ref(() => {
+		return out;
+	}, (value2: undefined) => {
+		out = value2;
+	}));
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	print(Fmt.compose(["\n"], [], []));
+	let v!: Arguments;
+	const args: [number | bigint] = [line] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const long: number[] = Vec.made(Vec.fromElem(120, IntegerCrossing.narrowHybrid(1500), U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const try_3: Result<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
+		return out;
+	}, (value3: undefined) => {
+		out = value3;
+	}), long), (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	});
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	const taken: number | bigint = try_3.value;
+	const try_4: Result<undefined, IoError> = Io.StdoutWrite.writeAll(ref(() => {
+		return out;
+	}, (value4: undefined) => {
+		out = value4;
+	}), [10]);
+	if (!try_4.ok) {
+		return err(try_4.error);
+	}
+	try_4.value;
+	let v2!: Arguments;
+	const args3: [number | bigint] = [taken] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let locked: undefined = void 0;
+	const s: Ref<undefined> = ref(() => {
+		return locked;
+	}, (value5: undefined) => {
+		locked = value5;
+	});
+	let v3!: Arguments;
+	const args5: [number] = [42] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["locked ", "|\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 5,
+		precision: null,
+		debugHex: null
+	}]);
+	const try_5: Result<undefined, IoError> = Io.StdoutWrite.writeFmt(s, v3);
+	if (!try_5.ok) {
+		return err(try_5.error);
+	}
+	try_5.value;
+	const s2: Ref<undefined> = ref(() => {
+		return locked;
+	}, (value6: undefined) => {
+		locked = value6;
+	});
+	let v4!: Arguments;
+	const args7: [string] = ["b"] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Char.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["pieces 1 ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	const try_6: Result<undefined, IoError> = Io.StdoutWrite.writeFmt(s2, v4);
+	if (!try_6.ok) {
+		return err(try_6.error);
+	}
+	try_6.value;
+	print(Fmt.compose(["no newline yet"], [], []));
+	print(Fmt.compose([", then one\n"], [], []));
+	eprint(Fmt.compose(["to standard error\n"], [], []));
+	let borrow: undefined = void 0;
+	const try_7: Result<undefined, IoError> = Io.StderrWrite.writeAll(ref(() => {
+		return borrow;
+	}, (value7: undefined) => {
+		borrow = value7;
+	}), [
+		114,
+		97,
+		119,
+		32,
+		101,
+		114,
+		114,
+		111,
+		114,
+		10
+	]);
+	if (!try_7.ok) {
+		return err(try_7.error);
+	}
+	try_7.value;
+	return ok(void 0);
+}
+function input(): Result<undefined, IoError> {
+	let line: RustString = RustString.new();
+	const try_: Result<number | bigint, IoError> = Result.map(Io.stdinReadLine(void 0, ref(() => {
+		return line;
+	}, (value: RustString) => {
+		line = value;
+	})), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const read: number | bigint = try_.value;
+	let v!: Arguments;
+	const args: [number | bigint, RustString] = [read, line] satisfies [number | bigint, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], RustString.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let locked: undefined = void 0;
+	let v2!: Arguments;
+	const args3: [Result<number | bigint, IoError>] = [Result.map(Io.StdinBufRead.fillBuf(ref(() => {
+		return locked;
+	}, (value2: undefined) => {
+		locked = value2;
+	})), pointed$14629720482148429004_234013)] satisfies [Result<number | bigint, IoError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let next: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const try_2: Result<number | bigint, IoError> = Result.map(Io.StdinBufRead.readUntil(ref(() => {
+		return locked;
+	}, (value3: undefined) => {
+		locked = value3;
+	}), 10, next), (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	});
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	const until: number | bigint = try_2.value;
+	let v3!: Arguments;
+	const args5: [Cow<string, RustString>, number | bigint] = [RustString.fromUtf8Lossy(next), until] satisfies [Cow<string, RustString>, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[1], Usize.Display.fmt), Fmt.arg(args5[0], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const try_3: Result<RustString[], IoError> = Iter.collectResultVec(Io.stdinLines(void 0, Io.TEXT_OBJECTS), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	const lines: RustString[] = try_3.value;
+	let v4!: Arguments;
+	const args7: [RustString[]] = [lines] satisfies [RustString[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let rest: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	let v5!: Arguments;
+	let borrow: undefined = void 0;
+	const s = Result.map(Io.StdinRead.readToEnd(ref(() => {
+		return borrow;
+	}, (value4: undefined) => {
+		borrow = value4;
+	}), rest), (crossed3) => {
+		return IntegerCrossing.wideHybrid(crossed3);
+	});
+	const make = (): Remade<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): [number | bigint, number | bigint];
+	}["call"]> => {
+		return Closure.remade((count: number | bigint): [number | bigint, number | bigint] => {
+			return [count, IntegerCrossing.wideHybrid(Vec.len(rest))] satisfies [number | bigint, number | bigint];
+		}, (): Remade<{
+			"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): [number | bigint, number | bigint];
+		}["call"]> => {
+			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			return make();
+		});
+	};
+	const args9: [Result<[number | bigint, number | bigint], IoError>] = [Result.map(s, make())] satisfies [Result<[number | bigint, number | bigint], IoError>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), Io.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let after: RustString = RustString.new();
+	let v6!: Arguments;
+	const args11: [Result<number | bigint, IoError>, RustString] = [Result.map(Io.stdinReadLine(void 0, ref(() => {
+		return after;
+	}, (value5: RustString) => {
+		after = value5;
+	})), (crossed4) => {
+		return IntegerCrossing.wideHybrid(crossed4);
+	}), after] satisfies [Result<number | bigint, IoError>, RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args11[1], RustString.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return ok(void 0);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Result<undefined, IoError>] = [output()] satisfies [Result<undefined, IoError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<undefined, IoError>] = [input()] satisfies [Result<undefined, IoError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+const pointed$14629720482148429004_234013: {
+	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_: number[] | SliceMut<number>): number | bigint => {
+	return IntegerCrossing.wideHybrid(Vec.len(argument0_));
+};
+Island.registerValue("14629720482148429004:234013", pointed$14629720482148429004_234013);

@@ -1,0 +1,770 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, Option, Unit, Range, Rc, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/gathered_wrappers.rs", 21, 56);
+function dropGlue0<A>(value: A[], drop0?: (value: A) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<string[]>): void {
+	Rc.drop(value);
+}
+function gathered<
+	C,
+	A
+>(items: A[], dictionary2: {
+	"fromIter"<
+		Taken,
+		Made
+	>(iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<A>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: A) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: A) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): C;
+}, drop0?: (value: C) => void, drop1?: (value: A) => void): C {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary2.fromIter(Vec.intoIter<A>(items, drop1), {
+				intoIter: (value: ArrayIter<A>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<A>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<A>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
+					},
+					Item_drop: drop1
+				},
+				IntoIter_drop: (value: ArrayIter<A>): void => {
+					Iter.drop(value);
+				},
+				Item_drop: drop1
+			}, (value: ArrayIter<A>): void => {
+				Iter.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(items, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(items, drop1);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const shared: Rc<number[]> = Rc.new(Iter.collectVec(Range.new<number>(1, 4)));
+	{
+		let unwound3 = false;
+		try {
+			const atomic: Rc<string[]> = Rc.new(Iter.collectVec(Str.chars("ab")));
+			{
+				let unwound2 = false;
+				try {
+					const boxed: number[] = Iter.collectVec(Range.new<number>(0, 2));
+					const text: string = RustString.collectChars(Str.chars("xy")).text;
+					const strs: string = RustString.collectStrs(Vec.intoIter<string>(["p", "q"] satisfies string[], void 0, "positional")).text;
+					const cow: Cow<string, RustString> = {
+						tag: "Owned",
+						0: RustString.collectChars(Vec.intoIter<string>(["c", "d"] satisfies string[], void 0, "positional"))
+					};
+					const cowStrs: Cow<string, RustString> = {
+						tag: "Owned",
+						0: RustString.collectStrs(Vec.intoIter<string>(["e", "f"] satisfies string[], void 0, "positional"))
+					};
+					const cowSlice: Cow<number[] | SliceMut<number>, number[]> = {
+						tag: "Owned",
+						0: Iter.collectVec(Iter.filter(Range.new<number>(5, 9), (value: number): boolean => {
+							return {
+								...U8.PartialEq,
+								isEq: true
+							}.eq(U8.rem(value, 2, panicSite0), 1);
+						}), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})
+					};
+					let v!: Arguments;
+					const args: [Rc<number[]>, Rc<string[]>, number[], string, string, Cow<string, RustString>, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>] = [
+						shared,
+						atomic,
+						boxed,
+						text,
+						strs,
+						cow,
+						cowStrs,
+						cowSlice
+					] satisfies [Rc<number[]>, Rc<string[]>, number[], string, string, Cow<string, RustString>, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], Rc.Debug(Vec.Debug(U8.Debug)).fmt),
+						Fmt.arg(args[1], Rc.Debug(Vec.Debug(Char.Debug)).fmt),
+						Fmt.arg(args[2], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args[3], Str.Display.fmt),
+						Fmt.arg(args[4], Str.Display.fmt),
+						Fmt.arg(args[5], Cow.DisplayText(Str.Display, {
+							toOwned: (value: string) => {
+								return RustString.from(value);
+							},
+							owned_0: { borrow: (value: RustString) => {
+								return value.text;
+							} }
+						}, RustString.Display).fmt),
+						Fmt.arg(args[6], Cow.DisplayText(Str.Display, {
+							toOwned: (value: string) => {
+								return RustString.from(value);
+							},
+							owned_0: { borrow: (value: RustString) => {
+								return value.text;
+							} }
+						}, RustString.Display).fmt),
+						Fmt.arg(args[7], Cow.Debug(Vec.Debug(U8.Debug), {
+							toOwned: (value: number[] | SliceMut<number>) => {
+								return Vec.toVec(value, U8.Clone);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						}, Vec.Debug(U8.Debug)).fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 5,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 6,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 7,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					let v2!: Arguments;
+					let v3!: boolean;
+					let matched: boolean = false;
+					if (!matched && true && cow.tag === "Owned" && true) {
+						matched = true;
+						v3 = true;
+					}
+					if (!matched && true) {
+						matched = true;
+						v3 = false;
+					}
+					if (!matched) {
+						v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					const s: boolean = v3;
+					let v4!: boolean;
+					let matched2: boolean = false;
+					if (!matched2 && true && cowSlice.tag === "Owned" && true) {
+						matched2 = true;
+						v4 = true;
+					}
+					if (!matched2 && true) {
+						matched2 = true;
+						v4 = false;
+					}
+					if (!matched2) {
+						v4 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					const args3: [boolean, boolean, number | bigint] = [
+						s,
+						v4,
+						IntegerCrossing.wideHybrid(Vec.capacity(Cow.intoOwned(cowSlice, {
+							toOwned: (value: number[] | SliceMut<number>) => {
+								return Vec.toVec(value, U8.Clone);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						})))
+					] satisfies [boolean, boolean, number | bigint];
+					const args4: Argument[] = [
+						Fmt.arg(args3[0], Bool.Display.fmt),
+						Fmt.arg(args3[1], Bool.Display.fmt),
+						Fmt.arg(args3[2], Usize.Display.fmt)
+					] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args4, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v2);
+					const genericShared: Rc<number[]> = gathered<Rc<number[]>, number>(Vec.made([6] satisfies number[], {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), { fromIter: <
+						Taken,
+						Made
+					>(iterator: Taken, takenRecord: {
+						readonly intoIter: (value: Taken) => Made;
+						readonly intoIter_0: {
+							readonly next: (iterator: Made) => Option<number>;
+							readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+							readonly Item_drop?: ((value: number) => void) | undefined;
+						};
+						readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+						readonly Item_drop?: ((value: number) => void) | undefined;
+					}, dropTaken?: (value: Taken) => void): Rc<number[]> => {
+						return Rc.new(Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}));
+					} }, dropGlue1);
+					{
+						let unwound = false;
+						try {
+							const genericBoxed: number[] = gathered<number[], number>(Vec.made([7] satisfies number[], {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<number>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: number) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): number[] => {
+								return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								});
+							} });
+							const genericText: string = gathered<string, string>(Vec.made(["g"] satisfies string[], {
+								size: 4,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								name: "char",
+								identity: "e866b71937db8ff78d5e938f3bd33ce0",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<string>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: string) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: string) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): string => {
+								return RustString.collectChars(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)).text;
+							} });
+							const genericCow: Cow<string, RustString> = gathered<Cow<string, RustString>, RustString>(Vec.made([RustString.from("h")] satisfies RustString[], {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::string::String",
+								identity: "bfabbf69c127423b5f0a6b59740603b4",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<RustString>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: RustString) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: RustString) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): Cow<string, RustString> => {
+								return {
+									tag: "Owned",
+									0: RustString.collectStrings(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop))
+								};
+							} });
+							const genericSlice: Cow<number[] | SliceMut<number>, number[]> = gathered<Cow<number[] | SliceMut<number>, number[]>, number>(Vec.made([8] satisfies number[], {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<number>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: number) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): Cow<number[] | SliceMut<number>, number[]> => {
+								return {
+									tag: "Owned",
+									0: Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										name: "u8",
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})
+								};
+							} });
+							const unit: undefined = gathered<undefined, undefined>(Vec.made([void 0, void 0] satisfies undefined[], {
+								size: 0,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "()",
+								identity: "05fc01408e45e7cddf9e041e3391eafc",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<undefined>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: undefined) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: undefined) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): undefined => {
+								return Iter.collectUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+							} });
+							const s3: unknown = Vec.new() satisfies unknown;
+							const variant: Cow<string, RustString> = {
+								tag: "Borrowed",
+								0: "j"
+							};
+							const s2: Cow<string, RustString> = variant;
+							const variant2: Cow<string, RustString> = {
+								tag: "Owned",
+								0: RustString.from("k")
+							};
+							const joined: RustString = gathered<RustString, Cow<string, RustString>>(Vec.made([s2, variant2] satisfies Cow<string, RustString>[], {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 18446744073709551615n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::borrow::Cow<'_, str>",
+								identity: "c3027c241275fc41e1c826458a3508ce",
+								discriminant: Discriminant.reader([{
+									name: "Borrowed",
+									value: 0
+								}, {
+									name: "Owned",
+									value: 1
+								}], Isize.Debug, Isize.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<Cow<string, RustString>>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: Cow<string, RustString>) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: Cow<string, RustString>) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): RustString => {
+								return RustString.collectStrs(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+							} });
+							const direct: RustString = RustString.collectStrs(Vec.intoIter<string>(Vec.made(["l", "m"] satisfies string[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::boxed::Box<str>",
+								identity: "e69ad6b2b11368620533880dd4df5c5d",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							})));
+							let v5!: Arguments;
+							const args5: [RustString, RustString] = [joined, direct] satisfies [RustString, RustString];
+							const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							let v6!: Arguments;
+							const args7: [Rc<number[]>, number[], string, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>, undefined] = [
+								genericShared,
+								genericBoxed,
+								genericText,
+								genericCow,
+								genericSlice,
+								unit
+							] satisfies [Rc<number[]>, number[], string, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>, undefined];
+							const args8: Argument[] = [
+								Fmt.arg(args7[0], Rc.Debug(Vec.Debug(U8.Debug)).fmt),
+								Fmt.arg(args7[1], Vec.Debug(U8.Debug).fmt),
+								Fmt.arg(args7[2], Str.Display.fmt),
+								Fmt.arg(args7[3], Cow.DisplayText(Str.Display, {
+									toOwned: (value: string) => {
+										return RustString.from(value);
+									},
+									owned_0: { borrow: (value: RustString) => {
+										return value.text;
+									} }
+								}, RustString.Display).fmt),
+								Fmt.arg(args7[4], Cow.Debug(Vec.Debug(U8.Debug), {
+									toOwned: (value: number[] | SliceMut<number>) => {
+										return Vec.toVec(value, U8.Clone);
+									},
+									owned_0: { borrow: (value: number[]) => {
+										return value;
+									} }
+								}, Vec.Debug(U8.Debug)).fmt),
+								Fmt.arg(args7[5], Unit.Debug.fmt)
+							] satisfies Argument[];
+							v6 = Fmt.compose([
+								"",
+								" ",
+								" ",
+								" ",
+								" ",
+								" ",
+								"\n"
+							], args8, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 3,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 4,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 5,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v6);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue1(genericShared);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue1(genericShared);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue2(atomic);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue2(atomic);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue1(shared);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue1(shared);
+			}
+		}
+	}
+}

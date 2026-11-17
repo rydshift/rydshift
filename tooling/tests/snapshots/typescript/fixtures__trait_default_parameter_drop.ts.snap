@@ -1,0 +1,76 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Str, Fmt, print, unwinding } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function consume<
+	Self,
+	Value
+>(value: Value, dictionary2: DynBound<Self, {
+	"consume"(arg0: Value): undefined;
+}, {
+	"consume"(arg0: Value): undefined;
+}>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			if (drop1 !== void 0) {
+				drop1(value);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	consume<undefined, Noisy>({ 0: "parameter" } satisfies Noisy, impl1, void 0, dropGlue0);
+	print(Fmt.compose(["done\n"], [], []));
+	return;
+}
+export const impl1 = { consume: (arg0: Noisy) => {
+	return consume<undefined, Noisy>(arg0, impl1, void 0, dropGlue0);
+} };

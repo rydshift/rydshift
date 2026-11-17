@@ -1,0 +1,38 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../fixtures_browser.std-locations.ts";
+import { Browser } from "@rydshift/mirror";
+import type { SpawnedWorker, WorkerScope, Location } from "@rydshift/mirror";
+export type Absent = never;
+export function post<
+	In,
+	Out
+>(self: SpawnedWorker<In, Out>, message: In, drop0?: (value: In) => void, drop1?: (value: Out) => void): undefined {
+	return Browser.postMessage(self, message);
+}
+export function clone(self: unknown): unknown {
+	return self;
+}
+export function clone2<
+	In,
+	Out
+>(self: WorkerScope<In, Out>, drop0?: (value: In) => void, drop1?: (value: Out) => void): WorkerScope<In, Out> {
+	return self;
+}
+export const impl1 = { clone: (arg0: unknown, _at?: Location) => {
+	return clone(arg0);
+} };
+export function impl2<
+	In,
+	Out
+>(drop0?: (value: In) => void, drop1?: (value: Out) => void): {
+	readonly clone: (value: WorkerScope<In, Out>, at?: Location) => WorkerScope<In, Out>;
+} & {
+	"cloneFrom"?(target: WorkerScope<In, Out>, source: WorkerScope<In, Out>, at?: Location): undefined;
+} {
+	const record = { clone: (arg0: WorkerScope<In, Out>, _at?: Location) => {
+		return clone2<In, Out>(arg0, drop0, drop1);
+	} };
+	return record;
+}

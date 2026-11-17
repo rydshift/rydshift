@@ -1,0 +1,199 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, unwinding, Option, Tuple, Range, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trusted_len_bound.rs", 11, 11);
+function counted<
+	Items,
+	Associated0
+>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Items) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Items, value: unknown): boolean;
+	"all"?(iterator: Items, value: unknown): boolean;
+	"find"?(iterator: Items, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Items, value: unknown): Option<Associated0>;
+	"position"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown): undefined;
+	"reduce"?(iterator: Items, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Items) => void): number | bigint {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary1, drop0), dictionary1.Item_drop, panicSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function frozen<Value>(value: Value, dictionary2: {
+	readonly clone: (value: Value) => Value;
+}, dictionary3: {
+	readonly clone: (value: Value, at?: Location) => Value;
+} & {
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+}): [Value, Value] {
+	return [dictionary2.clone(value), dictionary2.clone(value)] satisfies [Value, Value];
+}
+function tupleBound<Value>(_value: Value, drop0?: (value: Value) => void): string {
+	{
+		let unwound = false;
+		try {
+			return "tuple";
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_value);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint, [number, number], string, string] = [
+		counted(Range.new<number>(2, 7), {
+			next: (iterator: Range<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: Range<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}),
+		counted(Iter.empty<number>() satisfies ArrayIter<number>, {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}),
+		frozen<number>(7, U8.Clone, U8.Clone),
+		tupleBound<undefined>(void 0),
+		tupleBound<[number, boolean]>([1, true] satisfies [number, boolean])
+	] satisfies [number | bigint, number | bigint, [number, number], string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[2], Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]).fmt),
+		Fmt.arg(args[3], Str.Display.fmt),
+		Fmt.arg(args[4], Str.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

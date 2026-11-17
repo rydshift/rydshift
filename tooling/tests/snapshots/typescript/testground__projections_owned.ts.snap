@@ -247,6 +247,18 @@ function firstLeft<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -546,6 +558,18 @@ function throughIterator<
 	readonly last?: ((iterator: Parameter0) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Parameter0) => void): undefined {
@@ -642,6 +666,18 @@ function throughSupertrait<
 		readonly last?: ((iterator: Parameter0) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Parameter0, value: unknown): boolean;
+		"all"?(iterator: Parameter0, value: unknown): boolean;
+		"find"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Parameter0, value: unknown): undefined;
+		"reduce"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Parameter0, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -789,6 +825,18 @@ function throughAssociated<
 		readonly last?: ((iterator: Associated1) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Associated1, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Associated1, value: unknown): boolean;
+		"all"?(iterator: Associated1, value: unknown): boolean;
+		"find"?(iterator: Associated1, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Associated1, value: unknown): Option<Associated0>;
+		"position"?(iterator: Associated1, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated1, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated1, value: unknown): undefined;
+		"reduce"?(iterator: Associated1, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Associated1, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Associated1, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Associated1, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Associated1, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -836,6 +884,18 @@ function throughAssociatedSupertrait<
 			readonly last?: ((iterator: Associated1) => Option<Associated0>) | undefined;
 			readonly nth?: ((iterator: Associated1, index: number | bigint) => Option<Associated0>) | undefined;
 			"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+			"any"?(iterator: Associated1, value: unknown): boolean;
+			"all"?(iterator: Associated1, value: unknown): boolean;
+			"find"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"rfind"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"position"?(iterator: Associated1, value: unknown): Option<number | bigint>;
+			"rposition"?(iterator: Associated1, value: unknown): Option<number | bigint>;
+			"forEach"?(iterator: Associated1, value: unknown): undefined;
+			"reduce"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"maxBy"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"minBy"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"nthBack"?(iterator: Associated1, index: number | bigint): Option<Associated0>;
+			"findMap"?<Mapped>(iterator: Associated1, value: unknown): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: Associated0) => void) | undefined;
 		};
@@ -847,6 +907,18 @@ function throughAssociatedSupertrait<
 			readonly last?: ((iterator: Associated1) => Option<Associated0>) | undefined;
 			readonly nth?: ((iterator: Associated1, index: number | bigint) => Option<Associated0>) | undefined;
 			"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+			"any"?(iterator: Associated1, value: unknown): boolean;
+			"all"?(iterator: Associated1, value: unknown): boolean;
+			"find"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"rfind"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"position"?(iterator: Associated1, value: unknown): Option<number | bigint>;
+			"rposition"?(iterator: Associated1, value: unknown): Option<number | bigint>;
+			"forEach"?(iterator: Associated1, value: unknown): undefined;
+			"reduce"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"maxBy"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"minBy"?(iterator: Associated1, value: unknown): Option<Associated0>;
+			"nthBack"?(iterator: Associated1, index: number | bigint): Option<Associated0>;
+			"findMap"?<Mapped>(iterator: Associated1, value: unknown): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: Associated0) => void) | undefined;
 		};
@@ -899,6 +971,18 @@ const Holder = {
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): undefined {
@@ -918,6 +1002,18 @@ const Holder = {
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): undefined {
@@ -936,6 +1032,18 @@ const Holder = {
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): Option<Associated0> {
@@ -1002,6 +1110,18 @@ const Bare = { reset: function<
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
@@ -1061,6 +1181,18 @@ function cleared<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -1102,7 +1234,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1), false, {
 		next: (iterator: ArrayIter<Owned>) => {
@@ -1152,7 +1284,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1), {
 		next: (iterator: ArrayIter<Owned>) => {
@@ -1250,7 +1382,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1), false, impl5({
 		next: (iterator: ArrayIter<Owned>) => {
@@ -1316,7 +1448,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false, impl6, dropGlue2);
 	const s10: unknown = Vec.new() satisfies unknown;
@@ -1350,7 +1482,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false, impl7, dropGlue2);
 	derefTargetLeft<Owned, Owned>({ 0: 20 } satisfies Owned, false, {
@@ -1446,7 +1578,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "testground::projections_owned::Owned",
-			identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+			identity: "5bb676a52a28c77366238f10ee818469",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), dropGlue1),
 		item: null
@@ -1606,7 +1738,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::projections_owned::Owned",
-				identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+				identity: "5bb676a52a28c77366238f10ee818469",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), dropGlue1)) } satisfies Bare<Owned[], ArrayIter<Owned>>;
 			{
@@ -1668,7 +1800,7 @@ export function main(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::projections_owned::Owned",
-							identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+							identity: "5bb676a52a28c77366238f10ee818469",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}), dropGlue1),
 						item: null
@@ -1699,7 +1831,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::projections_owned::Owned",
-								identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+								identity: "5bb676a52a28c77366238f10ee818469",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue1);
 							let pulled: Pulled<Counter, Owned> = {
@@ -1804,7 +1936,7 @@ export function panicCaseSupertraitItem(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1), true, impl5({
 		next: (iterator: ArrayIter<Owned>) => {
@@ -1873,7 +2005,7 @@ export function panicCaseAssociatedItem(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), true, impl6, dropGlue2);
 	return;
@@ -1910,7 +2042,7 @@ export function panicCaseAssociatedSupertraitItem(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::projections_owned::Owned",
-		identity: "ba16e2e6ce7ef50c800e933ab452f0d1",
+		identity: "5bb676a52a28c77366238f10ee818469",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), true, impl7, dropGlue2);
 	return;
@@ -1953,6 +2085,18 @@ export function impl5<
 	readonly last?: ((iterator: Parameter0) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, supertrait0: {
@@ -1962,6 +2106,18 @@ export function impl5<
 	readonly last?: ((iterator: Parameter0) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Parameter0) => void): {
@@ -1972,6 +2128,18 @@ export function impl5<
 		readonly last?: ((iterator: Parameter0) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Parameter0, value: unknown): boolean;
+		"all"?(iterator: Parameter0, value: unknown): boolean;
+		"find"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Parameter0, value: unknown): undefined;
+		"reduce"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Parameter0, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Parameter0, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};

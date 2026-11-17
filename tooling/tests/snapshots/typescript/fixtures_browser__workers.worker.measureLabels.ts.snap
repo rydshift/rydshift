@@ -1,0 +1,22 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { IntegerCrossing, Str, Island, Browser } from "@rydshift/mirror";
+import type { Wire, TakeIter } from "@rydshift/mirror";
+import { measureLabels as measureLabels2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(measureLabels2, Island.steppedIter(Island.items(Island.of<[number | bigint, string]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+		Island.string.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader), Island.string.decode(reader)];
+	}
+}), void 0, void 0, [Island.enumeratedCrossed(Island.items(Island.string, void 0, Str.Clone, [Island.chained(Island.items(Island.string, void 0, Str.Clone, [Island.clonedItems(Island.items(Island.string, void 0, void 0, []), Str.Clone)]), Island.items(Island.string, void 0, Str.Clone, []))]), (crossed) => {
+	return IntegerCrossing.pair(crossed, (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	}, IntegerCrossing.same);
+})])) as Wire<TakeIter<[number | bigint, string]>>, Island.u32);

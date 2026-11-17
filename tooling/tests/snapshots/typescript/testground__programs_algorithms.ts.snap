@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_algorithms.rs", 17, 13);
 const panicSite1 = Location.at("tooling/testground/src/programs_algorithms.rs", 39, 22);
@@ -188,9 +188,7 @@ function caesar(text: string, amount: number): RustString {
 	}));
 }
 function normalized(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), (argument0_: string): ToLowercase => {
-		return Char.toLowercase(argument0_);
-	}, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$1743228593190514389_166878, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -269,7 +267,7 @@ function wordWrap(text: string, width: number | bigint): RustString[] {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustString[];
 	let current: RustString = RustString.new();
@@ -909,7 +907,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(left2)), (crossed) => {
@@ -1566,3 +1564,9 @@ export function panicCaseInvalidBase(): undefined {
 	print(v);
 	return;
 }
+const pointed$1743228593190514389_166878: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
+}["call"] = (argument0_: string): ToLowercase => {
+	return Char.toLowercase(argument0_);
+};
+Island.registerValue("1743228593190514389:166878", pointed$1743228593190514389_166878);

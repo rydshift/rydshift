@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, print, Vec, some, unwinding, Option, Result, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Result, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/function_values.rs", 41, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -60,30 +61,24 @@ export function clone(self: Point): Point {
 		y: I32.Clone.clone(self.y)
 	} satisfies Point;
 }
-export const impl1 = { clone: (arg0: Point) => {
-	return clone(arg0);
-} };
 export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl2 = { fmt: (arg0: Point, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function default_(): Point {
 	return {
 		x: I32.Default.default(),
 		y: I32.Default.default()
 	} satisfies Point;
 }
-export const impl3 = { default: () => {
-	return default_();
-} };
 export function eq(self: Point, other: Point): boolean {
-	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
 }
-export const impl5 = { eq: (arg0: Point, arg1: Point) => {
-	return eq(arg0, arg1);
-} };
 export function from(parameter: [number, number]): Point {
 	let x!: number;
 	let y!: number;
@@ -94,13 +89,91 @@ export function from(parameter: [number, number]): Point {
 		y
 	} satisfies Point;
 }
-export const impl6 = { from: (arg0: [number, number]) => {
-	return from(arg0);
-} };
+export function replace<
+	Self,
+	T
+>(slot: T | Ref<T>, value: T, dictionary1: {
+	"replace"<T>(arg0: T | Ref<T>, arg1: T, drop1?: (value: T) => void): undefined;
+}, drop0?: (value: Self) => void, drop1?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop1 !== void 0) {
+				drop1(old);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			}
+		}
+	}
+}
+type Replacer = {};
+function replace2<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function increment(value: number): number {
+	return I32.Add.add(value, 1, panicSite0);
+}
+function applyReplacement(function_: {
+	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+}["call"], values: number[], replacement: number[]): number[] {
+	function_(values, replacement);
+	return values;
+}
 function apply<
 	T,
 	U,
-	Parameter2 extends (arg0: T) => U
+	Parameter2 extends {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+	}["call"]
 >(values: T[], function_: Parameter2, layout0: SortLayout | undefined, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: Parameter2) => void): U[] {
 	let live = true;
 	let live2 = true;
@@ -111,7 +184,7 @@ function apply<
 				let unwound = false;
 				try {
 					live = false;
-					const s: ArrayIter<T> = Vec.intoIter(values, drop0);
+					const s: ArrayIter<T> = Vec.intoIter<T>(values, drop0);
 					live2 = false;
 					return Iter.collectVec(Iter.map(s, function_), drop1, layout0);
 				} catch (thrown) {
@@ -151,36 +224,27 @@ function apply<
 		}
 	}
 }
-function make<T>(function_: () => T, drop0?: (value: T) => void): T {
+function make<T>(function_: {
+	"call"(caller0?: Location, traitCaller?: Location): T;
+}["call"], drop0?: (value: T) => void): T {
 	return function_();
 }
+function boxedOne(): number {
+	return 1;
+}
+function boxedTwo(): number {
+	return 2;
+}
 export function main(): undefined {
-	const words: string[] = [
-		"alpha",
-		" beta ",
-		"gamma"
-	] satisfies string[];
-	const owned: string[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), (argument0_: string): string => {
-		return argument0_;
-	}), void 0, {
-		size: 24,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 0n,
-			end: 9223372036854775807n
-		},
-		copy: false,
-		freeze: true,
-		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
+	const unsafeFunction: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = increment;
 	let v!: Arguments;
-	const args: [string[]] = [owned] satisfies [string[]];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v = Fmt.compose(["", "\n"], args2, [{
+	let v2!: number;
+	v2 = unsafeFunction(4);
+	const args: [number] = [v2] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unsafe ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -192,9 +256,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const from2: string[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), (argument0_2: string): string => {
-		return argument0_2;
-	}), void 0, {
+	const words: string[] = [
+		"alpha",
+		" beta ",
+		"gamma"
+	] satisfies string[];
+	const owned: RustString[] = Iter.collectVec(Iter.mapTracked(Iter.copied(Vec.iter(words)), pointed$14629720482148429004_81817), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -206,13 +273,13 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v2!: Arguments;
-	const args3: [string[]] = [from2] satisfies [string[]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
+	let v3!: Arguments;
+	const args3: [RustString[]] = [owned] satisfies [RustString[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -223,10 +290,38 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v2);
-	const trimmed: string[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), (argument0_3: string): string => {
-		return Str.trim(argument0_3);
-	}), void 0, {
+	print(v3);
+	const from2: RustString[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$14629720482148429004_81851), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args5: [RustString[]] = [from2] satisfies [RustString[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const trimmed: string[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$14629720482148429004_81885), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -241,10 +336,8 @@ export function main(): undefined {
 		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v3!: Arguments;
-	const args5: [number[], string[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), (argument0_4: string): number => {
-		return Str.len(argument0_4);
-	}), void 0, {
+	let v5!: Arguments;
+	const args7: [(number | bigint)[], string[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$14629720482148429004_81897), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -252,13 +345,13 @@ export function main(): undefined {
 		name: "usize",
 		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), trimmed] satisfies [number[], string[]];
-	const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(Str.Debug).fmt), Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
-	v3 = Fmt.compose([
+	}), trimmed] satisfies [(number | bigint)[], string[]];
+	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(Str.Debug).fmt), Fmt.arg(args7[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args6, [{
+	], args8, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -279,7 +372,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v3);
+	print(v5);
 	const lists: number[][] = [
 		Vec.made([1, 2] satisfies number[], {
 			size: 1,
@@ -309,10 +402,8 @@ export function main(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies number[][];
-	let v4!: Arguments;
-	const args7: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), (argument0_5: number[]): number => {
-		return Vec.len(argument0_5);
-	}), void 0, {
+	let v6!: Arguments;
+	const args9: [(number | bigint)[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$14629720482148429004_81950), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -320,9 +411,9 @@ export function main(): undefined {
 		name: "usize",
 		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
-	v4 = Fmt.compose(["", "\n"], args8, [{
+	})] satisfies [(number | bigint)[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -333,11 +424,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v4);
-	let v5!: Arguments;
-	const args9: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), (argument0_6: number[]): boolean => {
-		return Vec.isEmpty(argument0_6);
-	}), void 0, {
+	print(v6);
+	let v7!: Arguments;
+	const args11: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$14629720482148429004_81982), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -352,8 +441,8 @@ export function main(): undefined {
 		identity: "380942019dd8a6fe137938170a0ccf21",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [boolean[]];
-	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Bool.Debug).fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["", "\n"], args10, [{
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Bool.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -364,10 +453,8 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v5);
-	const cloned: string[] = Iter.collectVec(Iter.map(Vec.iter(owned), (argument0_7: string): string => {
-		return Str.Clone.clone(argument0_7);
-	}), void 0, {
+	print(v7);
+	const cloned: RustString[] = Iter.collectVec(Iter.map(Vec.iter(owned), pointed$14629720482148429004_82016), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -379,13 +466,11 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v6!: Arguments;
-	const args11: [string[], string[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), (argument0_8: string): string => {
-		return argument0_8;
-	}), void 0, {
+	let v8!: Arguments;
+	const args13: [string[], RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), pointed$14629720482148429004_82029), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -399,13 +484,13 @@ export function main(): undefined {
 		name: "&str",
 		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), cloned] satisfies [string[], string[]];
-	const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(Str.Debug).fmt), Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v6 = Fmt.compose([
+	}), cloned] satisfies [string[], RustString[]];
+	const args14: Argument[] = [Fmt.arg(args13[1], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args12, [{
+	], args14, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -426,42 +511,15 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v6);
+	print(v8);
 	const numbers: number[] = [
 		-3,
 		7,
 		-12,
 		0
 	] satisfies number[];
-	let v7!: Arguments;
-	const args13: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), (argument0_9: number): number => {
-		return I32.abs(argument0_9);
-	}), void 0, {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v7 = Fmt.compose(["", "\n"], args14, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v7);
-	let v8!: Arguments;
-	const args15: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), (argument0_10: number): number => {
-		return I32.wrappingNeg(argument0_10);
-	}), void 0, {
+	let v9!: Arguments;
+	const args15: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), pointed$14629720482148429004_82076), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -471,38 +529,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v8 = Fmt.compose(["", "\n"], args16, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v8);
-	let v9!: Arguments;
-	const args17: [string[]] = [Iter.collectVec(Iter.map(Vec.iter(numbers), (argument0_11: number): string => {
-		return Fmt.display(argument0_11, I32.Display.fmt);
-	}), void 0, {
-		size: 24,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 0n,
-			end: 9223372036854775807n
-		},
-		copy: false,
-		freeze: true,
-		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [string[]];
-	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v9 = Fmt.compose(["", "\n"], args18, [{
+	v9 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -515,11 +542,17 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [number] = [Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, (argument0_12: number, argument1_: number): number => {
-		return I32.max(argument0_12, argument1_);
-	})] satisfies [number];
-	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
-	v10 = Fmt.compose(["", "\n"], args20, [{
+	const args17: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), pointed$14629720482148429004_82109), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -532,11 +565,23 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>] = [Iter.reduce(Iter.copied(Vec.iter(numbers)), (argument0_13: number, argument1_2: number): number => {
-		return I32.min(argument0_13, argument1_2);
-	})] satisfies [Option<number>];
-	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v11 = Fmt.compose(["", "\n"], args22, [{
+	const args19: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(numbers), pointed$14629720482148429004_82141), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString[]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -548,25 +593,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	const bytes: number[] = [
-		1,
-		200,
-		255
-	] satisfies number[];
 	let v12!: Arguments;
-	const args23: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(bytes)), (argument0_14: number): number => {
-		return U32.cast(argument0_14, "u8");
-	}), void 0, {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
-	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v12 = Fmt.compose(["", "\n"], args24, [{
+	const args21: [number] = [Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, pointed$14629720482148429004_82176)] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -578,37 +608,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const parsed: Result<number, ParseIntError>[] = Iter.collectVec(Iter.map(Vec.intoIter([
-		"4",
-		"x",
-		"-9"
-	] satisfies string[], void 0, "positional"), (argument0_15: string): Result<number, ParseIntError> => {
-		return I32.fromStr(argument0_15);
-	}), void 0, {
-		size: 8,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 1,
-			start: 0n,
-			end: 1n
-		},
-		copy: false,
-		freeze: true,
-		name: "core::result::Result<i32, core::num::error::ParseIntError>",
-		identity: "0468905efb40196311f4f45b27098a59",
-		discriminant: Discriminant.reader([{
-			name: "Ok",
-			value: 0
-		}, {
-			name: "Err",
-			value: 1
-		}], Isize.Debug, Isize.Hash)
-	});
 	let v13!: Arguments;
-	const args25: [Result<number, ParseIntError>[]] = [parsed] satisfies [Result<number, ParseIntError>[]];
-	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
-	v13 = Fmt.compose(["", "\n"], args26, [{
+	const args23: [Option<number>] = [Iter.reduce(Iter.copied(Vec.iter(numbers)), pointed$14629720482148429004_82208)] satisfies [Option<number>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -620,12 +623,23 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
+	const bytes: number[] = [
+		1,
+		200,
+		255
+	] satisfies number[];
 	let v14!: Arguments;
-	const args27: [boolean] = [Iter.all(Str.chars("letters"), (argument0_16: string): boolean => {
-		return Char.isAlphabetic(argument0_16);
-	})] satisfies [boolean];
-	const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt)] satisfies Argument[];
-	v14 = Fmt.compose(["", "\n"], args28, [{
+	const args25: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(bytes)), pointed$14629720482148429004_82245), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -637,6 +651,61 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
+	const parsed: Result<number, ParseIntError>[] = Iter.collectVec(Iter.map(Vec.intoIter<string>([
+		"4",
+		"x",
+		"-9"
+	] satisfies string[], void 0, "positional"), pointed$14629720482148429004_82282), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::result::Result<i32, core::num::error::ParseIntError>",
+		identity: "6e3f4ffc2f050cbd0f1527ee394a129b",
+		discriminant: Discriminant.reader([{
+			name: "Ok",
+			value: 0
+		}, {
+			name: "Err",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v15!: Arguments;
+	const args27: [Result<number, ParseIntError>[]] = [parsed] satisfies [Result<number, ParseIntError>[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args29: [boolean] = [Iter.all(Str.chars("letters"), pointed$14629720482148429004_82316)] satisfies [boolean];
+	const args30: Argument[] = [Fmt.arg(args29[0], Bool.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
 	const options: Option<number>[] = Vec.made([
 		some(1),
 		null,
@@ -653,7 +722,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "d0dcaa86553186347735b7be082b5c89",
+		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -662,10 +731,8 @@ export function main(): undefined {
 			value: 1
 		}], Isize.Debug, Isize.Hash)
 	});
-	let v15!: Arguments;
-	const args29: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(options), (argument0_17: Option<number>): boolean => {
-		return Option.isSome(argument0_17);
-	}), void 0, {
+	let v17!: Arguments;
+	const args31: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(options), pointed$14629720482148429004_82358), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -680,67 +747,8 @@ export function main(): undefined {
 		identity: "380942019dd8a6fe137938170a0ccf21",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [boolean[]];
-	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(Bool.Debug).fmt)] satisfies Argument[];
-	v15 = Fmt.compose(["", "\n"], args30, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v15);
-	let v16!: Arguments;
-	const args31: [number[]] = [apply<Option<number>, number, (arg0: Option<number>) => number>(options, (argument0_18: Option<number>): number => {
-		return Option.unwrapOr(argument0_18, 0);
-	}, {
-		size: 1,
-		align: 1,
-		copy: true,
-		freeze: true,
-		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
-	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
-	v16 = Fmt.compose(["", "\n"], args32, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v16);
-	const points: Point[] = apply<[number, number], Point, (arg0: [number, number]) => Point>(Vec.made([[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][], {
-		size: 8,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), (argument0_19: [number, number]): Point => {
-		return from(argument0_19);
-	}, {
-		size: 8,
-		align: 4,
-		copy: false,
-		freeze: true,
-		name: "fixtures::function_values::Point",
-		identity: "fe459a9964364c1f3828e7a834bd9409",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	let v17!: Arguments;
-	const args33: [Point[]] = [points] satisfies [Point[]];
-	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(impl2).fmt)] satisfies Argument[];
-	v17 = Fmt.compose(["", "\n"], args34, [{
+	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Bool.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["", "\n"], args32, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -752,28 +760,75 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v17);
-	const empty: number[] = make<number[]>((): number[] => {
-		return Vec.Default<number>({
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).default() satisfies number[];
-	});
-	const point: Point = make<Point>((): Point => {
-		return impl3.default();
-	});
 	let v18!: Arguments;
-	const args35: [number[], Point] = [empty, point] satisfies [number[], Point];
-	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args35[1], impl2.fmt)] satisfies Argument[];
-	v18 = Fmt.compose([
+	const args33: [number[]] = [apply<Option<number>, number, {
+		"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(options, pointed$14629720482148429004_82387, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	const points: Point[] = apply<[number, number], Point, {
+		"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Point;
+	}["call"]>(Vec.made([[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), pointed$14629720482148429004_82424, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::function_values::Point",
+		identity: "ea4879f631ae04118410c188a780f528",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v19!: Arguments;
+	const args35: [Point[]] = [points] satisfies [Point[]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(impl2).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	const empty: number[] = make<number[]>(pointed$14629720482148429004_82452);
+	const point: Point = make<Point>(pointed$14629720482148429004_82458);
+	let v20!: Arguments;
+	const args37: [number[], Point] = [empty, point] satisfies [number[], Point];
+	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args37[1], impl2.fmt)] satisfies Argument[];
+	v20 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args36, [{
+	], args38, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -794,14 +849,14 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v18);
-	const default_2: () => string = (): string => {
-		return Str.Default.default();
-	};
-	let v19!: Arguments;
-	const args37: [string] = [default_2()] satisfies [string];
-	const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt)] satisfies Argument[];
-	v19 = Fmt.compose(["", "\n"], args38, [{
+	print(v20);
+	const default_2: {
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"] = pointed$14629720482148429004_82493;
+	let v21!: Arguments;
+	const args39: [RustString] = [default_2()] satisfies [RustString];
+	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -812,220 +867,378 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v19);
-	const s2: Noisy[] = Vec.new() satisfies Noisy[];
-	const held: Noisy = { 0: "first" } satisfies Noisy;
-	let s!: Noisy;
+	print(v21);
+	const boxed: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = boxedOne;
+	const copied: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = boxed;
+	let v22!: Arguments;
+	const args41: [number] = [copied()] satisfies [number];
+	const args42: Argument[] = [Fmt.arg(args41[0], I32.Display.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["boxed copied ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let replaced: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = boxedOne;
+	replaced = boxedTwo;
+	let v23!: Arguments;
+	const args43: [number] = [replaced()] satisfies [number];
+	const args44: Argument[] = [Fmt.arg(args43[0], I32.Display.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["boxed replaced ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	const captured: Noisy = { 0: "boxed closure" } satisfies Noisy;
 	let live = true;
 	{
-		let unwound = false;
+		let unwound10 = false;
 		try {
-			s = { 0: "second" } satisfies Noisy;
 			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
+			const captured2: Noisy = captured;
+			let owned2 = true;
+			const boxedClosure: {
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] = Closure.owning((): undefined => {
+				owned2 = false;
+				dropGlue1(captured2);
+				return;
+			}, (): void => {
+				if (owned2) {
+					dropGlue1(captured2);
 				}
 			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	const noisy: Noisy[] = Vec.made([held, s] satisfies Noisy[], {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: false,
-		freeze: true,
-		name: "fixtures::function_values::Noisy",
-		identity: "8747ee1e4875efb90a8aa7fcb05eefa2",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	let live2 = true;
-	{
-		let unwound7 = false;
-		try {
-			live2 = false;
-			const held2: ArrayIter<Noisy> = Vec.intoIter(noisy, dropGlue1);
-			let s3!: (arg0: Noisy) => undefined;
-			let live4 = true;
+			let live2 = true;
 			{
-				let unwound3 = false;
+				let unwound9 = false;
 				try {
-					s3 = (argument0_20: Noisy): undefined => {
-						let live3 = true;
-						{
-							let unwound2 = false;
-							try {
-								live3 = false;
-								dropGlue1(argument0_20);
-								return;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live3) {
-										dropGlue1(argument0_20);
-									}
-								});
-								throw thrown2;
-							} finally {
-								if (!unwound2) {
-									if (live3) {
-										dropGlue1(argument0_20);
+					live2 = false;
+					const movedClosure: {
+						"call"(caller0?: Location, traitCaller?: Location): undefined;
+					}["call"] = boxedClosure;
+					let live3 = true;
+					{
+						let unwound8 = false;
+						try {
+							live3 = false;
+							const once: {
+								"call"(caller0?: Location, traitCaller?: Location): undefined;
+							}["call"] = movedClosure;
+							{
+								let unwound = false;
+								try {
+									once();
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Closure.drop(once);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Closure.drop(once);
 									}
 								}
 							}
-						}
-					};
-					live4 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live4) {
-							Iter.drop(held2);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live4) {
-							Iter.drop(held2);
-						}
-					}
-				}
-			}
-			Iter.forEach(held2, s3);
-			const held3: Noisy[] = Vec.made([{ 0: "third" } satisfies Noisy] satisfies Noisy[], {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: false,
-				freeze: true,
-				name: "fixtures::function_values::Noisy",
-				identity: "8747ee1e4875efb90a8aa7fcb05eefa2",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			});
-			let s4!: (arg0: Noisy) => Option<Noisy>;
-			let live6 = true;
-			{
-				let unwound5 = false;
-				try {
-					s4 = (value10: Noisy): Option<Noisy> => {
-						let live5 = true;
-						{
-							let unwound4 = false;
-							try {
-								live5 = false;
-								return some(value10);
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
-									if (live5) {
-										dropGlue1(value10);
-									}
-								});
-								throw thrown4;
-							} finally {
-								if (!unwound4) {
-									if (live5) {
-										dropGlue1(value10);
+							print(Fmt.compose(["closure moved\n"], [], []));
+							const s2: unknown = Vec.new() satisfies unknown;
+							const held: Noisy = { 0: "first" } satisfies Noisy;
+							let s!: Noisy;
+							let live4 = true;
+							{
+								let unwound2 = false;
+								try {
+									s = { 0: "second" } satisfies Noisy;
+									live4 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live4) {
+											dropGlue1(held);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live4) {
+											dropGlue1(held);
+										}
 									}
 								}
 							}
+							const noisy: Noisy[] = Vec.made([held, s] satisfies Noisy[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "fixtures::function_values::Noisy",
+								identity: "335cb2326715beca0696a91a220935cb",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let live5 = true;
+							{
+								let unwound7 = false;
+								try {
+									live5 = false;
+									Iter.forEach(Vec.intoIter<Noisy>(noisy, dropGlue1), pointed$14629720482148429004_82615);
+									const held2: Noisy[] = Vec.made([{ 0: "third" } satisfies Noisy] satisfies Noisy[], {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "fixtures::function_values::Noisy",
+										identity: "335cb2326715beca0696a91a220935cb",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
+									let s3!: {
+										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<Noisy>;
+									}["call"];
+									let live8 = true;
+									{
+										let unwound5 = false;
+										try {
+											s3 = (value10: Noisy): Option<Noisy> => {
+												let live7 = true;
+												{
+													let unwound4 = false;
+													try {
+														live7 = false;
+														return some(value10);
+													} catch (thrown4) {
+														unwound4 = true;
+														unwinding(thrown4, () => {
+															if (live7) {
+																dropGlue1(value10);
+															}
+														});
+														throw thrown4;
+													} finally {
+														if (!unwound4) {
+															if (live7) {
+																dropGlue1(value10);
+															}
+														}
+													}
+												}
+											};
+											live8 = false;
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												if (live8) {
+													dropGlue2(held2);
+												}
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												if (live8) {
+													dropGlue2(held2);
+												}
+											}
+										}
+									}
+									const kept: Option<Noisy>[] = apply<Noisy, Option<Noisy>, {
+										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<Noisy>;
+									}["call"]>(held2, s3, {
+										size: 16,
+										align: 8,
+										copy: false,
+										freeze: true,
+										name: "core::option::Option<fixtures::function_values::Noisy>",
+										identity: "9713dc42a5bc59c4fbda56baa36e31f9",
+										discriminant: Discriminant.reader([{
+											name: "None",
+											value: 0
+										}, {
+											name: "Some",
+											value: 1
+										}], Isize.Debug, Isize.Hash)
+									}, dropGlue1, dropGlue3);
+									{
+										let unwound6 = false;
+										try {
+											let v24!: Arguments;
+											const args45: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
+											const args46: Argument[] = [Fmt.arg(args45[0], Usize.Display.fmt)] satisfies Argument[];
+											v24 = Fmt.compose(["kept ", "\n"], args46, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v24);
+											let v25!: Arguments;
+											const args47: [number[]] = [applyReplacement(pointed$14629720482148429004_82653, Vec.made([1, 2] satisfies number[], {
+												size: 4,
+												align: 4,
+												copy: true,
+												freeze: true,
+												name: "i32",
+												identity: "a77070c6165673104bf2e9da707ee6e0",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), Vec.made([3, 4] satisfies number[], {
+												size: 4,
+												align: 4,
+												copy: true,
+												freeze: true,
+												name: "i32",
+												identity: "a77070c6165673104bf2e9da707ee6e0",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}))] satisfies [number[]];
+											const args48: Argument[] = [Fmt.arg(args47[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+											v25 = Fmt.compose(["generic mutable ", "\n"], args48, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v25);
+											let v26!: Arguments;
+											const args49: [number[]] = [applyReplacement(pointed$14629720482148429004_82690, Vec.made([5, 6] satisfies number[], {
+												size: 4,
+												align: 4,
+												copy: true,
+												freeze: true,
+												name: "i32",
+												identity: "a77070c6165673104bf2e9da707ee6e0",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), Vec.made([7, 8] satisfies number[], {
+												size: 4,
+												align: 4,
+												copy: true,
+												freeze: true,
+												name: "i32",
+												identity: "a77070c6165673104bf2e9da707ee6e0",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}))] satisfies [number[]];
+											const args50: Argument[] = [Fmt.arg(args49[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+											v26 = Fmt.compose(["trait generic mutable ", "\n"], args50, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v26);
+											return;
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												dropGlue4(kept);
+											});
+											throw thrown6;
+										} finally {
+											if (!unwound6) {
+												dropGlue4(kept);
+											}
+										}
+									}
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live5) {
+											dropGlue2(noisy);
+										}
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										if (live5) {
+											dropGlue2(noisy);
+										}
+									}
+								}
+							}
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								if (live3) {
+									Closure.drop(movedClosure);
+								}
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								if (live3) {
+									Closure.drop(movedClosure);
+								}
+							}
 						}
-					};
-					live6 = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live6) {
-							dropGlue2(held3);
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live2) {
+							Closure.drop(boxedClosure);
 						}
 					});
-					throw thrown5;
+					throw thrown9;
 				} finally {
-					if (!unwound5) {
-						if (live6) {
-							dropGlue2(held3);
+					if (!unwound9) {
+						if (live2) {
+							Closure.drop(boxedClosure);
 						}
 					}
 				}
 			}
-			const kept: Option<Noisy>[] = apply<Noisy, Option<Noisy>, (arg0: Noisy) => Option<Noisy>>(held3, s4, {
-				size: 16,
-				align: 8,
-				copy: false,
-				freeze: true,
-				name: "core::option::Option<fixtures::function_values::Noisy>",
-				identity: "a48dbaf9197039e14b0907095f58d3f3",
-				discriminant: Discriminant.reader([{
-					name: "None",
-					value: 0
-				}, {
-					name: "Some",
-					value: 1
-				}], Isize.Debug, Isize.Hash)
-			}, dropGlue1, dropGlue3);
-			{
-				let unwound6 = false;
-				try {
-					let v20!: Arguments;
-					const args39: [number] = [Vec.len(kept)] satisfies [number];
-					const args40: Argument[] = [Fmt.arg(args39[0], Usize.Display.fmt)] satisfies Argument[];
-					v20 = Fmt.compose(["kept ", "\n"], args40, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v20);
-					return;
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
-						dropGlue4(kept);
-					});
-					throw thrown6;
-				} finally {
-					if (!unwound6) {
-						dropGlue4(kept);
-					}
-				}
-			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
-				if (live2) {
-					dropGlue2(noisy);
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				if (live) {
+					dropGlue1(captured);
 				}
 			});
-			throw thrown7;
+			throw thrown10;
 		} finally {
-			if (!unwound7) {
-				if (live2) {
-					dropGlue2(noisy);
+			if (!unwound10) {
+				if (live) {
+					dropGlue1(captured);
 				}
 			}
 		}
@@ -1038,7 +1251,7 @@ export function panicCaseUnwrap(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<fixtures::function_values::Noisy>",
-		identity: "a48dbaf9197039e14b0907095f58d3f3",
+		identity: "9713dc42a5bc59c4fbda56baa36e31f9",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -1049,57 +1262,10 @@ export function panicCaseUnwrap(): undefined {
 	});
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: ArrayIter<Option<Noisy>> = Vec.intoIter(options, dropGlue3);
-			let s!: (arg0: Option<Noisy>) => Noisy;
-			let live3 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (argument0_: Option<Noisy>): Noisy => {
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								live2 = false;
-								return Option.unwrap(argument0_, Location.std().library.fnMutCallMut);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										dropGlue3(argument0_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										dropGlue3(argument0_);
-									}
-								}
-							}
-						}
-					};
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live3) {
-							Iter.drop(held);
-						}
-					}
-				}
-			}
-			const values: Noisy[] = Iter.collectVec(Iter.map(held, s), dropGlue1, {
+			const values: Noisy[] = Iter.collectVec(Iter.mapTracked(Vec.intoIter<Option<Noisy>>(options, dropGlue3), pointed$14629720482148429004_82742), dropGlue1, {
 				size: 16,
 				align: 8,
 				niche: {
@@ -1111,14 +1277,14 @@ export function panicCaseUnwrap(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::function_values::Noisy",
-				identity: "8747ee1e4875efb90a8aa7fcb05eefa2",
+				identity: "335cb2326715beca0696a91a220935cb",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					let v!: Arguments;
-					const args: [number] = [Vec.len(values)] satisfies [number];
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,
@@ -1133,28 +1299,28 @@ export function panicCaseUnwrap(): undefined {
 					}]);
 					print(v);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						dropGlue2(values);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						dropGlue2(values);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					dropGlue4(options);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					dropGlue4(options);
 				}
@@ -1162,3 +1328,243 @@ export function panicCaseUnwrap(): undefined {
 		}
 	}
 }
+export const impl1 = { clone: (arg0: Point, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { default: () => {
+	return default_();
+} };
+export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { from: (arg0: [number, number], _at?: Location) => {
+	return from(arg0);
+} };
+export const impl7 = { replace: <T>(arg0: T | Ref<T>, arg1: T, drop0?: (value: T) => void): undefined => {
+	return replace<Replacer, T>(arg0, arg1, impl7, void 0, drop0);
+} };
+Island.registerValue("14629720482148429004:2033", increment);
+Island.registerValue("14629720482148429004:2037", boxedOne);
+Island.registerValue("14629720482148429004:2038", boxedTwo);
+const pointed$14629720482148429004_81817: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: string, caller0: Location, traitCaller: Location): RustString => {
+	return RustString.from(argument0_);
+};
+Island.registerValue("14629720482148429004:81817", pointed$14629720482148429004_81817);
+const pointed$14629720482148429004_81851: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_2: string): RustString => {
+	return RustString.from(argument0_2);
+};
+Island.registerValue("14629720482148429004:81851", pointed$14629720482148429004_81851);
+const pointed$14629720482148429004_81885: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_3: string): string => {
+	return Str.trim(argument0_3);
+};
+Island.registerValue("14629720482148429004:81885", pointed$14629720482148429004_81885);
+const pointed$14629720482148429004_81897: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_4: string): number | bigint => {
+	return IntegerCrossing.wideHybrid(Str.len(argument0_4));
+};
+Island.registerValue("14629720482148429004:81897", pointed$14629720482148429004_81897);
+const pointed$14629720482148429004_81950: {
+	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_5: number[]): number | bigint => {
+	return IntegerCrossing.wideHybrid(Vec.len(argument0_5));
+};
+Island.registerValue("14629720482148429004:81950", pointed$14629720482148429004_81950);
+const pointed$14629720482148429004_81982: {
+	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_6: number[]): boolean => {
+	return Vec.isEmpty(argument0_6);
+};
+Island.registerValue("14629720482148429004:81982", pointed$14629720482148429004_81982);
+const pointed$14629720482148429004_82016: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_7: RustString): RustString => {
+	return RustString.Clone.clone(argument0_7);
+};
+Island.registerValue("14629720482148429004:82016", pointed$14629720482148429004_82016);
+const pointed$14629720482148429004_82029: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_8: RustString): string => {
+	return argument0_8.text;
+};
+Island.registerValue("14629720482148429004:82029", pointed$14629720482148429004_82029);
+const pointed$14629720482148429004_82076: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_9: number): number => {
+	return I32.abs(argument0_9);
+};
+Island.registerValue("14629720482148429004:82076", pointed$14629720482148429004_82076);
+const pointed$14629720482148429004_82109: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_10: number): number => {
+	return I32.wrappingNeg(argument0_10);
+};
+Island.registerValue("14629720482148429004:82109", pointed$14629720482148429004_82109);
+const pointed$14629720482148429004_82141: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_11: number): RustString => {
+	return RustString.toString(argument0_11, I32.Display);
+};
+Island.registerValue("14629720482148429004:82141", pointed$14629720482148429004_82141);
+const pointed$14629720482148429004_82176: {
+	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_12: number, argument1_: number): number => {
+	return I32.max(argument0_12, argument1_);
+};
+Island.registerValue("14629720482148429004:82176", pointed$14629720482148429004_82176);
+const pointed$14629720482148429004_82208: {
+	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_13: number, argument1_2: number): number => {
+	return I32.min(argument0_13, argument1_2);
+};
+Island.registerValue("14629720482148429004:82208", pointed$14629720482148429004_82208);
+const pointed$14629720482148429004_82245: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_14: number): number => {
+	return U32.cast(argument0_14, "u8");
+};
+Island.registerValue("14629720482148429004:82245", pointed$14629720482148429004_82245);
+const pointed$14629720482148429004_82282: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, ParseIntError>;
+}["call"] = (argument0_15: string): Result<number, ParseIntError> => {
+	return I32.fromStr(argument0_15);
+};
+Island.registerValue("14629720482148429004:82282", pointed$14629720482148429004_82282);
+const pointed$14629720482148429004_82316: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_16: string): boolean => {
+	return Char.isAlphabetic(argument0_16);
+};
+Island.registerValue("14629720482148429004:82316", pointed$14629720482148429004_82316);
+const pointed$14629720482148429004_82358: {
+	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_17: Option<number>): boolean => {
+	return Option.isSome(argument0_17);
+};
+Island.registerValue("14629720482148429004:82358", pointed$14629720482148429004_82358);
+const pointed$14629720482148429004_82387: {
+	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_18: Option<number>): number => {
+	return Option.unwrapOr(argument0_18, 0);
+};
+Island.registerValue("14629720482148429004:82387", pointed$14629720482148429004_82387);
+const pointed$14629720482148429004_82424: {
+	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Point;
+}["call"] = (argument0_19: [number, number]): Point => {
+	return from(argument0_19);
+};
+Island.registerValue("14629720482148429004:82424", pointed$14629720482148429004_82424);
+const pointed$14629720482148429004_82451: {
+	"call"(caller0?: Location, traitCaller?: Location): number[];
+}["call"] = (): number[] => {
+	return Vec.Default<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies number[];
+};
+Island.registerValue("14629720482148429004:82451", pointed$14629720482148429004_82451);
+const pointed$14629720482148429004_82452: {
+	"call"(caller0?: Location, traitCaller?: Location): number[];
+}["call"] = pointed$14629720482148429004_82451;
+Island.registerValue("14629720482148429004:82452", pointed$14629720482148429004_82452);
+const pointed$14629720482148429004_82457: {
+	"call"(caller0?: Location, traitCaller?: Location): Point;
+}["call"] = (): Point => {
+	return impl3.default();
+};
+Island.registerValue("14629720482148429004:82457", pointed$14629720482148429004_82457);
+const pointed$14629720482148429004_82458: {
+	"call"(caller0?: Location, traitCaller?: Location): Point;
+}["call"] = pointed$14629720482148429004_82457;
+Island.registerValue("14629720482148429004:82458", pointed$14629720482148429004_82458);
+const pointed$14629720482148429004_82492: {
+	"call"(caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (): RustString => {
+	return RustString.Default.default();
+};
+Island.registerValue("14629720482148429004:82492", pointed$14629720482148429004_82492);
+const pointed$14629720482148429004_82493: {
+	"call"(caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = pointed$14629720482148429004_82492;
+Island.registerValue("14629720482148429004:82493", pointed$14629720482148429004_82493);
+const pointed$14629720482148429004_82615: {
+	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0_20: Noisy): undefined => {
+	let live6 = true;
+	{
+		let unwound3 = false;
+		try {
+			live6 = false;
+			dropGlue1(argument0_20);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live6) {
+					dropGlue1(argument0_20);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live6) {
+					dropGlue1(argument0_20);
+				}
+			}
+		}
+	}
+};
+Island.registerValue("14629720482148429004:82615", pointed$14629720482148429004_82615);
+const pointed$14629720482148429004_82653: {
+	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: number[], argument1: number[]): undefined => {
+	return replace2<number[]>(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:82653", pointed$14629720482148429004_82653);
+const pointed$14629720482148429004_82690: {
+	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: number[], argument1: number[]): undefined => {
+	return impl7.replace(argument0, argument1);
+};
+Island.registerValue("14629720482148429004:82690", pointed$14629720482148429004_82690);
+const pointed$14629720482148429004_82742: {
+	"call"(arg0: Option<Noisy>, caller0?: Location, traitCaller?: Location): Noisy;
+}["call"] = (argument0_: Option<Noisy>, caller0: Location, traitCaller: Location): Noisy => {
+	let live2 = true;
+	{
+		let unwound = false;
+		try {
+			live2 = false;
+			return Option.unwrap(argument0_, Location.std().library.fnMutCallMut);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live2) {
+					dropGlue3(argument0_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live2) {
+					dropGlue3(argument0_);
+				}
+			}
+		}
+	}
+};
+Island.registerValue("14629720482148429004:82742", pointed$14629720482148429004_82742);

@@ -2,19 +2,19 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground_dependent.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Context, Poll, SortLayout, ArrayIter, TextIter, MapIter } from "@rydshift/mirror";
-import { Either } from "./deps/either-1.19.0-066dc381c413fd6c/index.ts";
-import { GREETING, drop, shout, untrackedNameOf, largest, ranked, byKey, Peeking, impl2 as impl2_2, next, doubledFuture, checkedDivide, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-072d527803dfa23c/index.ts";
-import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0-072d527803dfa23c/shapes.ts";
-import { impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, eq as eq2, impl8 as impl8_2, impl9 as impl9_2, add, impl12, from, next as next2 } from "./deps/fixtures_dependency_base-0.1.0-072d527803dfa23c/values.ts";
-import { Either as Either2 } from "./deps/either-2.0.0-10e7a77eb4b15d4d/index.ts";
-import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-1fa3f2bc60b29244/index.ts";
-import { impl0 as impl0_2, describe as describe4, describeAll, loudPair, callbackPairIdentity, borrowedCallbackPairIdentity, functionPairIdentity, closurePairIdentity, coroutinePairIdentity, impl1 as impl1_3, boxedNamed, baseGreeting, impl0_2 as impl0_2_2, processIdsAgree, indirectProcessIdsAgree } from "./deps/fixtures_dependency-0.1.0-29b83194a6a86d11/index.ts";
-import { encodedLen } from "./deps/base16ct-1.0.0-96037672f5e52a73/index.ts";
-import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-072d527803dfa23c/index.ts";
-import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-072d527803dfa23c/values.ts";
-import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0-29b83194a6a86d11/index.ts";
+import { encodedLen } from "./deps/base16ct-1.0.0-03913607b683759b/index.ts";
+import { Either } from "./deps/either-1.19.0-25b36d66aab6bba9/index.ts";
+import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-8520a1515d64d43b/index.ts";
+import { GREETING, drop, shout, untrackedNameOf, largest, ranked, byKey, Peeking, impl2 as impl2_2, next, doubledFuture, checkedDivide, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/shapes.ts";
+import { impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, eq as eq2, impl8 as impl8_2, impl9 as impl9_2, add, impl12, from, next as next2 } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/values.ts";
+import { impl0 as impl0_2, describe as describe4, describeAll, loudPair, callbackPairIdentity, borrowedCallbackPairIdentity, functionPairIdentity, closurePairIdentity, coroutinePairIdentity, impl1 as impl1_3, boxedNamed, baseGreeting, impl0_2 as impl0_2_2, processIdsAgree, indirectProcessIdsAgree } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
+import { Either as Either2 } from "./deps/either-2.0.0-fd7dd969b1a15729/index.ts";
+import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
+import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/values.ts";
+import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0-f83b2f5984f70938/index.ts";
 const panicSite0 = Location.at("tooling/testground/dependent/src/reached.rs", 98, 18);
 const panicSite1 = Location.at("tooling/testground/dependent/src/reached.rs", 190, 35);
 const panicSite2 = Location.at("tooling/testground/dependent/src/reached.rs", 202, 22);
@@ -134,6 +134,7 @@ function dropGlue11(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -371,6 +372,18 @@ function withMore<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void): [Associated0, boolean][] {
@@ -562,7 +575,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>",
-		identity: "f0353ad50826a5bf49b9875abf31e57b",
+		identity: "6d7d4ca13bd5c9288d8e4c9add70b3a6",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}]));
 	let live2 = true;
@@ -1201,7 +1214,7 @@ function crates(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground_dependent::reached::Shown",
-					identity: "17b35adb8caa7b716b963c5179e89370",
+					identity: "7678d0b30c6ca633da08707e2a648caa",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				});
 			};
@@ -1221,7 +1234,7 @@ function crates(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground_dependent::reached::Shown",
-				identity: "17b35adb8caa7b716b963c5179e89370",
+				identity: "7678d0b30c6ca633da08707e2a648caa",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [Shown[]];
 			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(impl3).fmt)] satisfies Argument[];
@@ -1251,7 +1264,7 @@ function crates(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground_dependent::reached::Shown",
-				identity: "17b35adb8caa7b716b963c5179e89370",
+				identity: "7678d0b30c6ca633da08707e2a648caa",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [[Shown, string][]];
 			const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[Shown, string]>([impl3, Char.Debug])).fmt)] satisfies Argument[];
@@ -1504,7 +1517,7 @@ function forms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "d7e3c28b265d8a958054013aef8fc594",
+		identity: "708f4cf24ce605f5f637403afc4dbba4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(points, impl8_2, {
@@ -1513,7 +1526,7 @@ function forms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "d7e3c28b265d8a958054013aef8fc594",
+		identity: "708f4cf24ce605f5f637403afc4dbba4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s4: MapIter<Point, Point> = Iter.copied(Vec.iter(points), (value2: Point): Point => {
@@ -1536,7 +1549,7 @@ function forms(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "d7e3c28b265d8a958054013aef8fc594",
+		identity: "708f4cf24ce605f5f637403afc4dbba4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const converted: Point = impl12.from([7, 8] satisfies [number, number], panicSite1);
@@ -1666,9 +1679,7 @@ function forms(): undefined {
 		}),
 		Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
-		} }), (argument0_: number): number => {
-			return U32.cast(argument0_, "u8");
-		}), U32),
+		} }), pointed$8078463747439041949_1029), U32),
 		Iter.last(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, panicSite2)
@@ -1730,6 +1741,7 @@ function forms(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = boxedNamed("bo");
 	let s6!: Dyn<{
 		"describe"(arg0: unknown): string;
@@ -1741,6 +1753,7 @@ function forms(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let s7!: Dyn<{
 		"describe"(arg0: unknown): string;
@@ -1752,6 +1765,7 @@ function forms(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>;
 	let live2 = true;
 	{
@@ -1768,6 +1782,7 @@ function forms(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: {} satisfies Plain,
 				layout: {
@@ -1776,7 +1791,7 @@ function forms(): undefined {
 					copy: false,
 					freeze: true,
 					name: "testground_dependent::reached::Plain",
-					identity: "1f47cb23ae07cc72b31141413c04777b",
+					identity: "8a4f594d4754d74ade0c0ed4b024119d",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
@@ -1794,6 +1809,7 @@ function forms(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}>;
 			let live = true;
 			{
@@ -1808,7 +1824,7 @@ function forms(): undefined {
 							copy: false,
 							freeze: true,
 							name: "fixtures_dependency::Tagged",
-							identity: "2edf6625ce521fe129a73f18f3be924f",
+							identity: "b473895f0c062bd23470f569997ba752",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1862,6 +1878,7 @@ function forms(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[] = Vec.made([
 		held2,
 		s6,
@@ -1876,6 +1893,7 @@ function forms(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1888,7 +1906,7 @@ function forms(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<dyn fixtures_dependency_base::Describe>",
-		identity: "da1253cd01077336f73144b1bfde9bcd",
+		identity: "0d8acad3458567a8b7e5f497a3a89aee",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -1905,6 +1923,7 @@ function forms(): undefined {
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}> = item2;
 				let v7!: Arguments;
 				const dyn: Dyn<{
@@ -1917,6 +1936,7 @@ function forms(): undefined {
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}> = deref(item3);
 				const s9: string = dyn.vtable.describe(dyn.data);
 				const dyn2: Dyn<{
@@ -1929,6 +1949,7 @@ function forms(): undefined {
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
 				}> = deref(item3);
 				const args13: [string, string] = [s9, dyn2.vtable.shout(dyn2.data)] satisfies [string, string];
 				const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
@@ -2025,7 +2046,7 @@ function layouts(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), "84dd6c42c2134ecf5a58904b7ce11e36"), {
+	}), "d786761c2edb388fc862dd2db4debec3"), {
 		...TypeId.PartialEq,
 		isEq: true
 	}.eq(callbackPairIdentity<number>({
@@ -2036,7 +2057,7 @@ function layouts(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), "c9cf72d81e31e2f124761031c37e79f4")] satisfies [boolean, boolean];
+	}), "c098a213662622d0644db538f8ed51da")] satisfies [boolean, boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -2076,7 +2097,7 @@ function layouts(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), "da9c15a0314f1d2134a0ee85296f3a64"), {
+	}), "62b8dfec18fedb1c7768171296c5afcd"), {
 		...TypeId.PartialEq,
 		isEq: true
 	}.eq(functionPairIdentity<number>({
@@ -2200,7 +2221,7 @@ function layouts(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures_dependency::coroutine_pair_identity<u8>::{{closure}}",
-		identity: "b9ada00f4870d03d6309aac06c047523",
+		identity: "16f5b0f0192a298704836f2203cc3bc8",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), coroutinePairIdentity<number>({
 		size: 1,
@@ -2216,7 +2237,7 @@ function layouts(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures_dependency::coroutine_pair_identity<u8>::{{closure}}",
-		identity: "b9ada00f4870d03d6309aac06c047523",
+		identity: "16f5b0f0192a298704836f2203cc3bc8",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), Cmp.ne({
 		...TypeId.PartialEq,
@@ -2235,7 +2256,7 @@ function layouts(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures_dependency::coroutine_pair_identity<u8>::{{closure}}",
-		identity: "b9ada00f4870d03d6309aac06c047523",
+		identity: "16f5b0f0192a298704836f2203cc3bc8",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), coroutinePairIdentity<number>({
 		size: 2,
@@ -2251,7 +2272,7 @@ function layouts(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures_dependency::coroutine_pair_identity<u16>::{{closure}}",
-		identity: "6e6fa4ee90d4bf86cd05cf13ef5888f6",
+		identity: "ffc486ebe1d24d6444be0bbb490f15ab",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [boolean, boolean];
 	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
@@ -2293,7 +2314,7 @@ function layouts(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		next: (iterator: ArrayIter<string>) => {
@@ -2395,7 +2416,7 @@ function layouts(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		withMore<ArrayIter<number>, number>(Vec.intoIter<number>([
@@ -2575,7 +2596,7 @@ function layouts(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(i32, alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>)",
-								identity: "fd5dcd5003efaf204f454f2d25e66705",
+								identity: "9a3307ad4c198b182dd8abcd65e63049",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}), I32.Ord, I32.PartialOrd, {
 								...I32.PartialEq,
@@ -2651,9 +2672,7 @@ function layouts(): undefined {
 							"fig",
 							"pear",
 							"apple"
-						] satisfies string[], (argument0_: string): string => {
-							return argument0_;
-						}), Str.Ord, Str.PartialOrd, {
+						] satisfies string[], pointed$8078463747439041949_1492), Str.Ord, Str.PartialOrd, {
 							...Str.PartialEq,
 							isEq: true
 						}, Str.Clone, Str.Debug, {
@@ -2668,7 +2687,7 @@ function layouts(): undefined {
 							copy: false,
 							freeze: true,
 							name: "alloc::string::String",
-							identity: "90c70f3e06d18d6052b04a255d7175ff",
+							identity: "bfabbf69c127423b5f0a6b59740603b4",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						}),
 						sorted
@@ -2963,3 +2982,15 @@ export const impl8 = { cmp: (arg0: Shown, arg1: Shown) => {
 export const impl9 = { untrackedName: (arg0: Tracked, caller0?: Location) => {
 	return untrackedName(arg0, caller0 ?? panicSite6);
 } };
+const pointed$8078463747439041949_1029: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number): number => {
+	return U32.cast(argument0_, "u8");
+};
+Island.registerValue("8078463747439041949:1029", pointed$8078463747439041949_1029);
+const pointed$8078463747439041949_1492: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_: string): string => {
+	return argument0_;
+};
+Island.registerValue("8078463747439041949:1492", pointed$8078463747439041949_1492);

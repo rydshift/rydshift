@@ -2,9 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, Usize, Str, Fmt, format, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/binder_bounds.rs", 26, 9);
+import { U8, U16, Usize, IntegerCrossing, RustString, Fmt, print, Island, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, SortLayout, MapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/binder_bounds.rs", 19, 14);
+const panicSite1 = Location.at("fixtures/src/binder_bounds.rs", 19, 5);
+const panicSite2 = Location.at("fixtures/src/binder_bounds.rs", 26, 9);
+const panicSite3 = Location.at("fixtures/src/binder_bounds.rs", 55, 17);
+const panicSite4 = Location.at("fixtures/src/binder_bounds.rs", 55, 33);
+const panicSite5 = Location.at("fixtures/src/binder_bounds.rs", 64, 27);
+const panicSite6 = Location.at("fixtures/src/binder_bounds.rs", 87, 12);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -12,23 +18,7 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue2<
-	T,
-	Associated0
->(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
-	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
-		}
-	}
-}
 function dropGlue1<
-	T,
-	Associated0
->(value: [number, Option<Associated0>], drop0?: (value: Associated0) => void): void {
-	dropGlue2(value[1], drop0);
-}
-function dropGlue3<
 	First,
 	Second
 >(value: [First, Second], drop0?: (value: First) => void, drop1?: (value: Second) => void): void {
@@ -51,41 +41,61 @@ function dropGlue3<
 		throw continueUnwinding(failure);
 	}
 }
+function dropGlue3<
+	T,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue2<
+	T,
+	Associated0
+>(value: [number | bigint, Option<Associated0>], drop0?: (value: Associated0) => void): void {
+	dropGlue3(value[1], drop0);
+}
 function dropGlue4<
 	First,
 	Second,
 	Associated0,
 	Associated1
 >(value: [Associated0, Associated1], drop0?: (value: Associated0) => void, drop1?: (value: Associated1) => void): void {
-	let failure2!: unknown;
+	let failure!: unknown;
 	try {
 		if (drop0 !== void 0) {
 			drop0(value[0]);
 		}
-	} catch (error3) {
-		failure2 = continued(failure2, error3);
+	} catch (error) {
+		failure = continued(failure, error);
 	}
 	try {
 		if (drop1 !== void 0) {
 			drop1(value[1]);
 		}
-	} catch (error4) {
-		failure2 = continued(failure2, error4);
+	} catch (error2) {
+		failure = continued(failure, error2);
 	}
-	if (failure2 !== void 0) {
-		throw continueUnwinding(failure2);
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
 	}
 }
 function withShape<
 	Y,
-	F extends (arg0: Associated0) => R,
+	F extends {
+		"call"(arg0: Associated0, caller0?: Location, traitCaller?: Location): R;
+	}["call"],
 	R,
 	Associated0
 >(value: Y, f: F, dictionary3: {
-	"shape"(arg0: Y): Associated0;
-	"described"(arg0: Y): string;
+	"shape"(arg0: Y, caller0?: Location): Associated0;
+	"described"(arg0: Y, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Y) => void, drop1?: (value: F) => void, drop2?: (value: R) => void): R {
@@ -99,13 +109,13 @@ function withShape<
 				try {
 					live = false;
 					const once: F = f;
-					const t: Associated0 = dictionary3.shape(value);
+					const t: Associated0 = dictionary3.shape(value, panicSite0);
 					tmp = t;
 					let v!: R;
 					{
 						let unwound = false;
 						try {
-							v = once(t);
+							v = once(t, panicSite1, Location.std().library.fnOnceCallOnce);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -165,13 +175,13 @@ function withShape<
 	}
 }
 export function shape(self: number): number {
-	return U16.Mul.mul(U16.cast(self, "u8"), 2, panicSite0);
+	return U16.Mul.mul(U16.cast(self, "u8"), 2, panicSite2);
 }
-export function described(self: number): string {
-	let v!: string;
+export function described(self: number): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["byte ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -183,49 +193,48 @@ export function described(self: number): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export const impl0 = {
-	shape: (arg0: number) => {
-		return shape(arg0);
-	},
-	described: (arg0: number) => {
-		return described(arg0);
-	},
-	output_0: U16.Debug
-};
 export function shape2<
 	T,
 	Associated0
->(self: T[], N: number, dictionary1: {
-	"shape"(arg0: T): Associated0;
-	"described"(arg0: T): string;
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): [number, Option<Associated0>] {
-	return [N, Option.map(Vec.first(self), (argument0: T): Associated0 => {
-		return dictionary1.shape(argument0);
-	})] satisfies [number, Option<Associated0>];
+}, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, Option<Associated0>] {
+	return [N, Option.map(Vec.first(self), (Island.instanceValue("14629720482148429004:14638:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"])] satisfies [number | bigint, Option<Associated0>];
 }
 export function described2<
 	T,
 	Associated0
->(self: T[], N: number, dictionary1: {
-	"shape"(arg0: T): Associated0;
-	"described"(arg0: T): string;
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): string {
-	return withShape(self, (shape4: [number, Option<Associated0>]): string => {
-		let v!: string;
+}, layout0: SortLayout, drop0?: (value: T) => void): RustString {
+	return withShape(self, (shape4: [number | bigint, Option<Associated0>]): RustString => {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [number, [number, Option<Associated0>]] = [N, shape4] satisfies [number, [number, Option<Associated0>]];
-		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number, Option<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)]).fmt)] satisfies Argument[];
+		const args: [number | bigint, [number | bigint, Option<Associated0>]] = [N, shape4] satisfies [number | bigint, [number | bigint, Option<Associated0>]];
+		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number | bigint, Option<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)]).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" of ",
@@ -251,43 +260,11 @@ export function described2<
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
-	}, impl1(N, dictionary1, drop0), (value: T[]): void => {
+	}, impl1(N, dictionary1, layout0, drop0), (value: T[]): void => {
 		dropGlue0(value, drop0);
 	});
-}
-export function impl1<
-	T,
-	Associated1
->(N: number, dictionary1: {
-	"shape"(arg0: T): Associated1;
-	"described"(arg0: T): string;
-	readonly output_0: {
-		readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
-	};
-	readonly Output_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: T) => void): {
-	"shape"(arg0: T[]): [number, Option<Associated1>];
-	"described"(arg0: T[]): string;
-	readonly output_0: {
-		readonly fmt: (value: [number, Option<Associated1>], formatter: Formatter) => unknown;
-	};
-	readonly Output_drop?: ((value: [number, Option<Associated1>]) => void) | undefined;
-} {
-	const record = {
-		shape: (arg0: T[]) => {
-			return shape2(arg0, N, dictionary1, drop0);
-		},
-		described: (arg0: T[]) => {
-			return described2(arg0, N, dictionary1, drop0);
-		},
-		Output_drop: (value: [number, Option<Associated1>]): void => {
-			dropGlue1(value, dictionary1.Output_drop);
-		},
-		output_0: Tuple.Debug<[number, Option<Associated1>]>([Usize.Debug, Option.Debug(dictionary1.output_0)])
-	};
-	return record;
 }
 export function shape3<
 	First,
@@ -295,27 +272,31 @@ export function shape3<
 	Associated0,
 	Associated1
 >(self: [First, Second], dictionary2: {
-	"shape"(arg0: First): Associated0;
-	"described"(arg0: First): string;
+	"shape"(arg0: First, caller0?: Location): Associated0;
+	"described"(arg0: First, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary3: {
-	"shape"(arg0: Second): Associated1;
-	"described"(arg0: Second): string;
+	"shape"(arg0: Second, caller0?: Location): Associated1;
+	"described"(arg0: Second, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
+		"fmt"(value: Associated1, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated1) => void) | undefined;
 }, drop0?: (value: First) => void, drop1?: (value: Second) => void): [Associated0, Associated1] {
-	const held: Associated0 = dictionary2.shape(self[0]);
+	const held: Associated0 = dictionary2.shape(self[0], panicSite3);
 	let s!: Associated1;
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			s = dictionary3.shape(self[1]);
+			s = dictionary3.shape(self[1], panicSite4);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -345,22 +326,26 @@ export function described3<
 	Associated0,
 	Associated1
 >(self: [First, Second], dictionary2: {
-	"shape"(arg0: First): Associated0;
-	"described"(arg0: First): string;
+	"shape"(arg0: First, caller0?: Location): Associated0;
+	"described"(arg0: First, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary3: {
-	"shape"(arg0: Second): Associated1;
-	"described"(arg0: Second): string;
+	"shape"(arg0: Second, caller0?: Location): Associated1;
+	"described"(arg0: Second, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
+		"fmt"(value: Associated1, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): string {
-	return withShape(self, (shape4: [Associated0, Associated1]): string => {
-		let v!: string;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustString {
+	return withShape(self, (shape4: [Associated0, Associated1]): RustString => {
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [[Associated0, Associated1]] = [shape4] satisfies [[Associated0, Associated1]];
 		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[Associated0, Associated1]>([dictionary2.output_0, dictionary3.output_0]).fmt)] satisfies Argument[];
@@ -375,71 +360,32 @@ export function described3<
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}, impl2(dictionary2, dictionary3, drop0, drop1), (value: [First, Second]): void => {
-		dropGlue3(value, drop0, drop1);
+		dropGlue1(value, drop0, drop1);
 	});
-}
-export function impl2<
-	First,
-	Second,
-	Associated2,
-	Associated3
->(dictionary2: {
-	"shape"(arg0: First): Associated2;
-	"described"(arg0: First): string;
-	readonly output_0: {
-		readonly fmt: (value: Associated2, formatter: Formatter) => unknown;
-	};
-	readonly Output_drop?: ((value: Associated2) => void) | undefined;
-}, dictionary3: {
-	"shape"(arg0: Second): Associated3;
-	"described"(arg0: Second): string;
-	readonly output_0: {
-		readonly fmt: (value: Associated3, formatter: Formatter) => unknown;
-	};
-	readonly Output_drop?: ((value: Associated3) => void) | undefined;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
-	"shape"(arg0: [First, Second]): [Associated2, Associated3];
-	"described"(arg0: [First, Second]): string;
-	readonly output_0: {
-		readonly fmt: (value: [Associated2, Associated3], formatter: Formatter) => unknown;
-	};
-	readonly Output_drop?: ((value: [Associated2, Associated3]) => void) | undefined;
-} {
-	const record = {
-		shape: (arg0: [First, Second]) => {
-			return shape3(arg0, dictionary2, dictionary3, drop0, drop1);
-		},
-		described: (arg0: [First, Second]) => {
-			return described3(arg0, dictionary2, dictionary3, drop0, drop1);
-		},
-		Output_drop: (value: [Associated2, Associated3]): void => {
-			dropGlue4(value, dictionary2.Output_drop, dictionary3.Output_drop);
-		},
-		output_0: Tuple.Debug<[Associated2, Associated3]>([dictionary2.output_0, dictionary3.output_0])
-	};
-	return record;
 }
 function shown<
 	T,
 	Associated0
 >(value: T, dictionary1: {
-	"shape"(arg0: T): Associated0;
-	"described"(arg0: T): string;
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
 	readonly output_0: {
-		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): string {
-	let v!: string;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let tmp!: Associated0 | undefined;
 	{
 		let unwound = false;
 		try {
 			let v2!: Arguments;
-			const t: Associated0 = dictionary1.shape(value);
+			const t: Associated0 = dictionary1.shape(value, panicSite5);
 			tmp = t;
 			const args: [Associated0] = [t] satisfies [Associated0];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.output_0.fmt)] satisfies Argument[];
@@ -454,7 +400,7 @@ function shown<
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -483,31 +429,30 @@ type Held = {
 export function bytes(self: Held): MapIter<number, number> {
 	return Iter.copied(Vec.iter(self[0]));
 }
-export const impl3 = {
-	bytes: (arg0: Held) => {
-		return bytes(arg0);
-	},
-	bytes_0: {
-		next: (iterator: MapIter<number, number>) => {
-			return Iter.next(iterator);
-		},
-		sizeHint: (iterator: MapIter<number, number>) => {
-			return Iter.sizeHint(iterator);
-		}
-	}
-};
 function first<
 	S,
 	Associated0
 >(source: S, dictionary1: {
-	"bytes"(arg0: S): Associated0;
+	"bytes"(arg0: S, caller0?: Location): Associated0;
 	readonly bytes_0: {
 		readonly next: (iterator: Associated0) => Option<number>;
-		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
@@ -517,9 +462,9 @@ function first<
 	{
 		let unwound = false;
 		try {
-			const t: Associated0 = dictionary1.bytes(source);
+			const t: Associated0 = dictionary1.bytes(source, panicSite6);
 			tmp = t;
-			return Iter.next(Iter.fromRecord(t, dictionary1.bytes_0));
+			return Iter.next(Iter.fromRecordHybrid(t, dictionary1.bytes_0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -558,12 +503,20 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number, Option<number>]] = [shape2([
+	const args3: [[number | bigint, Option<number>]] = [shape2<number, number>([
 		3,
 		4,
 		5
-	] satisfies number[], 3, impl0)] satisfies [[number, Option<number>]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)]).fmt)] satisfies Argument[];
+	] satisfies number[], 3, impl0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number | bigint, Option<number>]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -577,8 +530,16 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[number, [number, Option<number>]]] = [shape3([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl0, impl1(2, impl0))] satisfies [[number, [number, Option<number>]]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, [number, Option<number>]]>([U16.Debug, Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)])]).fmt)] satisfies Argument[];
+	const args5: [[number, [number | bigint, Option<number>]]] = [shape3<number, number[], number, [number | bigint, Option<number>]>([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl0, impl1(2, impl0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [[number, [number | bigint, Option<number>]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, [number | bigint, Option<number>]]>([U16.Debug, Tuple.Debug<[number | bigint, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)])]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -593,10 +554,18 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const repeat: number = 9;
-	const args7: [string] = [shown(Array.from({ length: 2 }, () => {
+	const args7: [RustString] = [shown(Array.from({ length: 2 }, () => {
 		return repeat;
-	}), impl1(2, impl0))] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	}), impl1(2, impl0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -610,8 +579,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [shown([4, 8] satisfies [number, number], impl2(impl0, impl0))] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [shown([4, 8] satisfies [number, number], impl2(impl0, impl0))] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -625,8 +594,16 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [described2([3, 1] satisfies number[], 2, impl0)] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [described2([3, 1] satisfies number[], 2, impl0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -640,8 +617,16 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string] = [described3([5, [7] satisfies number[]] satisfies [number, number[]], impl0, impl1(1, impl0))] satisfies [string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	const args13: [RustString] = [described3([5, [7] satisfies number[]] satisfies [number, number[]], impl0, impl1(1, impl0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -708,3 +693,222 @@ export function main(): undefined {
 	print(v9);
 	return;
 }
+export const impl0 = {
+	shape: (arg0: number, caller0?: Location) => {
+		return shape(arg0);
+	},
+	described: (arg0: number, caller0?: Location) => {
+		return described(arg0);
+	},
+	output_0: U16.Debug
+};
+export function impl1<
+	T,
+	Associated0
+>(N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"shape"(arg0: T[], caller0?: Location): [number | bigint, Option<Associated0>];
+	"described"(arg0: T[], caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: [number | bigint, Option<Associated0>], formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: [number | bigint, Option<Associated0>]) => void) | undefined;
+} {
+	const record = {
+		shape: (arg0: T[], caller0?: Location) => {
+			return shape2(arg0, N, dictionary1, layout0, drop0);
+		},
+		described: (arg0: T[], caller0?: Location) => {
+			return described2(arg0, N, dictionary1, layout0, drop0);
+		},
+		Output_drop: (value: [number | bigint, Option<Associated0>]): void => {
+			dropGlue2(value, dictionary1.Output_drop);
+		},
+		output_0: Tuple.Debug<[number | bigint, Option<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)])
+	};
+	return record;
+}
+export function impl2<
+	First,
+	Second,
+	Associated0,
+	Associated1
+>(dictionary2: {
+	"shape"(arg0: First, caller0?: Location): Associated0;
+	"described"(arg0: First, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary3: {
+	"shape"(arg0: Second, caller0?: Location): Associated1;
+	"described"(arg0: Second, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated1, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
+	"shape"(arg0: [First, Second], caller0?: Location): [Associated0, Associated1];
+	"described"(arg0: [First, Second], caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: [Associated0, Associated1], formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: [Associated0, Associated1]) => void) | undefined;
+} {
+	const record2 = {
+		shape: (arg0: [First, Second], caller0?: Location) => {
+			return shape3(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		described: (arg0: [First, Second], caller0?: Location) => {
+			return described3(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		Output_drop: (value: [Associated0, Associated1]): void => {
+			dropGlue4(value, dictionary2.Output_drop, dictionary3.Output_drop);
+		},
+		output_0: Tuple.Debug<[Associated0, Associated1]>([dictionary2.output_0, dictionary3.output_0])
+	};
+	return record2;
+}
+export const impl3 = {
+	bytes: (arg0: Held, caller0?: Location) => {
+		return bytes(arg0);
+	},
+	bytes_0: {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}
+};
+(function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:14638:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 3, impl0, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:14638:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 1, impl0, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:14638:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 2, impl0, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:14629720482148429004:183", function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:14638:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+} as never);

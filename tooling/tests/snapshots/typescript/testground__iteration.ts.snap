@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BinaryHeap, Iter, IterDebug, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument, ErasedIteratorRecord, ControlFlow, Ref, Formatter, SliceMut, FmtError, ArrayIter, ZipIter } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
+import type { Arguments, Argument, ErasedIteratorRecord, ControlFlow, Ref, Formatter, SliceMut, FmtError, SortLayout, ArrayIter, ZipIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/iteration.rs", 66, 11);
 const panicSite1 = Location.at("tooling/testground/src/iteration.rs", 88, 5);
 const panicSite2 = Location.at("tooling/testground/src/iteration.rs", 93, 9);
@@ -16,6 +16,8 @@ const panicSite8 = Location.at("tooling/testground/src/iteration.rs", 215, 15);
 const panicSite9 = Location.at("tooling/testground/src/iteration.rs", 220, 15);
 const panicSite10 = Location.at("tooling/testground/src/iteration.rs", 221, 15);
 const panicSite11 = Location.at("tooling/testground/src/iteration.rs", 224, 32);
+const panicSite12 = Location.at("tooling/testground/src/iteration.rs", 270, 27);
+const panicSite13 = Location.at("tooling/testground/src/iteration.rs", 286, 71);
 function dropGlue0<Item>(value: Item[], drop0?: (value: Item) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -27,6 +29,7 @@ function dropGlue1(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -45,6 +48,7 @@ function dropGlue2(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -61,6 +65,7 @@ function dropGlue3(value: Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -72,6 +77,7 @@ function dropGlue4(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -83,6 +89,7 @@ function dropGlue5(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue4({
@@ -220,9 +227,21 @@ function fusedTotal<I>(iterator: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<number>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
-}, drop0?: (value: I) => void): number {
+}, layout0: SortLayout, drop0?: (value: I) => void): number {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -236,9 +255,13 @@ function fusedTotal<I>(iterator: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					s = (argument0_: number): number => {
-						return U32.cast(argument0_, "u8");
-					};
+					s = (Island.instanceValue("1743228593190514389:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: number): number => {
+							return U32.cast(argument0_, "u8");
+						};
+					}) as unknown) as {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -292,6 +315,18 @@ function trustedCount<
 	readonly last?: ((iterator: Items) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Items, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Items, value: unknown): boolean;
+	"all"?(iterator: Items, value: unknown): boolean;
+	"find"?(iterator: Items, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Items, value: unknown): Option<Associated0>;
+	"position"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown): undefined;
+	"reduce"?(iterator: Items, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Items) => void): number | bigint {
@@ -431,6 +466,18 @@ function zipped<
 	readonly last?: ((iterator: Left) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Left, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Left, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Left, value: unknown): boolean;
+	"all"?(iterator: Left, value: unknown): boolean;
+	"find"?(iterator: Left, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Left, value: unknown): Option<Associated0>;
+	"position"?(iterator: Left, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Left, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Left, value: unknown): undefined;
+	"reduce"?(iterator: Left, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Left, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Left, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Left, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Left, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary3: {
@@ -444,6 +491,18 @@ function zipped<
 	readonly last?: ((iterator: Right) => Option<Associated1>) | undefined;
 	readonly nth?: ((iterator: Right, index: number | bigint) => Option<Associated1>) | undefined;
 	"fold"?<Folded>(iterator: Right, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+	"any"?(iterator: Right, value: unknown): boolean;
+	"all"?(iterator: Right, value: unknown): boolean;
+	"find"?(iterator: Right, value: unknown): Option<Associated1>;
+	"rfind"?(iterator: Right, value: unknown): Option<Associated1>;
+	"position"?(iterator: Right, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Right, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Right, value: unknown): undefined;
+	"reduce"?(iterator: Right, value: unknown): Option<Associated1>;
+	"maxBy"?(iterator: Right, value: unknown): Option<Associated1>;
+	"minBy"?(iterator: Right, value: unknown): Option<Associated1>;
+	"nthBack"?(iterator: Right, index: number | bigint): Option<Associated1>;
+	"findMap"?<Mapped>(iterator: Right, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 }, dictionary5: {
@@ -584,7 +643,7 @@ function protocol(): undefined {
 		tryFold: <
 			Accumulated,
 			Stop
-		>(iterator: Folding, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>): ControlFlow<Stop, Accumulated> => {
+		>(iterator: Folding, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>, foldCodecs?: unknown): ControlFlow<Stop, Accumulated> => {
 			return tryFold(iterator, initial, folder);
 		}
 	}), (value3: number): boolean => {
@@ -629,7 +688,7 @@ function protocol(): undefined {
 		tryFold: <
 			Accumulated,
 			Stop
-		>(iterator: Folding, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>): ControlFlow<Stop, Accumulated> => {
+		>(iterator: Folding, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>, foldCodecs?: unknown): ControlFlow<Stop, Accumulated> => {
 			return tryFold(iterator, initial, folder);
 		}
 	}), (value4: number): boolean => {
@@ -886,6 +945,14 @@ function defaultsAndBounds(): undefined {
 				});
 			});
 		}
+	}, {
+		size: 24,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "core::array::iter::IntoIter<u8, 3>",
+		identity: "e7d5a90eb28a5566ef4c3274a1b2eac2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), fusedTotal<ArrayIter<number>>(Vec.intoIter<number>([] satisfies number[], void 0, "positional"), {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
@@ -899,6 +966,14 @@ function defaultsAndBounds(): undefined {
 				});
 			});
 		}
+	}, {
+		size: 16,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "core::array::iter::IntoIter<u8, 0>",
+		identity: "c053c33d1abaf4d18854830cd9efb190",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -1276,7 +1351,7 @@ function collected(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::boxed::Box<str>",
-		identity: "e5327a131bc66b63e76199db5cb94601",
+		identity: "e69ad6b2b11368620533880dd4df5c5d",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), { fromIter: <
 		Taken,
@@ -1521,6 +1596,7 @@ function objects(): undefined {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Rc<unknown>> = {
 		data: Rc.new(Range.new<number>(0, 3)),
 		layout: {
@@ -1529,7 +1605,7 @@ function objects(): undefined {
 			copy: false,
 			freeze: true,
 			name: "core::ops::range::Range<u32>",
-			identity: "8b7d862c1ca311b8daebd01e0a363109",
+			identity: "e5e54aaeeebb6e348c2cff4ba6a44cb9",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -1544,11 +1620,13 @@ function objects(): undefined {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<unknown>> = range;
 			const rangeCopy: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -1563,17 +1641,20 @@ function objects(): undefined {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = range;
 					const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data));
 					const fat3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = range;
 					const dyn: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref({
 						data: fat3.data.value,
 						layout: fat3.layout,
@@ -1620,6 +1701,7 @@ function objects(): undefined {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Rc<unknown>> = {
 						data: Rc.new({ 0: 2 } satisfies Countdown),
 						layout: {
@@ -1628,7 +1710,7 @@ function objects(): undefined {
 							copy: false,
 							freeze: true,
 							name: "testground::iteration::Countdown",
-							identity: "4495e69adf7e644250450d142bc7a6c6",
+							identity: "98c62f131fe25e7b78cd905dc21af76a",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
@@ -1644,17 +1726,20 @@ function objects(): undefined {
 								readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}, Rc<unknown>> = range;
 							const s2: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat4.data));
 							const fat5: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 								readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}, Rc<unknown>> = custom;
 							const dyn2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 								readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}> = deref({
 								data: fat5.data.value,
 								layout: fat5.layout,
@@ -1703,6 +1788,7 @@ function objects(): undefined {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
 									}, Rc<RefCell<unknown>>> = {
 										data: Rc.Clone<RefCell<Countdown>>().clone(concrete),
 										layout: {
@@ -1711,7 +1797,7 @@ function objects(): undefined {
 											copy: false,
 											freeze: true,
 											name: "testground::iteration::Countdown",
-											identity: "4495e69adf7e644250450d142bc7a6c6",
+											identity: "98c62f131fe25e7b78cd905dc21af76a",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										},
 										vtable: {
@@ -1726,6 +1812,7 @@ function objects(): undefined {
 												readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}, BorrowRefMut<unknown>> | undefined;
 											let tmp2!: BorrowRefMut<Countdown> | undefined;
 											{
@@ -1736,17 +1823,20 @@ function objects(): undefined {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Rc<RefCell<unknown>>> = cell2;
 													const s3: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat6.data));
 													const fat7: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Rc<RefCell<unknown>>> = cell2;
 													const fat8: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, RefCell<unknown>> = {
 														data: fat7.data.value,
 														layout: fat7.layout,
@@ -1756,6 +1846,7 @@ function objects(): undefined {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, BorrowRefMut<unknown>> = {
 														data: RefCell.borrowMut(fat8.data, panicSite5),
 														layout: fat8.layout,
@@ -1766,11 +1857,13 @@ function objects(): undefined {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, BorrowRefMut<unknown>> = deref(t);
 													const dyn3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}> = deref({
 														data: fat9.data.v,
 														layout: fat9.layout,
@@ -1882,6 +1975,7 @@ function objects(): undefined {
 												readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}, RefCell<unknown>> = {
 												data: RefCell.new({ 0: 2 } satisfies Countdown),
 												layout: {
@@ -1890,7 +1984,7 @@ function objects(): undefined {
 													copy: false,
 													freeze: true,
 													name: "testground::iteration::Countdown",
-													identity: "4495e69adf7e644250450d142bc7a6c6",
+													identity: "98c62f131fe25e7b78cd905dc21af76a",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
 												vtable: {
@@ -1905,11 +1999,13 @@ function objects(): undefined {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, BorrowRefMut<unknown>> | undefined;
 													let tmp4!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, BorrowRefMut<unknown>> | undefined;
 													{
 														let unwound2 = false;
@@ -1919,11 +2015,13 @@ function objects(): undefined {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, RefCell<unknown>> = boxed;
 															const t3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = {
 																data: RefCell.borrowMut(fat10.data, panicSite7),
 																layout: fat10.layout,
@@ -1934,11 +2032,13 @@ function objects(): undefined {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = deref(t3);
 															const dyn4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}> = deref({
 																data: fat11.data.v,
 																layout: fat11.layout,
@@ -1949,11 +2049,13 @@ function objects(): undefined {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, RefCell<unknown>> = boxed;
 															const t4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = {
 																data: RefCell.borrowMut(fat12.data, panicSite8),
 																layout: fat12.layout,
@@ -1964,11 +2066,13 @@ function objects(): undefined {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = deref(t4);
 															const dyn5: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}> = deref({
 																data: fat13.data.v,
 																layout: fat13.layout,
@@ -2060,6 +2164,7 @@ function objects(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, RefCell<unknown>> = {
 														data: RefCell.new(Range.new<number>(0, 4)),
 														layout: {
@@ -2068,7 +2173,7 @@ function objects(): undefined {
 															copy: false,
 															freeze: true,
 															name: "core::ops::range::Range<u32>",
-															identity: "8b7d862c1ca311b8daebd01e0a363109",
+															identity: "e5e54aaeeebb6e348c2cff4ba6a44cb9",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 														},
 														vtable: {
@@ -2102,6 +2207,7 @@ function objects(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> | undefined;
 															let tmp6!: Dyn<{
 																"nextBack"(iterator: unknown): Option<number>;
@@ -2112,6 +2218,7 @@ function objects(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> | undefined;
 															{
 																let unwound3 = false;
@@ -2126,6 +2233,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, RefCell<unknown>> = ended;
 																	const t5: Dyn<{
 																		"nextBack"(iterator: unknown): Option<number>;
@@ -2136,6 +2244,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRefMut<unknown>> = {
 																		data: RefCell.borrowMut(fat14.data, panicSite9),
 																		layout: fat14.layout,
@@ -2151,6 +2260,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRefMut<unknown>> = deref(t5);
 																	const dyn6: Dyn<{
 																		"nextBack"(iterator: unknown): Option<number>;
@@ -2161,6 +2271,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}> = deref({
 																		data: fat15.data.v,
 																		layout: fat15.layout,
@@ -2179,6 +2290,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, RefCell<unknown>> = ended;
 																	const t6: Dyn<{
 																		"nextBack"(iterator: unknown): Option<number>;
@@ -2189,6 +2301,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRefMut<unknown>> = {
 																		data: RefCell.borrowMut(fat16.data, panicSite10),
 																		layout: fat16.layout,
@@ -2204,6 +2317,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRefMut<unknown>> = deref(t6);
 																	const dyn7: Dyn<{
 																		"nextBack"(iterator: unknown): Option<number>;
@@ -2214,6 +2328,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}> = deref({
 																		data: fat17.data.v,
 																		layout: fat17.layout,
@@ -2308,6 +2423,7 @@ function objects(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
 															}, RefCell<unknown>> = {
 																data: RefCell.new(Range.new<number>(2, 7)),
 																layout: {
@@ -2316,7 +2432,7 @@ function objects(): undefined {
 																	copy: false,
 																	freeze: true,
 																	name: "core::ops::range::Range<u32>",
-																	identity: "8b7d862c1ca311b8daebd01e0a363109",
+																	identity: "e5e54aaeeebb6e348c2cff4ba6a44cb9",
 																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																},
 																vtable: {
@@ -2350,6 +2466,7 @@ function objects(): undefined {
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRef<unknown>> | undefined;
 																	{
 																		let unwound4 = false;
@@ -2364,6 +2481,7 @@ function objects(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
 																			}, RefCell<unknown>> = exact;
 																			const t7: Dyn<{
 																				"len"(iterator: unknown): number | bigint;
@@ -2374,6 +2492,7 @@ function objects(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
 																			}, BorrowRef<unknown>> = {
 																				data: RefCell.borrow(fat18.data, panicSite11),
 																				layout: fat18.layout,
@@ -2389,6 +2508,7 @@ function objects(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
 																			}, BorrowRef<unknown>> = t7;
 																			const dyn8: Dyn<{
 																				"len"(iterator: unknown): number | bigint;
@@ -2399,6 +2519,7 @@ function objects(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
 																			}> = deref({
 																				data: fat19.data.v,
 																				layout: fat19.layout,
@@ -2545,6 +2666,319 @@ export function main(): undefined {
 	fallibleLoops();
 	collected();
 	objects();
+	fromTheBack();
+	return;
+}
+type Ends = {
+	front: number;
+	back: number;
+};
+export function next3(self: Ends): Option<number> {
+	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.front, self.back), (): number => {
+		const value: number = U32.saturatingAdd(self.front, 1);
+		self.front = value;
+		return self.front;
+	});
+}
+export function nextBack(self: Ends): Option<number> {
+	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.front, self.back), (): number => {
+		const back: number = self.back;
+		const value: number = U32.saturatingSub(self.back, 1);
+		self.back = value;
+		return back;
+	});
+}
+export function rfold<
+	B,
+	F extends {
+		"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
+	}["call"]
+>(self: Ends, init: B, f: F, drop0?: (value: B) => void, drop1?: (value: F) => void): B {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					print(Fmt.compose(["own rfold\n"], [], []));
+					live = false;
+					let accumulated: B = init;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							loop: while (true) {
+								let value!: number;
+								let patternValue: Option<number> = nextBack(self);
+								if (true && patternValue !== null && (value = patternValue, true)) {
+									live2 = false;
+									const old: B = accumulated;
+									const was = live2;
+									accumulated = deref(ref(() => {
+										return f;
+									}, (value2: F) => {
+										f = value2;
+									}))(accumulated, value, panicSite12, Location.std().library.fnMutCallMut);
+									live2 = true;
+									if (was) {
+										if (drop0 !== void 0) {
+											drop0(old);
+										}
+									}
+								} else {
+									break loop;
+								}
+							}
+							live2 = false;
+							return accumulated;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(accumulated);
+									}
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(accumulated);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (drop1 !== void 0) {
+							drop1(f);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (drop1 !== void 0) {
+							drop1(f);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(init);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(init);
+					}
+				}
+			}
+		}
+	}
+}
+export function tryRfold<
+	B,
+	F extends {
+		"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, B>;
+	}["call"],
+	R
+>(self: Ends, init: B, _f: F, drop0?: (value: B) => void, drop1?: (value: F) => void, drop2?: (value: ControlFlow<R, B>) => void): ControlFlow<R, B> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [self.back] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["own try_rfold ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live = false;
+					return proceed(init);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop1 !== void 0) {
+							drop1(_f);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop1 !== void 0) {
+							drop1(_f);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(init);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(init);
+					}
+				}
+			}
+		}
+	}
+}
+function fromTheBack(): undefined {
+	let v!: Arguments;
+	const args: [number] = [rfold<number, {
+		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		front: 0,
+		back: 4
+	} satisfies Ends, 0, (total2: number, value: number): number => {
+		return U32.Add.add(U32.Mul.mul(total2, 10, panicSite13), value, panicSite13);
+	})] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [Iter.collectVec(Iter.rev(Iter.fromRecordHybrid({
+		front: 0,
+		back: 4
+	} satisfies Ends, {
+		...{ next: (iterator: Ends) => {
+			return next3(iterator);
+		} },
+		...impl4
+	})), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let ends: Ends = {
+		front: 0,
+		back: 5
+	} satisfies Ends;
+	let v3!: Arguments;
+	const args5: [Option<number>, Option<number>] = [Iter.rfind(Iter.fromRecordHybrid(ends, {
+		...{ next: (iterator: Ends) => {
+			return next3(iterator);
+		} },
+		...impl4
+	}), (value2: number): boolean => {
+		return {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(value2, 3);
+	}), nextBack(ends)] satisfies [Option<number>, Option<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [RustString] = [Iter.fold(Iter.rev(Iter.fromRecordHybrid({
+		front: 0,
+		back: 3
+	} satisfies Ends, {
+		...{ next: (iterator: Ends) => {
+			return next3(iterator);
+		} },
+		...impl4
+	})), RustString.new(), (text: RustString, value3: number): RustString => {
+		return RustString.pushStr(text, RustString.toString(value3, U32.Display).text);
+	})] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
 	return;
 }
 export const impl0 = { fmt: (arg0: Countdown, arg1: Formatter) => {
@@ -2563,7 +2997,164 @@ export const impl2 = {
 			"call"(arg0: Accumulated, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<Parameter2, Accumulated>;
 		}["call"],
 		Parameter2
-	>(arg0: Folding | Ref<Folding>, arg1: Accumulated, arg2: Folder, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void, drop2?: (value: ControlFlow<Parameter2, Accumulated>) => void): ControlFlow<Parameter2, Accumulated> => {
+	>(arg0: Folding | Ref<Folding>, arg1: Accumulated, arg2: Folder, foldCodecs?: unknown, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void, drop2?: (value: ControlFlow<Parameter2, Accumulated>) => void): ControlFlow<Parameter2, Accumulated> => {
 		return tryFold(deref(arg0), arg1, arg2, drop0, drop1, drop2);
 	}
 };
+export const impl3 = { next: (arg0: Ends | Ref<Ends>) => {
+	return next3(deref(arg0));
+} };
+export const impl4 = {
+	nextBack: (arg0: Ends | Ref<Ends>) => {
+		return nextBack(deref(arg0));
+	},
+	rfold: <
+		B,
+		F extends {
+			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
+		}["call"]
+	>(arg0: Ends, arg1: B, arg2: F, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
+		return rfold(arg0, arg1, arg2, drop0, drop1);
+	},
+	tryRfold: <
+		B,
+		F extends {
+			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, B>;
+		}["call"],
+		R
+	>(arg0: Ends | Ref<Ends>, arg1: B, arg2: F, drop0?: (value: B) => void, drop1?: (value: F) => void, drop2?: (value: ControlFlow<R, B>) => void): ControlFlow<R, B> => {
+		return tryRfold(deref(arg0), arg1, arg2, drop0, drop1, drop2);
+	}
+};
+(function<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, {
+	next: (iterator: ArrayIter<number>) => {
+		return Iter.next(iterator);
+	},
+	sizeHint: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	}
+}, {
+	size: 16,
+	align: 8,
+	copy: false,
+	freeze: true,
+	name: "core::array::iter::IntoIter<u8, 0>",
+	identity: "c053c33d1abaf4d18854830cd9efb190",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, {
+	next: (iterator: ArrayIter<number>) => {
+		return Iter.next(iterator);
+	},
+	sizeHint: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	}
+}, {
+	size: 24,
+	align: 8,
+	copy: false,
+	freeze: true,
+	name: "core::array::iter::IntoIter<u8, 3>",
+	identity: "e7d5a90eb28a5566ef4c3274a1b2eac2",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:1743228593190514389:2459", function<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<number>;
+	"rfind"?(iterator: I, value: unknown): Option<number>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<number>;
+	"maxBy"?(iterator: I, value: unknown): Option<number>;
+	"minBy"?(iterator: I, value: unknown): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);

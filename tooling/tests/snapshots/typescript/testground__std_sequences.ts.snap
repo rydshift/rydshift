@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Cmp, some, ok, err, panicArguments, unwinding, Option, Result, ref, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, Cmp, some, ok, err, panicArguments, unwinding, Option, Result, ref, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter, RepeatIter, RepeatNIter, MapIter } from "@rydshift/mirror";
 import { Brittle, impl10, impl12, impl13, impl15, impl16, impl18, impl19, drop_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_sequences.rs", 16, 9);
@@ -421,7 +421,7 @@ function repeats(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Brittle",
-		identity: "5fd56452cdc6b486601eff080079ea59",
+		identity: "9bf0404f3e374b753a0cf7630bb81618",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
@@ -481,7 +481,7 @@ function repeats(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Brittle",
-				identity: "5fd56452cdc6b486601eff080079ea59",
+				identity: "9bf0404f3e374b753a0cf7630bb81618",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
@@ -523,7 +523,7 @@ function repeats(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Brittle",
-						identity: "5fd56452cdc6b486601eff080079ea59",
+						identity: "9bf0404f3e374b753a0cf7630bb81618",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let live5 = true;
@@ -969,7 +969,7 @@ function iterators(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Brittle",
-		identity: "5fd56452cdc6b486601eff080079ea59",
+		identity: "9bf0404f3e374b753a0cf7630bb81618",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1);
 	let live3 = true;
@@ -1017,7 +1017,7 @@ function iterators(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(i32, testground::kit::Brittle)",
-						identity: "a8901f3d72a5929eda7fa83117345864",
+						identity: "9078c39e14795116e90f9d7192d8252e",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 }));
 					let iterator: Iter<Brittle> = HashSet.iter(HashSet.from([quiet("set only element")] satisfies Brittle[], impl12, {
@@ -1035,7 +1035,7 @@ function iterators(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Brittle",
-						identity: "5fd56452cdc6b486601eff080079ea59",
+						identity: "9bf0404f3e374b753a0cf7630bb81618",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, dropGlue1));
 					let live5 = true;
@@ -1081,7 +1081,7 @@ function iterators(): undefined {
 										copy: false,
 										freeze: true,
 										name: "(i32, testground::kit::Brittle)",
-										identity: "a8901f3d72a5929eda7fa83117345864",
+										identity: "9078c39e14795116e90f9d7192d8252e",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 });
 									{
@@ -1181,66 +1181,25 @@ function NAMES(): string[] {
 	return NAMESCell.v;
 }
 function items(stopAt: number | bigint): MapIter<[number | bigint, string], Option<Brittle>> {
-	const s = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
+	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	});
-	const stopAt2: number | bigint = stopAt;
-	return Iter.map(s, (parameter: [number | bigint, string]): Option<Brittle> => {
-		let index!: number | bigint;
-		let name!: string;
-		const patternValue = parameter;
-		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		return Option.boolThen(Cmp.ne({
-			...Usize.PartialEq,
-			isEq: true
-		}, index, stopAt2), (): Brittle => {
-			return quiet(name);
-		});
-	});
+	}), closureOf$1743228593190514389_203673(stopAt));
 }
 function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Brittle, Brittle>> {
-	const s = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
+	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	});
-	const stopAt2: number | bigint = stopAt;
-	return Iter.map(s, (parameter: [number | bigint, string]): Result<Brittle, Brittle> => {
-		let index!: number | bigint;
-		let name!: string;
-		const patternValue = parameter;
-		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(index, stopAt2)) {
-			return err(quiet("stopping error"));
-		} else {
-			return ok(quiet(name));
-		}
-	});
+	}), closureOf$1743228593190514389_203698(stopAt));
 }
 function keyed(stopAt: number | bigint): MapIter<[number | bigint, string], Option<[number | bigint, Brittle]>> {
-	const s = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
+	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	});
-	const stopAt2: number | bigint = stopAt;
-	return Iter.map(s, (parameter: [number | bigint, string]): Option<[number | bigint, Brittle]> => {
-		let index!: number | bigint;
-		let name!: string;
-		const patternValue = parameter;
-		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		return Option.boolThen(Cmp.ne({
-			...Usize.PartialEq,
-			isEq: true
-		}, index, stopAt2), (): [number | bigint, Brittle] => {
-			return [index, quiet(name)] satisfies [number | bigint, Brittle];
-		});
-	});
+	}), closureOf$1743228593190514389_203727(stopAt));
 }
 function collections(): undefined {
 	const deque: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(items(2), {
@@ -1255,7 +1214,7 @@ function collections(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Brittle",
-		identity: "5fd56452cdc6b486601eff080079ea59",
+		identity: "9bf0404f3e374b753a0cf7630bb81618",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue1);
 	{
@@ -1273,7 +1232,7 @@ function collections(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Brittle",
-				identity: "5fd56452cdc6b486601eff080079ea59",
+				identity: "9bf0404f3e374b753a0cf7630bb81618",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue1);
 			{
@@ -1294,7 +1253,7 @@ function collections(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::kit::Brittle",
-						identity: "5fd56452cdc6b486601eff080079ea59",
+						identity: "9bf0404f3e374b753a0cf7630bb81618",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue1);
 					{
@@ -1315,7 +1274,7 @@ function collections(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(usize, testground::kit::Brittle)",
-								identity: "81ca326f958d686d9c0a5f8d6f45e17f",
+								identity: "c8230d7303f128eb27227490c370b6f6",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, { value: dropGlue1 });
 							{
@@ -1336,7 +1295,7 @@ function collections(): undefined {
 										copy: false,
 										freeze: true,
 										name: "testground::kit::Brittle",
-										identity: "5fd56452cdc6b486601eff080079ea59",
+										identity: "9bf0404f3e374b753a0cf7630bb81618",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, dropGlue1);
 									{
@@ -1357,7 +1316,7 @@ function collections(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(usize, testground::kit::Brittle)",
-												identity: "81ca326f958d686d9c0a5f8d6f45e17f",
+												identity: "c8230d7303f128eb27227490c370b6f6",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, { value: dropGlue1 });
 											{
@@ -1469,7 +1428,7 @@ function collections(): undefined {
 														copy: false,
 														freeze: true,
 														name: "testground::kit::Brittle",
-														identity: "5fd56452cdc6b486601eff080079ea59",
+														identity: "9bf0404f3e374b753a0cf7630bb81618",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, dropGlue1);
 													let live = true;
@@ -1477,9 +1436,7 @@ function collections(): undefined {
 														let unwound5 = false;
 														try {
 															let v2!: Arguments;
-															const args3: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, (argument0_: VecDeque<Brittle>): number | bigint => {
-																return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
-															})] satisfies [number | bigint];
+															const args3: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$1743228593190514389_203853)] satisfies [number | bigint];
 															const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 															v2 = Fmt.compose(["deque gathered ", "\n"], args4, [{
 																arg: 0,
@@ -1507,7 +1464,7 @@ function collections(): undefined {
 																copy: false,
 																freeze: true,
 																name: "testground::kit::Brittle",
-																identity: "5fd56452cdc6b486601eff080079ea59",
+																identity: "9bf0404f3e374b753a0cf7630bb81618",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, dropGlue1);
 															let live2 = true;
@@ -1546,7 +1503,7 @@ function collections(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground::kit::Brittle",
-																		identity: "5fd56452cdc6b486601eff080079ea59",
+																		identity: "9bf0404f3e374b753a0cf7630bb81618",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, dropGlue1);
 																	let live3 = true;
@@ -1585,7 +1542,7 @@ function collections(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "testground::kit::Brittle",
-																				identity: "5fd56452cdc6b486601eff080079ea59",
+																				identity: "9bf0404f3e374b753a0cf7630bb81618",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}, HashMap.WIDE, dropGlue1);
 																			let live4 = true;
@@ -1621,16 +1578,14 @@ function collections(): undefined {
 																						copy: false,
 																						freeze: true,
 																						name: "testground::kit::Brittle",
-																						identity: "5fd56452cdc6b486601eff080079ea59",
+																						identity: "9bf0404f3e374b753a0cf7630bb81618",
 																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																					}, dropGlue1);
 																					{
 																						let unwound = false;
 																						try {
 																							let v6!: Arguments;
-																							const args11: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, (argument0_2: BinaryHeap<Brittle>): number | bigint => {
-																								return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
-																							})] satisfies [number | bigint];
+																							const args11: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$1743228593190514389_203979)] satisfies [number | bigint];
 																							const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 																							v6 = Fmt.compose(["heap result gathered ", "\n"], args12, [{
 																								arg: 0,
@@ -2122,7 +2077,7 @@ export function panicCaseRepeatNOfNoneDrop(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Brittle",
-		identity: "5fd56452cdc6b486601eff080079ea59",
+		identity: "9bf0404f3e374b753a0cf7630bb81618",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2179,7 +2134,7 @@ export function panicCaseRepeatDroppedValue(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Brittle",
-		identity: "5fd56452cdc6b486601eff080079ea59",
+		identity: "9bf0404f3e374b753a0cf7630bb81618",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
@@ -2282,7 +2237,7 @@ export function panicCaseVecIteratorRestDrop(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Brittle",
-		identity: "5fd56452cdc6b486601eff080079ea59",
+		identity: "9bf0404f3e374b753a0cf7630bb81618",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1);
 	let live3 = true;
@@ -2341,7 +2296,7 @@ export function panicCaseMapIteratorRestDrop(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, testground::kit::Brittle)",
-		identity: "a8901f3d72a5929eda7fa83117345864",
+		identity: "9078c39e14795116e90f9d7192d8252e",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 }));
 	return;
@@ -2393,7 +2348,7 @@ export function panicCaseOptionCollectGatheredDrop(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Brittle",
-				identity: "5fd56452cdc6b486601eff080079ea59",
+				identity: "9bf0404f3e374b753a0cf7630bb81618",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue1);
 			{
@@ -2462,7 +2417,7 @@ export function panicCaseResultCollectIterator(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Brittle",
-				identity: "5fd56452cdc6b486601eff080079ea59",
+				identity: "9bf0404f3e374b753a0cf7630bb81618",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue1);
 			{
@@ -2520,3 +2475,96 @@ export function panicCaseRepeatLastIsInfinite(): undefined {
 export const impl0 = { default: () => {
 	return default_();
 } };
+const closureOf$1743228593190514389_203673 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Brittle>;
+}["call"] => {
+	const stopAt3: number | bigint = stopAt2;
+	return Island.closureMade("1743228593190514389:203673", [stopAt2], (parameter: [number | bigint, string]): Option<Brittle> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		const s: boolean = Cmp.ne({
+			...Usize.PartialEq,
+			isEq: true
+		}, index, stopAt3);
+		const name2: string = name;
+		return Option.boolThen(s, (): Brittle => {
+			return quiet(name2);
+		});
+	});
+};
+Island.registerClosure("1743228593190514389:203673", Island.of<[number | bigint]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader)];
+	}
+}), closureOf$1743228593190514389_203673);
+const closureOf$1743228593190514389_203698 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Brittle, Brittle>;
+}["call"] => {
+	const stopAt3: number | bigint = stopAt2;
+	return Island.closureMade("1743228593190514389:203698", [stopAt2], (parameter: [number | bigint, string]): Result<Brittle, Brittle> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(index, stopAt3)) {
+			return err(quiet("stopping error"));
+		} else {
+			return ok(quiet(name));
+		}
+	});
+};
+Island.registerClosure("1743228593190514389:203698", Island.of<[number | bigint]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader)];
+	}
+}), closureOf$1743228593190514389_203698);
+const closureOf$1743228593190514389_203727 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<[number | bigint, Brittle]>;
+}["call"] => {
+	const stopAt3: number | bigint = stopAt2;
+	return Island.closureMade("1743228593190514389:203727", [stopAt2], (parameter: [number | bigint, string]): Option<[number | bigint, Brittle]> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		const s: boolean = Cmp.ne({
+			...Usize.PartialEq,
+			isEq: true
+		}, index, stopAt3);
+		const name2: string = name;
+		return Option.boolThen(s, (): [number | bigint, Brittle] => {
+			return [index, quiet(name2)] satisfies [number | bigint, Brittle];
+		});
+	});
+};
+Island.registerClosure("1743228593190514389:203727", Island.of<[number | bigint]>({
+	encode: (writer, value) => {
+		Island.usize.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.usize.decode(reader)];
+	}
+}), closureOf$1743228593190514389_203727);
+const pointed$1743228593190514389_203853: {
+	"call"(arg0: VecDeque<Brittle>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_: VecDeque<Brittle>): number | bigint => {
+	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
+};
+Island.registerValue("1743228593190514389:203853", pointed$1743228593190514389_203853);
+const pointed$1743228593190514389_203979: {
+	"call"(arg0: BinaryHeap<Brittle>, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_2: BinaryHeap<Brittle>): number | bigint => {
+	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
+};
+Island.registerValue("1743228593190514389:203979", pointed$1743228593190514389_203979);

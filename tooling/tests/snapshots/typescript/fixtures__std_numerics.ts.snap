@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Island, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_numerics.rs", 31, 11);
 const panicSite1 = Location.at("fixtures/src/std_numerics.rs", 32, 11);
@@ -2121,9 +2121,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v40);
-	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), (argument0_: number): number => {
-		return F64.ceil(argument0_);
-	}), void 0, {
+	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$14629720482148429004_254831), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -2132,9 +2130,7 @@ export function main(): undefined {
 		identity: "ac4203ffdec97ce4180c889da671fbaf",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), (argument0_2: number): number => {
-		return I32.abs(argument0_2);
-	}), void 0, {
+	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$14629720482148429004_254845), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2174,3 +2170,15 @@ export function main(): undefined {
 	print(v41);
 	return;
 }
+const pointed$14629720482148429004_254831: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: number): number => {
+	return F64.ceil(argument0_);
+};
+Island.registerValue("14629720482148429004:254831", pointed$14629720482148429004_254831);
+const pointed$14629720482148429004_254845: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_2: number): number => {
+	return I32.abs(argument0_2);
+};
+Island.registerValue("14629720482148429004:254845", pointed$14629720482148429004_254845);

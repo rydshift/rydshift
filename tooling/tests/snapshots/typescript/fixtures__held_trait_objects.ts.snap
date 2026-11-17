@@ -2,93 +2,158 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, Dyn, format, print, Vec, some, panicLiteral, unwinding, Option, ref, deref, Rc, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
-import type { ErrorVtable, Arguments, Argument, Ref, Formatter, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/held_trait_objects.rs", 55, 18);
-const panicSite1 = Location.at("fixtures/src/held_trait_objects.rs", 98, 5);
-const panicSite2 = Location.at("fixtures/src/held_trait_objects.rs", 117, 5);
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { DynBound, ErrorVtable, Arguments, Argument, Ref, Formatter, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/held_trait_objects.rs", 66, 18);
+const panicSite1 = Location.at("fixtures/src/held_trait_objects.rs", 98, 32);
+const panicSite2 = Location.at("fixtures/src/held_trait_objects.rs", 98, 47);
+const panicSite3 = Location.at("fixtures/src/held_trait_objects.rs", 128, 5);
+const panicSite4 = Location.at("fixtures/src/held_trait_objects.rs", 147, 5);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
 function dropGlue1(value: Dyn<{
-	"show"(arg0: unknown): string;
+	"show"(arg0: unknown): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Wrap<unknown>>): void {
 	Dyn.drop({
 		data: value.data[0],
+		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue2(value: Wrap<Loud>): void {
-	dropGlue0(value[0]);
-}
-function dropGlue3(value: Dyn<{
-	"show"(arg0: unknown): string;
+function dropGlue2(value: Dyn<{
+	"show"(arg0: unknown): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}, DroppingWrap<unknown>>): void {
+	let failure!: unknown;
+	try {
+		drop_2({
+			get label() {
+				return value.data.label;
+			},
+			set label(written: string) {
+				value.data.label = written;
+			},
+			get value() {
+				return {
+					data: value.data.value,
+					layout: value.layout,
+					vtable: value.vtable
+				};
+			}
+		}, (value: Dyn<{
+			"show"(arg0: unknown): RustString;
+		} & {
+			readonly Show: {
+				"show"(arg0: unknown): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>): void => {
+			Dyn.drop(value);
+		});
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3(value: Wrap<Loud>): void {
+	dropGlue0(value[0]);
+}
+function dropGlue4(value: Dyn<{
+	"show"(arg0: unknown): RustString;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Rc<Wrap<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue1({
 			data: value.data.value,
+			layout: value.layout,
 			vtable: value.vtable
 		});
 	}
 }
-function dropGlue4(value: Dyn<{
-	"show"(arg0: unknown): string;
+function dropGlue5(value: Dyn<{
+	"show"(arg0: unknown): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Outer<unknown>>): void {
 	dropGlue1({
 		data: value.data.inner,
+		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue5(value: Dyn<{
-	"show"(arg0: unknown): string;
+function dropGlue6(value: Dyn<{
+	"show"(arg0: unknown): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Wrap<unknown>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue1(element);
 	});
 }
-function dropGlue6(value: Dyn<{
-	"show"(arg0: unknown): string;
+function dropGlue7(value: Dyn<{
+	"show"(arg0: unknown): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }, Labelled<unknown>>): void {
 	Dyn.drop({
 		data: value.data.value,
+		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-export function show(self: number): string {
-	let v!: string;
+export function show(self: number): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["u8 ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -100,21 +165,15 @@ export function show(self: number): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export const impl0 = { show: (arg0: number) => {
-	return show(arg0);
-} };
 type Loud = {
 	0: string;
 };
-export function show2(self: Loud): string {
-	return Str.toUppercase(self[0]);
+export function show2(self: Loud): RustString {
+	return RustString.toUppercase(self[0]);
 }
-export const impl1 = { show: (arg0: Loud) => {
-	return show2(arg0);
-} };
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -136,8 +195,30 @@ export function drop(self: Loud): undefined {
 export type Wrap<T> = {
 	0: T;
 };
-export type Labelled<T> = {
+export type DroppingWrap<T> = {
 	label: string;
+	value: T;
+};
+export function drop_2<T>(self: DroppingWrap<T>, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.label] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop wrapper ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Labelled<T> = {
+	label: RustString;
 	count: number;
 	value: T;
 };
@@ -148,14 +229,16 @@ export type Outer<T> = {
 function reported<E>(error: E, dictionary1: {
 	readonly source: (value: E) => Option<Dyn<ErrorVtable>>;
 }, dictionary2: {
-	readonly fmt: (value: E, formatter: Formatter) => unknown;
+	"fmt"(value: E, formatter: Formatter): unknown;
 }, dictionary3: {
-	readonly fmt: (value: E, formatter: Formatter) => unknown;
-}, drop0?: (value: E) => void): string {
-	let v!: string;
+	"fmt"(value: E, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: E) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [E] = [error] satisfies [E];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(dictionary2).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["failed: ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -167,7 +250,7 @@ function reported<E>(error: E, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 function polled<F>(future: F | Ref<F>, dictionary1: {
@@ -189,49 +272,75 @@ function polled<F>(future: F | Ref<F>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function described(labelled: Dyn<{
-	"show"(arg0: unknown): string;
+function keepFuture(_future: Dyn<{
+	"poll"(value: unknown, right: Context): Poll<number>;
 } & {
-	readonly Show: {
-		"show"(arg0: unknown): string;
+	readonly Future: {
+		"poll"(value: unknown, right: Context): Poll<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
-}, Labelled<unknown>>): string {
-	let v!: string;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): undefined {
+	return;
+}
+type Immediate = {
+	0: number;
+};
+export function poll(self: Immediate, _context: Context): Poll<number> {
+	const variant: Poll<number> = {
+		tag: "Ready",
+		0: self[0]
+	};
+	return variant;
+}
+function described(labelled: Dyn<{
+	"show"(arg0: unknown): RustString;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}, Labelled<unknown>>): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const s: string = labelled.data.label;
+	const s: RustString = labelled.data.label;
 	const s2: number = labelled.data.count;
 	const held: Dyn<{
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	} & {
 		readonly Show: {
-			"show"(arg0: unknown): string;
+			"show"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Labelled<unknown>> = labelled;
 	const dyn: Dyn<{
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	} & {
 		readonly Show: {
-			"show"(arg0: unknown): string;
+			"show"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}> = {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref({
 		data: held.data.value,
+		layout: held.layout,
 		vtable: held.vtable
-	};
-	const args: [string, number, string] = [
+	});
+	const args: [RustString, number, RustString] = [
 		s,
 		s2,
 		dyn.vtable.show(dyn.data)
-	] satisfies [string, number, string];
+	] satisfies [RustString, number, RustString];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], U32.Display.fmt),
-		Fmt.arg(args[2], Str.Display.fmt)
+		Fmt.arg(args[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -273,19 +382,21 @@ function described(labelled: Dyn<{
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 function loudValue(): Wrap<Loud> {
 	return { 0: { 0: "passed" } satisfies Loud } satisfies Wrap<Loud>;
 }
-function shownTwice<T>(first: T, second: T, dictionary1: {
-	"show"(arg0: T): string;
-}, drop0?: (value: T) => void): string {
-	let v!: string;
+function shownTwice<T>(first: T, second: T, dictionary1: DynBound<T, {
+	"show"(arg0: T, caller0?: Location): RustString;
+}, {
+	"show"(arg0: T, caller0?: Location): RustString;
+}>, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string] = [dictionary1.show(first), dictionary1.show(second)] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, RustString] = [dictionary1.show(first, panicSite1), dictionary1.show(second, panicSite2)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" and ",
@@ -311,53 +422,66 @@ function shownTwice<T>(first: T, second: T, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function main(): undefined {
 	const vt = impl0;
 	const shown: Dyn<{
-		"show"(arg0: unknown): string;
+		"show"(arg0: unknown): RustString;
 	} & {
 		readonly Show: {
-			"show"(arg0: unknown): string;
+			"show"(arg0: unknown): RustString;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}, Wrap<unknown>> = {
 		data: { 0: 1 } satisfies Wrap<number>,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Show: vt
 		}
 	};
 	{
-		let unwound11 = false;
+		let unwound12 = false;
 		try {
 			let v!: Arguments;
 			const held: Dyn<{
-				"show"(arg0: unknown): string;
+				"show"(arg0: unknown): RustString;
 			} & {
 				readonly Show: {
-					"show"(arg0: unknown): string;
+					"show"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Wrap<unknown>> = shown;
 			const dyn: Dyn<{
-				"show"(arg0: unknown): string;
+				"show"(arg0: unknown): RustString;
 			} & {
 				readonly Show: {
-					"show"(arg0: unknown): string;
+					"show"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
-			}> = {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref({
 				data: held.data[0],
+				layout: held.layout,
 				vtable: held.vtable
-			};
-			const args: [string] = [dyn.vtable.show(dyn.data)] satisfies [string];
-			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			});
+			const args: [RustString] = [dyn.vtable.show(dyn.data)] satisfies [RustString];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
 				fill: " ",
@@ -372,15 +496,31 @@ export function main(): undefined {
 			print(v);
 			const vt2 = impl1;
 			const loud: Dyn<{
-				"show"(arg0: unknown): string;
+				"show"(arg0: unknown): RustString;
 			} & {
 				readonly Show: {
-					"show"(arg0: unknown): string;
+					"show"(arg0: unknown): RustString;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: never): void;
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}, Wrap<unknown>> = {
 				data: { 0: { 0: "boxed" } satisfies Loud } satisfies Wrap<Loud>,
+				layout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::held_trait_objects::Loud",
+					identity: "8eb704deadcb39ef720b9ccb014dc782",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt2,
 					Show: vt2,
@@ -389,32 +529,35 @@ export function main(): undefined {
 			};
 			let live = true;
 			{
-				let unwound10 = false;
+				let unwound11 = false;
 				try {
 					let v2!: Arguments;
 					const held2: Dyn<{
-						"show"(arg0: unknown): string;
+						"show"(arg0: unknown): RustString;
 					} & {
 						readonly Show: {
-							"show"(arg0: unknown): string;
+							"show"(arg0: unknown): RustString;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}, Wrap<unknown>> = loud;
 					const dyn2: Dyn<{
-						"show"(arg0: unknown): string;
+						"show"(arg0: unknown): RustString;
 					} & {
 						readonly Show: {
-							"show"(arg0: unknown): string;
+							"show"(arg0: unknown): RustString;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}> = {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref({
 						data: held2.data[0],
+						layout: held2.layout,
 						vtable: held2.vtable
-					};
-					const args3: [string] = [dyn2.vtable.show(dyn2.data)] satisfies [string];
-					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					});
+					const args3: [RustString] = [dyn2.vtable.show(dyn2.data)] satisfies [RustString];
+					const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
@@ -429,123 +572,156 @@ export function main(): undefined {
 					print(v2);
 					live = false;
 					dropGlue1(loud);
-					const borrowed: Wrap<number> = { 0: 7 } satisfies Wrap<number>;
-					const vt3 = impl0;
-					const viewed: Dyn<{
-						"show"(arg0: unknown): string;
+					const vt3 = impl1;
+					const dropping: Dyn<{
+						"show"(arg0: unknown): RustString;
 					} & {
 						readonly Show: {
-							"show"(arg0: unknown): string;
+							"show"(arg0: unknown): RustString;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}, Wrap<unknown>> = {
-						data: borrowed,
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, DroppingWrap<unknown>> = {
+						data: {
+							label: "owned",
+							value: { 0: "wrapped" } satisfies Loud
+						} satisfies DroppingWrap<Loud>,
+						layout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: false,
+							freeze: true,
+							name: "fixtures::held_trait_objects::Loud",
+							identity: "8eb704deadcb39ef720b9ccb014dc782",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
 						vtable: {
 							...vt3,
-							Show: vt3
+							Show: vt3,
+							[Dyn.DROP_GLUE]: dropGlue0
 						}
 					};
-					let v3!: Arguments;
-					const held3: Dyn<{
-						"show"(arg0: unknown): string;
-					} & {
-						readonly Show: {
-							"show"(arg0: unknown): string;
-						};
-					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}, Wrap<unknown>> = viewed;
-					const dyn3: Dyn<{
-						"show"(arg0: unknown): string;
-					} & {
-						readonly Show: {
-							"show"(arg0: unknown): string;
-						};
-					} & {
-						[Dyn.DROP_GLUE]?(value: never): void;
-					}> = {
-						data: held3.data[0],
-						vtable: held3.vtable
-					};
-					const args5: [string] = [dyn3.vtable.show(dyn3.data)] satisfies [string];
-					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
-					v3 = Fmt.compose(["", "\n"], args6, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					print(v3);
-					const passed: Wrap<Loud> = loudValue();
 					let live2 = true;
 					{
-						let unwound9 = false;
+						let unwound10 = false;
 						try {
-							let v4!: Arguments;
-							const held4: Dyn<{
-								"show"(arg0: unknown): string;
+							let v3!: Arguments;
+							const s: string = dropping.data.label;
+							const held3: Dyn<{
+								"show"(arg0: unknown): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): string;
+									"show"(arg0: unknown): RustString;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}, Wrap<unknown>> = viewed;
-							const s: Dyn<{
-								"show"(arg0: unknown): string;
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}, DroppingWrap<unknown>> = dropping;
+							const dyn3: Dyn<{
+								"show"(arg0: unknown): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): string;
+									"show"(arg0: unknown): RustString;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}> = {
-								data: held4.data[0],
-								vtable: held4.vtable
-							};
-							const vt4 = impl1;
-							const args7: [string] = [shownTwice<Dyn<{
-								"show"(arg0: unknown): string;
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}> = deref({
+								data: held3.data.value,
+								layout: held3.layout,
+								vtable: held3.vtable
+							});
+							const args5: [string, RustString] = [s, dyn3.vtable.show(dyn3.data)] satisfies [string, RustString];
+							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live2 = false;
+							dropGlue2(dropping);
+							const borrowed: Wrap<number> = { 0: 7 } satisfies Wrap<number>;
+							const vt4 = impl0;
+							const viewed: Dyn<{
+								"show"(arg0: unknown): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): string;
+									"show"(arg0: unknown): RustString;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}>>(s, {
-								data: passed[0],
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}, Wrap<unknown>> = {
+								data: borrowed,
+								layout: {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
 								vtable: {
 									...vt4,
 									Show: vt4
 								}
-							}, { show: (arg0: Dyn<{
-								"show"(arg0: unknown): string;
+							};
+							let v4!: Arguments;
+							const held4: Dyn<{
+								"show"(arg0: unknown): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): string;
+									"show"(arg0: unknown): RustString;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}>): string => {
-								return arg0.vtable.show(arg0.data);
-							} }, (value: Dyn<{
-								"show"(arg0: unknown): string;
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}, Wrap<unknown>> = viewed;
+							const dyn4: Dyn<{
+								"show"(arg0: unknown): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): string;
+									"show"(arg0: unknown): RustString;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}>): void => {
-								Dyn.drop(value);
-							})] satisfies [string];
-							const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}> = deref({
+								data: held4.data[0],
+								layout: held4.layout,
+								vtable: held4.vtable
+							});
+							const args7: [RustString] = [dyn4.vtable.show(dyn4.data)] satisfies [RustString];
+							const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 							v4 = Fmt.compose(["", "\n"], args8, [{
 								arg: 0,
 								fill: " ",
@@ -558,44 +734,91 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v4);
-							live2 = false;
-							dropGlue2(passed);
-							const vt5 = impl1;
-							let labelled: Dyn<{
-								"show"(arg0: unknown): string;
-							} & {
-								readonly Show: {
-									"show"(arg0: unknown): string;
-								};
-							} & {
-								[Dyn.DROP_GLUE]?(value: never): void;
-							}, Labelled<unknown>> = {
-								data: {
-									label: "first",
-									count: 1,
-									value: { 0: "labelled" } satisfies Loud
-								} satisfies Labelled<Loud>,
-								vtable: {
-									...vt5,
-									Show: vt5,
-									[Dyn.DROP_GLUE]: dropGlue0
-								}
-							};
+							const passed: Wrap<Loud> = loudValue();
+							let live3 = true;
 							{
-								let unwound8 = false;
+								let unwound9 = false;
 								try {
-									const place: Labelled<unknown> = labelled.data;
-									place.count = U32.add(place.count, 1, panicSite1);
-									const place2: Labelled<unknown> = labelled.data;
-									const string_: Ref<string> = ref(() => {
-										return place2.label;
-									}, (value: string) => {
-										place2.label = value;
-									});
-									string_.v = Str.push(string_.v, "!");
 									let v5!: Arguments;
-									const args9: [string] = [described(labelled)] satisfies [string];
-									const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+									const held5: Dyn<{
+										"show"(arg0: unknown): RustString;
+									} & {
+										readonly Show: {
+											"show"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}, Wrap<unknown>> = viewed;
+									const s2: Dyn<{
+										"show"(arg0: unknown): RustString;
+									} & {
+										readonly Show: {
+											"show"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}> = {
+										data: held5.data[0],
+										layout: held5.layout,
+										vtable: held5.vtable
+									};
+									const vt5 = impl1;
+									const args9: [RustString] = [shownTwice<Dyn<{
+										"show"(arg0: unknown): RustString;
+									} & {
+										readonly Show: {
+											"show"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}>>(s2, {
+										data: passed[0],
+										layout: {
+											size: 16,
+											align: 8,
+											niche: {
+												offset: 0,
+												bytes: 8,
+												start: 1n,
+												end: 18446744073709551615n
+											},
+											copy: false,
+											freeze: true,
+											name: "fixtures::held_trait_objects::Loud",
+											identity: "8eb704deadcb39ef720b9ccb014dc782",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt5,
+											Show: vt5
+										}
+									}, { show: (arg0: Dyn<{
+										"show"(arg0: unknown): RustString;
+									} & {
+										readonly Show: {
+											"show"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}>): RustString => {
+										return arg0.vtable.show(arg0.data);
+									} }, (value: Dyn<{
+										"show"(arg0: unknown): RustString;
+									} & {
+										readonly Show: {
+											"show"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}>): void => {
+										Dyn.drop(value);
+									})] satisfies [RustString];
+									const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 									v5 = Fmt.compose(["", "\n"], args10, [{
 										arg: 0,
 										fill: " ",
@@ -608,402 +831,489 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v5);
+									live3 = false;
+									dropGlue3(passed);
 									const vt6 = impl1;
-									const shared: Dyn<{
-										"show"(arg0: unknown): string;
+									let labelled: Dyn<{
+										"show"(arg0: unknown): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): string;
+											"show"(arg0: unknown): RustString;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: never): void;
-									}, Rc<Wrap<unknown>>> = {
-										data: Rc.new({ 0: { 0: "shared" } satisfies Loud } satisfies Wrap<Loud>),
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}, Labelled<unknown>> = {
+										data: {
+											label: RustString.from("first"),
+											count: 1,
+											value: { 0: "labelled" } satisfies Loud
+										} satisfies Labelled<Loud>,
+										layout: {
+											size: 16,
+											align: 8,
+											niche: {
+												offset: 0,
+												bytes: 8,
+												start: 1n,
+												end: 18446744073709551615n
+											},
+											copy: false,
+											freeze: true,
+											name: "fixtures::held_trait_objects::Loud",
+											identity: "8eb704deadcb39ef720b9ccb014dc782",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
 										vtable: {
 											...vt6,
 											Show: vt6,
 											[Dyn.DROP_GLUE]: dropGlue0
 										}
 									};
-									let live3 = true;
 									{
-										let unwound7 = false;
+										let unwound8 = false;
 										try {
-											const fat: Dyn<{
-												"show"(arg0: unknown): string;
+											const place: Labelled<unknown> = labelled.data;
+											place.count = U32.add(place.count, 1, panicSite3);
+											const place2: Labelled<unknown> = labelled.data;
+											const string_: Ref<RustString> = ref(() => {
+												return place2.label;
+											}, (value: RustString) => {
+												place2.label = value;
+											});
+											string_.v = RustString.push(string_.v, "!");
+											let v6!: Arguments;
+											const args11: [RustString] = [described(labelled)] satisfies [RustString];
+											const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose(["", "\n"], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											const vt7 = impl1;
+											const shared: Dyn<{
+												"show"(arg0: unknown): RustString;
 											} & {
 												readonly Show: {
-													"show"(arg0: unknown): string;
+													"show"(arg0: unknown): RustString;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: never): void;
-											}, Rc<Wrap<unknown>>> = shared;
-											const again: Dyn<{
-												"show"(arg0: unknown): string;
-											} & {
-												readonly Show: {
-													"show"(arg0: unknown): string;
-												};
-											} & {
-												[Dyn.DROP_GLUE]?(value: never): void;
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
 											}, Rc<Wrap<unknown>>> = {
-												data: Rc.Clone<Wrap<unknown>>().clone(fat.data),
-												vtable: fat.vtable
+												data: Rc.new({ 0: { 0: "shared" } satisfies Loud } satisfies Wrap<Loud>),
+												layout: {
+													size: 16,
+													align: 8,
+													niche: {
+														offset: 0,
+														bytes: 8,
+														start: 1n,
+														end: 18446744073709551615n
+													},
+													copy: false,
+													freeze: true,
+													name: "fixtures::held_trait_objects::Loud",
+													identity: "8eb704deadcb39ef720b9ccb014dc782",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {
+													...vt7,
+													Show: vt7,
+													[Dyn.DROP_GLUE]: dropGlue0
+												}
 											};
 											let live4 = true;
 											{
-												let unwound6 = false;
+												let unwound7 = false;
 												try {
-													let v6!: Arguments;
-													const fat2: Dyn<{
-														"show"(arg0: unknown): string;
+													const fat: Dyn<{
+														"show"(arg0: unknown): RustString;
 													} & {
 														readonly Show: {
-															"show"(arg0: unknown): string;
+															"show"(arg0: unknown): RustString;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
 													}, Rc<Wrap<unknown>>> = shared;
-													const held5: Dyn<{
-														"show"(arg0: unknown): string;
+													const again: Dyn<{
+														"show"(arg0: unknown): RustString;
 													} & {
 														readonly Show: {
-															"show"(arg0: unknown): string;
+															"show"(arg0: unknown): RustString;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>> = {
-														data: fat2.data.value,
-														vtable: fat2.vtable
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+													}, Rc<Wrap<unknown>>> = {
+														data: Rc.Clone<Wrap<unknown>>().clone(fat.data),
+														layout: fat.layout,
+														vtable: fat.vtable
 													};
-													const dyn4: Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}> = {
-														data: held5.data[0],
-														vtable: held5.vtable
-													};
-													const s2: string = dyn4.vtable.show(dyn4.data);
-													const fat3: Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Rc<Wrap<unknown>>> = again;
-													const args11: [string, number] = [s2, Rc.strongCount(fat3.data)] satisfies [string, number];
-													const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
-													v6 = Fmt.compose([
-														"",
-														" ",
-														"\n"
-													], args12, [{
-														arg: 0,
-														fill: " ",
-														align: null,
-														sign: null,
-														alternate: false,
-														zeroPad: false,
-														width: null,
-														precision: null,
-														debugHex: null
-													}, {
-														arg: 1,
-														fill: " ",
-														align: null,
-														sign: null,
-														alternate: false,
-														zeroPad: false,
-														width: null,
-														precision: null,
-														debugHex: null
-													}]);
-													print(v6);
-													live3 = false;
-													dropGlue3(shared);
-													print(Fmt.compose(["one left\n"], [], []));
-													live4 = false;
-													dropGlue3(again);
-													const s4: Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>>[] = Vec.new() satisfies Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>>[];
-													const vt7 = impl0;
-													const held6: Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>> = {
-														data: { 0: 2 } satisfies Wrap<number>,
-														vtable: {
-															...vt7,
-															Show: vt7
-														}
-													};
-													let s3!: Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>>;
 													let live5 = true;
 													{
-														let unwound = false;
+														let unwound6 = false;
 														try {
-															const vt8 = impl1;
-															s3 = {
-																data: { 0: { 0: "listed" } satisfies Loud } satisfies Wrap<Loud>,
-																vtable: {
-																	...vt8,
-																	Show: vt8,
-																	[Dyn.DROP_GLUE]: dropGlue0
-																}
-															};
-															live5 = false;
-														} catch (thrown) {
-															unwound = true;
-															unwinding(thrown, () => {
-																if (live5) {
-																	dropGlue1(held6);
-																}
-															});
-															throw thrown;
-														} finally {
-															if (!unwound) {
-																if (live5) {
-																	dropGlue1(held6);
-																}
-															}
-														}
-													}
-													const shows: Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>>[] = Vec.made([held6, s3] satisfies Dyn<{
-														"show"(arg0: unknown): string;
-													} & {
-														readonly Show: {
-															"show"(arg0: unknown): string;
-														};
-													} & {
-														[Dyn.DROP_GLUE]?(value: never): void;
-													}, Wrap<unknown>>[], {
-														size: 16,
-														align: 8,
-														niche: {
-															offset: 0,
-															bytes: 8,
-															start: 1n,
-															end: 18446744073709551615n
-														},
-														copy: false,
-														freeze: true,
-														name: "alloc::boxed::Box<fixtures::held_trait_objects::Wrap<dyn fixtures::held_trait_objects::Show>>",
-														identity: "773327a336d0737895398e2ca058ac97",
-														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													});
-													{
-														let unwound5 = false;
-														try {
-															loop: for (const item of shows) {
-																const each: Dyn<{
-																	"show"(arg0: unknown): string;
-																} & {
-																	readonly Show: {
-																		"show"(arg0: unknown): string;
-																	};
-																} & {
-																	[Dyn.DROP_GLUE]?(value: never): void;
-																}, Wrap<unknown>> = item;
-																let v7!: Arguments;
-																const held7: Dyn<{
-																	"show"(arg0: unknown): string;
-																} & {
-																	readonly Show: {
-																		"show"(arg0: unknown): string;
-																	};
-																} & {
-																	[Dyn.DROP_GLUE]?(value: never): void;
-																}, Wrap<unknown>> = each;
-																const dyn5: Dyn<{
-																	"show"(arg0: unknown): string;
-																} & {
-																	readonly Show: {
-																		"show"(arg0: unknown): string;
-																	};
-																} & {
-																	[Dyn.DROP_GLUE]?(value: never): void;
-																}> = {
-																	data: held7.data[0],
-																	vtable: held7.vtable
-																};
-																const args13: [string] = [dyn5.vtable.show(dyn5.data)] satisfies [string];
-																const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
-																v7 = Fmt.compose(["", "\n"], args14, [{
-																	arg: 0,
-																	fill: " ",
-																	align: null,
-																	sign: null,
-																	alternate: false,
-																	zeroPad: false,
-																	width: null,
-																	precision: null,
-																	debugHex: null
-																}]);
-																print(v7);
-															}
-															const vt9 = impl1;
-															let outer: Dyn<{
-																"show"(arg0: unknown): string;
+															let v7!: Arguments;
+															const fat2: Dyn<{
+																"show"(arg0: unknown): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): string;
+																	"show"(arg0: unknown): RustString;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: never): void;
-															}, Outer<unknown>> = {
-																data: {
-																	tag: 9,
-																	inner: { 0: { 0: "nested" } satisfies Loud } satisfies Wrap<Loud>
-																} satisfies Outer<Loud>,
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Rc<Wrap<unknown>>> = shared;
+															const held6: Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Wrap<unknown>> = {
+																data: fat2.data.value,
+																layout: fat2.layout,
+																vtable: fat2.vtable
+															};
+															const dyn5: Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}> = deref({
+																data: held6.data[0],
+																layout: held6.layout,
+																vtable: held6.vtable
+															});
+															const s3: RustString = dyn5.vtable.show(dyn5.data);
+															const fat3: Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Rc<Wrap<unknown>>> = again;
+															const args13: [RustString, number | bigint] = [s3, IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data))] satisfies [RustString, number | bigint];
+															const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
+															v7 = Fmt.compose([
+																"",
+																" ",
+																"\n"
+															], args14, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v7);
+															live4 = false;
+															dropGlue4(shared);
+															print(Fmt.compose(["one left\n"], [], []));
+															live5 = false;
+															dropGlue4(again);
+															const s5: unknown = Vec.new() satisfies unknown;
+															const vt8 = impl0;
+															const held7: Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Wrap<unknown>> = {
+																data: { 0: 2 } satisfies Wrap<number>,
+																layout: {
+																	size: 1,
+																	align: 1,
+																	copy: true,
+																	freeze: true,
+																	name: "u8",
+																	identity: "cfb1622e7734f8af272d8d182905dc25",
+																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																},
 																vtable: {
-																	...vt9,
-																	Show: vt9,
-																	[Dyn.DROP_GLUE]: dropGlue0
+																	...vt8,
+																	Show: vt8
 																}
 															};
+															let s4!: Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Wrap<unknown>>;
 															let live6 = true;
 															{
-																let unwound4 = false;
+																let unwound = false;
 																try {
-																	const place3: Outer<unknown> = outer.data;
-																	place3.tag = U8.add(place3.tag, 1, panicSite2);
-																	let v8!: Arguments;
-																	const s5: number = outer.data.tag;
-																	const held8: Dyn<{
-																		"show"(arg0: unknown): string;
-																	} & {
-																		readonly Show: {
-																			"show"(arg0: unknown): string;
-																		};
-																	} & {
-																		[Dyn.DROP_GLUE]?(value: never): void;
-																	}, Outer<unknown>> = outer;
-																	const held9: Dyn<{
-																		"show"(arg0: unknown): string;
-																	} & {
-																		readonly Show: {
-																			"show"(arg0: unknown): string;
-																		};
-																	} & {
-																		[Dyn.DROP_GLUE]?(value: never): void;
-																	}, Wrap<unknown>> = {
-																		data: held8.data.inner,
-																		vtable: held8.vtable
-																	};
-																	const dyn6: Dyn<{
-																		"show"(arg0: unknown): string;
-																	} & {
-																		readonly Show: {
-																			"show"(arg0: unknown): string;
-																		};
-																	} & {
-																		[Dyn.DROP_GLUE]?(value: never): void;
-																	}> = {
-																		data: held9.data[0],
-																		vtable: held9.vtable
-																	};
-																	const args15: [number, string] = [s5, dyn6.vtable.show(dyn6.data)] satisfies [number, string];
-																	const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt), Fmt.arg(args15[1], Str.Display.fmt)] satisfies Argument[];
-																	v8 = Fmt.compose([
-																		"",
-																		" ",
-																		"\n"
-																	], args16, [{
-																		arg: 0,
-																		fill: " ",
-																		align: null,
-																		sign: null,
-																		alternate: false,
-																		zeroPad: false,
-																		width: null,
-																		precision: null,
-																		debugHex: null
-																	}, {
-																		arg: 1,
-																		fill: " ",
-																		align: null,
-																		sign: null,
-																		alternate: false,
-																		zeroPad: false,
-																		width: null,
-																		precision: null,
-																		debugHex: null
-																	}]);
-																	print(v8);
-																	live6 = false;
-																	dropGlue4(outer);
-																	const failure: Dyn<ErrorVtable> = {
-																		data: "broken",
-																		vtable: {
-																			source: (value: string) => {
-																				return null;
+																	const vt9 = impl1;
+																	s4 = {
+																		data: { 0: { 0: "listed" } satisfies Loud } satisfies Wrap<Loud>,
+																		layout: {
+																			size: 16,
+																			align: 8,
+																			niche: {
+																				offset: 0,
+																				bytes: 8,
+																				start: 1n,
+																				end: 18446744073709551615n
 																			},
-																			Error: { source: (value: string) => {
-																				return null;
-																			} },
-																			Debug: Str.Debug,
-																			Display: Str.Display
+																			copy: false,
+																			freeze: true,
+																			name: "fixtures::held_trait_objects::Loud",
+																			identity: "8eb704deadcb39ef720b9ccb014dc782",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		},
+																		vtable: {
+																			...vt9,
+																			Show: vt9,
+																			[Dyn.DROP_GLUE]: dropGlue0
 																		}
 																	};
+																	live6 = false;
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		if (live6) {
+																			dropGlue1(held7);
+																		}
+																	});
+																	throw thrown;
+																} finally {
+																	if (!unwound) {
+																		if (live6) {
+																			dropGlue1(held7);
+																		}
+																	}
+																}
+															}
+															const shows: Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Wrap<unknown>>[] = Vec.made([held7, s4] satisfies Dyn<{
+																"show"(arg0: unknown): RustString;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.COPY_KEY]?: string;
+															}, Wrap<unknown>>[], {
+																size: 16,
+																align: 8,
+																niche: {
+																	offset: 0,
+																	bytes: 8,
+																	start: 1n,
+																	end: 18446744073709551615n
+																},
+																copy: false,
+																freeze: true,
+																name: "alloc::boxed::Box<fixtures::held_trait_objects::Wrap<dyn fixtures::held_trait_objects::Show>>",
+																identity: "c65bd19aac0376d54db2d08deff53bb3",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															});
+															{
+																let unwound5 = false;
+																try {
+																	loop: for (const item of shows) {
+																		const each: Dyn<{
+																			"show"(arg0: unknown): RustString;
+																		} & {
+																			readonly Show: {
+																				"show"(arg0: unknown): RustString;
+																			};
+																		} & {
+																			[Dyn.DROP_GLUE]?(value: unknown): void;
+																			readonly [Dyn.COPY_KEY]?: string;
+																		}, Wrap<unknown>> = item;
+																		let v8!: Arguments;
+																		const held8: Dyn<{
+																			"show"(arg0: unknown): RustString;
+																		} & {
+																			readonly Show: {
+																				"show"(arg0: unknown): RustString;
+																			};
+																		} & {
+																			[Dyn.DROP_GLUE]?(value: unknown): void;
+																			readonly [Dyn.COPY_KEY]?: string;
+																		}, Wrap<unknown>> = each;
+																		const dyn6: Dyn<{
+																			"show"(arg0: unknown): RustString;
+																		} & {
+																			readonly Show: {
+																				"show"(arg0: unknown): RustString;
+																			};
+																		} & {
+																			[Dyn.DROP_GLUE]?(value: unknown): void;
+																			readonly [Dyn.COPY_KEY]?: string;
+																		}> = deref({
+																			data: held8.data[0],
+																			layout: held8.layout,
+																			vtable: held8.vtable
+																		});
+																		const args15: [RustString] = [dyn6.vtable.show(dyn6.data)] satisfies [RustString];
+																		const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+																		v8 = Fmt.compose(["", "\n"], args16, [{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}]);
+																		print(v8);
+																	}
+																	const vt10 = impl1;
+																	let outer: Dyn<{
+																		"show"(arg0: unknown): RustString;
+																	} & {
+																		readonly Show: {
+																			"show"(arg0: unknown): RustString;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.COPY_KEY]?: string;
+																	}, Outer<unknown>> = {
+																		data: {
+																			tag: 9,
+																			inner: { 0: { 0: "nested" } satisfies Loud } satisfies Wrap<Loud>
+																		} satisfies Outer<Loud>,
+																		layout: {
+																			size: 16,
+																			align: 8,
+																			niche: {
+																				offset: 0,
+																				bytes: 8,
+																				start: 1n,
+																				end: 18446744073709551615n
+																			},
+																			copy: false,
+																			freeze: true,
+																			name: "fixtures::held_trait_objects::Loud",
+																			identity: "8eb704deadcb39ef720b9ccb014dc782",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		},
+																		vtable: {
+																			...vt10,
+																			Show: vt10,
+																			[Dyn.DROP_GLUE]: dropGlue0
+																		}
+																	};
+																	let live7 = true;
 																	{
-																		let unwound3 = false;
+																		let unwound4 = false;
 																		try {
+																			const place3: Outer<unknown> = outer.data;
+																			place3.tag = U8.add(place3.tag, 1, panicSite4);
 																			let v9!: Arguments;
-																			const args17: [string] = [reported<Dyn<ErrorVtable>>(failure, { source: (value: Dyn<ErrorVtable>) => {
-																				return value.vtable.Error.source(value.data);
-																			} }, Dyn.Display as {
-																				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
-																			}, Dyn.Debug as {
-																				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
-																			}, (value: Dyn<ErrorVtable>): void => {
-																				Dyn.drop(value);
-																			})] satisfies [string];
-																			const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
-																			v9 = Fmt.compose(["", "\n"], args18, [{
+																			const s6: number = outer.data.tag;
+																			const held9: Dyn<{
+																				"show"(arg0: unknown): RustString;
+																			} & {
+																				readonly Show: {
+																					"show"(arg0: unknown): RustString;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
+																			}, Outer<unknown>> = outer;
+																			const held10: Dyn<{
+																				"show"(arg0: unknown): RustString;
+																			} & {
+																				readonly Show: {
+																					"show"(arg0: unknown): RustString;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
+																			}, Wrap<unknown>> = {
+																				data: held9.data.inner,
+																				layout: held9.layout,
+																				vtable: held9.vtable
+																			};
+																			const dyn7: Dyn<{
+																				"show"(arg0: unknown): RustString;
+																			} & {
+																				readonly Show: {
+																					"show"(arg0: unknown): RustString;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.COPY_KEY]?: string;
+																			}> = deref({
+																				data: held10.data[0],
+																				layout: held10.layout,
+																				vtable: held10.vtable
+																			});
+																			const args17: [number, RustString] = [s6, dyn7.vtable.show(dyn7.data)] satisfies [number, RustString];
+																			const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt), Fmt.arg(args17[1], RustString.Display.fmt)] satisfies Argument[];
+																			v9 = Fmt.compose([
+																				"",
+																				" ",
+																				"\n"
+																			], args18, [{
 																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}, {
+																				arg: 1,
 																				fill: " ",
 																				align: null,
 																				sign: null,
@@ -1014,61 +1324,25 @@ export function main(): undefined {
 																				debugHex: null
 																			}]);
 																			print(v9);
-																			const vt10 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
-																				return Future.Future.poll(value, deref(right), at);
-																			} };
-																			let pending: Dyn<{
-																				"poll"(value: unknown, right: Context): Poll<number>;
-																			} & {
-																				readonly Future: {
-																					"poll"(value: unknown, right: Context): Poll<number>;
-																				};
-																			} & {
-																				[Dyn.DROP_GLUE]?(value: never): void;
-																			}> = {
-																				data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
-																					return 4;
-																				}),
-																				vtable: {
-																					...vt10,
-																					Future: vt10
-																				}
-																			};
+																			live7 = false;
+																			dropGlue5(outer);
+																			const failure2: Dyn<ErrorVtable> = Dyn.textError("broken");
 																			{
-																				let unwound2 = false;
+																				let unwound3 = false;
 																				try {
 																					let v10!: Arguments;
-																					const args19: [Option<number>] = [polled(pending, { poll: (value: Dyn<{
-																						"poll"(value: unknown, right: Context): Poll<number>;
+																					const args19: [RustString] = [reported<Dyn<ErrorVtable>>(failure2, { source: (value: Dyn<ErrorVtable>) => {
+																						return value.vtable.Error.source(value.data);
+																					} }, Dyn.Display as {
+																						"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+																					}, Dyn.Debug as {
+																						"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 																					} & {
-																						readonly Future: {
-																							"poll"(value: unknown, right: Context): Poll<number>;
-																						};
-																					} & {
-																						[Dyn.DROP_GLUE]?(value: never): void;
-																					}> | Ref<Dyn<{
-																						"poll"(value: unknown, right: Context): Poll<number>;
-																					} & {
-																						readonly Future: {
-																							"poll"(value: unknown, right: Context): Poll<number>;
-																						};
-																					} & {
-																						[Dyn.DROP_GLUE]?(value: never): void;
-																					}>>, right: Context) => {
-																						const object_ = deref(value);
-																						return object_.vtable.poll(object_.data, right);
-																					} }, (value: Dyn<{
-																						"poll"(value: unknown, right: Context): Poll<number>;
-																					} & {
-																						readonly Future: {
-																							"poll"(value: unknown, right: Context): Poll<number>;
-																						};
-																					} & {
-																						[Dyn.DROP_GLUE]?(value: never): void;
-																					}>): void => {
+																						readonly trustedRandomAccess?: boolean | undefined;
+																					}, (value: Dyn<ErrorVtable>): void => {
 																						Dyn.drop(value);
-																					})] satisfies [Option<number>];
-																					const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+																					})] satisfies [RustString];
+																					const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 																					v10 = Fmt.compose(["", "\n"], args20, [{
 																						arg: 0,
 																						fill: " ",
@@ -1081,146 +1355,372 @@ export function main(): undefined {
 																						debugHex: null
 																					}]);
 																					print(v10);
-																					print(Fmt.compose(["end\n"], [], []));
-																					return;
-																				} catch (thrown2) {
-																					unwound2 = true;
-																					unwinding(thrown2, () => {
-																						Dyn.drop(pending);
+																					const vt11 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+																						return Future.Future.poll(value, deref(right), at);
+																					} };
+																					let pending: Dyn<{
+																						"poll"(value: unknown, right: Context): Poll<number>;
+																					} & {
+																						readonly Future: {
+																							"poll"(value: unknown, right: Context): Poll<number>;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																						readonly [Dyn.COPY_KEY]?: string;
+																					}> = {
+																						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+																							return 4;
+																						}),
+																						layout: {
+																							size: 1,
+																							align: 1,
+																							copy: false,
+																							freeze: true,
+																							name: "fixtures::held_trait_objects::main::{{closure}}",
+																							identity: "d2033267713bdddd5a9c8d7e88d6e83c",
+																							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																						},
+																						vtable: {
+																							...vt11,
+																							Future: vt11
+																						}
+																					};
+																					{
+																						let unwound2 = false;
+																						try {
+																							let v11!: Arguments;
+																							const args21: [Option<number>] = [polled<Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>>(pending, { poll: (value: Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}> | Ref<Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>>, right: Context) => {
+																								const object_ = deref(value);
+																								return object_.vtable.poll(object_.data, right);
+																							} }, (value: Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>): void => {
+																								Dyn.drop(value);
+																							})] satisfies [Option<number>];
+																							const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+																							v11 = Fmt.compose(["", "\n"], args22, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v11);
+																							let immediate: Immediate = { 0: 6 } satisfies Immediate;
+																							const vt12 = impl4;
+																							const borrowed2: Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}> = {
+																								data: immediate,
+																								layout: {
+																									size: 1,
+																									align: 1,
+																									copy: false,
+																									freeze: true,
+																									name: "fixtures::held_trait_objects::Immediate",
+																									identity: "281fd6c290df0cd1804eeae1857291b8",
+																									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																								},
+																								vtable: {
+																									...vt12,
+																									Future: vt12
+																								}
+																							};
+																							let v12!: Arguments;
+																							let v13!: Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>;
+																							v13 = borrowed2;
+																							const args23: [Option<number>] = [polled<Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>>(v13, { poll: (value: Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}> | Ref<Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>>, right: Context) => {
+																								const object_2 = deref(value);
+																								return object_2.vtable.poll(object_2.data, right);
+																							} }, (value: Dyn<{
+																								"poll"(value: unknown, right: Context): Poll<number>;
+																							} & {
+																								readonly Future: {
+																									"poll"(value: unknown, right: Context): Poll<number>;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																								readonly [Dyn.COPY_KEY]?: string;
+																							}>): void => {
+																								Dyn.drop(value);
+																							})] satisfies [Option<number>];
+																							const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+																							v12 = Fmt.compose(["", "\n"], args24, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v12);
+																							const vt13 = impl4;
+																							keepFuture({
+																								data: { 0: 5 } satisfies Immediate,
+																								layout: {
+																									size: 1,
+																									align: 1,
+																									copy: false,
+																									freeze: true,
+																									name: "fixtures::held_trait_objects::Immediate",
+																									identity: "281fd6c290df0cd1804eeae1857291b8",
+																									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																								},
+																								vtable: {
+																									...vt13,
+																									Future: vt13
+																								}
+																							});
+																							print(Fmt.compose(["shared future\n"], [], []));
+																							print(Fmt.compose(["end\n"], [], []));
+																							return;
+																						} catch (thrown2) {
+																							unwound2 = true;
+																							unwinding(thrown2, () => {
+																								Dyn.drop(pending);
+																							});
+																							throw thrown2;
+																						} finally {
+																							if (!unwound2) {
+																								Dyn.drop(pending);
+																							}
+																						}
+																					}
+																				} catch (thrown3) {
+																					unwound3 = true;
+																					unwinding(thrown3, () => {
+																						Dyn.drop(failure2);
 																					});
-																					throw thrown2;
+																					throw thrown3;
 																				} finally {
-																					if (!unwound2) {
-																						Dyn.drop(pending);
+																					if (!unwound3) {
+																						Dyn.drop(failure2);
 																					}
 																				}
 																			}
-																		} catch (thrown3) {
-																			unwound3 = true;
-																			unwinding(thrown3, () => {
-																				Dyn.drop(failure);
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
+																				if (live7) {
+																					dropGlue5(outer);
+																				}
 																			});
-																			throw thrown3;
+																			throw thrown4;
 																		} finally {
-																			if (!unwound3) {
-																				Dyn.drop(failure);
+																			if (!unwound4) {
+																				if (live7) {
+																					dropGlue5(outer);
+																				}
 																			}
 																		}
 																	}
-																} catch (thrown4) {
-																	unwound4 = true;
-																	unwinding(thrown4, () => {
-																		if (live6) {
-																			dropGlue4(outer);
-																		}
+																} catch (thrown5) {
+																	unwound5 = true;
+																	unwinding(thrown5, () => {
+																		dropGlue6(shows);
 																	});
-																	throw thrown4;
+																	throw thrown5;
 																} finally {
-																	if (!unwound4) {
-																		if (live6) {
-																			dropGlue4(outer);
-																		}
+																	if (!unwound5) {
+																		dropGlue6(shows);
 																	}
 																}
 															}
-														} catch (thrown5) {
-															unwound5 = true;
-															unwinding(thrown5, () => {
-																dropGlue5(shows);
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live5) {
+																	dropGlue4(again);
+																}
 															});
-															throw thrown5;
+															throw thrown6;
 														} finally {
-															if (!unwound5) {
-																dropGlue5(shows);
+															if (!unwound6) {
+																if (live5) {
+																	dropGlue4(again);
+																}
 															}
 														}
 													}
-												} catch (thrown6) {
-													unwound6 = true;
-													unwinding(thrown6, () => {
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
 														if (live4) {
-															dropGlue3(again);
+															dropGlue4(shared);
 														}
 													});
-													throw thrown6;
+													throw thrown7;
 												} finally {
-													if (!unwound6) {
+													if (!unwound7) {
 														if (live4) {
-															dropGlue3(again);
+															dropGlue4(shared);
 														}
 													}
 												}
 											}
-										} catch (thrown7) {
-											unwound7 = true;
-											unwinding(thrown7, () => {
-												if (live3) {
-													dropGlue3(shared);
-												}
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
+												dropGlue7(labelled);
 											});
-											throw thrown7;
+											throw thrown8;
 										} finally {
-											if (!unwound7) {
-												if (live3) {
-													dropGlue3(shared);
-												}
+											if (!unwound8) {
+												dropGlue7(labelled);
 											}
 										}
 									}
-								} catch (thrown8) {
-									unwound8 = true;
-									unwinding(thrown8, () => {
-										dropGlue6(labelled);
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
+										if (live3) {
+											dropGlue3(passed);
+										}
 									});
-									throw thrown8;
+									throw thrown9;
 								} finally {
-									if (!unwound8) {
-										dropGlue6(labelled);
+									if (!unwound9) {
+										if (live3) {
+											dropGlue3(passed);
+										}
 									}
 								}
 							}
-						} catch (thrown9) {
-							unwound9 = true;
-							unwinding(thrown9, () => {
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
 								if (live2) {
-									dropGlue2(passed);
+									dropGlue2(dropping);
 								}
 							});
-							throw thrown9;
+							throw thrown10;
 						} finally {
-							if (!unwound9) {
+							if (!unwound10) {
 								if (live2) {
-									dropGlue2(passed);
+									dropGlue2(dropping);
 								}
 							}
 						}
 					}
-				} catch (thrown10) {
-					unwound10 = true;
-					unwinding(thrown10, () => {
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
 						if (live) {
 							dropGlue1(loud);
 						}
 					});
-					throw thrown10;
+					throw thrown11;
 				} finally {
-					if (!unwound10) {
+					if (!unwound11) {
 						if (live) {
 							dropGlue1(loud);
 						}
 					}
 				}
 			}
-		} catch (thrown11) {
-			unwound11 = true;
-			unwinding(thrown11, () => {
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
 				dropGlue1(shown);
 			});
-			throw thrown11;
+			throw thrown12;
 		} finally {
-			if (!unwound11) {
+			if (!unwound12) {
 				dropGlue1(shown);
 			}
 		}
 	}
 }
+export const impl0 = { show: (arg0: number, caller0?: Location) => {
+	return show(arg0);
+} };
+export const impl1 = { show: (arg0: Loud, caller0?: Location) => {
+	return show2(arg0);
+} };
+export const impl4 = { poll: (arg0: Immediate, arg1: Context) => {
+	return poll(arg0, arg1);
+} };

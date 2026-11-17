@@ -2,15 +2,17 @@
 source: tooling/tests/generated.rs
 ---
 import "../../../fixtures.std-locations.ts";
-import { I32, Str, Fmt, format } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
+import type { Arguments, Argument, Location } from "@rydshift/mirror";
 import { ROOT } from "../../nested.ts";
 import { FIRST } from "../first.ts";
 import { VERSION } from "../../utilities.ts";
 import { map, scale } from "../../utilities/math.ts";
-export function report(value: number): string {
-	const mapped: number = map<number, number, (arg0: number) => number>(value, scale);
-	let v!: string;
+export function report(value: number): RustString {
+	const mapped: number = map<number, number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(value, scale);
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [string, string, string, number] = [
 		VERSION(),
@@ -76,6 +78,6 @@ export function report(value: number): string {
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }

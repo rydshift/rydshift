@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/map_owned_views.rs", 30, 11);
 const panicSite1 = Location.at("fixtures/src/map_owned_views.rs", 65, 53);
@@ -102,36 +102,27 @@ type Noisy = {
 export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [Str.Debug]);
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Noisy, other: Noisy): boolean {
-	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Noisy, arg1: Noisy) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Noisy): undefined {
 	return;
 }
 export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return Str.Ord.cmp(self[0], other[0]);
 }
-export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
-	return cmp(arg0, arg1);
-} };
 export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
-export const impl6 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
-	return hash(arg0, arg1, drop0);
-} };
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -277,7 +268,10 @@ function tree(): BTreeMap<Noisy, Noisy> {
 		held5,
 		s5,
 		s6
-	] satisfies [Noisy, Noisy][], impl5, impl2, {
+	] satisfies [Noisy, Noisy][], impl5, {
+		...impl2,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -289,7 +283,7 @@ function tree(): BTreeMap<Noisy, Noisy> {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-		identity: "170b1862c6c90a01af53ae5fa81c42f1",
+		identity: "6d28203a50c76c074520f9e49fd01419",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue0,
@@ -301,18 +295,30 @@ function firstOf<
 	Associated0
 >(items: Items, dictionary1: {
 	readonly next: (iterator: Items) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly sizeHint?: ((iterator: Items) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items) => number | bigint) | undefined;
 	readonly last?: ((iterator: Items) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Items, index: number) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Items, value: unknown): boolean;
+	"all"?(iterator: Items, value: unknown): boolean;
+	"find"?(iterator: Items, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Items, value: unknown): Option<Associated0>;
+	"position"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown): undefined;
+	"reduce"?(iterator: Items, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Items) => void): Option<Associated0> {
 	{
 		let unwound = false;
 		try {
-			return Iter.next(Iter.fromRecord(items, dictionary1));
+			return Iter.next(Iter.fromRecordHybrid(items, dictionary1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -335,20 +341,32 @@ function counted<
 	Associated0
 >(items: Items, dictionary1: {
 	readonly next: (iterator: Items) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly sizeHint?: ((iterator: Items) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items) => number | bigint) | undefined;
 	readonly last?: ((iterator: Items) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Items, index: number) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Items, value: unknown): boolean;
+	"all"?(iterator: Items, value: unknown): boolean;
+	"find"?(iterator: Items, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Items, value: unknown): Option<Associated0>;
+	"position"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown): undefined;
+	"reduce"?(iterator: Items, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Items, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Items) => void): number {
+}, drop0?: (value: Items) => void): number | bigint {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.count(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop, panicSite0);
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary1, drop0), dictionary1.Item_drop, panicSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -442,7 +460,10 @@ export function main(): undefined {
 					}
 				}
 			}
-			const hashed: ArrayIter<[Noisy, Noisy]> = HashMap.intoIter(HashMap.from([[held, s] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, impl2, {
+			const hashed: ArrayIter<[Noisy, Noisy]> = HashMap.intoIter(HashMap.from([[held, s] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
+				...impl2,
+				isEq: true
+			}, {
 				size: 32,
 				align: 8,
 				niche: {
@@ -454,7 +475,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-				identity: "170b1862c6c90a01af53ae5fa81c42f1",
+				identity: "6d28203a50c76c074520f9e49fd01419",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, {
 				key: dropGlue0,
@@ -468,8 +489,14 @@ export function main(): undefined {
 				let unwound14 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [[number, Option<number>]] = [Iter.sizeHint(hashed)] satisfies [[number, Option<number>]];
-					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					const args3: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(hashed), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					})] satisfies [[number | bigint, Option<number | bigint>]];
+					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["hint ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
@@ -531,8 +558,14 @@ export function main(): undefined {
 								}
 							}
 							let v4!: Arguments;
-							const args7: [[number, Option<number>]] = [Iter.sizeHint(keys)] satisfies [[number, Option<number>]];
-							const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+							const args7: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(keys), (crossed4) => {
+								return IntegerCrossing.wideHybrid(crossed4);
+							}, (crossed5) => {
+								return Option.map(crossed5, (crossed6) => {
+									return IntegerCrossing.wideHybrid(crossed6);
+								});
+							})] satisfies [[number | bigint, Option<number | bigint>]];
+							const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 							v4 = Fmt.compose(["hint ", "\n"], args8, [{
 								arg: 0,
 								fill: " ",
@@ -594,7 +627,7 @@ export function main(): undefined {
 										}
 									}
 									let v6!: Arguments;
-									const args11: [number] = [Iter.len(values)] satisfies [number];
+									const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.len(values))] satisfies [number | bigint];
 									const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 									v6 = Fmt.compose(["len ", "\n"], args12, [{
 										arg: 0,
@@ -616,7 +649,7 @@ export function main(): undefined {
 										let unwound5 = false;
 										try {
 											let v7!: Arguments;
-											const t4: Option<Noisy> = firstOf(BTreeMap.intoKeys(tree(), {
+											const t4: Option<Noisy> = firstOf<Iter<Noisy>, Noisy>(BTreeMap.intoKeys(tree(), {
 												key: dropGlue0,
 												value: dropGlue0
 											}), {
@@ -624,7 +657,13 @@ export function main(): undefined {
 													return Iter.next(iterator);
 												},
 												sizeHint: (iterator: Iter<Noisy>) => {
-													return Iter.sizeHint(iterator);
+													return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+														return IntegerCrossing.wideHybrid(crossed7);
+													}, (crossed8) => {
+														return Option.map(crossed8, (crossed9) => {
+															return IntegerCrossing.wideHybrid(crossed9);
+														});
+													});
 												},
 												Item_drop: dropGlue0
 											}, (value: Iter<Noisy>): void => {
@@ -662,7 +701,7 @@ export function main(): undefined {
 										}
 									}
 									let v8!: Arguments;
-									const args15: [number] = [counted(BTreeMap.intoValues(tree(), {
+									const args15: [number | bigint] = [counted(BTreeMap.intoValues(tree(), {
 										key: dropGlue0,
 										value: dropGlue0
 									}), {
@@ -670,12 +709,18 @@ export function main(): undefined {
 											return Iter.next(iterator);
 										},
 										sizeHint: (iterator: Iter<Noisy>) => {
-											return Iter.sizeHint(iterator);
+											return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+												return IntegerCrossing.wideHybrid(crossed10);
+											}, (crossed11) => {
+												return Option.map(crossed11, (crossed12) => {
+													return IntegerCrossing.wideHybrid(crossed12);
+												});
+											});
 										},
 										Item_drop: dropGlue0
 									}, (value: Iter<Noisy>): void => {
 										Iter.drop(value);
-									})] satisfies [number];
+									})] satisfies [number | bigint];
 									const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 									v8 = Fmt.compose(["generic count ", "\n"], args16, [{
 										arg: 0,
@@ -704,7 +749,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::map_owned_views::Noisy",
-										identity: "9e013f803ebeeddf29ef841c2cdf754f",
+										identity: "22a9a993da52005ad313cbc4a948ee51",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live6 = true;
@@ -752,7 +797,10 @@ export function main(): undefined {
 													}
 												}
 											}
-											const hashed2: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held2, s2] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, impl2, {
+											const hashed2: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held2, s2] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
+												...impl2,
+												isEq: true
+											}, {
 												size: 32,
 												align: 8,
 												niche: {
@@ -764,7 +812,7 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-												identity: "170b1862c6c90a01af53ae5fa81c42f1",
+												identity: "6d28203a50c76c074520f9e49fd01419",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, {
 												key: dropGlue0,
@@ -790,7 +838,7 @@ export function main(): undefined {
 														copy: false,
 														freeze: true,
 														name: "fixtures::map_owned_views::Noisy",
-														identity: "9e013f803ebeeddf29ef841c2cdf754f",
+														identity: "22a9a993da52005ad313cbc4a948ee51",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
 													let live9 = true;
@@ -838,7 +886,10 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const hashed3: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held3, s3] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, impl2, {
+															const hashed3: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held3, s3] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
+																...impl2,
+																isEq: true
+															}, {
 																size: 32,
 																align: 8,
 																niche: {
@@ -850,7 +901,7 @@ export function main(): undefined {
 																copy: false,
 																freeze: true,
 																name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-																identity: "170b1862c6c90a01af53ae5fa81c42f1",
+																identity: "6d28203a50c76c074520f9e49fd01419",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, HashMap.WIDE, {
 																key: dropGlue0,
@@ -862,10 +913,10 @@ export function main(): undefined {
 																try {
 																	let v11!: Arguments;
 																	live11 = false;
-																	const args21: [number] = [Iter.count(HashMap.intoValues(hashed3, void 0, {
+																	const args21: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(HashMap.intoValues(hashed3, void 0, {
 																		key: dropGlue0,
 																		value: dropGlue0
-																	}), void 0, panicSite1)] satisfies [number];
+																	}), void 0, panicSite1))] satisfies [number | bigint];
 																	const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																	v11 = Fmt.compose(["hash values ", "\n"], args22, [{
 																		arg: 0,
@@ -879,7 +930,10 @@ export function main(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v11);
-																	const lengths: number[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, "one"] satisfies [number, string], [2, "three"] satisfies [number, string]] satisfies [number, string][], I32.Ord, I32.PartialEq, {
+																	const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, RustString.from("one")] satisfies [number, RustString], [2, RustString.from("three")] satisfies [number, RustString]] satisfies [number, RustString][], I32.Ord, {
+																		...I32.PartialEq,
+																		isEq: true
+																	}, {
 																		size: 32,
 																		align: 8,
 																		niche: {
@@ -891,10 +945,10 @@ export function main(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "(i32, alloc::string::String)",
-																		identity: "24242aa5628f15f3383f0ec3b6af7a5e",
+																		identity: "2b0c56aa43fa9abfb326e2eec57ede12",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																	})), (text: string): number => {
-																		return Str.len(text);
+																	})), (text: RustString): number | bigint => {
+																		return IntegerCrossing.wideHybrid(RustString.len(text));
 																	}), void 0, {
 																		size: 8,
 																		align: 8,
@@ -905,7 +959,7 @@ export function main(): undefined {
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	});
 																	let v12!: Arguments;
-																	const args23: [number[]] = [lengths] satisfies [number[]];
+																	const args23: [(number | bigint)[]] = [lengths] satisfies [(number | bigint)[]];
 																	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 																	v12 = Fmt.compose(["lengths ", "\n"], args24, [{
 																		arg: 0,
@@ -919,7 +973,10 @@ export function main(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v12);
-																	const sum: number = Iter.sum(BTreeMap.intoKeys(BTreeMap.from([[3, "c"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], U32.Ord, U32.PartialEq, {
+																	const sum: number = Iter.sum(BTreeMap.intoKeys(BTreeMap.from([[3, "c"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], U32.Ord, {
+																		...U32.PartialEq,
+																		isEq: true
+																	}, {
 																		size: 8,
 																		align: 4,
 																		niche: {
@@ -1085,9 +1142,6 @@ type Loud = {
 export function fmt2(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
 }
-export const impl8 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function drop_2(self: Loud): undefined {
 	let v!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
@@ -1104,7 +1158,13 @@ export function drop_2(self: Loud): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if (RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], "explodes")) {
+	if ({
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], "explodes")) {
 		panicArguments(Fmt.compose(["a value's drop panicked"], [], []), panicSite2);
 	}
 }
@@ -1181,7 +1241,10 @@ export function panicCaseOtherHalfPanics(): undefined {
 			}
 		}
 	}
-	const map: BTreeMap<Noisy, Loud> = BTreeMap.from([held3, s3] satisfies [Noisy, Loud][], impl5, impl2, {
+	const map: BTreeMap<Noisy, Loud> = BTreeMap.from([held3, s3] satisfies [Noisy, Loud][], impl5, {
+		...impl2,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -1193,7 +1256,7 @@ export function panicCaseOtherHalfPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Loud)",
-		identity: "5d0f2483d066bd3e92b6082eda34221a",
+		identity: "259bd7268324f09c026edb5dd82afad8",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue0,
@@ -1272,3 +1335,21 @@ export function panicCaseOtherHalfPanics(): undefined {
 		}
 	}
 }
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+	return cmp(arg0, arg1);
+} };
+export const impl6 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl8 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };

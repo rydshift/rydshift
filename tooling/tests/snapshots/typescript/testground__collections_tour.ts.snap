@@ -967,7 +967,7 @@ function vectors(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[], number[][]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1566,7 +1566,7 @@ function mapsAndSets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>;
 	loop: for (const item of Str.splitWhitespace("red blue red")) {
@@ -1590,7 +1590,7 @@ function mapsAndSets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(pairs, Tuple.PartialOrd<[RustString, number]>([RustString.PartialOrd, I32.PartialOrd]), {
@@ -1605,7 +1605,7 @@ function mapsAndSets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
@@ -1744,7 +1744,7 @@ function mapsAndSets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(&str, alloc::vec::Vec<i32>)",
-		identity: "e2ccf6f0e2cf7b064e9ff73a2f781c62",
+		identity: "c7e9523fcffec837e7448fee7f2f1191",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(vectors2, "x"), Vec.Default<number>({
@@ -1774,7 +1774,7 @@ function mapsAndSets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(&str, alloc::string::String)",
-		identity: "e0f0da280f807981fe56ecc912a3ace6",
+		identity: "cb89190c749b27843f733218af6ee347",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, RustString, RandomState>;
 	const string_: Ref<RustString> = HashMap.orDefault(HashMap.entry(strings, "text"), RustString.Default);
@@ -1911,7 +1911,7 @@ function mapsAndSets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(testground::collections_tour::Key, &str)",
-		identity: "185cc89ff5d3278c3069f83f37696703",
+		identity: "365835f155d0935fc2bb3806646e71cb",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v7!: Arguments;
@@ -2520,7 +2520,7 @@ function mapsAndSets(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::cmp::Reverse<i32>",
-		identity: "e6d057877828f5ed2e30172e19dd26b4",
+		identity: "ac3fce4304d694d8bbc449beb5c53731",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
@@ -2844,7 +2844,7 @@ export function panicCaseMapIndex(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v!: Arguments;

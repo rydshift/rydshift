@@ -2,14 +2,16 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
+import { I32, U8, RustString, Fmt, Closure, print, Vec, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_bounds.rs", 9, 9);
-const panicSite1 = Location.at("fixtures/src/trait_bounds.rs", 20, 5);
-const panicSite2 = Location.at("fixtures/src/trait_bounds.rs", 25, 34);
-const panicSite3 = Location.at("fixtures/src/trait_bounds.rs", 30, 13);
-const panicSite4 = Location.at("fixtures/src/trait_bounds.rs", 36, 9);
-const panicSite5 = Location.at("fixtures/src/trait_bounds.rs", 42, 13);
+const panicSite1 = Location.at("fixtures/src/trait_bounds.rs", 16, 5);
+const panicSite2 = Location.at("fixtures/src/trait_bounds.rs", 20, 5);
+const panicSite3 = Location.at("fixtures/src/trait_bounds.rs", 20, 14);
+const panicSite4 = Location.at("fixtures/src/trait_bounds.rs", 25, 34);
+const panicSite5 = Location.at("fixtures/src/trait_bounds.rs", 30, 13);
+const panicSite6 = Location.at("fixtures/src/trait_bounds.rs", 36, 9);
+const panicSite7 = Location.at("fixtures/src/trait_bounds.rs", 42, 13);
 export function addThree<
 	Self,
 	T
@@ -21,36 +23,26 @@ export function addThree<
 	readonly clone: (value: T) => T;
 }, dictionary4: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, dictionary5: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, dictionary6: {
-	"addThree"(arg0: T, arg1: T, arg2: T): T;
-}, drop0?: (value: Self) => void): T {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary6: DynBound<Self, {
+	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: Location): T;
+}, {
+	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: Location): T;
+}>, drop0?: (value: Self) => void): T {
 	return dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b), panicSite0), dictionary3.clone(c), panicSite0);
 }
-export function impl0<T>(dictionary0: {
-	readonly add: (left: T, right: T, at?: Location) => T;
-} & {
-	readonly Output_drop?: ((value: T) => void) | undefined;
-}, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
-}, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
-}, dictionary4: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}): {
-	"addThree"(arg0: T, arg1: T, arg2: T): T;
-} {
-	const record = { addThree: (arg0: T, arg1: T, arg2: T) => {
-		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record);
-	} };
-	return record;
-}
-function apply<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
+function apply<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
-			return function_(value);
+			return function_(value, panicSite1, Location.std().library.fnCall);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -68,11 +60,21 @@ function apply<F extends (arg0: number) => number>(function_: F, value: number, 
 		}
 	}
 }
-function twice<F extends () => number>(next: F, drop0?: (value: F) => void): number {
+function twice<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(next: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
-			return I32.Add.add(next(), next(), panicSite1);
+			return I32.Add.add(deref(ref(() => {
+				return next;
+			}, (value: F) => {
+				next = value;
+			}))(panicSite2, Location.std().library.fnMutCallMut), deref(ref(() => {
+				return next;
+			}, (value2: F) => {
+				next = value2;
+			}))(panicSite3, Location.std().library.fnMutCallMut), panicSite2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -92,7 +94,7 @@ function twice<F extends () => number>(next: F, drop0?: (value: F) => void): num
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number] = [addThree(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl0(I32.Add, I32.Clone, I32.Clone, I32.Debug))] satisfies [number];
+	const args: [number] = [addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl0(I32.Add, I32.Clone, I32.Clone, I32.Debug))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -107,8 +109,10 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [apply<(arg0: number) => number>((value: number): number => {
-		return I32.Mul.mul(value, 2, panicSite2);
+	const args3: [number] = [apply<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((value: number): number => {
+		return I32.Mul.mul(value, 2, panicSite4);
 	}, 21)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -125,8 +129,10 @@ export function main(): undefined {
 	print(v2);
 	let count: number = 0;
 	let v3!: Arguments;
-	const args5: [number] = [twice<() => number>((): number => {
-		count = I32.add(count, 1, panicSite3);
+	const args5: [number] = [twice<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((): number => {
+		count = I32.add(count, 1, panicSite5);
 		return count;
 	})] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -157,11 +163,11 @@ export function main(): undefined {
 	});
 	loop: for (const item of Vec.iterMut(numbers)) {
 		const number_: Ref<number> = item;
-		number_.v = I32.mul(number_.v, 10, panicSite4);
+		number_.v = I32.mul(number_.v, 10, panicSite6);
 	}
 	let v4!: Arguments;
-	const args7: [number[], string] = [numbers, Str.pushStr("a", "b")] satisfies [number[], string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+	const args7: [number[], RustString] = [numbers, RustString.pushStr(RustString.from("a"), "b")] satisfies [number[], RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
 		" ",
@@ -188,21 +194,41 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let v5!: Remade<() => number>;
+	let v5!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
 	let total: number = 0;
-	const make = (total2: number): Remade<() => number> => {
+	const make = (total2: number): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
 		return Closure.remade((): number => {
-			total2 = I32.add(total2, 5, panicSite5);
+			total2 = I32.add(total2, 5, panicSite7);
 			return total2;
-		}, (): Remade<() => number> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([total2]);
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([total2]);
 			return make(made[0]);
 		});
 	};
 	v5 = make(total);
-	let step: Remade<() => number> = v5;
+	let step: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = v5;
 	let v6!: Arguments;
-	const args9: [number, number] = [step(), step()] satisfies [number, number];
+	const args9: [number, number] = [ref(() => {
+		return step;
+	}, (value2: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>) => {
+		step = value2;
+	}).v(), ref(() => {
+		return step;
+	}, (value3: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>) => {
+		step = value3;
+	}).v()] satisfies [number, number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt), Fmt.arg(args9[1], I32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -231,4 +257,28 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	return;
+}
+export function impl0<T>(dictionary0: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary3: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary4: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: Location): T;
+} {
+	const record = { addThree: (arg0: T, arg1: T, arg2: T, caller0?: Location) => {
+		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record);
+	} };
+	return record;
 }

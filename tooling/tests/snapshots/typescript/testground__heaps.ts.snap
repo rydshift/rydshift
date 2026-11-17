@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, LocalKey, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Result, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Result, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/heaps.rs", 56, 13);
 const panicSite1 = Location.at("tooling/testground/src/heaps.rs", 60, 17);
@@ -169,14 +169,17 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		debugHex: null
 	}]);
 	print(v);
-	if (Option.isSomeAnd(LocalKey.get(PANICKING()), (rank: number): boolean => {
+	const s: Option<number> = LocalKey.get(PANICKING());
+	const self2: Ranked = self;
+	const other2: Ranked = other;
+	if (Option.isSomeAnd(s, (rank: number): boolean => {
 		return {
 			...U32.PartialEq,
 			isEq: true
-		}.eq(rank, self[0]) || {
+		}.eq(rank, self2[0]) || {
 			...U32.PartialEq,
 			isEq: true
-		}.eq(rank, other[0]);
+		}.eq(rank, other2[0]);
 	})) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
@@ -244,7 +247,7 @@ function tagged(): Tagged[] {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Tagged",
-		identity: "9c4983ba8b27f51f46978ea928d04972",
+		identity: "1354f9c75ddda7c94630dab00a7dbb47",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -270,7 +273,7 @@ function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHe
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Ranked",
-		identity: "2dcf0095bb7a06d6e88726e6e3657902",
+		identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 }
@@ -310,7 +313,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 						copy: false,
 						freeze: true,
 						name: "testground::heaps::Ranked",
-						identity: "2dcf0095bb7a06d6e88726e6e3657902",
+						identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					let live3 = true;
@@ -712,7 +715,7 @@ function order(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Tagged",
-		identity: "9c4983ba8b27f51f46978ea928d04972",
+		identity: "1354f9c75ddda7c94630dab00a7dbb47",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
@@ -757,7 +760,7 @@ function order(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Tagged",
-		identity: "9c4983ba8b27f51f46978ea928d04972",
+		identity: "1354f9c75ddda7c94630dab00a7dbb47",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
@@ -805,7 +808,7 @@ function order(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Ranked",
-		identity: "2dcf0095bb7a06d6e88726e6e3657902",
+		identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies BinaryHeap<Ranked>;
 	{
@@ -955,7 +958,7 @@ function order(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::heaps::Ranked",
-						identity: "2dcf0095bb7a06d6e88726e6e3657902",
+						identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), impl4, {
 						size: 24,
@@ -969,7 +972,7 @@ function order(): undefined {
 						copy: false,
 						freeze: true,
 						name: "testground::heaps::Ranked",
-						identity: "2dcf0095bb7a06d6e88726e6e3657902",
+						identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0), dropGlue0);
 					tmp2 = t2;
@@ -1160,7 +1163,7 @@ function guards(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::heaps::Ranked",
-		identity: "2dcf0095bb7a06d6e88726e6e3657902",
+		identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let live5 = true;
@@ -1457,7 +1460,7 @@ function guards(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::heaps::Ranked",
-								identity: "2dcf0095bb7a06d6e88726e6e3657902",
+								identity: "ce5ab2ae36c77aceb9cc2506011a6f9c",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies BinaryHeap<Ranked>;
 							{
@@ -1941,3 +1944,5 @@ export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) 
 export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 	return cmp2(arg0, arg1);
 } };
+Island.registerValue("1743228593190514389:1937", PANICKING());
+Island.registerValue("1743228593190514389:1938", BUDGET());

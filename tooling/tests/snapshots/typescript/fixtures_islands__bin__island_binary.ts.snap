@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./island_binary.std-locations.ts";
 import { island } from "./island_binary.island.ts";
-import { U32, Fmt, print, Process, Island } from "@rydshift/mirror";
+import { U8, U32, Fmt, print, Process, Island, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function takeTicket(): number {
 	return Island.u32.lift(Island.call(island, "rydshift:bin:island_binary:island:0"));
@@ -27,7 +27,15 @@ function handedOut(): number {
 	return Island.u32.lift(Island.call(island, "rydshift:bin:island_binary:island:2"));
 }
 function widthOfAWord(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:bin:island_binary:island:3"));
+	return U32.cast({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
 }
 function main(): undefined {
 	let v!: Arguments;

@@ -2,23 +2,36 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Char, Str, Fmt, print, Vec, Cmp, unwinding, ref, Discriminant, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, ArrayIter, FilterIter } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, ref, deref, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Cow, ArrayIter, FilterIter } from "@rydshift/mirror";
 function extendedBy<
 	I,
 	Associated0,
 	Associated1
->(text: string, items: I, dictionary1: {
+>(text: RustString, items: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
 		readonly next: (iterator: Associated0) => Option<Associated1>;
-		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 } & {
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
@@ -26,23 +39,24 @@ function extendedBy<
 	"extend"<
 		Taken,
 		Made
-	>(value: Ref<string>, iterator: Taken, takenRecord: {
+	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
 			readonly next: (iterator: Made) => Option<Associated1>;
-			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
 			readonly Item_drop?: ((value: Associated1) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): undefined;
-}, drop0?: (value: I) => void): string {
+}, drop0?: (value: I) => void): RustString {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			const s: Ref<string> = ref(() => {
+			const s: Ref<RustString> = ref(() => {
 				return text;
-			}, (value: string) => {
+			}, (value: RustString) => {
 				text = value;
 			});
 			live = false;
@@ -69,47 +83,167 @@ function extendedBy<
 		}
 	}
 }
+function extendedTuple<
+	C,
+	I,
+	Associated0
+>(target: C, items: I, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: C | Ref<C>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<[number, string]>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined;
+}, dictionary3: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<[number, string]>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<[number, string]>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<[number, string]>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: [number, string]) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<[number, string]>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
+		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: C) => void, drop1?: (value: I) => void): C {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					const s: C | Ref<C> = ref(() => {
+						return target;
+					}, (value: C) => {
+						target = value;
+					});
+					live2 = false;
+					dictionary2.extend(s, items, dictionary3, drop1);
+					live = false;
+					return target;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(items);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(items);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(target);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(target);
+					}
+				}
+			}
+		}
+	}
+}
 export function main(): undefined {
-	let text: string = "ab";
-	const extended: Ref<string> = ref(() => {
+	let text: RustString = RustString.from("ab");
+	const extended: Ref<RustString> = ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
 	});
-	extended.v = Str.extend(extended.v, ["c", "d"] satisfies string[]);
-	const extended2: Ref<string> = ref(() => {
+	extended.v = RustString.extendChars(extended.v, ["c", "d"] satisfies string[]);
+	const extended2: Ref<RustString> = ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
 	});
-	extended2.v = Str.extend(extended2.v, ["e", "f"] satisfies string[]);
-	const extended3: Ref<string> = ref(() => {
+	extended2.v = RustString.extendChars(extended2.v, ["e", "f"] satisfies string[]);
+	const extended3: Ref<RustString> = ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
 	});
-	extended3.v = Str.extend(extended3.v, ["gh", "i"] satisfies string[]);
-	const extended4: Ref<string> = ref(() => {
+	extended3.v = RustString.extendStrArray(extended3.v, ["gh", "i"] satisfies string[]);
+	const extended4: Ref<RustString> = ref(() => {
 		return text;
-	}, (value4: string) => {
+	}, (value4: RustString) => {
 		text = value4;
 	});
-	extended4.v = Str.extend(extended4.v, ["jk", "l"] satisfies string[]);
-	const extended5: Ref<string> = ref(() => {
+	extended4.v = RustString.extendStrings(extended4.v, [RustString.from("jk"), RustString.from("l")] satisfies RustString[]);
+	const extended5: Ref<RustString> = ref(() => {
 		return text;
-	}, (value5: string) => {
+	}, (value5: RustString) => {
 		text = value5;
 	});
-	extended5.v = Str.extend(extended5.v, ["mn"] satisfies string[]);
-	const extended6: Ref<string> = ref(() => {
+	extended5.v = RustString.extendStrs(extended5.v, ["mn"] satisfies string[]);
+	const s2: Ref<RustString> = ref(() => {
 		return text;
-	}, (value6: string) => {
+	}, (value6: RustString) => {
 		text = value6;
 	});
-	extended6.v = Str.extend(extended6.v, Iter.rev(Str.chars("xyz")));
+	const variant: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "o"
+	};
+	const s: Cow<string, RustString> = variant;
+	const variant2: Cow<string, RustString> = {
+		tag: "Owned",
+		0: RustString.from("p")
+	};
+	const extended6: Ref<RustString> = s2;
+	extended6.v = RustString.extendStrs(extended6.v, [s, variant2] satisfies Cow<string, RustString>[]);
+	const extended7: Ref<RustString> = ref(() => {
+		return text;
+	}, (value7: RustString) => {
+		text = value7;
+	});
+	extended7.v = RustString.extendChars(extended7.v, Iter.rev(Str.chars("xyz")));
 	let v!: Arguments;
-	const args: [string] = [text] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [text] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -123,37 +257,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [extendedBy("", Iter.filter(Str.chars("hello"), (letter: string): boolean => {
-		return Cmp.ne(Char.PartialEq, letter, "l");
-	}), {
-		intoIter: (value: FilterIter<string>) => {
-			return value;
-		},
-		intoIter_0: {
-			next: (iterator: FilterIter<string>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: FilterIter<string>) => {
-				return Iter.sizeHint(iterator);
-			}
-		}
-	}, { extend: <
-		Taken,
-		Made
-	>(value: Ref<string>, iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<string>;
-			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
-			readonly Item_drop?: ((value: string) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
-		const extended7: Ref<string> = value;
-		extended7.v = Str.extend(extended7.v, Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
-		void 0;
-	} })] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [boolean] = [Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(RustString.capacity(text)), IntegerCrossing.wideHybrid(RustString.len(text)))] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -167,7 +272,61 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [extendedBy("-", Vec.made([
+	const args5: [RustString] = [extendedBy(RustString.new(), Iter.filter(Str.chars("hello"), (letter: string): boolean => {
+		return Cmp.ne({
+			...Char.PartialEq,
+			isEq: true
+		}, letter, "l");
+	}), {
+		intoIter: (value: FilterIter<string>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: FilterIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: FilterIter<string>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	}, { extend: <
+		Taken,
+		Made
+	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<string>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: string) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		const extended8: Ref<RustString> = value;
+		extended8.v = RustString.extendChars(extended8.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		void 0;
+	} })] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [RustString] = [extendedBy(RustString.from("-"), Vec.made([
 		"a",
 		"b",
 		"c"
@@ -187,34 +346,41 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), {
 		intoIter: (value: string[]) => {
-			return Vec.intoIter(value, void 0, "positional");
+			return Vec.intoIter<string>(value, void 0, "positional");
 		},
 		intoIter_0: {
 			next: (iterator: ArrayIter<string>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<string>) => {
-				return Iter.sizeHint(iterator);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
 			}
 		}
 	}, { extend: <
 		Taken,
 		Made
-	>(value: Ref<string>, iterator: Taken, takenRecord: {
+	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
 			readonly next: (iterator: Made) => Option<string>;
-			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: string) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): undefined => {
-		const extended8: Ref<string> = value;
-		extended8.v = Str.extend(extended8.v, Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		const extended9: Ref<RustString> = value;
+		extended9.v = RustString.extendStrs(extended9.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		void 0;
-	} })] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
-	v3 = Fmt.compose(["", "\n"], args6, [{
+	} })] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -225,6 +391,274 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v3);
+	print(v4);
+	let v5!: Arguments;
+	const s4: RustString = RustString.from("+");
+	const variant3: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "d"
+	};
+	const s3: Cow<string, RustString> = variant3;
+	const variant4: Cow<string, RustString> = {
+		tag: "Owned",
+		0: RustString.from("e")
+	};
+	const args9: [RustString] = [extendedBy(s4, [s3, variant4] satisfies Cow<string, RustString>[], {
+		intoIter: (value: Cow<string, RustString>[]) => {
+			return Vec.intoIter<Cow<string, RustString>>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<Cow<string, RustString>>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<Cow<string, RustString>>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+					return IntegerCrossing.wideHybrid(crossed7);
+				}, (crossed8) => {
+					return Option.map(crossed8, (crossed9) => {
+						return IntegerCrossing.wideHybrid(crossed9);
+					});
+				});
+			}
+		}
+	}, { extend: <
+		Taken,
+		Made
+	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<Cow<string, RustString>>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: Cow<string, RustString>) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: Cow<string, RustString>) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		const extended10: Ref<RustString> = value;
+		extended10.v = RustString.extendStrs(extended10.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		void 0;
+	} })] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let pair: [number[], RustString] = [Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[], RustString.new()] satisfies [number[], RustString];
+	({ extend: <
+		Taken,
+		Made
+	>(value: Ref<[number[], RustString]>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<[number, string]>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{ extend: <
+			Taken,
+			Made
+		>(value: number[], iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made) => Option<number>;
+				readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly Item_drop?: ((value: number) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		}, dropTaken?: (value: Taken) => void): undefined => {
+			Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		} }, { extend: <
+			Taken,
+			Made
+		>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made) => Option<string>;
+				readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly Item_drop?: ((value: string) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		}, dropTaken?: (value: Taken) => void): undefined => {
+			const extended11: Ref<RustString> = value;
+			extended11.v = RustString.extendChars(extended11.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+			void 0;
+		} }]);
+	} }).extend(ref(() => {
+		return pair;
+	}, (value8: [number[], RustString]) => {
+		pair = value8;
+	}), [
+		[1, "a"] satisfies [number, string],
+		[2, "b"] satisfies [number, string],
+		[3, "c"] satisfies [number, string]
+	] satisfies [number, string][], {
+		intoIter: (value: [number, string][]) => {
+			return Vec.intoIter<[number, string]>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<[number, string]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<[number, string]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+					return IntegerCrossing.wideHybrid(crossed10);
+				}, (crossed11) => {
+					return Option.map(crossed11, (crossed12) => {
+						return IntegerCrossing.wideHybrid(crossed12);
+					});
+				});
+			}
+		}
+	});
+	let v6!: Arguments;
+	const args11: [number[], RustString] = [pair[0], pair[1]] satisfies [number[], RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const pair2: [number[], RustString] = extendedTuple([Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[], RustString.new()] satisfies [number[], RustString], [[4, "d"] satisfies [number, string], [5, "e"] satisfies [number, string]] satisfies [number, string][], { extend: <
+		Taken,
+		Made
+	>(value: Ref<[number[], RustString]>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<[number, string]>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{ extend: <
+			Taken,
+			Made
+		>(value: number[], iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made) => Option<number>;
+				readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly Item_drop?: ((value: number) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		}, dropTaken?: (value: Taken) => void): undefined => {
+			Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		} }, { extend: <
+			Taken,
+			Made
+		>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made) => Option<string>;
+				readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly Item_drop?: ((value: string) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		}, dropTaken?: (value: Taken) => void): undefined => {
+			const extended12: Ref<RustString> = value;
+			extended12.v = RustString.extendChars(extended12.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+			void 0;
+		} }]);
+	} }, {
+		intoIter: (value: [number, string][]) => {
+			return Vec.intoIter<[number, string]>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<[number, string]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<[number, string]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+					return IntegerCrossing.wideHybrid(crossed13);
+				}, (crossed14) => {
+					return Option.map(crossed14, (crossed15) => {
+						return IntegerCrossing.wideHybrid(crossed15);
+					});
+				});
+			}
+		}
+	});
+	let v7!: Arguments;
+	const args13: [number[], RustString] = [pair2[0], pair2[1]] satisfies [number[], RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
 	return;
 }

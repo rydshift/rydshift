@@ -1,0 +1,646 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Mem, unwinding, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/mutable_views.rs", 21, 5);
+const panicSite1 = Location.at("fixtures/src/mutable_views.rs", 26, 5);
+const panicSite2 = Location.at("fixtures/src/mutable_views.rs", 65, 43);
+const panicSite3 = Location.at("fixtures/src/mutable_views.rs", 66, 21);
+const panicSite4 = Location.at("fixtures/src/mutable_views.rs", 67, 23);
+const panicSite5 = Location.at("fixtures/src/mutable_views.rs", 68, 22);
+const panicSite6 = Location.at("fixtures/src/mutable_views.rs", 69, 27);
+function derefed<
+	T,
+	U
+>(value: T, dictionary2: {
+	"deref"(value: T): U;
+} & {
+	readonly Target_drop?: ((value: U) => void) | undefined;
+}, dictionary3: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [U] = [dictionary2.deref(value)] satisfies [U];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary3.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function viewed<T>(value: T, dictionary1: {
+	"asRef"(value: T): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number[] | SliceMut<number>] = [dictionary1.asRef(value)] satisfies [number[] | SliceMut<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function borrowed<T>(value: T, dictionary1: {
+	"borrow"(value: T): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number[] | SliceMut<number>] = [dictionary1.borrow(value)] satisfies [number[] | SliceMut<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function mutated<T>(value: T, dictionary1: {
+	"asMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			Vec.indexMut(dictionary1.asMut(ref(() => {
+				return value;
+			}, (value2: T) => {
+				value = value2;
+			})), IntegerCrossing.narrowHybrid(0), panicSite0).v = 9;
+			let v!: Arguments;
+			const args: [number[] | SliceMut<number>] = [dictionary1.asMut(ref(() => {
+				return value;
+			}, (value3: T) => {
+				value = value3;
+			}))] satisfies [number[] | SliceMut<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function borrowedMut<T>(value: T, dictionary1: {
+	"borrowMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+}, dictionary2: {
+	"borrow"(value: T): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			Vec.indexMut(dictionary1.borrowMut(ref(() => {
+				return value;
+			}, (value2: T) => {
+				value = value2;
+			})), IntegerCrossing.narrowHybrid(0), panicSite1).v = 7;
+			let v!: Arguments;
+			const args: [number[] | SliceMut<number>] = [dictionary1.borrowMut(ref(() => {
+				return value;
+			}, (value3: T) => {
+				value = value3;
+			}))] satisfies [number[] | SliceMut<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function reset<
+	T,
+	U
+>(value: T, dictionary2: {
+	"asMut"(value: T | Ref<T>): U | Ref<U>;
+}, dictionary3: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary4: {
+	readonly default: () => U;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
+	{
+		let unwound2 = false;
+		try {
+			const value2: U = dictionary4.default();
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const place: U | Ref<U> = dictionary2.asMut(ref(() => {
+						return value;
+					}, (value3: T) => {
+						value = value3;
+					}));
+					live = false;
+					const old: U = Mem.replaceThrough(place, value2);
+					if (drop1 !== void 0) {
+						drop1(old);
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop1 !== void 0) {
+								drop1(value2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop1 !== void 0) {
+								drop1(value2);
+							}
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [U | Ref<U>] = [dictionary2.asMut(ref(() => {
+				return value;
+			}, (value4: T) => {
+				value = value4;
+			}))] satisfies [U | Ref<U>];
+			const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(dictionary3).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function resetBorrowed<
+	T,
+	U
+>(value: T, dictionary2: {
+	"borrowMut"(value: T | Ref<T>): U | Ref<U>;
+}, dictionary3: {
+	"borrow"(value: T): U;
+}, dictionary4: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary5: {
+	readonly default: () => U;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
+	{
+		let unwound2 = false;
+		try {
+			const value2: U = dictionary5.default();
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const place: U | Ref<U> = dictionary2.borrowMut(ref(() => {
+						return value;
+					}, (value3: T) => {
+						value = value3;
+					}));
+					live = false;
+					const old: U = Mem.replaceThrough(place, value2);
+					if (drop1 !== void 0) {
+						drop1(old);
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop1 !== void 0) {
+								drop1(value2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop1 !== void 0) {
+								drop1(value2);
+							}
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [U | Ref<U>] = [dictionary2.borrowMut(ref(() => {
+				return value;
+			}, (value4: T) => {
+				value = value4;
+			}))] satisfies [U | Ref<U>];
+			const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(dictionary4).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function same<T>(value: T | Ref<T>, dictionary1: {
+	"asMut"(value: T | Ref<T>): T | Ref<T>;
+}, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [T | Ref<T>] = [dictionary1.asMut(value)] satisfies [T | Ref<T>];
+	const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(dictionary2).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function viewedMut<
+	T,
+	U
+>(value: T, dictionary2: {
+	"asMut"(value: T | Ref<T>): U | Ref<U>;
+}, dictionary3: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [U | Ref<U>] = [dictionary2.asMut(ref(() => {
+				return value;
+			}, (value2: T) => {
+				value = value2;
+			}))] satisfies [U | Ref<U>];
+			const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(dictionary3).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function forwarded<
+	T,
+	U
+>(value: T | Ref<T>, dictionary2: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"asMut"(value: Ref<T | Ref<T>>): U | Ref<U>;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
+	let v!: Arguments;
+	const args: [U | Ref<U>] = [dictionary3.asMut(ref(() => {
+		return value;
+	}, (value2: T | Ref<T>) => {
+		value = value2;
+	}))] satisfies [U | Ref<U>];
+	const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(dictionary2).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	let number_: number = 5;
+	derefed<Ref<number>, number>(ref(() => {
+		return number_;
+	}, (value: number) => {
+		number_ = value;
+	}), { deref: (value: Ref<number>) => {
+		return deref(value);
+	} }, I32.Debug);
+	let text: RustString = RustString.from("deref");
+	derefed<Ref<RustString>, RustString>(ref(() => {
+		return text;
+	}, (value2: RustString) => {
+		text = value2;
+	}), { deref: (value: Ref<RustString>) => {
+		return deref(value);
+	} }, RustString.Debug);
+	let list: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	derefed<number[] | SliceMut<number>, number[] | SliceMut<number>>(Vec.indexMutRange(list, RangeFull.new(), panicSite2), { deref: (value: number[] | SliceMut<number>) => {
+		return deref(value);
+	} }, Vec.Debug(I32.Debug));
+	viewed<number[] | SliceMut<number>>(Vec.indexMutRange(list, RangeFull.new(), panicSite3), { asRef: (value: number[] | SliceMut<number>) => {
+		return value;
+	} });
+	borrowed<number[] | SliceMut<number>>(Vec.indexMutRange(list, RangeFull.new(), panicSite4), { borrow: (value: number[] | SliceMut<number>) => {
+		return value;
+	} });
+	mutated<number[] | SliceMut<number>>(Vec.indexMutRange(list, RangeFull.new(), panicSite5), { asMut: (value: number[] | SliceMut<number>) => {
+		return deref(value);
+	} });
+	borrowedMut<number[] | SliceMut<number>>(Vec.indexMutRange(list, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite6), { borrowMut: (value: Ref<number[] | SliceMut<number>>) => {
+		return value.v;
+	} }, { borrow: (value: number[] | SliceMut<number>) => {
+		return value;
+	} });
+	let v!: Arguments;
+	const args: [number[]] = [list] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	reset<number, number>(4, { asMut: (value: Ref<number>) => {
+		return value;
+	} }, I32.Debug, I32.Default);
+	resetBorrowed<number, number>(3, { borrowMut: (value: Ref<number>) => {
+		return value;
+	} }, { borrow: (value: number) => {
+		return value;
+	} }, U8.Debug, U8.Default);
+	const boxedSlice: number[] = Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	mutated<number[]>(boxedSlice, { asMut: (value: number[]) => {
+		return deref(value);
+	} });
+	same<number[] | SliceMut<number>>(list, { asMut: (value: number[] | SliceMut<number>) => {
+		return deref(value);
+	} }, Vec.Debug(I32.Debug));
+	viewedMut<number[] | SliceMut<number>, number[] | SliceMut<number>>(list, { asMut: (value: number[] | SliceMut<number>) => {
+		return deref(value);
+	} }, Vec.Debug(I32.Debug));
+	reset<RustString, RustString>(RustString.from("reset"), { asMut: (value: Ref<RustString>) => {
+		return value;
+	} }, RustString.Debug, RustString.Default);
+	let boxed: number = 4;
+	forwarded<number, number>(ref(() => {
+		return boxed;
+	}, (value3: number) => {
+		boxed = value3;
+	}), I32.Debug, { asMut: (value: Ref<Ref<number>>) => {
+		return { asMut: (value: Ref<number>) => {
+			return value;
+		} }.asMut(deref(value));
+	} });
+	let v2!: Arguments;
+	const args3: [number, RustString] = [number_, text] satisfies [number, RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, ToLowercase, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, ParseIntError, Utf8Error, FromUtf8Error, Ordering, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, ToLowercase, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, ParseIntError, Utf8Error, FromUtf8Error, Ordering, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ArrayIter, FilterIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/text_tour.rs", 62, 25);
 const panicSite1 = Location.at("tooling/testground/src/text_tour.rs", 75, 49);
@@ -47,6 +47,18 @@ function extendedBy<
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
@@ -128,6 +140,18 @@ function extendedTuple<
 		readonly last?: ((iterator: Associated0) => Option<[number, string]>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<[number, string]>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: [number, string]) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<[number, string]>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<[number, string]>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: [number, string]) => void) | undefined;
@@ -1985,9 +2009,7 @@ function methods(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", (argument0_: string): boolean => {
-		return Char.isNumeric(argument0_);
-	}), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$1743228593190514389_214768), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -2356,7 +2378,7 @@ function boundaries(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [RustString[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -4019,3 +4041,9 @@ export function main(): undefined {
 	utf8();
 	return;
 }
+const pointed$1743228593190514389_214768: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_: string): boolean => {
+	return Char.isNumeric(argument0_);
+};
+Island.registerValue("1743228593190514389:214768", pointed$1743228593190514389_214768);

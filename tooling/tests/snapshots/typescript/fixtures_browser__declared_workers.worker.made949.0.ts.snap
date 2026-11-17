@@ -1,0 +1,18 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { WorkerScope, Location } from "@rydshift/mirror";
+import { held as held2 } from "./declared_workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((argument0: WorkerScope<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], number>): undefined => {
+	return held2<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0);
+}, Island.functionValue<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(), Island.u8);

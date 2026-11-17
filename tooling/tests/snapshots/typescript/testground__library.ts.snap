@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Mutex, MutexGuard, PoisonError, Discriminant, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Mutex, MutexGuard, PoisonError, Discriminant, Iter, Layouts, Location, RandomState, BuildHasherDefault, Browser } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 import { Loud, drop as drop_2, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/library.rs", 33, 9);
@@ -346,10 +346,14 @@ export function area(self: Shape): number {
 export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
-}, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (argument0: T): number => {
-		return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
-	}), U32);
+}, layout0: SortLayout, drop0?: (value: T) => void): number {
+	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("1743228593190514389:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+	}["call"]), U32);
 }
 export type Logger = {
 	name: RustString;
@@ -468,10 +472,14 @@ export function produceAll<
 >(items: T[] | SliceMut<T>, dictionary1: {
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout | undefined, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (argument0: T): Associated0 => {
-		return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
-	}), dictionary1.Output_drop, layout0);
+}, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
+	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("1743228593190514389:123506:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]), dictionary1.Output_drop, layout0);
 }
 export function applyTwice<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -3104,7 +3112,34 @@ export function main(): undefined {
 		} satisfies Shape) as Shape, ({
 			tag: "Circle",
 			radius: 1
-		} satisfies Shape) as Shape] satisfies Shape[], impl12),
+		} satisfies Shape) as Shape] satisfies Shape[], impl12, {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 2n
+			},
+			copy: true,
+			freeze: true,
+			name: "testground::library::Shape",
+			identity: "689b08eb916dc9e5c8797c950228bd53",
+			discriminant: Discriminant.reader([
+				{
+					name: "Circle",
+					value: 0
+				},
+				{
+					name: "Square",
+					value: 1
+				},
+				{
+					name: "Empty",
+					value: 2
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
 		point
 	] satisfies [number, number, Point];
 	const args2: Argument[] = [
@@ -4112,3 +4147,69 @@ export const impl12 = {
 export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
+(function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"area"(arg0: T, caller0?: Location): number;
+	"describe"(arg0: T, caller0?: Location): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl12, {
+	size: 8,
+	align: 4,
+	niche: {
+		offset: 0,
+		bytes: 4,
+		start: 0n,
+		end: 2n
+	},
+	copy: true,
+	freeze: true,
+	name: "testground::library::Shape",
+	identity: "689b08eb916dc9e5c8797c950228bd53",
+	discriminant: Discriminant.reader([
+		{
+			name: "Circle",
+			value: 0
+		},
+		{
+			name: "Square",
+			value: 1
+		},
+		{
+			name: "Empty",
+			value: 2
+		}
+	], Isize.Debug, Isize.Hash)
+});
+Island.registerMaker("values:1743228593190514389:2918", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+	"area"(arg0: T, caller0?: Location): number;
+	"describe"(arg0: T, caller0?: Location): RustString;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:123411:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);
+Island.registerMaker("values:1743228593190514389:2928", function<
+	T,
+	Associated0
+>(items: T[] | SliceMut<T>, dictionary1: {
+	"produce"(arg0: T, caller0?: Location): Associated0;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:123506:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+} as never);

@@ -2,8 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures_islands.std-locations.ts";
-import { Island } from "@rydshift/mirror";
-import { island } from "../fixtures_islands.island.ts";
+import { U8, U32, Discriminant } from "@rydshift/mirror";
 export function width(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:218"));
+	return U32.cast({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
 }

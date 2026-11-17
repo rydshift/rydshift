@@ -1,0 +1,923 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, Cmp, unwinding, Option, Tuple, RefRecord, Ordering, Discriminant, LinkedList, Iter, IterDebug, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/lists.rs", 35, 9);
+const panicSite1 = Location.at("tooling/testground/src/lists.rs", 50, 9);
+const panicSite2 = Location.at("tooling/testground/src/lists.rs", 53, 46);
+function dropGlue1(value: Loud): void {
+	drop(value);
+}
+function dropGlue0(value: Option<Loud>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue2(value: LinkedList<Loud>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+type Loud = {
+	0: string;
+};
+export function clone(self: Loud): Loud {
+	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Loud;
+}
+export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
+}
+export function eq(self: Loud, other: Loud): boolean {
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function hashed<T>(value: T, dictionary1: {
+	"hash"(value: T, right: Hasher): undefined;
+}, drop0?: (value: T) => void): bigint {
+	let hasher: DefaultHasher = DefaultHasher.new();
+	dictionary1.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+function methods(): undefined {
+	let list: LinkedList<number> = LinkedList.new() satisfies LinkedList<number>;
+	LinkedList.pushBack(list, 2);
+	LinkedList.pushBack(list, 3);
+	LinkedList.pushFront(list, 1);
+	let v!: Arguments;
+	const args: [number | bigint, Option<number>, Option<number>, LinkedList<number>] = [
+		IntegerCrossing.wideHybrid(LinkedList.len(list)),
+		LinkedList.front(list),
+		LinkedList.back(list),
+		list
+	] satisfies [number | bigint, Option<number>, Option<number>, LinkedList<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], LinkedList.Debug(U32.Debug).fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(U32.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(U32.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let front!: Ref<number>;
+	let patternValue: Option<Ref<number>> = LinkedList.frontMut(list);
+	if (true && patternValue !== null && (front = patternValue, true)) {
+		front.v = 10;
+	}
+	let back!: Ref<number>;
+	let patternValue2: Option<Ref<number>> = LinkedList.backMut(list);
+	if (true && patternValue2 !== null && (back = patternValue2, true)) {
+		back.v = U32.add(back.v, 30, panicSite0);
+	}
+	let v2!: Arguments;
+	const args3: [boolean, boolean, LinkedList<number>] = [
+		LinkedList.contains(list, 2, {
+			...U32.PartialEq,
+			isEq: true
+		}),
+		LinkedList.contains(list, 5, {
+			...U32.PartialEq,
+			isEq: true
+		}),
+		list
+	] satisfies [boolean, boolean, LinkedList<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], LinkedList.Debug(U32.Debug).fmt),
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let other: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([7, 8] satisfies number[], void 0, "positional"));
+	LinkedList.append(list, other);
+	let v3!: Arguments;
+	const args5: [boolean, LinkedList<number>, LinkedList<number>] = [
+		LinkedList.isEmpty(other),
+		list,
+		other
+	] satisfies [boolean, LinkedList<number>, LinkedList<number>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[1], LinkedList.Debug(U32.Debug).fmt),
+		Fmt.arg(args5[2], LinkedList.Debug(U32.Debug).fmt),
+		Fmt.arg(args5[0], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const tail: LinkedList<number> = LinkedList.splitOff(list, IntegerCrossing.narrowHybrid(2));
+	let v4!: Arguments;
+	const args7: [LinkedList<number>, LinkedList<number>] = [list, tail] satisfies [LinkedList<number>, LinkedList<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], LinkedList.Debug(U32.Debug).fmt), Fmt.arg(args7[1], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let front2!: Option<number>;
+	let back2!: Option<number>;
+	let patternValue3: [Option<number>, Option<number>] = [LinkedList.popFront(list), LinkedList.popBack(list)] satisfies [Option<number>, Option<number>];
+	true && (front2 = patternValue3[0], true) && (back2 = patternValue3[1], true);
+	let v5!: Arguments;
+	const args9: [Option<number>, Option<number>, LinkedList<number>] = [
+		front2,
+		back2,
+		list
+	] satisfies [Option<number>, Option<number>, LinkedList<number>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt),
+		Fmt.arg(args9[1], Option.Debug(U32.Debug).fmt),
+		Fmt.arg(args9[2], LinkedList.Debug(U32.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<number>] = [LinkedList.popBack(list)] satisfies [Option<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	LinkedList.extend(list, [
+		4,
+		5,
+		6
+	] satisfies number[]);
+	LinkedList.extend(list, [7] satisfies number[]);
+	let v7!: Arguments;
+	const args13: [LinkedList<number>] = [list] satisfies [LinkedList<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	loop: for (const item of LinkedList.iterMut(list)) {
+		const value: Ref<number> = item;
+		value.v = U32.mul(value.v, 2, panicSite1);
+	}
+	let v8!: Arguments;
+	const args15: [number[]] = [Iter.collectVec(Iter.rev(LinkedList.iter(list)), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&u32",
+		identity: "7b3859c11a2c083c4cb21fc0134eef35",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [Iter.sum(Iter.map(LinkedList.iter(list), (value2: number): number => {
+		return U32.add(value2, 1, panicSite2);
+	}), U32)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	LinkedList.retainMut(list, (value3: Ref<number>): boolean => {
+		return Cmp.ne({
+			...U32.PartialEq,
+			isEq: true
+		}, value3.v, 10);
+	});
+	let v10!: Arguments;
+	const args19: [LinkedList<number>] = [list] satisfies [LinkedList<number>];
+	const args20: Argument[] = [Fmt.arg(args19[0], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number] = [LinkedList.remove(list, IntegerCrossing.narrowHybrid(1))] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], U32.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	LinkedList.clear(list);
+	let v12!: Arguments;
+	const args23: [number | bigint, LinkedList<number>] = [IntegerCrossing.wideHybrid(LinkedList.len(list)), list] satisfies [number | bigint, LinkedList<number>];
+	const args24: Argument[] = [Fmt.arg(args23[1], LinkedList.Debug(U32.Debug).fmt), Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}
+function iterators(): undefined {
+	const list: LinkedList<string> = Iter.collectLinkedList(Str.chars("abcd"));
+	let iter: ArrayIter<string> = LinkedList.iter(list);
+	let v!: Arguments;
+	const args: [Option<string>] = [Iter.next(iter)] satisfies [Option<string>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[number | bigint, Option<number | bigint>], ArrayIter<string>] = [IntegerCrossing.pair(Iter.sizeHint(iter), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	}), iter] satisfies [[number | bigint, Option<number | bigint>], ArrayIter<string>];
+	const args4: Argument[] = [Fmt.arg(args3[1], IterDebug.listIter(Char.Debug).fmt), Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const back: Option<string> = Iter.nextBack(iter);
+	let v3!: Arguments;
+	const args5: [Option<string>, ArrayIter<string>] = [back, iter] satisfies [Option<string>, ArrayIter<string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args5[1], IterDebug.listIter(Char.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let owned: ArrayIter<string> = LinkedList.intoIter(LinkedList.Clone(Char.Clone).clone(list));
+	Iter.next(owned);
+	let v4!: Arguments;
+	const args7: [number | bigint, ArrayIter<string>] = [IntegerCrossing.wideHybrid(Iter.len(owned)), owned] satisfies [number | bigint, ArrayIter<string>];
+	const args8: Argument[] = [Fmt.arg(args7[1], IterDebug.listIter(Char.Debug).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let changed: LinkedList<string> = LinkedList.Clone(Char.Clone).clone(list);
+	let each: ArrayIter<Ref<string>> = LinkedList.iterMut(changed);
+	Iter.next(each);
+	let v5!: Arguments;
+	const args9: [ArrayIter<Ref<string>>] = [each] satisfies [ArrayIter<Ref<string>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], IterDebug.listIterMut(Char.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [RustString] = [RustString.collectChars(Iter.cloneArray<string>().clone(LinkedList.iter(list)))] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function compared(): undefined {
+	const first: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([
+		1,
+		2,
+		3
+	] satisfies number[], void 0, "positional"));
+	const second: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([
+		1,
+		2,
+		4
+	] satisfies number[], void 0, "positional"));
+	let v!: Arguments;
+	const args: [boolean, OrderingType, Option<OrderingType>] = [
+		{
+			...LinkedList.PartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(first, second),
+		LinkedList.Ord(I32.Ord).cmp(first, second),
+		LinkedList.PartialOrd(I32.PartialOrd).partialCmp(first, second)
+	] satisfies [boolean, OrderingType, Option<OrderingType>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Ordering.Debug.fmt),
+		Fmt.arg(args[2], Option.Debug(Ordering.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean] = [{
+		...U64.PartialEq,
+		isEq: true
+	}.eq(hashed<LinkedList<number>>(first, LinkedList.Hash(I32.Hash)), hashed<LinkedList<number>>(LinkedList.Clone(I32.Clone).clone(first), LinkedList.Hash(I32.Hash)))] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let target: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([
+		9,
+		9,
+		9,
+		9
+	] satisfies number[], void 0, "positional"));
+	const cloneTarget = target;
+	const cloneSource = first;
+	const cloneRecord: {
+		readonly clone: (value: LinkedList<number>, at?: Location) => LinkedList<number>;
+	} & {
+		"cloneFrom"?(target: LinkedList<number>, source: LinkedList<number>, at?: Location): undefined;
+	} = LinkedList.Clone(I32.Clone);
+	const cloneFrom = cloneRecord.cloneFrom;
+	if (cloneFrom !== void 0) {
+		cloneFrom(cloneTarget, cloneSource);
+	} else {
+		Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource));
+	}
+	let v3!: Arguments;
+	const args5: [LinkedList<number>] = [target] satisfies [LinkedList<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], LinkedList.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [LinkedList<number>] = [LinkedList.Default<number>().default() satisfies LinkedList<number>] satisfies [LinkedList<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], LinkedList.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+function dropped(): undefined {
+	let list: LinkedList<Loud> = LinkedList.new() satisfies LinkedList<Loud>;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			LinkedList.pushBack(list, { 0: "first" } satisfies Loud);
+			LinkedList.pushBack(list, { 0: "second" } satisfies Loud);
+			LinkedList.pushFront(list, { 0: "zeroth" } satisfies Loud);
+			const taken: Option<Loud> = LinkedList.popBack(list);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Arguments;
+					const args: [Option<Loud>] = [taken] satisfies [Option<Loud>];
+					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl1).fmt)] satisfies Argument[];
+					v = Fmt.compose(["taken ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live2 = false;
+					dropGlue0(taken);
+					let copy: LinkedList<Loud> = LinkedList.Clone(impl0, dropGlue1).clone(list);
+					{
+						let unwound = false;
+						try {
+							const cloneTarget = copy;
+							const cloneSource = list;
+							const cloneRecord: {
+								readonly clone: (value: LinkedList<Loud>, at?: Location) => LinkedList<Loud>;
+							} & {
+								"cloneFrom"?(target: LinkedList<Loud>, source: LinkedList<Loud>, at?: Location): undefined;
+							} = LinkedList.Clone(impl0, dropGlue1);
+							const cloneFrom = cloneRecord.cloneFrom;
+							if (cloneFrom !== void 0) {
+								cloneFrom(cloneTarget, cloneSource);
+							} else {
+								dropGlue2(Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource)));
+							}
+							print(Fmt.compose(["cloned\n"], [], []));
+							live = false;
+							dropGlue2(list);
+							let v2!: Arguments;
+							const args3: [number | bigint] = [IntegerCrossing.wideHybrid(LinkedList.len(copy))] satisfies [number | bigint];
+							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["end ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue2(copy);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue2(copy);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(taken);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(taken);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue2(list);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue2(list);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	methods();
+	iterators();
+	compared();
+	dropped();
+	return;
+}
+export function panicCaseSplitOffPastEnd(): undefined {
+	let list: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"));
+	LinkedList.splitOff(list, IntegerCrossing.narrowHybrid(3));
+	return;
+}
+export function panicCaseRemovePastEnd(): undefined {
+	let list: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"));
+	LinkedList.remove(list, IntegerCrossing.narrowHybrid(1));
+	return;
+}
+export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return eq(arg0, arg1);
+} };

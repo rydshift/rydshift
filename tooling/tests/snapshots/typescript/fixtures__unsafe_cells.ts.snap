@@ -1,0 +1,313 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U16, Str, RustString, Fmt, Dyn, print, Vec, unwinding, ref, deref, Discriminant, UnsafeCell, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/unsafe_cells.rs", 27, 5);
+const panicSite1 = Location.at("fixtures/src/unsafe_cells.rs", 36, 5);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+type Loud = {
+	0: string;
+};
+export function name(self: Loud): RustString {
+	return RustString.toUppercase(self[0]);
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function unsafeCells(): undefined {
+	let cell2: number = 41;
+	const place: Ref<number> = ref(() => {
+		return cell2;
+	}, (value: number) => {
+		cell2 = value;
+	});
+	place.v = U8.add(place.v, 1, panicSite0);
+	let v!: Arguments;
+	const args: [number, number, string] = [
+		cell2,
+		3,
+		"x"
+	] satisfies [number, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U8.Display.fmt),
+		Fmt.arg(args[1], UnsafeCell.Debug.fmt),
+		Fmt.arg(args[2], UnsafeCell.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let number_: number = 7;
+	const viewed: Ref<number> = ref(() => {
+		return number_;
+	}, (value2: number) => {
+		number_ = value2;
+	});
+	viewed.v = U16.mul(viewed.v, 3, panicSite1);
+	let v2!: Arguments;
+	const args3: [number] = [number_] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U16.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const made: number[] = Vec.Default<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies number[];
+	let v3!: Arguments;
+	const args5: [number[]] = [made] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const loud: Loud = { 0: "held" } satisfies Loud;
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: Loud | undefined;
+			{
+				let unwound = false;
+				try {
+					let v4!: Arguments;
+					live = false;
+					const t: Loud = loud;
+					tmp = t;
+					const args7: [string] = [t[0]] satisfies [string];
+					const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["made ", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+			const _dropped: Loud = { 0: "scoped" } satisfies Loud;
+			{
+				let unwound2 = false;
+				try {
+					print(Fmt.compose(["in scope\n"], [], []));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(_dropped);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(_dropped);
+					}
+				}
+			}
+			const vt = impl0;
+			let named: Dyn<{
+				"name"(arg0: unknown): RustString;
+			} & {
+				readonly Named: {
+					"name"(arg0: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = {
+				data: { 0: "boxed" } satisfies Loud,
+				layout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::unsafe_cells::Loud",
+					identity: "cb3a4edb85ad4511eedf6efac44eb145",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Named: vt,
+					[Dyn.DROP_GLUE]: dropGlue0
+				}
+			};
+			{
+				let unwound3 = false;
+				try {
+					let v5!: Arguments;
+					const dyn: Dyn<{
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(ref(() => {
+						return named;
+					}, (value3: Dyn<{
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}>) => {
+						named = value3;
+					}));
+					const args9: [RustString] = [dyn.vtable.name(dyn.data)] satisfies [RustString];
+					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Dyn.drop(named);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Dyn.drop(named);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue0(loud);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue0(loud);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	unsafeCells();
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}
+export const impl0 = { name: (arg0: Loud, caller0?: Location) => {
+	return name(arg0);
+} };

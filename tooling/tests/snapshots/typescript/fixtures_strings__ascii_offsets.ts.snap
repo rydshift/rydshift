@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_strings.std-locations.ts";
-import { U8, Usize, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 measureInUtf16();
 const panicSite0 = Location.at("fixtures/strings/src/ascii_offsets.rs", 12, 32);
@@ -16,11 +16,15 @@ const panicSite7 = Location.at("fixtures/strings/src/ascii_offsets.rs", 35, 25);
 export function main(): undefined {
 	const text: string = "the quick brown fox";
 	let v!: Arguments;
-	const args: [number, Option<number>, Option<number>] = [
-		Str.len(text),
-		Str.find(text, "quick"),
-		Str.rfind(text, "o")
-	] satisfies [number, Option<number>, Option<number>];
+	const args: [number | bigint, Option<number | bigint>, Option<number | bigint>] = [
+		IntegerCrossing.wideHybrid(Str.len(text)),
+		Option.map(Str.find(text, "quick"), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}),
+		Option.map(Str.rfind(text, "o"), (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		})
+	] satisfies [number | bigint, Option<number | bigint>, Option<number | bigint>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Option.Debug(Usize.Debug).fmt),
@@ -68,7 +72,9 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string, Option<string>] = [Str.sliceRange(text, Range.new(4, 9), panicSite0), Str.getRange(text, Range.new(10, 15))] satisfies [string, Option<string>];
+	const args3: [string, Option<string>] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(4, 9)), panicSite0), Str.getRange(text, IntegerCrossing.range(Range.new<number | bigint>(10, 15), (crossed3) => {
+		return IntegerCrossing.narrowHybrid(crossed3);
+	}))] satisfies [string, Option<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt), Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -97,7 +103,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [boolean, boolean] = [Str.isCharBoundary(text, 3), Str.isCharBoundary(text, 40)] satisfies [boolean, boolean];
+	const args5: [boolean, boolean] = [Str.isCharBoundary(text, IntegerCrossing.narrowHybrid(3)), Str.isCharBoundary(text, IntegerCrossing.narrowHybrid(40))] satisfies [boolean, boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -125,11 +131,18 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const indices: [number, string][] = Iter.collectVec(Iter.filter(Str.charIndices(text), (parameter: [number, string]): boolean => {
+	const indices: [number | bigint, string][] = Iter.collectVec(Iter.filter(IntegerCrossing.iterator(Str.charIndices(text), (crossed4) => {
+		return IntegerCrossing.pair(crossed4, (crossed5) => {
+			return IntegerCrossing.wideHybrid(crossed5);
+		}, IntegerCrossing.same);
+	}), (parameter: [number | bigint, string]): boolean => {
 		let c!: string;
 		const patternValue = parameter;
 		true && true && (c = patternValue[1], true);
-		return Char.PartialEq.eq(c, "o");
+		return {
+			...Char.PartialEq,
+			isEq: true
+		}.eq(c, "o");
 	}), void 0, {
 		size: 16,
 		align: 8,
@@ -146,8 +159,8 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [[number, string][]] = [indices] satisfies [[number, string][]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	const args7: [[number | bigint, string][]] = [indices] satisfies [[number | bigint, string][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -160,7 +173,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const matched: [number, string][] = Iter.collectVec(Str.matchIndices(text, "o"), void 0, {
+	const matched: [number | bigint, string][] = Iter.collectVec(IntegerCrossing.iterator(Str.matchIndices(text, "o", "str"), (crossed6) => {
+		return IntegerCrossing.pair(crossed6, (crossed7) => {
+			return IntegerCrossing.wideHybrid(crossed7);
+		}, IntegerCrossing.same);
+	}), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -176,8 +193,8 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [[number, string][]] = [matched] satisfies [[number, string][]];
-	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	const args9: [[number | bigint, string][]] = [matched] satisfies [[number | bigint, string][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -191,7 +208,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[string, string], Option<[string, string]>] = [Str.splitAt(text, 9), Str.splitOnce(text, " ")] satisfies [[string, string], Option<[string, string]>];
+	const args11: [[string, string], Option<[string, string]>] = [Str.splitAt(text, IntegerCrossing.narrowHybrid(9)), Str.splitOnce(text, " ")] satisfies [[string, string], Option<[string, string]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args11[1], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -225,20 +242,20 @@ export function main(): undefined {
 	}, (value: string) => {
 		owned = value;
 	});
-	string_.v = Str.insert(string_.v, 3, ",", panicSite1);
+	string_.v = Str.insert(string_.v, IntegerCrossing.narrowHybrid(3), ",", panicSite1);
 	const string_2: Ref<string> = ref(() => {
 		return owned;
 	}, (value2: string) => {
 		owned = value2;
 	});
-	string_2.v = Str.insertStr(string_2.v, 0, ">> ", panicSite2);
+	string_2.v = Str.insertStr(string_2.v, IntegerCrossing.narrowHybrid(0), ">> ", panicSite2);
 	let v7!: Arguments;
 	const string_3: Ref<string> = ref(() => {
 		return owned;
 	}, (value3: string) => {
 		owned = value3;
 	});
-	const stringMutation: [string, string] = Str.remove(string_3.v, 5, panicSite3);
+	const stringMutation: [string, string] = Str.remove(string_3.v, IntegerCrossing.narrowHybrid(5), panicSite3);
 	string_3.v = stringMutation[0];
 	const args13: [string, string] = [stringMutation[1], owned] satisfies [string, string];
 	const args14: Argument[] = [Fmt.arg(args13[1], Str.Display.fmt), Fmt.arg(args13[0], Char.Display.fmt)] satisfies Argument[];
@@ -273,13 +290,15 @@ export function main(): undefined {
 	}, (value4: string) => {
 		owned = value4;
 	});
-	string_4.v = Str.truncate(string_4.v, 10, panicSite4);
+	string_4.v = Str.truncate(string_4.v, IntegerCrossing.narrowCountHybrid(10), panicSite4);
 	const string_5: Ref<string> = ref(() => {
 		return owned;
 	}, (value5: string) => {
 		owned = value5;
 	});
-	const stringMutation2: [string, Iter<string>] = Str.drainIterRange(string_5.v, Range.new(3, 6), panicSite5);
+	const stringMutation2: [string, Iter<string>] = Str.drainIterRange(string_5.v, IntegerCrossing.range(Range.new<number | bigint>(3, 6), (crossed8) => {
+		return IntegerCrossing.narrowHybrid(crossed8);
+	}), panicSite5);
 	string_5.v = stringMutation2[0];
 	const drained: string = Iter.collectString(stringMutation2[1]);
 	let v8!: Arguments;
@@ -288,7 +307,7 @@ export function main(): undefined {
 	}, (value6: string) => {
 		owned = value6;
 	});
-	const stringMutation3: [string, string] = Str.splitOff(string_6.v, 4, panicSite6);
+	const stringMutation3: [string, string] = Str.splitOff(string_6.v, IntegerCrossing.narrowHybrid(4), panicSite6);
 	string_6.v = stringMutation3[0];
 	const args15: [string, string, string] = [
 		stringMutation3[1],
@@ -342,7 +361,7 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number, number] = [Str.floorCharBoundary(text, 30), Str.ceilCharBoundary(text, 2)] satisfies [number, number];
+	const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Str.floorCharBoundary(text, IntegerCrossing.narrowHybrid(30))), IntegerCrossing.wideHybrid(Str.ceilCharBoundary(text, IntegerCrossing.narrowHybrid(2)))] satisfies [number | bigint, number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -375,7 +394,7 @@ export function main(): undefined {
 export function panicCasePastTheEnd(): undefined {
 	const text: string = "short";
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, Range.new(2, 9), panicSite7)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(2, 9)), panicSite7)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

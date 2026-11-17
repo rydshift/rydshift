@@ -1,0 +1,381 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Str, Fmt, Closure, print, LocalKey, Island, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Unwind, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, PanicHookInfo } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_drop_hooks.rs", 44, 14);
+const panicSite1 = Location.at("fixtures/src/std_drop_hooks.rs", 52, 9);
+function dropGlue1(value: Noisy): void {
+	drop(value);
+}
+function dropGlue0(value: RefCell<Noisy>): void {
+	dropGlue1(RefCell.intoInner(value));
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+var HELDCell: {
+	v: LocalKey<RefCell<Noisy>>;
+} | undefined;
+function HELD(): LocalKey<RefCell<Noisy>> {
+	if (HELDCell === void 0) {
+		HELDCell = { v: LocalKey.newConstant((): RefCell<Noisy> => {
+			let v!: RefCell<Noisy>;
+			v = RefCell.new({ 0: "thread first" } satisfies Noisy);
+			return v;
+		}, dropGlue0) };
+	}
+	return HELDCell.v;
+}
+var COUNTCell: {
+	v: LocalKey<Cell<number>>;
+} | undefined;
+function COUNT(): LocalKey<Cell<number>> {
+	if (COUNTCell === void 0) {
+		COUNTCell = { v: LocalKey.new((): Cell<number> => {
+			let v!: Cell<number>;
+			v = Cell.new(1);
+			return v;
+		}) };
+	}
+	return COUNTCell.v;
+}
+function hooks(): undefined {
+	const first: Noisy = { 0: "first hook value" } satisfies Noisy;
+	{
+		let unwound3 = false;
+		try {
+			const first2: string = first[0];
+			Unwind.setHook((_: PanicHookInfo): undefined => {
+				let v!: Arguments;
+				const args: [string] = [first2] satisfies [string];
+				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["hook holding ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+				return;
+			});
+			print(Fmt.compose(["first hook set\n"], [], []));
+			const second: Noisy = { 0: "second hook value" } satisfies Noisy;
+			{
+				let unwound2 = false;
+				try {
+					const second2: string = second[0];
+					Unwind.setHook((_2: PanicHookInfo): undefined => {
+						let v2!: Arguments;
+						const args3: [string] = [second2] satisfies [string];
+						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["hook holding ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						return;
+					});
+					print(Fmt.compose(["second hook set\n"], [], []));
+					const taken: {
+						"call"(arg0: PanicHookInfo, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"] = Unwind.takeHook() satisfies {
+						"call"(arg0: PanicHookInfo, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"];
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							print(Fmt.compose(["hook taken\n"], [], []));
+							live = false;
+							Closure.drop(taken);
+							print(Fmt.compose(["hook dropped\n"], [], []));
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									Closure.drop(taken);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									Closure.drop(taken);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue1(second);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue1(second);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue1(first);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue1(first);
+			}
+		}
+	}
+}
+function locals(): undefined {
+	LocalKey.setRefCell(HELD(), { 0: "thread second" } satisfies Noisy, dropGlue1);
+	print(Fmt.compose(["thread value set\n"], [], []));
+	LocalKey.withBorrow(HELD(), (held: Noisy): undefined => {
+		let v!: Arguments;
+		const args: [string] = [held[0]] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["thread holds ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	});
+	const owned: Noisy = { 0: "try_with capture" } satisfies Noisy;
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			const s: LocalKey<RefCell<Noisy>> = HELD();
+			live = false;
+			const owned2: Noisy = owned;
+			let owned3 = true;
+			const closure: {
+				"call"(arg0: RefCell<Noisy>, caller0?: Location, traitCaller?: Location): string;
+			}["call"] = Closure.owning((held2: RefCell<Noisy>): string => {
+				let tmp!: BorrowRef<Noisy> | undefined;
+				{
+					let unwound = false;
+					try {
+						const t: BorrowRef<Noisy> = RefCell.borrow(held2, panicSite0);
+						tmp = t;
+						return t.v[0];
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (tmp !== void 0) {
+								BorrowRef.drop(tmp);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (tmp !== void 0) {
+								BorrowRef.drop(tmp);
+							}
+						}
+					}
+				}
+			}, (): void => {
+				if (owned3) {
+					dropGlue1(owned2);
+				}
+			});
+			let v2!: Result<string, AccessError>;
+			{
+				let unwound2 = false;
+				try {
+					v2 = LocalKey.tryWith(s, closure);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Closure.drop(closure);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const read: Result<string, AccessError> = v2;
+			let v3!: Arguments;
+			const args3: [Result<string, AccessError>] = [read] satisfies [Result<string, AccessError>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Str.Debug, AccessError.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["try_with read ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const replaced: Noisy = LocalKey.replaceRefCell(HELD(), { 0: "thread third" } satisfies Noisy);
+			{
+				let unwound5 = false;
+				try {
+					let v4!: Arguments;
+					const args5: [string] = [replaced[0]] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["thread replaced ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const owned4: Noisy = { 0: "update capture" } satisfies Noisy;
+					let live2 = true;
+					{
+						let unwound4 = false;
+						try {
+							const s2: LocalKey<Cell<number>> = COUNT();
+							live2 = false;
+							const owned5: Noisy = owned4;
+							let owned6 = true;
+							const closure2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"] = Closure.owning((count: number): number => {
+								return U32.Add.add(count, 1, panicSite1);
+							}, (): void => {
+								if (owned6) {
+									dropGlue1(owned5);
+								}
+							});
+							let v5!: undefined;
+							{
+								let unwound3 = false;
+								try {
+									v5 = LocalKey.update(s2, closure2);
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							let v6!: Arguments;
+							const args7: [number] = [LocalKey.get(COUNT())] satisfies [number];
+							const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["update gave ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							return;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live2) {
+									dropGlue1(owned4);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live2) {
+									dropGlue1(owned4);
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						dropGlue1(replaced);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						dropGlue1(replaced);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					dropGlue1(owned);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					dropGlue1(owned);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	hooks();
+	locals();
+	return;
+}
+Island.registerValue("14629720482148429004:6250", HELD());
+Island.registerValue("14629720482148429004:6251", COUNT());

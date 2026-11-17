@@ -2,9 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/inherent_projection_drops.rs", 61, 20);
+const panicSite1 = Location.at("fixtures/src/inherent_projection_drops.rs", 72, 33);
 function dropGlue0<
 	I,
 	Associated0
@@ -32,10 +33,7 @@ function dropGlue2<
 		}
 	}
 }
-function dropGlue3(value: Noisy): void {
-	drop(value);
-}
-function dropGlue4<
+function dropGlue3<
 	S,
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
@@ -45,14 +43,17 @@ function dropGlue4<
 		}
 	}
 }
+function dropGlue4(value: Noisy): void {
+	drop(value);
+}
 function dropGlue5(value: Noisy[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue3(element);
+		dropGlue4(element);
 	});
 }
 function dropGlue7(value: Option<Noisy>): void {
 	if (value !== null) {
-		dropGlue3(value);
+		dropGlue4(value);
 	}
 }
 function dropGlue6(value: Pulled<Counter, Noisy>): void {
@@ -116,15 +117,27 @@ export const Holder = {
 		Associated0
 	>(self: Holder<I, Associated0>, dictionary1: {
 		readonly next: (iterator: I) => Option<Associated0>;
-		readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: I) => number) | undefined;
+		readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I) => number | bigint) | undefined;
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-		readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): undefined {
-		const value: Option<Associated0> = Iter.next(Iter.fromRecord(self.source, dictionary1));
+		const value: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(self.source, dictionary1));
 		const old: Option<Associated0> = self.item;
 		self.item = value;
 		dropGlue0(old, dictionary1.Item_drop);
@@ -135,11 +148,23 @@ export const Holder = {
 		Associated0
 	>(self: Holder<I, Associated0>, dictionary1: {
 		readonly next: (iterator: I) => Option<Associated0>;
-		readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: I) => number) | undefined;
+		readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I) => number | bigint) | undefined;
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-		readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): undefined {
@@ -153,11 +178,23 @@ export const Holder = {
 		Associated0
 	>(self: Holder<I, Associated0>, replacement: Associated0, dictionary1: {
 		readonly next: (iterator: I) => Option<Associated0>;
-		readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: I) => number) | undefined;
+		readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I) => number | bigint) | undefined;
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-		readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): Option<Associated0> {
@@ -198,7 +235,7 @@ export const Holder = {
 		const old: Option<T> = self.item;
 		self.item = null;
 		dropGlue1(old, drop0);
-		const value: ArrayIter<T> = Vec.intoIter(Vec.made(Vec.new(), layout0) satisfies T[], drop0);
+		const value: ArrayIter<T> = Vec.intoIter<T>(Vec.made(Vec.new(), layout0) satisfies T[], drop0);
 		const old2: ArrayIter<T> = self.source;
 		self.source = value;
 		Iter.drop(old2);
@@ -219,13 +256,26 @@ export const Bare = { reset: function<
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {
 		readonly next: (iterator: Associated0) => Option<Associated1>;
-		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 } & {
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
@@ -247,12 +297,6 @@ export function out(self: Counter): Option<Noisy> {
 	self[0] = value;
 	return some({ 0: U8.Add.add(20, self[0], panicSite0) } satisfies Noisy);
 }
-export const impl4 = {
-	out: (arg0: Counter | Ref<Counter>) => {
-		return out(deref(arg0));
-	},
-	Out_drop: dropGlue3
-};
 export type Pulled<
 	S,
 	Associated0
@@ -264,7 +308,7 @@ export const Pulled = { pull: function<
 	S,
 	Associated0
 >(self: Pulled<S, Associated0>, dictionary1: {
-	"out"(arg0: S | Ref<S>): Option<Associated0>;
+	"out"(arg0: S | Ref<S>, caller0?: Location): Option<Associated0>;
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: S) => void): undefined {
 	const place: Pulled<S, Associated0> = self;
@@ -272,10 +316,10 @@ export const Pulled = { pull: function<
 		return place.source;
 	}, (value: S) => {
 		place.source = value;
-	}));
+	}), panicSite1);
 	const old: Option<Associated0> = self.last;
 	self.last = value2;
-	dropGlue4(old, dictionary1.Out_drop);
+	dropGlue3(old, dictionary1.Out_drop);
 	return;
 } };
 function cleared<
@@ -283,22 +327,34 @@ function cleared<
 	Associated0
 >(holder: Holder<I, Associated0>, dictionary1: {
 	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: I) => number) | undefined;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
-	Holder.step(holder, dictionary1, drop0);
+	Holder.step<I, Associated0>(holder, dictionary1, drop0);
 	print(Fmt.compose(["stepped\n"], [], []));
-	Holder.clear(holder, dictionary1, drop0);
+	Holder.clear<I, Associated0>(holder, dictionary1, drop0);
 	print(Fmt.compose(["cleared\n"], [], []));
 	return;
 }
 export function main(): undefined {
-	const s4: Noisy[] = Vec.new() satisfies Noisy[];
+	const s4: unknown = Vec.new() satisfies unknown;
 	const held2: Noisy = { 0: 1 } satisfies Noisy;
 	let s2!: Noisy;
 	let s3!: Noisy;
@@ -318,14 +374,14 @@ export function main(): undefined {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live) {
-							dropGlue3(held);
+							dropGlue4(held);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live) {
-							dropGlue3(held);
+							dropGlue4(held);
 						}
 					}
 				}
@@ -337,20 +393,20 @@ export function main(): undefined {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live2) {
-					dropGlue3(held2);
+					dropGlue4(held2);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live2) {
-					dropGlue3(held2);
+					dropGlue4(held2);
 				}
 			}
 		}
 	}
 	let holder: Holder<ArrayIter<Noisy>, Noisy> = {
-		source: Vec.intoIter(Vec.made([
+		source: Vec.intoIter<Noisy>(Vec.made([
 			held2,
 			s2,
 			s3
@@ -360,56 +416,80 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::inherent_projection_drops::Noisy",
-			identity: "c883cd835486c4f8c73cd1d242a0798e",
+			identity: "cf1f198eb7a3296bd2df8b3dee95a718",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), dropGlue3),
+		}), dropGlue4),
 		item: null
 	} satisfies Holder<ArrayIter<Noisy>, Noisy>;
 	{
 		let unwound9 = false;
 		try {
-			Holder.step(holder, {
+			Holder.step<ArrayIter<Noisy>, Noisy>(holder, {
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<Noisy>) => {
-					return Iter.sizeHint(iterator);
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
 				},
-				Item_drop: dropGlue3
+				Item_drop: dropGlue4
 			}, (value: ArrayIter<Noisy>): void => {
 				Iter.drop(value);
 			});
-			Holder.step(holder, {
+			Holder.step<ArrayIter<Noisy>, Noisy>(holder, {
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<Noisy>) => {
-					return Iter.sizeHint(iterator);
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+						return IntegerCrossing.wideHybrid(crossed4);
+					}, (crossed5) => {
+						return Option.map(crossed5, (crossed6) => {
+							return IntegerCrossing.wideHybrid(crossed6);
+						});
+					});
 				},
-				Item_drop: dropGlue3
+				Item_drop: dropGlue4
 			}, (value: ArrayIter<Noisy>): void => {
 				Iter.drop(value);
 			});
 			print(Fmt.compose(["before clear\n"], [], []));
-			Holder.clear(holder, {
+			Holder.clear<ArrayIter<Noisy>, Noisy>(holder, {
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<Noisy>) => {
-					return Iter.sizeHint(iterator);
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+						return IntegerCrossing.wideHybrid(crossed7);
+					}, (crossed8) => {
+						return Option.map(crossed8, (crossed9) => {
+							return IntegerCrossing.wideHybrid(crossed9);
+						});
+					});
 				},
-				Item_drop: dropGlue3
+				Item_drop: dropGlue4
 			}, (value: ArrayIter<Noisy>): void => {
 				Iter.drop(value);
 			});
-			const old: Option<Noisy> = Holder.swapped(holder, { 0: 9 } satisfies Noisy, {
+			const old: Option<Noisy> = Holder.swapped<ArrayIter<Noisy>, Noisy>(holder, { 0: 9 } satisfies Noisy, {
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<Noisy>) => {
-					return Iter.sizeHint(iterator);
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+						return IntegerCrossing.wideHybrid(crossed10);
+					}, (crossed11) => {
+						return Option.map(crossed11, (crossed12) => {
+							return IntegerCrossing.wideHybrid(crossed12);
+						});
+					});
 				},
-				Item_drop: dropGlue3
+				Item_drop: dropGlue4
 			}, (value: ArrayIter<Noisy>): void => {
 				Iter.drop(value);
 			});
@@ -431,18 +511,24 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					cleared(holder, {
+					cleared<ArrayIter<Noisy>, Noisy>(holder, {
 						next: (iterator: ArrayIter<Noisy>) => {
 							return Iter.next(iterator);
 						},
 						sizeHint: (iterator: ArrayIter<Noisy>) => {
-							return Iter.sizeHint(iterator);
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+								return IntegerCrossing.wideHybrid(crossed13);
+							}, (crossed14) => {
+								return Option.map(crossed14, (crossed15) => {
+									return IntegerCrossing.wideHybrid(crossed15);
+								});
+							});
 						},
-						Item_drop: dropGlue3
+						Item_drop: dropGlue4
 					}, (value: ArrayIter<Noisy>): void => {
 						Iter.drop(value);
 					});
-					const s6: Noisy[] = Vec.new() satisfies Noisy[];
+					const s6: unknown = Vec.new() satisfies unknown;
 					const held3: Noisy = { 0: 4 } satisfies Noisy;
 					let s5!: Noisy;
 					let live3 = true;
@@ -455,49 +541,55 @@ export function main(): undefined {
 							unwound3 = true;
 							unwinding(thrown3, () => {
 								if (live3) {
-									dropGlue3(held3);
+									dropGlue4(held3);
 								}
 							});
 							throw thrown3;
 						} finally {
 							if (!unwound3) {
 								if (live3) {
-									dropGlue3(held3);
+									dropGlue4(held3);
 								}
 							}
 						}
 					}
-					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter(Vec.made([held3, s5] satisfies Noisy[], {
+					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter<Noisy>(Vec.made([held3, s5] satisfies Noisy[], {
 						size: 1,
 						align: 1,
 						copy: false,
 						freeze: true,
 						name: "fixtures::inherent_projection_drops::Noisy",
-						identity: "c883cd835486c4f8c73cd1d242a0798e",
+						identity: "cf1f198eb7a3296bd2df8b3dee95a718",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}), dropGlue3)) } satisfies Bare<Noisy[], ArrayIter<Noisy>>;
+					}), dropGlue4)) } satisfies Bare<Noisy[], ArrayIter<Noisy>>;
 					{
 						let unwound7 = false;
 						try {
 							Bare.reset(bare, {
 								intoIter: (value: Noisy[]) => {
-									return Vec.intoIter(value, dropGlue3);
+									return Vec.intoIter<Noisy>(value, dropGlue4);
 								},
 								intoIter_0: {
 									next: (iterator: ArrayIter<Noisy>) => {
 										return Iter.next(iterator);
 									},
 									sizeHint: (iterator: ArrayIter<Noisy>) => {
-										return Iter.sizeHint(iterator);
+										return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+											return IntegerCrossing.wideHybrid(crossed16);
+										}, (crossed17) => {
+											return Option.map(crossed17, (crossed18) => {
+												return IntegerCrossing.wideHybrid(crossed18);
+											});
+										});
 									},
-									Item_drop: dropGlue3
+									Item_drop: dropGlue4
 								},
 								IntoIter_drop: (value: ArrayIter<Noisy>): void => {
 									Iter.drop(value);
 								},
-								Item_drop: dropGlue3
+								Item_drop: dropGlue4
 							}, dropGlue5);
-							const s8: Noisy[] = Vec.new() satisfies Noisy[];
+							const s8: unknown = Vec.new() satisfies unknown;
 							const held4: Noisy = { 0: 6 } satisfies Noisy;
 							let s7!: Noisy;
 							let live4 = true;
@@ -510,41 +602,47 @@ export function main(): undefined {
 									unwound4 = true;
 									unwinding(thrown4, () => {
 										if (live4) {
-											dropGlue3(held4);
+											dropGlue4(held4);
 										}
 									});
 									throw thrown4;
 								} finally {
 									if (!unwound4) {
 										if (live4) {
-											dropGlue3(held4);
+											dropGlue4(held4);
 										}
 									}
 								}
 							}
 							let drained: Holder<ArrayIter<Noisy>, Noisy> = {
-								source: Vec.intoIter(Vec.made([held4, s7] satisfies Noisy[], {
+								source: Vec.intoIter<Noisy>(Vec.made([held4, s7] satisfies Noisy[], {
 									size: 1,
 									align: 1,
 									copy: false,
 									freeze: true,
 									name: "fixtures::inherent_projection_drops::Noisy",
-									identity: "c883cd835486c4f8c73cd1d242a0798e",
+									identity: "cf1f198eb7a3296bd2df8b3dee95a718",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-								}), dropGlue3),
+								}), dropGlue4),
 								item: null
 							} satisfies Holder<ArrayIter<Noisy>, Noisy>;
 							{
 								let unwound6 = false;
 								try {
-									Holder.step(drained, {
+									Holder.step<ArrayIter<Noisy>, Noisy>(drained, {
 										next: (iterator: ArrayIter<Noisy>) => {
 											return Iter.next(iterator);
 										},
 										sizeHint: (iterator: ArrayIter<Noisy>) => {
-											return Iter.sizeHint(iterator);
+											return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+												return IntegerCrossing.wideHybrid(crossed19);
+											}, (crossed20) => {
+												return Option.map(crossed20, (crossed21) => {
+													return IntegerCrossing.wideHybrid(crossed21);
+												});
+											});
 										},
-										Item_drop: dropGlue3
+										Item_drop: dropGlue4
 									}, (value: ArrayIter<Noisy>): void => {
 										Iter.drop(value);
 									});
@@ -554,9 +652,9 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::inherent_projection_drops::Noisy",
-										identity: "c883cd835486c4f8c73cd1d242a0798e",
+										identity: "cf1f198eb7a3296bd2df8b3dee95a718",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, dropGlue3);
+									}, dropGlue4);
 									print(Fmt.compose(["drained\n"], [], []));
 									let pulled: Pulled<Counter, Noisy> = {
 										source: { 0: 3 } satisfies Counter,
@@ -565,8 +663,8 @@ export function main(): undefined {
 									{
 										let unwound5 = false;
 										try {
-											Pulled.pull(pulled, impl4);
-											Pulled.pull(pulled, impl4);
+											Pulled.pull<Counter, Noisy>(pulled, impl4);
+											Pulled.pull<Counter, Noisy>(pulled, impl4);
 											print(Fmt.compose(["pulled\n"], [], []));
 											print(Fmt.compose(["end\n"], [], []));
 											return;
@@ -631,3 +729,9 @@ export function main(): undefined {
 		}
 	}
 }
+export const impl4 = {
+	out: (arg0: Counter | Ref<Counter>, caller0?: Location) => {
+		return out(deref(arg0));
+	},
+	Out_drop: dropGlue4
+};

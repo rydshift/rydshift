@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/refcell_guards.rs", 12, 29);
 const panicSite1 = Location.at("fixtures/src/refcell_guards.rs", 13, 5);
@@ -82,7 +82,7 @@ function total(values: RefCell<number[]>): number {
 		}
 	}
 }
-function grow(values: RefCell<number[]>, limit: number): undefined {
+function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 	loop: while (true) {
 		let v!: boolean;
 		let tmp!: BorrowRef<number[]> | undefined;
@@ -91,7 +91,7 @@ function grow(values: RefCell<number[]>, limit: number): undefined {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite3);
 				tmp = t;
-				v = Cmp.lt(Usize.PartialOrd, Vec.len(t.v), limit);
+				v = Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t.v)), limit);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -116,7 +116,7 @@ function grow(values: RefCell<number[]>, limit: number): undefined {
 				try {
 					const t2: BorrowRef<number[]> = RefCell.borrow(values, panicSite4);
 					tmp2 = t2;
-					v2 = I32.cast(Vec.len(t2.v), "usize");
+					v2 = I32.cast(IntegerCrossing.wideHybrid(Vec.len(t2.v)), "usize");
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -172,7 +172,7 @@ function pick(values: RefCell<number[]>, which: number): number {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite7);
 				tmp = t;
-				return I32.cast(Vec.len(t.v), "usize");
+				return I32.cast(IntegerCrossing.wideHybrid(Vec.len(t.v)), "usize");
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -254,7 +254,10 @@ function firstEven(values: RefCell<number[]>): Option<number> {
 			const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite10);
 			tmp = t;
 			let patternValue: Option<number> = Iter.find(Vec.iter(t.v), (value: number): boolean => {
-				return I32.PartialEq.eq(I32.rem(value, 2, panicSite11), 0);
+				return {
+					...I32.PartialEq,
+					isEq: true
+				}.eq(I32.rem(value, 2, panicSite11), 0);
 			});
 			if (true && patternValue !== null && (found = patternValue, true)) {
 				return some(found);

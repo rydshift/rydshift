@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/wrapping_saturating.rs", 18, 5);
 const panicSite1 = Location.at("fixtures/src/wrapping_saturating.rs", 22, 5);
@@ -15,9 +15,6 @@ type Counters = {
 export function fmt(self: Counters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Counters", ["turns", "level"], [self.turns, self.level], [U8.Debug, I8.Debug]);
 }
-export const impl0 = { fmt: (arg0: Counters, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Counters): Counters {
 	const copy: Counters = self;
 	return {
@@ -25,31 +22,21 @@ export function clone(self: Counters): Counters {
 		level: copy.level
 	} satisfies Counters;
 }
-export const impl2 = { clone: (arg0: Counters) => {
-	return clone(arg0);
-} };
-export const impl3 = { clone: (value: Counters): Counters => {
-	const copy2: Counters = value;
-	return {
-		turns: copy2.turns,
-		level: copy2.level
-	} satisfies Counters;
-} };
 export function eq(self: Counters, other: Counters): boolean {
-	return U8.PartialEq.eq(self.turns, other.turns) && I8.PartialEq.eq(self.level, other.level);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.turns, other.turns) && {
+		...I8.PartialEq,
+		isEq: true
+	}.eq(self.level, other.level);
 }
-export const impl5 = { eq: (arg0: Counters, arg1: Counters) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Counters): undefined {
 	return;
 }
 export function partialCmp(self: Counters, other: Counters): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Counters, other: Counters): OrderingType {
 	let patternValue: OrderingType = U8.Ord.cmp(self.turns, other.turns);
 	let matched: boolean = false;
@@ -64,25 +51,16 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
-	return cmp(arg0, arg1);
-} };
 export function hash<__H>(self: Counters, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self.turns, state);
 	return I8.Hash.hash(self.level, state);
 }
-export const impl9 = { hash: <__H>(arg0: Counters, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
-	return hash(arg0, arg1, drop0);
-} };
 export function default_(): Counters {
 	return {
 		turns: U8.Default.default() satisfies number,
 		level: I8.Default.default() satisfies number
 	} satisfies Counters;
 }
-export const impl10 = { default: () => {
-	return default_();
-} };
 function doubled<T>(value: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
@@ -91,6 +69,8 @@ function doubled<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): T {
 	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value), panicSite0);
 }
@@ -127,12 +107,12 @@ function negated<T>(value: T, dictionary1: {
 	}
 }
 function shown<T>(value: T, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -147,7 +127,7 @@ function shown<T>(value: T, dictionary1: {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} catch (thrown) {
 			unwound = true;
@@ -176,9 +156,9 @@ function wrapping(): undefined {
 		{ mul: U8.wrappingMul }.mul(big, small)
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], U8.Display.fmt),
-		Fmt.arg(args[1], U8.Display.fmt),
-		Fmt.arg(args[2], U8.Display.fmt)
+		Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args[1], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args[2], RustString.unspecialized(U8.Display).fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
 		"add ",
@@ -227,7 +207,7 @@ function wrapping(): undefined {
 	} }.div(big, small), { rem: (left: number, right: number) => {
 		return U8.wrappingRem(left, right, Location.std().library.wrappingRem);
 	} }.rem(big, 7)] satisfies [number, number];
-	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"div ",
 		" rem ",
@@ -258,7 +238,7 @@ function wrapping(): undefined {
 	const args5: [number] = [{ div: (left: number, right: number) => {
 		return I8.wrappingDiv(left, right, Location.std().library.wrappingDiv);
 	} }.div(-128, -1)] satisfies [number];
-	const args6: Argument[] = [Fmt.arg(args5[0], I8.Display.fmt)] satisfies Argument[];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["min div ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -275,7 +255,7 @@ function wrapping(): undefined {
 	const args7: [number] = [{ rem: (left: number, right: number) => {
 		return I8.wrappingRem(left, right, Location.std().library.wrappingRem);
 	} }.rem(-128, -1)] satisfies [number];
-	const args8: Argument[] = [Fmt.arg(args7[0], I8.Display.fmt)] satisfies Argument[];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["min rem ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -296,10 +276,10 @@ function wrapping(): undefined {
 		U8.Not.not(small)
 	] satisfies [number, number, number, number];
 	const args10: Argument[] = [
-		Fmt.arg(args9[0], U8.Display.fmt),
-		Fmt.arg(args9[1], U8.Display.fmt),
-		Fmt.arg(args9[2], U8.Display.fmt),
-		Fmt.arg(args9[3], U8.Display.fmt)
+		Fmt.arg(args9[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args9[1], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args9[2], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args9[3], RustString.unspecialized(U8.Display).fmt)
 	] satisfies Argument[];
 	v5 = Fmt.compose([
 		"and ",
@@ -356,7 +336,7 @@ function wrapping(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [number, number] = [{ neg: U8.wrappingNeg }.neg(small), { neg: I32.wrappingNeg }.neg(-2147483648)] satisfies [number, number];
-	const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args11[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"neg ",
 		" neg signed ",
@@ -385,7 +365,7 @@ function wrapping(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [number, number] = [{ shl: U8.wrappingShl }.shl(1, 9), { shr: U8.wrappingShr }.shr(128, 10)] satisfies [number, number];
-	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args13[1], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"shl ",
 		" shr ",
@@ -419,9 +399,9 @@ function wrapping(): undefined {
 		{ add: U8.wrappingAdd }.add(big, small)
 	] satisfies [number, number, number];
 	const args16: Argument[] = [
-		Fmt.arg(args15[0], U8.Display.fmt),
-		Fmt.arg(args15[1], U8.Display.fmt),
-		Fmt.arg(args15[2], U8.Display.fmt)
+		Fmt.arg(args15[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args15[1], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args15[2], RustString.unspecialized(U8.Display).fmt)
 	] satisfies Argument[];
 	v8 = Fmt.compose([
 		"by reference ",
@@ -466,7 +446,7 @@ function wrapping(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [number, number] = [{ neg: U8.wrappingNeg }.neg(small), U8.Not.not(small)] satisfies [number, number];
-	const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt), Fmt.arg(args17[1], U8.Display.fmt)] satisfies Argument[];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args17[1], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"neg by reference ",
 		" not by reference ",
@@ -557,14 +537,14 @@ function wrapping(): undefined {
 	}, (value9: number) => {
 		counted = value9;
 	}), 2);
-	({ shlAssign: (left: Ref<number>, right: number): undefined => {
+	({ shlAssign: (left: Ref<number>, right: number | bigint): undefined => {
 		left.v = U8.wrappingShl(left.v, right);
 	} }).shlAssign(ref(() => {
 		return counted;
 	}, (value10: number) => {
 		counted = value10;
 	}), 3);
-	({ shrAssign: (left: Ref<number>, right: number): undefined => {
+	({ shrAssign: (left: Ref<number>, right: number | bigint): undefined => {
 		left.v = U8.wrappingShr(left.v, right);
 	} }).shrAssign(ref(() => {
 		return counted;
@@ -573,7 +553,7 @@ function wrapping(): undefined {
 	}), 1);
 	let v10!: Arguments;
 	const args19: [number] = [counted] satisfies [number];
-	const args20: Argument[] = [Fmt.arg(args19[0], U8.Display.fmt)] satisfies Argument[];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["assigned ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -665,9 +645,9 @@ function saturating(): undefined {
 		{ mul: I8.saturatingMul }.mul(big, small)
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], I8.Display.fmt),
-		Fmt.arg(args[1], I8.Display.fmt),
-		Fmt.arg(args[2], I8.Display.fmt)
+		Fmt.arg(args[0], RustString.unspecialized(I8.Display).fmt),
+		Fmt.arg(args[1], RustString.unspecialized(I8.Display).fmt),
+		Fmt.arg(args[2], RustString.unspecialized(I8.Display).fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
 		"add ",
@@ -716,7 +696,7 @@ function saturating(): undefined {
 	} }.div(-128, -1), { rem: (left: number, right: number) => {
 		return I8.rem(left, right, Location.std().library.saturatingRem);
 	} }.rem(big, 7)] satisfies [number, number];
-	const args4: Argument[] = [Fmt.arg(args3[0], I8.Display.fmt), Fmt.arg(args3[1], I8.Display.fmt)] satisfies Argument[];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I8.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"div ",
 		" rem ",
@@ -751,10 +731,10 @@ function saturating(): undefined {
 		I8.Not.not(big)
 	] satisfies [number, number, number, number];
 	const args6: Argument[] = [
-		Fmt.arg(args5[0], I8.Display.fmt),
-		Fmt.arg(args5[1], I8.Display.fmt),
-		Fmt.arg(args5[2], I8.Display.fmt),
-		Fmt.arg(args5[3], I8.Display.fmt)
+		Fmt.arg(args5[0], RustString.unspecialized(I8.Display).fmt),
+		Fmt.arg(args5[1], RustString.unspecialized(I8.Display).fmt),
+		Fmt.arg(args5[2], RustString.unspecialized(I8.Display).fmt),
+		Fmt.arg(args5[3], RustString.unspecialized(I8.Display).fmt)
 	] satisfies Argument[];
 	v3 = Fmt.compose([
 		"and ",
@@ -811,7 +791,7 @@ function saturating(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number, number] = [{ neg: I8.saturatingNeg }.neg(big), { neg: I8.saturatingNeg }.neg(-128)] satisfies [number, number];
-	const args8: Argument[] = [Fmt.arg(args7[0], I8.Display.fmt), Fmt.arg(args7[1], I8.Display.fmt)] satisfies Argument[];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(I8.Display).fmt), Fmt.arg(args7[1], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"neg ",
 		" neg min ",
@@ -840,7 +820,7 @@ function saturating(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [number] = [{ sub: U8.saturatingSub }.sub(3, 5)] satisfies [number];
-	const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["unsigned ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -855,7 +835,7 @@ function saturating(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [number, number] = [{ add: I8.saturatingAdd }.add(big, big), { sub: I8.saturatingSub }.sub(small, big)] satisfies [number, number];
-	const args12: Argument[] = [Fmt.arg(args11[0], I8.Display.fmt), Fmt.arg(args11[1], I8.Display.fmt)] satisfies Argument[];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(I8.Display).fmt), Fmt.arg(args11[1], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"by reference ",
 		" ",
@@ -941,7 +921,7 @@ function saturating(): undefined {
 	}), 1);
 	let v7!: Arguments;
 	const args13: [number] = [level] satisfies [number];
-	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["assigned ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -968,7 +948,7 @@ function saturating(): undefined {
 		Fmt.arg(args15[1], U32.Display.fmt),
 		Fmt.arg(args15[2], U32.Display.fmt),
 		Fmt.arg(args15[3], U32.Display.fmt),
-		Fmt.arg(args15[4], I32.Display.fmt)
+		Fmt.arg(args15[4], RustString.unspecialized(I32.Display).fmt)
 	] satisfies Argument[];
 	v8 = Fmt.compose([
 		"methods ",
@@ -1043,10 +1023,10 @@ function saturating(): undefined {
 		I32.saturatingAbs(-2147483648)
 	] satisfies [number, boolean, boolean, number];
 	const args18: Argument[] = [
-		Fmt.arg(args17[0], I32.Display.fmt),
+		Fmt.arg(args17[0], RustString.unspecialized(I32.Display).fmt),
 		Fmt.arg(args17[1], Bool.Display.fmt),
 		Fmt.arg(args17[2], Bool.Display.fmt),
-		Fmt.arg(args17[3], I32.Display.fmt)
+		Fmt.arg(args17[3], RustString.unspecialized(I32.Display).fmt)
 	] satisfies Argument[];
 	v9 = Fmt.compose([
 		"signs ",
@@ -1109,10 +1089,10 @@ function saturating(): undefined {
 		U8.reverseBits(1)
 	] satisfies [number, number, number, number];
 	const args20: Argument[] = [
-		Fmt.arg(args19[0], U8.Display.fmt),
-		Fmt.arg(args19[1], U8.Display.fmt),
-		Fmt.arg(args19[2], U16.Display.fmt),
-		Fmt.arg(args19[3], U8.Display.fmt)
+		Fmt.arg(args19[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args19[1], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args19[2], RustString.unspecialized(U16.Display).fmt),
+		Fmt.arg(args19[3], RustString.unspecialized(U8.Display).fmt)
 	] satisfies Argument[];
 	v10 = Fmt.compose([
 		"bits ",
@@ -1174,9 +1154,9 @@ function saturating(): undefined {
 		I16.saturatingPow(-3, 21)
 	] satisfies [number, number, number];
 	const args22: Argument[] = [
-		Fmt.arg(args21[0], I16.Display.fmt),
-		Fmt.arg(args21[1], I16.Display.fmt),
-		Fmt.arg(args21[2], I16.Display.fmt)
+		Fmt.arg(args21[0], RustString.unspecialized(I16.Display).fmt),
+		Fmt.arg(args21[1], RustString.unspecialized(I16.Display).fmt),
+		Fmt.arg(args21[2], RustString.unspecialized(I16.Display).fmt)
 	] satisfies Argument[];
 	v11 = Fmt.compose([
 		"pow ",
@@ -1255,8 +1235,8 @@ function saturating(): undefined {
 		128
 	] satisfies [number, bigint, number];
 	const args26: Argument[] = [
-		Fmt.arg(args25[0], I16.Display.fmt),
-		Fmt.arg(args25[1], U64.Display.fmt),
+		Fmt.arg(args25[0], RustString.unspecialized(I16.Display).fmt),
+		Fmt.arg(args25[1], RustString.unspecialized(U64.Display).fmt),
 		Fmt.arg(args25[2], U32.Display.fmt)
 	] satisfies Argument[];
 	v13 = Fmt.compose([
@@ -1307,7 +1287,7 @@ function formats(): undefined {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], I16.Display.fmt),
+		Fmt.arg(args[0], RustString.unspecialized(I16.Display).fmt),
 		Fmt.arg(args[0], I16.Debug.fmt),
 		Fmt.arg(args[0], I16.LowerHex.fmt),
 		Fmt.arg(args[0], I16.UpperHex.fmt),
@@ -1393,7 +1373,7 @@ function formats(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number] = [value] satisfies [number];
-	const args4: Argument[] = [Fmt.arg(args3[0], I16.Display.fmt)] satisfies Argument[];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I16.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		"| ",
@@ -1451,7 +1431,7 @@ function formats(): undefined {
 	let v3!: Arguments;
 	const args5: [number] = [level] satisfies [number];
 	const args6: Argument[] = [
-		Fmt.arg(args5[0], U8.Display.fmt),
+		Fmt.arg(args5[0], RustString.unspecialized(U8.Display).fmt),
 		Fmt.arg(args5[0], U8.Debug.fmt),
 		Fmt.arg(args5[0], U8.LowerHex.fmt),
 		Fmt.arg(args5[0], U8.Binary.fmt),
@@ -1568,8 +1548,8 @@ function formats(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string, string] = [shown<number>(9, U8.Display), shown<number>(-9, I8.Display)] satisfies [string, string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString, RustString] = [shown<number>(9, RustString.unspecialized(U8.Display)), shown<number>(-9, RustString.unspecialized(I8.Display))] satisfies [RustString, RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
 		" ",
@@ -1609,7 +1589,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u8>",
-		identity: "cf98ebda108689027fa28fa26cb7a2d9",
+		identity: "bde8cd9cc4b41e252d82070a1ca7c059",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sort(sorted, U8.PartialOrd, {
@@ -1618,7 +1598,7 @@ function values(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u8>",
-		identity: "cf98ebda108689027fa28fa26cb7a2d9",
+		identity: "bde8cd9cc4b41e252d82070a1ca7c059",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
@@ -1639,7 +1619,10 @@ function values(): undefined {
 	let v2!: Arguments;
 	const args3: [boolean, boolean, OrderingType] = [
 		Cmp.lt(U8.PartialOrd, 1, 2),
-		I8.PartialEq.eq(5, 5),
+		{
+			...I8.PartialEq,
+			isEq: true
+		}.eq(5, 5),
 		U8.Ord.cmp(1, 0)
 	] satisfies [boolean, boolean, OrderingType];
 	const args4: Argument[] = [
@@ -1690,7 +1673,7 @@ function values(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number, number] = [Cmp.max(4, 9, U8.Ord, U8.PartialOrd), Cmp.min(4, -9, I8.Ord, I8.PartialOrd)] satisfies [number, number];
-	const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt), Fmt.arg(args5[1], I8.Display.fmt)] satisfies Argument[];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args5[1], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"max ",
 		" min ",
@@ -1717,21 +1700,29 @@ function values(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const seen: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter([
+	const seen: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
 		1,
 		2,
 		1
-	] satisfies number[]), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+	] satisfies number[]), U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u32>",
-		identity: "18391995f9934e885a4466a1cc711528",
+		identity: "8cd8b2ddcad3fce06a3bef4955b532aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v4!: Arguments;
-	const args7: [number, boolean] = [HashSet.len(seen), HashSet.contains(seen, 2)] satisfies [number, boolean];
+	const args7: [number | bigint, boolean] = [IntegerCrossing.wideHybrid(HashSet.len(seen)), HashSet.containsBorrowed(seen, 2, { borrow: (value: number) => {
+		return value;
+	} }, U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [number | bigint, boolean];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"hashed ",
@@ -1796,16 +1787,16 @@ function values(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [number, number, number, bigint] = [
-		doubled(200, { add: U8.wrappingAdd }, U8.Clone, U8.Clone),
-		doubled(100, { add: I8.saturatingAdd }, I8.Clone, I8.Clone),
-		negated(1, { neg: U32.wrappingNeg }),
-		negated(-9223372036854775808n, { neg: I64.saturatingNeg })
+		doubled<number>(200, { add: U8.wrappingAdd }, U8.Clone, U8.Clone),
+		doubled<number>(100, { add: I8.saturatingAdd }, I8.Clone, I8.Clone),
+		negated<number>(1, { neg: U32.wrappingNeg }),
+		negated<bigint>(-9223372036854775808n, { neg: I64.saturatingNeg })
 	] satisfies [number, number, number, bigint];
 	const args12: Argument[] = [
-		Fmt.arg(args11[0], U8.Display.fmt),
-		Fmt.arg(args11[1], I8.Display.fmt),
-		Fmt.arg(args11[2], U32.Display.fmt),
-		Fmt.arg(args11[3], I64.Display.fmt)
+		Fmt.arg(args11[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args11[1], RustString.unspecialized(I8.Display).fmt),
+		Fmt.arg(args11[2], RustString.unspecialized(U32.Display).fmt),
+		Fmt.arg(args11[3], RustString.unspecialized(I64.Display).fmt)
 	] satisfies Argument[];
 	v6 = Fmt.compose([
 		"generic ",
@@ -1860,7 +1851,7 @@ function values(): undefined {
 		}
 	]);
 	print(v6);
-	const wrapped: number = Iter.sum(Vec.intoIter([200, 100] satisfies number[]), {
+	const wrapped: number = Iter.sum(Vec.intoIter<number>([200, 100] satisfies number[]), {
 		sumIdentity: U8.sumIdentity,
 		add: U8.wrappingAdd
 	});
@@ -1872,13 +1863,13 @@ function values(): undefined {
 		productIdentity: U8.productIdentity,
 		mul: U8.wrappingMul
 	});
-	const held: number = Iter.product(Vec.intoIter(Vec.made([300, 300] satisfies number[], {
+	const held: number = Iter.product(Vec.intoIter<number>(Vec.made([300, 300] satisfies number[], {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
 		name: "core::num::saturating::Saturating<u16>",
-		identity: "b388fce1b42cfec0489b99968aed9291",
+		identity: "e676221e05d9854bfeb5dbec07a662ef",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		productIdentity: U16.productIdentity,
@@ -1892,10 +1883,10 @@ function values(): undefined {
 		held
 	] satisfies [number, number, number, number];
 	const args14: Argument[] = [
-		Fmt.arg(args13[0], U8.Display.fmt),
-		Fmt.arg(args13[1], U8.Display.fmt),
-		Fmt.arg(args13[2], U8.Display.fmt),
-		Fmt.arg(args13[3], U16.Display.fmt)
+		Fmt.arg(args13[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args13[1], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args13[2], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args13[3], RustString.unspecialized(U16.Display).fmt)
 	] satisfies Argument[];
 	v7 = Fmt.compose([
 		"sums ",
@@ -1950,7 +1941,7 @@ function values(): undefined {
 		}
 	]);
 	print(v7);
-	const optional: Option<number> = Iter.sumOptions(Vec.intoIter([some(255), some(2)] satisfies Option<number>[]), {
+	const optional: Option<number> = Iter.sumOptions(Vec.intoIter<Option<number>>([some(255), some(2)] satisfies Option<number>[]), {
 		sumIdentity: U8.sumIdentity,
 		add: U8.wrappingAdd
 	});
@@ -1984,7 +1975,7 @@ export function panicCaseWrappingDividesByZero(): undefined {
 	const args: [number] = [{ div: (left: number, right: number) => {
 		return U32.wrappingDiv(left, right, Location.std().library.wrappingDiv);
 	} }.div(1, zero)] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -2010,7 +2001,7 @@ export function panicCaseWrappingRemainderByZero(): undefined {
 	}), 0n);
 	let v!: Arguments;
 	const args: [bigint] = [value] satisfies [bigint];
-	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -2031,7 +2022,7 @@ export function panicCaseSaturatingDividesByZero(): undefined {
 	const args: [number] = [{ div: (left: number, right: number) => {
 		return U8.saturatingDiv(left, right, Location.std().library.saturatingDiv);
 	} }.div(1, zero)] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -2052,7 +2043,7 @@ export function panicCaseSaturatingRemainderOverflows(): undefined {
 	const args: [number] = [{ rem: (left: number, right: number) => {
 		return I8.rem(left, right, Location.std().library.saturatingRem);
 	} }.rem(-128, minusOne)] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -2067,3 +2058,31 @@ export function panicCaseSaturatingRemainderOverflows(): undefined {
 	print(v);
 	return;
 }
+export const impl0 = { fmt: (arg0: Counters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Counters, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Counters): Counters => {
+	const copy: Counters = value;
+	return {
+		turns: copy.turns,
+		level: copy.level
+	} satisfies Counters;
+} };
+export const impl5 = { eq: (arg0: Counters, arg1: Counters, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
+	return cmp(arg0, arg1);
+} };
+export const impl9 = { hash: <__H>(arg0: Counters, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl10 = { default: () => {
+	return default_();
+} };

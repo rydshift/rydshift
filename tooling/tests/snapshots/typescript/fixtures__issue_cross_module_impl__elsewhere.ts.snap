@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { I64, Fmt, format, panicLiteral } from "@rydshift/mirror";
+import { I64, RustString, Fmt, panicLiteral } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export type Level = {
 	readonly tag: "Low";
@@ -10,19 +10,19 @@ export type Level = {
 	readonly tag: "High";
 	0: bigint;
 };
-export const Level = { described: function(self: Level): string {
+export const Level = { described: function(self: Level): RustString {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Low") {
 		matched = true;
-		return "low";
+		return RustString.from("low");
 	}
 	let by!: bigint;
 	if (!matched && true && self.tag === "High" && (by = self[0], true)) {
 		matched = true;
-		let v!: string;
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [bigint] = [by] satisfies [bigint];
-		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["high by ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -34,7 +34,7 @@ export const Level = { described: function(self: Level): string {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");

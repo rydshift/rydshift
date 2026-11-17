@@ -2,25 +2,32 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, Hasher, ArrayIter } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, Cmp, some, panicArguments, unwinding, Option, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType, Entry, BTreeEntry, Hasher, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_panic_drops.rs", 70, 33);
 const panicSite1 = Location.at("fixtures/src/closure_panic_drops.rs", 75, 33);
 const panicSite2 = Location.at("fixtures/src/closure_panic_drops.rs", 79, 37);
-const panicSite3 = Location.at("fixtures/src/closure_panic_drops.rs", 111, 13);
-const panicSite4 = Location.at("fixtures/src/closure_panic_drops.rs", 113, 9);
-const panicSite5 = Location.at("fixtures/src/closure_panic_drops.rs", 122, 13);
-const panicSite6 = Location.at("fixtures/src/closure_panic_drops.rs", 124, 9);
-const panicSite7 = Location.at("fixtures/src/closure_panic_drops.rs", 133, 13);
-const panicSite8 = Location.at("fixtures/src/closure_panic_drops.rs", 144, 13);
-const panicSite9 = Location.at("fixtures/src/closure_panic_drops.rs", 146, 9);
-const panicSite10 = Location.at("fixtures/src/closure_panic_drops.rs", 155, 13);
-const panicSite11 = Location.at("fixtures/src/closure_panic_drops.rs", 157, 9);
-const panicSite12 = Location.at("fixtures/src/closure_panic_drops.rs", 164, 53);
-const panicSite13 = Location.at("fixtures/src/closure_panic_drops.rs", 172, 13);
-const panicSite14 = Location.at("fixtures/src/closure_panic_drops.rs", 174, 9);
-const panicSite15 = Location.at("fixtures/src/closure_panic_drops.rs", 182, 13);
-const panicSite16 = Location.at("fixtures/src/closure_panic_drops.rs", 192, 13);
+const panicSite3 = Location.at("fixtures/src/closure_panic_drops.rs", 113, 13);
+const panicSite4 = Location.at("fixtures/src/closure_panic_drops.rs", 115, 9);
+const panicSite5 = Location.at("fixtures/src/closure_panic_drops.rs", 126, 13);
+const panicSite6 = Location.at("fixtures/src/closure_panic_drops.rs", 128, 9);
+const panicSite7 = Location.at("fixtures/src/closure_panic_drops.rs", 139, 13);
+const panicSite8 = Location.at("fixtures/src/closure_panic_drops.rs", 152, 13);
+const panicSite9 = Location.at("fixtures/src/closure_panic_drops.rs", 154, 13);
+const panicSite10 = Location.at("fixtures/src/closure_panic_drops.rs", 167, 13);
+const panicSite11 = Location.at("fixtures/src/closure_panic_drops.rs", 180, 13);
+const panicSite12 = Location.at("fixtures/src/closure_panic_drops.rs", 182, 9);
+const panicSite13 = Location.at("fixtures/src/closure_panic_drops.rs", 193, 13);
+const panicSite14 = Location.at("fixtures/src/closure_panic_drops.rs", 195, 9);
+const panicSite15 = Location.at("fixtures/src/closure_panic_drops.rs", 205, 34);
+const panicSite16 = Location.at("fixtures/src/closure_panic_drops.rs", 216, 13);
+const panicSite17 = Location.at("fixtures/src/closure_panic_drops.rs", 218, 9);
+const panicSite18 = Location.at("fixtures/src/closure_panic_drops.rs", 231, 13);
+const panicSite19 = Location.at("fixtures/src/closure_panic_drops.rs", 244, 13);
+const panicSite20 = Location.at("fixtures/src/closure_panic_drops.rs", 256, 9);
+const panicSite21 = Location.at("fixtures/src/closure_panic_drops.rs", 266, 9);
+const panicSite22 = Location.at("fixtures/src/closure_panic_drops.rs", 274, 13);
+const panicSite23 = Location.at("fixtures/src/closure_panic_drops.rs", 284, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -65,6 +72,16 @@ function dropGlue9(value: HashMap<number, Noisy, RandomState>): void {
 		dropGlue0(entry[1]);
 	}
 }
+function dropGlue10(value: HashSet<Tagged, BuildHasherDefault>): void {
+	for (const entry of value) {
+		dropGlue4(entry);
+	}
+}
+function dropGlue11(value: BinaryHeap<Tagged>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue4(element);
+	});
+}
 type Noisy = {
 	0: number;
 };
@@ -87,15 +104,13 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, (argument0) => {
-		return { 0: argument0 };
-	}), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$14629720482148429004_28766), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "25b1c0a33268bd75fbf81a7aea99f6c2",
+		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -103,26 +118,20 @@ type Key = {
 	0: number;
 };
 export function eq(self: Key, other: Key): boolean {
-	return U8.PartialEq.eq(self[0], other[0]);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl2 = { eq: (arg0: Key, arg1: Key) => {
-	return eq(arg0, arg1);
-} };
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
 export function partialCmp(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp(self, other));
 }
-export const impl4 = { partialCmp: (arg0: Key, arg1: Key) => {
-	return partialCmp(arg0, arg1);
-} };
 export function cmp(self: Key, other: Key): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
-export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
-	return cmp(arg0, arg1);
-} };
 export function drop_2(self: Key): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -146,30 +155,21 @@ type Tagged = {
 	1: number;
 };
 export function eq2(self: Tagged, other: Tagged): boolean {
-	return U8.PartialEq.eq(self[0], other[0]);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl7 = { eq: (arg0: Tagged, arg1: Tagged) => {
-	return eq2(arg0, arg1);
-} };
 export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
 	return some(cmp2(self, other));
 }
-export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged) => {
-	return partialCmp2(arg0, arg1);
-} };
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
-export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
-	return cmp2(arg0, arg1);
-} };
 export function hash<H>(self: Tagged, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self[0], state);
 	return;
 }
-export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
-	return hash(arg0, arg1, drop0);
-} };
 export function drop_3(self: Tagged): undefined {
 	let v!: Arguments;
 	const args: [number, number] = [self[0], self[1]] satisfies [number, number];
@@ -203,8 +203,10 @@ export function drop_3(self: Tagged): undefined {
 	return;
 }
 function keys(): undefined {
-	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(10, 14)), dropGlue0);
-	let s!: (arg0: Noisy) => Key;
+	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(10, 14)), dropGlue0);
+	let s!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Key;
+	}["call"];
 	let live = true;
 	{
 		let unwound = false;
@@ -253,8 +255,10 @@ function keys(): undefined {
 			print(v);
 			live2 = false;
 			dropGlue2(largest);
-			const held2: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(20, 24)), dropGlue0);
-			let s2!: (arg0: Noisy) => Key;
+			const held2: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(20, 24)), dropGlue0);
+			let s2!: {
+				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Key;
+			}["call"];
 			let live3 = true;
 			{
 				let unwound2 = false;
@@ -303,16 +307,19 @@ function keys(): undefined {
 					print(v2);
 					live4 = false;
 					dropGlue2(smallest);
-					let values: Noisy[] = noisy(Range.new(30, 34));
+					let values: Noisy[] = noisy(Range.new<number>(30, 34));
 					let live5 = true;
 					{
 						let unwound3 = false;
 						try {
 							Vec.dedupByKeyObjects(values, (noisy6: Noisy): Key => {
 								return { 0: U8.div(noisy6[0], 2, panicSite2) } satisfies Key;
-							}, impl2, dropGlue0, dropGlue1);
+							}, {
+								...impl2,
+								isEq: true
+							}, dropGlue0, dropGlue1);
 							let v3!: Arguments;
-							const args5: [number] = [Vec.len(values)] satisfies [number];
+							const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
 							const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["deduplicated ", "\n"], args6, [{
 								arg: 0,
@@ -379,7 +386,7 @@ function keys(): undefined {
 	}
 }
 function sets(): undefined {
-	const ordered: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Vec.intoIter([
+	const ordered: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<[number, number]>([
 		[1, 50] satisfies [number, number],
 		[2, 51] satisfies [number, number],
 		[1, 52] satisfies [number, number]
@@ -392,13 +399,16 @@ function sets(): undefined {
 			0: value,
 			1: tag
 		} satisfies Tagged;
-	}), impl10, impl9, impl7, {
+	}), impl10, impl9, {
+		...impl7,
+		isEq: true
+	}, {
 		size: 2,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "7b9556259bf7535e2d98b15b2e5fca0d",
+		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	let live = true;
@@ -406,7 +416,7 @@ function sets(): undefined {
 		let unwound2 = false;
 		try {
 			let v!: Arguments;
-			const args: [number] = [BTreeSet.len(ordered)] satisfies [number];
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeSet.len(ordered))] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["ordered ", "\n"], args2, [{
 				arg: 0,
@@ -422,7 +432,7 @@ function sets(): undefined {
 			print(v);
 			live = false;
 			dropGlue5(ordered);
-			const hashed: HashSet<Tagged, RandomState> = Iter.collectHashSet(Iter.map(Vec.intoIter([[1, 60] satisfies [number, number], [1, 61] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): Tagged => {
+			const hashed: HashSet<Tagged, RandomState> = Iter.collectHashSet(Iter.map(Vec.intoIter<[number, number]>([[1, 60] satisfies [number, number], [1, 61] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): Tagged => {
 				let value2!: number;
 				let tag2!: number;
 				const patternValue2 = parameter2;
@@ -431,13 +441,16 @@ function sets(): undefined {
 					0: value2,
 					1: tag2
 				} satisfies Tagged;
-			}), impl11, impl7, RandomState.Default, RandomState.BuildHasher, {
+			}), impl11, {
+				...impl7,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
 				size: 2,
 				align: 1,
 				copy: false,
 				freeze: true,
 				name: "fixtures::closure_panic_drops::Tagged",
-				identity: "7b9556259bf7535e2d98b15b2e5fca0d",
+				identity: "f9f4b374e0dec01c35ad2f949eda55c0",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue4);
 			let live2 = true;
@@ -445,7 +458,7 @@ function sets(): undefined {
 				let unwound = false;
 				try {
 					let v2!: Arguments;
-					const args3: [number] = [HashSet.len(hashed)] satisfies [number];
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(hashed))] satisfies [number | bigint];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["hashed ", "\n"], args4, [{
 						arg: 0,
@@ -504,16 +517,72 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseVecRetainPanics(): undefined {
-	let values: Noisy[] = noisy(Range.new(0, 5));
+	let values: Noisy[] = noisy(Range.new<number>(0, 5));
 	{
-		let unwound = false;
+		let unwound3 = false;
 		try {
-			Vec.retain(values, (noisy2: Noisy): boolean => {
-				if (U8.PartialEq.eq(noisy2[0], 3)) {
-					let v!: Arguments;
-					const args: [number] = [noisy2[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["retained ", ""], args2, [{
+			const capture: Noisy = { 0: 100 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: Noisy[] = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((noisy2: Noisy): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(noisy2[0], 3)) {
+							let v!: Arguments;
+							const args: [number] = [noisy2[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite3);
+						}
+						return {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(U8.rem(noisy2[0], 2, panicSite4), 0);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = Vec.retain(s, closure, dropGlue0);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -524,50 +593,104 @@ export function panicCaseVecRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite3);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite4), 0);
-			}, dropGlue0);
-			let v2!: Arguments;
-			const args3: [number] = [Vec.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue3(values);
 			});
-			throw thrown;
+			throw thrown3;
 		} finally {
-			if (!unwound) {
+			if (!unwound3) {
 				dropGlue3(values);
 			}
 		}
 	}
 }
 export function panicCaseVecRetainMutPanics(): undefined {
-	let values: Noisy[] = noisy(Range.new(10, 15));
+	let values: Noisy[] = noisy(Range.new<number>(10, 15));
 	{
-		let unwound = false;
+		let unwound3 = false;
 		try {
-			Vec.retainMutObjects(values, (noisy2: Noisy): boolean => {
-				if (U8.PartialEq.eq(noisy2[0], 13)) {
-					let v!: Arguments;
-					const args: [number] = [noisy2[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["retained ", ""], args2, [{
+			const capture: Noisy = { 0: 101 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: Noisy[] = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((noisy2: Noisy): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(noisy2[0], 13)) {
+							let v!: Arguments;
+							const args: [number] = [noisy2[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite5);
+						}
+						return {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(U8.rem(noisy2[0], 2, panicSite6), 0);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = Vec.retainMutObjects(s, closure, dropGlue0);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -578,34 +701,32 @@ export function panicCaseVecRetainMutPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite5);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite6), 0);
-			}, dropGlue0);
-			let v2!: Arguments;
-			const args3: [number] = [Vec.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue3(values);
 			});
-			throw thrown;
+			throw thrown3;
 		} finally {
-			if (!unwound) {
+			if (!unwound3) {
 				dropGlue3(values);
 			}
 		}
@@ -732,22 +853,91 @@ export function panicCaseVecDedupByPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "25b1c0a33268bd75fbf81a7aea99f6c2",
+		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound5 = false;
+		let unwound7 = false;
 		try {
-			Vec.dedupByObjects(values, (later: Noisy, earlier: Noisy): boolean => {
-				if (U8.PartialEq.eq(later[0], 21) && U8.PartialEq.eq(earlier[0], 21)) {
-					let v!: Arguments;
-					const args: [number, number] = [later[0], earlier[0]] satisfies [number, number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose([
-						"compared ",
-						" ",
-						""
-					], args2, [{
+			const capture: Noisy = { 0: 102 } satisfies Noisy;
+			let live5 = true;
+			{
+				let unwound6 = false;
+				try {
+					const s11: Noisy[] = values;
+					live5 = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((later: Noisy, earlier: Noisy): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(later[0], 21) && {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(earlier[0], 21)) {
+							let v!: Arguments;
+							const args: [number, number] = [later[0], earlier[0]] satisfies [number, number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose([
+								"compared ",
+								" ",
+								""
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite7);
+						}
+						return {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(later[0], earlier[0]);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound5 = false;
+						try {
+							v2 = Vec.dedupByObjects(s11, closure, dropGlue0);
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								Closure.drop(closure);
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -757,8 +947,106 @@ export function panicCaseVecDedupByPanics(): undefined {
 						width: null,
 						precision: null,
 						debugHex: null
-					}, {
-						arg: 1,
+					}]);
+					print(v3);
+					return;
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live5) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live5) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				dropGlue3(values);
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				dropGlue3(values);
+			}
+		}
+	}
+}
+export function panicCaseVecDedupByKeyPanics(): undefined {
+	let values: Noisy[] = noisy(Range.new<number>(23, 28));
+	{
+		let unwound3 = false;
+		try {
+			const capture: Noisy = { 0: 103 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: Noisy[] = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Key;
+					}["call"] = Closure.owning((noisy2: Noisy): Key => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(noisy2[0], 26)) {
+							let v!: Arguments;
+							const args: [number] = [noisy2[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["keyed ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite8);
+						}
+						return { 0: U8.div(noisy2[0], 2, panicSite9) } satisfies Key;
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = Vec.dedupByKeyObjects(s, closure, {
+								...impl2,
+								isEq: true
+							}, dropGlue0, dropGlue1);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
+						arg: 0,
 						fill: " ",
 						align: null,
 						sign: null,
@@ -768,58 +1056,215 @@ export function panicCaseVecDedupByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite7);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return U8.PartialEq.eq(later[0], earlier[0]);
-			}, dropGlue0);
-			let v2!: Arguments;
-			const args3: [number] = [Vec.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue3(values);
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
+				dropGlue3(values);
+			}
+		}
+	}
+}
+export function panicCaseVecResizeWithPanics(): undefined {
+	let values: Noisy[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Noisy",
+		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies Noisy[];
+	{
+		let unwound3 = false;
+		try {
+			const capture: Noisy = { 0: 104 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					let made: number = 0;
+					const s: Noisy[] = values;
+					const s2 = IntegerCrossing.narrowHybrid(2);
+					live = false;
+					const capture2: Noisy = capture;
+					let made2: number = made;
+					let owned = true;
+					const closure: {
+						"call"(caller0?: Location, traitCaller?: Location): Noisy;
+					}["call"] = Closure.owning((): Noisy => {
+						made2 = U8.saturatingAdd(made2, 1);
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(made2, 2)) {
+							panicArguments(Fmt.compose(["resize maker"], [], []), panicSite10);
+						}
+						return { 0: 105 } satisfies Noisy;
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v!: undefined;
+					{
+						let unwound = false;
+						try {
+							v = Vec.resizeWith(s, s2, closure, dropGlue0);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v2!: Arguments;
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["unreachable ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue3(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
 				dropGlue3(values);
 			}
 		}
 	}
 }
 export function panicCaseDequeRetainPanics(): undefined {
-	let values: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter(noisy(Range.new(30, 35)), dropGlue0), {
+	let values: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter<Noisy>(noisy(Range.new<number>(30, 35)), dropGlue0), {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Noisy",
-		identity: "25b1c0a33268bd75fbf81a7aea99f6c2",
+		identity: "f3edd2f3bf2cd4ff2692468ef74faabc",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
-		let unwound = false;
+		let unwound3 = false;
 		try {
-			VecDeque.retain(values, (noisy2: Noisy): boolean => {
-				if (U8.PartialEq.eq(noisy2[0], 33)) {
-					let v!: Arguments;
-					const args: [number] = [noisy2[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["retained ", ""], args2, [{
+			const capture: Noisy = { 0: 106 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: VecDeque<Noisy> = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((noisy2: Noisy): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(noisy2[0], 33)) {
+							let v!: Arguments;
+							const args: [number] = [noisy2[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite11);
+						}
+						return {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(U8.rem(noisy2[0], 2, panicSite12), 0);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = VecDeque.retain(s, closure, dropGlue0);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(VecDeque.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -830,60 +1275,117 @@ export function panicCaseDequeRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite8);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite9), 0);
-			}, dropGlue0);
-			let v2!: Arguments;
-			const args3: [number] = [VecDeque.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue7(values);
 			});
-			throw thrown;
+			throw thrown3;
 		} finally {
-			if (!unwound) {
+			if (!unwound3) {
 				dropGlue7(values);
 			}
 		}
 	}
 }
 export function panicCaseBtreeMapRetainPanics(): undefined {
-	let values: BTreeMap<number, Noisy> = Iter.collectBTreeMap(Iter.map(Range.new(40, 45), (key: number): [number, Noisy] => {
+	let values: BTreeMap<number, Noisy> = Iter.collectBTreeMap(Iter.map(Range.new<number>(40, 45), (key: number): [number, Noisy] => {
 		return [key, { 0: key } satisfies Noisy] satisfies [number, Noisy];
-	}), U8.Ord, U8.PartialEq, {
+	}), U8.Ord, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
 		size: 2,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "874154ced4b08b4da9d907d98957b3a3",
+		identity: "8d6a398868d999ab6fe60863e8d41340",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
-		let unwound = false;
+		let unwound3 = false;
 		try {
-			BTreeMap.retainValue(values, (key2: number, _: Noisy): boolean => {
-				if (U8.PartialEq.eq(key2, 43)) {
-					let v!: Arguments;
-					const args: [number] = [key2] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["retained ", ""], args2, [{
+			const capture: Noisy = { 0: 107 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeMap<number, Noisy> = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: number, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((key2: number, _: Noisy): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(key2, 43)) {
+							let v!: Arguments;
+							const args: [number] = [key2] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite13);
+						}
+						return {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(U8.rem(key2, 2, panicSite14), 0);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = BTreeMap.retainValue(s, closure, { value: dropGlue0 });
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeMap.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -894,59 +1396,113 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite10);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return U8.PartialEq.eq(U8.rem(key2, 2, panicSite11), 0);
-			}, { value: dropGlue0 });
-			let v2!: Arguments;
-			const args3: [number] = [BTreeMap.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue8(values);
 			});
-			throw thrown;
+			throw thrown3;
 		} finally {
-			if (!unwound) {
+			if (!unwound3) {
 				dropGlue8(values);
 			}
 		}
 	}
 }
 export function panicCaseHashMapRetainPanics(): undefined {
-	let values: HashMap<number, Noisy, RandomState> = HashMap.from([[50, { 0: 50 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], U8.Hash, U8.PartialEq, {
+	let values: HashMap<number, Noisy, RandomState> = HashMap.from([[50, { 0: 50 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
 		size: 2,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "874154ced4b08b4da9d907d98957b3a3",
+		identity: "8d6a398868d999ab6fe60863e8d41340",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue0 });
 	{
-		let unwound = false;
+		let unwound3 = false;
 		try {
-			HashMap.retainValue(values, (key: number, _: Noisy): boolean => {
-				let b: boolean = Cmp.ne(U8.PartialEq, key, 50);
-				let v!: Arguments;
-				if (!b) {
-					const args: [number] = [key] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["retained ", ""], args2, [{
+			const capture: Noisy = { 0: 108 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: HashMap<number, Noisy, RandomState> = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: number, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((key: number, _: Noisy): boolean => {
+						let b: boolean = Cmp.ne({
+							...U8.PartialEq,
+							isEq: true
+						}, key, 50);
+						let v!: Arguments;
+						if (!b) {
+							const args: [number] = [key] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite15);
+						}
+						return b;
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = HashMap.retainValue(s, closure, { value: dropGlue0 });
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -957,63 +1513,120 @@ export function panicCaseHashMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite12);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return b;
-			}, { value: dropGlue0 });
-			let v2!: Arguments;
-			const args3: [number] = [HashMap.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue9(values);
 			});
-			throw thrown;
+			throw thrown3;
 		} finally {
-			if (!unwound) {
+			if (!unwound3) {
 				dropGlue9(values);
 			}
 		}
 	}
 }
 export function panicCaseBtreeSetRetainPanics(): undefined {
-	let values: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Range.new(60, 65), (value: number): Tagged => {
+	let values: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Range.new<number>(60, 65), (value: number): Tagged => {
 		return {
 			0: value,
 			1: value
 		} satisfies Tagged;
-	}), impl10, impl9, impl7, {
+	}), impl10, impl9, {
+		...impl7,
+		isEq: true
+	}, {
 		size: 2,
 		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "7b9556259bf7535e2d98b15b2e5fca0d",
+		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	{
-		let unwound = false;
+		let unwound3 = false;
 		try {
-			BTreeSet.retain(values, (tagged: Tagged): boolean => {
-				if (U8.PartialEq.eq(tagged[0], 63)) {
-					let v!: Arguments;
-					const args: [number] = [tagged[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["retained ", ""], args2, [{
+			const capture: Noisy = { 0: 109 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeSet<Tagged> = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((tagged: Tagged): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tagged[0], 63)) {
+							let v!: Arguments;
+							const args: [number] = [tagged[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite16);
+						}
+						return {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(U8.rem(tagged[0], 2, panicSite17), 0);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = BTreeSet.retain(s, closure, dropGlue4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeSet.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -1024,48 +1637,487 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite13);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
 				}
-				return U8.PartialEq.eq(U8.rem(tagged[0], 2, panicSite14), 0);
-			}, dropGlue4);
-			let v2!: Arguments;
-			const args3: [number] = [BTreeSet.len(values)] satisfies [number];
-			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			print(v2);
-			return;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue5(values);
 			});
-			throw thrown;
+			throw thrown3;
 		} finally {
-			if (!unwound) {
+			if (!unwound3) {
 				dropGlue5(values);
 			}
 		}
 	}
 }
+export function panicCaseHashSetRetainPanics(): undefined {
+	let values: HashSet<Tagged, BuildHasherDefault> = Iter.collectHashSet(Iter.map(Range.new<number>(65, 70), (value: number): Tagged => {
+		return {
+			0: value,
+			1: value
+		} satisfies Tagged;
+	}), impl11, {
+		...impl7,
+		isEq: true
+	}, BuildHasherDefault.Default, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}), {
+		size: 2,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Tagged",
+		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE, dropGlue4);
+	{
+		let unwound3 = false;
+		try {
+			const capture: Noisy = { 0: 110 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: HashSet<Tagged, BuildHasherDefault> = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((tagged: Tagged): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tagged[0], 67)) {
+							let v!: Arguments;
+							const args: [number] = [tagged[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite18);
+						}
+						return true;
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = HashSet.retain(s, closure, dropGlue4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue10(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue10(values);
+			}
+		}
+	}
+}
+export function panicCaseHeapRetainPanics(): undefined {
+	let values: BinaryHeap<Tagged> = Iter.collectBinaryHeap(Iter.map(Range.new<number>(70, 75), (value: number): Tagged => {
+		return {
+			0: value,
+			1: value
+		} satisfies Tagged;
+	}), impl9, {
+		size: 2,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Tagged",
+		identity: "f9f4b374e0dec01c35ad2f949eda55c0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue4);
+	{
+		let unwound3 = false;
+		try {
+			const capture: Noisy = { 0: 111 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: BinaryHeap<Tagged> = values;
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"] = Closure.owning((tagged: Tagged): boolean => {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tagged[0], 72)) {
+							let v!: Arguments;
+							const args: [number] = [tagged[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["retained ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite19);
+						}
+						return true;
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: undefined;
+					{
+						let unwound = false;
+						try {
+							v2 = BinaryHeap.retain(s, closure, dropGlue4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue11(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue11(values);
+			}
+		}
+	}
+}
+export function panicCaseHashEntryClosurePanics(): undefined {
+	let values: HashMap<number, Noisy, RandomState> = HashMap.new(U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 2,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "(u8, fixtures::closure_panic_drops::Noisy)",
+		identity: "8d6a398868d999ab6fe60863e8d41340",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+	{
+		let unwound3 = false;
+		try {
+			const capture: Noisy = { 0: 112 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: Entry<number, Noisy> = HashMap.entry(values, 1, { value: dropGlue0 });
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(caller0?: Location, traitCaller?: Location): Noisy;
+					}["call"] = Closure.owning((): Noisy => {
+						panicArguments(Fmt.compose(["hash entry maker"], [], []), panicSite20);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v!: Noisy;
+					{
+						let unwound = false;
+						try {
+							v = HashMap.orInsertWithValue(s, closure);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v2!: Arguments;
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(values))] satisfies [number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["unreachable ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue9(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue9(values);
+			}
+		}
+	}
+}
+export function panicCaseBtreeEntryClosurePanics(): undefined {
+	let values: BTreeMap<number, Noisy> = BTreeMap.new(U8.Ord) satisfies BTreeMap<number, Noisy>;
+	{
+		let unwound3 = false;
+		try {
+			const capture: Noisy = { 0: 113 } satisfies Noisy;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeEntry<number, Noisy> = BTreeMap.entry(values, 1);
+					live = false;
+					const capture2: Noisy = capture;
+					let owned = true;
+					const closure: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+					}["call"] = Closure.owning((key: number): Noisy => {
+						let v!: Arguments;
+						const args: [number] = [key] satisfies [number];
+						const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
+						v = Fmt.compose(["tree entry maker ", ""], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						panicArguments(v, panicSite21);
+					}, (): void => {
+						if (owned) {
+							dropGlue0(capture2);
+						}
+					});
+					let v2!: Noisy;
+					{
+						let unwound = false;
+						try {
+							v2 = BTreeMap.orInsertWithKeyValue(s, closure);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeMap.len(values))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(capture);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(capture);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue8(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue8(values);
+			}
+		}
+	}
+}
 export function panicCaseMinByPanics(): undefined {
-	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(70, 74)), dropGlue0);
-	let s!: (arg0: Noisy, arg1: Noisy) => OrderingType;
+	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(70, 74)), dropGlue0);
+	let s!: {
+		"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"];
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			s = (left: Noisy, right: Noisy): OrderingType => {
-				if (U8.PartialEq.eq(right[0], 72)) {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(right[0], 72)) {
 					let v!: Arguments;
 					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -1094,7 +2146,7 @@ export function panicCaseMinByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite15);
+					panicArguments(v, panicSite22);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -1149,14 +2201,19 @@ export function panicCaseMinByPanics(): undefined {
 	}
 }
 export function panicCaseMinByKeyPanics(): undefined {
-	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(80, 84)), dropGlue0);
-	let s!: (arg0: Noisy) => Key;
+	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(80, 84)), dropGlue0);
+	let s!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Key;
+	}["call"];
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): Key => {
-				if (U8.PartialEq.eq(noisy2[0], 82)) {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(noisy2[0], 82)) {
 					let v!: Arguments;
 					const args: [number] = [noisy2[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1171,7 +2228,7 @@ export function panicCaseMinByKeyPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite16);
+					panicArguments(v, panicSite23);
 				}
 				return { 0: noisy2[0] } satisfies Key;
 			};
@@ -1225,3 +2282,30 @@ export function panicCaseMinByKeyPanics(): undefined {
 		}
 	}
 }
+export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export const impl7 = { eq: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
+	return cmp2(arg0, arg1);
+} };
+export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+const pointed$14629720482148429004_28766: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:28766", pointed$14629720482148429004_28766);

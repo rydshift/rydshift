@@ -371,7 +371,10 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [boolean, boolean] = [Cmp.gt(Duration.PartialOrd, second, half), Duration.PartialEq.eq(Duration.fromMillis(1000n), second)] satisfies [boolean, boolean];
+	const args17: [boolean, boolean] = [Cmp.gt(Duration.PartialOrd, second, half), {
+		...Duration.PartialEq,
+		isEq: true
+	}.eq(Duration.fromMillis(1000n), second)] satisfies [boolean, boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",

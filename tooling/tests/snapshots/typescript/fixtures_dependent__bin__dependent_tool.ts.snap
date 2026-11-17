@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./dependent_tool.std-locations.ts";
 import { U32, Fmt, print, Process } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { Counter } from "../deps/fixtures_dependency_base-0.1.0/index.ts";
+import { Counter } from "../deps/fixtures_dependency_base-0.1.0-a661fefb1c84f78a/index.ts";
 function main(): undefined {
 	let counter: Counter = Counter.make();
 	Counter.bump(counter);

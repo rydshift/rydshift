@@ -1,0 +1,258 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Fmt, print, ok, err, panicLiteral, unwinding, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/custom_try.rs", 34, 26);
+const panicSite1 = Location.at("fixtures/src/custom_try.rs", 46, 27);
+function dropGlue1<T>(value: Result<T, number>, drop0?: (value: T) => void): void {
+	if (value.ok) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} else {}
+}
+function dropGlue0<T>(value: Outcome<T>, drop0?: (value: T) => void): void {
+	dropGlue1(value[0], drop0);
+}
+type Outcome<T> = {
+	0: Result<T, number>;
+};
+export function fromOutput<T>(output: T, drop0?: (value: T) => void): Outcome<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return { 0: ok(output) } satisfies Outcome<T>;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(output);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(output);
+					}
+				}
+			}
+		}
+	}
+}
+export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<T, Result<never, number>> {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			let matched: boolean = false;
+			let value!: T;
+			let live = false;
+			if (!matched && true && self[0].ok && (value = self[0].value, live = true, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						live = false;
+						return ok(value);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live) {
+								if (drop0 !== void 0) {
+									drop0(value);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live) {
+								if (drop0 !== void 0) {
+									drop0(value);
+								}
+							}
+						}
+					}
+				}
+			}
+			let error!: number;
+			if (!matched && true && !self[0].ok && (error = self[0].error, true)) {
+				matched = true;
+				return err(err(error));
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (self[0].ok) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self[0].value);
+						}
+					}
+				} else {
+					dropGlue1(self[0], drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (self[0].ok) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self[0].value);
+						}
+					}
+				} else {
+					dropGlue1(self[0], drop0);
+				}
+			}
+		}
+	}
+}
+export function fromResidual<T>(residual: Result<never, number>, drop0?: (value: T) => void): Outcome<T> {
+	let matched: boolean = false;
+	let never_!: never;
+	if (!matched && true && residual.ok && (never_ = residual.value, true)) {
+		matched = true;
+		let matched2: boolean = false;
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let error!: number;
+	if (!matched && true && !residual.ok && (error = residual.error, true)) {
+		matched = true;
+		return { 0: err(error) } satisfies Outcome<T>;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function addOne(value: Outcome<number>): Outcome<number> {
+	let v!: number;
+	let patternValue: Result<number, Result<never, number>> = branch<number>(value);
+	let matched: boolean = false;
+	let residual!: Result<never, number>;
+	if (!matched && true && !patternValue.ok && (residual = { ...patternValue.error }, true)) {
+		matched = true;
+		return fromResidual<number>(residual);
+	}
+	let val!: number;
+	if (!matched && true && patternValue.ok && (val = patternValue.value, true)) {
+		matched = true;
+		v = val;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return fromOutput<number>(I32.Add.add(v, 1, panicSite0));
+}
+function show(value: Outcome<number>): undefined {
+	let matched: boolean = false;
+	let value2!: number;
+	if (!matched && true && value[0].ok && (value2 = value[0].value, true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number] = [value2] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["ok ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	let error!: number;
+	if (!matched && true && !value[0].ok && (error = value[0].error, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [number] = [error] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["err ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function incrementFlow(value: Result<number, number>): Result<number, number> {
+	const try_: Result<number, number> = { ...value };
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const inner: number = try_.value;
+	return ok(U8.Add.add(inner, 1, panicSite1));
+}
+function showFlow(value: Result<number, number>): undefined {
+	let matched: boolean = false;
+	let value2!: number;
+	if (!matched && true && value.ok && (value2 = value.value, true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number] = [value2] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["continue ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	let value3!: number;
+	if (!matched && true && !value.ok && (value3 = value.error, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [number] = [value3] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["break ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	show(addOne({ 0: ok(4) } satisfies Outcome<number>));
+	show(addOne({ 0: err(7) } satisfies Outcome<number>));
+	showFlow(incrementFlow(ok(4)));
+	showFlow(incrementFlow(err(7)));
+	return;
+}

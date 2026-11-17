@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Closure, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
 import { impl6 as impl6_2, impl7 as impl7_2, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -666,10 +666,14 @@ export function shape2<
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): [number | bigint, Option<Associated0>] {
-	return [N, Option.map(Vec.first(self), (argument0: T): Associated0 => {
-		return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
-	})] satisfies [number | bigint, Option<Associated0>];
+}, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, Option<Associated0>] {
+	return [N, Option.map(Vec.first(self), (Island.instanceValue("1743228593190514389:13999:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"])] satisfies [number | bigint, Option<Associated0>];
 }
 export function described2<
 	T,
@@ -683,7 +687,7 @@ export function described2<
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): RustString {
+}, layout0: SortLayout, drop0?: (value: T) => void): RustString {
 	return withShape(self, (shape4: [number | bigint, Option<Associated0>]): RustString => {
 		let v!: RustString;
 		let v2!: Arguments;
@@ -716,7 +720,7 @@ export function described2<
 		}]);
 		v = RustString.format(v2);
 		return v;
-	}, impl14(N, dictionary1, drop0), (value: T[]): void => {
+	}, impl14(N, dictionary1, layout0, drop0), (value: T[]): void => {
 		dropGlue0(value, drop0);
 	});
 }
@@ -895,6 +899,18 @@ function first<
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
@@ -940,11 +956,23 @@ function total<
 		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
 		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: S) => void): number {
+}, layout0: SortLayout, drop0?: (value: S) => void): number {
 	const held: Associated0 = dictionary1.bytes(source, panicSite10);
 	let s!: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -953,9 +981,13 @@ function total<
 	{
 		let unwound = false;
 		try {
-			s = (argument0_: number): number => {
-				return U32.cast(argument0_, "u8");
-			};
+			s = (Island.instanceValue("1743228593190514389:14151:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+				return (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				};
+			}) as unknown) as {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -989,6 +1021,18 @@ export function largestItem<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -1017,6 +1061,18 @@ export function largestItem<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -1224,6 +1280,18 @@ export function itemAt<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -1252,6 +1320,18 @@ export function itemAt<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -1288,6 +1368,18 @@ export function sum1<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -1316,6 +1408,18 @@ export function sum1<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -1493,6 +1597,18 @@ export function joined<
 	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown): boolean;
+	"all"?(iterator: Self, value: unknown): boolean;
+	"find"?(iterator: Self, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown): undefined;
+	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -1521,6 +1637,18 @@ export function joined<
 		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown): boolean;
+		"all"?(iterator: Self, value: unknown): boolean;
+		"find"?(iterator: Self, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown): undefined;
+		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -1678,6 +1806,18 @@ export function pick<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -1766,7 +1906,7 @@ function louds(names: string[] | SliceMut<string>): ArrayIter<Loud> {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Loud",
-		identity: "9a9c959339e2d14ff422fa11ae43a275",
+		identity: "73a8d1d3932ea33c67876ac8048cb031",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue5);
 }
@@ -1827,8 +1967,9 @@ export function scaled2(self: Offset, N: number): number {
 	return U32.Add.add(U32.Mul.mul(self[0], N, panicSite15), 1, panicSite15);
 }
 export function padded3(self: Offset, N: number | bigint): number[] {
+	const self2: Offset = self;
 	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number => {
-		return U32.Add.add(self[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite16);
+		return U32.Add.add(self2[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite16);
 	}, (call) => {
 		return (argument) => {
 			return call(IntegerCrossing.wideHybrid(argument));
@@ -1940,8 +2081,24 @@ export function main(): undefined {
 			3,
 			4,
 			5
-		] satisfies number[], 3, impl13),
-		shape3<number, number[], number, [number | bigint, Option<number>]>([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl13, impl14(2, impl13))
+		] satisfies number[], 3, impl13, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		shape3<number, number[], number, [number | bigint, Option<number>]>([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl13, impl14(2, impl13, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))
 	] satisfies [number, [number | bigint, Option<number>], [number, [number | bigint, Option<number>]]];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], U16.Debug.fmt),
@@ -1994,10 +2151,34 @@ export function main(): undefined {
 	const args7: [RustString, RustString, RustString, RustString] = [
 		shown(Array.from({ length: 2 }, () => {
 			return repeat;
-		}), impl14(2, impl13)),
+		}), impl14(2, impl13, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
 		shown([4, 8] satisfies [number, number], impl15(impl13, impl13)),
-		described2([3, 1] satisfies number[], 2, impl13),
-		described3([5, [7] satisfies number[]] satisfies [number, number[]], impl13, impl14(1, impl13))
+		described2([3, 1] satisfies number[], 2, impl13, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		described3([5, [7] satisfies number[]] satisfies [number, number[]], impl13, impl14(1, impl13, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))
 	] satisfies [RustString, RustString, RustString, RustString];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
@@ -2084,7 +2265,21 @@ export function main(): undefined {
 			identity: "cfb1622e7734f8af272d8d182905dc25",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
-		total(held, impl16)
+		total(held, impl16, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::bound_witnesses::Held",
+			identity: "51af31b562ccf1e309792466593981e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies [Option<number>, number[], number];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt),
@@ -2835,9 +3030,7 @@ export function main(): undefined {
 							print(v14);
 							const taken: {
 								"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
-							}["call"] = (argument0: Plain): number => {
-								return impl26.scaled(argument0, 4);
-							};
+							}["call"] = pointed$1743228593190514389_15137;
 							const increased: Increased = { 0: 7 } satisfies Increased;
 							let v15!: Arguments;
 							const args29: [number, number, number, number] = [
@@ -3186,7 +3379,7 @@ export function impl14<
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): {
+}, layout0: SortLayout, drop0?: (value: T) => void): {
 	"shape"(arg0: T[], caller0?: Location): [number | bigint, Option<Associated0>];
 	"described"(arg0: T[], caller0?: Location): RustString;
 	readonly output_0: {
@@ -3198,10 +3391,10 @@ export function impl14<
 } {
 	const record5 = {
 		shape: (arg0: T[], caller0?: Location) => {
-			return shape2(arg0, N, dictionary1, drop0);
+			return shape2(arg0, N, dictionary1, layout0, drop0);
 		},
 		described: (arg0: T[], caller0?: Location) => {
-			return described2(arg0, N, dictionary1, drop0);
+			return described2(arg0, N, dictionary1, layout0, drop0);
 		},
 		Output_drop: (value: [number | bigint, Option<Associated0>]): void => {
 			dropGlue7(value, dictionary1.Output_drop);
@@ -3286,6 +3479,18 @@ export function impl17<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, supertrait0: {
@@ -3295,6 +3500,18 @@ export function impl17<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): {
@@ -3323,6 +3540,18 @@ export function impl17<
 		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: I, value: unknown): boolean;
+		"all"?(iterator: I, value: unknown): boolean;
+		"find"?(iterator: I, value: unknown): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+		"position"?(iterator: I, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown): undefined;
+		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -3377,6 +3606,18 @@ export function impl20<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -3440,3 +3681,205 @@ export const impl28 = {
 		return stepped<Plain>(arg0, 5, TIMES, impl28);
 	}
 };
+(function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:13999:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 2, impl13, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:13999:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 1, impl13, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:13999:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 3, impl13, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "cfb1622e7734f8af272d8d182905dc25",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:1743228593190514389:200", function<
+	T,
+	Associated0
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:13999:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+} as never);
+(function<
+	S,
+	Associated0
+>(source: S, dictionary1: {
+	"bytes"(arg0: S, caller0?: Location): Associated0;
+	readonly bytes_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:14151:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl16, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::bound_witnesses::Held",
+	identity: "51af31b562ccf1e309792466593981e0",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:1743228593190514389:215", function<
+	S,
+	Associated0
+>(source: S, dictionary1: {
+	"bytes"(arg0: S, caller0?: Location): Associated0;
+	readonly bytes_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<number>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:14151:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);
+const pointed$1743228593190514389_15137: {
+	"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Plain): number => {
+	return impl26.scaled(argument0, 4);
+};
+Island.registerValue("1743228593190514389:15137", pointed$1743228593190514389_15137);

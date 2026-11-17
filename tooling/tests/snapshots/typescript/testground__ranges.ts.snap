@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I32, I64, I128, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, RangeFull, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Bound, RandomState } from "@rydshift/mirror";
+import { I8, I32, I64, I128, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, RangeFull, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Bound, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher, RangeBoundsRecord } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/ranges.rs", 34, 9);
 const panicSite1 = Location.at("tooling/testground/src/ranges.rs", 37, 5);
@@ -770,9 +770,7 @@ function valuesAndFields(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), (argument0_: number): bigint => {
-		return I64.cast(argument0_, "i32");
-	}), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$1743228593190514389_184759), I64);
 	let v9!: Arguments;
 	const args17: [bigint[], bigint[], bigint] = [
 		Iter.collectVec(RangeInclusive.new<bigint>(U64.sub(18446744073709551615n, 1n, panicSite4), 18446744073709551615n, U64), void 0, {
@@ -1097,7 +1095,7 @@ function records(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(core::ops::range::Range<i32>, &str)",
-		identity: "95436d709226f719e4e0f8351eb8708b",
+		identity: "6c18b7be0731961a1be0bc51a532e9b3",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v2!: Arguments;
@@ -3168,3 +3166,9 @@ export const impl9 = {
 		return endBound3(arg0);
 	}
 };
+const pointed$1743228593190514389_184759: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
+}["call"] = (argument0_: number): bigint => {
+	return I64.cast(argument0_, "i32");
+};
+Island.registerValue("1743228593190514389:184759", pointed$1743228593190514389_184759);

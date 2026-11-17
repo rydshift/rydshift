@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Str, Fmt, print, Vec, unwinding, Option, Range, RangeFrom, Discriminant, RangeTo, Iter } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, unwinding, Option, Range, RangeFrom, Discriminant, RangeTo, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, SpliceIter } from "@rydshift/mirror";
 export function main(): undefined {
 	let numbers: number[] = Vec.made([
@@ -24,7 +24,9 @@ export function main(): undefined {
 	{
 		let unwound = false;
 		try {
-			const t: SpliceIter<number> = Vec.splice(numbers, Range.new(1, 3), [
+			const t: SpliceIter<number> = Vec.splice(numbers, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+				return IntegerCrossing.narrowHybrid(crossed);
+			}), [
 				7,
 				8,
 				9
@@ -61,7 +63,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const removed: number[] = Iter.collectVec(Vec.splice(numbers, RangeTo.new(2), [0] satisfies number[]), void 0, {
+	const removed: number[] = Iter.collectVec(Vec.splice(numbers, IntegerCrossing.range(RangeTo.new(2), (crossed2) => {
+		return IntegerCrossing.narrowHybrid(crossed2);
+	}), [0] satisfies number[]), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -99,11 +103,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let words: string[] = Vec.made([
-		Fmt.display("a", Str.Display.fmt),
-		Fmt.display("b", Str.Display.fmt),
-		Fmt.display("c", Str.Display.fmt)
-	] satisfies string[], {
+	let words: RustString[] = Vec.made([
+		RustString.toString("a", Str.Display),
+		RustString.toString("b", Str.Display),
+		RustString.toString("c", Str.Display)
+	] satisfies RustString[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -115,15 +119,17 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v3!: Option<string>;
-	let tmp2!: SpliceIter<string> | undefined;
+	let v3!: Option<RustString>;
+	let tmp2!: SpliceIter<RustString> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const t2: SpliceIter<string> = Vec.splice(words, RangeFrom.new(1, Usize.MAX), [Fmt.display("x", Str.Display.fmt), Fmt.display("y", Str.Display.fmt)] satisfies string[]);
+			const t2: SpliceIter<RustString> = Vec.splice(words, IntegerCrossing.range(RangeFrom.new<number | bigint>(1, Usize.MAX), (crossed3) => {
+				return IntegerCrossing.narrowHybrid(crossed3);
+			}), [RustString.toString("x", Str.Display), RustString.toString("y", Str.Display)] satisfies RustString[]);
 			tmp2 = t2;
 			v3 = Iter.next(t2);
 		} catch (thrown2) {
@@ -142,10 +148,10 @@ export function main(): undefined {
 			}
 		}
 	}
-	const first: Option<string> = v3;
+	const first: Option<RustString> = v3;
 	let v4!: Arguments;
-	const args5: [Option<string>, string[]] = [first, words] satisfies [Option<string>, string[]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args5: [Option<RustString>, RustString[]] = [first, words] satisfies [Option<RustString>, RustString[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"partial = ",
 		" ",
@@ -172,7 +178,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const drained: number[] = Iter.collectVec(Vec.drain(numbers, Range.new(1, 3)), void 0, {
+	const drained: number[] = Iter.collectVec(Vec.drain(numbers, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed4) => {
+		return IntegerCrossing.narrowHybrid(crossed4);
+	})), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -181,7 +189,9 @@ export function main(): undefined {
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.drain(numbers, RangeTo.new(1));
+	Vec.drain(numbers, IntegerCrossing.range(RangeTo.new(1), (crossed5) => {
+		return IntegerCrossing.narrowHybrid(crossed5);
+	}));
 	let v5!: Arguments;
 	const args7: [number[], number[]] = [drained, numbers] satisfies [number[], number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -211,7 +221,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	Vec.truncate(numbers, 1);
+	Vec.truncate(numbers, IntegerCrossing.narrowCountHybrid(1));
 	Vec.clear(numbers);
 	let v6!: Arguments;
 	const args9: [number[]] = [numbers] satisfies [number[]];

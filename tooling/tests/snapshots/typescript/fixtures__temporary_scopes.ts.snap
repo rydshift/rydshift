@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/temporary_scopes.rs", 19, 14);
 const panicSite1 = Location.at("fixtures/src/temporary_scopes.rs", 20, 15);
 const panicSite2 = Location.at("fixtures/src/temporary_scopes.rs", 22, 17);
@@ -38,7 +38,7 @@ type Noisy = {
 	0: string;
 };
 const Noisy = { value: function(self: Noisy): number {
-	return I32.cast(Str.len(self[0]), "usize");
+	return I32.cast(IntegerCrossing.wideHybrid(Str.len(self[0])), "usize");
 } };
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
@@ -116,7 +116,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 			try {
 				const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite2);
 				tmp3 = t3;
-				v2 = Cmp.lt(Usize.PartialOrd, Vec.len(t3.v), 3);
+				v2 = Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t3.v)), 3);
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -141,7 +141,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 				try {
 					const t4: BorrowRef<number[]> = RefCell.borrow(items, panicSite3);
 					tmp4 = t4;
-					v3 = I32.Add.add(I32.cast(Vec.len(t4.v), "usize"), 1, panicSite4);
+					v3 = I32.Add.add(I32.cast(IntegerCrossing.wideHybrid(Vec.len(t4.v)), "usize"), 1, panicSite4);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -225,15 +225,20 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 	}
 	return;
 }
-function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: string): Option<number> {
+function earlyReturn(cache: RefCell<HashMap<RustString, number, RandomState>>, key: string): Option<number> {
 	let v!: number;
-	let tmp!: BorrowRef<HashMap<string, number, RandomState>> | undefined;
+	let tmp!: BorrowRef<HashMap<RustString, number, RandomState>> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache, panicSite7);
+			const t: BorrowRef<HashMap<RustString, number, RandomState>> = RefCell.borrow(cache, panicSite7);
 			tmp = t;
-			const try_: Option<number> = Option.copied(HashMap.get(t.v, key));
+			const try_: Option<number> = Option.copied(HashMap.getBorrowed(t.v, key, { borrow: (value: RustString) => {
+				return value.text;
+			} }, Str.Hash, {
+				...Str.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher));
 			if (try_ === null) {
 				return null;
 			}
@@ -255,14 +260,14 @@ function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: 
 		}
 	}
 	const found: number = v;
-	let tmp2!: BorrowRefMut<HashMap<string, number, RandomState>> | undefined;
+	let tmp2!: BorrowRefMut<HashMap<RustString, number, RandomState>> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const t2: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache, panicSite8);
+			const t2: BorrowRefMut<HashMap<RustString, number, RandomState>> = RefCell.borrowMut(cache, panicSite8);
 			tmp2 = t2;
-			const s: HashMap<string, number, RandomState> = t2.v;
-			let v2!: string;
+			const s: HashMap<RustString, number, RandomState> = t2.v;
+			let v2!: RustString;
 			let v3!: Arguments;
 			const args: [string] = [key] satisfies [string];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -277,7 +282,7 @@ function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: 
 				precision: null,
 				debugHex: null
 			}]);
-			v2 = format(v3);
+			v2 = RustString.format(v3);
 			HashMap.insert(s, v2, I32.Add.add(found, 1, panicSite9));
 		} catch (thrown2) {
 			unwound2 = true;
@@ -298,8 +303,8 @@ function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: 
 	return some(found);
 }
 function returnInsideStatement(items: RefCell<number[]>, wanted: number): boolean {
-	loop: for (const item of Range.new(0, 3)) {
-		const index: number = item;
+	loop: for (const item of Range.new<number | bigint>(0, 3)) {
+		const index: number | bigint = item;
 		let v!: boolean;
 		let tmp!: BorrowRef<number[]> | undefined;
 		{
@@ -307,7 +312,13 @@ function returnInsideStatement(items: RefCell<number[]>, wanted: number): boolea
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite10);
 				tmp = t;
-				v = Option.PartialEq(I32.PartialEq).eq(Option.copied(Vec.get(t.v, index)), some(wanted));
+				v = {
+					...Option.PartialEq({
+						...I32.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}.eq(Option.copied(Vec.get(t.v, IntegerCrossing.narrowHybrid(index))), some(wanted));
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -354,12 +365,15 @@ function returnInsideStatement(items: RefCell<number[]>, wanted: number): boolea
 	return false;
 }
 function closureTail(items: RefCell<number[]>): undefined {
-	const push: (arg0: number) => undefined = (value: number): undefined => {
+	const items2: RefCell<number[]> = items;
+	const push: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"] = (value: number): undefined => {
 		let tmp!: BorrowRefMut<number[]> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite12);
+				const t: BorrowRefMut<number[]> = RefCell.borrowMut(items2, panicSite12);
 				tmp = t;
 				return Vec.push(t.v, value);
 			} catch (thrown) {
@@ -381,14 +395,17 @@ function closureTail(items: RefCell<number[]>): undefined {
 	};
 	push(7);
 	push(8);
-	const length: () => number = (): number => {
+	const items3: RefCell<number[]> = items;
+	const length: {
+		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"] = (): number | bigint => {
 		let tmp2!: BorrowRef<number[]> | undefined;
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRef<number[]> = RefCell.borrow(items, panicSite13);
+				const t2: BorrowRef<number[]> = RefCell.borrow(items3, panicSite13);
 				tmp2 = t2;
-				return Vec.len(t2.v);
+				return IntegerCrossing.wideHybrid(Vec.len(t2.v));
 			} catch (thrown2) {
 				unwound2 = true;
 				unwinding(thrown2, () => {
@@ -411,10 +428,10 @@ function closureTail(items: RefCell<number[]>): undefined {
 		let unwound3 = false;
 		try {
 			let v!: Arguments;
-			const s: number = length();
+			const s: number | bigint = length();
 			const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite14);
 			tmp3 = t3;
-			const args: [number, BorrowRef<number[]>] = [s, t3] satisfies [number, BorrowRef<number[]>];
+			const args: [number | bigint, BorrowRef<number[]>] = [s, t3] satisfies [number | bigint, BorrowRef<number[]>];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v = Fmt.compose([
 				"closure = ",
@@ -470,7 +487,7 @@ function matchArms(items: RefCell<number[]>, pick2: number): number {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite15);
 				tmp = t;
-				return I32.cast(Vec.len(t.v), "usize");
+				return I32.cast(IntegerCrossing.wideHybrid(Vec.len(t.v)), "usize");
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -664,8 +681,8 @@ function dropOrder(): number {
 		}
 	}
 }
-function breakWithTemporary(items: RefCell<number[]>): number {
-	let rounds: number = 0;
+function breakWithTemporary(items: RefCell<number[]>): number | bigint {
+	let rounds: number | bigint = 0;
 	loop: while (true) {
 		rounds = Usize.add(rounds, 1, panicSite20);
 		let v!: boolean;
@@ -675,7 +692,7 @@ function breakWithTemporary(items: RefCell<number[]>): number {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite21);
 				tmp = t;
-				v = Cmp.gt(Usize.PartialOrd, Vec.len(t.v), 4);
+				v = Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t.v)), 4);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -884,7 +901,10 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
 	conditionThenMutate(items);
-	const cache: RefCell<HashMap<string, number, RandomState>> = RefCell.new(HashMap.new(Str.Hash, Str.PartialEq, {
+	const cache: RefCell<HashMap<RustString, number, RandomState>> = RefCell.new(HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -896,16 +916,16 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>);
-	let tmp!: BorrowRefMut<HashMap<string, number, RandomState>> | undefined;
+	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>);
+	let tmp!: BorrowRefMut<HashMap<RustString, number, RandomState>> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache, panicSite23);
+			const t: BorrowRefMut<HashMap<RustString, number, RandomState>> = RefCell.borrowMut(cache, panicSite23);
 			tmp = t;
-			HashMap.insert(t.v, Fmt.display("a", Str.Display.fmt), 1);
+			HashMap.insert(t.v, RustString.toString("a", Str.Display), 1);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -951,15 +971,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let tmp2!: BorrowRef<HashMap<string, number, RandomState>> | undefined;
+	let tmp2!: BorrowRef<HashMap<RustString, number, RandomState>> | undefined;
 	{
 		let unwound2 = false;
 		try {
 			let v2!: Arguments;
 			const s: Option<number> = earlyReturn(cache, "a!");
-			const t2: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache, panicSite24);
+			const t2: BorrowRef<HashMap<RustString, number, RandomState>> = RefCell.borrow(cache, panicSite24);
 			tmp2 = t2;
-			const args3: [Option<number>, number] = [s, HashMap.len(t2.v)] satisfies [Option<number>, number];
+			const args3: [Option<number>, number | bigint] = [s, IntegerCrossing.wideHybrid(HashMap.len(t2.v))] satisfies [Option<number>, number | bigint];
 			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"early again = ",
@@ -1157,10 +1177,10 @@ export function main(): undefined {
 		let unwound4 = false;
 		try {
 			let v8!: Arguments;
-			const s2: number = breakWithTemporary(items);
+			const s2: number | bigint = breakWithTemporary(items);
 			const t4: BorrowRef<number[]> = RefCell.borrow(items, panicSite26);
 			tmp4 = t4;
-			const args15: [number, BorrowRef<number[]>] = [s2, t4] satisfies [number, BorrowRef<number[]>];
+			const args15: [number | bigint, BorrowRef<number[]>] = [s2, t4] satisfies [number | bigint, BorrowRef<number[]>];
 			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v8 = Fmt.compose([
 				"break = ",

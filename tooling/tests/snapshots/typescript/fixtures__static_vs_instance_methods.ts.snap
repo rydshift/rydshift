@@ -2,27 +2,27 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, U32, Usize, F64, Bool, Str, Fmt, format, print, Vec, ok, err, Result, Unit, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, ok, err, Result, Unit, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/static_vs_instance_methods.rs", 83, 9);
 export type Calculator = {
 	value: number;
 	precision: number;
-	name: string;
+	name: RustString;
 };
 export const Calculator = {
 	make: function(initialValue: number): Calculator {
 		return {
 			value: initialValue,
 			precision: 2,
-			name: Fmt.display("Calculator", Str.Display.fmt)
+			name: RustString.toString("Calculator", Str.Display)
 		} satisfies Calculator;
 	},
 	createScientificCalculator: function(): Calculator {
 		return {
 			value: 0,
 			precision: 10,
-			name: Fmt.display("Scientific Calculator", Str.Display.fmt)
+			name: RustString.toString("Scientific Calculator", Str.Display)
 		} satisfies Calculator;
 	},
 	getPi: function(): number {
@@ -32,7 +32,7 @@ export const Calculator = {
 		return {
 			value: initialValue,
 			precision,
-			name: Fmt.display("Custom Calculator", Str.Display.fmt)
+			name: RustString.toString("Custom Calculator", Str.Display)
 		} satisfies Calculator;
 	},
 	getValue: function(self: Calculator): number {
@@ -60,18 +60,18 @@ export const Calculator = {
 		v = self;
 		return v;
 	},
-	display: function(self: Calculator): string {
-		let v!: string;
+	display: function(self: Calculator): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number, number] = [
+		const args: [RustString, number, number | bigint] = [
 			self.name,
 			self.value,
 			Usize.cast(self.precision, "u8")
-		] satisfies [string, number, number];
+		] satisfies [RustString, number, number | bigint];
 		const args2: Argument[] = [
-			Fmt.arg(args[0], Str.Display.fmt),
+			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], F64.Display.fmt),
-			Fmt.count(args[2], panicSite0)
+			Fmt.count(IntegerCrossing.narrowHybrid(args[2]), panicSite0)
 		] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -98,16 +98,16 @@ export const Calculator = {
 			precision: { arg: 2 },
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
-	getSupportedOperations: function(): string[] {
+	getSupportedOperations: function(): RustString[] {
 		return Vec.made([
-			Fmt.display("add", Str.Display.fmt),
-			Fmt.display("subtract", Str.Display.fmt),
-			Fmt.display("multiply", Str.Display.fmt),
-			Fmt.display("divide", Str.Display.fmt)
-		] satisfies string[], {
+			RustString.toString("add", Str.Display),
+			RustString.toString("subtract", Str.Display),
+			RustString.toString("multiply", Str.Display),
+			RustString.toString("divide", Str.Display)
+		] satisfies RustString[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -119,19 +119,19 @@ export const Calculator = {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	}
 };
 export type User = {
 	id: number;
-	username: string;
-	email: string;
+	username: RustString;
+	email: RustString;
 	isActive: boolean;
 };
 export const User = {
-	make: function(username: string, email: string): User {
+	make: function(username: RustString, email: RustString): User {
 		return {
 			id: User.generateId(),
 			username,
@@ -142,7 +142,7 @@ export const User = {
 	generateId: function(): number {
 		return 42;
 	},
-	createAdmin: function(username: string, email: string): User {
+	createAdmin: function(username: RustString, email: RustString): User {
 		let user: User = User.make(username, email);
 		user.isActive = true;
 		return user;
@@ -150,11 +150,11 @@ export const User = {
 	isValidEmail: function(email: string): boolean {
 		return Str.contains(email, "@") && Str.contains(email, ".");
 	},
-	getDisplayName: function(self: User): string {
-		let v!: string;
+	getDisplayName: function(self: User): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number] = [self.username, self.id] satisfies [string, number];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		const args: [RustString, number] = [self.username, self.id] satisfies [RustString, number];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			"#",
@@ -180,7 +180,7 @@ export const User = {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
 	deactivate: function(self: User): undefined {
@@ -193,21 +193,21 @@ export const User = {
 		v = self;
 		return v;
 	},
-	updateEmail: function(self: User, newEmail: string): Result<undefined, string> {
-		if (User.isValidEmail(newEmail)) {
+	updateEmail: function(self: User, newEmail: RustString): Result<undefined, RustString> {
+		if (User.isValidEmail(newEmail.text)) {
 			self.email = newEmail;
 			return ok(void 0);
 		} else {
-			return err(Fmt.display("Invalid email format", Str.Display.fmt));
+			return err(RustString.toString("Invalid email format", Str.Display));
 		}
 	}
 };
 export type Database = {
-	connectionString: string;
+	connectionString: RustString;
 	maxConnections: number;
 };
 export const Database = {
-	newWithConnection: function(connectionString: string): Database {
+	newWithConnection: function(connectionString: RustString): Database {
 		return {
 			connectionString,
 			maxConnections: 100
@@ -215,22 +215,22 @@ export const Database = {
 	},
 	newTest: function(): Database {
 		return {
-			connectionString: Fmt.display("test://localhost:5432/test_db", Str.Display.fmt),
+			connectionString: RustString.toString("test://localhost:5432/test_db", Str.Display),
 			maxConnections: 10
 		} satisfies Database;
 	},
-	createProductionDatabase: function(host2: string, port: number, databaseName: string): Database {
-		let v!: string;
+	createProductionDatabase: function(host2: RustString, port: number, databaseName: RustString): Database {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number, string] = [
+		const args: [RustString, number, RustString] = [
 			host2,
 			port,
 			databaseName
-		] satisfies [string, number, string];
+		] satisfies [RustString, number, RustString];
 		const args2: Argument[] = [
-			Fmt.arg(args[0], Str.Display.fmt),
+			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], U16.Display.fmt),
-			Fmt.arg(args[2], Str.Display.fmt)
+			Fmt.arg(args[2], RustString.Display.fmt)
 		] satisfies Argument[];
 		v2 = Fmt.compose([
 			"postgresql://",
@@ -272,17 +272,17 @@ export const Database = {
 				debugHex: null
 			}
 		]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return {
 			connectionString: v,
 			maxConnections: 1e3
 		} satisfies Database;
 	},
-	getConnectionInfo: function(self: Database): string {
-		let v!: string;
+	getConnectionInfo: function(self: Database): RustString {
+		let v!: RustString;
 		let v2!: Arguments;
-		const args: [string, number] = [self.connectionString, self.maxConnections] satisfies [string, number];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		const args: [RustString, number] = [self.connectionString, self.maxConnections] satisfies [RustString, number];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"Connected to: ",
 			" (max connections: ",
@@ -308,7 +308,7 @@ export const Database = {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	},
 	setMaxConnections: function(self: Database, max: number): undefined {
@@ -322,11 +322,11 @@ export const Database = {
 		return v;
 	},
 	isTestEnvironment: function(self: Database): boolean {
-		return Str.startsWith(self.connectionString, "test://");
+		return Str.startsWith(self.connectionString.text, "test://");
 	}
 };
-export function standaloneFunction(): string {
-	return Fmt.display("This is a standalone function", Str.Display.fmt);
+export function standaloneFunction(): RustString {
+	return RustString.toString("This is a standalone function", Str.Display);
 }
 export function createDefaultCalculator(): Calculator {
 	return Calculator.make(0);
@@ -337,8 +337,8 @@ export function main(): undefined {
 	const pi: number = Calculator.getPi();
 	const custom: Calculator = Calculator.createWithPrecision(1.2345, 3);
 	let v!: Arguments;
-	const args: [string] = [Calculator.display(scientific)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+	const args: [RustString] = [Calculator.display(scientific)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["scientific.display() = ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -367,8 +367,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [Calculator.display(custom)] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+	const args5: [RustString] = [Calculator.display(custom)] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["custom.display() = ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -382,8 +382,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string[]] = [Calculator.getSupportedOperations()] satisfies [string[]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args7: [RustString[]] = [Calculator.getSupportedOperations()] satisfies [RustString[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["Calculator::get_supported_operations() = ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -414,8 +414,8 @@ export function main(): undefined {
 	Calculator.setValue(calc, 20);
 	Calculator.multiply(Calculator.add(calc, 5), 2);
 	let v6!: Arguments;
-	const args11: [string] = [Calculator.display(calc)] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	const args11: [RustString] = [Calculator.display(calc)] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["Result: ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -428,10 +428,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let user: User = User.make(Fmt.display("alice", Str.Display.fmt), Fmt.display("alice@example.com", Str.Display.fmt));
+	let user: User = User.make(RustString.toString("alice", Str.Display), RustString.toString("alice@example.com", Str.Display));
 	let v7!: Arguments;
-	const args13: [string] = [User.getDisplayName(user)] satisfies [string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	const args13: [RustString] = [User.getDisplayName(user)] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["User: ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -463,8 +463,8 @@ export function main(): undefined {
 	print(v8);
 	User.activate(user);
 	let v9!: Arguments;
-	const args17: [Result<undefined, string>] = [User.updateEmail(user, Fmt.display("alice@new.example", Str.Display.fmt))] satisfies [Result<undefined, string>];
-	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Unit.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args17: [Result<undefined, RustString>] = [User.updateEmail(user, RustString.toString("alice@new.example", Str.Display))] satisfies [Result<undefined, RustString>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["user.update_email(valid) = ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -478,8 +478,8 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Result<undefined, string>] = [User.updateEmail(user, Fmt.display("invalid", Str.Display.fmt))] satisfies [Result<undefined, string>];
-	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Unit.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args19: [Result<undefined, RustString>] = [User.updateEmail(user, RustString.toString("invalid", Str.Display))] satisfies [Result<undefined, RustString>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["user.update_email(invalid) = ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -492,10 +492,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const admin: User = User.createAdmin(Fmt.display("root", Str.Display.fmt), Fmt.display("root@example.com", Str.Display.fmt));
+	const admin: User = User.createAdmin(RustString.toString("root", Str.Display), RustString.toString("root@example.com", Str.Display));
 	let v11!: Arguments;
-	const args21: [string] = [User.getDisplayName(admin)] satisfies [string];
-	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+	const args21: [RustString] = [User.getDisplayName(admin)] satisfies [RustString];
+	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["admin.get_display_name() = ", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -510,8 +510,8 @@ export function main(): undefined {
 	print(v11);
 	let db: Database = Database.newTest();
 	let v12!: Arguments;
-	const args23: [string] = [Database.getConnectionInfo(db)] satisfies [string];
-	const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+	const args23: [RustString] = [Database.getConnectionInfo(db)] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["Database: ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -541,10 +541,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const connection: Database = Database.newWithConnection(Fmt.display("memory://local", Str.Display.fmt));
+	const connection: Database = Database.newWithConnection(RustString.toString("memory://local", Str.Display));
 	let v14!: Arguments;
-	const args27: [string] = [Database.getConnectionInfo(connection)] satisfies [string];
-	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	const args27: [RustString] = [Database.getConnectionInfo(connection)] satisfies [RustString];
+	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["connection.get_connection_info() = ", "\n"], args28, [{
 		arg: 0,
 		fill: " ",
@@ -557,10 +557,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const production: Database = Database.createProductionDatabase(Fmt.display("db.example", Str.Display.fmt), 5432, Fmt.display("app", Str.Display.fmt));
+	const production: Database = Database.createProductionDatabase(RustString.toString("db.example", Str.Display), 5432, RustString.toString("app", Str.Display));
 	let v15!: Arguments;
-	const args29: [string] = [Database.getConnectionInfo(production)] satisfies [string];
-	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	const args29: [RustString] = [Database.getConnectionInfo(production)] satisfies [RustString];
+	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["production.get_connection_info() = ", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
@@ -590,8 +590,8 @@ export function main(): undefined {
 	print(v16);
 	Calculator.multiply(Calculator.add(Calculator.reset(calc), 100), .5);
 	let v17!: Arguments;
-	const args33: [string] = [Calculator.display(calc)] satisfies [string];
-	const args34: Argument[] = [Fmt.arg(args33[0], Str.Display.fmt)] satisfies Argument[];
+	const args33: [RustString] = [Calculator.display(calc)] satisfies [RustString];
+	const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["Chained result: ", "\n"], args34, [{
 		arg: 0,
 		fill: " ",
@@ -605,8 +605,8 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [string] = [standaloneFunction()] satisfies [string];
-	const args36: Argument[] = [Fmt.arg(args35[0], Str.Debug.fmt)] satisfies Argument[];
+	const args35: [RustString] = [standaloneFunction()] satisfies [RustString];
+	const args36: Argument[] = [Fmt.arg(args35[0], RustString.Debug.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["standalone_function() = ", "\n"], args36, [{
 		arg: 0,
 		fill: " ",
@@ -620,8 +620,8 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [string] = [Calculator.display(createDefaultCalculator())] satisfies [string];
-	const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt)] satisfies Argument[];
+	const args37: [RustString] = [Calculator.display(createDefaultCalculator())] satisfies [RustString];
+	const args38: Argument[] = [Fmt.arg(args37[0], RustString.Debug.fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["create_default_calculator().display() = ", "\n"], args38, [{
 		arg: 0,
 		fill: " ",

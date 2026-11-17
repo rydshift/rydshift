@@ -2,19 +2,19 @@
 source: tooling/tests/generated.rs
 ---
 import "./capacity_reader.std-locations.ts";
-import { Usize, RustString, Fmt, print, Process } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, RustString, Fmt, print, Process } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { roomy, grown } from "../roomy.ts";
 function main(): undefined {
 	const made: RustString = roomy();
 	const pushed: RustString = grown(9);
 	let v!: Arguments;
-	const args: [RustString, number, RustString, number] = [
+	const args: [RustString, number | bigint, RustString, number | bigint] = [
 		made,
-		RustString.capacity(made),
+		IntegerCrossing.wideHybrid(RustString.capacity(made)),
 		pushed,
-		RustString.capacity(pushed)
-	] satisfies [RustString, number, RustString, number];
+		IntegerCrossing.wideHybrid(RustString.capacity(pushed))
+	] satisfies [RustString, number | bigint, RustString, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),

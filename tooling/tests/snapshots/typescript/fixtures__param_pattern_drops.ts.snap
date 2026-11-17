@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, EnumerateIter } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, MapIter, Location } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -26,7 +26,7 @@ function dropGlue1(value: [Loud, Loud]): void {
 function dropGlue2(value: [Loud, number]): void {
 	dropGlue0(value[0]);
 }
-function dropGlue3(value: [number, Loud]): void {
+function dropGlue3(value: [number | bigint, Loud]): void {
 	dropGlue0(value[1]);
 }
 type Loud = {
@@ -618,7 +618,7 @@ export function main(): undefined {
 					}
 				}
 			}
-			const s10: Loud[] = Vec.new() satisfies Loud[];
+			const s10: unknown = Vec.new() satisfies unknown;
 			const held8: Loud = { 0: "a" } satisfies Loud;
 			let s9!: Loud;
 			let live9 = true;
@@ -643,7 +643,7 @@ export function main(): undefined {
 					}
 				}
 			}
-			const iterator: EnumerateIter<Loud> = Iter.enumerate(Vec.intoIter(Vec.made([held8, s9] satisfies Loud[], {
+			const iterator: MapIter<[number, Loud], [number | bigint, Loud]> = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<Loud>(Vec.made([held8, s9] satisfies Loud[], {
 				size: 16,
 				align: 8,
 				niche: {
@@ -655,31 +655,38 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::param_pattern_drops::Loud",
-				identity: "d87d156d3dcef0534127279340738ba8",
+				identity: "8b60cc928796f079a13a9491a7c578df",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}), dropGlue0));
+			}), dropGlue0)), (crossed) => {
+				return IntegerCrossing.pair(crossed, (crossed2) => {
+					return IntegerCrossing.wideHybrid(crossed2);
+				}, IntegerCrossing.same);
+			});
 			{
 				let unwound14 = false;
 				try {
 					loop2: for (const item3 of iterator) {
-						const item4: [number, Loud] = item3;
+						const item4: [number | bigint, Loud] = item3;
 						let moved2 = false;
 						{
 							let unwound13 = false;
 							try {
 								moved2 = true;
-								let index!: number;
+								let index!: number | bigint;
 								let item5!: Loud;
 								const patternValue2 = item4;
 								true && (index = patternValue2[0], true) && (item5 = patternValue2[1], true);
 								{
 									let unwound12 = false;
 									try {
-										if (Usize.PartialEq.eq(index, 1)) {
+										if ({
+											...Usize.PartialEq,
+											isEq: true
+										}.eq(index, 1)) {
 											break loop2;
 										}
 										let v3!: Arguments;
-										const args5: [string, number] = [item5[0], index] satisfies [string, number];
+										const args5: [string, number | bigint] = [item5[0], index] satisfies [string, number | bigint];
 										const args6: Argument[] = [Fmt.arg(args5[1], Usize.Display.fmt), Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
 										v3 = Fmt.compose([
 											"item ",
@@ -748,7 +755,9 @@ export function main(): undefined {
 					}
 				}
 			}
-			const closure: (arg0: [Loud, Loud]) => undefined = (parameter: [Loud, Loud]): undefined => {
+			const closure: {
+				"call"(arg0: [Loud, Loud], caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] = (parameter: [Loud, Loud]): undefined => {
 				let moved3 = false;
 				moved3 = true;
 				let taken2!: Loud;

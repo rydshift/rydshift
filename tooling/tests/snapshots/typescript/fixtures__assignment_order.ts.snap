@@ -2,14 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, print, Vec, Cell, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cell, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/assignment_order.rs", 7, 13);
 const panicSite1 = Location.at("fixtures/src/assignment_order.rs", 15, 5);
 const panicSite2 = Location.at("fixtures/src/assignment_order.rs", 17, 5);
 const panicSite3 = Location.at("fixtures/src/assignment_order.rs", 20, 9);
 const panicSite4 = Location.at("fixtures/src/assignment_order.rs", 20, 31);
-function step(log: Cell<number>, name: string, value: number): number {
+function step(log: Cell<number>, name: string, value: number | bigint): number | bigint {
 	Cell.set(log, U32.Add.add(U32.Mul.mul(Cell.get(log), 10, panicSite0), U32.cast(value, "usize"), panicSite0));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
@@ -30,14 +30,14 @@ function step(log: Cell<number>, name: string, value: number): number {
 }
 export function main(): undefined {
 	const log: Cell<number> = Cell.new(0);
-	const repeat: number = 0;
-	let cells: number[] = Array.from({ length: 4 }, () => {
+	const repeat: number | bigint = 0;
+	let cells: (number | bigint)[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	const value: number = step(log, "value", 2);
-	Vec.indexMut(cells, step(log, "place", 1), panicSite1).v = value;
+	const value: number | bigint = step(log, "value", 2);
+	Vec.indexMut(cells, IntegerCrossing.narrowHybrid(step(log, "place", 1)), panicSite1).v = value;
 	let v!: Arguments;
-	const args: [number, number[]] = [Cell.get(log), cells] satisfies [number, number[]];
+	const args: [number, (number | bigint)[]] = [Cell.get(log), cells] satisfies [number, (number | bigint)[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -65,11 +65,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const value2: number = step(log, "compound value", 4);
-	const index = Vec.indexMut(cells, step(log, "compound place", 3), panicSite2);
+	const value2: number | bigint = step(log, "compound value", 4);
+	const index = Vec.indexMut(cells, IntegerCrossing.narrowHybrid(step(log, "compound place", 3)), panicSite2);
 	index.v = Usize.add(index.v, value2, panicSite2);
 	let v2!: Arguments;
-	const args3: [number, number[]] = [Cell.get(log), cells] satisfies [number, number[]];
+	const args3: [number, (number | bigint)[]] = [Cell.get(log), cells] satisfies [number, (number | bigint)[]];
 	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -97,7 +97,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, 2, Usize.Clone), {
+	let grid: (number | bigint)[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(2), Usize.Clone), {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -105,7 +105,7 @@ export function main(): undefined {
 		name: "usize",
 		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), 2, Vec.Clone(Usize.Clone)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(Usize.Clone, void 0, Location.std().collections.vecCloneElement)), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -117,13 +117,13 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<usize>",
-		identity: "e15ea1fc96db486505d63f921f478d05",
+		identity: "0079c0ebc897f0134a03c0e14800847d",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const value3: number = step(log, "cell", 9);
+	const value3: number | bigint = step(log, "cell", 9);
 	Vec.indexMut(Vec.index(grid, step(log, "row", 1), panicSite3), step(log, "column", 0), panicSite4).v = value3;
 	let v3!: Arguments;
-	const args5: [number, number[][]] = [Cell.get(log), grid] satisfies [number, number[][]];
+	const args5: [number, (number | bigint)[][]] = [Cell.get(log), grid] satisfies [number, (number | bigint)[][]];
 	const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(Vec.Debug(Usize.Debug)).fmt), Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",

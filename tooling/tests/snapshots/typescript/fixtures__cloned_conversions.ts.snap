@@ -1,0 +1,1266 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwinding, Option, Tuple, ref, Rc, RefCell, BorrowRefMut, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/cloned_conversions.rs", 17, 15);
+const panicSite1 = Location.at("fixtures/src/cloned_conversions.rs", 25, 5);
+const panicSite2 = Location.at("fixtures/src/cloned_conversions.rs", 36, 55);
+const panicSite3 = Location.at("fixtures/src/cloned_conversions.rs", 49, 66);
+const panicSite4 = Location.at("fixtures/src/cloned_conversions.rs", 88, 49);
+const panicSite5 = Location.at("fixtures/src/cloned_conversions.rs", 92, 48);
+const panicSite6 = Location.at("fixtures/src/cloned_conversions.rs", 112, 9);
+const panicSite7 = Location.at("fixtures/src/cloned_conversions.rs", 134, 21);
+const panicSite8 = Location.at("fixtures/src/cloned_conversions.rs", 135, 28);
+const panicSite9 = Location.at("fixtures/src/cloned_conversions.rs", 136, 55);
+const panicSite10 = Location.at("fixtures/src/cloned_conversions.rs", 142, 21);
+const panicSite11 = Location.at("fixtures/src/cloned_conversions.rs", 143, 28);
+const panicSite12 = Location.at("fixtures/src/cloned_conversions.rs", 144, 54);
+const panicSite13 = Location.at("fixtures/src/cloned_conversions.rs", 150, 21);
+const panicSite14 = Location.at("fixtures/src/cloned_conversions.rs", 151, 28);
+function dropGlue0(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<Noisy[]>): void {
+	Rc.drop(value);
+}
+function dropGlue3(value: Rc<RefCell<number>[]>): void {
+	Rc.drop(value);
+}
+type Noisy = {
+	0: number;
+};
+export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [I32.Debug]);
+}
+export function clone(self: Noisy): Noisy {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["clone ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: I32.Add.add(self[0], 10, panicSite0) } satisfies Noisy;
+}
+function vectors(): undefined {
+	let array: number[] = [1, 2] satisfies number[];
+	let copied: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.std().collections.vecCloneElement), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(copied, 4);
+	Vec.indexMut(array, IntegerCrossing.narrowHybrid(0), panicSite1).v = 0;
+	let v!: Arguments;
+	const args: [number | bigint, number[], number[]] = [
+		IntegerCrossing.wideHybrid(Vec.capacity(copied)),
+		array,
+		copied
+	] satisfies [number | bigint, number[], number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[0], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const fromMutArray: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.std().collections.vecCloneElement), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(fromMutArray)), fromMutArray] satisfies [number | bigint, number[]];
+	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const source: Noisy[] = Vec.made([{ 0: 1 } satisfies Noisy, { 0: 2 } satisfies Noisy] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::cloned_conversions::Noisy",
+		identity: "add323fe1effa961917fee1c30049c72",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const slice: Noisy[] | SliceMut<Noisy> = source;
+	const fromSlice: Noisy[] = Vec.made(Vec.toVec(slice, impl1, void 0, Location.std().collections.vecCloneElement), {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::cloned_conversions::Noisy",
+		identity: "add323fe1effa961917fee1c30049c72",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [number | bigint, Noisy[], Noisy[]] = [
+		IntegerCrossing.wideHybrid(Vec.capacity(fromSlice)),
+		source,
+		fromSlice
+	] satisfies [number | bigint, Noisy[], Noisy[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[1], Vec.Debug(impl0).fmt),
+		Fmt.arg(args5[2], Vec.Debug(impl0).fmt),
+		Fmt.arg(args5[0], Usize.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const into: Noisy[] = Vec.made(Vec.toVec(slice, impl1, void 0, Location.std().collections.vecCloneElement), {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::cloned_conversions::Noisy",
+		identity: "add323fe1effa961917fee1c30049c72",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [Noisy[]] = [into] satisfies [Noisy[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let buffer: number[] = [5, 6] satisfies number[];
+	let fromMut: number[] = Vec.made(Vec.toVec(Vec.indexMutRange(buffer, RangeFull.new(), panicSite2), I32.Clone, void 0, Location.std().collections.vecCloneElement), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(fromMut, 7);
+	let v5!: Arguments;
+	const args9: [number[], number[]] = [buffer, fromMut] satisfies [number[], number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const bytes: number[] = Vec.made(Vec.fromStringBytes("hi"), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(bytes)), bytes] satisfies [number | bigint, number[]];
+	const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function cows(): undefined {
+	const variant: Cow<Noisy[] | SliceMut<Noisy>, Noisy[]> = {
+		tag: "Borrowed",
+		0: [{ 0: 3 } satisfies Noisy] satisfies Noisy[]
+	};
+	const borrowed: Cow<Noisy[] | SliceMut<Noisy>, Noisy[]> = variant;
+	const owned: Noisy[] = Cow.intoVec(borrowed, impl1, void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::cloned_conversions::Noisy",
+		identity: "add323fe1effa961917fee1c30049c72",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const variant2: Cow<number[] | SliceMut<number>, number[]> = {
+		tag: "Owned",
+		0: Vec.withCapacity(8, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	};
+	const kept: Cow<number[] | SliceMut<number>, number[]> = variant2;
+	const fromOwned: number[] = Cow.intoVec(kept, I32.Clone, void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number | bigint, Noisy[]] = [IntegerCrossing.wideHybrid(Vec.capacity(fromOwned)), owned] satisfies [number | bigint, Noisy[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(impl0).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const variant3: Cow<Noisy[] | SliceMut<Noisy>, Noisy[]> = {
+		tag: "Borrowed",
+		0: Vec.indexRange([{ 0: 4 } satisfies Noisy] satisfies Noisy[], RangeFull.new(), panicSite3)
+	};
+	const boxed: Noisy[] = Cow.intoElements(variant3, impl1, void 0, Location.std().library.boxFromSliceElement);
+	const variant4: Cow<number[] | SliceMut<number>, number[]> = {
+		tag: "Owned",
+		0: Vec.made([5, 6] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	};
+	const shared: Rc<number[]> = Rc.new(Cow.intoElements(variant4, I32.Clone, void 0, Location.std().collections.clonedIteratorElement));
+	{
+		let unwound = false;
+		try {
+			const variant5: Cow<string, RustString> = {
+				tag: "Borrowed",
+				0: "cow"
+			};
+			const text: Cow<string, RustString> = variant5;
+			const string_: RustString = RustString.from(Cow.intoText(text));
+			const variant6: Cow<string, RustString> = {
+				tag: "Borrowed",
+				0: "boxed cow"
+			};
+			const boxedText: string = Cow.intoText(variant6);
+			let v2!: Arguments;
+			const args3: [Noisy[], Rc<number[]>, RustString, string] = [
+				boxed,
+				shared,
+				string_,
+				boxedText
+			] satisfies [Noisy[], Rc<number[]>, RustString, string];
+			const args4: Argument[] = [
+				Fmt.arg(args3[0], Vec.Debug(impl0).fmt),
+				Fmt.arg(args3[1], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
+				Fmt.arg(args3[2], RustString.Display.fmt),
+				Fmt.arg(args3[3], Str.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(shared);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(shared);
+			}
+		}
+	}
+}
+function strings(): undefined {
+	const text: RustString = RustString.from("abc");
+	let cloned: RustString = RustString.from(text.text);
+	const string_: Ref<RustString> = ref(() => {
+		return cloned;
+	}, (value: RustString) => {
+		cloned = value;
+	});
+	string_.v = RustString.push(string_.v, "d");
+	let v!: Arguments;
+	const args: [RustString, RustString] = [text, cloned] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let owned: RustString = RustString.from("xy");
+	const fromMut: RustString = RustString.from(RustString.lentStr(ref(() => {
+		return owned;
+	}, (value2: RustString) => {
+		owned = value2;
+	})).v);
+	const boxed: string = RustString.lentStr(ref(() => {
+		return owned;
+	}, (value3: RustString) => {
+		owned = value3;
+	})).v;
+	const fromString: string = RustString.from("boxed").text;
+	let v2!: Arguments;
+	const args3: [RustString, string, string] = [
+		fromMut,
+		boxed,
+		fromString
+	] satisfies [RustString, string, string];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], RustString.Display.fmt),
+		Fmt.arg(args3[1], Str.Display.fmt),
+		Fmt.arg(args3[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+function sharedText(): undefined {
+	const shared: Rc<string> = Rc.new("shared");
+	{
+		let unwound5 = false;
+		try {
+			const atomic: Rc<string> = Rc.new("arc");
+			{
+				let unwound4 = false;
+				try {
+					const owned: Rc<string> = Rc.new(RustString.from("owned").text);
+					{
+						let unwound3 = false;
+						try {
+							const atomicOwned: Rc<string> = Rc.new(RustString.from("arc owned").text);
+							{
+								let unwound2 = false;
+								try {
+									const fromBox: Rc<string> = Rc.new("boxed");
+									{
+										let unwound = false;
+										try {
+											let v!: Arguments;
+											const args: [number | bigint, Rc<string>, Rc<string>, Rc<string>, Rc<string>, Rc<string>] = [
+												IntegerCrossing.wideHybrid(Str.len(shared.value)),
+												shared,
+												atomic,
+												owned,
+												atomicOwned,
+												fromBox
+											] satisfies [number | bigint, Rc<string>, Rc<string>, Rc<string>, Rc<string>, Rc<string>];
+											const args2: Argument[] = [
+												Fmt.arg(args[1], Rc.Display(Str.Display).fmt),
+												Fmt.arg(args[2], Rc.Display(Str.Display).fmt),
+												Fmt.arg(args[3], Rc.Display(Str.Display).fmt),
+												Fmt.arg(args[4], Rc.Display(Str.Display).fmt),
+												Fmt.arg(args[5], Rc.Display(Str.Display).fmt),
+												Fmt.arg(args[0], Usize.Display.fmt)
+											] satisfies Argument[];
+											v = Fmt.compose([
+												"",
+												" ",
+												" ",
+												" ",
+												" ",
+												" ",
+												"\n"
+											], args2, [
+												{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 2,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 3,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 4,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 5,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}
+											]);
+											print(v);
+											return;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												dropGlue1(fromBox);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												dropGlue1(fromBox);
+											}
+										}
+									}
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										dropGlue1(atomicOwned);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										dropGlue1(atomicOwned);
+									}
+								}
+							}
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								dropGlue1(owned);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								dropGlue1(owned);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue1(atomic);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						dropGlue1(atomic);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue1(shared);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue1(shared);
+			}
+		}
+	}
+}
+function sharedSlices(): undefined {
+	const fromVector: Rc<number[]> = Rc.new(Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	{
+		let unwound5 = false;
+		try {
+			const source: Noisy[] = Vec.made([{ 0: 3 } satisfies Noisy, { 0: 4 } satisfies Noisy] satisfies Noisy[], {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::cloned_conversions::Noisy",
+				identity: "add323fe1effa961917fee1c30049c72",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const borrowed: Rc<Noisy[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite4), impl1, void 0, Location.std().collections.clonedIteratorElement));
+			{
+				let unwound4 = false;
+				try {
+					const fromArray: Rc<number[]> = Rc.new([3, 4] satisfies number[]);
+					{
+						let unwound3 = false;
+						try {
+							const atomic: Rc<number[]> = Rc.new([5, 6] satisfies number[]);
+							{
+								let unwound2 = false;
+								try {
+									const fromBox: Rc<number[]> = Rc.new([7, 8] satisfies number[]);
+									{
+										let unwound = false;
+										try {
+											const boxed: Noisy[] = Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite5), impl1, void 0, Location.std().library.boxFromSliceElement);
+											let v!: Arguments;
+											const args: [Rc<number[]>, Rc<Noisy[]>, Rc<number[]>, Rc<number[]>, Rc<number[]>, Noisy[]] = [
+												fromVector,
+												borrowed,
+												fromArray,
+												atomic,
+												fromBox,
+												boxed
+											] satisfies [Rc<number[]>, Rc<Noisy[]>, Rc<number[]>, Rc<number[]>, Rc<number[]>, Noisy[]];
+											const args2: Argument[] = [
+												Fmt.arg(args[0], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
+												Fmt.arg(args[1], Rc.Debug(Vec.Debug(impl0)).fmt),
+												Fmt.arg(args[2], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
+												Fmt.arg(args[3], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
+												Fmt.arg(args[4], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
+												Fmt.arg(args[5], Vec.Debug(impl0).fmt)
+											] satisfies Argument[];
+											v = Fmt.compose([
+												"",
+												" ",
+												" ",
+												" ",
+												" ",
+												" ",
+												"\n"
+											], args2, [
+												{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 2,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 3,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 4,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 5,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}
+											]);
+											print(v);
+											return;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												dropGlue0(fromBox);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												dropGlue0(fromBox);
+											}
+										}
+									}
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										dropGlue0(atomic);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										dropGlue0(atomic);
+									}
+								}
+							}
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								dropGlue0(fromArray);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								dropGlue0(fromArray);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue2(borrowed);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						dropGlue2(borrowed);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue0(fromVector);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue0(fromVector);
+			}
+		}
+	}
+}
+function shapes(): undefined {
+	const array: number[] = [
+		1,
+		2,
+		3
+	] satisfies [number, number, number];
+	const single: RustString[] = [RustString.from("one")] satisfies [RustString];
+	const array2: number[] = [7, 8] satisfies number[];
+	const tuple: [number, number] = [Vec.indexUnchecked(array2, 0), Vec.indexUnchecked(array2, 1)] satisfies [number, number];
+	const array3: RustString[] = [RustString.from("a"), RustString.from("b")] satisfies RustString[];
+	const texts: [RustString, RustString] = [Vec.indexUnchecked(array3, 0), Vec.indexUnchecked(array3, 1)] satisfies [RustString, RustString];
+	const array4: number[] = [9] satisfies number[];
+	const lone: [number] = [Vec.indexUnchecked(array4, 0)] satisfies [number];
+	let v!: Arguments;
+	const args: [number[], RustString[], [number, number], [RustString, RustString], [number]] = [
+		array,
+		single,
+		tuple,
+		texts,
+		lone
+	] satisfies [number[], RustString[], [number, number], [RustString, RustString], [number]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[1], Vec.Debug(RustString.Debug).fmt),
+		Fmt.arg(args[2], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt),
+		Fmt.arg(args[3], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args[4], Tuple.Debug<[number]>([U8.Debug]).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+function options(): undefined {
+	const held: Option<RustString> = some(RustString.from("held"));
+	const borrowed: Option<RustString> = Option.asRef(held);
+	let v!: Arguments;
+	const args: [Option<RustString>] = [borrowed] satisfies [Option<RustString>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let changed: Option<number> = some(1);
+	const reference: Option<Ref<number>> = Option.asMut(ref(() => {
+		return changed;
+	}, (value: Option<number>) => {
+		changed = value;
+	}), true);
+	let value2!: Ref<number>;
+	if (true && reference !== null && (value2 = reference, true)) {
+		value2.v = I32.add(value2.v, 1, panicSite6);
+	}
+	let vector: Option<number[]> = some(Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let lent!: number[];
+	let patternValue: Option<number[]> = Option.asMut(ref(() => {
+		return vector;
+	}, (value3: Option<number[]>) => {
+		vector = value3;
+	}), false);
+	if (true && patternValue !== null && (lent = patternValue, true)) {
+		Vec.push(lent, 2);
+	}
+	let v2!: Arguments;
+	const args3: [Option<number>, Option<number[]>] = [changed, vector] satisfies [Option<number>, Option<number[]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function main(): undefined {
+	vectors();
+	cows();
+	strings();
+	sharedText();
+	sharedSlices();
+	shapes();
+	options();
+	return;
+}
+export function panicCaseBoxedSliceClone(): undefined {
+	const cells: RefCell<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCell<number>[];
+	const borrowed: RefCell<number> = Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite7);
+	const _borrow: BorrowRefMut<number> = RefCell.borrowMut(borrowed, panicSite8);
+	{
+		let unwound = false;
+		try {
+			const _boxed: RefCell<number>[] = Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite9), RefCell.Clone(I32.Clone), void 0, Location.std().library.boxFromSliceElement);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				BorrowRefMut.drop(_borrow);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				BorrowRefMut.drop(_borrow);
+			}
+		}
+	}
+}
+export function panicCaseSharedSliceClone(): undefined {
+	const cells: RefCell<number>[] = [RefCell.new(1)] satisfies RefCell<number>[];
+	const borrowed: RefCell<number> = Vec.index(cells, IntegerCrossing.narrowHybrid(0), panicSite10);
+	const _borrow: BorrowRefMut<number> = RefCell.borrowMut(borrowed, panicSite11);
+	{
+		let unwound2 = false;
+		try {
+			const _shared: Rc<RefCell<number>[]> = Rc.new(Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite12), RefCell.Clone(I32.Clone), void 0, Location.std().collections.clonedIteratorElement));
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue3(_shared);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue3(_shared);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				BorrowRefMut.drop(_borrow);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				BorrowRefMut.drop(_borrow);
+			}
+		}
+	}
+}
+export function panicCaseVectorClone(): undefined {
+	const cells: RefCell<number>[] = [RefCell.new(1)] satisfies RefCell<number>[];
+	const borrowed: RefCell<number> = Vec.index(cells, IntegerCrossing.narrowHybrid(0), panicSite13);
+	const _borrow: BorrowRefMut<number> = RefCell.borrowMut(borrowed, panicSite14);
+	{
+		let unwound = false;
+		try {
+			const _vector: RefCell<number>[] = Vec.made(Vec.toVec(cells, RefCell.Clone(I32.Clone), void 0, Location.std().collections.vecCloneElement), {
+				size: 16,
+				align: 8,
+				copy: false,
+				freeze: false,
+				name: "core::cell::RefCell<i32>",
+				identity: "b9a21c5e1c7c0cf99c8a00e6264520da",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				BorrowRefMut.drop(_borrow);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				BorrowRefMut.drop(_borrow);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Noisy, _at?: Location) => {
+	return clone(arg0);
+} };

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, IpAddr, Ipv4Addr, Ipv6Addr, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, RangeInclusive, ref, SystemTime, Duration, TryFromCharError, Discriminant, Iter, Location, Waker, Context } from "@rydshift/mirror";
+import { U8, U16, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, IpAddr, Ipv4Addr, Ipv6Addr, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, RangeInclusive, ref, SystemTime, Duration, TryFromCharError, Discriminant, Iter, Location, Waker, Context } from "@rydshift/mirror";
 import type { ErrorVtable, ErrorKind, IoError, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/io_time.rs", 27, 34);
 const panicSite1 = Location.at("tooling/testground/src/io_time.rs", 29, 31);
@@ -177,7 +177,7 @@ export function source(self: Outer): Option<Dyn<ErrorVtable>> {
 			copy: false,
 			freeze: true,
 			name: "testground::io_time::Root",
-			identity: "9edec47ca90e6ab3110cbf8849229a15",
+			identity: "ce84bc94df23011028ea518a452a8b22",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		},
 		vtable: {
@@ -259,30 +259,13 @@ function errors(): undefined {
 	]);
 	print(v);
 	const other: IoError = Io.other({ from: (value: string) => {
-		return {
-			data: value,
-			layout: void 0,
-			vtable: {
-				source: (value: string) => {
-					return null;
-				},
-				Error: { source: (value: string) => {
-					return null;
-				} },
-				Debug: Str.Debug,
-				Display: Str.Display
-			}
-		};
+		return Dyn.textError(value);
 	} }.from("plain"));
 	let v2!: Arguments;
 	const args3: [IoError, IoError, Option<RustString>] = [
 		other,
 		other,
-		Option.map(Io.getRef(other), (argument0_: Dyn<ErrorVtable>): RustString => {
-			return RustString.toString(argument0_, Dyn.Display as {
-				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-			});
-		})
+		Option.map(Io.getRef(other), pointed$1743228593190514389_101445)
 	] satisfies [IoError, IoError, Option<RustString>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Io.Debug.fmt),
@@ -330,16 +313,17 @@ function errors(): undefined {
 		}
 	]);
 	print(v2);
-	const vt = impl5;
+	const vt2 = impl5;
 	const custom: IoError = Io.newError("InvalidData", { from: (value: Outer) => {
 		return {
 			data: value,
 			layout: void 0,
 			vtable: {
-				...vt,
-				Error: vt,
+				...vt2,
+				Error: vt2,
 				Debug: impl3,
-				Display: impl4
+				Display: impl4,
+				[Dyn.COPY_KEY]: "1743228593190514389:101481"
 			}
 		};
 	} }.from({} satisfies Outer));
@@ -373,17 +357,9 @@ function errors(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), (argument0_2: Dyn<ErrorVtable>): RustString => {
-		return RustString.toString(argument0_2, Dyn.Display as {
-			"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-		});
-	}), Option.map({ source: (value: IoError) => {
+	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), pointed$1743228593190514389_101518), Option.map({ source: (value: IoError) => {
 		return Io.source(value);
-	} }.source(custom), (argument0_3: Dyn<ErrorVtable>): RustString => {
-		return RustString.toString(argument0_3, Dyn.Display as {
-			"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-		});
-	})] satisfies [Option<RustString>, Option<RustString>];
+	} }.source(custom), pointed$1743228593190514389_101528)] satisfies [Option<RustString>, Option<RustString>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"inner ",
@@ -1786,3 +1762,42 @@ export const impl4 = { fmt: (arg0: Outer, arg1: Formatter) => {
 export const impl5 = { source: (arg0: Outer) => {
 	return source(arg0);
 } };
+const pointed$1743228593190514389_101445: {
+	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
+	return RustString.toString(argument0_, Dyn.Display as {
+		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+	});
+};
+Island.registerValue("1743228593190514389:101445", pointed$1743228593190514389_101445);
+Island.registerObject("1743228593190514389:101481", Island.of<Outer>({
+	encode: (writer, value) => {},
+	decode: (reader) => {
+		return {};
+	}
+}), () => {
+	const vt = impl5;
+	return {
+		...vt,
+		Error: vt,
+		Debug: impl3,
+		Display: impl4,
+		[Dyn.COPY_KEY]: "1743228593190514389:101481"
+	};
+}, void 0);
+const pointed$1743228593190514389_101518: {
+	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
+	return RustString.toString(argument0_2, Dyn.Display as {
+		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+	});
+};
+Island.registerValue("1743228593190514389:101518", pointed$1743228593190514389_101518);
+const pointed$1743228593190514389_101528: {
+	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
+	return RustString.toString(argument0_3, Dyn.Display as {
+		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+	});
+};
+Island.registerValue("1743228593190514389:101528", pointed$1743228593190514389_101528);

@@ -1,0 +1,93 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, RustString, Fmt, print, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0<Item>(value: Holder<Item>, drop0?: (value: Item) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+type Holder<Item> = {
+	0: Item;
+};
+export function item<Item>(self: Holder<Item>, drop0?: (value: Item) => void): number {
+	{
+		let unwound = false;
+		try {
+			return 7;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self, drop0);
+			}
+		}
+	}
+}
+function read<
+	Value,
+	Associated0
+>(value: Value, dictionary1: {
+	"item"(arg0: Value): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Value) => void): Associated0 {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.item(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [read<Holder<RustString>, number>({ 0: RustString.from("held") } satisfies Holder<RustString>, impl0<RustString>())] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function impl0<Item>(drop0?: (value: Item) => void): {
+	"item"(arg0: Holder<Item>): number;
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} {
+	const record = { item: (arg0: Holder<Item>) => {
+		return item<Item>(arg0, drop0);
+	} };
+	return record;
+}

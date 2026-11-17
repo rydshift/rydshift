@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, ToLowercase, Vec, Cmp, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, ToLowercase, Vec, Cmp, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Peekable, SortLayout, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
 import { impl28, drop_3 } from "./kit.ts";
 import type { Cloned } from "./kit.ts";
@@ -114,6 +114,18 @@ function halves<
 	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -326,7 +338,7 @@ function cycles(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "bc70eba3c4ae86489cecaf71eca67b00",
+		identity: "e16f0925347eeae0b01b4fd0839da786",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue2), Iter.cloneVecArray<Cloned>(impl28));
 	let s5!: number;
@@ -485,9 +497,7 @@ function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustString[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustString[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), (argument0_: RustString): string => {
-		return argument0_.text;
-	}), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$1743228593190514389_26541), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -514,7 +524,7 @@ function cycles(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), Iter.cloneVecArray<RustString>(RustString.Clone)), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 24,
@@ -528,7 +538,7 @@ function cycles(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<Point>(Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
@@ -537,7 +547,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), Iter.cloneVecArray<Point>(impl1)), IntegerCrossing.narrowHybrid(3)), void 0, {
 		size: 4,
@@ -545,7 +555,7 @@ function cycles(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(moved, 0, panicSite4).x = 9;
@@ -1019,7 +1029,7 @@ function adapters(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<i32>",
-		identity: "ca650de849f027f2ad95d75d5febea64",
+		identity: "b4369f64ac86b6a674d36c01d8640c4c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), "keeps");
 	Iter.next(flat);
@@ -1627,7 +1637,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let first!: Point[];
@@ -1651,7 +1661,7 @@ function sources(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (first = patternValue2[0], true) && (second = patternValue2[1], true);
@@ -1691,7 +1701,7 @@ function sources(): undefined {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Cloned",
-		identity: "bc70eba3c4ae86489cecaf71eca67b00",
+		identity: "e16f0925347eeae0b01b4fd0839da786",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue2);
 	let live = true;
@@ -1758,9 +1768,7 @@ function sources(): undefined {
 					] satisfies number[];
 					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite13);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", (argument0_: string): boolean => {
-						return Char.isNumeric(argument0_);
-					}, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$1743228593190514389_27651, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -2163,7 +2171,7 @@ function ends(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let copied: Point[] = Iter.collectVec(Iter.take(Iter.copied(Vec.iter(points), (value: Point): Point => {
@@ -2175,7 +2183,7 @@ function ends(): undefined {
 		copy: true,
 		freeze: true,
 		name: "testground::cloned_iterators::Point",
-		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		identity: "8cfaa5d4283fb63cc53f8e6044b484aa",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(copied, 0, panicSite14).x = 9;
@@ -2596,3 +2604,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
+const pointed$1743228593190514389_26541: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_: RustString): string => {
+	return argument0_.text;
+};
+Island.registerValue("1743228593190514389:26541", pointed$1743228593190514389_26541);
+const pointed$1743228593190514389_27651: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_: string): boolean => {
+	return Char.isNumeric(argument0_);
+};
+Island.registerValue("1743228593190514389:27651", pointed$1743228593190514389_27651);

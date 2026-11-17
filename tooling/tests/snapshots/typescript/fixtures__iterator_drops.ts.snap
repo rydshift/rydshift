@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Fmt, print, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ArrayIter, MapIter } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter, MapIter, SkipIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_drops.rs", 18, 24);
 const panicSite1 = Location.at("fixtures/src/iterator_drops.rs", 30, 28);
 const panicSite2 = Location.at("fixtures/src/iterator_drops.rs", 33, 42);
@@ -58,28 +58,31 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, (argument0) => {
-		return { 0: argument0 };
-	}), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$14629720482148429004_142142), dropGlue0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_drops::Noisy",
-		identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+		identity: "392bac58d6575e499b9ddb4c5b313974",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 export function main(): undefined {
 	print(Fmt.compose(["filter\n"], [], []));
-	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(0, 5)), dropGlue0);
-	let s!: (arg0: Noisy) => boolean;
+	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(0, 5)), dropGlue0);
+	let s!: {
+		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			s = (item: Noisy): boolean => {
-				return I32.PartialEq.eq(I32.rem(item[0], 2, panicSite0), 0);
+				return {
+					...I32.PartialEq,
+					isEq: true
+				}.eq(I32.rem(item[0], 2, panicSite0), 0);
 			};
 			live = false;
 		} catch (thrown) {
@@ -104,15 +107,15 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::iterator_drops::Noisy",
-		identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+		identity: "392bac58d6575e499b9ddb4c5b313974",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let live2 = true;
 	{
-		let unwound22 = false;
+		let unwound26 = false;
 		try {
 			let v!: Arguments;
-			const args: [number] = [Vec.len(kept)] satisfies [number];
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["kept ", "\n"], args2, [{
 				arg: 0,
@@ -129,21 +132,69 @@ export function main(): undefined {
 			live2 = false;
 			dropGlue1(kept);
 			print(Fmt.compose(["skip and take\n"], [], []));
-			const middle: Noisy[] = Iter.collectVec(Iter.take(Iter.skip(Vec.intoIter(noisy(Range.new(10, 16)), dropGlue0), 2, dropGlue0), 2), dropGlue0, {
+			const held2: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(10, 16)), dropGlue0);
+			let s2!: number;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = IntegerCrossing.narrowHybrid(2);
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					}
+				}
+			}
+			const held3: SkipIter<Noisy> = Iter.skip(held2, s2, dropGlue0);
+			let s3!: number;
+			let live4 = true;
+			{
+				let unwound3 = false;
+				try {
+					s3 = IntegerCrossing.narrowHybrid(2);
+					live4 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live4) {
+							Iter.drop(held3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live4) {
+							Iter.drop(held3);
+						}
+					}
+				}
+			}
+			const middle: Noisy[] = Iter.collectVec(Iter.take(held3, s3), dropGlue0, {
 				size: 4,
 				align: 4,
 				copy: false,
 				freeze: true,
 				name: "fixtures::iterator_drops::Noisy",
-				identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+				identity: "392bac58d6575e499b9ddb4c5b313974",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			let live3 = true;
+			let live5 = true;
 			{
-				let unwound21 = false;
+				let unwound25 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [number] = [Vec.len(middle)] satisfies [number];
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(middle))] satisfies [number | bigint];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["middle ", "\n"], args4, [{
 						arg: 0,
@@ -157,17 +208,17 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					live3 = false;
+					live5 = false;
 					dropGlue1(middle);
 					print(Fmt.compose(["count\n"], [], []));
-					const counted: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(20, 23)), dropGlue0);
-					let live4 = true;
+					const counted: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(20, 23)), dropGlue0);
+					let live6 = true;
 					{
-						let unwound20 = false;
+						let unwound24 = false;
 						try {
 							let v3!: Arguments;
-							live4 = false;
-							const args5: [number] = [Iter.count(counted, dropGlue0, panicSite1)] satisfies [number];
+							live6 = false;
+							const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(counted, dropGlue0, panicSite1))] satisfies [number | bigint];
 							const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["", "\n"], args6, [{
 								arg: 0,
@@ -182,10 +233,10 @@ export function main(): undefined {
 							}]);
 							print(v3);
 							print(Fmt.compose(["last\n"], [], []));
-							const last: Option<Noisy> = Iter.last(Vec.intoIter(noisy(Range.new(30, 33)), dropGlue0), dropGlue0, panicSite2);
-							let live5 = true;
+							const last: Option<Noisy> = Iter.last(Vec.intoIter<Noisy>(noisy(Range.new<number>(30, 33)), dropGlue0), dropGlue0, panicSite2);
+							let live7 = true;
 							{
-								let unwound19 = false;
+								let unwound23 = false;
 								try {
 									let v4!: Arguments;
 									const args7: [number] = [Option.mapOr(Option.asRef(last), -1, (item2: Noisy): number => {
@@ -204,27 +255,27 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-									live5 = false;
+									live7 = false;
 									dropGlue2(last);
 									print(Fmt.compose(["nth\n"], [], []));
 									let v5!: Option<Noisy>;
 									let tmp!: ArrayIter<Noisy> | undefined;
 									{
-										let unwound2 = false;
+										let unwound4 = false;
 										try {
-											const t: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(40, 45)), dropGlue0);
+											const t: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(40, 45)), dropGlue0);
 											tmp = t;
-											v5 = Iter.nth(t, 2, dropGlue0);
-										} catch (thrown2) {
-											unwound2 = true;
-											unwinding(thrown2, () => {
+											v5 = Iter.nth(t, IntegerCrossing.narrowHybrid(2), dropGlue0);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
 												if (tmp !== void 0) {
 													Iter.drop(tmp);
 												}
 											});
-											throw thrown2;
+											throw thrown4;
 										} finally {
-											if (!unwound2) {
+											if (!unwound4) {
 												if (tmp !== void 0) {
 													Iter.drop(tmp);
 												}
@@ -232,9 +283,9 @@ export function main(): undefined {
 										}
 									}
 									const third: Option<Noisy> = v5;
-									let live6 = true;
+									let live8 = true;
 									{
-										let unwound18 = false;
+										let unwound22 = false;
 										try {
 											let v6!: Arguments;
 											const args9: [number] = [Option.mapOr(Option.asRef(third), -1, (item3: Noisy): number => {
@@ -253,29 +304,32 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v6);
-											live6 = false;
+											live8 = false;
 											dropGlue2(third);
 											print(Fmt.compose(["find\n"], [], []));
 											let v7!: Option<Noisy>;
 											let tmp2!: ArrayIter<Noisy> | undefined;
 											{
-												let unwound3 = false;
+												let unwound5 = false;
 												try {
-													const t2: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(50, 55)), dropGlue0);
+													const t2: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(50, 55)), dropGlue0);
 													tmp2 = t2;
 													v7 = Iter.find(t2, (item4: Noisy): boolean => {
-														return I32.PartialEq.eq(item4[0], 52);
+														return {
+															...I32.PartialEq,
+															isEq: true
+														}.eq(item4[0], 52);
 													}, dropGlue0);
-												} catch (thrown3) {
-													unwound3 = true;
-													unwinding(thrown3, () => {
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
 														if (tmp2 !== void 0) {
 															Iter.drop(tmp2);
 														}
 													});
-													throw thrown3;
+													throw thrown5;
 												} finally {
-													if (!unwound3) {
+													if (!unwound5) {
 														if (tmp2 !== void 0) {
 															Iter.drop(tmp2);
 														}
@@ -283,9 +337,9 @@ export function main(): undefined {
 												}
 											}
 											const found: Option<Noisy> = v7;
-											let live7 = true;
+											let live9 = true;
 											{
-												let unwound17 = false;
+												let unwound21 = false;
 												try {
 													let v8!: Arguments;
 													const args11: [number] = [Option.mapOr(Option.asRef(found), -1, (item5: Noisy): number => {
@@ -304,39 +358,41 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v8);
-													live7 = false;
+													live9 = false;
 													dropGlue2(found);
 													print(Fmt.compose(["max_by_key\n"], [], []));
-													const held2: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(60, 64)), dropGlue0);
-													let s2!: (arg0: Noisy) => number;
-													let live8 = true;
+													const held4: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(60, 64)), dropGlue0);
+													let s4!: {
+														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+													}["call"];
+													let live10 = true;
 													{
-														let unwound4 = false;
+														let unwound6 = false;
 														try {
-															s2 = (item6: Noisy): number => {
+															s4 = (item6: Noisy): number => {
 																return I32.rem(item6[0], 3, panicSite3);
 															};
-															live8 = false;
-														} catch (thrown4) {
-															unwound4 = true;
-															unwinding(thrown4, () => {
-																if (live8) {
-																	Iter.drop(held2);
+															live10 = false;
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live10) {
+																	Iter.drop(held4);
 																}
 															});
-															throw thrown4;
+															throw thrown6;
 														} finally {
-															if (!unwound4) {
-																if (live8) {
-																	Iter.drop(held2);
+															if (!unwound6) {
+																if (live10) {
+																	Iter.drop(held4);
 																}
 															}
 														}
 													}
-													const largest: Option<Noisy> = Iter.maxByKey(held2, s2, I32.Ord, I32.PartialOrd, dropGlue0);
-													let live9 = true;
+													const largest: Option<Noisy> = Iter.maxByKey(held4, s4, I32.Ord, I32.PartialOrd, dropGlue0);
+													let live11 = true;
 													{
-														let unwound16 = false;
+														let unwound20 = false;
 														try {
 															let v9!: Arguments;
 															const args13: [number] = [Option.mapOr(Option.asRef(largest), -1, (item7: Noisy): number => {
@@ -355,28 +411,29 @@ export function main(): undefined {
 																debugHex: null
 															}]);
 															print(v9);
-															live9 = false;
+															live11 = false;
 															dropGlue2(largest);
 															print(Fmt.compose(["map then filter\n"], [], []));
-															const mapped: Noisy[] = Iter.collectVec(Iter.filter(Iter.map(Range.new(0, 4), (argument0) => {
-																return { 0: argument0 };
-															}), (item8: Noisy): boolean => {
-																return Cmp.ne(I32.PartialEq, item8[0], 1);
+															const mapped: Noisy[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$14629720482148429004_142476), (item8: Noisy): boolean => {
+																return Cmp.ne({
+																	...I32.PartialEq,
+																	isEq: true
+																}, item8[0], 1);
 															}, dropGlue0), dropGlue0, {
 																size: 4,
 																align: 4,
 																copy: false,
 																freeze: true,
 																name: "fixtures::iterator_drops::Noisy",
-																identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+																identity: "392bac58d6575e499b9ddb4c5b313974",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															});
-															let live10 = true;
+															let live12 = true;
 															{
-																let unwound15 = false;
+																let unwound19 = false;
 																try {
 																	let v10!: Arguments;
-																	const args15: [number] = [Vec.len(mapped)] satisfies [number];
+																	const args15: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(mapped))] satisfies [number | bigint];
 																	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 																	v10 = Fmt.compose(["mapped ", "\n"], args16, [{
 																		arg: 0,
@@ -390,59 +447,61 @@ export function main(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v10);
-																	live10 = false;
+																	live12 = false;
 																	dropGlue1(mapped);
 																	print(Fmt.compose(["early exit\n"], [], []));
-																	const held3: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(70, 74)), dropGlue0);
-																	let s3!: (arg0: Noisy) => Noisy;
-																	let live11 = true;
+																	const held5: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(70, 74)), dropGlue0);
+																	let s5!: {
+																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																	}["call"];
+																	let live13 = true;
 																	{
-																		let unwound6 = false;
+																		let unwound8 = false;
 																		try {
-																			s3 = (item9: Noisy): Noisy => {
+																			s5 = (item9: Noisy): Noisy => {
 																				{
-																					let unwound5 = false;
+																					let unwound7 = false;
 																					try {
 																						return { 0: I32.Add.add(item9[0], 100, panicSite4) } satisfies Noisy;
-																					} catch (thrown5) {
-																						unwound5 = true;
-																						unwinding(thrown5, () => {
+																					} catch (thrown7) {
+																						unwound7 = true;
+																						unwinding(thrown7, () => {
 																							dropGlue0(item9);
 																						});
-																						throw thrown5;
+																						throw thrown7;
 																					} finally {
-																						if (!unwound5) {
+																						if (!unwound7) {
 																							dropGlue0(item9);
 																						}
 																					}
 																				}
 																			};
-																			live11 = false;
-																		} catch (thrown6) {
-																			unwound6 = true;
-																			unwinding(thrown6, () => {
-																				if (live11) {
-																					Iter.drop(held3);
+																			live13 = false;
+																		} catch (thrown8) {
+																			unwound8 = true;
+																			unwinding(thrown8, () => {
+																				if (live13) {
+																					Iter.drop(held5);
 																				}
 																			});
-																			throw thrown6;
+																			throw thrown8;
 																		} finally {
-																			if (!unwound6) {
-																				if (live11) {
-																					Iter.drop(held3);
+																			if (!unwound8) {
+																				if (live13) {
+																					Iter.drop(held5);
 																				}
 																			}
 																		}
 																	}
-																	let iterator: MapIter<Noisy, Noisy> = Iter.map(held3, s3);
-																	let live12 = true;
+																	let iterator: MapIter<Noisy, Noisy> = Iter.map(held5, s5);
+																	let live14 = true;
 																	{
-																		let unwound14 = false;
+																		let unwound18 = false;
 																		try {
 																			const first: Option<Noisy> = Iter.next(iterator);
-																			let live13 = true;
+																			let live15 = true;
 																			{
-																				let unwound13 = false;
+																				let unwound17 = false;
 																				try {
 																					let v11!: Arguments;
 																					const args17: [number] = [Option.mapOr(Option.asRef(first), -1, (item10: Noisy): number => {
@@ -461,27 +520,51 @@ export function main(): undefined {
 																						debugHex: null
 																					}]);
 																					print(v11);
-																					live12 = false;
+																					live14 = false;
 																					Iter.drop(iterator);
 																					print(Fmt.compose(["after iterator\n"], [], []));
-																					live13 = false;
+																					live15 = false;
 																					dropGlue2(first);
 																					print(Fmt.compose(["step_by\n"], [], []));
-																					const stepped: Noisy[] = Iter.collectVec(Iter.stepBy(Vec.intoIter(noisy(Range.new(80, 86)), dropGlue0), 2, dropGlue0), dropGlue0, {
+																					const held6: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(80, 86)), dropGlue0);
+																					let s6!: number;
+																					let live16 = true;
+																					{
+																						let unwound9 = false;
+																						try {
+																							s6 = IntegerCrossing.narrowHybrid(2);
+																							live16 = false;
+																						} catch (thrown9) {
+																							unwound9 = true;
+																							unwinding(thrown9, () => {
+																								if (live16) {
+																									Iter.drop(held6);
+																								}
+																							});
+																							throw thrown9;
+																						} finally {
+																							if (!unwound9) {
+																								if (live16) {
+																									Iter.drop(held6);
+																								}
+																							}
+																						}
+																					}
+																					const stepped: Noisy[] = Iter.collectVec(Iter.stepBy(held6, s6, dropGlue0), dropGlue0, {
 																						size: 4,
 																						align: 4,
 																						copy: false,
 																						freeze: true,
 																						name: "fixtures::iterator_drops::Noisy",
-																						identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+																						identity: "392bac58d6575e499b9ddb4c5b313974",
 																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																					});
-																					let live14 = true;
+																					let live17 = true;
 																					{
-																						let unwound12 = false;
+																						let unwound16 = false;
 																						try {
 																							let v12!: Arguments;
-																							const args19: [number] = [Vec.len(stepped)] satisfies [number];
+																							const args19: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(stepped))] satisfies [number | bigint];
 																							const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
 																							v12 = Fmt.compose(["stepped ", "\n"], args20, [{
 																								arg: 0,
@@ -495,50 +578,52 @@ export function main(): undefined {
 																								debugHex: null
 																							}]);
 																							print(v12);
-																							live14 = false;
+																							live17 = false;
 																							dropGlue1(stepped);
 																							print(Fmt.compose(["take_while\n"], [], []));
-																							const held4: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(90, 95)), dropGlue0);
-																							let s4!: (arg0: Noisy) => boolean;
-																							let live15 = true;
+																							const held7: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(90, 95)), dropGlue0);
+																							let s7!: {
+																								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																							}["call"];
+																							let live18 = true;
 																							{
-																								let unwound7 = false;
+																								let unwound10 = false;
 																								try {
-																									s4 = (item11: Noisy): boolean => {
+																									s7 = (item11: Noisy): boolean => {
 																										return Cmp.lt(I32.PartialOrd, item11[0], 92);
 																									};
-																									live15 = false;
-																								} catch (thrown7) {
-																									unwound7 = true;
-																									unwinding(thrown7, () => {
-																										if (live15) {
-																											Iter.drop(held4);
+																									live18 = false;
+																								} catch (thrown10) {
+																									unwound10 = true;
+																									unwinding(thrown10, () => {
+																										if (live18) {
+																											Iter.drop(held7);
 																										}
 																									});
-																									throw thrown7;
+																									throw thrown10;
 																								} finally {
-																									if (!unwound7) {
-																										if (live15) {
-																											Iter.drop(held4);
+																									if (!unwound10) {
+																										if (live18) {
+																											Iter.drop(held7);
 																										}
 																									}
 																								}
 																							}
-																							const prefix: Noisy[] = Iter.collectVec(Iter.takeWhile(held4, s4, dropGlue0), dropGlue0, {
+																							const prefix: Noisy[] = Iter.collectVec(Iter.takeWhile(held7, s7, dropGlue0), dropGlue0, {
 																								size: 4,
 																								align: 4,
 																								copy: false,
 																								freeze: true,
 																								name: "fixtures::iterator_drops::Noisy",
-																								identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+																								identity: "392bac58d6575e499b9ddb4c5b313974",
 																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																							});
-																							let live16 = true;
+																							let live19 = true;
 																							{
-																								let unwound11 = false;
+																								let unwound15 = false;
 																								try {
 																									let v13!: Arguments;
-																									const args21: [number] = [Vec.len(prefix)] satisfies [number];
+																									const args21: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(prefix))] satisfies [number | bigint];
 																									const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																									v13 = Fmt.compose(["prefix ", "\n"], args22, [{
 																										arg: 0,
@@ -552,14 +637,14 @@ export function main(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v13);
-																									live16 = false;
+																									live19 = false;
 																									dropGlue1(prefix);
 																									print(Fmt.compose(["shared\n"], [], []));
 																									const shared: Rc<number> = Rc.new(5);
 																									{
-																										let unwound10 = false;
+																										let unwound14 = false;
 																										try {
-																											const clones: Rc<number>[] = Iter.collectVec(Iter.map(Range.new(0, 3), (_: number): Rc<number> => {
+																											const clones: Rc<number>[] = Iter.collectVec(Iter.map(Range.new<number>(0, 3), (_: number): Rc<number> => {
 																												return Rc.Clone<number>().clone(shared);
 																											}), dropGlue3, {
 																												size: 8,
@@ -573,15 +658,15 @@ export function main(): undefined {
 																												copy: false,
 																												freeze: true,
 																												name: "alloc::rcs::rc::Rc<i32>",
-																												identity: "8e82a361439388aa821633b02acbab01",
+																												identity: "ca498a66bd31a90f12f501f5b4898975",
 																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																											});
-																											let live17 = true;
+																											let live20 = true;
 																											{
-																												let unwound9 = false;
+																												let unwound13 = false;
 																												try {
 																													let v14!: Arguments;
-																													const args23: [number] = [Rc.strongCount(shared)] satisfies [number];
+																													const args23: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 																													const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 																													v14 = Fmt.compose(["count ", "\n"], args24, [{
 																														arg: 0,
@@ -595,10 +680,34 @@ export function main(): undefined {
 																														debugHex: null
 																													}]);
 																													print(v14);
-																													live17 = false;
-																													const odd: number = Iter.count(Iter.skip(Vec.intoIter(clones, dropGlue3), 1, dropGlue3), dropGlue3, panicSite5);
+																													live20 = false;
+																													const held8: ArrayIter<Rc<number>> = Vec.intoIter<Rc<number>>(clones, dropGlue3);
+																													let s8!: number;
+																													let live21 = true;
+																													{
+																														let unwound11 = false;
+																														try {
+																															s8 = IntegerCrossing.narrowHybrid(1);
+																															live21 = false;
+																														} catch (thrown11) {
+																															unwound11 = true;
+																															unwinding(thrown11, () => {
+																																if (live21) {
+																																	Iter.drop(held8);
+																																}
+																															});
+																															throw thrown11;
+																														} finally {
+																															if (!unwound11) {
+																																if (live21) {
+																																	Iter.drop(held8);
+																																}
+																															}
+																														}
+																													}
+																													const odd: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.skip(held8, s8, dropGlue3), dropGlue3, panicSite5));
 																													let v15!: Arguments;
-																													const args25: [number, number] = [odd, Rc.strongCount(shared)] satisfies [number, number];
+																													const args25: [number | bigint, number | bigint] = [odd, IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint, number | bigint];
 																													const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Usize.Display.fmt)] satisfies Argument[];
 																													v15 = Fmt.compose([
 																														"skipped ",
@@ -629,7 +738,7 @@ export function main(): undefined {
 																													let tmp3!: Weak<number> | undefined;
 																													let tmp4!: Option<Rc<number>> | undefined;
 																													{
-																														let unwound8 = false;
+																														let unwound12 = false;
 																														try {
 																															let v16!: Arguments;
 																															const t3: Weak<number> = Rc.downgrade(shared);
@@ -650,9 +759,9 @@ export function main(): undefined {
 																																debugHex: null
 																															}]);
 																															print(v16);
-																														} catch (thrown8) {
-																															unwound8 = true;
-																															unwinding(thrown8, () => {
+																														} catch (thrown12) {
+																															unwound12 = true;
+																															unwinding(thrown12, () => {
 																																let failure!: unknown;
 																																try {
 																																	if (tmp4 !== void 0) {
@@ -672,9 +781,9 @@ export function main(): undefined {
 																																	throw continueUnwinding(failure);
 																																}
 																															});
-																															throw thrown8;
+																															throw thrown12;
 																														} finally {
-																															if (!unwound8) {
+																															if (!unwound12) {
 																																let failure!: unknown;
 																																try {
 																																	if (tmp4 !== void 0) {
@@ -697,7 +806,7 @@ export function main(): undefined {
 																														}
 																													}
 																													let v17!: Arguments;
-																													const args29: [number] = [Rc.strongCount(shared)] satisfies [number];
+																													const args29: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 																													const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
 																													v17 = Fmt.compose(["count ", "\n"], args30, [{
 																														arg: 0,
@@ -713,220 +822,220 @@ export function main(): undefined {
 																													print(v17);
 																													print(Fmt.compose(["end\n"], [], []));
 																													return;
-																												} catch (thrown9) {
-																													unwound9 = true;
-																													unwinding(thrown9, () => {
-																														if (live17) {
+																												} catch (thrown13) {
+																													unwound13 = true;
+																													unwinding(thrown13, () => {
+																														if (live20) {
 																															dropGlue5(clones);
 																														}
 																													});
-																													throw thrown9;
+																													throw thrown13;
 																												} finally {
-																													if (!unwound9) {
-																														if (live17) {
+																													if (!unwound13) {
+																														if (live20) {
 																															dropGlue5(clones);
 																														}
 																													}
 																												}
 																											}
-																										} catch (thrown10) {
-																											unwound10 = true;
-																											unwinding(thrown10, () => {
+																										} catch (thrown14) {
+																											unwound14 = true;
+																											unwinding(thrown14, () => {
 																												dropGlue3(shared);
 																											});
-																											throw thrown10;
+																											throw thrown14;
 																										} finally {
-																											if (!unwound10) {
+																											if (!unwound14) {
 																												dropGlue3(shared);
 																											}
 																										}
 																									}
-																								} catch (thrown11) {
-																									unwound11 = true;
-																									unwinding(thrown11, () => {
-																										if (live16) {
+																								} catch (thrown15) {
+																									unwound15 = true;
+																									unwinding(thrown15, () => {
+																										if (live19) {
 																											dropGlue1(prefix);
 																										}
 																									});
-																									throw thrown11;
+																									throw thrown15;
 																								} finally {
-																									if (!unwound11) {
-																										if (live16) {
+																									if (!unwound15) {
+																										if (live19) {
 																											dropGlue1(prefix);
 																										}
 																									}
 																								}
 																							}
-																						} catch (thrown12) {
-																							unwound12 = true;
-																							unwinding(thrown12, () => {
-																								if (live14) {
+																						} catch (thrown16) {
+																							unwound16 = true;
+																							unwinding(thrown16, () => {
+																								if (live17) {
 																									dropGlue1(stepped);
 																								}
 																							});
-																							throw thrown12;
+																							throw thrown16;
 																						} finally {
-																							if (!unwound12) {
-																								if (live14) {
+																							if (!unwound16) {
+																								if (live17) {
 																									dropGlue1(stepped);
 																								}
 																							}
 																						}
 																					}
-																				} catch (thrown13) {
-																					unwound13 = true;
-																					unwinding(thrown13, () => {
-																						if (live13) {
+																				} catch (thrown17) {
+																					unwound17 = true;
+																					unwinding(thrown17, () => {
+																						if (live15) {
 																							dropGlue2(first);
 																						}
 																					});
-																					throw thrown13;
+																					throw thrown17;
 																				} finally {
-																					if (!unwound13) {
-																						if (live13) {
+																					if (!unwound17) {
+																						if (live15) {
 																							dropGlue2(first);
 																						}
 																					}
 																				}
 																			}
-																		} catch (thrown14) {
-																			unwound14 = true;
-																			unwinding(thrown14, () => {
-																				if (live12) {
+																		} catch (thrown18) {
+																			unwound18 = true;
+																			unwinding(thrown18, () => {
+																				if (live14) {
 																					Iter.drop(iterator);
 																				}
 																			});
-																			throw thrown14;
+																			throw thrown18;
 																		} finally {
-																			if (!unwound14) {
-																				if (live12) {
+																			if (!unwound18) {
+																				if (live14) {
 																					Iter.drop(iterator);
 																				}
 																			}
 																		}
 																	}
-																} catch (thrown15) {
-																	unwound15 = true;
-																	unwinding(thrown15, () => {
-																		if (live10) {
+																} catch (thrown19) {
+																	unwound19 = true;
+																	unwinding(thrown19, () => {
+																		if (live12) {
 																			dropGlue1(mapped);
 																		}
 																	});
-																	throw thrown15;
+																	throw thrown19;
 																} finally {
-																	if (!unwound15) {
-																		if (live10) {
+																	if (!unwound19) {
+																		if (live12) {
 																			dropGlue1(mapped);
 																		}
 																	}
 																}
 															}
-														} catch (thrown16) {
-															unwound16 = true;
-															unwinding(thrown16, () => {
-																if (live9) {
+														} catch (thrown20) {
+															unwound20 = true;
+															unwinding(thrown20, () => {
+																if (live11) {
 																	dropGlue2(largest);
 																}
 															});
-															throw thrown16;
+															throw thrown20;
 														} finally {
-															if (!unwound16) {
-																if (live9) {
+															if (!unwound20) {
+																if (live11) {
 																	dropGlue2(largest);
 																}
 															}
 														}
 													}
-												} catch (thrown17) {
-													unwound17 = true;
-													unwinding(thrown17, () => {
-														if (live7) {
+												} catch (thrown21) {
+													unwound21 = true;
+													unwinding(thrown21, () => {
+														if (live9) {
 															dropGlue2(found);
 														}
 													});
-													throw thrown17;
+													throw thrown21;
 												} finally {
-													if (!unwound17) {
-														if (live7) {
+													if (!unwound21) {
+														if (live9) {
 															dropGlue2(found);
 														}
 													}
 												}
 											}
-										} catch (thrown18) {
-											unwound18 = true;
-											unwinding(thrown18, () => {
-												if (live6) {
+										} catch (thrown22) {
+											unwound22 = true;
+											unwinding(thrown22, () => {
+												if (live8) {
 													dropGlue2(third);
 												}
 											});
-											throw thrown18;
+											throw thrown22;
 										} finally {
-											if (!unwound18) {
-												if (live6) {
+											if (!unwound22) {
+												if (live8) {
 													dropGlue2(third);
 												}
 											}
 										}
 									}
-								} catch (thrown19) {
-									unwound19 = true;
-									unwinding(thrown19, () => {
-										if (live5) {
+								} catch (thrown23) {
+									unwound23 = true;
+									unwinding(thrown23, () => {
+										if (live7) {
 											dropGlue2(last);
 										}
 									});
-									throw thrown19;
+									throw thrown23;
 								} finally {
-									if (!unwound19) {
-										if (live5) {
+									if (!unwound23) {
+										if (live7) {
 											dropGlue2(last);
 										}
 									}
 								}
 							}
-						} catch (thrown20) {
-							unwound20 = true;
-							unwinding(thrown20, () => {
-								if (live4) {
+						} catch (thrown24) {
+							unwound24 = true;
+							unwinding(thrown24, () => {
+								if (live6) {
 									Iter.drop(counted);
 								}
 							});
-							throw thrown20;
+							throw thrown24;
 						} finally {
-							if (!unwound20) {
-								if (live4) {
+							if (!unwound24) {
+								if (live6) {
 									Iter.drop(counted);
 								}
 							}
 						}
 					}
-				} catch (thrown21) {
-					unwound21 = true;
-					unwinding(thrown21, () => {
-						if (live3) {
+				} catch (thrown25) {
+					unwound25 = true;
+					unwinding(thrown25, () => {
+						if (live5) {
 							dropGlue1(middle);
 						}
 					});
-					throw thrown21;
+					throw thrown25;
 				} finally {
-					if (!unwound21) {
-						if (live3) {
+					if (!unwound25) {
+						if (live5) {
 							dropGlue1(middle);
 						}
 					}
 				}
 			}
-		} catch (thrown22) {
-			unwound22 = true;
-			unwinding(thrown22, () => {
+		} catch (thrown26) {
+			unwound26 = true;
+			unwinding(thrown26, () => {
 				if (live2) {
 					dropGlue1(kept);
 				}
 			});
-			throw thrown22;
+			throw thrown26;
 		} finally {
-			if (!unwound22) {
+			if (!unwound26) {
 				if (live2) {
 					dropGlue1(kept);
 				}
@@ -934,3 +1043,15 @@ export function main(): undefined {
 		}
 	}
 }
+const pointed$14629720482148429004_142142: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:142142", pointed$14629720482148429004_142142);
+const pointed$14629720482148429004_142476: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("14629720482148429004:142476", pointed$14629720482148429004_142476);

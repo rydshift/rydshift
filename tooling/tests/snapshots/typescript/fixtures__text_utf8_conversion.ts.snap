@@ -2,21 +2,21 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/text_utf8_conversion.rs", 37, 64);
-function describe(bytes: number[]): undefined {
+function describe(bytes: number[] | SliceMut<number>): undefined {
 	let patternValue: Result<string, Utf8Error> = Str.fromUtf8Str(bytes);
 	let matched: boolean = false;
 	let text!: string;
 	if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [number, number[], string] = [
-			Str.len(text),
+		const args: [number | bigint, number[] | SliceMut<number>, string] = [
+			IntegerCrossing.wideHybrid(Str.len(text)),
 			bytes,
 			text
-		] satisfies [number, number[], string];
+		] satisfies [number | bigint, number[] | SliceMut<number>, string];
 		const args2: Argument[] = [
 			Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt),
 			Fmt.arg(args[2], Str.Debug.fmt),
@@ -69,12 +69,14 @@ function describe(bytes: number[]): undefined {
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		matched = true;
 		let v2!: Arguments;
-		const args3: [number, Option<number>, number[], Utf8Error] = [
-			Utf8Error.validUpTo(error),
-			Utf8Error.errorLen(error),
+		const args3: [number | bigint, Option<number | bigint>, number[] | SliceMut<number>, Utf8Error] = [
+			IntegerCrossing.wideHybrid(Utf8Error.validUpTo(error)),
+			Option.map(Utf8Error.errorLen(error), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}),
 			bytes,
 			error
-		] satisfies [number, Option<number>, number[], Utf8Error];
+		] satisfies [number | bigint, Option<number | bigint>, number[] | SliceMut<number>, Utf8Error];
 		const args4: Argument[] = [
 			Fmt.arg(args3[2], Vec.Debug(U8.Debug).fmt),
 			Fmt.arg(args3[3], Utf8Error.Display.fmt),
@@ -152,7 +154,7 @@ function describe(bytes: number[]): undefined {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	const cases: number[][] = [
+	const cases: (number[] | SliceMut<number>)[] = [
 		[],
 		[
 			112,
@@ -200,12 +202,12 @@ export function main(): undefined {
 			128
 		] satisfies number[],
 		[192, 175] satisfies number[]
-	] satisfies number[][];
+	] satisfies (number[] | SliceMut<number>)[];
 	loop: for (const item of cases.slice()) {
-		const bytes: number[] = item;
+		const bytes: number[] | SliceMut<number> = item;
 		describe(bytes);
 	}
-	const owned: Result<string, FromUtf8Error> = Str.fromUtf8(Vec.made([
+	const owned: Result<RustString, FromUtf8Error> = RustString.fromUtf8(Vec.made([
 		239,
 		187,
 		191,
@@ -221,12 +223,12 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let matched: boolean = false;
-	let text!: string;
+	let text!: RustString;
 	if (!matched && true && owned.ok && (text = owned.value, true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [number, string] = [Iter.count(Str.chars(text), void 0, panicSite0), text] satisfies [number, string];
-		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+		const args: [number | bigint, RustString] = [IntegerCrossing.wideHybrid(Iter.count(Str.chars(text.text), void 0, panicSite0)), text] satisfies [number | bigint, RustString];
+		const args2: Argument[] = [Fmt.arg(args[1], RustString.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"owned ",
 			" ",
@@ -276,7 +278,7 @@ export function main(): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let patternValue: Result<string, FromUtf8Error> = Str.fromUtf8(Vec.made([
+	let patternValue: Result<RustString, FromUtf8Error> = RustString.fromUtf8(Vec.made([
 		111,
 		107,
 		255,
@@ -291,12 +293,12 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let matched2: boolean = false;
-	let text2!: string;
+	let text2!: RustString;
 	if (!matched2 && true && patternValue.ok && (text2 = patternValue.value, true)) {
 		matched2 = true;
 		let v3!: Arguments;
-		const args5: [string] = [text2] satisfies [string];
-		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		const args5: [RustString] = [text2] satisfies [RustString];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 		v3 = Fmt.compose(["unexpected ", "\n"], args6, [{
 			arg: 0,
 			fill: " ",
@@ -377,7 +379,7 @@ export function main(): undefined {
 	if (!matched2) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const lossy: string = Str.fromUtf8Lossy([
+	const lossy: Cow<string, RustString> = RustString.fromUtf8Lossy([
 		97,
 		255,
 		98,
@@ -385,8 +387,22 @@ export function main(): undefined {
 		130
 	] satisfies number[]);
 	let v7!: Arguments;
-	const args13: [number, string] = [Str.len(lossy), lossy] satisfies [number, string];
-	const args14: Argument[] = [Fmt.arg(args13[1], Str.Debug.fmt), Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+	const args13: [number | bigint, Cow<string, RustString>] = [IntegerCrossing.wideHybrid(Str.len(Cow.deref(lossy, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}))), lossy] satisfies [number | bigint, Cow<string, RustString>];
+	const args14: Argument[] = [Fmt.arg(args13[1], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt), Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"lossy ",
 		" ",
@@ -413,7 +429,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const clean: string = Str.fromUtf8Lossy([
+	const clean: Cow<string, RustString> = RustString.fromUtf8Lossy([
 		99,
 		108,
 		101,
@@ -421,8 +437,15 @@ export function main(): undefined {
 		110
 	]);
 	let v8!: Arguments;
-	const args15: [string] = [clean] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	const args15: [Cow<string, RustString>] = [clean] satisfies [Cow<string, RustString>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["clean ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -435,10 +458,17 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const ownedClean: string = Str.from(clean);
+	const ownedClean: RustString = Cow.intoOwned(clean, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	});
 	let v9!: Arguments;
-	const args17: [string] = [ownedClean] satisfies [string];
-	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+	const args17: [RustString] = [ownedClean] satisfies [RustString];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["owned ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -451,17 +481,70 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
+	let v10!: string;
+	v10 = Str.fromUtf8Unchecked([
+		114,
+		195,
+		169
+	] satisfies number[]);
+	const uncheckedBorrowed: string = v10;
+	let v11!: RustString;
+	v11 = RustString.fromUtf8Unchecked(Vec.made([
+		99,
+		97,
+		102,
+		195,
+		169
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const uncheckedOwned: RustString = v11;
+	let v12!: Arguments;
+	const args19: [string, RustString] = [uncheckedBorrowed, uncheckedOwned] satisfies [string, RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt), Fmt.arg(args19[1], RustString.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"unchecked ",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
 	let error3!: ParseIntError;
 	let patternValue2: Result<number, ParseIntError> = U8.fromStr("12x");
 	if (true && !patternValue2.ok && (error3 = patternValue2.error, true)) {
-		let v10!: Arguments;
-		const args19: [ParseIntError] = [error3] satisfies [ParseIntError];
-		const args20: Argument[] = [Fmt.arg(args19[0], ParseIntError.Debug.fmt)] satisfies Argument[];
-		v10 = Fmt.compose([
+		let v13!: Arguments;
+		const args21: [ParseIntError] = [error3] satisfies [ParseIntError];
+		const args22: Argument[] = [Fmt.arg(args21[0], ParseIntError.Debug.fmt)] satisfies Argument[];
+		v13 = Fmt.compose([
 			"",
 			" ",
 			"\n"
-		], args20, [{
+		], args22, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -482,7 +565,7 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v10);
+		print(v13);
 		return;
 	}
 }

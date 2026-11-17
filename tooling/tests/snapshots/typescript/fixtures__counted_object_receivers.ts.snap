@@ -1,0 +1,663 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, unwinding, deref, Rc, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, RcValue } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/counted_object_receivers.rs", 25, 9);
+const panicSite1 = Location.at("fixtures/src/counted_object_receivers.rs", 37, 5);
+function dropGlue1(value: Square): void {
+	drop(value);
+}
+function dropGlue0(value: Rc<Square>): void {
+	if (Rc.drop(value)) {
+		dropGlue1(value.value);
+	}
+}
+function dropGlue2<T>(value: RcValue<T>, drop0?: (value: T) => void): void {
+	if (Dyn.isWrappedRc(value)) {
+		Dyn.dropWrappedRc(value);
+	} else if (Rc.drop(value)) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	}
+}
+function dropGlue3(value: Dyn<{
+	"area"(arg0: unknown): number;
+	"consume"(arg0: unknown): number;
+	"shared"(arg0: unknown): RustString;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"consume"(arg0: unknown): number;
+		"shared"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+type Square = {
+	side: number;
+};
+export function drop(self: Square): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.side] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop square ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function area(self: Square): number {
+	return U32.Mul.mul(self.side, self.side, panicSite0);
+}
+export function consume(self: Rc<Square>): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(self))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["strong ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return self.value.side;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+export function shared(self: Rc<Square>): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [number, number | bigint] = [self.value.side, IntegerCrossing.wideHybrid(Rc.strongCount(self))] satisfies [number, number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"arc ",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+function through<T>(shape: RcValue<T>, dictionary1: DynBound<T, {
+	"area"(arg0: T): number;
+	"consume"(arg0: RcValue<T>): number;
+	"shared"(arg0: RcValue<T>): RustString;
+}, {
+	"area"(arg0: T): number;
+	"consume"(arg0: RcValue<T>): number;
+	"shared"(arg0: RcValue<T>): RustString;
+}>, drop0?: (value: T) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return U32.Add.add(dictionary1.consume(shape), 100, panicSite1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue2(shape, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue2(shape, drop0);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const vt = impl1;
+	const shape: Dyn<{
+		"area"(arg0: unknown): number;
+		"consume"(arg0: unknown): number;
+		"shared"(arg0: unknown): RustString;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"consume"(arg0: unknown): number;
+			"shared"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}, Rc<unknown>> = {
+		data: Rc.new({ side: 3 } satisfies Square),
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::counted_object_receivers::Square",
+			identity: "690cc162c511e6e5840e940293196790",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shape: vt,
+			[Dyn.DROP_GLUE]: dropGlue1
+		}
+	};
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const fat: Dyn<{
+				"area"(arg0: unknown): number;
+				"consume"(arg0: unknown): number;
+				"shared"(arg0: unknown): RustString;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"consume"(arg0: unknown): number;
+					"shared"(arg0: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}, Rc<unknown>> = shape;
+			const other: Dyn<{
+				"area"(arg0: unknown): number;
+				"consume"(arg0: unknown): number;
+				"shared"(arg0: unknown): RustString;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"consume"(arg0: unknown): number;
+					"shared"(arg0: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}, Rc<unknown>> = {
+				data: Rc.Clone<unknown>().clone(fat.data),
+				layout: fat.layout,
+				vtable: fat.vtable
+			};
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					let v!: Arguments;
+					const fat2: Dyn<{
+						"area"(arg0: unknown): number;
+						"consume"(arg0: unknown): number;
+						"shared"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"consume"(arg0: unknown): number;
+							"shared"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = shape;
+					const dyn: Dyn<{
+						"area"(arg0: unknown): number;
+						"consume"(arg0: unknown): number;
+						"shared"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"consume"(arg0: unknown): number;
+							"shared"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref({
+						data: fat2.data.value,
+						layout: fat2.layout,
+						vtable: fat2.vtable
+					});
+					const args: [number] = [dyn.vtable.area(dyn.data)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					let v2!: Arguments;
+					live = false;
+					const dyn2: Dyn<{
+						"area"(arg0: unknown): number;
+						"consume"(arg0: unknown): number;
+						"shared"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"consume"(arg0: unknown): number;
+							"shared"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = deref(shape);
+					const args3: [number] = [dyn2.vtable.consume(dyn2.data)] satisfies [number];
+					const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					let v3!: Arguments;
+					const fat3: Dyn<{
+						"area"(arg0: unknown): number;
+						"consume"(arg0: unknown): number;
+						"shared"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"consume"(arg0: unknown): number;
+							"shared"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = other;
+					const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data))] satisfies [number | bigint];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["left ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let v4!: Arguments;
+					live2 = false;
+					const dyn3: Dyn<{
+						"area"(arg0: unknown): number;
+						"consume"(arg0: unknown): number;
+						"shared"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"consume"(arg0: unknown): number;
+							"shared"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = deref(other);
+					const args7: [number] = [dyn3.vtable.consume(dyn3.data)] satisfies [number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const vt2 = impl1;
+					const arc: Dyn<{
+						"area"(arg0: unknown): number;
+						"consume"(arg0: unknown): number;
+						"shared"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"consume"(arg0: unknown): number;
+							"shared"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}, Rc<unknown>> = {
+						data: Rc.new({ side: 4 } satisfies Square),
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "fixtures::counted_object_receivers::Square",
+							identity: "690cc162c511e6e5840e940293196790",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt2,
+							Shape: vt2,
+							[Dyn.DROP_GLUE]: dropGlue1
+						}
+					};
+					let live3 = true;
+					{
+						let unwound2 = false;
+						try {
+							let v5!: Arguments;
+							live3 = false;
+							const dyn4: Dyn<{
+								"area"(arg0: unknown): number;
+								"consume"(arg0: unknown): number;
+								"shared"(arg0: unknown): RustString;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"consume"(arg0: unknown): number;
+									"shared"(arg0: unknown): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}, Rc<unknown>> = deref(arc);
+							const args9: [RustString] = [dyn4.vtable.shared(dyn4.data)] satisfies [RustString];
+							const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							const vt3 = impl1;
+							const generic: Dyn<{
+								"area"(arg0: unknown): number;
+								"consume"(arg0: unknown): number;
+								"shared"(arg0: unknown): RustString;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"consume"(arg0: unknown): number;
+									"shared"(arg0: unknown): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+							}, Rc<unknown>> = {
+								data: Rc.new({ side: 5 } satisfies Square),
+								layout: {
+									size: 4,
+									align: 4,
+									copy: false,
+									freeze: true,
+									name: "fixtures::counted_object_receivers::Square",
+									identity: "690cc162c511e6e5840e940293196790",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt3,
+									Shape: vt3,
+									[Dyn.DROP_GLUE]: dropGlue1
+								}
+							};
+							let live4 = true;
+							{
+								let unwound = false;
+								try {
+									let v6!: Arguments;
+									live4 = false;
+									const args11: [number] = [through<Dyn<{
+										"area"(arg0: unknown): number;
+										"consume"(arg0: unknown): number;
+										"shared"(arg0: unknown): RustString;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+											"consume"(arg0: unknown): number;
+											"shared"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}>>(generic, {
+										area: (arg0: Dyn<{
+											"area"(arg0: unknown): number;
+											"consume"(arg0: unknown): number;
+											"shared"(arg0: unknown): RustString;
+										} & {
+											readonly Shape: {
+												"area"(arg0: unknown): number;
+												"consume"(arg0: unknown): number;
+												"shared"(arg0: unknown): RustString;
+											};
+										} & {
+											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
+										}>): number => {
+											return arg0.vtable.area(arg0.data);
+										},
+										consume: (arg0: Dyn<{
+											"area"(arg0: unknown): number;
+											"consume"(arg0: unknown): number;
+											"shared"(arg0: unknown): RustString;
+										} & {
+											readonly Shape: {
+												"area"(arg0: unknown): number;
+												"consume"(arg0: unknown): number;
+												"shared"(arg0: unknown): RustString;
+											};
+										} & {
+											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
+										}, Rc<unknown>>): number => {
+											return arg0.vtable.consume(arg0.data);
+										},
+										shared: (arg0: Dyn<{
+											"area"(arg0: unknown): number;
+											"consume"(arg0: unknown): number;
+											"shared"(arg0: unknown): RustString;
+										} & {
+											readonly Shape: {
+												"area"(arg0: unknown): number;
+												"consume"(arg0: unknown): number;
+												"shared"(arg0: unknown): RustString;
+											};
+										} & {
+											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
+										}, Rc<unknown>>): RustString => {
+											return arg0.vtable.shared(arg0.data);
+										}
+									}, (value: Dyn<{
+										"area"(arg0: unknown): number;
+										"consume"(arg0: unknown): number;
+										"shared"(arg0: unknown): RustString;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+											"consume"(arg0: unknown): number;
+											"shared"(arg0: unknown): RustString;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+									}>): void => {
+										Dyn.drop(value);
+									})] satisfies [number];
+									const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+									v6 = Fmt.compose(["", "\n"], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v6);
+									print(Fmt.compose(["end\n"], [], []));
+									return;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live4) {
+											dropGlue3(generic);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live4) {
+											dropGlue3(generic);
+										}
+									}
+								}
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live3) {
+									dropGlue3(arc);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live3) {
+									dropGlue3(arc);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue3(other);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue3(other);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue3(shape);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue3(shape);
+				}
+			}
+		}
+	}
+}
+export const impl1 = {
+	area: (arg0: Square) => {
+		return area(arg0);
+	},
+	consume: (arg0: Rc<Square>) => {
+		return consume(arg0);
+	},
+	shared: (arg0: Rc<Square>) => {
+		return shared(arg0);
+	}
+};

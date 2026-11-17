@@ -3,9 +3,9 @@ source: tooling/tests/generated.rs
 ---
 import "../binary_result_question_mark.std-locations.ts";
 import { I32, ok, err, Location } from "@rydshift/mirror";
-import type { Result, ParseIntError } from "@rydshift/mirror";
+import type { Result, ParseIntError, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/bin/binary_result_question_mark.rs", 9, 13);
-export function total(parts: string[]): Result<number, ParseIntError> {
+export function total(parts: string[] | SliceMut<string>): Result<number, ParseIntError> {
 	let sum: number = 0;
 	loop: for (const item of parts) {
 		const part: string = item;

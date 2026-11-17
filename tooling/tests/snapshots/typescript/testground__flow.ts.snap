@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Bool, Str, Fmt, print, Process, Vec, Cmp, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Str, Fmt, print, Process, Island, Vec, Cmp, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/flow.rs", 20, 12);
 const panicSite1 = Location.at("tooling/testground/src/flow.rs", 23, 9);
@@ -768,9 +768,7 @@ export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"] = (): number => {
-		return Process.id();
-	};
+	}["call"] = pointed$1743228593190514389_62925;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
@@ -835,3 +833,9 @@ export function main(): undefined {
 	print(v14);
 	return;
 }
+const pointed$1743228593190514389_62925: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] = (): number => {
+	return Process.id();
+};
+Island.registerValue("1743228593190514389:62925", pointed$1743228593190514389_62925);

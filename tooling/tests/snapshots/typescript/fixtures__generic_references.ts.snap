@@ -2,58 +2,60 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_references.rs", 22, 9);
 const panicSite1 = Location.at("fixtures/src/generic_references.rs", 32, 9);
 const panicSite2 = Location.at("fixtures/src/generic_references.rs", 79, 23);
-const panicSite3 = Location.at("fixtures/src/generic_references.rs", 132, 5);
-const panicSite4 = Location.at("fixtures/src/generic_references.rs", 170, 13);
-const panicSite5 = Location.at("fixtures/src/generic_references.rs", 182, 32);
-const panicSite6 = Location.at("fixtures/src/generic_references.rs", 185, 30);
-export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: {
+const panicSite3 = Location.at("fixtures/src/generic_references.rs", 94, 5);
+const panicSite4 = Location.at("fixtures/src/generic_references.rs", 95, 5);
+const panicSite5 = Location.at("fixtures/src/generic_references.rs", 126, 9);
+const panicSite6 = Location.at("fixtures/src/generic_references.rs", 151, 5);
+const panicSite7 = Location.at("fixtures/src/generic_references.rs", 188, 5);
+const panicSite8 = Location.at("fixtures/src/generic_references.rs", 226, 13);
+const panicSite9 = Location.at("fixtures/src/generic_references.rs", 238, 32);
+const panicSite10 = Location.at("fixtures/src/generic_references.rs", 241, 30);
+export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: DynBound<Self, {
 	"bump"(arg0: Self | Ref<Self>): undefined;
 	"level"(arg0: Self): number;
 	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
-}, drop0?: (value: Self) => void): undefined {
+}, {
+	"bump"(arg0: Self | Ref<Self>): undefined;
+	"level"(arg0: Self): number;
+	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
+}>, drop0?: (value: Self) => void): undefined {
 	dictionary1.bump(self);
 	dictionary1.bump(self);
 	return;
 }
 type Counter = {
 	count: number;
-	label: string;
+	label: RustString;
 };
 export function clone(self: Counter): Counter {
 	return {
 		count: I32.Clone.clone(self.count),
-		label: Str.Clone.clone(self.label)
+		label: RustString.Clone.clone(self.label)
 	} satisfies Counter;
 }
-export const impl0 = { clone: (arg0: Counter) => {
-	return clone(arg0);
-} };
 export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "label"], [self.count, self.label], [I32.Debug, Str.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "label"], [self.count, self.label], [I32.Debug, RustString.Debug]);
 }
-export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function default_(): Counter {
 	return {
 		count: I32.Default.default(),
-		label: Str.Default.default()
+		label: RustString.Default.default()
 	} satisfies Counter;
 }
-export const impl2 = { default: () => {
-	return default_();
-} };
 export function eq(self: Counter, other: Counter): boolean {
-	return I32.PartialEq.eq(self.count, other.count) && Str.PartialEq.eq(self.label, other.label);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.count, other.count) && {
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(self.label, other.label);
 }
-export const impl4 = { eq: (arg0: Counter, arg1: Counter) => {
-	return eq(arg0, arg1);
-} };
 export function bump(self: Counter): undefined {
 	self.count = I32.add(self.count, 1, panicSite0);
 	return;
@@ -61,17 +63,6 @@ export function bump(self: Counter): undefined {
 export function level(self: Counter): number {
 	return self.count;
 }
-export const impl5 = {
-	bump: (arg0: Counter | Ref<Counter>) => {
-		return bump(deref(arg0));
-	},
-	level: (arg0: Counter) => {
-		return level(arg0);
-	},
-	bumpTwice: (arg0: Counter) => {
-		return bumpTwice<Counter>(arg0, impl5);
-	}
-};
 export function bump2(self: Ref<number>): undefined {
 	self.v = I32.add(self.v, 10, panicSite1);
 	return;
@@ -79,24 +70,13 @@ export function bump2(self: Ref<number>): undefined {
 export function level2(self: number): number {
 	return self;
 }
-export const impl6 = {
-	bump: (arg0: Ref<number>) => {
-		return bump2(arg0);
-	},
-	level: (arg0: number) => {
-		return level2(arg0);
-	},
-	bumpTwice: (arg0: Ref<number>) => {
-		return bumpTwice<number>(arg0, impl6);
-	}
-};
-function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+function replaceWith<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			const old: T = Mem.replaceThrough(slot, value);
+			const old: T = Mem.replaceThrough(slot, value2);
 			if (drop0 !== void 0) {
 				drop0(old);
 			}
@@ -106,7 +86,7 @@ function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void):
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(value);
+						drop0(value2);
 					}
 				}
 			});
@@ -115,21 +95,21 @@ function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void):
 			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(value);
+						drop0(value2);
 					}
 				}
 			}
 		}
 	}
 }
-function bumpThrough<T>(value: T | Ref<T>, dictionary1: {
+function bumpThrough<T>(value2: T | Ref<T>, dictionary1: {
 	"bump"(arg0: T | Ref<T>): undefined;
 	"level"(arg0: T): number;
 	"bumpTwice"(arg0: T | Ref<T>): undefined;
 }, drop0?: (value: T) => void): number {
-	dictionary1.bump(value);
-	dictionary1.bumpTwice(value);
-	return dictionary1.level(deref(value));
+	dictionary1.bump(value2);
+	dictionary1.bumpTwice(value2);
+	return dictionary1.level(deref(value2));
 }
 function makeAndBump<T>(dictionary1: {
 	"bump"(arg0: T | Ref<T>): undefined;
@@ -145,13 +125,13 @@ function makeAndBump<T>(dictionary1: {
 		try {
 			dictionary1.bump(ref(() => {
 				return made;
-			}, (value: T) => {
-				made = value;
+			}, (value2: T) => {
+				made = value2;
 			}));
 			bumpThrough<T>(ref(() => {
 				return made;
-			}, (value2: T) => {
-				made = value2;
+			}, (value3: T) => {
+				made = value3;
 			}), dictionary1, drop0);
 			live = false;
 			return made;
@@ -181,8 +161,8 @@ function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
 	const place: [T, T] = pair.v;
 	v = ref(() => {
 		return place[0];
-	}, (value: T) => {
-		place[0] = value;
+	}, (value2: T) => {
+		place[0] = value2;
 	});
 	return v;
 }
@@ -204,20 +184,20 @@ function swapThem<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => 
 	Mem.swapThrough(left, right);
 	return;
 }
-function replaceIt<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): T {
+function replaceIt<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			const s: T | Ref<T> = slot;
 			live = false;
-			return Mem.replaceThrough(s, value);
+			return Mem.replaceThrough(s, value2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(value);
+						drop0(value2);
 					}
 				}
 			});
@@ -226,7 +206,7 @@ function replaceIt<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): T
 			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(value);
+						drop0(value2);
 					}
 				}
 			}
@@ -238,20 +218,22 @@ function takeIt<T>(slot: T | Ref<T>, dictionary1: {
 }, drop0?: (value: T) => void): T {
 	return Mem.replaceThrough(slot, dictionary1.default());
 }
-function fill<T>(items: T[] | SliceMut<T>, value: T, dictionary1: {
+function fill<T>(items: T[] | SliceMut<T>, value2: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): undefined {
 	loop: for (const item of Vec.iterMut(items)) {
 		const item2: T | Ref<T> = item;
-		const value2: T = dictionary1.clone(value, panicSite2);
-		const old: T = Mem.replaceThrough(item2, value2);
+		const value3: T = dictionary1.clone(value2, panicSite2);
+		const old: T = Mem.replaceThrough(item2, value3);
 		if (drop0 !== void 0) {
 			drop0(old);
 		}
 	}
 	return;
 }
-function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => void): boolean {
+function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => void): boolean {
 	let live = true;
 	{
 		let unwound = false;
@@ -262,7 +244,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => v
 			if (!matched && true && patternValue !== null && (first = unwrapSome<T | Ref<T>>(patternValue), true)) {
 				matched = true;
 				live = false;
-				const old: T = Mem.replaceThrough(first, value);
+				const old: T = Mem.replaceThrough(first, value2);
 				if (drop0 !== void 0) {
 					drop0(old);
 				}
@@ -278,7 +260,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => v
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(value);
+						drop0(value2);
 					}
 				}
 			});
@@ -287,7 +269,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => v
 			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(value);
+						drop0(value2);
 					}
 				}
 			}
@@ -297,44 +279,101 @@ function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => v
 function twice<
 	T,
 	Parameter1 extends {
-		"call"(arg0: T | Ref<T>): undefined;
+		"call"(arg0: T | Ref<T>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"]
->(value: T | Ref<T>, change: Parameter1, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): undefined {
+>(value2: T | Ref<T>, change2: Parameter1, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
 		let unwound = false;
 		try {
-			change(value);
-			change(value);
+			deref(ref(() => {
+				return change2;
+			}, (value3: Parameter1) => {
+				change2 = value3;
+			}))(value2, panicSite3, Location.std().library.fnMutCallMut);
+			deref(ref(() => {
+				return change2;
+			}, (value4: Parameter1) => {
+				change2 = value4;
+			}))(value2, panicSite4, Location.std().library.fnMutCallMut);
 			return;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (drop1 !== void 0) {
-					drop1(change);
+					drop1(change2);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (drop1 !== void 0) {
-					drop1(change);
+					drop1(change2);
 				}
 			}
 		}
 	}
 }
+type Selected = {};
+export function select(self: Selected, value2: number[]): number[] {
+	let v!: number[];
+	v = value2;
+	return v;
+}
+function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
+	"select"(arg0: S, arg1: number[]): number[];
+	readonly Item_drop?: ((value: number[]) => void) | undefined;
+}, drop0?: (value: S) => void): undefined {
+	const value3: number[] = Vec.made([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.replaceArray(dictionary1.select(select2, value2), value3);
+	return;
+}
+type FirstSlice = {};
+export function change(self: FirstSlice, value2: number[] | SliceMut<number>): undefined {
+	Vec.indexMut(value2, IntegerCrossing.narrowHybrid(0), panicSite5).v = 9;
+	return;
+}
+function changeSlice<C>(change2: C, value2: number[] | SliceMut<number>, dictionary1: {
+	"change"(arg0: C, arg1: number[] | SliceMut<number>): undefined;
+}, drop0?: (value: C) => void): undefined {
+	dictionary1.change(change2, value2);
+	return;
+}
+type SliceArray = {
+	0: number[];
+};
+export function value(self: SliceArray): number[] | SliceMut<number> {
+	let v!: number[] | SliceMut<number>;
+	const slice: number[] = self[0];
+	v = Vec.sliceMut(slice, 0, Vec.len(slice));
+	return v;
+}
+function changeSliceValue<V>(value2: V | Ref<V>, dictionary1: {
+	"value"(arg0: V | Ref<V>): number[] | SliceMut<number>;
+	readonly Item_drop?: ((value: number[]) => void) | undefined;
+}, drop0?: (value: V) => void): undefined {
+	Vec.indexMut(dictionary1.value(value2), IntegerCrossing.narrowHybrid(1), panicSite6).v = 8;
+	return;
+}
 function counter(count: number, label: string): Counter {
 	return {
 		count,
-		label
+		label: RustString.from(label)
 	} satisfies Counter;
 }
 export function main(): undefined {
 	let number_: number = 1;
 	replaceWith<number>(ref(() => {
 		return number_;
-	}, (value: number) => {
-		number_ = value;
+	}, (value2: number) => {
+		number_ = value2;
 	}), 2);
 	let v!: Arguments;
 	const args: [number] = [number_] satisfies [number];
@@ -368,15 +407,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let text: string = "before";
-	replaceWith<string>(ref(() => {
+	let text: RustString = RustString.from("before");
+	replaceWith<RustString>(ref(() => {
 		return text;
-	}, (value2: string) => {
-		text = value2;
-	}), "after");
+	}, (value3: RustString) => {
+		text = value3;
+	}), RustString.from("after"));
 	let v3!: Arguments;
-	const args5: [string] = [text] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [text] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["text ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -430,8 +469,8 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [number] = [bumpThrough<number>(ref(() => {
 		return level3;
-	}, (value3: number) => {
-		level3 = value3;
+	}, (value4: number) => {
+		level3 = value4;
 	}), impl6)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["bumped number to ", "\n"], args10, [{
@@ -527,15 +566,15 @@ export function main(): undefined {
 	let numbers: [number, number] = [1, 2] satisfies [number, number];
 	asRef(firstOf<number>(ref(() => {
 		return numbers;
-	}, (value4: [number, number]) => {
-		numbers = value4;
+	}, (value5: [number, number]) => {
+		numbers = value5;
 	}))).v = 7;
 	const place: Ref<number> = asRef(firstOf<number>(ref(() => {
 		return numbers;
-	}, (value5: [number, number]) => {
-		numbers = value5;
+	}, (value6: [number, number]) => {
+		numbers = value6;
 	})));
-	place.v = I32.add(place.v, 1, panicSite3);
+	place.v = I32.add(place.v, 1, panicSite7);
 	let v11!: Arguments;
 	const args21: [[number, number]] = [numbers] satisfies [[number, number]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -554,19 +593,19 @@ export function main(): undefined {
 	let counters: [Counter, Counter] = [counter(1, "first"), counter(2, "second")] satisfies [Counter, Counter];
 	deref(firstOf<Counter>(ref(() => {
 		return counters;
-	}, (value6: [Counter, Counter]) => {
-		counters = value6;
+	}, (value7: [Counter, Counter]) => {
+		counters = value7;
 	}))).count = 70;
-	const value7: Counter = counter(71, "swapped in");
+	const value8: Counter = counter(71, "swapped in");
 	Mem.replaceObject(deref(firstOf<Counter>(ref(() => {
-		return counters;
-	}, (value8: [Counter, Counter]) => {
-		counters = value8;
-	}))), value7);
-	bump(deref(firstOf<Counter>(ref(() => {
 		return counters;
 	}, (value9: [Counter, Counter]) => {
 		counters = value9;
+	}))), value8);
+	bump(deref(firstOf<Counter>(ref(() => {
+		return counters;
+	}, (value10: [Counter, Counter]) => {
+		counters = value10;
 	}))));
 	let v12!: Arguments;
 	const args23: [[Counter, Counter]] = [counters] satisfies [[Counter, Counter]];
@@ -589,12 +628,12 @@ export function main(): undefined {
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	asRef(pick<number>(ref(() => {
 		return left;
-	}, (value10: number) => {
-		left = value10;
+	}, (value11: number) => {
+		left = value11;
 	}), ref(() => {
 		return right;
-	}, (value11: number) => {
-		right = value11;
+	}, (value12: number) => {
+		right = value12;
 	}), false)).v = 20;
 	let v13!: Arguments;
 	const args25: [number, number] = [left, right] satisfies [number, number];
@@ -630,12 +669,12 @@ export function main(): undefined {
 	const patternValue2 = [counter(1, "left"), counter(2, "right")] satisfies [Counter, Counter];
 	true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true);
 	const place2: Counter = deref(pick<Counter>(left2, right2, true));
-	const string_: Ref<string> = ref(() => {
+	const string_: Ref<RustString> = ref(() => {
 		return place2.label;
-	}, (value12: string) => {
-		place2.label = value12;
+	}, (value13: RustString) => {
+		place2.label = value13;
 	});
-	string_.v = Str.pushStr(string_.v, " picked");
+	string_.v = RustString.pushStr(string_.v, " picked");
 	let v14!: Arguments;
 	const args27: [Counter, Counter] = [left2, right2] satisfies [Counter, Counter];
 	const args28: Argument[] = [Fmt.arg(args27[0], impl1.fmt), Fmt.arg(args27[1], impl1.fmt)] satisfies Argument[];
@@ -671,12 +710,12 @@ export function main(): undefined {
 	true && (one = patternValue3[0], true) && (two = patternValue3[1], true);
 	swapThem<number>(ref(() => {
 		return one;
-	}, (value13: number) => {
-		one = value13;
+	}, (value14: number) => {
+		one = value14;
 	}), ref(() => {
 		return two;
-	}, (value14: number) => {
-		two = value14;
+	}, (value15: number) => {
+		two = value15;
 	}));
 	let v15!: Arguments;
 	const args29: [number, number] = [one, two] satisfies [number, number];
@@ -745,8 +784,8 @@ export function main(): undefined {
 	let v17!: Arguments;
 	const args33: [number, number] = [replaceIt<number>(ref(() => {
 		return slot;
-	}, (value15: number) => {
-		slot = value15;
+	}, (value16: number) => {
+		slot = value16;
 	}), 4), slot] satisfies [number, number];
 	const args34: Argument[] = [Fmt.arg(args33[0], I32.Display.fmt), Fmt.arg(args33[1], I32.Display.fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
@@ -810,8 +849,8 @@ export function main(): undefined {
 	let v19!: Arguments;
 	const args37: [number, number] = [takeIt<number>(ref(() => {
 		return slot3;
-	}, (value16: number) => {
-		slot3 = value16;
+	}, (value17: number) => {
+		slot3 = value17;
 	}), I32.Default), slot3] satisfies [number, number];
 	const args38: Argument[] = [Fmt.arg(args37[0], I32.Display.fmt), Fmt.arg(args37[1], I32.Display.fmt)] satisfies Argument[];
 	v19 = Fmt.compose([
@@ -906,11 +945,11 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_references::Counter",
-		identity: "1461d23fe3a63c5d0b11fdcebde63b42",
+		identity: "b5e2ff000726d2868f65adcd37cd359b",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	fill<Counter>(counters2, counter(9, "same"), impl0);
-	bump(Vec.index(counters2, 0, panicSite4));
+	bump(Vec.index(counters2, 0, panicSite8));
 	let v22!: Arguments;
 	const args43: [Counter[]] = [counters2] satisfies [Counter[]];
 	const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(impl1).fmt)] satisfies Argument[];
@@ -1012,12 +1051,14 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let number_2: number = 1;
-	twice<number, (arg0: Ref<number>) => undefined>(ref(() => {
+	twice<number, {
+		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>(ref(() => {
 		return number_2;
-	}, (value17: number) => {
-		number_2 = value17;
-	}), (value18: Ref<number>): undefined => {
-		value18.v = I32.mul(value18.v, 3, panicSite5);
+	}, (value18: number) => {
+		number_2 = value18;
+	}), (value19: Ref<number>): undefined => {
+		value19.v = I32.mul(value19.v, 3, panicSite9);
 		return;
 	});
 	let v27!: Arguments;
@@ -1036,13 +1077,15 @@ export function main(): undefined {
 	}]);
 	print(v27);
 	let held2: Counter = counter(1, "twice");
-	twice<Counter, (arg0: Counter) => undefined>(held2, (value19: Counter): undefined => {
-		value19.count = I32.mul(value19.count, 3, panicSite6);
+	twice<Counter, {
+		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>(held2, (value20: Counter): undefined => {
+		value20.count = I32.mul(value20.count, 3, panicSite10);
 		return;
 	});
-	twice<Counter, (arg0: Counter) => undefined>(held2, (argument0: Counter): undefined => {
-		return impl5.bump(argument0);
-	});
+	twice<Counter, {
+		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>(held2, pointed$14629720482148429004_89491);
 	let v28!: Arguments;
 	const args55: [Counter] = [held2] satisfies [Counter];
 	const args56: Argument[] = [Fmt.arg(args55[0], impl1.fmt)] satisfies Argument[];
@@ -1058,5 +1101,128 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v28);
+	let selected: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	replaceSelected<Selected>({} satisfies Selected, selected, impl7);
+	let v29!: Arguments;
+	const args57: [number[]] = [selected] satisfies [number[]];
+	const args58: Argument[] = [Fmt.arg(args57[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v29 = Fmt.compose(["selected ", "\n"], args58, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v29);
+	let sliced: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const s: FirstSlice = {} satisfies FirstSlice;
+	const slice5: number[] = sliced;
+	const slice6: number[] | SliceMut<number> = Vec.sliceMut(slice5, 0, Vec.len(slice5));
+	changeSlice<FirstSlice>(s, Vec.sliceMut(slice6, 0, Vec.len(slice6)), impl8);
+	let v30!: Arguments;
+	const args59: [number[]] = [sliced] satisfies [number[]];
+	const args60: Argument[] = [Fmt.arg(args59[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["slice parameter ", "\n"], args60, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v30);
+	let returned: SliceArray = { 0: [
+		4,
+		5,
+		6
+	] satisfies number[] } satisfies SliceArray;
+	changeSliceValue<SliceArray>(returned, impl9);
+	let v31!: Arguments;
+	const args61: [number[]] = [returned[0]] satisfies [number[]];
+	const args62: Argument[] = [Fmt.arg(args61[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v31 = Fmt.compose(["slice result ", "\n"], args62, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v31);
 	return;
 }
+export const impl0 = { clone: (arg0: Counter, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { default: () => {
+	return default_();
+} };
+export const impl4 = { eq: (arg0: Counter, arg1: Counter, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = {
+	bump: (arg0: Counter | Ref<Counter>) => {
+		return bump(deref(arg0));
+	},
+	level: (arg0: Counter) => {
+		return level(arg0);
+	},
+	bumpTwice: (arg0: Counter) => {
+		return bumpTwice<Counter>(arg0, impl5);
+	}
+};
+export const impl6 = {
+	bump: (arg0: Ref<number>) => {
+		return bump2(arg0);
+	},
+	level: (arg0: number) => {
+		return level2(arg0);
+	},
+	bumpTwice: (arg0: Ref<number>) => {
+		return bumpTwice<number>(arg0, impl6);
+	}
+};
+export const impl7 = { select: (arg0: Selected, arg1: number[] | Ref<number[]>) => {
+	return select(arg0, deref(arg1));
+} };
+export const impl8 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>) => {
+	return change(arg0, deref(arg1));
+} };
+export const impl9 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
+	return value(deref(arg0));
+} };
+const pointed$14629720482148429004_89491: {
+	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: Counter): undefined => {
+	return impl5.bump(argument0);
+};
+Island.registerValue("14629720482148429004:89491", pointed$14629720482148429004_89491);

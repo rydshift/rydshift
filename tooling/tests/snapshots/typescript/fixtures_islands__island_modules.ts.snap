@@ -2,42 +2,147 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I32, U32, Fmt, print, Island } from "@rydshift/mirror";
+import { I32, U8, U32, Fmt, print, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { width } from "./island_modules/inner.ts";
 import { width as width2, shown } from "./island_modules/inner/deeper.ts";
 import { width as width4 } from "./island_modules/of_one_line.ts";
 import { width as width3 } from "./island_modules/sibling.ts";
-import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_modules.rs", 50, 5);
+const panicSite1 = Location.at("fixtures/islands/src/island_modules.rs", 57, 13);
+const panicSite2 = Location.at("fixtures/islands/src/island_modules.rs", 65, 5);
+const panicSite3 = Location.at("fixtures/islands/src/island_modules.rs", 72, 5);
+const panicSite4 = Location.at("fixtures/islands/src/island_modules.rs", 76, 5);
+const panicSite5 = Location.at("fixtures/islands/src/island_modules.rs", 81, 9);
+const panicSite6 = Location.at("fixtures/islands/src/island_modules.rs", 88, 5);
+const panicSite7 = Location.at("fixtures/islands/src/island_modules.rs", 99, 5);
 function fromAMacro(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:203"));
+	return U32.cast({
+		size: 10,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "[u16; 5]",
+		identity: "92d7b61364be8cd201d8f85a97ae5ba4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
 }
 function aroundAFunction(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:204"));
+	return U32.Add.add(within(), 100, panicSite0);
+}
+function within(): number {
+	return U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
 }
 function aroundAType(scale: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:206", Island.u32.lower(scale)));
+	return Within.measured({ 0: scale } satisfies Within);
 }
+type Within = {
+	0: number;
+};
+const Within = { measured: function(self: Within): number {
+	return U32.Mul.mul(self[0], U32.cast({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite1);
+} };
 function aroundAClosure(scale: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:210", Island.u32.lower(scale)));
+	const measure: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (): number => {
+		return U32.cast({
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align, "usize");
+	};
+	return U32.Mul.mul(measure(), scale, panicSite2);
 }
 export function unchecked(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:211", Island.u32.lower(value)));
+	return U32.Add.add(value, U32.cast({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite3);
 }
 function loop(type: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:212", Island.u32.lower(type)));
+	return U32.Add.add(type, U32.cast({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite4);
 }
 export function exported(value: number, flag: boolean): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:213", Island.i32.lower(value), Island.bool.lower(flag)));
+	if (flag) {
+		return I32.sub(value, I32.cast({
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size, "usize"), panicSite5);
+	} else {
+		return value;
+	}
 }
 function withTheCConvention(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:214", Island.u32.lower(value)));
+	return U32.Mul.mul(value, U32.cast({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align, "usize"), panicSite6);
 }
 function withAttributes(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:215"));
+	return U32.cast({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
 }
 function constant(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:216", Island.u32.lower(value)));
+	return U32.Add.add(value, U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite7);
 }
 export function main(): undefined {
 	let v!: Arguments;

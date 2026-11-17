@@ -1,0 +1,50 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { ErrorKind } from "@rydshift/mirror";
+import { describe as describe2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(describe2, Island.ioError(Island.names<ErrorKind>([
+	"NotFound",
+	"PermissionDenied",
+	"ConnectionRefused",
+	"ConnectionReset",
+	"HostUnreachable",
+	"NetworkUnreachable",
+	"ConnectionAborted",
+	"NotConnected",
+	"AddrInUse",
+	"AddrNotAvailable",
+	"NetworkDown",
+	"BrokenPipe",
+	"AlreadyExists",
+	"WouldBlock",
+	"NotADirectory",
+	"IsADirectory",
+	"DirectoryNotEmpty",
+	"ReadOnlyFilesystem",
+	"StaleNetworkFileHandle",
+	"InvalidInput",
+	"InvalidData",
+	"TimedOut",
+	"WriteZero",
+	"StorageFull",
+	"NotSeekable",
+	"QuotaExceeded",
+	"FileTooLarge",
+	"ResourceBusy",
+	"ExecutableFileBusy",
+	"Deadlock",
+	"CrossesDevices",
+	"TooManyLinks",
+	"InvalidFilename",
+	"ArgumentListTooLong",
+	"Interrupted",
+	"Unsupported",
+	"UnexpectedEof",
+	"OutOfMemory",
+	"Other"
+])), Island.string);

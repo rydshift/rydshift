@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_formatting.rs", 48, 5);
 const panicSite1 = Location.at("fixtures/src/issue_formatting.rs", 53, 5);
@@ -11,15 +11,12 @@ const panicSite3 = Location.at("fixtures/src/issue_formatting.rs", 104, 43);
 const panicSite4 = Location.at("fixtures/src/issue_formatting.rs", 115, 5);
 const panicSite5 = Location.at("fixtures/src/issue_formatting.rs", 116, 5);
 type Child = {
-	name: string;
+	name: RustString;
 	values: number[];
 };
 export function fmt(self: Child, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Child", ["name", "values"], [self.name, self.values], [Str.Debug, Vec.Debug(I32.Debug)]);
+	return Fmt.debugStructFieldsFinish(f, "Child", ["name", "values"], [self.name, self.values], [RustString.Debug, Vec.Debug(I32.Debug)]);
 }
-export const impl0 = { fmt: (arg0: Child, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 type State = {
 	readonly tag: "Ready";
 } | {
@@ -47,14 +44,11 @@ export function fmt2(self: State, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl1 = { fmt: (arg0: State, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 type Nested = {
 	child: Child;
 	states: State[];
-	labels: BTreeMap<string, number>;
-	pair: [number, Option<string>];
+	labels: BTreeMap<RustString, number>;
+	pair: [number, Option<RustString>];
 };
 export function fmt3(self: Nested, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Nested", [
@@ -70,27 +64,23 @@ export function fmt3(self: Nested, f: Formatter): Result<undefined, FmtError> {
 	], [
 		impl0,
 		Vec.Debug(impl1),
-		BTreeMap.Debug(Str.Debug, I32.Debug),
-		Tuple.Debug<[number, Option<string>]>([I32.Debug, Option.Debug(Str.Debug)])
+		BTreeMap.Debug(RustString.Debug, I32.Debug),
+		Tuple.Debug<[number, Option<RustString>]>([I32.Debug, Option.Debug(RustString.Debug)])
 	]);
 }
-export const impl2 = { fmt: (arg0: Nested, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 type Padded = {
 	0: string;
 };
 export function fmt4(self: Padded, formatter: Formatter): Result<undefined, FmtError> {
 	return Formatter.pad(formatter, self[0]);
 }
-export const impl3 = { fmt: (arg0: Padded, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
 type Flags = {};
 export function fmt5(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
 	let v!: Arguments;
-	const args: [boolean, Option<number>] = [Formatter.alternate(formatter), Formatter.width(formatter)] satisfies [boolean, Option<number>];
+	const args: [boolean, Option<number | bigint>] = [Formatter.alternate(formatter), Option.map(Formatter.width(formatter), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	})] satisfies [boolean, Option<number | bigint>];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"alternate=",
@@ -119,9 +109,6 @@ export function fmt5(self: Flags, formatter: Formatter): Result<undefined, FmtEr
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl4 = { fmt: (arg0: Flags, arg1: Formatter) => {
-	return fmt5(arg0, arg1);
-} };
 export function panicCaseAssertEqMessage(): undefined {
 	const left: number = 1;
 	let patternValue: [number, number] = [left, 2] satisfies [number, number];
@@ -130,7 +117,10 @@ export function panicCaseAssertEqMessage(): undefined {
 	let rightVal!: number;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if (!I32.PartialEq.eq(leftVal, rightVal)) {
+		if (!{
+			...I32.PartialEq,
+			isEq: true
+		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, panicSite0);
 		}
@@ -148,7 +138,10 @@ export function panicCaseAssertNeMessage(): undefined {
 	let rightVal!: number;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if (I32.PartialEq.eq(leftVal, rightVal)) {
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Ne";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, panicSite1);
 		}
@@ -161,7 +154,7 @@ export function panicCaseAssertNeMessage(): undefined {
 export function main(): undefined {
 	const value: number = 12.34567;
 	let v!: Arguments;
-	let v2!: string;
+	let v2!: RustString;
 	let v3!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
@@ -176,9 +169,9 @@ export function main(): undefined {
 		precision: 3,
 		debugHex: null
 	}]);
-	v2 = format(v3);
-	const args3: [string] = [v2] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+	v2 = RustString.format(v3);
+	const args3: [RustString] = [v2] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["right precision = ", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -192,7 +185,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v4!: Arguments;
-	let v5!: string;
+	let v5!: RustString;
 	let v6!: Arguments;
 	const args5: [number] = [12] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -207,9 +200,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v5 = format(v6);
-	const args7: [string] = [v5] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
+	v5 = RustString.format(v6);
+	const args7: [RustString] = [v5] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["left = ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -223,7 +216,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v7!: Arguments;
-	let v8!: string;
+	let v8!: RustString;
 	let v9!: Arguments;
 	const args9: [number] = [12] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
@@ -238,9 +231,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v8 = format(v9);
-	const args11: [string] = [v8] satisfies [string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+	v8 = RustString.format(v9);
+	const args11: [RustString] = [v8] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["center = ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -254,7 +247,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v10!: Arguments;
-	let v11!: string;
+	let v11!: RustString;
 	let v12!: Arguments;
 	const args13: [number] = [12] satisfies [number];
 	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
@@ -269,9 +262,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v11 = format(v12);
-	const args15: [string] = [v11] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	v11 = RustString.format(v12);
+	const args15: [RustString] = [v11] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["sign = ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -285,7 +278,7 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v13!: Arguments;
-	let v14!: string;
+	let v14!: RustString;
 	let v15!: Arguments;
 	const args17: [number] = [255] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], I32.LowerHex.fmt)] satisfies Argument[];
@@ -300,9 +293,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v14 = format(v15);
-	const args19: [string] = [v14] satisfies [string];
-	const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
+	v14 = RustString.format(v15);
+	const args19: [RustString] = [v14] satisfies [RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["alternate hex = ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -316,7 +309,7 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v16!: Arguments;
-	let v17!: string;
+	let v17!: RustString;
 	let v18!: Arguments;
 	const args21: [number] = [10] satisfies [number];
 	const args22: Argument[] = [Fmt.arg(args21[0], I32.Binary.fmt)] satisfies Argument[];
@@ -331,9 +324,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v17 = format(v18);
-	const args23: [string] = [v17] satisfies [string];
-	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	v17 = RustString.format(v18);
+	const args23: [RustString] = [v17] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["alternate binary = ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -347,7 +340,7 @@ export function main(): undefined {
 	}]);
 	print(v16);
 	let v19!: Arguments;
-	let v20!: string;
+	let v20!: RustString;
 	let v21!: Arguments;
 	const args25: [number] = [value] satisfies [number];
 	const args26: Argument[] = [Fmt.arg(args25[0], F64.Display.fmt)] satisfies Argument[];
@@ -362,9 +355,9 @@ export function main(): undefined {
 		precision: 2,
 		debugHex: null
 	}]);
-	v20 = format(v21);
-	const args27: [string] = [v20] satisfies [string];
-	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	v20 = RustString.format(v21);
+	const args27: [RustString] = [v20] satisfies [RustString];
+	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["zero precision = ", "\n"], args28, [{
 		arg: 0,
 		fill: " ",
@@ -378,7 +371,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v22!: Arguments;
-	let v23!: string;
+	let v23!: RustString;
 	let v24!: Arguments;
 	const args29: [number] = [1234] satisfies [number];
 	const args30: Argument[] = [Fmt.arg(args29[0], F64.LowerExp.fmt)] satisfies Argument[];
@@ -393,9 +386,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v23 = format(v24);
-	const args31: [string] = [v23] satisfies [string];
-	const args32: Argument[] = [Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+	v23 = RustString.format(v24);
+	const args31: [RustString] = [v23] satisfies [RustString];
+	const args32: Argument[] = [Fmt.arg(args31[0], RustString.Debug.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["lower exponent = ", "\n"], args32, [{
 		arg: 0,
 		fill: " ",
@@ -410,7 +403,7 @@ export function main(): undefined {
 	print(v22);
 	const nested: Nested = {
 		child: {
-			name: Fmt.display("Ada", Str.Display.fmt),
+			name: RustString.toString("Ada", Str.Display),
 			values: Vec.made([
 				1,
 				2,
@@ -447,7 +440,7 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "fixtures::issue_formatting::State",
-			identity: "2980987622b750f0c9770d2f7add1c80",
+			identity: "e27908331f3c26bf2ed19129747f2879",
 			discriminant: Discriminant.reader([
 				{
 					name: "Ready",
@@ -463,7 +456,10 @@ export function main(): undefined {
 				}
 			], Isize.Debug, Isize.Hash)
 		}),
-		labels: BTreeMap.from([[Fmt.display("a", Str.Display.fmt), 1] satisfies [string, number], [Fmt.display("b", Str.Display.fmt), 2] satisfies [string, number]] satisfies [string, number][], Str.Ord, Str.PartialEq, {
+		labels: BTreeMap.from([[RustString.toString("a", Str.Display), 1] satisfies [RustString, number], [RustString.toString("b", Str.Display), 2] satisfies [RustString, number]] satisfies [RustString, number][], RustString.Ord, {
+			...RustString.PartialEq,
+			isEq: true
+		}, {
 			size: 32,
 			align: 8,
 			niche: {
@@ -475,25 +471,25 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, i32)",
-			identity: "357aba87ccf40fd77864bef27d0ea6ed",
+			identity: "f066fe2dda54d0e18afaeea8b9db3cad",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
-		pair: [9, some(Fmt.display("nine", Str.Display.fmt))] satisfies [number, Option<string>]
+		pair: [9, some(RustString.toString("nine", Str.Display))] satisfies [number, Option<RustString>]
 	} satisfies Nested;
 	let v25!: Arguments;
-	const args33: [[string, number[], number, BTreeMap<string, number>, [number, Option<string>]]] = [[
+	const args33: [[RustString, number[], number | bigint, BTreeMap<RustString, number>, [number, Option<RustString>]]] = [[
 		nested.child.name,
 		nested.child.values,
-		Vec.len(nested.states),
+		IntegerCrossing.wideHybrid(Vec.len(nested.states)),
 		nested.labels,
 		nested.pair
-	] satisfies [string, number[], number, BTreeMap<string, number>, [number, Option<string>]]] satisfies [[string, number[], number, BTreeMap<string, number>, [number, Option<string>]]];
-	const args34: Argument[] = [Fmt.arg(args33[0], Tuple.Debug<[string, number[], number, BTreeMap<string, number>, [number, Option<string>]]>([
-		Str.Debug,
+	] satisfies [RustString, number[], number | bigint, BTreeMap<RustString, number>, [number, Option<RustString>]]] satisfies [[RustString, number[], number | bigint, BTreeMap<RustString, number>, [number, Option<RustString>]]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Tuple.Debug<[RustString, number[], number | bigint, BTreeMap<RustString, number>, [number, Option<RustString>]]>([
+		RustString.Debug,
 		Vec.Debug(I32.Debug),
 		Usize.Debug,
-		BTreeMap.Debug(Str.Debug, I32.Debug),
-		Tuple.Debug<[number, Option<string>]>([I32.Debug, Option.Debug(Str.Debug)])
+		BTreeMap.Debug(RustString.Debug, I32.Debug),
+		Tuple.Debug<[number, Option<RustString>]>([I32.Debug, Option.Debug(RustString.Debug)])
 	]).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["nested fields = ", "\n"], args34, [{
 		arg: 0,
@@ -519,7 +515,7 @@ export function main(): undefined {
 			matched = true;
 			let v26!: Arguments;
 			const args35: [number] = [value2] satisfies [number];
-			const args36: Argument[] = [Fmt.arg(args35[0], I32.Display.fmt)] satisfies Argument[];
+			const args36: Argument[] = [Fmt.arg(args35[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 			v26 = Fmt.compose(["state field = working ", "\n"], args36, [{
 				arg: 0,
 				fill: " ",
@@ -538,7 +534,7 @@ export function main(): undefined {
 			matched = true;
 			let v27!: Arguments;
 			const args37: [number] = [code] satisfies [number];
-			const args38: Argument[] = [Fmt.arg(args37[0], I32.Display.fmt)] satisfies Argument[];
+			const args38: Argument[] = [Fmt.arg(args37[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 			v27 = Fmt.compose(["state field = failed ", "\n"], args38, [{
 				arg: 0,
 				fill: " ",
@@ -649,12 +645,12 @@ export function main(): undefined {
 		}
 	]);
 	print(v31);
-	const width: number = 6;
+	const width: number | bigint = 6;
 	let v32!: Arguments;
-	let v33!: string;
+	let v33!: RustString;
 	let v34!: Arguments;
-	const args47: [number, number] = [7, width] satisfies [number, number];
-	const args48: Argument[] = [Fmt.arg(args47[0], I32.Display.fmt), Fmt.count(args47[1], panicSite2)] satisfies Argument[];
+	const args47: [number, number | bigint] = [7, width] satisfies [number, number | bigint];
+	const args48: Argument[] = [Fmt.arg(args47[0], I32.Display.fmt), Fmt.count(IntegerCrossing.narrowHybrid(args47[1]), panicSite2)] satisfies Argument[];
 	v34 = Fmt.compose(["", ""], args48, [{
 		arg: 0,
 		fill: " ",
@@ -666,9 +662,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v33 = format(v34);
-	const args49: [string] = [v33] satisfies [string];
-	const args50: Argument[] = [Fmt.arg(args49[0], Str.Debug.fmt)] satisfies Argument[];
+	v33 = RustString.format(v34);
+	const args49: [RustString] = [v33] satisfies [RustString];
+	const args50: Argument[] = [Fmt.arg(args49[0], RustString.Debug.fmt)] satisfies Argument[];
 	v32 = Fmt.compose(["width argument = ", "\n"], args50, [{
 		arg: 0,
 		fill: " ",
@@ -682,10 +678,10 @@ export function main(): undefined {
 	}]);
 	print(v32);
 	let v35!: Arguments;
-	let v36!: string;
+	let v36!: RustString;
 	let v37!: Arguments;
-	const args51: [number, number] = [3, 1.23456] satisfies [number, number];
-	const args52: Argument[] = [Fmt.arg(args51[1], F64.Display.fmt), Fmt.count(args51[0], panicSite3)] satisfies Argument[];
+	const args51: [number | bigint, number] = [3, 1.23456] satisfies [number | bigint, number];
+	const args52: Argument[] = [Fmt.arg(args51[1], F64.Display.fmt), Fmt.count(IntegerCrossing.narrowHybrid(args51[0]), panicSite3)] satisfies Argument[];
 	v37 = Fmt.compose(["", ""], args52, [{
 		arg: 0,
 		fill: " ",
@@ -697,9 +693,9 @@ export function main(): undefined {
 		precision: { arg: 1 },
 		debugHex: null
 	}]);
-	v36 = format(v37);
-	const args53: [string] = [v36] satisfies [string];
-	const args54: Argument[] = [Fmt.arg(args53[0], Str.Debug.fmt)] satisfies Argument[];
+	v36 = RustString.format(v37);
+	const args53: [RustString] = [v36] satisfies [RustString];
+	const args54: Argument[] = [Fmt.arg(args53[0], RustString.Debug.fmt)] satisfies Argument[];
 	v35 = Fmt.compose(["precision argument = ", "\n"], args54, [{
 		arg: 0,
 		fill: " ",
@@ -713,7 +709,7 @@ export function main(): undefined {
 	}]);
 	print(v35);
 	let v38!: Arguments;
-	const args55: [number[]] = [Vec.made(Vec.fromElem(0, 5, U8.Clone), {
+	const args55: [number[]] = [Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(5), U8.Clone), {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -738,7 +734,7 @@ export function main(): undefined {
 	print(Fmt.compose(["without newline "], [], []));
 	print(Fmt.compose(["then newline\n"], [], []));
 	let v39!: Arguments;
-	let v40!: string;
+	let v40!: RustString;
 	let v41!: Arguments;
 	const args57: [Padded] = [{ 0: "pad" } satisfies Padded] satisfies [Padded];
 	const args58: Argument[] = [Fmt.arg(args57[0], impl3.fmt)] satisfies Argument[];
@@ -753,9 +749,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	v40 = format(v41);
-	const args59: [string] = [v40] satisfies [string];
-	const args60: Argument[] = [Fmt.arg(args59[0], Str.Debug.fmt)] satisfies Argument[];
+	v40 = RustString.format(v41);
+	const args59: [RustString] = [v40] satisfies [RustString];
+	const args60: Argument[] = [Fmt.arg(args59[0], RustString.Debug.fmt)] satisfies Argument[];
 	v39 = Fmt.compose(["padded = ", "\n"], args60, [{
 		arg: 0,
 		fill: " ",
@@ -822,7 +818,13 @@ export function main(): undefined {
 	let rightVal!: number[];
 	if (!matched2 && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched2 = true;
-		if (!Vec.PartialEq(I32.PartialEq).eq(leftVal, rightVal)) {
+		if (!{
+			...Vec.PartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}, Location.std().slices.sliceNeElement),
+			isEq: true
+		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite4);
 		}
@@ -852,7 +854,13 @@ export function main(): undefined {
 	let rightVal2!: number[];
 	if (!matched3 && true && (leftVal2 = patternValue2[0], true) && (rightVal2 = patternValue2[1], true)) {
 		matched3 = true;
-		if (Vec.PartialEq(I32.PartialEq).eq(leftVal2, rightVal2)) {
+		if ({
+			...Vec.PartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}, Location.std().slices.sliceNeElement),
+			isEq: true
+		}.eq(leftVal2, rightVal2)) {
 			const kind2: "Eq" | "Ne" | "Match" = "Ne";
 			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite5);
 		}
@@ -863,3 +871,18 @@ export function main(): undefined {
 	print(Fmt.compose(["assertions passed\n"], [], []));
 	return;
 }
+export const impl0 = { fmt: (arg0: Child, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: State, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Nested, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Padded, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Flags, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };

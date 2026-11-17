@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Vec, Mem, Cmp, some, unwinding, Option, Result, Tuple, Range, ref, deref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, unwinding, Option, Result, Tuple, Range, ref, deref, ParseIntError, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError, SortLayout, ArrayIter, Remade, Glue } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/callable_values.rs", 15, 5);
@@ -300,16 +300,22 @@ function throughBound<S>(summing: S, dictionary1: {
 	}["call"], drop1?: Glue<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>): number;
-}, drop0?: (value: S) => void): number {
+}, layout0: SortLayout, drop0?: (value: S) => void): number {
 	const taken: {
 		"call"(arg0: S, arg1: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"], caller0?: Location, traitCaller?: Location): number;
-	}["call"] = (argument0: S, argument1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]): number => {
-		return dictionary1.summed(argument0, argument1);
-	};
+	}["call"] = (Island.instanceValue("1743228593190514389:17034:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"];
 	return dictionary1.summed(summing, plusOne);
 }
 function handedValue<
@@ -386,13 +392,7 @@ function takingValues(): undefined {
 		"call"(arg0: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = (argument0: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], argument1: number): number => {
-		return applied<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"]>(argument0, argument1);
-	};
+	}["call"] = pointed$1743228593190514389_17073;
 	const held: Loud = { 0: "owned" } satisfies Loud;
 	let live = true;
 	{
@@ -402,17 +402,7 @@ function takingValues(): undefined {
 				"call"(arg0: Remade<{
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 				}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"] = (argument0: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"]>, argument1: number): number => {
-				return applied<Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>>(argument0, argument1, (value: Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>): void => {
-					Closure.drop(value);
-				});
-			};
+			}["call"] = pointed$1743228593190514389_17079;
 			let v!: Arguments;
 			const s: number = applied<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -473,13 +463,7 @@ function takingValues(): undefined {
 				"call"(arg0: {
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"] = (argument0: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"], argument1: number): number => {
-				return applied<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(argument0, argument1);
-			};
+			}["call"] = pointed$1743228593190514389_17130;
 			const doubled: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = (value2: number): number => {
@@ -489,13 +473,7 @@ function takingValues(): undefined {
 				"call"(arg0: {
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"] = (argument0: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"], argument1: number): number => {
-				return twiceBorrowed<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(argument0, argument1);
-			};
+			}["call"] = pointed$1743228593190514389_17142;
 			const text: RustString = RustString.from("borrowed");
 			const make3 = (text2: RustString): Remade<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -579,13 +557,7 @@ function takingValues(): undefined {
 				"call"(arg0: Ref<{
 					"call"(caller0?: Location, traitCaller?: Location): number;
 				}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"] = (argument0: Ref<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
-			}["call"]>, argument1: number): number => {
-				return repeated<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(argument0, argument1);
-			};
+			}["call"] = pointed$1743228593190514389_17218;
 			let v3!: Arguments;
 			const args5: [number, number] = [repeated<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
@@ -919,15 +891,7 @@ function takingValues(): undefined {
 																}["call"], caller0?: Location, traitCaller?: Location): Calls<{
 																	"call"(caller0?: Location, traitCaller?: Location): number;
 																}["call"]>;
-															}["call"] = (argument0: {
-																"call"(caller0?: Location, traitCaller?: Location): number;
-															}["call"]): Calls<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
-															}["call"]> => {
-																return Calls.make<{
-																	"call"(caller0?: Location, traitCaller?: Location): number;
-																}["call"]>(argument0);
-															};
+															}["call"] = pointed$1743228593190514389_17486;
 															const numbers: Numbers = { 0: Vec.made([
 																1,
 																2,
@@ -945,11 +909,7 @@ function takingValues(): undefined {
 																"call"(arg0: Numbers, arg1: {
 																	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																}["call"], caller0?: Location, traitCaller?: Location): number;
-															}["call"] = (argument0: Numbers, argument1: {
-																"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-															}["call"]): number => {
-																return impl1.summed(argument0, argument1);
-															};
+															}["call"] = pointed$1743228593190514389_17498;
 															const held7: Loud = { 0: "summed" } satisfies Loud;
 															let live7 = true;
 															{
@@ -959,15 +919,7 @@ function takingValues(): undefined {
 																		"call"(arg0: Numbers, arg1: Remade<{
 																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																		}["call"]>, caller0?: Location, traitCaller?: Location): number;
-																	}["call"] = (argument0: Numbers, argument1: Remade<{
-																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																	}["call"]>): number => {
-																		return impl1.summed(argument0, argument1, (value: Remade<{
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																		}["call"]>): void => {
-																			Closure.drop(value);
-																		});
-																	};
+																	}["call"] = pointed$1743228593190514389_17504;
 																	let v9!: Arguments;
 																	const s4: number = Calls.call<{
 																		"call"(caller0?: Location, traitCaller?: Location): number;
@@ -1056,7 +1008,21 @@ function takingValues(): undefined {
 																	]);
 																	print(v9);
 																	let v10!: Arguments;
-																	const args19: [number, number] = [throughBound<Numbers>(numbers, impl1), throughBound<Doubled>({ 0: Vec.made([
+																	const args19: [number, number] = [throughBound<Numbers>(numbers, impl1, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "testground::callable_values::Numbers",
+																		identity: "5679d9a301b9fc2ecd87f54d59f06a5f",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}), throughBound<Doubled>({ 0: Vec.made([
 																		1,
 																		2,
 																		3
@@ -1068,7 +1034,21 @@ function takingValues(): undefined {
 																		name: "u32",
 																		identity: "79f19461b401588885a89e43144b08f1",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																	}) } satisfies Doubled, impl2)] satisfies [number, number];
+																	}) } satisfies Doubled, impl2, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "testground::callable_values::Doubled",
+																		identity: "171cac1049378a8b2f8cbb12a06e21b5",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	})] satisfies [number, number];
 																	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt), Fmt.arg(args19[1], U32.Display.fmt)] satisfies Argument[];
 																	v10 = Fmt.compose([
 																		"",
@@ -1101,15 +1081,7 @@ function takingValues(): undefined {
 																		"call"(arg0: Numbers, arg1: {
 																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																		}["call"], caller0?: Location, traitCaller?: Location): number;
-																	}["call"]>((argument0: Numbers, argument1: {
-																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																	}["call"]): number => {
-																		return impl1.summed(argument0, argument1, (value: {
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																		}["call"]): void => {
-																			Closure.drop(value);
-																		});
-																	}, numbers, {
+																	}["call"]>(pointed$1743228593190514389_17615, numbers, {
 																		size: 24,
 																		align: 8,
 																		niche: {
@@ -1121,7 +1093,7 @@ function takingValues(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground::callable_values::Numbers",
-																		identity: "7c2d6523be1c04b91cd7e8d11214be4f",
+																		identity: "5679d9a301b9fc2ecd87f54d59f06a5f",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, {
 																		size: 0,
@@ -1129,21 +1101,13 @@ function takingValues(): undefined {
 																		copy: true,
 																		freeze: true,
 																		name: "<testground::callable_values::Numbers as testground::callable_values::Summing>::summed<alloc::boxed::Box<dyn core::ops::function::Fn(u32) -> u32>>",
-																		identity: "bc2d1882a89549c0cfbefd35363e6d90",
+																		identity: "fc1527ef28018335331052367669ea1c",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}), handedValue<Doubled, {
 																		"call"(arg0: Doubled, arg1: {
 																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																		}["call"], caller0?: Location, traitCaller?: Location): number;
-																	}["call"]>((argument0: Doubled, argument1: {
-																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																	}["call"]): number => {
-																		return impl2.summed(argument0, argument1, (value: {
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																		}["call"]): void => {
-																			Closure.drop(value);
-																		});
-																	}, { 0: Vec.made([4, 5] satisfies number[], {
+																	}["call"]>(pointed$1743228593190514389_17622, { 0: Vec.made([4, 5] satisfies number[], {
 																		size: 4,
 																		align: 4,
 																		copy: true,
@@ -1163,7 +1127,7 @@ function takingValues(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "testground::callable_values::Doubled",
-																		identity: "b96b14389be8d05baf2edd83c9e0f489",
+																		identity: "171cac1049378a8b2f8cbb12a06e21b5",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, {
 																		size: 0,
@@ -1171,7 +1135,7 @@ function takingValues(): undefined {
 																		copy: true,
 																		freeze: true,
 																		name: "<testground::callable_values::Doubled as testground::callable_values::Summing>::summed<alloc::boxed::Box<dyn core::ops::function::Fn(u32) -> u32>>",
-																		identity: "3af8d773df6d63c59069f1a6001b6e2f",
+																		identity: "ac20fa4eb2bc5fa23d28ad1e073e2d1e",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	})] satisfies [number, number];
 																	const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
@@ -1848,9 +1812,7 @@ function stdValues(): undefined {
 		" beta ",
 		"gamma"
 	] satisfies string[];
-	const owned: RustString[] = Iter.collectVec(Iter.mapTracked(Iter.copied(Vec.iter(words)), (argument0_: string, caller0: Location, traitCaller: Location): RustString => {
-		return RustString.from(argument0_);
-	}), void 0, {
+	const owned: RustString[] = Iter.collectVec(Iter.mapTracked(Iter.copied(Vec.iter(words)), pointed$1743228593190514389_18055), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1862,12 +1824,10 @@ function stdValues(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const from2: RustString[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), (argument0_2: string): RustString => {
-		return RustString.from(argument0_2);
-	}), void 0, {
+	const from2: RustString[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$1743228593190514389_18067), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1879,17 +1839,13 @@ function stdValues(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
 	const args3: [string[], (number | bigint)[], RustString[], RustString[]] = [
-		Vec.map(words.slice(), (argument0_3: string): string => {
-			return Str.trim(argument0_3);
-		}),
-		Vec.map(words.slice(), (argument0_4: string): number | bigint => {
-			return IntegerCrossing.wideHybrid(Str.len(argument0_4));
-		}),
+		Vec.map(words.slice(), pointed$1743228593190514389_18075),
+		Vec.map(words.slice(), pointed$1743228593190514389_18082),
 		owned,
 		from2
 	] satisfies [string[], (number | bigint)[], RustString[], RustString[]];
@@ -1982,9 +1938,7 @@ function stdValues(): undefined {
 		})
 	] satisfies number[][];
 	let v4!: Arguments;
-	const args5: [(number | bigint)[], boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), (argument0_5: number[]): number | bigint => {
-		return IntegerCrossing.wideHybrid(Vec.len(argument0_5));
-	}), void 0, {
+	const args5: [(number | bigint)[], boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$1743228593190514389_18145), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -1992,9 +1946,7 @@ function stdValues(): undefined {
 		name: "usize",
 		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Iter.collectVec(Iter.map(Vec.iter(lists), (argument0_6: number[]): boolean => {
-		return Vec.isEmpty(argument0_6);
-	}), void 0, {
+	}), Iter.collectVec(Iter.map(Vec.iter(lists), pointed$1743228593190514389_18157), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -2037,9 +1989,7 @@ function stdValues(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args7: [RustString[], string[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), (argument0_7: RustString): RustString => {
-		return RustString.Clone.clone(argument0_7);
-	}), void 0, {
+	const args7: [RustString[], string[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), pointed$1743228593190514389_18196), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2051,11 +2001,9 @@ function stdValues(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Iter.collectVec(Iter.map(Vec.iter(owned), (argument0_8: RustString): string => {
-		return argument0_8.text;
-	}), void 0, {
+	}), Iter.collectVec(Iter.map(Vec.iter(owned), pointed$1743228593190514389_18210), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -2105,15 +2053,9 @@ function stdValues(): undefined {
 	] satisfies number[];
 	let v6!: Arguments;
 	const args9: [number[], number[], RustString[]] = [
-		Vec.map(numbers.slice(), (argument0_9: number): number => {
-			return I32.abs(argument0_9);
-		}),
-		Vec.map(numbers.slice(), (argument0_10: number): number => {
-			return I32.wrappingNeg(argument0_10);
-		}),
-		Iter.collectVec(Iter.map(Vec.iter(numbers), (argument0_11: number): RustString => {
-			return RustString.toString(argument0_11, I32.Display);
-		}), void 0, {
+		Vec.map(numbers.slice(), pointed$1743228593190514389_18251),
+		Vec.map(numbers.slice(), pointed$1743228593190514389_18258),
+		Iter.collectVec(Iter.map(Vec.iter(numbers), pointed$1743228593190514389_18268), void 0, {
 			size: 24,
 			align: 8,
 			niche: {
@@ -2125,7 +2067,7 @@ function stdValues(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::string::String",
-			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			identity: "bfabbf69c127423b5f0a6b59740603b4",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies [number[], number[], RustString[]];
@@ -2177,19 +2119,13 @@ function stdValues(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args11: [number, Option<number>, number[]] = [
-		Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, (argument0_12: number, argument1_: number): number => {
-			return I32.max(argument0_12, argument1_);
-		}),
-		Iter.reduce(Iter.copied(Vec.iter(numbers)), (argument0_13: number, argument1_2: number): number => {
-			return I32.min(argument0_13, argument1_2);
-		}),
+		Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, pointed$1743228593190514389_18313),
+		Iter.reduce(Iter.copied(Vec.iter(numbers)), pointed$1743228593190514389_18325),
 		Vec.map([
 			1,
 			200,
 			255
-		] satisfies number[], (argument0_14: number): number => {
-			return U32.cast(argument0_14, "u8");
-		})
+		] satisfies number[], pointed$1743228593190514389_18335)
 	] satisfies [number, Option<number>, number[]];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], I32.Display.fmt),
@@ -2242,11 +2178,7 @@ function stdValues(): undefined {
 		"4",
 		"x",
 		"-9"
-	] satisfies string[], (argument0_15: string): Result<number, ParseIntError> => {
-		return I32.fromStr(argument0_15);
-	}), Iter.all(Str.chars("letters"), (argument0_16: string): boolean => {
-		return Char.isAlphabetic(argument0_16);
-	})] satisfies [Result<number, ParseIntError>[], boolean];
+	] satisfies string[], pointed$1743228593190514389_18379), Iter.all(Str.chars("letters"), pointed$1743228593190514389_18390)] satisfies [Result<number, ParseIntError>[], boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt), Fmt.arg(args13[1], Bool.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -2290,7 +2222,7 @@ function stdValues(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<u8>",
-		identity: "d0dcaa86553186347735b7be082b5c89",
+		identity: "203b8d1e9d7d22f6b24dbd2f765200a3",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -2300,9 +2232,7 @@ function stdValues(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v9!: Arguments;
-	const args15: [boolean[], number[]] = [Iter.collectVec(Iter.map(Vec.iter(options), (argument0_17: Option<number>): boolean => {
-		return Option.isSome(argument0_17);
-	}), void 0, {
+	const args15: [boolean[], number[]] = [Iter.collectVec(Iter.map(Vec.iter(options), pointed$1743228593190514389_18437), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -2318,9 +2248,7 @@ function stdValues(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), apply<Option<number>, number, {
 		"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>(options, (argument0_18: Option<number>): number => {
-		return Option.unwrapOr(argument0_18, 0);
-	}, {
+	}["call"]>(options, pointed$1743228593190514389_18446, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -2366,36 +2294,20 @@ function stdValues(): undefined {
 		name: "(i32, i32)",
 		identity: "c58ea643119548ad963125981514395a",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), (argument0_19: [number, number]): Point => {
-		return from(argument0_19);
-	}, {
+	}), pointed$1743228593190514389_18488, {
 		size: 8,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "testground::callable_values::Point",
-		identity: "bae115f4d8dde5fadb666e37e8769910",
+		identity: "4e13f52fefd3bb0070d61140e7c9dec6",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const empty: number[] = make<number[]>((): number[] => {
-		return Vec.Default<number>({
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "cfb1622e7734f8af272d8d182905dc25",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).default() satisfies number[];
-	});
-	const point: Point = make<Point>((): Point => {
-		return impl5.default();
-	});
+	const empty: number[] = make<number[]>(pointed$1743228593190514389_18494);
+	const point: Point = make<Point>(pointed$1743228593190514389_18500);
 	const default_2: {
 		"call"(caller0?: Location, traitCaller?: Location): RustString;
-	}["call"] = (): RustString => {
-		return RustString.Default.default();
-	};
+	}["call"] = pointed$1743228593190514389_18506;
 	let v10!: Arguments;
 	const args17: [RustString, Point[], number[], Point] = [
 		default_2(),
@@ -2504,7 +2416,7 @@ function stdValues(): undefined {
 	const captured: Loud = { 0: "boxed closure" } satisfies Loud;
 	let live = true;
 	{
-		let unwound10 = false;
+		let unwound9 = false;
 		try {
 			live = false;
 			const make2 = (captured2: Loud): Remade<{
@@ -2531,7 +2443,7 @@ function stdValues(): undefined {
 			}["call"]> = make2(captured);
 			let live2 = true;
 			{
-				let unwound9 = false;
+				let unwound8 = false;
 				try {
 					live2 = false;
 					const movedClosure: Remade<{
@@ -2539,7 +2451,7 @@ function stdValues(): undefined {
 					}["call"]> = boxedClosure;
 					let live3 = true;
 					{
-						let unwound8 = false;
+						let unwound7 = false;
 						try {
 							live3 = false;
 							const once2: Remade<{
@@ -2586,7 +2498,7 @@ function stdValues(): undefined {
 									}
 								}
 							}
-							const held2: ArrayIter<Loud> = Vec.intoIter<Loud>(Vec.made([held, s] satisfies Loud[], {
+							Iter.forEach(Vec.intoIter<Loud>(Vec.made([held, s] satisfies Loud[], {
 								size: 16,
 								align: 8,
 								niche: {
@@ -2598,60 +2510,10 @@ function stdValues(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}), dropGlue0);
-							let s3!: {
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
-							}["call"];
-							let live6 = true;
-							{
-								let unwound4 = false;
-								try {
-									s3 = (argument0_20: Loud): undefined => {
-										let live5 = true;
-										{
-											let unwound3 = false;
-											try {
-												live5 = false;
-												dropGlue0(argument0_20);
-												return;
-											} catch (thrown3) {
-												unwound3 = true;
-												unwinding(thrown3, () => {
-													if (live5) {
-														dropGlue0(argument0_20);
-													}
-												});
-												throw thrown3;
-											} finally {
-												if (!unwound3) {
-													if (live5) {
-														dropGlue0(argument0_20);
-													}
-												}
-											}
-										}
-									};
-									live6 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live6) {
-											Iter.drop(held2);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live6) {
-											Iter.drop(held2);
-										}
-									}
-								}
-							}
-							Iter.forEach(held2, s3);
-							const held3: Loud[] = Vec.made([{ 0: "third" } satisfies Loud] satisfies Loud[], {
+							}), dropGlue0), pointed$1743228593190514389_18628);
+							const held2: Loud[] = Vec.made([{ 0: "third" } satisfies Loud] satisfies Loud[], {
 								size: 16,
 								align: 8,
 								niche: {
@@ -2663,66 +2525,66 @@ function stdValues(): undefined {
 								copy: false,
 								freeze: true,
 								name: "testground::kit::Loud",
-								identity: "9a9c959339e2d14ff422fa11ae43a275",
+								identity: "73a8d1d3932ea33c67876ac8048cb031",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let s4!: {
+							let s3!: {
 								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Option<Loud>;
 							}["call"];
-							let live8 = true;
+							let live7 = true;
 							{
-								let unwound6 = false;
+								let unwound5 = false;
 								try {
-									s4 = (value5: Loud): Option<Loud> => {
-										let live7 = true;
+									s3 = (value5: Loud): Option<Loud> => {
+										let live6 = true;
 										{
-											let unwound5 = false;
+											let unwound4 = false;
 											try {
-												live7 = false;
+												live6 = false;
 												return some(value5);
-											} catch (thrown5) {
-												unwound5 = true;
-												unwinding(thrown5, () => {
-													if (live7) {
+											} catch (thrown4) {
+												unwound4 = true;
+												unwinding(thrown4, () => {
+													if (live6) {
 														dropGlue0(value5);
 													}
 												});
-												throw thrown5;
+												throw thrown4;
 											} finally {
-												if (!unwound5) {
-													if (live7) {
+												if (!unwound4) {
+													if (live6) {
 														dropGlue0(value5);
 													}
 												}
 											}
 										}
 									};
-									live8 = false;
-								} catch (thrown6) {
-									unwound6 = true;
-									unwinding(thrown6, () => {
-										if (live8) {
-											dropGlue2(held3);
+									live7 = false;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live7) {
+											dropGlue2(held2);
 										}
 									});
-									throw thrown6;
+									throw thrown5;
 								} finally {
-									if (!unwound6) {
-										if (live8) {
-											dropGlue2(held3);
+									if (!unwound5) {
+										if (live7) {
+											dropGlue2(held2);
 										}
 									}
 								}
 							}
 							const kept: Option<Loud>[] = apply<Loud, Option<Loud>, {
 								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Option<Loud>;
-							}["call"]>(held3, s4, {
+							}["call"]>(held2, s3, {
 								size: 16,
 								align: 8,
 								copy: false,
 								freeze: true,
 								name: "core::option::Option<testground::kit::Loud>",
-								identity: "f724cd7f15c28f581df2edb2e32a9d15",
+								identity: "c4e5dc73dee7ec85d208b69c2f106010",
 								discriminant: Discriminant.reader([{
 									name: "None",
 									value: 0
@@ -2732,7 +2594,7 @@ function stdValues(): undefined {
 								}], Isize.Debug, Isize.Hash)
 							}, dropGlue0, dropGlue3);
 							{
-								let unwound7 = false;
+								let unwound6 = false;
 								try {
 									let v12!: Arguments;
 									const args21: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
@@ -2750,9 +2612,7 @@ function stdValues(): undefined {
 									}]);
 									print(v12);
 									let v13!: Arguments;
-									const args23: [number[], number[]] = [applyReplacement((argument0: number[], argument1: number[]): undefined => {
-										return replace2<number[]>(argument0, argument1);
-									}, Vec.made([1, 2] satisfies number[], {
+									const args23: [number[], number[]] = [applyReplacement(pointed$1743228593190514389_18666, Vec.made([1, 2] satisfies number[], {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -2768,9 +2628,7 @@ function stdValues(): undefined {
 										name: "i32",
 										identity: "a77070c6165673104bf2e9da707ee6e0",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									})), applyReplacement((argument0: number[], argument1: number[]): undefined => {
-										return impl9.replace(argument0, argument1);
-									}, Vec.made([5, 6] satisfies number[], {
+									})), applyReplacement(pointed$1743228593190514389_18683, Vec.made([5, 6] satisfies number[], {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -2815,60 +2673,60 @@ function stdValues(): undefined {
 									}]);
 									print(v13);
 									return;
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
 										dropGlue4(kept);
 									});
-									throw thrown7;
+									throw thrown6;
 								} finally {
-									if (!unwound7) {
+									if (!unwound6) {
 										dropGlue4(kept);
 									}
 								}
 							}
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
 								if (live3) {
 									Closure.drop(movedClosure);
 								}
 							});
-							throw thrown8;
+							throw thrown7;
 						} finally {
-							if (!unwound8) {
+							if (!unwound7) {
 								if (live3) {
 									Closure.drop(movedClosure);
 								}
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
 						if (live2) {
 							Closure.drop(boxedClosure);
 						}
 					});
-					throw thrown9;
+					throw thrown8;
 				} finally {
-					if (!unwound9) {
+					if (!unwound8) {
 						if (live2) {
 							Closure.drop(boxedClosure);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
 				if (live) {
 					dropGlue0(captured);
 				}
 			});
-			throw thrown10;
+			throw thrown9;
 		} finally {
-			if (!unwound10) {
+			if (!unwound9) {
 				if (live) {
 					dropGlue0(captured);
 				}
@@ -2889,7 +2747,7 @@ export function panicCaseUnwrapThroughValue(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<testground::kit::Loud>",
-		identity: "f724cd7f15c28f581df2edb2e32a9d15",
+		identity: "c4e5dc73dee7ec85d208b69c2f106010",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -2900,59 +2758,10 @@ export function panicCaseUnwrapThroughValue(): undefined {
 	});
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: ArrayIter<Option<Loud>> = Vec.intoIter<Option<Loud>>(options, dropGlue3);
-			let s!: {
-				"call"(arg0: Option<Loud>, caller0?: Location, traitCaller?: Location): Loud;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (argument0_: Option<Loud>, caller0: Location, traitCaller: Location): Loud => {
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								live2 = false;
-								return Option.unwrap(argument0_, Location.std().library.fnMutCallMut);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										dropGlue3(argument0_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										dropGlue3(argument0_);
-									}
-								}
-							}
-						}
-					};
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live3) {
-							Iter.drop(held);
-						}
-					}
-				}
-			}
-			const values3: Loud[] = Iter.collectVec(Iter.mapTracked(held, s), dropGlue0, {
+			const values3: Loud[] = Iter.collectVec(Iter.mapTracked(Vec.intoIter<Option<Loud>>(options, dropGlue3), pointed$1743228593190514389_18744), dropGlue0, {
 				size: 16,
 				align: 8,
 				niche: {
@@ -2964,11 +2773,11 @@ export function panicCaseUnwrapThroughValue(): undefined {
 				copy: false,
 				freeze: true,
 				name: "testground::kit::Loud",
-				identity: "9a9c959339e2d14ff422fa11ae43a275",
+				identity: "73a8d1d3932ea33c67876ac8048cb031",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					let v!: Arguments;
 					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values3))] satisfies [number | bigint];
@@ -2986,28 +2795,28 @@ export function panicCaseUnwrapThroughValue(): undefined {
 					}]);
 					print(v);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						dropGlue2(values3);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						dropGlue2(values3);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					dropGlue4(options);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					dropGlue4(options);
 				}
@@ -3053,3 +2862,446 @@ export const impl8 = { from: (arg0: [number, number], _at?: Location) => {
 export const impl9 = { replace: <T>(arg0: T | Ref<T>, arg1: T, drop0?: (value: T) => void): undefined => {
 	return replace<Replacer, T>(arg0, arg1, impl9, void 0, drop0);
 } };
+Island.registerValue("1743228593190514389:325", plusOne);
+Island.registerValue("1743228593190514389:351", increment);
+Island.registerValue("1743228593190514389:355", boxedOne);
+Island.registerValue("1743228593190514389:356", boxedTwo);
+(function<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:17034:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl1, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::callable_values::Numbers",
+	identity: "5679d9a301b9fc2ecd87f54d59f06a5f",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:17034:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, impl2, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::callable_values::Doubled",
+	identity: "171cac1049378a8b2f8cbb12a06e21b5",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:1743228593190514389:326", function<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"(arg0: S, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number;
+}, layout0: SortLayout, drop0?: (value: S) => void): unknown {
+	return [(Island.instanceValue("1743228593190514389:17034:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: S, argument1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return dictionary1.summed(argument0, argument1);
+		};
+	}) as unknown) as {
+		"call"(arg0: S, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);
+const pointed$1743228593190514389_17073: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:17073", pointed$1743228593190514389_17073);
+const pointed$1743228593190514389_17079: {
+	"call"(arg0: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Remade<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>, argument1: number): number => {
+	return applied<Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(argument0, argument1, (value: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): void => {
+		Closure.drop(value);
+	});
+};
+Island.registerValue("1743228593190514389:17079", pointed$1743228593190514389_17079);
+const pointed$1743228593190514389_17130: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:17130", pointed$1743228593190514389_17130);
+const pointed$1743228593190514389_17142: {
+	"call"(arg0: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"], argument1: number): number => {
+	return twiceBorrowed<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:17142", pointed$1743228593190514389_17142);
+const pointed$1743228593190514389_17218: {
+	"call"(arg0: Ref<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Ref<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>, argument1: number): number => {
+	return repeated<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:17218", pointed$1743228593190514389_17218);
+const pointed$1743228593190514389_17486: {
+	"call"(arg0: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): Calls<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+}["call"] = (argument0: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]): Calls<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]> => {
+	return Calls.make<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(argument0);
+};
+Island.registerValue("1743228593190514389:17486", pointed$1743228593190514389_17486);
+const pointed$1743228593190514389_17498: {
+	"call"(arg0: Numbers, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Numbers, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl1.summed(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:17498", pointed$1743228593190514389_17498);
+const pointed$1743228593190514389_17504: {
+	"call"(arg0: Numbers, arg1: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Numbers, argument1: Remade<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>): number => {
+	return impl1.summed(argument0, argument1, (value: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): void => {
+		Closure.drop(value);
+	});
+};
+Island.registerValue("1743228593190514389:17504", pointed$1743228593190514389_17504);
+const pointed$1743228593190514389_17615: {
+	"call"(arg0: Numbers, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Numbers, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl1.summed(argument0, argument1, (value: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]): void => {
+		Closure.drop(value);
+	});
+};
+Island.registerValue("1743228593190514389:17615", pointed$1743228593190514389_17615);
+const pointed$1743228593190514389_17622: {
+	"call"(arg0: Doubled, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: Doubled, argument1: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]): number => {
+	return impl2.summed(argument0, argument1, (value: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]): void => {
+		Closure.drop(value);
+	});
+};
+Island.registerValue("1743228593190514389:17622", pointed$1743228593190514389_17622);
+const pointed$1743228593190514389_18055: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_: string, caller0: Location, traitCaller: Location): RustString => {
+	return RustString.from(argument0_);
+};
+Island.registerValue("1743228593190514389:18055", pointed$1743228593190514389_18055);
+const pointed$1743228593190514389_18067: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_2: string): RustString => {
+	return RustString.from(argument0_2);
+};
+Island.registerValue("1743228593190514389:18067", pointed$1743228593190514389_18067);
+const pointed$1743228593190514389_18075: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_3: string): string => {
+	return Str.trim(argument0_3);
+};
+Island.registerValue("1743228593190514389:18075", pointed$1743228593190514389_18075);
+const pointed$1743228593190514389_18082: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_4: string): number | bigint => {
+	return IntegerCrossing.wideHybrid(Str.len(argument0_4));
+};
+Island.registerValue("1743228593190514389:18082", pointed$1743228593190514389_18082);
+const pointed$1743228593190514389_18145: {
+	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number | bigint;
+}["call"] = (argument0_5: number[]): number | bigint => {
+	return IntegerCrossing.wideHybrid(Vec.len(argument0_5));
+};
+Island.registerValue("1743228593190514389:18145", pointed$1743228593190514389_18145);
+const pointed$1743228593190514389_18157: {
+	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_6: number[]): boolean => {
+	return Vec.isEmpty(argument0_6);
+};
+Island.registerValue("1743228593190514389:18157", pointed$1743228593190514389_18157);
+const pointed$1743228593190514389_18196: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_7: RustString): RustString => {
+	return RustString.Clone.clone(argument0_7);
+};
+Island.registerValue("1743228593190514389:18196", pointed$1743228593190514389_18196);
+const pointed$1743228593190514389_18210: {
+	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_8: RustString): string => {
+	return argument0_8.text;
+};
+Island.registerValue("1743228593190514389:18210", pointed$1743228593190514389_18210);
+const pointed$1743228593190514389_18251: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_9: number): number => {
+	return I32.abs(argument0_9);
+};
+Island.registerValue("1743228593190514389:18251", pointed$1743228593190514389_18251);
+const pointed$1743228593190514389_18258: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_10: number): number => {
+	return I32.wrappingNeg(argument0_10);
+};
+Island.registerValue("1743228593190514389:18258", pointed$1743228593190514389_18258);
+const pointed$1743228593190514389_18268: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (argument0_11: number): RustString => {
+	return RustString.toString(argument0_11, I32.Display);
+};
+Island.registerValue("1743228593190514389:18268", pointed$1743228593190514389_18268);
+const pointed$1743228593190514389_18313: {
+	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_12: number, argument1_: number): number => {
+	return I32.max(argument0_12, argument1_);
+};
+Island.registerValue("1743228593190514389:18313", pointed$1743228593190514389_18313);
+const pointed$1743228593190514389_18325: {
+	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_13: number, argument1_2: number): number => {
+	return I32.min(argument0_13, argument1_2);
+};
+Island.registerValue("1743228593190514389:18325", pointed$1743228593190514389_18325);
+const pointed$1743228593190514389_18335: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_14: number): number => {
+	return U32.cast(argument0_14, "u8");
+};
+Island.registerValue("1743228593190514389:18335", pointed$1743228593190514389_18335);
+const pointed$1743228593190514389_18379: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, ParseIntError>;
+}["call"] = (argument0_15: string): Result<number, ParseIntError> => {
+	return I32.fromStr(argument0_15);
+};
+Island.registerValue("1743228593190514389:18379", pointed$1743228593190514389_18379);
+const pointed$1743228593190514389_18390: {
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_16: string): boolean => {
+	return Char.isAlphabetic(argument0_16);
+};
+Island.registerValue("1743228593190514389:18390", pointed$1743228593190514389_18390);
+const pointed$1743228593190514389_18437: {
+	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"] = (argument0_17: Option<number>): boolean => {
+	return Option.isSome(argument0_17);
+};
+Island.registerValue("1743228593190514389:18437", pointed$1743228593190514389_18437);
+const pointed$1743228593190514389_18446: {
+	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_18: Option<number>): number => {
+	return Option.unwrapOr(argument0_18, 0);
+};
+Island.registerValue("1743228593190514389:18446", pointed$1743228593190514389_18446);
+const pointed$1743228593190514389_18488: {
+	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Point;
+}["call"] = (argument0_19: [number, number]): Point => {
+	return from(argument0_19);
+};
+Island.registerValue("1743228593190514389:18488", pointed$1743228593190514389_18488);
+const pointed$1743228593190514389_18493: {
+	"call"(caller0?: Location, traitCaller?: Location): number[];
+}["call"] = (): number[] => {
+	return Vec.Default<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies number[];
+};
+Island.registerValue("1743228593190514389:18493", pointed$1743228593190514389_18493);
+const pointed$1743228593190514389_18494: {
+	"call"(caller0?: Location, traitCaller?: Location): number[];
+}["call"] = pointed$1743228593190514389_18493;
+Island.registerValue("1743228593190514389:18494", pointed$1743228593190514389_18494);
+const pointed$1743228593190514389_18499: {
+	"call"(caller0?: Location, traitCaller?: Location): Point;
+}["call"] = (): Point => {
+	return impl5.default();
+};
+Island.registerValue("1743228593190514389:18499", pointed$1743228593190514389_18499);
+const pointed$1743228593190514389_18500: {
+	"call"(caller0?: Location, traitCaller?: Location): Point;
+}["call"] = pointed$1743228593190514389_18499;
+Island.registerValue("1743228593190514389:18500", pointed$1743228593190514389_18500);
+const pointed$1743228593190514389_18505: {
+	"call"(caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = (): RustString => {
+	return RustString.Default.default();
+};
+Island.registerValue("1743228593190514389:18505", pointed$1743228593190514389_18505);
+const pointed$1743228593190514389_18506: {
+	"call"(caller0?: Location, traitCaller?: Location): RustString;
+}["call"] = pointed$1743228593190514389_18505;
+Island.registerValue("1743228593190514389:18506", pointed$1743228593190514389_18506);
+const pointed$1743228593190514389_18628: {
+	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0_20: Loud): undefined => {
+	let live5 = true;
+	{
+		let unwound3 = false;
+		try {
+			live5 = false;
+			dropGlue0(argument0_20);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live5) {
+					dropGlue0(argument0_20);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live5) {
+					dropGlue0(argument0_20);
+				}
+			}
+		}
+	}
+};
+Island.registerValue("1743228593190514389:18628", pointed$1743228593190514389_18628);
+const pointed$1743228593190514389_18666: {
+	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: number[], argument1: number[]): undefined => {
+	return replace2<number[]>(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:18666", pointed$1743228593190514389_18666);
+const pointed$1743228593190514389_18683: {
+	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+}["call"] = (argument0: number[], argument1: number[]): undefined => {
+	return impl9.replace(argument0, argument1);
+};
+Island.registerValue("1743228593190514389:18683", pointed$1743228593190514389_18683);
+const pointed$1743228593190514389_18744: {
+	"call"(arg0: Option<Loud>, caller0?: Location, traitCaller?: Location): Loud;
+}["call"] = (argument0_: Option<Loud>, caller0: Location, traitCaller: Location): Loud => {
+	let live2 = true;
+	{
+		let unwound = false;
+		try {
+			live2 = false;
+			return Option.unwrap(argument0_, Location.std().library.fnMutCallMut);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live2) {
+					dropGlue3(argument0_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live2) {
+					dropGlue3(argument0_);
+				}
+			}
+		}
+	}
+};
+Island.registerValue("1743228593190514389:18744", pointed$1743228593190514389_18744);

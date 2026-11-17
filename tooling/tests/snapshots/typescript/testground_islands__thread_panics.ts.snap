@@ -25,6 +25,7 @@ function dropGlue1(value: Result<number, Dyn<{
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -90,14 +91,15 @@ function caughtPayloads(): [boolean, number, boolean] {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}>> = Unwind.catchUnwind((): number => {
-		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "85db8f41728335d0cde00b5c17fe40a6", {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}, panicSite0, dropGlue0);
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	});
 	let live = true;
 	{
@@ -116,14 +118,15 @@ function caughtPayloads(): [boolean, number, boolean] {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-				return Unwind.panicAny({ 0: 2 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+				return Unwind.panicAny({ 0: 2 } satisfies Noisy, "85db8f41728335d0cde00b5c17fe40a6", {
 					literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-					formatted: "90c70f3e06d18d6052b04a255d7175ff"
+					formatted: "bfabbf69c127423b5f0a6b59740603b4"
 				}, panicSite1, dropGlue0);
 			}, {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				formatted: "bfabbf69c127423b5f0a6b59740603b4"
 			}), U32.Debug, panicSite2);
 			let live2 = true;
 			{
@@ -139,8 +142,9 @@ function caughtPayloads(): [boolean, number, boolean] {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = payload;
-					const identity = "8ae8bfae02c8e8e5eb9e8ef80f871e1d";
+					const identity = "85db8f41728335d0cde00b5c17fe40a6";
 					let patternValue: Result<Noisy, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -149,6 +153,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
 					let matched: boolean = false;
 					let noisy!: Noisy;
@@ -179,6 +184,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}>;
 					if (!matched && true && !patternValue.ok && (other = patternValue.error, true)) {
 						{
@@ -193,8 +199,9 @@ function caughtPayloads(): [boolean, number, boolean] {
 									};
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
 								}> = other;
-								const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+								const identity2 = "bfabbf69c127423b5f0a6b59740603b4";
 								v = U32.cast(Dyn.holds<string>(object_2.data, object_2.vtable, identity2), "bool");
 							} catch (thrown2) {
 								unwound2 = true;
@@ -222,14 +229,15 @@ function caughtPayloads(): [boolean, number, boolean] {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
 					}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-						return Unwind.panicAny({ 0: 3 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+						return Unwind.panicAny({ 0: 3 } satisfies Noisy, "85db8f41728335d0cde00b5c17fe40a6", {
 							literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-							formatted: "90c70f3e06d18d6052b04a255d7175ff"
+							formatted: "bfabbf69c127423b5f0a6b59740603b4"
 						}, panicSite3, dropGlue0);
 					}, {
 						literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-						formatted: "90c70f3e06d18d6052b04a255d7175ff"
+						formatted: "bfabbf69c127423b5f0a6b59740603b4"
 					}), U32.Debug, panicSite4);
 					let live3 = true;
 					{
@@ -245,8 +253,9 @@ function caughtPayloads(): [boolean, number, boolean] {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}> = payload2;
-							const identity3 = "90c70f3e06d18d6052b04a255d7175ff";
+							const identity3 = "bfabbf69c127423b5f0a6b59740603b4";
 							let patternValue2: Result<string, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -255,6 +264,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>> = Dyn.holds<string>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
 							let matched2: boolean = false;
 							let text!: string;
@@ -270,6 +280,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
 							}>;
 							let live4 = false;
 							if (!matched2 && true && !patternValue2.ok && (payload3 = patternValue2.error, live4 = true, true)) {
@@ -286,8 +297,9 @@ function caughtPayloads(): [boolean, number, boolean] {
 											};
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.COPY_KEY]?: string;
 										}> = payload3;
-										const identity4 = "8ae8bfae02c8e8e5eb9e8ef80f871e1d";
+										const identity4 = "85db8f41728335d0cde00b5c17fe40a6";
 										const args: [Option<number>] = [Option.map(Dyn.holds<Noisy>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null, (noisy2: Noisy): number => {
 											return noisy2[0];
 										})] satisfies [Option<number>];
@@ -392,6 +404,7 @@ function resumed(): Option<number> {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
 		const first: Dyn<{
 			readonly typeId: string;
@@ -401,14 +414,15 @@ function resumed(): Option<number> {
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
 		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "85db8f41728335d0cde00b5c17fe40a6", {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				formatted: "bfabbf69c127423b5f0a6b59740603b4"
 			}, panicSite5, dropGlue0);
 		}, {
 			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			formatted: "bfabbf69c127423b5f0a6b59740603b4"
 		}), U32.Debug, panicSite6);
 		let live = true;
 		{
@@ -418,7 +432,7 @@ function resumed(): Option<number> {
 				live = false;
 				return Unwind.resumeUnwind(first, {
 					literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-					formatted: "90c70f3e06d18d6052b04a255d7175ff"
+					formatted: "bfabbf69c127423b5f0a6b59740603b4"
 				});
 			} catch (thrown) {
 				unwound = true;
@@ -438,7 +452,7 @@ function resumed(): Option<number> {
 		}
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}), U32.Debug, panicSite7);
 	let live2 = true;
 	{
@@ -452,8 +466,9 @@ function resumed(): Option<number> {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
 			}> = second;
-			const identity = "8ae8bfae02c8e8e5eb9e8ef80f871e1d";
+			const identity = "85db8f41728335d0cde00b5c17fe40a6";
 			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
 				return noisy[0];
 			});
@@ -644,9 +659,9 @@ export function panicCaseUnwrapped(): undefined {
 }
 export function panicCaseUncaught(): undefined {
 	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
-	Unwind.panicAny({ 0: 8 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+	Unwind.panicAny({ 0: 8 } satisfies Noisy, "85db8f41728335d0cde00b5c17fe40a6", {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
-		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
 	}, panicSite8, dropGlue0);
 }
 export function panicCaseCondvarWaitWhileDropsClosure(): undefined {

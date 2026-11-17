@@ -1,0 +1,262 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, RangeFrom, ref, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/reference_rebinding.rs", 14, 17);
+const panicSite1 = Location.at("fixtures/src/reference_rebinding.rs", 15, 20);
+const panicSite2 = Location.at("fixtures/src/reference_rebinding.rs", 21, 5);
+const panicSite3 = Location.at("fixtures/src/reference_rebinding.rs", 22, 25);
+const panicSite4 = Location.at("fixtures/src/reference_rebinding.rs", 32, 33);
+const panicSite5 = Location.at("fixtures/src/reference_rebinding.rs", 34, 15);
+type Node = {
+	value: number;
+};
+export function fmt(self: Node, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Node", ["value"], [self.value], [U8.Debug]);
+}
+function pick(slot: Ref<Node>, other: Node): undefined {
+	slot.v = other;
+	return;
+}
+function advance(input: Ref<number[] | SliceMut<number>>): number {
+	const first: number = Vec.index(input.v, IntegerCrossing.narrowHybrid(0), panicSite0);
+	const value: number[] | SliceMut<number> = Vec.indexRange(input.v, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite1);
+	input.v = value;
+	return first;
+}
+function shrink(output: Ref<number[] | SliceMut<number>>): undefined {
+	const taken: number[] | SliceMut<number> = Mem.replace(output, []);
+	Vec.indexMut(taken, IntegerCrossing.narrowHybrid(0), panicSite2).v = 9;
+	const value: number[] | SliceMut<number> = Vec.indexMutRange(taken, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite3);
+	output.v = value;
+	return;
+}
+export function main(): undefined {
+	const first: Node = { value: 1 } satisfies Node;
+	const second: Node = { value: 2 } satisfies Node;
+	let slot: Node = first;
+	pick(ref(() => {
+		return slot;
+	}, (value: Node) => {
+		slot = value;
+	}), second);
+	let v!: Arguments;
+	const args: [number, Node, Node, Node] = [
+		slot.value,
+		slot,
+		first,
+		second
+	] satisfies [number, Node, Node, Node];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], impl0.fmt),
+		Fmt.arg(args[2], impl0.fmt),
+		Fmt.arg(args[3], impl0.fmt),
+		Fmt.arg(args[0], U8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const arrays: number[][] = [[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][];
+	let chosen: number[] = Vec.index(arrays, IntegerCrossing.narrowHybrid(0), panicSite4);
+	const place: Ref<number[]> = ref(() => {
+		return chosen;
+	}, (value2: number[]) => {
+		chosen = value2;
+	});
+	const value3: number[] = Vec.index(arrays, IntegerCrossing.narrowHybrid(1), panicSite5);
+	place.v = value3;
+	let v2!: Arguments;
+	const args3: [number[], number[][]] = [chosen, arrays] satisfies [number[], number[][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const bytes: number[] = [
+		5,
+		6,
+		7
+	] satisfies number[];
+	let input: number[] | SliceMut<number> = bytes;
+	const taken: number = advance(ref(() => {
+		return input;
+	}, (value4: number[] | SliceMut<number>) => {
+		input = value4;
+	}));
+	let v3!: Arguments;
+	const args5: [number, number[] | SliceMut<number>, number[]] = [
+		taken,
+		input,
+		bytes
+	] satisfies [number, number[] | SliceMut<number>, number[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], U8.Display.fmt),
+		Fmt.arg(args5[1], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args5[2], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const repeat: number = 0;
+	let storage: number[] = Array.from({ length: 3 }, () => {
+		return repeat;
+	});
+	const slice: number[] = storage;
+	let output: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	shrink(ref(() => {
+		return output;
+	}, (value5: number[] | SliceMut<number>) => {
+		output = value5;
+	}));
+	shrink(ref(() => {
+		return output;
+	}, (value6: number[] | SliceMut<number>) => {
+		output = value6;
+	}));
+	let v4!: Arguments;
+	const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(output))] satisfies [number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[]] = [storage] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export const impl0 = { fmt: (arg0: Node, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

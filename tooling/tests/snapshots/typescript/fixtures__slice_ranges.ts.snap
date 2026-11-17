@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, Discriminant, VecDeque, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, Discriminant, VecDeque, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/slice_ranges.rs", 25, 36);
 const panicSite1 = Location.at("fixtures/src/slice_ranges.rs", 26, 29);
 const panicSite2 = Location.at("fixtures/src/slice_ranges.rs", 34, 36);
@@ -38,18 +38,18 @@ function values(): number[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function span(start: number, end: number): Range<number> {
-	return Range.new(start, end);
+function span(start: number | bigint, end: number | bigint): Range<number | bigint> {
+	return Range.new<number | bigint>(start, end);
 }
-function spanInclusive(start: number, end: number): RangeInclusive<number> {
-	return RangeInclusive.new(start, end, Usize);
+function spanInclusive(start: number | bigint, end: number | bigint): RangeInclusive<number | bigint> {
+	return RangeInclusive.new<number | bigint>(start, end, Usize);
 }
 export function main(): undefined {
-	let spent: RangeInclusive<number> = RangeInclusive.new(1, 2, Usize);
+	let spent: RangeInclusive<number | bigint> = RangeInclusive.new<number | bigint>(1, 2, Usize);
 	Iter.next(spent);
 	Iter.next(spent);
 	let v!: Arguments;
-	const args: [number[], RangeInclusive<number>] = [Vec.indexRange(values(), RangeInclusive.Clone(Usize.Clone).clone(spent), panicSite0), spent] satisfies [number[], RangeInclusive<number>];
+	const args: [number[] | SliceMut<number>, RangeInclusive<number | bigint>] = [Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(RangeInclusive.Clone(Usize.Clone).clone(spent)), panicSite0), spent] satisfies [number[] | SliceMut<number>, RangeInclusive<number | bigint>];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args[1], RangeInclusive.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -78,7 +78,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [Str.sliceRange("abcd", RangeInclusive.Clone(Usize.Clone).clone(spent), panicSite1)] satisfies [string];
+	const args3: [string] = [Str.sliceRange("abcd", IntegerCrossing.narrowRangeHybrid(RangeInclusive.Clone(Usize.Clone).clone(spent)), panicSite1)] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -93,7 +93,9 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number[]] = [Iter.collectVec(Vec.drain(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)), void 0, {
+	const args5: [number[]] = [Iter.collectVec(Vec.drain(values(), IntegerCrossing.range(RangeInclusive.Clone(Usize.Clone).clone(spent), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	})), void 0, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -116,7 +118,11 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number[]>, Option<string>] = [Vec.getRange(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)), Str.getRange("abcd", RangeInclusive.Clone(Usize.Clone).clone(spent))] satisfies [Option<number[]>, Option<string>];
+	const args7: [Option<number[] | SliceMut<number>>, Option<string>] = [Vec.getRange(values(), IntegerCrossing.range(RangeInclusive.Clone(Usize.Clone).clone(spent), (crossed2) => {
+		return IntegerCrossing.narrowHybrid(crossed2);
+	})), Str.getRange("abcd", IntegerCrossing.range(RangeInclusive.Clone(Usize.Clone).clone(spent), (crossed3) => {
+		return IntegerCrossing.narrowHybrid(crossed3);
+	}))] satisfies [Option<number[] | SliceMut<number>>, Option<string>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Vec.Debug(U8.Debug)).fmt), Fmt.arg(args7[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -145,7 +151,11 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<number[]>, Option<string>] = [Vec.getRange(values(), Range.new(7, 9)), Str.getRange("abc", RangeInclusive.new(1, 3, Usize))] satisfies [Option<number[]>, Option<string>];
+	const args9: [Option<number[] | SliceMut<number>>, Option<string>] = [Vec.getRange(values(), IntegerCrossing.range(Range.new<number | bigint>(7, 9), (crossed4) => {
+		return IntegerCrossing.narrowHybrid(crossed4);
+	})), Str.getRange("abc", IntegerCrossing.range(RangeInclusive.new<number | bigint>(1, 3, Usize), (crossed5) => {
+		return IntegerCrossing.narrowHybrid(crossed5);
+	}))] satisfies [Option<number[] | SliceMut<number>>, Option<string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(U8.Debug)).fmt), Fmt.arg(args9[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -174,7 +184,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number[], string] = [Vec.indexRange(values(), RangeInclusive.new(1, 3, Usize), panicSite2), Str.sliceRange("héllo", RangeToInclusive.new(2), panicSite3)] satisfies [number[], string];
+	const args11: [number[] | SliceMut<number>, string] = [Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(RangeInclusive.new<number | bigint>(1, 3, Usize)), panicSite2), Str.sliceRange("héllo", IntegerCrossing.narrowRangeHybrid(RangeToInclusive.new(2)), panicSite3)] satisfies [number[] | SliceMut<number>, string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args11[1], Str.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -202,18 +212,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let text: string = "héllo";
-	const string_: Ref<string> = ref(() => {
+	let text: RustString = RustString.from("héllo");
+	const string_: Ref<RustString> = ref(() => {
 		return text;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		text = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3), panicSite4);
+	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed6) => {
+		return IntegerCrossing.narrowHybrid(crossed6);
+	}), panicSite4);
 	string_.v = stringMutation[0];
-	const drained: string = Iter.collectString(stringMutation[1]);
+	const drained: RustString = RustString.collectChars(stringMutation[1]);
 	let v7!: Arguments;
-	const args13: [string, string] = [drained, text] satisfies [string, string];
-	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt), Fmt.arg(args13[1], Str.Debug.fmt)] satisfies Argument[];
+	const args13: [RustString, RustString] = [drained, text] satisfies [RustString, RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt), Fmt.arg(args13[1], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -243,43 +255,49 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseStartPastLength(): undefined {
-	Vec.indexRange(values(), Range.new(7, 9), panicSite5);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(7, 9)), panicSite5);
 	return;
 }
 export function panicCaseStartPastLengthBeforeEnd(): undefined {
-	Vec.indexRange(values(), span(6, 2), panicSite6);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(span(6, 2)), panicSite6);
 	return;
 }
 export function panicCaseStartPastEnd(): undefined {
-	Vec.indexRange(values(), span(3, 1), panicSite7);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(span(3, 1)), panicSite7);
 	return;
 }
 export function panicCaseInclusiveEndAtLength(): undefined {
-	Vec.indexRange(values(), RangeInclusive.new(1, 5, Usize), panicSite8);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(RangeInclusive.new<number | bigint>(1, 5, Usize)), panicSite8);
 	return;
 }
 export function panicCaseInclusiveStartPastLength(): undefined {
-	Vec.indexRange(values(), spanInclusive(6, 5), panicSite9);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(spanInclusive(6, 5)), panicSite9);
 	return;
 }
 export function panicCaseFromPastLength(): undefined {
-	Vec.indexRange(values(), RangeFrom.new(6, Usize.MAX), panicSite10);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(6, Usize.MAX)), panicSite10);
 	return;
 }
 export function panicCaseToInclusivePastLength(): undefined {
-	Vec.indexRange(values(), RangeToInclusive.new(5), panicSite11);
+	Vec.indexRange(values(), IntegerCrossing.narrowRangeHybrid(RangeToInclusive.new(5)), panicSite11);
 	return;
 }
 export function panicCaseDrainStartPastLength(): undefined {
-	Vec.drain(values(), span(6, 5));
+	Vec.drain(values(), IntegerCrossing.range(span(6, 5), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}));
 	return;
 }
 export function panicCaseDrainEndFirst(): undefined {
-	Vec.drain(values(), Range.new(7, 9));
+	Vec.drain(values(), IntegerCrossing.range(Range.new<number | bigint>(7, 9), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}));
 	return;
 }
 export function panicCaseDrainInclusive(): undefined {
-	Vec.drain(values(), RangeInclusive.new(1, 5, Usize));
+	Vec.drain(values(), IntegerCrossing.range(RangeInclusive.new<number | bigint>(1, 5, Usize), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}));
 	return;
 }
 export function panicCaseDequeDrain(): undefined {
@@ -291,49 +309,57 @@ export function panicCaseDequeDrain(): undefined {
 		name: "u8",
 		identity: "cfb1622e7734f8af272d8d182905dc25",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), span(6, 5));
+	}), IntegerCrossing.range(span(6, 5), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}));
 	return;
 }
 export function panicCaseTextInclusiveEnd(): undefined {
-	Str.sliceRange("abc", RangeInclusive.new(1, 3, Usize), panicSite12);
+	Str.sliceRange("abc", IntegerCrossing.narrowRangeHybrid(RangeInclusive.new<number | bigint>(1, 3, Usize)), panicSite12);
 	return;
 }
 export function panicCaseTextInclusiveStart(): undefined {
-	Str.sliceRange("abc", RangeInclusive.new(4, 9, Usize), panicSite13);
+	Str.sliceRange("abc", IntegerCrossing.narrowRangeHybrid(RangeInclusive.new<number | bigint>(4, 9, Usize)), panicSite13);
 	return;
 }
 export function panicCaseTextDrainStart(): undefined {
-	let borrow: string = "é";
-	const string_: Ref<string> = ref(() => {
+	let borrow: RustString = RustString.from("é");
+	const string_: Ref<RustString> = ref(() => {
 		return borrow;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		borrow = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 2), panicSite14);
+	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(1, 2), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), panicSite14);
 	string_.v = stringMutation[0];
 	stringMutation[1];
 	return;
 }
 export function panicCaseTextDrainEnd(): undefined {
-	let borrow: string = "é";
-	const string_: Ref<string> = ref(() => {
+	let borrow: RustString = RustString.from("é");
+	const string_: Ref<RustString> = ref(() => {
 		return borrow;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		borrow = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(0, 1), panicSite15);
+	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), panicSite15);
 	string_.v = stringMutation[0];
 	stringMutation[1];
 	return;
 }
 export function panicCaseTextDrainPast(): undefined {
-	let borrow: string = "ab";
-	const string_: Ref<string> = ref(() => {
+	let borrow: RustString = RustString.from("ab");
+	const string_: Ref<RustString> = ref(() => {
 		return borrow;
-	}, (value: string) => {
+	}, (value: RustString) => {
 		borrow = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3), panicSite16);
+	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), panicSite16);
 	string_.v = stringMutation[0];
 	stringMutation[1];
 	return;

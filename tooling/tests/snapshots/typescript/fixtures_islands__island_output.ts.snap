@@ -6,34 +6,34 @@ import { U32, Fmt, print, eprint, Island } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 function line(count: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:286", Island.u32.lower(count));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:289", Island.u32.lower(count));
 }
 function open(count: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:287", Island.u32.lower(count));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:290", Island.u32.lower(count));
 }
 function close(count: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:288", Island.u32.lower(count));
-}
-function warn(code: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:289", Island.u32.lower(code));
-}
-function openWarning(code: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:290", Island.u32.lower(code));
-}
-function rows(count: number): undefined {
 	Island.call(island, "rydshift:lib:fixtures_islands:island:291", Island.u32.lower(count));
 }
+function warn(code: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:292", Island.u32.lower(code));
+}
+function openWarning(code: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:293", Island.u32.lower(code));
+}
+function rows(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:294", Island.u32.lower(count));
+}
 function longLine(length: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:292", Island.u32.lower(length));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:295", Island.u32.lower(length));
 }
 function wideText(times: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:293", Island.u32.lower(times));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:296", Island.u32.lower(times));
 }
 function splitCharacter(times: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:294", Island.u32.lower(times)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:297", Island.u32.lower(times)));
 }
 function both(count: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:295", Island.u32.lower(count));
+	Island.call(island, "rydshift:lib:fixtures_islands:island:298", Island.u32.lower(count));
 }
 export function main(): undefined {
 	print(Fmt.compose(["program line\n"], [], []));

@@ -1,0 +1,50 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_dependency_same_version.std-locations.ts";
+import { Usize, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { encodedLen } from "./deps/base16ct-1.0.0-03913607b683759b/index.ts";
+import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-8520a1515d64d43b/index.ts";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint] = [encodedLen([
+		114,
+		117,
+		115,
+		116
+	]), encodedLen2([
+		114,
+		117,
+		115,
+		116
+	])] satisfies [number | bigint, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

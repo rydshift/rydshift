@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_destructuring.rs", 22, 30);
 const panicSite1 = Location.at("fixtures/src/drop_destructuring.rs", 23, 16);
@@ -96,7 +96,7 @@ type Pair = {
 	right: Noisy;
 };
 function pairs(start: number): [Noisy, Noisy][] {
-	const s7: [Noisy, Noisy][] = Vec.new() satisfies [Noisy, Noisy][];
+	const s7: unknown = Vec.new() satisfies unknown;
 	const held: Noisy = { 0: start } satisfies Noisy;
 	let s!: Noisy;
 	let live = true;
@@ -229,7 +229,7 @@ function pairs(start: number): [Noisy, Noisy][] {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::drop_destructuring::Noisy, fixtures::drop_destructuring::Noisy)",
-		identity: "36b6d25920320b2a6980bd9844fff5e6",
+		identity: "de84de8e2d0a6e17fd5cb2b02a990a2c",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -593,7 +593,10 @@ function until(pairs2: [Noisy, Noisy][], stop: number): undefined {
 								{
 									let unwound = false;
 									try {
-										if (U8.PartialEq.eq(left[0], stop)) {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(left[0], stop)) {
 											let v!: Arguments;
 											const args: [number] = [left[0]] satisfies [number];
 											const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -859,7 +862,7 @@ function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
 				copy: false,
 				freeze: true,
 				name: "fixtures::drop_destructuring::Noisy",
-				identity: "26dee43c21c40792891afbd51959771c",
+				identity: "65824affe27cef8c45ac0d53a7e5ce83",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Noisy[];
 			let live2 = true;
@@ -2006,7 +2009,10 @@ function continued(pairs2: [Noisy, Noisy][], skipped: number): undefined {
 								{
 									let unwound = false;
 									try {
-										if (U8.PartialEq.eq(left[0], skipped)) {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(left[0], skipped)) {
 											let v!: Arguments;
 											const args: [number] = [left[0]] satisfies [number];
 											const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2177,7 +2183,10 @@ function returned(pairs2: [Noisy, Noisy][], stop: number): number {
 								{
 									let unwound = false;
 									try {
-										if (U8.PartialEq.eq(left[0], stop)) {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(left[0], stop)) {
 											let v!: Arguments;
 											const args: [number] = [left[0]] satisfies [number];
 											const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2486,7 +2495,10 @@ function labelled(outer: [Noisy, Noisy][]): undefined {
 															{
 																let unwound = false;
 																try {
-																	if (U8.PartialEq.eq(inner[0], 114)) {
+																	if ({
+																		...U8.PartialEq,
+																		isEq: true
+																	}.eq(inner[0], 114)) {
 																		let v!: Arguments;
 																		const args: [number] = [inner[0]] satisfies [number];
 																		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2653,7 +2665,7 @@ function labelled(outer: [Noisy, Noisy][]): undefined {
 		}
 	}
 }
-function checked(index: number, parameter2: [Noisy, Noisy]): number {
+function checked(index: number | bigint, parameter2: [Noisy, Noisy]): number {
 	let moved = false;
 	moved = true;
 	let left!: Noisy;
@@ -2666,7 +2678,7 @@ function checked(index: number, parameter2: [Noisy, Noisy]): number {
 				let unwound = false;
 				try {
 					const values: number[] = [1, 2] satisfies number[];
-					return U8.Add.add(left[0], Vec.index(values, index, panicSite11), panicSite12);
+					return U8.Add.add(left[0], Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite11), panicSite12);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2722,7 +2734,7 @@ export function main(): undefined {
 	print(Fmt.compose(["lefts\n"], [], []));
 	lefts(pairs(10));
 	print(Fmt.compose(["nothing bound\n"], [], []));
-	const s2: Noisy[] = Vec.new() satisfies Noisy[];
+	const s2: unknown = Vec.new() satisfies unknown;
 	const held: Noisy = { 0: 20 } satisfies Noisy;
 	let s!: Noisy;
 	let live = true;
@@ -2753,7 +2765,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::drop_destructuring::Noisy",
-		identity: "26dee43c21c40792891afbd51959771c",
+		identity: "65824affe27cef8c45ac0d53a7e5ce83",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	print(Fmt.compose(["until\n"], [], []));
@@ -2845,7 +2857,7 @@ export function main(): undefined {
 		let unwound29 = false;
 		try {
 			let v2!: Arguments;
-			const args3: [number] = [Vec.len(kept)] satisfies [number];
+			const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
 			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["kept ", "\n"], args4, [{
 				arg: 0,
@@ -3095,7 +3107,9 @@ export function main(): undefined {
 							}]);
 							print(v5);
 							print(Fmt.compose(["closure\n"], [], []));
-							const closure: (arg0: [Noisy, Noisy], arg1: Noisy) => undefined = (parameter2: [Noisy, Noisy], last: Noisy): undefined => {
+							const closure: {
+								"call"(arg0: [Noisy, Noisy], arg1: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+							}["call"] = (parameter2: [Noisy, Noisy], last: Noisy): undefined => {
 								let moved = false;
 								moved = true;
 								let left!: Noisy;
@@ -3399,8 +3413,10 @@ export function main(): undefined {
 									}]);
 									print(v8);
 									print(Fmt.compose(["adapter closure\n"], [], []));
-									const held19: ArrayIter<[Noisy, Noisy]> = Vec.intoIter(pairs(130), dropGlue1);
-									let s22!: (arg0: [Noisy, Noisy]) => Noisy;
+									const held19: ArrayIter<[Noisy, Noisy]> = Vec.intoIter<[Noisy, Noisy]>(pairs(130), dropGlue1);
+									let s22!: {
+										"call"(arg0: [Noisy, Noisy], caller0?: Location, traitCaller?: Location): Noisy;
+									}["call"];
 									let live24 = true;
 									{
 										let unwound24 = false;
@@ -3482,7 +3498,7 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::drop_destructuring::Noisy",
-										identity: "26dee43c21c40792891afbd51959771c",
+										identity: "65824affe27cef8c45ac0d53a7e5ce83",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let live25 = true;
@@ -3490,7 +3506,7 @@ export function main(): undefined {
 										let unwound25 = false;
 										try {
 											let v9!: Arguments;
-											const args17: [number] = [Vec.len(lefts2)] satisfies [number];
+											const args17: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(lefts2))] satisfies [number | bigint];
 											const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
 											v9 = Fmt.compose(["lefts ", "\n"], args18, [{
 												arg: 0,
@@ -3713,7 +3729,7 @@ export function panicCaseLoopBodyPanics(): undefined {
 							let unwound = false;
 							try {
 								let v!: Arguments;
-								const args: [number] = [U8.Add.add(left[0], Vec.index(values, Usize.cast(U8.sub(left[0], 90, panicSite13), "u8"), panicSite14), panicSite15)] satisfies [number];
+								const args: [number] = [U8.Add.add(left[0], Vec.index(values, IntegerCrossing.narrowHybrid(Usize.cast(U8.sub(left[0], 90, panicSite13), "u8")), panicSite14), panicSite15)] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 								v = Fmt.compose(["left ", "\n"], args2, [{
 									arg: 0,

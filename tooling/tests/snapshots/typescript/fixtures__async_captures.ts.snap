@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, unwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, Fmt, print, unwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/async_captures.rs", 17, 53);
 function dropGlue0(value: Noisy): void {
@@ -130,7 +130,7 @@ function blockOn<
 		}
 	}
 }
-function takes(value: Noisy): Future<number> {
+function takes(value: Noisy): Future<number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -138,7 +138,7 @@ function takes(value: Noisy): Future<number> {
 			live = false;
 			const value2: Noisy = value;
 			let owned = true;
-			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number | bigint, Context> {
 				{
 					let unwound2 = false;
 					try {
@@ -162,7 +162,7 @@ function takes(value: Noisy): Future<number> {
 									debugHex: null
 								}]);
 								print(v);
-								return Str.len(value3[0]);
+								return IntegerCrossing.wideHybrid(Str.len(value3[0]));
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -213,13 +213,13 @@ function takes(value: Noisy): Future<number> {
 		}
 	}
 }
-function make(label: string): Future<number> {
+function make(label: string): Future<number | bigint> {
 	const captured: Noisy = { 0: label } satisfies Noisy;
 	{
 		let unwound2 = false;
 		try {
 			const captured2: string = captured[0];
-			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number | bigint, Context> {
 				const local: Noisy = { 0: "local" } satisfies Noisy;
 				{
 					let unwound = false;
@@ -253,7 +253,7 @@ function make(label: string): Future<number> {
 							debugHex: null
 						}]);
 						print(v);
-						return Str.len(captured2);
+						return IntegerCrossing.wideHybrid(Str.len(captured2));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -281,11 +281,11 @@ function make(label: string): Future<number> {
 	}
 }
 export function main(): undefined {
-	const awaited: number = blockOn(make("awaited"), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+	const awaited: number | bigint = blockOn<Future<number | bigint>, number | bigint>(make("awaited"), { poll: (value: Future<number | bigint> | Ref<Future<number | bigint>>, right: Context, at?: Location) => {
 		return Future.Future.poll(value, deref(right), at);
 	} });
 	let v!: Arguments;
-	const args: [number] = [awaited] satisfies [number];
+	const args: [number | bigint] = [awaited] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["awaited ", "\n"], args2, [{
 		arg: 0,
@@ -299,7 +299,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const never_: Future<number> = make("never");
+	const never_: Future<number | bigint> = make("never");
 	print(Fmt.compose(["made never\n"], [], []));
 	print(Fmt.compose(["dropped never\n"], [], []));
 	const movedIn: Noisy = { 0: "moved-in" } satisfies Noisy;
@@ -373,19 +373,19 @@ export function main(): undefined {
 				let unwound4 = false;
 				try {
 					live2 = false;
-					blockOn(future, { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+					blockOn<Future<undefined>, undefined>(future, { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
 						return Future.Future.poll(value, deref(right), at);
 					} }, (value: Future<undefined>): void => {
 						Future.drop(value);
 					});
 					print(Fmt.compose(["after moved_in\n"], [], []));
-					const total: number = blockOn(takes({ 0: "argument" } satisfies Noisy), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					const total: number | bigint = blockOn<Future<number | bigint>, number | bigint>(takes({ 0: "argument" } satisfies Noisy), { poll: (value: Future<number | bigint> | Ref<Future<number | bigint>>, right: Context, at?: Location) => {
 						return Future.Future.poll(value, deref(right), at);
-					} }, (value: Future<number>): void => {
+					} }, (value: Future<number | bigint>): void => {
 						Future.drop(value);
 					});
 					let v3!: Arguments;
-					const args5: [number] = [total] satisfies [number];
+					const args5: [number | bigint] = [total] satisfies [number | bigint];
 					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 					v3 = Fmt.compose(["total ", "\n"], args6, [{
 						arg: 0,
@@ -399,7 +399,7 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v3);
-					const unpolled: Future<number> = takes({ 0: "unpolled" } satisfies Noisy);
+					const unpolled: Future<number | bigint> = takes({ 0: "unpolled" } satisfies Noisy);
 					let live3 = true;
 					{
 						let unwound3 = false;

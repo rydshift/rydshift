@@ -1,0 +1,1053 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Dyn, print, Io, Vec, ok, err, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, RangeTo, Location, Cow } from "@rydshift/mirror";
+import type { ErrorKind, IoError, Arguments, Argument, Ref, Formatter, SliceMut, IoWriteRecord } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/io_writers.rs", 17, 9);
+const panicSite1 = Location.at("fixtures/src/io_writers.rs", 76, 12);
+const panicSite2 = Location.at("fixtures/src/io_writers.rs", 104, 30);
+const panicSite3 = Location.at("fixtures/src/io_writers.rs", 112, 28);
+const panicSite4 = Location.at("fixtures/src/io_writers.rs", 113, 31);
+const panicSite5 = Location.at("fixtures/src/io_writers.rs", 115, 38);
+const panicSite6 = Location.at("fixtures/src/io_writers.rs", 118, 43);
+const panicSite7 = Location.at("fixtures/src/io_writers.rs", 120, 44);
+const panicSite8 = Location.at("fixtures/src/io_writers.rs", 125, 41);
+const panicSite9 = Location.at("fixtures/src/io_writers.rs", 129, 35);
+const panicSite10 = Location.at("fixtures/src/io_writers.rs", 130, 35);
+const panicSite11 = Location.at("fixtures/src/io_writers.rs", 131, 30);
+const panicSite12 = Location.at("fixtures/src/io_writers.rs", 132, 42);
+const panicSite13 = Location.at("fixtures/src/io_writers.rs", 133, 52);
+const panicSite14 = Location.at("fixtures/src/io_writers.rs", 136, 32);
+const panicSite15 = Location.at("fixtures/src/io_writers.rs", 137, 34);
+const panicSite16 = Location.at("fixtures/src/io_writers.rs", 144, 35);
+type Partial = {
+	bytes: number[];
+	calls: number;
+	limit: number | bigint;
+};
+export function write(self: Partial, buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	self.calls = U32.add(self.calls, 1, panicSite0);
+	const taken: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buf)), self.limit);
+	Vec.extendFromSlice(self.bytes, Option.unwrapOr(Vec.getRange(buf, IntegerCrossing.range(RangeTo.new(taken), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	})), []), U8.Clone);
+	return ok(taken);
+}
+export function flush(self: Partial): Result<undefined, IoError> {
+	let v!: Arguments;
+	const args: [number] = [self.calls] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["flushed after ", " calls\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return ok(void 0);
+}
+type Refusing = {};
+export function write2(self: Refusing, _buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	return ok(0);
+}
+export function flush2(self: Refusing): Result<undefined, IoError> {
+	return ok(void 0);
+}
+type Pieces = {
+	pieces: RustString[];
+};
+export function default_(): Pieces {
+	return { pieces: Vec.Default<RustString>({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies RustString[] } satisfies Pieces;
+}
+export function write3(self: Pieces, buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	const s: RustString[] = self.pieces;
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(buf))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["write ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	Vec.push(s, v);
+	return ok(IntegerCrossing.wideHybrid(Vec.len(buf)));
+}
+export function writeAll(self: Pieces, buf: number[] | SliceMut<number>): Result<undefined, IoError> {
+	Vec.push(self.pieces, Cow.intoOwned(RustString.fromUtf8Lossy(buf), {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}));
+	return ok(void 0);
+}
+export function flush3(self: Pieces): Result<undefined, IoError> {
+	return ok(void 0);
+}
+type Failing = {};
+export function fmt(self: Failing, _formatter: Formatter): Result<undefined, FmtError> {
+	return err(FmtError.error());
+}
+type OverCounting = {};
+export function write4(self: OverCounting, buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	return ok(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(buf)), 2, panicSite1));
+}
+export function flush4(self: OverCounting): Result<undefined, IoError> {
+	return ok(void 0);
+}
+function report<W>(out: W | Ref<W>, value: number, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): Result<undefined, IoError> {
+	const s: W | Ref<W> = out;
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["value ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 4,
+		precision: null,
+		debugHex: null
+	}]);
+	const try_: Result<undefined, IoError> = dictionary1.writeFmt(s, v);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const try_2: Result<undefined, IoError> = dictionary1.writeAll(out, [
+		114,
+		97,
+		119,
+		32
+	]);
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	const try_3: Result<number | bigint, IoError> = dictionary1.write(out, [
+		112,
+		97,
+		114,
+		116,
+		105,
+		97,
+		108
+	]);
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	const written: number | bigint = try_3.value;
+	const s2: W | Ref<W> = out;
+	let v2!: Arguments;
+	const args3: [number | bigint] = [written] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([" ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	const try_4: Result<undefined, IoError> = dictionary1.writeFmt(s2, v2);
+	if (!try_4.ok) {
+		return err(try_4.error);
+	}
+	try_4.value;
+	return dictionary1.flush(out);
+}
+function throughObject(out: Dyn<{
+	readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): Result<undefined, IoError> {
+	const try_: Result<undefined, IoError> = {
+		write: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: number[] | SliceMut<number>) => {
+			return writer.vtable.IoWrite.write(writer.data, operand);
+		},
+		writeAll: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: number[] | SliceMut<number>) => {
+			return writer.vtable.IoWrite.writeAll(writer.data, operand);
+		},
+		writeVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return writer.vtable.IoWrite.writeVectored(writer.data, operand);
+		},
+		writeAllVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
+		},
+		isWriteVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return writer.vtable.IoWrite.isWriteVectored(writer.data);
+		},
+		writeFmt: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: Arguments) => {
+			return writer.vtable.IoWrite.writeFmt(writer.data, operand);
+		},
+		flush: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return writer.vtable.IoWrite.flush(writer.data);
+		}
+	}.writeFmt(out, Fmt.compose(["object 1\n"], [], []));
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const try_2: Result<number | bigint, IoError> = {
+		write: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: number[] | SliceMut<number>) => {
+			return writer.vtable.IoWrite.write(writer.data, operand);
+		},
+		writeAll: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: number[] | SliceMut<number>) => {
+			return writer.vtable.IoWrite.writeAll(writer.data, operand);
+		},
+		writeVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return writer.vtable.IoWrite.writeVectored(writer.data, operand);
+		},
+		writeAllVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
+		},
+		isWriteVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return writer.vtable.IoWrite.isWriteVectored(writer.data);
+		},
+		writeFmt: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: Arguments) => {
+			return writer.vtable.IoWrite.writeFmt(writer.data, operand);
+		},
+		flush: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return writer.vtable.IoWrite.flush(writer.data);
+		}
+	}.write(out, [
+		97,
+		98,
+		99
+	]);
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	const written: number | bigint = try_2.value;
+	const s: Dyn<{
+		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = out;
+	let v!: Arguments;
+	const args: [number | bigint] = [written] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([" ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return {
+		write: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: number[] | SliceMut<number>) => {
+			return writer.vtable.IoWrite.write(writer.data, operand);
+		},
+		writeAll: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: number[] | SliceMut<number>) => {
+			return writer.vtable.IoWrite.writeAll(writer.data, operand);
+		},
+		writeVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return writer.vtable.IoWrite.writeVectored(writer.data, operand);
+		},
+		writeAllVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
+		},
+		isWriteVectored: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return writer.vtable.IoWrite.isWriteVectored(writer.data);
+		},
+		writeFmt: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>, operand: Arguments) => {
+			return writer.vtable.IoWrite.writeFmt(writer.data, operand);
+		},
+		flush: (writer: Dyn<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+		}>) => {
+			return writer.vtable.IoWrite.flush(writer.data);
+		}
+	}.writeFmt(s, v);
+}
+export function main(): undefined {
+	let partial: Partial = {
+		bytes: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		calls: 0,
+		limit: 3
+	} satisfies Partial;
+	Result.unwrap(report<Partial>(partial, 42, impl0), Io.Debug, panicSite2);
+	let v!: Arguments;
+	const args: [Cow<string, RustString>, number] = [RustString.fromUtf8Lossy(partial.bytes), partial.calls] satisfies [Cow<string, RustString>, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let buffer: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	Result.unwrap(report<number[]>(buffer, 7, Io.VecWrite), Io.Debug, panicSite3);
+	Result.unwrap(Io.VecWrite.writeAll(buffer, [
+		116,
+		97,
+		105,
+		108
+	]), Io.Debug, panicSite4);
+	let v2!: Arguments;
+	const args3: [Cow<string, RustString>] = [RustString.fromUtf8Lossy(buffer)] satisfies [Cow<string, RustString>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const count: number | bigint = Result.unwrap(Result.map(Io.VecWrite.write(buffer, [
+		97,
+		98,
+		99
+	]), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}), Io.Debug, panicSite5);
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(buffer)), count] satisfies [number | bigint, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[1], Usize.Display.fmt), Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const error: IoError = Result.unwrapErr(impl1.writeAll({} satisfies Refusing, [120, 121]), Unit.Debug, panicSite6);
+	let v4!: Arguments;
+	const args7: [ErrorKind, IoError] = [Io.kind(error), error] satisfies [ErrorKind, IoError];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Io.ErrorKindDebug.fmt),
+		Fmt.arg(args7[1], Io.Display.fmt),
+		Fmt.arg(args7[1], Io.Debug.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const error2: IoError = Result.unwrapErr(impl1.writeFmt({} satisfies Refusing, Fmt.compose(["z1"], [], [])), Unit.Debug, panicSite7);
+	let v5!: Arguments;
+	const args9: [ErrorKind, IoError] = [Io.kind(error2), error2] satisfies [ErrorKind, IoError];
+	const args10: Argument[] = [Fmt.arg(args9[0], Io.ErrorKindDebug.fmt), Fmt.arg(args9[1], Io.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Result<undefined, IoError>] = [impl1.writeAll({} satisfies Refusing, [])] satisfies [Result<undefined, IoError>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let pieces: Pieces = impl2.default();
+	const s: Pieces = pieces;
+	let v7!: Arguments;
+	const args13: [string] = ["c"] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Char.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["a1b", ""], args14, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 3,
+		precision: null,
+		debugHex: null
+	}]);
+	Result.unwrap(impl3.writeFmt(s, v7), Io.Debug, panicSite8);
+	let v8!: Arguments;
+	const args15: [RustString[]] = [pieces.pieces] satisfies [RustString[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const stdout: undefined = void 0;
+	let borrow: undefined = void 0;
+	Result.unwrap(report<undefined>(ref(() => {
+		return borrow;
+	}, (value: undefined) => {
+		borrow = value;
+	}), 9, Io.StdoutWrite), Io.Debug, panicSite9);
+	let borrow2: undefined = void 0;
+	Result.unwrap(report<undefined>(ref(() => {
+		return borrow2;
+	}, (value2: undefined) => {
+		borrow2 = value2;
+	}), 10, Io.StdoutWrite), Io.Debug, panicSite10);
+	let borrow3: undefined = stdout;
+	Result.unwrap(report<undefined>(ref(() => {
+		return borrow3;
+	}, (value3: undefined) => {
+		borrow3 = value3;
+	}), 11, Io.StdoutWrite), Io.Debug, panicSite11);
+	let borrow4: undefined = void 0;
+	Result.unwrap(report<undefined>(ref(() => {
+		return borrow4;
+	}, (value4: undefined) => {
+		borrow4 = value4;
+	}), 12, Io.StderrWrite), Io.Debug, panicSite12);
+	let v9!: Arguments;
+	let borrow5: undefined = void 0;
+	const args17: [number | bigint] = [Result.unwrap(Result.map(Io.StdoutWrite.write(ref(() => {
+		return borrow5;
+	}, (value5: undefined) => {
+		borrow5 = value5;
+	}), [
+		100,
+		105,
+		114,
+		101,
+		99,
+		116,
+		10
+	]), (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	}), Io.Debug, panicSite13)] satisfies [number | bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const vt = Io.VecWrite;
+	let boxed: Dyn<{
+		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<u8>",
+			identity: "d11e34ceea00e717843db3986cc0db7f",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			IoWrite: vt
+		}
+	};
+	{
+		let unwound = false;
+		try {
+			const vt2 = {
+				write: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>, operand: number[] | SliceMut<number>) => {
+					return writer.vtable.IoWrite.write(writer.data, operand);
+				},
+				writeAll: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>, operand: number[] | SliceMut<number>) => {
+					return writer.vtable.IoWrite.writeAll(writer.data, operand);
+				},
+				writeVectored: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return writer.vtable.IoWrite.writeVectored(writer.data, operand);
+				},
+				writeAllVectored: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return writer.vtable.IoWrite.writeAllVectored(writer.data, operand);
+				},
+				isWriteVectored: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>) => {
+					return writer.vtable.IoWrite.isWriteVectored(writer.data);
+				},
+				writeFmt: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>, operand: Arguments) => {
+					return writer.vtable.IoWrite.writeFmt(writer.data, operand);
+				},
+				flush: (writer: Dyn<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+				}>) => {
+					return writer.vtable.IoWrite.flush(writer.data);
+				}
+			};
+			Result.unwrap(throughObject({
+				data: boxed,
+				layout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::boxed::Box<dyn core::io::write::Write>",
+					identity: "bdd0b646e368fa4a6f220cf14355f631",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					IoWrite: vt2
+				}
+			}), Io.Debug, panicSite14);
+			const vt3 = impl0;
+			Result.unwrap(throughObject({
+				data: partial,
+				layout: {
+					size: 40,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::io_writers::Partial",
+					identity: "ff961a39b1e73d69784e7d864dff3101",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					IoWrite: vt3
+				}
+			}), Io.Debug, panicSite15);
+			let v10!: Arguments;
+			const args19: [number] = [partial.calls] satisfies [number];
+			const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+			v10 = Fmt.compose(["", "\n"], args20, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v10);
+			let boxedPartial: Partial = {
+				bytes: Vec.made(Vec.new(), {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}) satisfies number[],
+				calls: 0,
+				limit: 2
+			} satisfies Partial;
+			Result.unwrap(report<Partial>(boxedPartial, 3, impl0), Io.Debug, panicSite16);
+			let v11!: Arguments;
+			const args21: [Cow<string, RustString>] = [RustString.fromUtf8Lossy(boxedPartial.bytes)] satisfies [Cow<string, RustString>];
+			const args22: Argument[] = [Fmt.arg(args21[0], Cow.Debug(Str.Debug, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			}, RustString.Debug).fmt)] satisfies Argument[];
+			v11 = Fmt.compose(["", "\n"], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v11);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(boxed);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(boxed);
+			}
+		}
+	}
+}
+export function panicCaseFormatterFailure(): undefined {
+	let sink: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const s: number[] = sink;
+	let v!: Arguments;
+	const args: [Failing] = [{} satisfies Failing] satisfies [Failing];
+	const args2: Argument[] = [Fmt.arg(args[0], impl4.fmt)] satisfies Argument[];
+	v = Fmt.compose(["before ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	Io.VecWrite.writeFmt(s, v);
+	return;
+}
+export function panicCaseOvercountingWriter(): undefined {
+	impl5.writeAll({} satisfies OverCounting, [
+		120,
+		121,
+		122
+	]);
+	return;
+}
+export const impl0 = {
+	write: (arg0: Partial | Ref<Partial>, arg1: number[] | SliceMut<number>) => {
+		return write(deref(arg0), arg1);
+	},
+	flush: (arg0: Partial | Ref<Partial>) => {
+		return flush(deref(arg0));
+	},
+	writeAll: (writer: Partial, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl0, writer, bytes);
+	},
+	writeFmt: (writer: Partial, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl0, writer, argumentsValue);
+	},
+	writeVectored: (writer: Partial, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl0, writer, buffers);
+	},
+	writeAllVectored: (writer: Partial, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl0, writer, buffers);
+	},
+	isWriteVectored: (writer: Partial) => {
+		return false;
+	}
+};
+export const impl1 = {
+	write: (arg0: Refusing | Ref<Refusing>, arg1: number[] | SliceMut<number>) => {
+		return write2(deref(arg0), arg1);
+	},
+	flush: (arg0: Refusing | Ref<Refusing>) => {
+		return flush2(deref(arg0));
+	},
+	writeAll: (writer: Refusing, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl1, writer, bytes);
+	},
+	writeFmt: (writer: Refusing, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl1, writer, argumentsValue);
+	},
+	writeVectored: (writer: Refusing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl1, writer, buffers);
+	},
+	writeAllVectored: (writer: Refusing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl1, writer, buffers);
+	},
+	isWriteVectored: (writer: Refusing) => {
+		return false;
+	}
+};
+export const impl2 = { default: () => {
+	return default_();
+} };
+export const impl3 = {
+	write: (arg0: Pieces | Ref<Pieces>, arg1: number[] | SliceMut<number>) => {
+		return write3(deref(arg0), arg1);
+	},
+	writeAll: (arg0: Pieces | Ref<Pieces>, arg1: number[] | SliceMut<number>) => {
+		return writeAll(deref(arg0), arg1);
+	},
+	flush: (arg0: Pieces | Ref<Pieces>) => {
+		return flush3(deref(arg0));
+	},
+	writeFmt: (writer: Pieces, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl3, writer, argumentsValue);
+	},
+	writeVectored: (writer: Pieces, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl3, writer, buffers);
+	},
+	writeAllVectored: (writer: Pieces, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl3, writer, buffers);
+	},
+	isWriteVectored: (writer: Pieces) => {
+		return false;
+	}
+};
+export const impl4 = { fmt: (arg0: Failing, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl5 = {
+	write: (arg0: OverCounting | Ref<OverCounting>, arg1: number[] | SliceMut<number>) => {
+		return write4(deref(arg0), arg1);
+	},
+	flush: (arg0: OverCounting | Ref<OverCounting>) => {
+		return flush4(deref(arg0));
+	},
+	writeAll: (writer: OverCounting, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl5, writer, bytes);
+	},
+	writeFmt: (writer: OverCounting, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl5, writer, argumentsValue);
+	},
+	writeVectored: (writer: OverCounting, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl5, writer, buffers);
+	},
+	writeAllVectored: (writer: OverCounting, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl5, writer, buffers);
+	},
+	isWriteVectored: (writer: OverCounting) => {
+		return false;
+	}
+};

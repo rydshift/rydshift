@@ -1,0 +1,308 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Fmt, Dyn, print, unwinding, deref, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/pinned_object_receivers.rs", 23, 9);
+const panicSite1 = Location.at("fixtures/src/pinned_object_receivers.rs", 28, 9);
+const panicSite2 = Location.at("fixtures/src/pinned_object_receivers.rs", 33, 9);
+function dropGlue0(value: Counter): void {
+	drop(value);
+}
+type Counter = {
+	0: number;
+};
+export function drop(self: Counter): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop counter at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function step(self: Counter): number {
+	self[0] = U32.add(self[0], 1, panicSite0);
+	return self[0];
+}
+export function peek(self: Counter): number {
+	return U32.Mul.mul(self[0], 10, panicSite1);
+}
+export function finish(self: Counter): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [self[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["finishing at ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return U32.Add.add(self[0], 100, panicSite2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const vt = impl1;
+	let boxed: Dyn<{
+		"step"(arg0: unknown): number;
+		"peek"(arg0: unknown): number;
+		"finish"(arg0: unknown): number;
+	} & {
+		readonly Step: {
+			"step"(arg0: unknown): number;
+			"peek"(arg0: unknown): number;
+			"finish"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = {
+		data: { 0: 0 } satisfies Counter,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::pinned_object_receivers::Counter",
+			identity: "1f1b403c5f37485319cf3dbb8825022c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Step: vt,
+			[Dyn.DROP_GLUE]: dropGlue0
+		}
+	};
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const dyn: Dyn<{
+				"step"(arg0: unknown): number;
+				"peek"(arg0: unknown): number;
+				"finish"(arg0: unknown): number;
+			} & {
+				readonly Step: {
+					"step"(arg0: unknown): number;
+					"peek"(arg0: unknown): number;
+					"finish"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(boxed);
+			const args: [number] = [dyn.vtable.step(dyn.data)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const dyn2: Dyn<{
+				"step"(arg0: unknown): number;
+				"peek"(arg0: unknown): number;
+				"finish"(arg0: unknown): number;
+			} & {
+				readonly Step: {
+					"step"(arg0: unknown): number;
+					"peek"(arg0: unknown): number;
+					"finish"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+			}> = deref(boxed);
+			const args3: [number] = [dyn2.vtable.step(dyn2.data)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let tmp!: Counter | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: Counter = { 0: 7 } satisfies Counter;
+					tmp = t;
+					const vt2 = impl1;
+					const shared: Dyn<{
+						"step"(arg0: unknown): number;
+						"peek"(arg0: unknown): number;
+						"finish"(arg0: unknown): number;
+					} & {
+						readonly Step: {
+							"step"(arg0: unknown): number;
+							"peek"(arg0: unknown): number;
+							"finish"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = {
+						data: t,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "fixtures::pinned_object_receivers::Counter",
+							identity: "1f1b403c5f37485319cf3dbb8825022c",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt2,
+							Step: vt2
+						}
+					};
+					let v3!: Arguments;
+					const dyn3: Dyn<{
+						"step"(arg0: unknown): number;
+						"peek"(arg0: unknown): number;
+						"finish"(arg0: unknown): number;
+					} & {
+						readonly Step: {
+							"step"(arg0: unknown): number;
+							"peek"(arg0: unknown): number;
+							"finish"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(shared);
+					const args5: [number] = [dyn3.vtable.peek(dyn3.data)] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let v4!: Arguments;
+					live = false;
+					const dyn4: Dyn<{
+						"step"(arg0: unknown): number;
+						"peek"(arg0: unknown): number;
+						"finish"(arg0: unknown): number;
+					} & {
+						readonly Step: {
+							"step"(arg0: unknown): number;
+							"peek"(arg0: unknown): number;
+							"finish"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+					}> = deref(boxed);
+					const args7: [number] = [dyn4.vtable.finish(dyn4.data)] satisfies [number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					print(Fmt.compose(["done\n"], [], []));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+}
+export const impl1 = {
+	step: (arg0: Counter) => {
+		return step(arg0);
+	},
+	peek: (arg0: Counter) => {
+		return peek(arg0);
+	},
+	finish: (arg0: Counter) => {
+		return finish(arg0);
+	}
+};

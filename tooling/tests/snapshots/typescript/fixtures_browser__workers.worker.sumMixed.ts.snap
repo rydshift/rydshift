@@ -1,0 +1,20 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { U32, Island, Browser } from "@rydshift/mirror";
+import type { Wire, TakeIter } from "@rydshift/mirror";
+import { sumMixed as sumMixed2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(sumMixed2, Island.steppedIter(Island.items(Island.of<[number, number]>({
+	encode: (writer, value2) => {
+		Island.u32.encode(writer, value2[0]);
+		Island.u32.encode(writer, value2[1]);
+	},
+	decode: (reader) => {
+		return [Island.u32.decode(reader), Island.u32.decode(reader)];
+	}
+}), void 0, void 0, [Island.zipped(Island.items(Island.u32, void 0, U32.Clone, []), Island.items(Island.u32, void 0, U32.Clone, [Island.chained(Island.items(Island.u32, void 0, U32.Clone, [Island.copiedItems(Island.items(Island.u32, void 0, void 0, []), (value: number): number => {
+	return U32.Clone.clone(value);
+})]), Island.items(Island.u32, void 0, U32.Clone, []))]))])) as Wire<TakeIter<[number, number]>>, Island.u32);

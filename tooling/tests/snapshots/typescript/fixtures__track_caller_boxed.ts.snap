@@ -1,0 +1,262 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Fmt, Closure, print, unwinding, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout } from "@rydshift/mirror";
+function boxedOf<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+}["call"] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"];
+			live = false;
+			const boxed: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] = function_;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					boxed(1, Location.std().library.fnCall, Location.std().library.fnCall);
+					live2 = false;
+					v = boxed;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Closure.drop(boxed);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Closure.drop(boxed);
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function calledThrough<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
+	const object_: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"] = function_;
+	object_(2, Location.std().library.fnCall, Location.std().library.fnCall);
+	return;
+}
+export function main(): undefined {
+	const tracked: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"] = (value: number, caller0: Location, traitCaller: Location): undefined => {
+		let v!: Arguments;
+		const args: [number, number] = [Location.line(caller0), value] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"tracked ",
+			" at line ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	};
+	const boxed: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"] = tracked;
+	{
+		let unwound3 = false;
+		try {
+			boxed(3, Location.std().library.fnCall, Location.std().library.fnCall);
+			let tmp!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"] = boxedOf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"]>(tracked, {
+						size: 0,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "fixtures::track_caller_boxed::main::{{closure}}",
+						identity: "53a12d385caf949f8adcd66969f4c5a0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					tmp = t;
+					t(4, Location.std().library.fnCall, Location.std().library.fnCall);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Closure.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Closure.drop(tmp);
+						}
+					}
+				}
+			}
+			let tmp2!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"] | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const t2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"] = boxedOf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"]>((value2: number): undefined => {
+						let v2!: Arguments;
+						const args3: [number] = [value2] satisfies [number];
+						const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["plain ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						return;
+					}, {
+						size: 0,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "fixtures::track_caller_boxed::main::{{closure}}",
+						identity: "9a01e5918a1c0d563e0ad856dd13facc",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					tmp2 = t2;
+					t2(5, Location.std().library.fnCall, Location.std().library.fnCall);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp2 !== void 0) {
+							Closure.drop(tmp2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp2 !== void 0) {
+							Closure.drop(tmp2);
+						}
+					}
+				}
+			}
+			calledThrough<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>(tracked, {
+				size: 0,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "fixtures::track_caller_boxed::main::{{closure}}",
+				identity: "53a12d385caf949f8adcd66969f4c5a0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			calledThrough<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>((value3: number): undefined => {
+				let v3!: Arguments;
+				const args5: [number] = [value3] satisfies [number];
+				const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+				v3 = Fmt.compose(["plain ", "\n"], args6, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v3);
+				return;
+			}, {
+				size: 0,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "fixtures::track_caller_boxed::main::{{closure}}",
+				identity: "aedb4be0fd3ddf9269218df60e87a013",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Closure.drop(boxed);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Closure.drop(boxed);
+			}
+		}
+	}
+}

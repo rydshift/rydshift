@@ -1,0 +1,148 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Bool, Fmt, print, Io, Result, ref, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/io_write.rs", 17, 34);
+const panicSite1 = Location.at("fixtures/src/io_write.rs", 19, 31);
+const panicSite2 = Location.at("fixtures/src/io_write.rs", 22, 43);
+const panicSite3 = Location.at("fixtures/src/io_write.rs", 23, 31);
+const panicSite4 = Location.at("fixtures/src/io_write.rs", 26, 42);
+const panicSite5 = Location.at("fixtures/src/io_write.rs", 27, 50);
+function report(out: Ref<undefined>, value: number): boolean {
+	const s: Ref<undefined> = out;
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["value ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 4,
+		precision: null,
+		debugHex: null
+	}]);
+	return Result.isOk(Io.StdoutWrite.writeFmt(s, v));
+}
+export function main(): undefined {
+	const stdout: undefined = void 0;
+	let out: undefined = void 0;
+	Result.unwrap(Io.StdoutWrite.writeFmt(ref(() => {
+		return out;
+	}, (value: undefined) => {
+		out = value;
+	}), Fmt.compose(["hello 1\n"], [], [])), Io.Debug, panicSite0);
+	let v!: Arguments;
+	const args: [boolean] = [report(ref(() => {
+		return out;
+	}, (value2: undefined) => {
+		out = value2;
+	}), 42)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Result.unwrap(Io.StdoutWrite.writeAll(ref(() => {
+		return out;
+	}, (value3: undefined) => {
+		out = value3;
+	}), [
+		98,
+		121,
+		116,
+		101,
+		115,
+		10
+	]), Io.Debug, panicSite1);
+	let v2!: Arguments;
+	const args3: [boolean] = [Result.isOk(Io.StdoutWrite.flush(ref(() => {
+		return out;
+	}, (value4: undefined) => {
+		out = value4;
+	})))] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let borrow: undefined = void 0;
+	Result.unwrap(Io.StdoutWrite.writeFmt(ref(() => {
+		return borrow;
+	}, (value5: undefined) => {
+		borrow = value5;
+	}), Fmt.compose(["partial "], [], [])), Io.Debug, panicSite2);
+	let borrow2: undefined = void 0;
+	Result.unwrap(Io.StdoutWrite.flush(ref(() => {
+		return borrow2;
+	}, (value6: undefined) => {
+		borrow2 = value6;
+	})), Io.Debug, panicSite3);
+	print(Fmt.compose(["line\n"], [], []));
+	const stderr: undefined = void 0;
+	let borrow3: undefined = void 0;
+	Result.unwrap(Io.StderrWrite.writeFmt(ref(() => {
+		return borrow3;
+	}, (value7: undefined) => {
+		borrow3 = value7;
+	}), Fmt.compose(["to stderr\n"], [], [])), Io.Debug, panicSite4);
+	let borrow4: undefined = void 0;
+	Result.unwrap(Io.StderrWrite.writeAll(ref(() => {
+		return borrow4;
+	}, (value8: undefined) => {
+		borrow4 = value8;
+	}), [
+		114,
+		97,
+		119,
+		32,
+		115,
+		116,
+		100,
+		101,
+		114,
+		114,
+		10
+	]), Io.Debug, panicSite5);
+	let v3!: Arguments;
+	let borrow5: undefined = void 0;
+	const args5: [boolean] = [Result.isOk(Io.StderrWrite.flush(ref(() => {
+		return borrow5;
+	}, (value9: undefined) => {
+		borrow5 = value9;
+	})))] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

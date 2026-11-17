@@ -1,0 +1,662 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, Result, Tuple, RefRecord, Discriminant, Iter, OsStr, Path, Env, SplitPaths, VarError, JoinPathsError } from "@rydshift/mirror";
+import type { EnvArgs, EnvArgsOs, EnvVars, EnvVarsOs, Arguments, Argument, ArrayIter, Location } from "@rydshift/mirror";
+var KEYCell: {
+	v: string;
+} | undefined;
+function KEY(): string {
+	if (KEYCell === void 0) {
+		KEYCell = { v: "RYDSHIFT_FIXTURE_ENV" };
+	}
+	return KEYCell.v;
+}
+function variables(): undefined {
+	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("first"));
+	let v!: Arguments;
+	const args: [Result<RustString, VarError>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS)] satisfies [Result<RustString, VarError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(RustString.Debug, VarError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<number[]>] = [Env.variableOs(OsStr.ofText(KEY()))] satisfies [Option<number[]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(OsStr.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("second value"));
+	let v3!: Arguments;
+	const args5: [Result<RustString, VarError>, Result<number | bigint, VarError>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), Result.map(Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), (value: RustString): number | bigint => {
+		return IntegerCrossing.wideHybrid(RustString.len(value));
+	})] satisfies [Result<RustString, VarError>, Result<number | bigint, VarError>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, VarError.Debug).fmt), Fmt.arg(args5[1], Result.Debug(Usize.Debug, VarError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const ours: [RustString, RustString][] = Iter.collectVec(Iter.filter(Env.vars(Env.STRING_OBJECTS) satisfies EnvVars<RustString>, (parameter: [RustString, RustString]): boolean => {
+		let key!: RustString;
+		const patternValue = parameter;
+		true && (key = patternValue[0], true) && true;
+		return {
+			...RefRecord.sharedPartialEq({
+				...RustString.PartialEqStr,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(key, KEY());
+	}), void 0, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::string::String)",
+		identity: "f64c986491949d6563ff70454fa59d1e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [[RustString, RustString][]] = [ours] satisfies [[RustString, RustString][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug])).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const oursOs: [number[], number[]][] = Iter.collectVec(Iter.filter(Env.varsOs() satisfies EnvVarsOs, (parameter2: [number[], number[]]): boolean => {
+		let key2!: number[];
+		const patternValue2 = parameter2;
+		true && (key2 = patternValue2[0], true) && true;
+		return {
+			...RefRecord.sharedPartialEq({
+				...OsStr.PartialEqText,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(key2, KEY());
+	}), void 0, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(std::ffi::os_str::OsString, std::ffi::os_str::OsString)",
+		identity: "b56014916e9f57a3fcef32bbe40d2327",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [[number[], number[]][]] = [oursOs] satisfies [[number[], number[]][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number[], number[]]>([OsStr.Debug, OsStr.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	Env.removeVariable(OsStr.ofText(KEY()));
+	let v6!: Arguments;
+	const args11: [Result<RustString, VarError>, Option<number[]>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), Env.variableOs(OsStr.ofText(KEY()))] satisfies [Result<RustString, VarError>, Option<number[]>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(RustString.Debug, VarError.Debug).fmt), Fmt.arg(args11[1], Option.Debug(OsStr.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function errors(): undefined {
+	const absent: Result<RustString, VarError> = Env.variable(OsStr.ofText("RYDSHIFT_FIXTURE_ABSENT"), Env.STRING_OBJECTS);
+	let v!: Arguments;
+	const args: [Result<RustString, VarError>] = [absent] satisfies [Result<RustString, VarError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(RustString.Debug, VarError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let error!: VarError;
+	let patternValue: Result<RustString, VarError> = absent;
+	if (true && !patternValue.ok && (error = patternValue.error, true)) {
+		let v2!: Arguments;
+		const args3: [VarError] = [error] satisfies [VarError];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(VarError.Display).fmt), Fmt.arg(args3[0], VarError.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" | ",
+			" | ",
+			"|\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 20,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	const invalid: number[] = OsStr.fromBytes([
+		102,
+		111,
+		255,
+		111
+	] satisfies number[]);
+	Env.setVariable(OsStr.ofText(KEY()), invalid);
+	const read: Result<RustString, VarError> = Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS);
+	let v3!: Arguments;
+	const args5: [Result<RustString, VarError>] = [read] satisfies [Result<RustString, VarError>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, VarError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let text!: number[];
+	let patternValue2: Result<RustString, VarError> = read;
+	if (true && !patternValue2.ok && true && patternValue2.error.tag === "NotUnicode" && (text = patternValue2.error[0], true)) {
+		let v4!: Arguments;
+		const args7: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len(text)), text] satisfies [number | bigint, number[]];
+		const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], OsStr.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+		let v5!: Arguments;
+		const variant: VarError = {
+			tag: "NotUnicode",
+			0: OsStr.Clone.clone(text)
+		};
+		const args9: [VarError] = [variant] satisfies [VarError];
+		const args10: Argument[] = [Fmt.arg(args9[0], VarError.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let v6!: Arguments;
+	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$1743228593190514389_52492)] satisfies [Option<number[]>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	Env.removeVariable(OsStr.ofText(KEY()));
+	return;
+}
+function listedPaths(): undefined {
+	const listed: number[][] = Iter.collectVec(Env.splitPaths(OsStr.ofText("/usr/bin::/bin:relative/dir:")), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "std::path::PathBuf",
+		identity: "91a5948412bdf2f49090ca242b57321e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number[][]] = [listed] satisfies [number[][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Path.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [SplitPaths] = [Env.splitPaths(OsStr.ofText(""))] satisfies [SplitPaths];
+	const args4: Argument[] = [Fmt.arg(args3[0], SplitPaths.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const iterable = {
+		intoIter: (value: ArrayIter<string>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<string>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	};
+	const joined: Result<number[], JoinPathsError> = Env.joinPaths(Iter.fromRecordHybrid(iterable.intoIter(Vec.iter([
+		"/a",
+		"/b/c",
+		"d"
+	] satisfies string[])), iterable.intoIter_0), (path: string) => {
+		return OsStr.ofText(path);
+	});
+	let v3!: Arguments;
+	const args5: [Result<number[], JoinPathsError>] = [joined] satisfies [Result<number[], JoinPathsError>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(OsStr.Debug, JoinPathsError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const iterable2 = {
+		intoIter: (value: ArrayIter<string>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<string>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}
+	};
+	const refused: Result<number[], JoinPathsError> = Env.joinPaths(Iter.fromRecordHybrid(iterable2.intoIter(Vec.iter(["/a", "b:c"] satisfies string[])), iterable2.intoIter_0), (path2: string) => {
+		return OsStr.ofText(path2);
+	});
+	let v4!: Arguments;
+	const args7: [Result<number[], JoinPathsError>] = [refused] satisfies [Result<number[], JoinPathsError>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(OsStr.Debug, JoinPathsError.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let error!: JoinPathsError;
+	let patternValue: Result<number[], JoinPathsError> = refused;
+	if (true && !patternValue.ok && (error = patternValue.error, true)) {
+		let v5!: Arguments;
+		const args9: [JoinPathsError] = [error] satisfies [JoinPathsError];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(JoinPathsError.Display).fmt), Fmt.arg(args9[0], JoinPathsError.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"",
+			" | ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let paths: SplitPaths = Env.splitPaths(OsStr.ofText("/one:/two:/three"));
+	let v6!: Arguments;
+	const args11: [Option<number[]>, [number | bigint, Option<number | bigint>]] = [Iter.next(paths), IntegerCrossing.pair(Iter.sizeHint(paths), (crossed7) => {
+		return IntegerCrossing.wideHybrid(crossed7);
+	}, (crossed8) => {
+		return Option.map(crossed8, (crossed9) => {
+			return IntegerCrossing.wideHybrid(crossed9);
+		});
+	})] satisfies [Option<number[]>, [number | bigint, Option<number | bigint>]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Path.Debug).fmt), Fmt.arg(args11[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function iterators(): undefined {
+	const rest: RustString[] = Iter.collectVec(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1)), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "bfabbf69c127423b5f0a6b59740603b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [boolean] = [{
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	})[0], IntegerCrossing.wideHybrid(Vec.len(rest)))] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const restOs: number[][] = Iter.collectVec(Iter.skip(Env.argsOs() satisfies EnvArgsOs, IntegerCrossing.narrowHybrid(1)), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "std::ffi::os_str::OsString",
+		identity: "6c01faf5cef2eae5baa7c0200a9b4a5b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [boolean] = [{
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(IntegerCrossing.wideHybrid(Vec.len(restOs)), IntegerCrossing.wideHybrid(Vec.len(rest)))] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const firstIsPath: boolean = Option.isSome(Iter.next(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>));
+	let v3!: Arguments;
+	const args5: [boolean] = [firstIsPath] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function main(): undefined {
+	variables();
+	errors();
+	listedPaths();
+	iterators();
+	return;
+}
+export function panicCaseSetVarKeyWithEquals(): undefined {
+	Env.setVariable(OsStr.ofText("a=b"), OsStr.ofText("value"));
+	return;
+}
+export function panicCaseRemoveVarEmptyKey(): undefined {
+	Env.removeVariable(OsStr.ofText(""));
+	return;
+}
+export function panicCaseSetVarValueWithNul(): undefined {
+	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("a\0b"));
+	return;
+}
+const pointed$1743228593190514389_52492: {
+	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
+}["call"] = (argument0_: number[]): number[] => {
+	return argument0_;
+};
+Island.registerValue("1743228593190514389:52492", pointed$1743228593190514389_52492);

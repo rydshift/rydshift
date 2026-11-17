@@ -1,0 +1,24 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Fmt, Vec, panicArguments, Iter } from "@rydshift/mirror";
+import type { Option, Location } from "@rydshift/mirror";
+export function main(): undefined {
+	return;
+}
+export function panicCaseTrackCallerMap(): undefined {
+	const tracked: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (value: number, caller0: Location, traitCaller: Location): number => {
+		if ({
+			...U8.PartialEq,
+			isEq: true
+		}.eq(value, 1)) {
+			panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
+		}
+		return value;
+	};
+	const _value: Option<number> = Iter.next(Iter.mapTracked(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"), tracked));
+	return;
+}

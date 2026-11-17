@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Vec, Mem, Cmp, Option, Result, Tuple, Range, ref, ParseIntError, ParseFloatError, TryFromIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, Option, Result, Tuple, Range, ref, ParseIntError, ParseFloatError, TryFromIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, AtomicType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/integers.rs", 14, 6);
 const panicSite1 = Location.at("tooling/testground/src/integers.rs", 14, 17);
@@ -14960,3 +14960,4 @@ export function panicCaseU8Sum(): undefined {
 	print(v);
 	return;
 }
+Island.registerValue("1743228593190514389:2198", pointedValue);

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Fmt, Formatter, print, Vec, ok, err, panicLiteral, unwinding, Result, Tuple, ref, fieldRef, deref, assignThrough, Location } from "@rydshift/mirror";
+import { I32, IntegerCrossing, Fmt, Formatter, print, Vec, ok, err, panicLiteral, unwinding, Result, Tuple, ref, fieldRef, deref, assignThrough, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/copy_nested.rs", 15, 15);
 const panicSite1 = Location.at("fixtures/src/copy_nested.rs", 22, 10);
@@ -25,55 +25,17 @@ export function clone(self: Count): Count {
 	const copy: Count = self;
 	return { 0: copy[0] } satisfies Count;
 }
-export const impl1 = { clone: (arg0: Count) => {
-	return clone(arg0);
-} };
-export const impl2 = { clone: (value: Count): Count => {
-	const copy2: Count = value;
-	return { 0: copy2[0] } satisfies Count;
-} };
 export function fmt(self: Count, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Count", [self[0]], [I32.Debug]);
 }
-export const impl3 = { fmt: (arg0: Count, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Count, other: Count): boolean {
-	return I32.PartialEq.eq(self[0], other[0]);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl5 = { eq: (arg0: Count, arg1: Count) => {
-	return eq(arg0, arg1);
-} };
 export function bump(self: Count): Count {
 	return { 0: I32.Add.add(self[0], 1, panicSite0) } satisfies Count;
-}
-export function impl6(supertrait0: {
-	readonly clone: (value: Count, at?: Location) => Count;
-}, supertrait1: {
-	readonly clone: (value: Count, at?: Location) => Count;
-}, supertrait2: {
-	readonly fmt: (value: Count, formatter: Formatter) => unknown;
-}): {
-	"bump"(arg0: Count): Count;
-	readonly Copy: {
-		readonly clone: (value: Count, at?: Location) => Count;
-	};
-	readonly Clone: {
-		readonly clone: (value: Count, at?: Location) => Count;
-	};
-	readonly Debug: {
-		readonly fmt: (value: Count, formatter: Formatter) => unknown;
-	};
-} {
-	const record = {
-		bump: (arg0: Count) => {
-			return bump(arg0);
-		},
-		Copy: supertrait0,
-		Clone: supertrait1,
-		Debug: supertrait2
-	};
-	return record;
 }
 type Wrapper<T> = {
 	0: [T, number];
@@ -81,6 +43,8 @@ type Wrapper<T> = {
 };
 export function clone2<T>(self: Wrapper<T>, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Wrapper<T> {
 	const held: [T, number] = Tuple.Clone<[T, number]>([dictionary1, I32.Clone], [drop0, void 0]).clone(self[0]);
 	let s!: T[];
@@ -88,7 +52,7 @@ export function clone2<T>(self: Wrapper<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s = Vec.Clone(dictionary1, drop0).clone(self[1]);
+			s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(self[1]);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -111,49 +75,12 @@ export function clone2<T>(self: Wrapper<T>, dictionary1: {
 		1: s
 	} satisfies Wrapper<T>;
 }
-export function impl7<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
-}, drop0?: (value: T) => void): {
-	readonly clone: (value: Wrapper<T>, at?: Location) => Wrapper<T>;
-} {
-	const record = { clone: (arg0: Wrapper<T>) => {
-		return clone2<T>(arg0, dictionary1, drop0);
-	} };
-	return record;
-}
-export function impl8<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
-}, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
-}): {
-	readonly clone: (value: Wrapper<T>, at?: Location) => Wrapper<T>;
-} {
-	const record2 = { clone: (value: Wrapper<T>): Wrapper<T> => {
-		const copy: Wrapper<T> = value;
-		const copy2: [T, number] = copy[0];
-		return {
-			0: [dictionary1.clone(copy2[0]), copy2[1]] as [T, number],
-			1: copy[1].map((element: T): T => {
-				return dictionary1.clone(element);
-			})
-		} satisfies Wrapper<T>;
-	} };
-	return record2;
-}
 export function fmt2<T>(self: Wrapper<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Wrapper", [self[0], self[1]], [Tuple.Debug<[T, number]>([dictionary1, I32.Debug]), Vec.Debug(dictionary1)]);
-}
-export function impl9<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: Wrapper<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Wrapper<T>, arg1: Formatter) => {
-		return fmt2<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
 }
 type Slot<T> = {
 	readonly tag: "Empty";
@@ -167,6 +94,8 @@ type Slot<T> = {
 };
 export function clone3<T>(self: Slot<T>, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Slot<T> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
@@ -183,7 +112,7 @@ export function clone3<T>(self: Slot<T>, dictionary1: {
 		{
 			let unwound = false;
 			try {
-				s = Vec.Clone(dictionary1, drop0).clone(__self1);
+				s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(__self1);
 				live = false;
 			} catch (thrown) {
 				unwound = true;
@@ -221,49 +150,10 @@ export function clone3<T>(self: Slot<T>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function impl10<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
-}, drop0?: (value: T) => void): {
-	readonly clone: (value: Slot<T>, at?: Location) => Slot<T>;
-} {
-	const record = { clone: (arg0: Slot<T>) => {
-		return clone3<T>(arg0, dictionary1, drop0);
-	} };
-	return record;
-}
-export function impl11<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
-}, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
-}): {
-	readonly clone: (value: Slot<T>, at?: Location) => Slot<T>;
-} {
-	const record2 = { clone: (value: Slot<T>): Slot<T> => {
-		const copyEnum: Slot<T> = value;
-		return copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum.tag === "Held" ? {
-			tag: "Held",
-			0: dictionary1.clone((copyEnum as {
-				readonly 0: T;
-			})[0]),
-			1: (copyEnum as {
-				readonly 1: T[];
-			})[1].map((element: T): T => {
-				return dictionary1.clone(element);
-			})
-		} satisfies Slot<T> : function(): Slot<T> {
-			const copy: [T, T] = (copyEnum as {
-				readonly pair: [T, T];
-			}).pair;
-			return {
-				tag: "Paired",
-				pair: [dictionary1.clone(copy[0]), dictionary1.clone(copy[1])] as [T, T]
-			} satisfies Slot<T>;
-		}();
-	} };
-	return record2;
-}
 export function fmt3<T>(self: Slot<T>, f: Formatter, dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): Result<undefined, FmtError> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
@@ -283,26 +173,22 @@ export function fmt3<T>(self: Slot<T>, f: Formatter, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function impl12<T>(dictionary1: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): {
-	readonly fmt: (value: Slot<T>, formatter: Formatter) => unknown;
-} {
-	const record = { fmt: (arg0: Slot<T>, arg1: Formatter) => {
-		return fmt3<T>(arg0, arg1, dictionary1, drop0);
-	} };
-	return record;
-}
 function wrapperTwice<T>(wrapper: Wrapper<T>, dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Clone: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Debug: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }): Wrapper<T>[] {
 	const copy: Wrapper<T> = wrapper;
@@ -315,8 +201,8 @@ function wrapperTwice<T>(wrapper: Wrapper<T>, dictionary1: {
 	} satisfies Wrapper<T>;
 	const value: T = dictionary1.bump(dictionary1.Copy.clone(changed[0][0]));
 	changed[0][0] = value;
-	const value2: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed[1], 1, panicSite2)));
-	Vec.indexMut(changed[1], 1, panicSite3).v = value2;
+	const value2: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed[1], IntegerCrossing.narrowHybrid(1), panicSite2)));
+	Vec.indexMut(changed[1], IntegerCrossing.narrowHybrid(1), panicSite3).v = value2;
 	const copy3: Wrapper<T> = wrapper;
 	const copy4: [T, number] = copy3[0];
 	const s: Wrapper<T> = {
@@ -338,12 +224,18 @@ function slotTwice<T>(slot: Slot<T>, dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Clone: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Debug: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }): Slot<T>[] {
 	const copyEnum: Slot<T> = slot;
@@ -377,8 +269,8 @@ function slotTwice<T>(slot: Slot<T>, dictionary1: {
 		matched = true;
 		const value: T = dictionary1.bump(dictionary1.Copy.clone(deref(first)));
 		assignThrough(first, value);
-		const value2: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(rest, 0, panicSite4)));
-		Vec.indexMut(rest, 0, panicSite5).v = value2;
+		const value2: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite4)));
+		Vec.indexMut(rest, IntegerCrossing.narrowHybrid(0), panicSite5).v = value2;
 	}
 	let pair!: Ref<[T, T]>;
 	if (!matched && true && patternValue.tag === "Paired" && (pair = fieldRef(patternValue, "pair"), true)) {
@@ -434,12 +326,18 @@ function gridTwice<T>(grid: T[][], dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Clone: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Debug: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }): T[][][] {
 	let changed: T[][] = grid.map((element: T[]): T[] => {
@@ -447,8 +345,8 @@ function gridTwice<T>(grid: T[][], dictionary1: {
 			return dictionary1.Copy.clone(element2);
 		});
 	});
-	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(Vec.index(changed, 1, panicSite6), 0, panicSite6)));
-	Vec.indexMut(Vec.indexMut(changed, 1, panicSite7).v, 0, panicSite7).v = value;
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(Vec.index(changed, IntegerCrossing.narrowHybrid(1), panicSite6), IntegerCrossing.narrowHybrid(0), panicSite6)));
+	Vec.indexMut(Vec.indexMut(changed, IntegerCrossing.narrowHybrid(1), panicSite7).v, IntegerCrossing.narrowHybrid(0), panicSite7).v = value;
 	return [grid.map((element3: T[]): T[] => {
 		return element3.map((element4: T): T => {
 			return dictionary1.Copy.clone(element4);
@@ -463,12 +361,18 @@ function outcomeTwice<T>(outcome: Result<T, [T, T]>, dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Clone: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Debug: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }): Result<T, [T, T]>[] {
 	const result: Result<T, [T, T]> = outcome;
@@ -522,6 +426,8 @@ function outcomeTwice<T>(outcome: Result<T, [T, T]>, dictionary1: {
 }
 function duplicate<V>(value: V, dictionary1: {
 	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
 }, drop0?: (value: V) => void): V {
 	return dictionary1.clone(value, panicSite8);
 }
@@ -529,12 +435,18 @@ function clonedPair<T>(pair: [T, T], dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Clone: {
 		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 	};
 	readonly Debug: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }): [[T, T], [T, T]] {
 	let changed: [T, T] = duplicate<[T, T]>(pair, Tuple.Clone<[T, T]>([dictionary1.Clone, dictionary1.Clone]));
@@ -676,4 +588,175 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	return;
+}
+export const impl1 = { clone: (arg0: Count, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Count): Count => {
+	const copy: Count = value;
+	return { 0: copy[0] } satisfies Count;
+} };
+export const impl3 = { fmt: (arg0: Count, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl5 = { eq: (arg0: Count, arg1: Count, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export function impl6(supertrait0: {
+	readonly clone: (value: Count, at?: Location) => Count;
+} & {
+	"cloneFrom"?(target: Count, source: Count, at?: Location): undefined;
+}, supertrait1: {
+	readonly clone: (value: Count, at?: Location) => Count;
+} & {
+	"cloneFrom"?(target: Count, source: Count, at?: Location): undefined;
+}, supertrait2: {
+	"fmt"(value: Count, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"bump"(arg0: Count): Count;
+	readonly Copy: {
+		readonly clone: (value: Count, at?: Location) => Count;
+	} & {
+		"cloneFrom"?(target: Count, source: Count, at?: Location): undefined;
+	};
+	readonly Clone: {
+		readonly clone: (value: Count, at?: Location) => Count;
+	} & {
+		"cloneFrom"?(target: Count, source: Count, at?: Location): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Count, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} {
+	const record = {
+		bump: (arg0: Count) => {
+			return bump(arg0);
+		},
+		Copy: supertrait0,
+		Clone: supertrait1,
+		Debug: supertrait2
+	};
+	return record;
+}
+export function impl7<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Wrapper<T>, at?: Location) => Wrapper<T>;
+} & {
+	"cloneFrom"?(target: Wrapper<T>, source: Wrapper<T>, at?: Location): undefined;
+} {
+	const record2 = { clone: (arg0: Wrapper<T>, _at?: Location) => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl8<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): {
+	readonly clone: (value: Wrapper<T>, at?: Location) => Wrapper<T>;
+} & {
+	"cloneFrom"?(target: Wrapper<T>, source: Wrapper<T>, at?: Location): undefined;
+} {
+	const record3 = { clone: (value: Wrapper<T>): Wrapper<T> => {
+		const copy2: Wrapper<T> = value;
+		const copy3: [T, number] = copy2[0];
+		return {
+			0: [dictionary1.clone(copy3[0]), copy3[1]] as [T, number],
+			1: copy2[1].map((element: T): T => {
+				return dictionary1.clone(element);
+			})
+		} satisfies Wrapper<T>;
+	} };
+	return record3;
+}
+export function impl9<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Wrapper<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record4 = { fmt: (arg0: Wrapper<T>, arg1: Formatter) => {
+		return fmt2<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record4;
+}
+export function impl10<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Slot<T>, at?: Location) => Slot<T>;
+} & {
+	"cloneFrom"?(target: Slot<T>, source: Slot<T>, at?: Location): undefined;
+} {
+	const record5 = { clone: (arg0: Slot<T>, _at?: Location) => {
+		return clone3<T>(arg0, dictionary1, drop0);
+	} };
+	return record5;
+}
+export function impl11<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): {
+	readonly clone: (value: Slot<T>, at?: Location) => Slot<T>;
+} & {
+	"cloneFrom"?(target: Slot<T>, source: Slot<T>, at?: Location): undefined;
+} {
+	const record6 = { clone: (value: Slot<T>): Slot<T> => {
+		const copyEnum: Slot<T> = value;
+		return copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum.tag === "Held" ? {
+			tag: "Held",
+			0: dictionary1.clone((copyEnum as {
+				readonly 0: T;
+			})[0]),
+			1: (copyEnum as {
+				readonly 1: T[];
+			})[1].map((element2: T): T => {
+				return dictionary1.clone(element2);
+			})
+		} satisfies Slot<T> : function(): Slot<T> {
+			const copy4: [T, T] = (copyEnum as {
+				readonly pair: [T, T];
+			}).pair;
+			return {
+				tag: "Paired",
+				pair: [dictionary1.clone(copy4[0]), dictionary1.clone(copy4[1])] as [T, T]
+			} satisfies Slot<T>;
+		}();
+	} };
+	return record6;
+}
+export function impl12<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Slot<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record7 = { fmt: (arg0: Slot<T>, arg1: Formatter) => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record7;
 }

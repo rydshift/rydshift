@@ -1,0 +1,136 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Fmt, Closure, print, Island, panicArguments, Never, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/builtin_copy_witnesses.rs", 10, 33);
+const panicSite1 = Location.at("fixtures/src/builtin_copy_witnesses.rs", 13, 43);
+const panicSite2 = Location.at("fixtures/src/builtin_copy_witnesses.rs", 24, 23);
+function twice<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): [T, T] {
+	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
+}
+export function main(): undefined {
+	const offset: number = 4;
+	const offset2: number = offset;
+	const add: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (value: number): number => {
+		return U32.Add.add(value, offset2, panicSite0);
+	};
+	let first!: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let second!: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let patternValue: [{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]] = twice<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(add, Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	true && (first = patternValue[0], true) && (second = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number, number] = [first(1), second(2)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const pointer: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = pointed$14629720482148429004_20963;
+	let third!: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let fourth!: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let patternValue2: [{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]] = twice<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(pointer, Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	true && (third = patternValue2[0], true) && (fourth = patternValue2[1], true);
+	let v2!: Arguments;
+	const args3: [number, number] = [third(2), fourth(5)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function panicCaseNeverCopied(): undefined {
+	panicArguments(Fmt.compose(["never copied"], [], []), panicSite2);
+	void 0;
+	const _pair: [never, never] = twice(Never.unreachable(), Never.Clone, Never.Clone);
+}
+const pointed$14629720482148429004_20963: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (value2: number): number => {
+	return U32.Mul.mul(value2, 3, panicSite1);
+};
+Island.registerValue("14629720482148429004:20963", pointed$14629720482148429004_20963);

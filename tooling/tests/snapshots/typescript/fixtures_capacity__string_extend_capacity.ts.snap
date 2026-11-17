@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_capacity.std-locations.ts";
-import { Usize, Str, RustString, Fmt, print, unwinding, ref, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, TextIter } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, RustString, Fmt, print, unwinding, Option, ref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, TextIter } from "@rydshift/mirror";
 function extendedBy<
 	I,
 	Associated0,
@@ -12,13 +12,26 @@ function extendedBy<
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
 		readonly next: (iterator: Associated0) => Option<Associated1>;
-		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
-		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
 		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown): boolean;
+		"all"?(iterator: Associated0, value: unknown): boolean;
+		"find"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"position"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown): undefined;
+		"reduce"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown): Option<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint): Option<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown): Option<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 } & {
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
@@ -30,10 +43,11 @@ function extendedBy<
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
 			readonly next: (iterator: Made) => Option<Associated1>;
-			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
 			readonly Item_drop?: ((value: Associated1) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): undefined;
 }, drop0?: (value: I) => void): RustString {
 	let live = true;
@@ -82,7 +96,7 @@ export function main(): undefined {
 		return repeat;
 	}));
 	let v!: Arguments;
-	const args: [number, number] = [RustString.len(text), RustString.capacity(text)] satisfies [number, number];
+	const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(text)), IntegerCrossing.wideHybrid(RustString.capacity(text))] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"chars ",
@@ -120,7 +134,7 @@ export function main(): undefined {
 		return true;
 	}));
 	let v2!: Arguments;
-	const args3: [number, number] = [RustString.len(filtered), RustString.capacity(filtered)] satisfies [number, number];
+	const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(filtered)), IntegerCrossing.wideHybrid(RustString.capacity(filtered))] satisfies [number | bigint, number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"filtered ",
@@ -160,7 +174,7 @@ export function main(): undefined {
 		"n"
 	] satisfies string[]);
 	let v3!: Arguments;
-	const args5: [number, number] = [RustString.len(strs), RustString.capacity(strs)] satisfies [number, number];
+	const args5: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(strs)), IntegerCrossing.wideHybrid(RustString.capacity(strs))] satisfies [number | bigint, number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"strs ",
@@ -196,7 +210,7 @@ export function main(): undefined {
 	});
 	extended4.v = RustString.extendStrings(extended4.v, [RustString.from("0123456789"), RustString.from("abc")] satisfies RustString[]);
 	let v4!: Arguments;
-	const args7: [number, number] = [RustString.len(strings), RustString.capacity(strings)] satisfies [number, number];
+	const args7: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(strings)), IntegerCrossing.wideHybrid(RustString.capacity(strings))] satisfies [number | bigint, number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"strings ",
@@ -233,7 +247,13 @@ export function main(): undefined {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: TextIter<string>) => {
-				return Iter.sizeHint(iterator);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
 			}
 		}
 	}, { extend: <
@@ -243,17 +263,18 @@ export function main(): undefined {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
 			readonly next: (iterator: Made) => Option<string>;
-			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: string) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): undefined => {
 		const extended5: Ref<RustString> = value;
-		extended5.v = RustString.extendChars(extended5.v, Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		extended5.v = RustString.extendChars(extended5.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		void 0;
 	} });
 	let v5!: Arguments;
-	const args9: [number, number] = [RustString.len(generic), RustString.capacity(generic)] satisfies [number, number];
+	const args9: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(generic)), IntegerCrossing.wideHybrid(RustString.capacity(generic))] satisfies [number | bigint, number | bigint];
 	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"generic ",

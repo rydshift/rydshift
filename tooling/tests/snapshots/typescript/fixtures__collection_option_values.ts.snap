@@ -2,12 +2,18 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, Isize, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
+import { I8, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/collection_option_values.rs", 28, 65);
 const panicSite1 = Location.at("fixtures/src/collection_option_values.rs", 32, 52);
 export function main(): undefined {
-	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
+	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -19,16 +25,31 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, core::option::Option<u32>)",
-		identity: "6e9b31019259067004571aa381b7d47c",
+		identity: "9e7c2b0cec8de54e361e48f16490b9e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, Option<number>, RandomState>;
 	HashMap.insert(scores, "ada", some(3));
 	HashMap.insert(scores, "bob", null);
 	let v!: Arguments;
 	const args: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
-		HashMap.get(scores, "ada"),
-		HashMap.get(scores, "bob"),
-		HashMap.get(scores, "cy")
+		HashMap.getBorrowed(scores, "ada", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(scores, "bob", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(scores, "cy", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher)
 	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(Option.Debug(U32.Debug)).fmt),
@@ -77,13 +98,23 @@ export function main(): undefined {
 	]);
 	print(v);
 	let slot!: Ref<Option<number>>;
-	let patternValue: Option<Ref<Option<number>>> = HashMap.getMut(scores, "bob");
+	let patternValue: Option<Ref<Option<number>>> = HashMap.getMutBorrowed(scores, "bob", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher);
 	if (true && patternValue !== null && (slot = unwrapSome<Ref<Option<number>>>(patternValue), true)) {
 		const value: Option<number> = some(7);
 		slot.v = value;
 	}
 	let v2!: Arguments;
-	const args3: [Option<number>] = [Option.flatten(Option.copied(HashMap.get(scores, "bob")))] satisfies [Option<number>];
+	const args3: [Option<number>] = [Option.flatten(Option.copied(HashMap.getBorrowed(scores, "bob", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)))] satisfies [Option<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -113,7 +144,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<core::option::Option<u8>>",
-		identity: "a82d29cdceefdc1b21af53d2af606828",
+		identity: "cf9ff12df4b6268321b125b9c287f811",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -138,7 +169,7 @@ export function main(): undefined {
 			matched = true;
 			let v3!: Arguments;
 			const args5: [number] = [inner] satisfies [number];
-			const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+			const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["some some ", "\n"], args6, [{
 				arg: 0,
 				fill: " ",
@@ -157,7 +188,7 @@ export function main(): undefined {
 		}
 	}
 	let v4!: Arguments;
-	const args7: [number, Option<Option<number>>[]] = [Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite0), nested] satisfies [number, Option<Option<number>>[]];
+	const args7: [number | bigint, Option<Option<number>>[]] = [IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite0)), nested] satisfies [number | bigint, Option<Option<number>>[]];
 	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(Option.Debug(Option.Debug(U8.Debug))).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -201,7 +232,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<()>",
-		identity: "c59288af546e5a4653c98473b193893e",
+		identity: "e87eb605418405852337465eb15964e2",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -211,9 +242,9 @@ export function main(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [number, Option<undefined>[]] = [Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
+	const args9: [number | bigint, Option<undefined>[]] = [IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
 		return Option.isSome(unit);
-	}), void 0, panicSite1), units] satisfies [number, Option<undefined>[]];
+	}), void 0, panicSite1)), units] satisfies [number | bigint, Option<undefined>[]];
 	const args10: Argument[] = [Fmt.arg(args9[1], Vec.Debug(Option.Debug(Unit.Debug)).fmt), Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -261,7 +292,9 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<Option<Option<string>>>] = [BTreeMap.remove(ordered, 2)] satisfies [Option<Option<Option<string>>>];
+	const args13: [Option<Option<Option<string>>>] = [BTreeMap.removeBorrowed(ordered, 2, { borrow: (value: number) => {
+		return value;
+	} }, U8.Ord)] satisfies [Option<Option<Option<string>>>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Option.Debug(Option.Debug(Str.Debug))).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -287,7 +320,7 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<i8>",
-		identity: "a2649a98f0a75ea2d8389fb5ac18f762",
+		identity: "57a6cdea36c5ded537a0b8dcf75a9f41",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0

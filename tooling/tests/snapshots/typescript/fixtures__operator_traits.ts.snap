@@ -45,106 +45,69 @@ export function clone(self: Vector): Vector {
 		y: copy.y
 	} satisfies Vector;
 }
-export const impl1 = { clone: (arg0: Vector) => {
-	return clone(arg0);
-} };
-export const impl2 = { clone: (value: Vector): Vector => {
-	const copy2: Vector = value;
-	return {
-		x: copy2.x,
-		y: copy2.y
-	} satisfies Vector;
-} };
 export function fmt(self: Vector, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Vector", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-export const impl3 = { fmt: (arg0: Vector, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function eq(self: Vector, other: Vector): boolean {
-	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
 }
-export const impl5 = { eq: (arg0: Vector, arg1: Vector) => {
-	return eq(arg0, arg1);
-} };
 export function add(self: Vector, other: Vector): Vector {
 	return {
 		x: I32.Add.add(self.x, other.x, panicSite0),
 		y: I32.Add.add(self.y, other.y, panicSite1)
 	} satisfies Vector;
 }
-export const impl6 = { add: (arg0: Vector, arg1: Vector) => {
-	return add(arg0, arg1);
-} };
 export function sub(self: Vector, other: Vector): Vector {
 	return {
 		x: I32.sub(self.x, other.x, panicSite2),
 		y: I32.sub(self.y, other.y, panicSite3)
 	} satisfies Vector;
 }
-export const impl7 = { sub: (arg0: Vector, arg1: Vector) => {
-	return sub(arg0, arg1);
-} };
 export function mul(self: Vector, scale: number): Vector {
 	return {
 		x: I32.Mul.mul(self.x, scale, panicSite4),
 		y: I32.Mul.mul(self.y, scale, panicSite5)
 	} satisfies Vector;
 }
-export const impl8 = { mul: (arg0: Vector, arg1: number) => {
-	return mul(arg0, arg1);
-} };
 export function div(self: Vector, scale: number): Vector {
 	return {
 		x: I32.div(self.x, scale, panicSite6),
 		y: I32.div(self.y, scale, panicSite7)
 	} satisfies Vector;
 }
-export const impl9 = { div: (arg0: Vector, arg1: number) => {
-	return div(arg0, arg1);
-} };
 export function rem(self: Vector, modulus: number): Vector {
 	return {
 		x: I32.rem(self.x, modulus, panicSite8),
 		y: I32.rem(self.y, modulus, panicSite9)
 	} satisfies Vector;
 }
-export const impl10 = { rem: (arg0: Vector, arg1: number) => {
-	return rem(arg0, arg1);
-} };
 export function neg(self: Vector): Vector {
 	return {
 		x: I32.neg(self.x, panicSite10),
 		y: I32.neg(self.y, panicSite11)
 	} satisfies Vector;
 }
-export const impl11 = { neg: (arg0: Vector) => {
-	return neg(arg0);
-} };
 export function subAssign(self: Vector, other: Vector): undefined {
 	self.x = I32.sub(self.x, other.x, panicSite12);
 	self.y = I32.sub(self.y, other.y, panicSite13);
 	return;
 }
-export const impl12 = { subAssign: (arg0: Vector | Ref<Vector>, arg1: Vector) => {
-	return subAssign(deref(arg0), arg1);
-} };
 export function mulAssign(self: Vector, scale: number): undefined {
 	self.x = I32.mul(self.x, scale, panicSite14);
 	self.y = I32.mul(self.y, scale, panicSite15);
 	return;
 }
-export const impl13 = { mulAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
-	return mulAssign(deref(arg0), arg1);
-} };
 export function divAssign(self: Vector, scale: number): undefined {
 	self.x = I32.div(self.x, scale, panicSite16);
 	self.y = I32.div(self.y, scale, panicSite17);
 	return;
 }
-export const impl14 = { divAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
-	return divAssign(deref(arg0), arg1);
-} };
 type Flags = {
 	0: number;
 };
@@ -152,69 +115,38 @@ export function clone2(self: Flags): Flags {
 	const copy: Flags = self;
 	return { 0: copy[0] } satisfies Flags;
 }
-export const impl16 = { clone: (arg0: Flags) => {
-	return clone2(arg0);
-} };
-export const impl17 = { clone: (value: Flags): Flags => {
-	const copy2: Flags = value;
-	return { 0: copy2[0] } satisfies Flags;
-} };
 export function fmt2(self: Flags, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Flags", [self[0]], [U8.Debug]);
 }
-export const impl18 = { fmt: (arg0: Flags, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
 export function eq2(self: Flags, other: Flags): boolean {
-	return U8.PartialEq.eq(self[0], other[0]);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
 }
-export const impl20 = { eq: (arg0: Flags, arg1: Flags) => {
-	return eq2(arg0, arg1);
-} };
 export function bitand(self: Flags, other: Flags): Flags {
 	return { 0: U8.bitAnd(self[0], other[0]) } satisfies Flags;
 }
-export const impl21 = { bitand: (arg0: Flags, arg1: Flags) => {
-	return bitand(arg0, arg1);
-} };
 export function bitor(self: Flags, other: Flags): Flags {
 	return { 0: U8.bitOr(self[0], other[0]) } satisfies Flags;
 }
-export const impl22 = { bitor: (arg0: Flags, arg1: Flags) => {
-	return bitor(arg0, arg1);
-} };
 export function bitxor(self: Flags, other: Flags): Flags {
 	return { 0: U8.bitXor(self[0], other[0]) } satisfies Flags;
 }
-export const impl23 = { bitxor: (arg0: Flags, arg1: Flags) => {
-	return bitxor(arg0, arg1);
-} };
 export function not(self: Flags): Flags {
 	return { 0: U8.not(self[0]) } satisfies Flags;
 }
-export const impl24 = { not: (arg0: Flags) => {
-	return not(arg0);
-} };
 export function shl(self: Flags, amount: number): Flags {
 	return { 0: U8.shl(self[0], amount, panicSite18) } satisfies Flags;
 }
-export const impl25 = { shl: (arg0: Flags, arg1: number) => {
-	return shl(arg0, arg1);
-} };
 export function shr(self: Flags, amount: number): Flags {
 	return { 0: U8.shr(self[0], amount, panicSite19) } satisfies Flags;
 }
-export const impl26 = { shr: (arg0: Flags, arg1: number) => {
-	return shr(arg0, arg1);
-} };
 export function bitxorAssign(self: Flags, other: Flags): undefined {
 	const value: number = other[0];
 	self[0] = U8.bitXor(self[0], value);
 	return;
 }
-export const impl27 = { bitxorAssign: (arg0: Flags | Ref<Flags>, arg1: Flags) => {
-	return bitxorAssign(deref(arg0), arg1);
-} };
 function difference<T>(left: T, right: T, dictionary1: {
 	readonly sub: (left: T, right: T, at?: Location) => T;
 } & {
@@ -285,6 +217,8 @@ function quotient<T>(left: T, right: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T, T] {
 	return [dictionary1.div(dictionary3.clone(left), dictionary3.clone(right), panicSite21), dictionary2.rem(dictionary3.clone(left), dictionary3.clone(right), panicSite22)] satisfies [T, T];
 }
@@ -304,6 +238,8 @@ function masked<T>(left: T, right: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T, T, T] {
 	return [
 		dictionary1.bitand(dictionary4.clone(left), dictionary4.clone(right), panicSite23),
@@ -323,6 +259,8 @@ function shifted<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [T, T] {
 	return [dictionary1.shl(dictionary3.clone(value), 2, panicSite26), dictionary2.shr(dictionary3.clone(value), 1, panicSite27)] satisfies [T, T];
 }
@@ -400,6 +338,8 @@ function accumulate<T>(start: T, step: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
 	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): T {
 	let total: T = dictionary4.clone(start);
 	dictionary1.addAssign(ref(() => {
@@ -737,7 +677,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const s22: number = difference(9, 4, I32.Sub);
+	const s22: number = difference<number>(9, 4, I32.Sub);
 	const copy22: Vector = a;
 	const s21: Vector = {
 		x: copy22.x,
@@ -746,11 +686,11 @@ export function main(): undefined {
 	const copy23: Vector = b;
 	const args13: [number, Vector, number] = [
 		s22,
-		difference(s21, {
+		difference<Vector>(s21, {
 			x: copy23.x,
 			y: copy23.y
 		} satisfies Vector, impl7),
-		difference(2.5, 1, F64.Sub)
+		difference<number>(2.5, 1, F64.Sub)
 	] satisfies [number, Vector, number];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], I32.Display.fmt),
@@ -799,7 +739,7 @@ export function main(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [[number, number], [number, number]] = [quotient(17, 5, I32.Div, I32.Rem, I32.Clone, I32.Clone), quotient(7.5, 2, F64.Div, F64.Rem, F64.Clone, F64.Clone)] satisfies [[number, number], [number, number]];
+	const args15: [[number, number], [number, number]] = [quotient<number>(17, 5, I32.Div, I32.Rem, I32.Clone, I32.Clone), quotient<number>(7.5, 2, F64.Div, F64.Rem, F64.Clone, F64.Clone)] satisfies [[number, number], [number, number]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args15[1], Tuple.Debug<[number, number]>([F64.Debug, F64.Debug]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -828,11 +768,11 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const s24: [number, number, number] = masked(12, 10, U8.BitAnd, U8.BitOr, U8.BitXor, U8.Clone, U8.Clone);
+	const s24: [number, number, number] = masked<number>(12, 10, U8.BitAnd, U8.BitOr, U8.BitXor, U8.Clone, U8.Clone);
 	const copy24: Flags = low;
 	const s23: Flags = { 0: copy24[0] } satisfies Flags;
 	const copy25: Flags = high;
-	const args17: [[number, number, number], [Flags, Flags, Flags]] = [s24, masked(s23, { 0: copy25[0] } satisfies Flags, impl21, impl22, impl23, impl17, impl16)] satisfies [[number, number, number], [Flags, Flags, Flags]];
+	const args17: [[number, number, number], [Flags, Flags, Flags]] = [s24, masked<Flags>(s23, { 0: copy25[0] } satisfies Flags, impl21, impl22, impl23, impl17, impl16)] satisfies [[number, number, number], [Flags, Flags, Flags]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number, number, number]>([
 		U8.Debug,
 		U8.Debug,
@@ -869,9 +809,9 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const s25: [number, number] = shifted(5, U32.Shl, U32.Shr, U32.Clone, U32.Clone);
+	const s25: [number, number] = shifted<number>(5, U32.Shl, U32.Shr, U32.Clone, U32.Clone);
 	const copy26: Flags = high;
-	const args19: [[number, number], [Flags, Flags]] = [s25, shifted({ 0: copy26[0] } satisfies Flags, impl25, impl26, impl17, impl16)] satisfies [[number, number], [Flags, Flags]];
+	const args19: [[number, number], [Flags, Flags]] = [s25, shifted<Flags>({ 0: copy26[0] } satisfies Flags, impl25, impl26, impl17, impl16)] satisfies [[number, number], [Flags, Flags]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt), Fmt.arg(args19[1], Tuple.Debug<[Flags, Flags]>([impl18, impl18]).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -900,13 +840,13 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const s26: number = inverted(10, U8.Not);
-	const s27: boolean = inverted(true, Bool.Not);
+	const s26: number = inverted<number>(10, U8.Not);
+	const s27: boolean = inverted<boolean>(true, Bool.Not);
 	const copy27: Flags = low;
 	const args21: [number, boolean, Flags] = [
 		s26,
 		s27,
-		inverted({ 0: copy27[0] } satisfies Flags, impl24)
+		inverted<Flags>({ 0: copy27[0] } satisfies Flags, impl24)
 	] satisfies [number, boolean, Flags];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], U8.Display.fmt),
@@ -955,13 +895,13 @@ export function main(): undefined {
 	]);
 	print(v11);
 	let v12!: Arguments;
-	const s28: number = negated(4, I32.Neg);
-	const s29: number = negated(-2.5, F64.Neg);
+	const s28: number = negated<number>(4, I32.Neg);
+	const s29: number = negated<number>(-2.5, F64.Neg);
 	const copy28: Vector = a;
 	const args23: [number, number, Vector] = [
 		s28,
 		s29,
-		negated({
+		negated<Vector>({
 			x: copy28.x,
 			y: copy28.y
 		} satisfies Vector, impl11)
@@ -1055,3 +995,80 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
+export const impl1 = { clone: (arg0: Vector, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Vector): Vector => {
+	const copy29: Vector = value;
+	return {
+		x: copy29.x,
+		y: copy29.y
+	} satisfies Vector;
+} };
+export const impl3 = { fmt: (arg0: Vector, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl5 = { eq: (arg0: Vector, arg1: Vector, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { add: (arg0: Vector, arg1: Vector) => {
+	return add(arg0, arg1);
+} };
+export const impl7 = { sub: (arg0: Vector, arg1: Vector) => {
+	return sub(arg0, arg1);
+} };
+export const impl8 = { mul: (arg0: Vector, arg1: number) => {
+	return mul(arg0, arg1);
+} };
+export const impl9 = { div: (arg0: Vector, arg1: number) => {
+	return div(arg0, arg1);
+} };
+export const impl10 = { rem: (arg0: Vector, arg1: number) => {
+	return rem(arg0, arg1);
+} };
+export const impl11 = { neg: (arg0: Vector) => {
+	return neg(arg0);
+} };
+export const impl12 = { subAssign: (arg0: Vector | Ref<Vector>, arg1: Vector) => {
+	return subAssign(deref(arg0), arg1);
+} };
+export const impl13 = { mulAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
+	return mulAssign(deref(arg0), arg1);
+} };
+export const impl14 = { divAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
+	return divAssign(deref(arg0), arg1);
+} };
+export const impl16 = { clone: (arg0: Flags, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl17 = { clone: (value: Flags): Flags => {
+	const copy30: Flags = value;
+	return { 0: copy30[0] } satisfies Flags;
+} };
+export const impl18 = { fmt: (arg0: Flags, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl20 = { eq: (arg0: Flags, arg1: Flags, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl21 = { bitand: (arg0: Flags, arg1: Flags) => {
+	return bitand(arg0, arg1);
+} };
+export const impl22 = { bitor: (arg0: Flags, arg1: Flags) => {
+	return bitor(arg0, arg1);
+} };
+export const impl23 = { bitxor: (arg0: Flags, arg1: Flags) => {
+	return bitxor(arg0, arg1);
+} };
+export const impl24 = { not: (arg0: Flags) => {
+	return not(arg0);
+} };
+export const impl25 = { shl: (arg0: Flags, arg1: number) => {
+	return shl(arg0, arg1);
+} };
+export const impl26 = { shr: (arg0: Flags, arg1: number) => {
+	return shr(arg0, arg1);
+} };
+export const impl27 = { bitxorAssign: (arg0: Flags | Ref<Flags>, arg1: Flags) => {
+	return bitxorAssign(deref(arg0), arg1);
+} };

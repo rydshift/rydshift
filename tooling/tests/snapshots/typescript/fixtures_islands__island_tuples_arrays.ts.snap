@@ -5,10 +5,10 @@ import "./fixtures_islands.std-locations.ts";
 import { I16, I64, I128, U8, U16, U32, U128, Bool, Char, RustString, Fmt, print, Island, Vec, Tuple, Unit, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 113, 47);
-const panicSite1 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 118, 63);
-const panicSite2 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 121, 57);
-const panicSite3 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 121, 56);
+const panicSite0 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 115, 47);
+const panicSite1 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 120, 63);
+const panicSite2 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 123, 57);
+const panicSite3 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 123, 56);
 function swapped(pair: [number, RustString]): [RustString, number] {
 	const call = Island.begin();
 	Island.of<[number, RustString]>({
@@ -20,7 +20,7 @@ function swapped(pair: [number, RustString]): [RustString, number] {
 			return [Island.u8.decode(reader), Island.rustString.decode(reader)];
 		}
 	}).encode(call, pair);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:448", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:477", call);
 	const value2 = Island.of<[RustString, number]>({
 		encode: (writer2, value3) => {
 			Island.rustString.encode(writer2, value3[0]);
@@ -49,7 +49,7 @@ function sumOf(triple: [number, bigint, number]): bigint {
 			];
 		}
 	}).encode(call, triple);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:449", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:478", call);
 	const value2 = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -58,7 +58,7 @@ function divided(dividend: number, divisor: number): [number, number] {
 	const call = Island.begin();
 	Island.u32.encode(call, dividend);
 	Island.u32.encode(call, divisor);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:450", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:479", call);
 	const value = Island.of<[number, number]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -146,7 +146,7 @@ function nested(value: [[boolean, string], [number, [number, RustString]]]): [Ru
 			}).decode(reader)];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:451", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:480", call);
 	const value11 = Island.of<[RustString, [number, number], string, boolean]>({
 		encode: (writer10, value12) => {
 			Island.rustString.encode(writer10, value12[0]);
@@ -208,7 +208,7 @@ function eight(value: [number, number, number, number, number, number, number, n
 			];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:452", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:481", call);
 	const value3 = Island.of<[number, number, number, number, number, number, number, number]>({
 		encode: (writer2, value4) => {
 			Island.u8.encode(writer2, value4[0]);
@@ -252,7 +252,7 @@ function withUnit(value: [undefined, number, undefined]): [number, undefined] {
 			];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:453", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:482", call);
 	const value3 = Island.of<[number, undefined]>({
 		encode: (writer2, value4) => {
 			Island.u8.encode(writer2, value4[0]);
@@ -275,7 +275,7 @@ function single(value: [RustString]): [number] {
 			return [Island.rustString.decode(reader)];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:454", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:483", call);
 	const value3 = Island.of<[number]>({
 		encode: (writer2, value4) => {
 			Island.u32.encode(writer2, value4[0]);
@@ -290,7 +290,7 @@ function single(value: [RustString]): [number] {
 function rotated(values: number[]): number[] {
 	const call = Island.begin();
 	Island.array(Island.u8, 4).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:455", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:484", call);
 	const value = Island.array(Island.u8, 4).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -298,7 +298,7 @@ function rotated(values: number[]): number[] {
 function total(values: number[]): number {
 	const call = Island.begin();
 	Island.array(Island.u32, 5).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:456", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:485", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -306,7 +306,7 @@ function total(values: number[]): number {
 function grid(rows: number[][]): number[][] {
 	const call = Island.begin();
 	Island.array(Island.array(Island.u16, 2), 3).encode(call, rows);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:457", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:486", call);
 	const value = Island.array(Island.array(Island.u16, 3), 2).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -314,14 +314,14 @@ function grid(rows: number[][]): number[][] {
 function names(count: number): RustString[] {
 	const call = Island.begin();
 	Island.u8.encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:458", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:487", call);
 	const value = Island.array(Island.rustString, 3).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function none(): number[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:459", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:488", call);
 	const value = Island.array(Island.u8, 0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -337,7 +337,7 @@ function pairs(values: [number, boolean][]): [boolean, number][] {
 			return [Island.u8.decode(reader), Island.bool.decode(reader)];
 		}
 	}), 2).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:460", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:489", call);
 	const value2 = Island.ownedVec(Island.of<[boolean, number]>({
 		encode: (writer2, value3) => {
 			Island.bool.encode(writer2, value3[0]);
@@ -353,7 +353,7 @@ function pairs(values: [number, boolean][]): [boolean, number][] {
 function squared(value: bigint): bigint {
 	const call = Island.begin();
 	Island.u128.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:461", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:490", call);
 	const value2 = Island.u128.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -361,7 +361,7 @@ function squared(value: bigint): bigint {
 function negated(value: bigint): bigint {
 	const call = Island.begin();
 	Island.i128.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:462", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:491", call);
 	const value2 = Island.i128.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -369,7 +369,7 @@ function negated(value: bigint): bigint {
 function widened(value: bigint): [bigint, bigint] {
 	const call = Island.begin();
 	Island.u64.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:463", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:492", call);
 	const value2 = Island.of<[bigint, bigint]>({
 		encode: (writer, value3) => {
 			Island.u128.encode(writer, value3[0]);

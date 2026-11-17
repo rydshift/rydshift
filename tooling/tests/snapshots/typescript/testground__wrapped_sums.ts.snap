@@ -70,6 +70,18 @@ export function sum<I>(iter: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money {
@@ -155,6 +167,18 @@ export function sum2<I>(iter: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money {
@@ -225,6 +249,18 @@ export function product<I>(iter: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money {
@@ -318,7 +354,7 @@ function louds(names: string[] | SliceMut<string>): Loud[] {
 		copy: false,
 		freeze: true,
 		name: "testground::kit::Loud",
-		identity: "9a9c959339e2d14ff422fa11ae43a275",
+		identity: "73a8d1d3932ea33c67876ac8048cb031",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
@@ -408,7 +444,7 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "core::option::Option<testground::wrapped_sums::Money>",
-		identity: "2cec6c8f3aaf919ef4439b2dbc0b15d3",
+		identity: "df09f8c3f6212c07e75c0e2a4b965e5b",
 		discriminant: Discriminant.reader([{
 			name: "None",
 			value: 0
@@ -521,7 +557,7 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "core::option::Option<testground::wrapped_sums::Money>",
-				identity: "2cec6c8f3aaf919ef4439b2dbc0b15d3",
+				identity: "df09f8c3f6212c07e75c0e2a4b965e5b",
 				discriminant: Discriminant.reader([{
 					name: "None",
 					value: 0
@@ -631,7 +667,7 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "core::result::Result<testground::wrapped_sums::Money, alloc::string::String>",
-						identity: "96ab1158dd6a784d784a21f69738debe",
+						identity: "d96a4dbcd0933899d493b58770368aa3",
 						discriminant: Discriminant.reader([{
 							name: "Ok",
 							value: 0
@@ -714,7 +750,7 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "core::option::Option<testground::wrapped_sums::Money>",
-								identity: "2cec6c8f3aaf919ef4439b2dbc0b15d3",
+								identity: "df09f8c3f6212c07e75c0e2a4b965e5b",
 								discriminant: Discriminant.reader([{
 									name: "None",
 									value: 0
@@ -856,7 +892,7 @@ export function main(): undefined {
 														copy: false,
 														freeze: true,
 														name: "core::result::Result<core::option::Option<u8>, alloc::string::String>",
-														identity: "40bca0916d1d154aec9f3e1d7c7d91b4",
+														identity: "1c653565648a3a23f650ea71ef780a8f",
 														discriminant: Discriminant.reader([{
 															name: "Ok",
 															value: 0
@@ -1103,7 +1139,7 @@ export function main(): undefined {
 																copy: false,
 																freeze: true,
 																name: "core::option::Option<testground::wrapped_sums::Money>",
-																identity: "2cec6c8f3aaf919ef4439b2dbc0b15d3",
+																identity: "df09f8c3f6212c07e75c0e2a4b965e5b",
 																discriminant: Discriminant.reader([{
 																	name: "None",
 																	value: 0
@@ -1160,7 +1196,7 @@ export function main(): undefined {
 																copy: false,
 																freeze: true,
 																name: "core::option::Option<testground::wrapped_sums::Money>",
-																identity: "2cec6c8f3aaf919ef4439b2dbc0b15d3",
+																identity: "df09f8c3f6212c07e75c0e2a4b965e5b",
 																discriminant: Discriminant.reader([{
 																	name: "None",
 																	value: 0
@@ -1213,7 +1249,7 @@ export function main(): undefined {
 														copy: true,
 														freeze: true,
 														name: "core::option::Option<f64>",
-														identity: "7a7a864d76f5ea269ccb1cdb6ec11a6f",
+														identity: "bd6b7ad5c3e9dea4d7302d5005c483ee",
 														discriminant: Discriminant.reader([{
 															name: "None",
 															value: 0
@@ -1424,6 +1460,18 @@ export const impl2 = { sum: <I>(arg0: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money => {
@@ -1436,6 +1484,18 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money => {
@@ -1448,6 +1508,18 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 	readonly last?: ((iterator: I) => Option<Money>) | undefined;
 	readonly nth?: ((iterator: I, index: number | bigint) => Option<Money>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+	"any"?(iterator: I, value: unknown): boolean;
+	"all"?(iterator: I, value: unknown): boolean;
+	"find"?(iterator: I, value: unknown): Option<Money>;
+	"rfind"?(iterator: I, value: unknown): Option<Money>;
+	"position"?(iterator: I, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown): undefined;
+	"reduce"?(iterator: I, value: unknown): Option<Money>;
+	"maxBy"?(iterator: I, value: unknown): Option<Money>;
+	"minBy"?(iterator: I, value: unknown): Option<Money>;
+	"nthBack"?(iterator: I, index: number | bigint): Option<Money>;
+	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
 }, drop0?: (value: I) => void): Money => {

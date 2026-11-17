@@ -1,0 +1,34 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Fmt, print } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+export function value<Self>(dictionary2: DynBound<Self, {
+	"value"(): number;
+}, {
+	"value"(): number;
+}>, drop0?: (value: Self) => void): number {
+	return U8.Default.default();
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [value<undefined>(impl0)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export const impl0 = { value: () => {
+	return value<undefined>(impl0);
+} };

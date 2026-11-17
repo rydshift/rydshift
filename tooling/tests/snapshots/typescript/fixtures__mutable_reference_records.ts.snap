@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, print, ref, RefRecord, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, Usize, IntegerCrossing, Str, RustString, Fmt, print, ref, RefRecord, BTreeMap, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/mutable_reference_records.rs", 4, 5);
 function bump(value: Ref<number>): Ref<number> {
@@ -20,7 +20,7 @@ export function main(): undefined {
 	});
 	let v!: Arguments;
 	const args: [Ref<number>, Ref<number>] = [reference, reference] satisfies [Ref<number>, Ref<number>];
-	const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(I32.Display).fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Debug).fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
 		" ",
@@ -53,7 +53,7 @@ export function main(): undefined {
 	}, (value2: number) => {
 		number_ = value2;
 	}))] satisfies [Ref<number>];
-	const args4: Argument[] = [Fmt.arg(args3[0], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -69,7 +69,7 @@ export function main(): undefined {
 	let ordered: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
 	let v3!: Arguments;
 	const args5: [Ref<number>] = [BTreeMap.orInsert(BTreeMap.entry(ordered, "b"), 7)] satisfies [Ref<number>];
-	const args6: Argument[] = [Fmt.arg(args5[0], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -82,17 +82,17 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let text: string = "a";
-	const borrowed: Ref<string> = ref(() => {
+	let text: RustString = RustString.from("a");
+	const borrowed: Ref<RustString> = ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
 	});
-	const string_: Ref<string> = borrowed;
-	string_.v = Str.push(string_.v, "b");
+	const string_: Ref<RustString> = borrowed;
+	string_.v = RustString.push(string_.v, "b");
 	let v4!: Arguments;
-	const args7: [number, Ref<string>] = [Str.len(borrowed.v), borrowed] satisfies [number, Ref<string>];
-	const args8: Argument[] = [Fmt.arg(args7[1], RefRecord.fmt(Str.Display).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+	const args7: [number | bigint, Ref<RustString>] = [IntegerCrossing.wideHybrid(RustString.len(borrowed.v)), borrowed] satisfies [number | bigint, Ref<RustString>];
+	const args8: Argument[] = [Fmt.arg(args7[1], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
 		" ",

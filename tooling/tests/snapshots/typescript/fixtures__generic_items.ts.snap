@@ -2,38 +2,36 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, unwinding, Option, Tuple, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, OrderingType, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_items.rs", 42, 22);
-const panicSite1 = Location.at("fixtures/src/generic_items.rs", 68, 21);
-const panicSite2 = Location.at("fixtures/src/generic_items.rs", 73, 41);
-const panicSite3 = Location.at("fixtures/src/generic_items.rs", 92, 72);
-const panicSite4 = Location.at("fixtures/src/generic_items.rs", 106, 21);
-const panicSite5 = Location.at("fixtures/src/generic_items.rs", 106, 33);
-const panicSite6 = Location.at("fixtures/src/generic_items.rs", 120, 9);
-const panicSite7 = Location.at("fixtures/src/generic_items.rs", 126, 9);
-const panicSite8 = Location.at("fixtures/src/generic_items.rs", 139, 9);
+const panicSite1 = Location.at("fixtures/src/generic_items.rs", 55, 34);
+const panicSite2 = Location.at("fixtures/src/generic_items.rs", 68, 21);
+const panicSite3 = Location.at("fixtures/src/generic_items.rs", 73, 41);
+const panicSite4 = Location.at("fixtures/src/generic_items.rs", 92, 72);
+const panicSite5 = Location.at("fixtures/src/generic_items.rs", 106, 21);
+const panicSite6 = Location.at("fixtures/src/generic_items.rs", 106, 33);
+const panicSite7 = Location.at("fixtures/src/generic_items.rs", 120, 14);
+const panicSite8 = Location.at("fixtures/src/generic_items.rs", 120, 9);
+const panicSite9 = Location.at("fixtures/src/generic_items.rs", 126, 9);
+const panicSite10 = Location.at("fixtures/src/generic_items.rs", 139, 9);
+const panicSite11 = Location.at("fixtures/src/generic_items.rs", 147, 11);
+const panicSite12 = Location.at("fixtures/src/generic_items.rs", 151, 35);
 type Crab = {
 	legs: number;
 };
 export function fmt(self: Crab, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Crab", ["legs"], [self.legs], [U8.Debug]);
 }
-export const impl0 = { fmt: (arg0: Crab, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };
 export function clone(self: Crab): Crab {
 	return { legs: U8.Clone.clone(self.legs) } satisfies Crab;
 }
-export const impl1 = { clone: (arg0: Crab) => {
-	return clone(arg0);
-} };
 export function eq(self: Crab, other: Crab): boolean {
-	return U8.PartialEq.eq(self.legs, other.legs);
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.legs, other.legs);
 }
-export const impl3 = { eq: (arg0: Crab, arg1: Crab) => {
-	return eq(arg0, arg1);
-} };
 export function fmt2(self: Crab, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
 	let v!: Arguments;
@@ -52,22 +50,16 @@ export function fmt2(self: Crab, formatter: Formatter): Result<undefined, FmtErr
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export const impl4 = { fmt: (arg0: Crab, arg1: Formatter) => {
-	return fmt2(arg0, arg1);
-} };
-export function name(self: Crab): string {
-	return "Ferris";
+export function name(self: Crab): RustString {
+	return RustString.from("Ferris");
 }
-export const impl5 = { name: (arg0: Crab) => {
-	return name(arg0);
-} };
 function shown<T>(value: T, dictionary2: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
-}, drop0?: (value: T) => void): string {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
@@ -82,7 +74,7 @@ function shown<T>(value: T, dictionary2: {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} catch (thrown) {
 			unwound = true;
@@ -102,15 +94,19 @@ function shown<T>(value: T, dictionary2: {
 	}
 }
 function twice<T>(value: T, dictionary2: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
 	readonly clone: (value: T, at?: Location) => T;
-}, drop0?: (value: T) => void): string {
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): RustString {
 	const copy: T = dictionary3.clone(value, panicSite0);
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [T, T] = [value, copy] satisfies [T, T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt), Fmt.arg(args[1], dictionary2.fmt)] satisfies Argument[];
@@ -139,7 +135,7 @@ function twice<T>(value: T, dictionary2: {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			return v;
 		} catch (thrown) {
 			unwound = true;
@@ -160,28 +156,46 @@ function twice<T>(value: T, dictionary2: {
 }
 function total<Parameter0>(bytes: Parameter0, dictionary2: {
 	readonly next: (iterator: Parameter0) => Option<number>;
-	readonly sizeHint?: ((iterator: Parameter0) => [number, Option<number>]) | undefined;
-	readonly count?: ((iterator: Parameter0) => number) | undefined;
+	readonly sizeHint?: ((iterator: Parameter0) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter0) => number | bigint) | undefined;
 	readonly last?: ((iterator: Parameter0) => Option<number>) | undefined;
-	readonly nth?: ((iterator: Parameter0, index: number) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<number>) | undefined;
 	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<number>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<number>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<number>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
-}, drop0?: (value: Parameter0) => void): number {
+}, layout0: SortLayout, drop0?: (value: Parameter0) => void): number {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
 			const held: Parameter0 = bytes;
-			let s!: (arg0: number) => number;
+			let s!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
 			let live2 = true;
 			{
 				let unwound = false;
 				try {
-					s = (argument0_: number): number => {
-						return U32.cast(argument0_, "u8");
-					};
+					s = (Island.instanceValue("14629720482148429004:85674:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: number): number => {
+							return U32.cast(argument0_, "u8");
+						};
+					}) as unknown) as {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -203,7 +217,7 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 					}
 				}
 			}
-			return Iter.sum(Iter.map(Iter.fromRecord(held, dictionary2, drop0), s), U32);
+			return Iter.sum(Iter.map(Iter.fromRecordHybrid(held, dictionary2, drop0), s), U32);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -227,20 +241,22 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 }
 function between<T>(value: T, low: T, high: T, dictionary2: {
 	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
 }, dictionary3: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.ge(RefRecord.sharedPartialOrd(dictionary3), value, low) && Cmp.lt(RefRecord.sharedPartialOrd(dictionary3), value, high) && Cmp.ne(RefRecord.sharedPartialEq(dictionary2), value, low);
 }
 function labelled<T>(value: T, dictionary3: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary4: {
-	"name"(arg0: T): string;
-}, drop0?: (value: T) => void): string {
-	let v!: string;
+	"name"(arg0: T, caller0?: Location): RustString;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, T] = [dictionary4.name(value), value] satisfies [string, T];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary3.fmt)] satisfies Argument[];
+	const args: [RustString, T] = [dictionary4.name(value, panicSite1), value] satisfies [RustString, T];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.unspecialized(dictionary3).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		": ",
@@ -266,15 +282,15 @@ function labelled<T>(value: T, dictionary3: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-function described(value: unknown): string {
-	let v!: string;
+function described(value: unknown): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [unknown] = [value] satisfies [unknown];
-	const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Display as {
-		readonly fmt: (value: unknown, formatter: Formatter) => unknown;
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Dyn.Display as {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
 	}).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["[", "]"], args2, [{
 		arg: 0,
@@ -287,24 +303,28 @@ function described(value: unknown): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type Wrapper<T> = {
 	inner: T;
 };
 const Wrapper = { copied: function<T>(self: Wrapper<T>, dictionary2: {
-	readonly fmt: (value: T, formatter: Formatter) => unknown;
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
 	readonly clone: (value: T, at?: Location) => T;
-}, drop0?: (value: T) => void): [T, string] {
-	const held: T = dictionary3.clone(self.inner, panicSite1);
-	let s!: string;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): [T, RustString] {
+	const held: T = dictionary3.clone(self.inner, panicSite2);
+	let s!: RustString;
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [T] = [self.inner] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
@@ -319,7 +339,7 @@ const Wrapper = { copied: function<T>(self: Wrapper<T>, dictionary2: {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
+			v = RustString.format(v2);
 			s = v;
 			live = false;
 		} catch (thrown) {
@@ -342,7 +362,7 @@ const Wrapper = { copied: function<T>(self: Wrapper<T>, dictionary2: {
 			}
 		}
 	}
-	return [held, s] satisfies [T, string];
+	return [held, s] satisfies [T, RustString];
 } };
 export function NOTHING<T>(drop0?: (value: T) => void): Option<T> {
 	return null;
@@ -350,7 +370,7 @@ export function NOTHING<T>(drop0?: (value: T) => void): Option<T> {
 export function DOUBLE_WIDTH<T>(dictionary1: {
 	readonly BITS: () => number;
 }, drop0?: (value: T) => void): number {
-	return U32.Mul.mul(dictionary1.BITS(), 2, panicSite2);
+	return U32.Mul.mul(dictionary1.BITS(), 2, panicSite3);
 }
 var BITSCell: {
 	v: number;
@@ -361,7 +381,6 @@ export function BITS(): number {
 	}
 	return BITSCell.v;
 }
-export const impl7 = { BITS };
 var BITS2Cell: {
 	v: number;
 } | undefined;
@@ -371,7 +390,6 @@ export function BITS2(): number {
 	}
 	return BITS2Cell.v;
 }
-export const impl8 = { BITS: BITS2 };
 function widest<
 	T,
 	U
@@ -385,35 +403,37 @@ function widest<
 export function EMPTY<T>(layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	return Vec.made(Vec.new(), layout0) satisfies T[];
 }
-export function FILLED(N: number): number[] {
+export function FILLED(N: number | bigint): number[] {
 	const repeat: number = 7;
-	return Array.from({ length: N }, () => {
+	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
 		return repeat;
 	});
 }
-export function PAIRED<T>(N: number, dictionary1: {
+export function PAIRED<T>(N: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
-}): [Option<T>, number] {
-	return [null, Usize.Mul.mul(N, 2, panicSite3)] satisfies [Option<T>, number];
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): [Option<T>, number | bigint] {
+	return [null, Usize.Mul.mul(N, 2, panicSite4)] satisfies [Option<T>, number | bigint];
 }
-function filledSum(N: number): number {
+function filledSum(N: number | bigint): number {
 	return Iter.sum(Iter.map(Vec.iter(FILLED(N)), (byte: number): number => {
 		return U32.cast(byte, "u8");
 	}), U32);
 }
 export type Block = number[];
 export type Grid<T> = T[][];
-function blockTotal(block: number[], N: number): number {
+function blockTotal(block: number[], N: number | bigint): number {
 	return Iter.sum(Iter.map(Vec.iter(block), (byte: number): number => {
 		return U32.cast(byte, "u8");
 	}), U32);
 }
-function gridCorners(grid: string[][]): string {
-	let v!: string;
+function gridCorners(grid: string[][]): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [string, string] = [Vec.index(Vec.index(grid, 0, panicSite4), 0, panicSite4), Vec.index(Vec.index(grid, 1, panicSite5), 2, panicSite5)] satisfies [string, string];
+	const args: [string, string] = [Vec.index(Vec.index(grid, IntegerCrossing.narrowHybrid(0), panicSite5), IntegerCrossing.narrowHybrid(0), panicSite5), Vec.index(Vec.index(grid, IntegerCrossing.narrowHybrid(1), panicSite6), IntegerCrossing.narrowHybrid(2), panicSite6)] satisfies [string, string];
 	const args2: Argument[] = [Fmt.arg(args[0], Char.Display.fmt), Fmt.arg(args[1], Char.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -440,125 +460,82 @@ function gridCorners(grid: string[][]): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 type Packet = {
 	header: number[];
 	body: number[];
 };
-export function size<Self>(self: Self, N: number, dictionary1: {
-	"size"(arg0: Self): number;
-	"doubled"(arg0: Self): number;
-}, drop0?: (value: Self) => void): number {
+export function size<Self>(self: Self, N: number | bigint, dictionary1: DynBound<Self, {
+	"size"(arg0: Self, caller0?: Location): number | bigint;
+	"doubled"(arg0: Self, caller0?: Location): number | bigint;
+}, {
+	"size"(arg0: Self, caller0?: Location): number | bigint;
+	"doubled"(arg0: Self, caller0?: Location): number | bigint;
+}>, drop0?: (value: Self) => void): number | bigint {
 	return N;
 }
-export function doubled<Self>(self: Self, N: number, dictionary1: {
-	"size"(arg0: Self): number;
-	"doubled"(arg0: Self): number;
-}, drop0?: (value: Self) => void): number {
-	return Usize.Mul.mul(dictionary1.size(self), 2, panicSite6);
+export function doubled<Self>(self: Self, N: number | bigint, dictionary1: DynBound<Self, {
+	"size"(arg0: Self, caller0?: Location): number | bigint;
+	"doubled"(arg0: Self, caller0?: Location): number | bigint;
+}, {
+	"size"(arg0: Self, caller0?: Location): number | bigint;
+	"doubled"(arg0: Self, caller0?: Location): number | bigint;
+}>, drop0?: (value: Self) => void): number | bigint {
+	return Usize.Mul.mul(dictionary1.size(self, panicSite7), 2, panicSite8);
 }
 export function scale<Self>(self: Self, value: number, FACTOR: number, dictionary1: {
-	readonly fmt: (value: Self, formatter: Formatter) => unknown;
-}, dictionary2: {
-	"scale"(arg0: Self, arg1: number): number;
+	"fmt"(value: Self, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: DynBound<Self, {
+	"scale"(arg0: Self, arg1: number, caller0?: Location): number;
 	readonly Debug: {
-		readonly fmt: (value: Self, formatter: Formatter) => unknown;
+		"fmt"(value: Self, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
-}, drop0?: (value: Self) => void): number {
-	return U32.Mul.mul(value, FACTOR, panicSite7);
+}, {
+	"scale"(arg0: Self, arg1: number, caller0?: Location): number;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+}>, drop0?: (value: Self) => void): number {
+	return U32.Mul.mul(value, FACTOR, panicSite9);
 }
 type Small = {};
 export function fmt3(self: Small, f: Formatter): Result<undefined, FmtError> {
 	return Formatter.writeStr(f, "Small");
 }
-export const impl9 = { fmt: (arg0: Small, arg1: Formatter) => {
-	return fmt3(arg0, arg1);
-} };
 type Large = {
 	0: number;
 };
 export function fmt4(self: Large, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Large", [self[0]], [U8.Debug]);
 }
-export const impl10 = { fmt: (arg0: Large, arg1: Formatter) => {
-	return fmt4(arg0, arg1);
-} };
-export const impl11 = {
-	size: (arg0: Small) => {
-		return size<Small>(arg0, 4, impl11);
-	},
-	doubled: (arg0: Small) => {
-		return doubled<Small>(arg0, 4, impl11);
-	}
-};
-export function size2(self: Large): number {
-	return Usize.Add.add(16, Usize.cast(self[0], "u8"), panicSite8);
-}
-export const impl12 = {
-	size: (arg0: Large) => {
-		return size2(arg0);
-	},
-	doubled: (arg0: Large) => {
-		return doubled<Large>(arg0, 16, impl12);
-	}
-};
-export const impl13 = {
-	size: (arg0: Large) => {
-		return size<Large>(arg0, 1, impl13);
-	},
-	doubled: (arg0: Large) => {
-		return doubled<Large>(arg0, 1, impl13);
-	}
-};
-export function impl14(supertrait0: {
-	readonly fmt: (value: Small, formatter: Formatter) => unknown;
-}): {
-	"scale"(arg0: Small, arg1: number): number;
-	readonly Debug: {
-		readonly fmt: (value: Small, formatter: Formatter) => unknown;
-	};
-} {
-	const record = {
-		scale: (arg0: Small, arg1: number) => {
-			return scale<Small>(arg0, arg1, 3, supertrait0, record);
-		},
-		Debug: supertrait0
-	};
-	return record;
-}
-export function impl15(F: number, supertrait0: {
-	readonly fmt: (value: Large, formatter: Formatter) => unknown;
-}): {
-	"scale"(arg0: Large, arg1: number): number;
-	readonly Debug: {
-		readonly fmt: (value: Large, formatter: Formatter) => unknown;
-	};
-} {
-	const record2 = {
-		scale: (arg0: Large, arg1: number) => {
-			return scale<Large>(arg0, arg1, F, supertrait0, record2);
-		},
-		Debug: supertrait0
-	};
-	return record2;
+export function size2(self: Large): number | bigint {
+	return Usize.Add.add(16, Usize.cast(self[0], "u8"), panicSite10);
 }
 function sizedFour<T>(value: T, dictionary1: {
-	"size"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): number {
-	return dictionary1.doubled(value);
+	"size"(arg0: T, caller0?: Location): number | bigint;
+	"doubled"(arg0: T, caller0?: Location): number | bigint;
+}, drop0?: (value: T) => void): number | bigint {
+	return dictionary1.doubled(value, panicSite11);
 }
 function scaledBy<T>(value: T, by: number, F: number, dictionary1: {
-	"scale"(arg0: T, arg1: number): number;
+	"scale"(arg0: T, arg1: number, caller0?: Location): number;
 	readonly Debug: {
-		readonly fmt: (value: T, formatter: Formatter) => unknown;
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
-}, drop0?: (value: T) => void): string {
-	let v!: string;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
-	const args: [number, T] = [dictionary1.scale(value, by), value] satisfies [number, T];
+	const args: [number, T] = [dictionary1.scale(value, by, panicSite12), value] satisfies [number, T];
 	const args2: Argument[] = [Fmt.arg(args[1], dictionary1.Debug.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -585,38 +562,40 @@ function scaledBy<T>(value: T, by: number, F: number, dictionary1: {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 function objectSize(value: Dyn<{
-	"size"(arg0: unknown): number;
-	"doubled"(arg0: unknown): number;
+	"size"(arg0: unknown): number | bigint;
+	"doubled"(arg0: unknown): number | bigint;
 } & {
 	readonly Sized2: {
-		"size"(arg0: unknown): number;
-		"doubled"(arg0: unknown): number;
+		"size"(arg0: unknown): number | bigint;
+		"doubled"(arg0: unknown): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: never): void;
-}>): number {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>): number | bigint {
 	const dyn: Dyn<{
-		"size"(arg0: unknown): number;
-		"doubled"(arg0: unknown): number;
+		"size"(arg0: unknown): number | bigint;
+		"doubled"(arg0: unknown): number | bigint;
 	} & {
 		readonly Sized2: {
-			"size"(arg0: unknown): number;
-			"doubled"(arg0: unknown): number;
+			"size"(arg0: unknown): number | bigint;
+			"doubled"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: never): void;
-	}> = value;
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}> = deref(value);
 	return dyn.vtable.size(dyn.data);
 }
 export function main(): undefined {
 	const crab: Crab = { legs: 8 } satisfies Crab;
 	let v!: Arguments;
-	const args: [string, string] = [shown<number>(5, I32.Display), shown<Crab>(crab, impl4)] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString, RustString] = [shown<number>(5, I32.Display), shown<Crab>(crab, RustString.unspecialized(impl4))] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
 		" ",
@@ -644,7 +623,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [twice<number[]>(Vec.made([1, 2] satisfies number[], {
+	const args3: [RustString] = [twice<number[]>(Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -652,8 +631,8 @@ export function main(): undefined {
 		name: "i32",
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Vec.Debug(I32.Debug), Vec.Clone(I32.Clone))] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	}), Vec.Debug(I32.Debug), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -667,7 +646,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [total(Vec.intoIter(Vec.made([
+	const args5: [number] = [total<ArrayIter<number>>(Vec.intoIter<number>(Vec.made([
 		1,
 		2,
 		250
@@ -684,8 +663,28 @@ export function main(): undefined {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<number>) => {
-			return Iter.sizeHint(iterator);
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
 		}
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::into_iter::IntoIter<u8>",
+		identity: "a0b6ccfbbc93ad662d3c7580ff295975",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -702,9 +701,21 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [boolean, boolean, boolean] = [
-		between<number>(5, 1, 9, I32.PartialEq, I32.PartialOrd),
-		between<number>(1, 1, 9, I32.PartialEq, I32.PartialOrd),
-		between<string>("m", "a", "z", RefRecord.sharedPartialEq(Str.PartialEq), RefRecord.sharedPartialOrd(Str.PartialOrd))
+		between<number>(5, 1, 9, {
+			...I32.PartialEq,
+			isEq: true
+		}, I32.PartialOrd),
+		between<number>(1, 1, 9, {
+			...I32.PartialEq,
+			isEq: true
+		}, I32.PartialOrd),
+		between<string>("m", "a", "z", {
+			...RefRecord.sharedPartialEq({
+				...Str.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}, RefRecord.sharedPartialOrd(Str.PartialOrd))
 	] satisfies [boolean, boolean, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Bool.Display.fmt),
@@ -753,8 +764,8 @@ export function main(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string] = [labelled<Crab>(crab, impl4, impl5)] satisfies [string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	const args9: [RustString] = [labelled<Crab>(crab, impl4, impl5)] satisfies [RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -769,22 +780,40 @@ export function main(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const vt = F64.Display;
-	const s: string = described({
+	const s: RustString = described({
 		data: 3.5,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt,
 			Display: vt
 		}
 	});
 	const vt2 = impl4;
-	const args11: [string, string] = [s, described({
+	const args11: [RustString, RustString] = [s, described({
 		data: crab,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::generic_items::Crab",
+			identity: "94198b96b530a2c26f50a58f7006da59",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt2,
 			Display: vt2
 		}
-	})] satisfies [string, string];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+	})] satisfies [RustString, RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
 		" ",
@@ -813,12 +842,12 @@ export function main(): undefined {
 	print(v6);
 	const wrapper: Wrapper<Crab> = { inner: crab } satisfies Wrapper<Crab>;
 	let copy!: Crab;
-	let text!: string;
+	let text!: RustString;
 	const patternValue = Wrapper.copied<Crab>(wrapper, impl0, impl1);
 	true && (copy = patternValue[0], true) && (text = patternValue[1], true);
 	let v7!: Arguments;
-	const args13: [Crab, string] = [copy, text] satisfies [Crab, string];
-	const args14: Argument[] = [Fmt.arg(args13[0], impl4.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+	const args13: [Crab, RustString] = [copy, text] satisfies [Crab, RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl4.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -845,7 +874,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const nothing: Option<string> = NOTHING<string>();
+	const nothing: Option<RustString> = NOTHING<RustString>();
 	let first: number[] = EMPTY<number>({
 		size: 1,
 		align: 1,
@@ -866,14 +895,14 @@ export function main(): undefined {
 	});
 	Vec.push(first, 1);
 	let v8!: Arguments;
-	const args15: [Option<number>, Option<string>, number[], number[]] = [
+	const args15: [Option<number>, Option<RustString>, number[], number[]] = [
 		NOTHING<number>(),
 		nothing,
 		first,
 		second
-	] satisfies [Option<number>, Option<string>, number[], number[]];
+	] satisfies [Option<number>, Option<RustString>, number[], number[]];
 	const args16: Argument[] = [
-		Fmt.arg(args15[1], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args15[1], Option.Debug(RustString.Debug).fmt),
 		Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args15[2], Vec.Debug(U8.Debug).fmt),
 		Fmt.arg(args15[3], Vec.Debug(U8.Debug).fmt)
@@ -1013,8 +1042,8 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [[Option<string>, number], [Option<boolean>, number]] = [PAIRED<string>(4, Char.Clone, Char.Clone), PAIRED<boolean>(0, Bool.Clone, Bool.Clone)] satisfies [[Option<string>, number], [Option<boolean>, number]];
-	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[Option<string>, number]>([Option.Debug(Char.Debug), Usize.Debug]).fmt), Fmt.arg(args21[1], Tuple.Debug<[Option<boolean>, number]>([Option.Debug(Bool.Debug), Usize.Debug]).fmt)] satisfies Argument[];
+	const args21: [[Option<string>, number | bigint], [Option<boolean>, number | bigint]] = [PAIRED<string>(4, Char.Clone, Char.Clone), PAIRED<boolean>(0, Bool.Clone, Bool.Clone)] satisfies [[Option<string>, number | bigint], [Option<boolean>, number | bigint]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[Option<string>, number | bigint]>([Option.Debug(Char.Debug), Usize.Debug]).fmt), Fmt.arg(args21[1], Tuple.Debug<[Option<boolean>, number | bigint]>([Option.Debug(Bool.Debug), Usize.Debug]).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
 		" ",
@@ -1103,7 +1132,7 @@ export function main(): undefined {
 	]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [string] = [gridCorners([[
+	const args25: [RustString] = [gridCorners([[
 		"a",
 		"b",
 		"c"
@@ -1111,8 +1140,8 @@ export function main(): undefined {
 		"d",
 		"e",
 		"f"
-	] satisfies string[]] satisfies string[][])] satisfies [string];
-	const args26: Argument[] = [Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+	] satisfies string[]] satisfies string[][])] satisfies [RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Display.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
@@ -1127,12 +1156,12 @@ export function main(): undefined {
 	print(v13);
 	const large: Large = { 0: 2 } satisfies Large;
 	let v14!: Arguments;
-	const args27: [number, number, number, number] = [
+	const args27: [number | bigint, number | bigint, number | bigint, number | bigint] = [
 		size<Small>({} satisfies Small, 4, impl11),
 		sizedFour<Small>({} satisfies Small, impl11),
 		size2(large),
 		doubled<Large>(large, 1, impl13)
-	] satisfies [number, number, number, number];
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 	const args28: Argument[] = [
 		Fmt.arg(args27[0], Usize.Display.fmt),
 		Fmt.arg(args27[1], Usize.Display.fmt),
@@ -1193,15 +1222,15 @@ export function main(): undefined {
 	]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [number, string, string] = [
+	const args29: [number, RustString, RustString] = [
 		scale<Small>({} satisfies Small, 5, 3, impl9, impl14(impl9)),
 		scaledBy<Large>(large, 2, 7, impl15(7, impl10)),
 		scaledBy<Small>({} satisfies Small, 1, 3, impl14(impl9))
-	] satisfies [number, string, string];
+	] satisfies [number, RustString, RustString];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], U32.Display.fmt),
-		Fmt.arg(args29[1], Str.Display.fmt),
-		Fmt.arg(args29[2], Str.Display.fmt)
+		Fmt.arg(args29[1], RustString.Display.fmt),
+		Fmt.arg(args29[2], RustString.Display.fmt)
 	] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -1246,13 +1275,22 @@ export function main(): undefined {
 	print(v15);
 	let v16!: Arguments;
 	const vt3 = impl12;
-	const args31: [number] = [objectSize({
+	const args31: [number | bigint] = [objectSize({
 		data: large,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::generic_items::Large",
+			identity: "0f4466d25a481577f424a71c0e5e6a7d",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
 		vtable: {
 			...vt3,
 			Sized2: vt3
 		}
-	})] satisfies [number];
+	})] satisfies [number | bigint];
 	const args32: Argument[] = [Fmt.arg(args31[0], Usize.Display.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", "\n"], args32, [{
 		arg: 0,
@@ -1268,3 +1306,177 @@ export function main(): undefined {
 	print(v16);
 	return;
 }
+export const impl0 = { fmt: (arg0: Crab, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Crab, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Crab, arg1: Crab, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Crab, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { name: (arg0: Crab, caller0?: Location) => {
+	return name(arg0);
+} };
+export const impl7 = { BITS };
+export const impl8 = { BITS: BITS2 };
+export const impl9 = { fmt: (arg0: Small, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl10 = { fmt: (arg0: Large, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl11 = {
+	size: (arg0: Small, caller0?: Location) => {
+		return size<Small>(arg0, 4, impl11);
+	},
+	doubled: (arg0: Small, caller0?: Location) => {
+		return doubled<Small>(arg0, 4, impl11);
+	}
+};
+export const impl12 = {
+	size: (arg0: Large, caller0?: Location) => {
+		return size2(arg0);
+	},
+	doubled: (arg0: Large, caller0?: Location) => {
+		return doubled<Large>(arg0, 16, impl12);
+	}
+};
+export const impl13 = {
+	size: (arg0: Large, caller0?: Location) => {
+		return size<Large>(arg0, 1, impl13);
+	},
+	doubled: (arg0: Large, caller0?: Location) => {
+		return doubled<Large>(arg0, 1, impl13);
+	}
+};
+export function impl14(supertrait0: {
+	"fmt"(value: Small, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"scale"(arg0: Small, arg1: number, caller0?: Location): number;
+	readonly Debug: {
+		"fmt"(value: Small, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} {
+	const record = {
+		scale: (arg0: Small, arg1: number, caller0?: Location) => {
+			return scale<Small>(arg0, arg1, 3, supertrait0, record);
+		},
+		Debug: supertrait0
+	};
+	return record;
+}
+export function impl15(F: number, supertrait0: {
+	"fmt"(value: Large, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"scale"(arg0: Large, arg1: number, caller0?: Location): number;
+	readonly Debug: {
+		"fmt"(value: Large, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} {
+	const record2 = {
+		scale: (arg0: Large, arg1: number, caller0?: Location) => {
+			return scale<Large>(arg0, arg1, F, supertrait0, record2);
+		},
+		Debug: supertrait0
+	};
+	return record2;
+}
+(function<Parameter0>(bytes: Parameter0, dictionary2: {
+	readonly next: (iterator: Parameter0) => Option<number>;
+	readonly sizeHint?: ((iterator: Parameter0) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter0) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter0) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<number>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<number>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<number>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:85674:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+})(void 0 as never, {
+	next: (iterator: ArrayIter<number>) => {
+		return Iter.next(iterator);
+	},
+	sizeHint: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	}
+}, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 1n,
+		end: 18446744073709551615n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::vec::into_iter::IntoIter<u8>",
+	identity: "a0b6ccfbbc93ad662d3c7580ff295975",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:14629720482148429004:2191", function<Parameter0>(bytes: Parameter0, dictionary2: {
+	readonly next: (iterator: Parameter0) => Option<number>;
+	readonly sizeHint?: ((iterator: Parameter0) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter0) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter0) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Parameter0, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: Parameter0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Parameter0, value: unknown): boolean;
+	"all"?(iterator: Parameter0, value: unknown): boolean;
+	"find"?(iterator: Parameter0, value: unknown): Option<number>;
+	"rfind"?(iterator: Parameter0, value: unknown): Option<number>;
+	"position"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"rposition"?(iterator: Parameter0, value: unknown): Option<number | bigint>;
+	"forEach"?(iterator: Parameter0, value: unknown): undefined;
+	"reduce"?(iterator: Parameter0, value: unknown): Option<number>;
+	"maxBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"minBy"?(iterator: Parameter0, value: unknown): Option<number>;
+	"nthBack"?(iterator: Parameter0, index: number | bigint): Option<number>;
+	"findMap"?<Mapped>(iterator: Parameter0, value: unknown): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
+	return [(Island.instanceValue("14629720482148429004:85674:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]];
+} as never);

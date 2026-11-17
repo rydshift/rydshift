@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U8, Str, Closure, some, ok, err, unwinding, Tuple, Rc, Cell, Discriminant, Location, Browser } from "@rydshift/mirror";
 import type { Option, Result, Host, HostFunction, Remade } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
-import { EventListener, drop } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/events.ts";
-import { dynInto } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/host.ts";
-import { impl7063, impl7066, impl7067, impl7311, impl7313, impl10151, impl10154, impl10155, impl10623, impl10626, impl10627, from65, impl11398 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
-import type { CustomEventInit, AddEventListenerOptions, InvalidStateError } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import { EventListener, drop } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/events.ts";
+import { dynInto } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/host.ts";
+import { impl7063, impl7066, impl7067, impl7311, impl7313, impl10151, impl10154, impl10155, impl10623, impl10626, impl10627, from65, impl11398 } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web.ts";
+import type { CustomEventInit, AddEventListenerOptions, InvalidStateError } from "./deps/rydshift-0.1.0-c75dc5efe6075f0d/web/sys.ts";
 function dropGlue0(value: Rc<Cell<[number, number]>>): void {
 	Rc.drop(value);
 }
@@ -59,7 +59,7 @@ export function track(element: Host.Element, last: Rc<Cell<[number, number]>>): 
 				copy: false,
 				freeze: true,
 				name: "fixtures_browser::events::track::{{closure}}",
-				identity: "277b635af9d4d98ad83dd5d93d7bd8b3",
+				identity: "b1efd1720b7b92808e00e926dbdfa224",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, (value: Remade<{
 				"call"(arg0: Host.Event, caller0?: Location, traitCaller?: Location): undefined;
@@ -88,7 +88,7 @@ export function track(element: Host.Element, last: Rc<Cell<[number, number]>>): 
 						copy: true,
 						freeze: true,
 						name: "fixtures_browser::events::track::{{closure}}",
-						identity: "c17015eba7f62571164f92737824143f",
+						identity: "7c4cca8e40cc414e2ba3a05c3a295407",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let live3 = true;

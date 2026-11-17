@@ -1,0 +1,607 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Island, Vec, panicArguments, unwinding, Option, Result, Unit, RefRecord, OnceCell, OnceLock, LazyCell, LazyLock, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/lazy_values.rs", 64, 48);
+function dropGlue0(value: Result<number, Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+var COUNTEDCell: {
+	v: LazyLock<number[]>;
+} | undefined;
+function COUNTED(): LazyLock<number[]> {
+	if (COUNTEDCell === void 0) {
+		COUNTEDCell = { v: LazyLock.new((): number[] => {
+			print(Fmt.compose(["made the static\n"], [], []));
+			return Vec.made([
+				1,
+				2,
+				3
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		}) };
+	}
+	return COUNTEDCell.v;
+}
+var SET_ONCECell: {
+	v: OnceLock<RustString>;
+} | undefined;
+function SET_ONCE(): OnceLock<RustString> {
+	if (SET_ONCECell === void 0) {
+		SET_ONCECell = { v: OnceLock.new() satisfies OnceLock<RustString> };
+	}
+	return SET_ONCECell.v;
+}
+function length<T>(held: T, dictionary1: {
+	"deref"(value: T): number[];
+} & {
+	readonly Target_drop?: ((value: number[]) => void) | undefined;
+}, drop0?: (value: T) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.deref(held)));
+}
+function onceCells(): undefined {
+	const cell2: OnceCell<number> = OnceCell.new() satisfies OnceCell<number>;
+	let v!: Arguments;
+	const args: [Option<number>, OnceCell<number>] = [OnceCell.get(cell2), cell2] satisfies [Option<number>, OnceCell<number>];
+	const args2: Argument[] = [Fmt.arg(args[1], OnceCell.Debug(U32.Debug).fmt), Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<undefined, number>, Result<undefined, number>] = [OnceCell.set(cell2, 5), OnceCell.set(cell2, 6)] satisfies [Result<undefined, number>, Result<undefined, number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, U32.Debug).fmt), Fmt.arg(args3[1], Result.Debug(Unit.Debug, U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, OnceCell<number>] = [OnceCell.getOrInit(cell2, (): number => {
+		return 7;
+	}), cell2] satisfies [number, OnceCell<number>];
+	const args6: Argument[] = [Fmt.arg(args5[1], OnceCell.Debug(U32.Debug).fmt), Fmt.arg(args5[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let owned: OnceCell<number> = OnceCell.Clone(U32.Clone).clone(cell2);
+	let v4!: Arguments;
+	const args7: [Option<number>, OnceCell<number>] = [OnceCell.take(owned), owned] satisfies [Option<number>, OnceCell<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args7[1], OnceCell.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<Ref<number>>] = [OnceCell.getMutRef(owned)] satisfies [Option<Ref<number>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RefRecord.fmt(U32.Debug)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean] = [{
+		...OnceCell.PartialEq({
+			...I32.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(OnceCell.from(3), OnceCell.from(3))] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<RustString>] = [OnceCell.intoInner(OnceCell.from(RustString.from("held")))] satisfies [Option<RustString>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Result<undefined, RustString>] = [OnceLock.set(SET_ONCE(), RustString.from("first"))] satisfies [Result<undefined, RustString>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Result<undefined, RustString>, Option<RustString>] = [OnceLock.set(SET_ONCE(), RustString.from("second")), OnceLock.get(SET_ONCE())] satisfies [Result<undefined, RustString>, Option<RustString>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Unit.Debug, RustString.Debug).fmt), Fmt.arg(args17[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const lock: OnceLock<number> = OnceLock.new() satisfies OnceLock<number>;
+	let v10!: Arguments;
+	const args19: [number, OnceLock<number>] = [OnceLock.getOrInit(lock, (): number => {
+		return 9;
+	}), lock] satisfies [number, OnceLock<number>];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args19[1], OnceLock.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+function lazyCells(): undefined {
+	const lazy: LazyCell<number[]> = LazyCell.new((): number[] => {
+		print(Fmt.compose(["made the cell\n"], [], []));
+		return Vec.made([4, 5] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	});
+	print(Fmt.compose(["before\n"], [], []));
+	let v!: Arguments;
+	const args: [number[], number | bigint] = [LazyCell.force(lazy), IntegerCrossing.wideHybrid(Vec.len(LazyCell.force(lazy)))] satisfies [number[], number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint] = [length<LazyCell<number[]>>(lazy, { deref: (value: LazyCell<number[]>) => {
+		return LazyCell.force(value);
+	} })] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [LazyCell<number[]>] = [lazy] satisfies [LazyCell<number[]>];
+	const args6: Argument[] = [Fmt.arg(args5[0], LazyCell.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let changed: LazyCell<number[]> = LazyCell.new((): number[] => {
+		return Vec.made([1] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	});
+	Vec.push(LazyCell.forceMut(changed), 2);
+	let v4!: Arguments;
+	const args7: [number[]] = [LazyCell.force(changed)] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[]] = [LazyCell.force(changed)] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	print(Fmt.compose(["before static\n"], [], []));
+	let v6!: Arguments;
+	const args11: [number[], number | bigint] = [LazyLock.force(COUNTED()), length<LazyLock<number[]>>(COUNTED(), { deref: (value: LazyLock<number[]>) => {
+		return LazyLock.force(value);
+	} })] satisfies [number[], number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<number>] = [Vec.first(LazyLock.force(COUNTED()))] satisfies [Option<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const local: LazyLock<RustString> = LazyLock.new((): RustString => {
+		return RustString.from("lock");
+	});
+	let v8!: Arguments;
+	const args15: [number | bigint, LazyLock<RustString>] = [IntegerCrossing.wideHybrid(RustString.len(LazyLock.force(local))), local] satisfies [number | bigint, LazyLock<RustString>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], LazyLock.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+export function main(): undefined {
+	onceCells();
+	lazyCells();
+	return;
+}
+export function panicCaseLazyCellPoisoned(): undefined {
+	const lazy: LazyCell<number> = LazyCell.new(pointed$1743228593190514389_121764);
+	const first: Result<number, Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): number => {
+		return LazyCell.force(lazy);
+	})[0], {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "bfabbf69c127423b5f0a6b59740603b4"
+	});
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [Result.isErr(first)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const args3: [number] = [LazyCell.force(lazy)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(first);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(first);
+			}
+		}
+	}
+}
+export function panicCaseOnceCellReentrantInit(): undefined {
+	const cell2: OnceCell<number> = OnceCell.new() satisfies OnceCell<number>;
+	const value: number = OnceCell.getOrInit(cell2, (): number => {
+		OnceCell.set(cell2, 1);
+		return 2;
+	});
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+const pointed$1743228593190514389_121764: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] = (): never => {
+	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
+};
+Island.registerValue("1743228593190514389:121764", pointed$1743228593190514389_121764);

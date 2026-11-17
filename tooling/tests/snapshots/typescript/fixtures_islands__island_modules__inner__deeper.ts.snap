@@ -2,14 +2,29 @@
 source: tooling/tests/generated.rs
 ---
 import "../../fixtures_islands.std-locations.ts";
-import { U32, Island, Location } from "@rydshift/mirror";
-import { island } from "../../fixtures_islands.island.ts";
+import { U8, U32, Discriminant, Location } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/islands/src/island_modules.rs", 20, 13);
 export function width(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:219"));
+	return U32.cast({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
 }
 function hidden(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:220"));
+	return U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align, "usize");
 }
 export function shown(): number {
 	return U32.Mul.mul(hidden(), 10, panicSite0);

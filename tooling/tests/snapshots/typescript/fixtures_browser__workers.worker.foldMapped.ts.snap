@@ -1,0 +1,107 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { U32, Island, Browser } from "@rydshift/mirror";
+import type { Iter, SliceMut, Wire, ZipIter, ChainIter } from "@rydshift/mirror";
+import { foldMapped as foldMapped2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(foldMapped2, Island.of<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>]>({
+	encode: (writer, value) => {
+		(Island.mapValues(Island.arrayIter(Island.of<[number, string]>({
+			encode: (writer2, value2) => {
+				Island.u32.encode(writer2, value2[0]);
+				Island.string.encode(writer2, value2[1]);
+			},
+			decode: (reader2) => {
+				return [Island.u32.decode(reader2), Island.string.decode(reader2)];
+			}
+		}), void 0), void 0, void 0) as Wire<Iter<string>>).encode(writer, value[0]);
+		(Island.steppedIter(Island.items(Island.of<[[number, number], number[] | SliceMut<number>]>({
+			encode: (writer4, value4) => {
+				Island.of<[number, number]>({
+					encode: (writer5, value5) => {
+						Island.u32.encode(writer5, value5[0]);
+						Island.u32.encode(writer5, value5[1]);
+					},
+					decode: (reader5) => {
+						return [Island.u32.decode(reader5), Island.u32.decode(reader5)];
+					}
+				}).encode(writer4, value4[0]);
+				Island.vec(Island.u32).encode(writer4, value4[1]);
+			},
+			decode: (reader4) => {
+				return [Island.of<[number, number]>({
+					encode: (writer6, value6) => {
+						Island.u32.encode(writer6, value6[0]);
+						Island.u32.encode(writer6, value6[1]);
+					},
+					decode: (reader6) => {
+						return [Island.u32.decode(reader6), Island.u32.decode(reader6)];
+					}
+				}).decode(reader4), Island.vec(Island.u32).decode(reader4)];
+			}
+		}), void 0, void 0, [Island.zipped(Island.items(Island.of<[number, number]>({
+			encode: (writer3, value3) => {
+				Island.u32.encode(writer3, value3[0]);
+				Island.u32.encode(writer3, value3[1]);
+			},
+			decode: (reader3) => {
+				return [Island.u32.decode(reader3), Island.u32.decode(reader3)];
+			}
+		}), void 0, void 0, []), Island.items(Island.vec(Island.u32), void 0, void 0, [Island.chained(Island.items(Island.vec(Island.u32), void 0, void 0, [Island.sliceWindows(Island.u32)]), Island.items(Island.vec(Island.u32), void 0, void 0, [Island.sliceWindows(Island.u32)]))]))])) as Wire<ZipIter<[number, number], number[] | SliceMut<number>>>).encode(writer, value[1]);
+		(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.chained(Island.items(Island.u32, void 0, void 0, []), Island.items(Island.u32, void 0, void 0, [Island.copiedItems(Island.items(Island.u32, void 0, void 0, []), (value7: number): number => {
+			return U32.Clone.clone(value7);
+		})]))])) as Wire<ChainIter<number>>).encode(writer, value[2]);
+	},
+	decode: (reader) => {
+		return [
+			(Island.mapValues(Island.arrayIter(Island.of<[number, string]>({
+				encode: (writer7, value8) => {
+					Island.u32.encode(writer7, value8[0]);
+					Island.string.encode(writer7, value8[1]);
+				},
+				decode: (reader7) => {
+					return [Island.u32.decode(reader7), Island.string.decode(reader7)];
+				}
+			}), void 0), void 0, void 0) as Wire<Iter<string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.of<[[number, number], number[] | SliceMut<number>]>({
+				encode: (writer9, value10) => {
+					Island.of<[number, number]>({
+						encode: (writer10, value11) => {
+							Island.u32.encode(writer10, value11[0]);
+							Island.u32.encode(writer10, value11[1]);
+						},
+						decode: (reader10) => {
+							return [Island.u32.decode(reader10), Island.u32.decode(reader10)];
+						}
+					}).encode(writer9, value10[0]);
+					Island.vec(Island.u32).encode(writer9, value10[1]);
+				},
+				decode: (reader9) => {
+					return [Island.of<[number, number]>({
+						encode: (writer11, value12) => {
+							Island.u32.encode(writer11, value12[0]);
+							Island.u32.encode(writer11, value12[1]);
+						},
+						decode: (reader11) => {
+							return [Island.u32.decode(reader11), Island.u32.decode(reader11)];
+						}
+					}).decode(reader9), Island.vec(Island.u32).decode(reader9)];
+				}
+			}), void 0, void 0, [Island.zipped(Island.items(Island.of<[number, number]>({
+				encode: (writer8, value9) => {
+					Island.u32.encode(writer8, value9[0]);
+					Island.u32.encode(writer8, value9[1]);
+				},
+				decode: (reader8) => {
+					return [Island.u32.decode(reader8), Island.u32.decode(reader8)];
+				}
+			}), void 0, void 0, []), Island.items(Island.vec(Island.u32), void 0, void 0, [Island.chained(Island.items(Island.vec(Island.u32), void 0, void 0, [Island.sliceWindows(Island.u32)]), Island.items(Island.vec(Island.u32), void 0, void 0, [Island.sliceWindows(Island.u32)]))]))])) as Wire<ZipIter<[number, number], number[] | SliceMut<number>>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.u32, void 0, void 0, [Island.chained(Island.items(Island.u32, void 0, void 0, []), Island.items(Island.u32, void 0, void 0, [Island.copiedItems(Island.items(Island.u32, void 0, void 0, []), (value13: number): number => {
+				return U32.Clone.clone(value13);
+			})]))])) as Wire<ChainIter<number>>).decode(reader)
+		];
+	}
+}), Island.u32);

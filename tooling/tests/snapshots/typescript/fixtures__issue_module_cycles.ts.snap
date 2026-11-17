@@ -2,14 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, Fmt, print, Vec } from "@rydshift/mirror";
+import { U32, RustString, Fmt, print, Vec } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { describe } from "./issue_module_cycles/first.ts";
 import { TABLE, total } from "./issue_module_cycles/second.ts";
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [describe()] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [describe()] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",

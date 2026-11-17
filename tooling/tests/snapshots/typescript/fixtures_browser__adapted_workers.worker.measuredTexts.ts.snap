@@ -1,0 +1,45 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { PathComponent, PathComponents, PathAncestors, SplitPaths, Wire, EncodeUtf16, FlatMapIter } from "@rydshift/mirror";
+import { measuredTexts as measuredTexts2 } from "./adapted_workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker(measuredTexts2, Island.of<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths]>({
+	encode: (writer, value) => {
+		(Island.steppedIter(Island.items(Island.char, void 0, void 0, [Island.flatMapped(Island.items(Island.char, void 0, void 0, []), Island.fixed(Island.escapeCharDefault), Island.items(Island.char, void 0, void 0, []), {
+			into: Island.iterableItself,
+			dropInner: void 0,
+			holds: void 0
+		}, Island.cloneShared())])) as Wire<FlatMapIter<string, Iterable<string>, string>>).encode(writer, value[0]);
+		(Island.steppedIter(Island.items(Island.u16, void 0, void 0, [Island.encodedUtf16()])) as Wire<EncodeUtf16>).encode(writer, value[1]);
+		(Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.flatMapped(Island.items(Island.u8, void 0, void 0, []), Island.fixed(Island.escapeByte), Island.items(Island.u8, void 0, void 0, []), {
+			into: Island.iterableItself,
+			dropInner: void 0,
+			holds: void 0
+		}, Island.cloneShared())])) as Wire<FlatMapIter<number, Iterable<number>, number>>).encode(writer, value[2]);
+		(Island.steppedIter(Island.items(Island.pathComponent, void 0, void 0, [Island.pathComponents()])) as Wire<PathComponents>).encode(writer, value[3]);
+		(Island.steppedIter(Island.items(Island.osBytes, void 0, void 0, [Island.pathAncestors()])) as Wire<PathAncestors>).encode(writer, value[4]);
+		(Island.steppedIter(Island.items(Island.osBuffer, void 0, void 0, [Island.splitPaths()])) as Wire<SplitPaths>).encode(writer, value[5]);
+	},
+	decode: (reader) => {
+		return [
+			(Island.steppedIter(Island.items(Island.char, void 0, void 0, [Island.flatMapped(Island.items(Island.char, void 0, void 0, []), Island.fixed(Island.escapeCharDefault), Island.items(Island.char, void 0, void 0, []), {
+				into: Island.iterableItself,
+				dropInner: void 0,
+				holds: void 0
+			}, Island.cloneShared())])) as Wire<FlatMapIter<string, Iterable<string>, string>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.u16, void 0, void 0, [Island.encodedUtf16()])) as Wire<EncodeUtf16>).decode(reader),
+			(Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.flatMapped(Island.items(Island.u8, void 0, void 0, []), Island.fixed(Island.escapeByte), Island.items(Island.u8, void 0, void 0, []), {
+				into: Island.iterableItself,
+				dropInner: void 0,
+				holds: void 0
+			}, Island.cloneShared())])) as Wire<FlatMapIter<number, Iterable<number>, number>>).decode(reader),
+			(Island.steppedIter(Island.items(Island.pathComponent, void 0, void 0, [Island.pathComponents()])) as Wire<PathComponents>).decode(reader),
+			(Island.steppedIter(Island.items(Island.osBytes, void 0, void 0, [Island.pathAncestors()])) as Wire<PathAncestors>).decode(reader),
+			(Island.steppedIter(Island.items(Island.osBuffer, void 0, void 0, [Island.splitPaths()])) as Wire<SplitPaths>).decode(reader)
+		];
+	}
+}), Island.u32);
