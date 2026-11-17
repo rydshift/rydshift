@@ -24,7 +24,9 @@ export {
 	takenBy as taken,
 } from "../closure.ts";
 export {
+	mapBorrowed,
 	mapDeque,
+	mapGuarded,
 	mapHashEntry,
 	mapHashKeys,
 	mapHashSet,

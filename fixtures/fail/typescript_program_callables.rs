@@ -1,7 +1,8 @@
 //@ backend: typescript
 #![feature(fn_traits, unboxed_closures)]
 // A value of the program's that implements a function trait, handed to or given back by generic
-// code that takes it as a function inside a borrow of a cell's value, a guard of the cell's slot.
+// code that takes it as a function inside a range, a field of the standard library's that nothing
+// turns in place.
 
 pub struct Adder {
     pub step: u32,
@@ -27,23 +28,21 @@ impl Fn<(u32,)> for Adder {
     }
 }
 
-fn borrowed<F: Fn(u32) -> u32>(cell: &std::cell::RefCell<F>) -> std::cell::Ref<'_, F> {
-    cell.borrow()
+fn ranged<F: Fn(u32) -> u32>(start: F, end: F) -> std::ops::Range<F> {
+    start..end
 }
 
-pub fn given_back_borrow() -> u32 {
-    let cell = std::cell::RefCell::new(Adder { step: 1 });
-    let step = borrowed(&cell);
+pub fn given_back_range() -> u32 {
+    let steps = ranged(Adder { step: 1 }, Adder { step: 2 });
     //~^ ERROR rydshift: a value of the program's that implements a function trait, given back by generic code that takes it as a function inside what no conversion of it is written of
-    step.step
+    steps.end.step
 }
 
-fn applied<F: Fn(u32) -> u32>(step: std::cell::Ref<'_, F>) -> u32 {
-    (*step)(1)
+fn applied<F: Fn(u32) -> u32>(steps: std::ops::Range<F>) -> u32 {
+    (steps.start)(1)
 }
 
-pub fn handed_borrow() -> u32 {
-    let cell = std::cell::RefCell::new(Adder { step: 2 });
-    applied(cell.borrow())
+pub fn handed_range() -> u32 {
+    applied(Adder { step: 2 }..Adder { step: 3 })
     //~^ ERROR rydshift: a value of the program's that implements a function trait, handed to generic code that takes it as a function inside what no conversion of it is written of
 }

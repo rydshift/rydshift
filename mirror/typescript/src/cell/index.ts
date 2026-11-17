@@ -1,11 +1,13 @@
 import type {
 	BorrowError as BorrowErrorObject,
 	BorrowMutError as BorrowMutErrorObject,
-	BorrowRef as BorrowRefObject,
-	BorrowRefMut as BorrowRefMutObject,
 	Cell as CellObject,
 	RefCell as RefCellObject,
 } from "./cell.ts";
+import type {
+	BorrowRef as BorrowRefObject,
+	BorrowRefMut as BorrowRefMutObject,
+} from "./borrow-guards.ts";
 import type { LazyCell as LazyCellObject, OnceCell as OnceCellObject } from "./once.ts";
 
 export * as Cell from "./namespaces/cell.ts";

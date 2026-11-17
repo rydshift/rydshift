@@ -3,6 +3,8 @@
 // collection that orders or hashes what it holds reads each through the function made of it, by
 // records that read the value it holds.
 
+import type { BorrowRef, BorrowRefMut } from "../cell/borrow-guards.ts";
+import type { MutexGuard, RwLockReadGuard, RwLockWriteGuard } from "../sync/sync.ts";
 import type { BinaryHeap } from "../collections/binary-heap/binary-heap.ts";
 import { type BTreeMap, handles, valuesMut as treeValues } from "../collections/btree-map/btree-map.ts";
 import { keyAt } from "../collections/btree-map/tree/node.ts";
@@ -86,4 +88,17 @@ export function mapHashEntry<K, V>(entry: HashEntry<K, V>, mapping: Mapping<V>):
 /** Each value of the map a tree map's entry reaches, the entry's own among them. */
 export function mapTreeEntry<K, V>(entry: BTreeEntry<K, V>, mapping: Mapping<V>): undefined {
   mapTreeValues(entry.map, mapping);
+}
+
+/** Turns the value a cell's guard lends, in place, where the guard lends it. */
+export function mapBorrowed<T>(guard: BorrowRef<T> | BorrowRefMut<T>, mapping: Mapping<T>): undefined {
+  guard.borrow.turn(mapping);
+}
+
+/** Turns the value a lock's guard lends, which the lock holds. */
+export function mapGuarded<T>(
+  guard: MutexGuard<T> | RwLockReadGuard<T> | RwLockWriteGuard<T>,
+  mapping: Mapping<T>,
+): undefined {
+  Reflect.set(guard.owner, "value", mapping(guard.owner.value));
 }

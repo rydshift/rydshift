@@ -1,11 +1,8 @@
 import {
 	type Cell,
 	type RefCell,
-	type BorrowRefMut,
 	borrowMut,
 	borrowRefCell,
-	dropBorrowRef,
-	dropBorrowRefMut,
 	get as getCell,
 	newCell,
 	newRefCell,
@@ -15,6 +12,11 @@ import {
 	takeCell,
 	takeRefCell,
 } from "../cell/cell.ts";
+import {
+	type BorrowRefMut,
+	dropBorrowRef,
+	dropBorrowRefMut,
+} from "../cell/borrow-guards.ts";
 import { err, ok } from "../result/result.ts";
 import { FORMATTED, panic, unwinding } from "../lang/panic.ts";
 import type { Glue } from "../lang/closure.ts";

@@ -9,4 +9,4 @@ export {
 	mapObjectToRef,
 	mapRefToObject,
 	derefMutBorrowRefMut as derefMut,
-} from "../cell.ts";
+} from "../borrow-guards.ts";

@@ -9,6 +9,15 @@ import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Glue } from "../lang/closure.ts";
+import {
+  type BorrowOwner,
+  BorrowRef,
+  BorrowRefMut,
+  dropBorrowRef,
+  dropBorrowRefMut,
+  rootBorrowRef,
+  rootBorrowRefMut,
+} from "./borrow-guards.ts";
 import type {
   Clone,
   Debug,
@@ -123,175 +132,6 @@ export const DebugBorrowMutError: Debug<BorrowMutError> = {
 export const DisplayBorrowMutError: Display<BorrowMutError> = {
   fmt: (_value, formatter) => pad(formatter, "RefCell already borrowed"),
 };
-
-/** What a guard changes of the cell it borrows from. */
-interface BorrowOwner {
-  sharedBorrows: number;
-  mutableBorrowed: boolean;
-}
-
-type SharedBorrow<T> = {
-  owner: BorrowOwner;
-  read: () => T;
-};
-
-/**
- * A method, so a guard of a value is one of the trait object it is unsized to, whose value is
- * of a type the guard does not name.
- */
-type MutableBorrow<T> = SharedBorrow<T> & {
-  write(value: T): void;
-};
-
-export class BorrowRef<T> {
-
-  active = true;
-
-  constructor(public readonly borrow: SharedBorrow<T>) {}
-
-  get v(): T {
-    return this.borrow.read();
-  }
-}
-
-/** A shared guard formats, compares and hashes as the value it guards. */
-export function DebugBorrowRef<T>(inner: Debug<T>): Debug<BorrowRef<T>> {
-  return { fmt: (guard, formatter) => inner.fmt(guard.v, formatter) };
-}
-
-export function DisplayBorrowRef<T>(inner: Display<T>): Display<BorrowRef<T>> {
-  return { fmt: (guard, formatter) => inner.fmt(guard.v, formatter) };
-}
-
-export function rootBorrowRef<T>(owner: RefCell<T>): BorrowRef<T> {
-  return new BorrowRef({
-    owner,
-    read: () => read(owner),
-  });
-}
-
-export function clone<T>(source: BorrowRef<T>): BorrowRef<T> {
-  retainShared(source.borrow.owner);
-  return new BorrowRef(source.borrow);
-}
-
-export function map<T, U>(source: BorrowRef<T>, operation: (value: T) => U): BorrowRef<U> {
-  const mapped = operation(source.v);
-  const borrow: SharedBorrow<U> = {
-    owner: source.borrow.owner,
-    read: () => mapped,
-  };
-  transferBorrowRef(source);
-  return new BorrowRef(borrow);
-}
-
-export function dropBorrowRef<T>(self: BorrowRef<T>): undefined {
-  if (!self.active) return;
-  self.active = false;
-  releaseShared(self.borrow.owner);
-}
-
-export function transferBorrowRef<T>(self: BorrowRef<T>): undefined {
-  self.active = false;
-}
-
-export class BorrowRefMut<T> implements Ref<T> {
-  /** A mutable guard is a `Ref` place to the value it guards. */
-  readonly [REF_BRAND] = true;
-
-  active = true;
-
-  constructor(public readonly borrow: MutableBorrow<T>) {}
-
-  get v(): T {
-    return this.borrow.read();
-  }
-
-  set v(value: T) {
-    this.borrow.write(value);
-  }
-}
-
-/** The mutable target of `RefMut<T>`, whether generic code lends the guard directly or by place. */
-export function derefMutBorrowRefMut<T>(value: BorrowRefMut<T> | Ref<BorrowRefMut<T>>): BorrowRefMut<T> {
-  return value instanceof BorrowRefMut ? value : value.v;
-}
-
-export function DebugBorrowRefMut<T>(inner: Debug<T>): Debug<BorrowRefMut<T>> {
-  return { fmt: (guard, formatter) => inner.fmt(guard.v, formatter) };
-}
-
-export function DisplayBorrowRefMut<T>(inner: Display<T>): Display<BorrowRefMut<T>> {
-  return { fmt: (guard, formatter) => inner.fmt(guard.v, formatter) };
-}
-
-export function rootBorrowRefMut<T>(owner: RefCell<T>): BorrowRefMut<T> {
-  return new BorrowRefMut({
-    owner,
-    read: () => read(owner),
-    write: (value: T) => writeValue(owner, value),
-  });
-}
-
-export function mapRef<T, U>(source: BorrowRefMut<T>, operation: (value: Ref<T>) => Ref<U>): BorrowRefMut<U> {
-  const mapped = operation(source);
-  const borrow: MutableBorrow<U> = {
-    owner: source.borrow.owner,
-    read: () => mapped.v,
-    write: (value: U) => {
-      mapped.v = value;
-    },
-  };
-  transferBorrowRefMut(source);
-  return new BorrowRefMut(borrow);
-}
-
-export function mapObject<T, U>(source: BorrowRefMut<T>, operation: (value: T) => U): BorrowRefMut<U> {
-  const mapped = operation(source.v);
-  const borrow: MutableBorrow<U> = {
-    owner: source.borrow.owner,
-    read: () => mapped,
-    write: () => panic("rydshift: cannot replace an object-like RefMut projection"),
-  };
-  transferBorrowRefMut(source);
-  return new BorrowRefMut(borrow);
-}
-
-/** A value-like part of an object: the closure takes the object and borrows the part. */
-export function mapObjectToRef<T, U>(source: BorrowRefMut<T>, operation: (value: T) => Ref<U>): BorrowRefMut<U> {
-  const mapped = operation(source.v);
-  const borrow: MutableBorrow<U> = {
-    owner: source.borrow.owner,
-    read: () => mapped.v,
-    write: (value: U) => {
-      mapped.v = value;
-    },
-  };
-  transferBorrowRefMut(source);
-  return new BorrowRefMut(borrow);
-}
-
-/** An object reached through a value-like one: the closure takes the place and gives the object. */
-export function mapRefToObject<T, U>(source: BorrowRefMut<T>, operation: (value: Ref<T>) => U): BorrowRefMut<U> {
-  const mapped = operation(source);
-  const borrow: MutableBorrow<U> = {
-    owner: source.borrow.owner,
-    read: () => mapped,
-    write: () => panic("rydshift: cannot replace an object-like RefMut projection"),
-  };
-  transferBorrowRefMut(source);
-  return new BorrowRefMut(borrow);
-}
-
-export function dropBorrowRefMut<T>(self: BorrowRefMut<T>): undefined {
-  if (!self.active) return;
-  self.active = false;
-  releaseMutable(self.borrow.owner);
-}
-
-export function transferBorrowRefMut<T>(self: BorrowRefMut<T>): undefined {
-  self.active = false;
-}
 
 export class RefCell<T> {
   sharedBorrows = 0;

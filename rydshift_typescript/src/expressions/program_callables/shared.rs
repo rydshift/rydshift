@@ -38,7 +38,7 @@ const fn turn(position: usize, method: ClosureMethod, remade: bool) -> Turn {
 }
 
 /// The containers turned in place, and how each of their type arguments is.
-const IN_PLACE: [(StdType, &[Turn]); 26] = [
+const IN_PLACE: [(StdType, &[Turn]); 31] = [
     (StdType::Rc, &[turn(0, ClosureMethod::MapShared, false)]),
     (StdType::Weak, &[turn(0, ClosureMethod::MapWeak, false)]),
     (StdType::Cell, &[turn(0, ClosureMethod::MapHeld, false)]),
@@ -48,16 +48,53 @@ const IN_PLACE: [(StdType, &[Turn]); 26] = [
     (StdType::LazyCell, &[turn(0, ClosureMethod::MapLazy, false)]),
     (StdType::LazyLock, &[turn(0, ClosureMethod::MapLazy, false)]),
     (StdType::Reverse, &[turn(0, ClosureMethod::MapFirst, false)]),
-    (StdType::AssertUnwindSafe, &[turn(0, ClosureMethod::MapFirst, false)]),
+    (
+        StdType::AssertUnwindSafe,
+        &[turn(0, ClosureMethod::MapFirst, false)],
+    ),
     (StdType::Cow, &[turn(0, ClosureMethod::MapFirst, false)]),
     (StdType::RefCell, &[turn(0, ClosureMethod::MapHeld, false)]),
+    // A guard turns what it lends where it lends it: a cell's through its borrow, a lock's in the
+    // lock.
+    (StdType::Ref, &[turn(0, ClosureMethod::MapBorrowed, false)]),
+    (
+        StdType::RefMut,
+        &[turn(0, ClosureMethod::MapBorrowed, false)],
+    ),
+    (
+        StdType::MutexGuard,
+        &[turn(0, ClosureMethod::MapGuarded, false)],
+    ),
+    (
+        StdType::RwLockReadGuard,
+        &[turn(0, ClosureMethod::MapGuarded, false)],
+    ),
+    (
+        StdType::RwLockWriteGuard,
+        &[turn(0, ClosureMethod::MapGuarded, false)],
+    ),
     (StdType::Mutex, &[turn(0, ClosureMethod::MapHeld, false)]),
     (StdType::RwLock, &[turn(0, ClosureMethod::MapHeld, false)]),
-    (StdType::VecDeque, &[turn(0, ClosureMethod::MapDeque, false)]),
-    (StdType::LinkedList, &[turn(0, ClosureMethod::MapList, false)]),
-    (StdType::BinaryHeap, &[turn(0, ClosureMethod::MapHeap, true)]),
-    (StdType::HashSet, &[turn(0, ClosureMethod::MapHashSet, true)]),
-    (StdType::BTreeSet, &[turn(0, ClosureMethod::MapTreeSet, true)]),
+    (
+        StdType::VecDeque,
+        &[turn(0, ClosureMethod::MapDeque, false)],
+    ),
+    (
+        StdType::LinkedList,
+        &[turn(0, ClosureMethod::MapList, false)],
+    ),
+    (
+        StdType::BinaryHeap,
+        &[turn(0, ClosureMethod::MapHeap, true)],
+    ),
+    (
+        StdType::HashSet,
+        &[turn(0, ClosureMethod::MapHashSet, true)],
+    ),
+    (
+        StdType::BTreeSet,
+        &[turn(0, ClosureMethod::MapTreeSet, true)],
+    ),
     (
         StdType::HashMap,
         &[
@@ -66,12 +103,30 @@ const IN_PLACE: [(StdType, &[Turn]); 26] = [
         ],
     ),
     // An entry reaches its map's values, its own among them.
-    (StdType::HashEntry(EntryVariant::Entry), &[turn(1, ClosureMethod::MapHashEntry, false)]),
-    (StdType::HashEntry(EntryVariant::Occupied), &[turn(1, ClosureMethod::MapHashEntry, false)]),
-    (StdType::HashEntry(EntryVariant::Vacant), &[turn(1, ClosureMethod::MapHashEntry, false)]),
-    (StdType::BTreeEntry(EntryVariant::Entry), &[turn(1, ClosureMethod::MapTreeEntry, false)]),
-    (StdType::BTreeEntry(EntryVariant::Occupied), &[turn(1, ClosureMethod::MapTreeEntry, false)]),
-    (StdType::BTreeEntry(EntryVariant::Vacant), &[turn(1, ClosureMethod::MapTreeEntry, false)]),
+    (
+        StdType::HashEntry(EntryVariant::Entry),
+        &[turn(1, ClosureMethod::MapHashEntry, false)],
+    ),
+    (
+        StdType::HashEntry(EntryVariant::Occupied),
+        &[turn(1, ClosureMethod::MapHashEntry, false)],
+    ),
+    (
+        StdType::HashEntry(EntryVariant::Vacant),
+        &[turn(1, ClosureMethod::MapHashEntry, false)],
+    ),
+    (
+        StdType::BTreeEntry(EntryVariant::Entry),
+        &[turn(1, ClosureMethod::MapTreeEntry, false)],
+    ),
+    (
+        StdType::BTreeEntry(EntryVariant::Occupied),
+        &[turn(1, ClosureMethod::MapTreeEntry, false)],
+    ),
+    (
+        StdType::BTreeEntry(EntryVariant::Vacant),
+        &[turn(1, ClosureMethod::MapTreeEntry, false)],
+    ),
     (
         StdType::BTreeMap,
         &[
@@ -194,7 +249,10 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let mut value = value;
-        for (position, method) in [(0, OptionResultMethod::Map), (1, OptionResultMethod::MapErr)] {
+        for (position, method) in [
+            (0, OptionResultMethod::Map),
+            (1, OptionResultMethod::MapErr),
+        ] {
             let (Some(held), Some(made)) = (held.get(position), made.get(position)) else {
                 continue;
             };
@@ -271,7 +329,12 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// What makes the function generic code takes of a value of type `made`, which a record a
     /// collection hashes or orders by writes through a borrow with.
-    pub(super) fn callable_remake(&self, made: &Type, call: &Call, span: SpanId) -> JsExpression<'a> {
+    pub(super) fn callable_remake(
+        &self,
+        made: &Type,
+        call: &Call,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         let js = &self.js;
         let name = self.temp("value");
         let mut remade = None;

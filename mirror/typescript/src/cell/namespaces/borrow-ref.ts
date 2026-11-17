@@ -6,4 +6,4 @@ export {
 	rootBorrowRef as root,
 	clone,
 	map,
-} from "../cell.ts";
+} from "../borrow-guards.ts";

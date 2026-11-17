@@ -120,7 +120,11 @@ pub fn given_back() {
     println!("calls {}", kept.calls);
     let (first, rest) = held_inside(Adder { step: 1, calls: 0 }, Adder { step: 2, calls: 0 });
     let first_step = first.map_or(0, |adder| adder.step);
-    println!("{} {}", first_step, rest.iter().map(|adder| adder.step).sum::<u32>());
+    println!(
+        "{} {}",
+        first_step,
+        rest.iter().map(|adder| adder.step).sum::<u32>()
+    );
 }
 
 /// What holds a function it applies, generic at it.
@@ -150,6 +154,10 @@ fn applied_either<F: Fn(u32) -> u32>(either: &Either<F>) -> u32 {
     }
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the fixture hands generic code a borrowed vector of the program's values"
+)]
 fn applied_borrowed_each<F: Fn(u32) -> u32>(steps: &Vec<F>, value: u32) -> u32 {
     steps.iter().fold(value, |sum, step| step(sum))
 }
@@ -180,18 +188,33 @@ pub fn held_in_fields() {
     let (applied, holder) = applied_held(holder, 1);
     println!("{applied} {} {}", holder.label, holder.step.step);
     println!("{}", applied_lent(&holder, 10));
-    println!("{}", applied_either(&Either::First(Adder { step: 2, calls: 0 })));
-    println!("{}", applied_either(&Either::Second(40, Adder { step: 2, calls: 0 })));
+    println!(
+        "{}",
+        applied_either(&Either::First(Adder { step: 2, calls: 0 }))
+    );
+    println!(
+        "{}",
+        applied_either(&Either::Second(40, Adder { step: 2, calls: 0 }))
+    );
     let mut steps = vec![
         Adder { step: 1, calls: 0 },
         Adder { step: 10, calls: 0 },
-        Adder { step: 100, calls: 0 },
+        Adder {
+            step: 100,
+            calls: 0,
+        },
     ];
     println!("{}", applied_borrowed_each(&steps, 0));
     println!("{} {}", reordered(&mut steps), steps.len());
-    println!("{:?}", steps.iter().map(|adder| adder.step).collect::<Vec<_>>());
+    println!(
+        "{:?}",
+        steps.iter().map(|adder| adder.step).collect::<Vec<_>>()
+    );
     println!("{}", applied_slice(&mut steps));
-    println!("{:?}", steps.iter().map(|adder| adder.step).collect::<Vec<_>>());
+    println!(
+        "{:?}",
+        steps.iter().map(|adder| adder.step).collect::<Vec<_>>()
+    );
 }
 
 /// A chain of steps, each holding the rest: a type that holds itself.
@@ -235,7 +258,10 @@ pub fn held_in_chains() {
         rest: Some(Box::new(Chain {
             step: Adder { step: 10, calls: 0 },
             rest: Some(Box::new(Chain {
-                step: Adder { step: 100, calls: 0 },
+                step: Adder {
+                    step: 100,
+                    calls: 0,
+                },
                 rest: None,
             })),
         })),
@@ -359,7 +385,10 @@ pub fn held_in_std_containers() {
     let lock = Mutex::new(adder(4));
     println!("{}", applied_locked(&lock, 10));
     let (total, queue) = applied_queue(VecDeque::from([adder(1), adder(10)]), 0);
-    println!("{total} {:?}", queue.iter().map(|step| step.step).collect::<Vec<_>>());
+    println!(
+        "{total} {:?}",
+        queue.iter().map(|step| step.step).collect::<Vec<_>>()
+    );
     let list: LinkedList<Adder> = [adder(5), adder(6)].into_iter().collect();
     println!("{} {}", applied_list(&list, 0), list.len());
     let named = HashMap::from([("one", adder(1)), ("two", adder(2))]);
@@ -389,7 +418,10 @@ pub fn held_in_std_containers() {
     println!("{} {steps:?}", set.len());
     let tree = BTreeSet::from([adder(30), adder(10), adder(20)]);
     println!("{:?} {}", applied_ordered(&tree, 1), tree.len());
-    println!("{:?}", largest(BinaryHeap::from([adder(3), adder(9), adder(5)])));
+    println!(
+        "{:?}",
+        largest(BinaryHeap::from([adder(3), adder(9), adder(5)]))
+    );
     let weak = downgraded(&shared);
     println!("{:?}", weak.upgrade().map(|step| step.step));
     let Reverse(back) = reversed(adder(11));
@@ -397,7 +429,9 @@ pub fn held_in_std_containers() {
     println!("{}", applied_unwrapped(ManuallyDrop::new(adder(12)), 1));
 }
 
-fn entered<F: Fn(u32) -> u32>(steps: &mut HashMap<u32, F>) -> std::collections::hash_map::Entry<'_, u32, F> {
+fn entered<F: Fn(u32) -> u32>(
+    steps: &mut HashMap<u32, F>,
+) -> std::collections::hash_map::Entry<'_, u32, F> {
     steps.entry(1)
 }
 
@@ -413,10 +447,38 @@ pub fn held_in_entries() {
     let mut steps = HashMap::from([(1, Adder { step: 3, calls: 0 })]);
     println!("{}", applied_entry(steps.entry(1)));
     match entered(&mut steps) {
-        std::collections::hash_map::Entry::Occupied(occupied) => println!("{}", occupied.get().step),
+        std::collections::hash_map::Entry::Occupied(occupied) => {
+            println!("{}", occupied.get().step)
+        }
         std::collections::hash_map::Entry::Vacant(_) => println!("vacant"),
     }
     println!("{}", applied_entry(steps.entry(2)));
+}
+
+fn borrowed<F: Fn(u32) -> u32>(cell: &RefCell<F>) -> std::cell::Ref<'_, F> {
+    cell.borrow()
+}
+
+fn applied_borrow<F: Fn(u32) -> u32>(step: std::cell::Ref<'_, F>) -> u32 {
+    (*step)(1)
+}
+
+fn applied_lock<F: Fn(u32) -> u32>(guard: std::sync::MutexGuard<'_, F>) -> u32 {
+    (*guard)(2)
+}
+
+/// Held in a cell's guard and a lock's, handed to generic code and given back by it.
+pub fn held_in_guards() {
+    let cell = RefCell::new(Adder { step: 4, calls: 0 });
+    println!("{}", applied_borrow(cell.borrow()));
+    let step = borrowed(&cell);
+    println!("{}", step.step);
+    drop(step);
+    println!("{}", cell.borrow().step);
+    let lock = Mutex::new(Adder { step: 5, calls: 0 });
+    if let Ok(guard) = lock.lock() {
+        println!("{}", applied_lock(guard));
+    }
 }
 
 /// What says when it is dropped.
@@ -468,5 +530,6 @@ pub fn main() {
     held_in_chains();
     held_in_std_containers();
     held_in_entries();
+    held_in_guards();
     dropped_by_generic_code();
 }
