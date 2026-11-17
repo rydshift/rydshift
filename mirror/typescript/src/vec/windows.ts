@@ -132,7 +132,7 @@ type Copied = "Windows" | "Chunks" | "ChunksExact";
 
 function copies<T>(values: Slice<T>, size: number, windowed: Copied): T[][] {
   const array = arrayOf(values);
-  if (windowed !== "Windows") return chunkStarts(array.length, size, windowed === "Chunks").map((start) => array.slice(start, start + size));
+  if (windowed !== "Windows") return chunkStarts(array.length, size, windowed === "ChunksExact").map((start) => array.slice(start, start + size));
   const result: T[][] = [];
   for (let index = 0; index + size <= array.length; index += 1) result.push(array.slice(index, index + size));
   return result;
