@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::borrowed_buf::BorrowedBufFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -34,9 +34,7 @@ impl<'a> TsCodegen<'_, 'a> {
             BorrowedBufFunction::CursorReborrow => {
                 (RuntimeValue::BorrowedCursor, "reborrow", false)
             }
-            BorrowedBufFunction::CursorCapacity => {
-                (RuntimeValue::BorrowedCursor, "capacity", true)
-            }
+            BorrowedBufFunction::CursorCapacity => (RuntimeValue::BorrowedCursor, "capacity", true),
             BorrowedBufFunction::CursorWritten => (RuntimeValue::BorrowedCursor, "written", true),
             BorrowedBufFunction::CursorIsInit => (RuntimeValue::BorrowedCursor, "isInit", false),
             BorrowedBufFunction::CursorSetInit => (RuntimeValue::BorrowedCursor, "setInit", false),
@@ -45,11 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
             BorrowedBufFunction::CursorWithUnfilledBuf => {
                 (RuntimeValue::BorrowedCursor, "withUnfilledBuf", false)
             }
-            // How many more are filled, which the runtime counts as a number.
             BorrowedBufFunction::CursorAdvance | BorrowedBufFunction::CursorAdvanceChecked => {
-                if let Some(count) = values.pop() {
-                    values.push(self.runtime_index(count, &Type::Int(IntType::Usize)));
-                }
                 let member = if function == BorrowedBufFunction::CursorAdvance {
                     "advance"
                 } else {
@@ -69,13 +63,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(element) = element else {
                     return self.rejected(span, "rydshift: a cursor of no element type");
                 };
-                values.push(self.js.arrow_expr(Vec::new(), self.default_value(element, span)));
+                values.push(
+                    self.js
+                        .arrow_expr(Vec::new(), self.default_value(element, span)),
+                );
                 (RuntimeValue::BorrowedCursor, "ensureInit", false)
             }
         };
-        let called = self
-            .js
-            .call(self.runtime_member(namespace, member), values);
+        let called = self.js.call(self.runtime_member(namespace, member), values);
         if counts {
             return self.runtime_index_held(called);
         }

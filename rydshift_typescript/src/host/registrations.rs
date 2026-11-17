@@ -13,6 +13,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::expressions::calls::SiteLayouts;
 use super::super::expressions::closures::{Closure, Crossing};
 use super::super::expressions::coercions::copies::place_key;
 use super::super::runtime::island::IslandMember;
@@ -27,7 +28,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// For each instance of each generic function of `values`, each value it makes evaluated
     /// where its type parameters are bound to what a call of it at the instance hands it, which
     /// registers the value for the instance.
-    pub(super) fn value_registrations_of(&self, values: &[(SymbolId, Expression)]) -> Vec<Statement<'a>> {
+    pub(super) fn value_registrations_of(
+        &self,
+        values: &[(SymbolId, Expression)],
+    ) -> Vec<Statement<'a>> {
         let js = &self.js;
         let mut functions: Vec<SymbolId> = values.iter().map(|(within, _)| *within).collect();
         functions.dedup();
@@ -48,11 +52,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             else {
                 continue;
             };
-            let span = self
-                .krate
-                .symbols
-                .get(function)
-                .map(|symbol| symbol.span);
+            let span = self.krate.symbols.get(function).map(|symbol| symbol.span);
             let Some(span) = span else {
                 continue;
             };
@@ -69,17 +69,28 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     self.function_made(declaration.function, declaration.parent_generics, &made);
                 let mut arguments: Vec<JsExpression<'a>> =
                     parameters.iter().map(|_| self.unhanded_value()).collect();
-                arguments.extend(self.generic_arguments(&instance.enclosing, function, span));
+                arguments.extend(self.generic_arguments_at(
+                    &instance.enclosing,
+                    function,
+                    span,
+                    SiteLayouts::Own,
+                ));
                 statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
             }
             // What evaluates them at any instance, for a crate that links this one to register
             // the instances it makes.
-            let maker = self.function_made(declaration.function, declaration.parent_generics, &made);
+            let maker =
+                self.function_made(declaration.function, declaration.parent_generics, &made);
             statements.push(js.expr_stmt(js.call(
                 self.island_member(IslandMember::RegisterMaker),
                 [
                     js.string(&values_place(function)),
-                    JsExpression::new_ts_as_expression(SPAN, js.function_expr(maker), js.ty_never(), js),
+                    JsExpression::new_ts_as_expression(
+                        SPAN,
+                        js.function_expr(maker),
+                        js.ty_never(),
+                        js,
+                    ),
                 ],
             )));
         }
@@ -91,7 +102,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// linked crate's module evaluates them at that instance, written in the crate's root module.
     pub(super) fn linked_value_registrations(&self) -> Vec<Statement<'a>> {
         let js = &self.js;
-        if self.krate.modules.first().is_none_or(|root| root.id != self.module.id) {
+        if self
+            .krate
+            .modules
+            .first()
+            .is_none_or(|root| root.id != self.module.id)
+        {
             return Vec::new();
         }
         let mut statements = Vec::new();
@@ -102,16 +118,18 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ) else {
                 continue;
             };
-            let Code::Body {
-                params: values, ..
-            } = &declaration.function.code
-            else {
+            let Code::Body { params: values, .. } = &declaration.function.code else {
                 continue;
             };
             for instance in &linked.instances {
                 let mut handed = vec![js.string(&values_place(linked.function))];
                 handed.extend(values.iter().map(|_| self.unhanded_value()));
-                handed.extend(self.generic_arguments(&instance.enclosing, linked.function, symbol.span));
+                handed.extend(self.generic_arguments_at(
+                    &instance.enclosing,
+                    linked.function,
+                    symbol.span,
+                    SiteLayouts::Own,
+                ));
                 statements.push(js.expr_stmt(
                     js.call(self.island_member(IslandMember::RegisterMadeValues), handed),
                 ));
@@ -123,7 +141,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// For each instance of the generic function each of `closures` is written in, the
     /// function that makes it, registered where the function's type parameters are bound to
     /// what a call of it at the instance hands it.
-    pub(super) fn closure_registrations(&self, closures: &[(SymbolId, Expression)]) -> Vec<Statement<'a>> {
+    pub(super) fn closure_registrations(
+        &self,
+        closures: &[(SymbolId, Expression)],
+    ) -> Vec<Statement<'a>> {
         let js = &self.js;
         let mut statements = Vec::new();
         for (within, closure) in closures {
@@ -148,10 +169,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ) else {
                 continue;
             };
-            let Code::Body {
-                params: values, ..
-            } = &declaration.function.code
-            else {
+            let Code::Body { params: values, .. } = &declaration.function.code else {
                 continue;
             };
             for instance in &instances.instances {
@@ -175,7 +193,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     self.function_made(declaration.function, declaration.parent_generics, &made);
                 let mut arguments: Vec<JsExpression<'a>> =
                     values.iter().map(|_| self.unhanded_value()).collect();
-                arguments.extend(self.generic_arguments(&instance.enclosing, *within, closure.span));
+                arguments.extend(self.generic_arguments_at(
+                    &instance.enclosing,
+                    *within,
+                    closure.span,
+                    SiteLayouts::Own,
+                ));
                 statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
             }
             // What makes it at any instance, for a crate that links this one to register the
@@ -196,7 +219,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     Crossing::Exported(instances),
                 )
             };
-            let maker = self.function_made(declaration.function, declaration.parent_generics, &exported);
+            let maker =
+                self.function_made(declaration.function, declaration.parent_generics, &exported);
             statements.push(js.expr_stmt(js.call(
                 self.island_member(IslandMember::RegisterMaker),
                 [
@@ -219,7 +243,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// crate's module makes it at that instance, written in the crate's root module.
     pub(super) fn linked_closure_registrations(&self) -> Vec<Statement<'a>> {
         let js = &self.js;
-        if self.krate.modules.first().is_none_or(|root| root.id != self.module.id) {
+        if self
+            .krate
+            .modules
+            .first()
+            .is_none_or(|root| root.id != self.module.id)
+        {
             return Vec::new();
         }
         let mut statements = Vec::new();
@@ -240,10 +269,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let Some(declaration) = self.index.function(within) else {
                     continue;
                 };
-                let Code::Body {
-                    params: values, ..
-                } = &declaration.function.code
-                else {
+                let Code::Body { params: values, .. } = &declaration.function.code else {
                     continue;
                 };
                 let mut finder = ClosureAt {
@@ -273,10 +299,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     self.message_wire(&captured, &[], written.span),
                 ];
                 handed.extend(values.iter().map(|_| self.unhanded_value()));
-                handed.extend(self.generic_arguments(&instance.enclosing, within, written.span));
-                statements.push(js.expr_stmt(
-                    js.call(self.island_member(IslandMember::RegisterMadeClosure), handed),
+                handed.extend(self.generic_arguments_at(
+                    &instance.enclosing,
+                    within,
+                    written.span,
+                    SiteLayouts::Own,
                 ));
+                statements.push(js.expr_stmt(js.call(
+                    self.island_member(IslandMember::RegisterMadeClosure),
+                    handed,
+                )));
             }
         }
         statements

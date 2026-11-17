@@ -24,6 +24,7 @@ use rydshift_ir::references::item_symbols;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+use super::super::expressions::calls::SiteLayouts;
 use super::super::js::Param as JsParam;
 use super::super::paths::{
     module_file, registrations_file, relative_specifier, styled_address, worker_file,
@@ -342,7 +343,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.function_returning(declaration.function, declaration.parent_generics, closure);
         let mut arguments: Vec<JsExpression<'a>> =
             params.iter().map(|_| self.js.undefined()).collect();
-        arguments.extend(self.generic_arguments(enclosing, *symbol, closure.span));
+        arguments.extend(self.generic_arguments_at(enclosing, *symbol, closure.span, SiteLayouts::Own));
         Some(self.js.call(self.js.function_expr(around), arguments))
     }
 

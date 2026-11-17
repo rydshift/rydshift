@@ -68,6 +68,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(crate) fn hoisted_pointer(
         &self,
         closure: JsExpression<'a>,
+        ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
         let key = place_key(span);
@@ -82,8 +83,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         // Module-level, named by the place, as no name of the program's can be.
         let name = format!("pointed${}_{}", span.krate.0, span.index);
+        // Typed, as what makes the value is typed by where it is used.
+        let declared = self.compile_type(ty);
         let mut registrations = self.object_registrations.borrow_mut();
-        registrations.push(self.js.let_decl(&name, None, Some(closure), true));
+        registrations.push(self.js.let_decl(&name, Some(declared), Some(closure), true));
         registrations.push(self.js.expr_stmt(self.js.call(
             self.island_member(IslandMember::RegisterValue),
             [self.js.string(&key), self.js.ident(&name)],
@@ -124,7 +127,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             self.js
                 .call(self.js.arrow(Vec::new(), None, body), Vec::new())
         };
-        self.hoisted_pointer(value, span)
+        self.hoisted_pointer(value, ty, span)
     }
 
     /// The key `made`, an object made at `span`, is copied by, registered the first time.

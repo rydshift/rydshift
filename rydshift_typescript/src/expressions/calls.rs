@@ -24,6 +24,15 @@ use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
 use crate::calls::std_traits::StdTraitCall;
 
+/// How a call's layout site lays out the layouts a function of the crate is handed.
+#[derive(Clone, Copy)]
+pub(crate) enum SiteLayouts {
+    /// A direct call of a trait impl's method: the impl record's layouts, then the method's.
+    AfterRecord,
+    /// The function's own, a site of the function itself.
+    Own,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     /// `call`, lowered by what it calls.
     pub(super) fn call_expression(
@@ -336,6 +345,18 @@ impl<'a> TsCodegen<'_, 'a> {
         symbol: SymbolId,
         span: SpanId,
     ) -> Vec<JsExpression<'a>> {
+        self.generic_arguments_at(call, symbol, span, SiteLayouts::AfterRecord)
+    }
+
+    /// What a function of the crate is handed for its generics at `call`, whose layout site
+    /// lays out the layouts as `site` says.
+    pub(crate) fn generic_arguments_at(
+        &self,
+        call: &Call,
+        symbol: SymbolId,
+        span: SpanId,
+        site: SiteLayouts,
+    ) -> Vec<JsExpression<'a>> {
         let mut values: Vec<JsExpression<'a>> = call
             .const_arguments
             .iter()
@@ -352,12 +373,15 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         // A direct call of a trait impl carries the impl record's layouts first. The function is
         // handed only its own; the record's member handles the trait method's requirements.
-        let record = self
-            .index
-            .implementation_of(symbol)
-            .map_or(0, |implementation| {
-                self.needed_layouts(implementation.symbol).len()
-            });
+        let record = match site {
+            SiteLayouts::AfterRecord => self
+                .index
+                .implementation_of(symbol)
+                .map_or(0, |implementation| {
+                    self.needed_layouts(implementation.symbol).len()
+                }),
+            SiteLayouts::Own => 0,
+        };
         let own = self.needed_layouts(symbol).len();
         let handed = self.site_layouts(call.layouts, span);
         values.extend(handed.into_iter().skip(record).take(own));

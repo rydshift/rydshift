@@ -118,12 +118,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.compile_expr(&capture.value),
             };
             let read = self.temp(&hint);
-            self.push(js.let_decl(
-                &read,
-                Some(self.compile_type(&capture.value.ty)),
-                Some(value),
-                true,
-            ));
+            // A slice is held as a reference to it is, which may be a mutable one's view.
+            let held = if self.resolved_slice_element(&capture.value.ty).is_some() {
+                Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(capture.value.ty.clone()),
+                }
+            } else {
+                capture.value.ty.clone()
+            };
+            self.push(js.let_decl(&read, Some(self.compile_type(&held)), Some(value), true));
             taken.push((capture.local, self.local_name(capture.local), read));
         }
         for (local, _, captured) in &taken {
@@ -207,7 +211,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .get()
                         .is_some_and(|item| plain_function(self.index, item))
                     {
-                        return self.hoisted_pointer(function, span);
+                        return self.hoisted_pointer(function, ty, span);
                     }
                     if let Some(values) = self.value_instances_here() {
                         return self.instance_value(values, span, ty, || function);
@@ -262,7 +266,9 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         // A closure its module's function makes is cloned by that function, which marks the
         // clone as it does the closure, handed what it shares as they are.
-        let (remake, shared) = self.remaking(span).unwrap_or_else(|| (make.clone(), Vec::new()));
+        let (remake, shared) = self
+            .remaking(span)
+            .unwrap_or_else(|| (make.clone(), Vec::new()));
         let again = js.call(
             js.ident(&remake),
             (0..bindings.len())

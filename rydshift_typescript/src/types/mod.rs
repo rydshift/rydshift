@@ -56,7 +56,7 @@ pub const fn is_hybrid(int: IntType, holding: IntegerHolding) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    fn resolved_slice_element(&self, ty: &Type) -> Option<Type> {
+    pub(crate) fn resolved_slice_element(&self, ty: &Type) -> Option<Type> {
         match ty {
             Type::Slice(element) => Some(element.as_ref().clone()),
             Type::Projection { .. } => {

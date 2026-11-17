@@ -178,7 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .get()
                 .is_some_and(|item| plain_function(self.index, item))
             {
-                return self.hoisted_pointer(value, expression.span);
+                return self.hoisted_pointer(value, &expression.ty, expression.span);
             }
             // In generic code, the one registered for the instance it runs as.
             if let Some(values) = self.value_instances_here() {

@@ -3,7 +3,7 @@
 mod access;
 mod arguments;
 mod array_casts;
-mod calls;
+pub(crate) mod calls;
 mod casts;
 pub(crate) mod closures;
 pub(crate) mod coercions;
