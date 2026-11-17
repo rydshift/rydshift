@@ -125,9 +125,12 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
     len: (object) => widen(stepped(object).len()),
     last: (object) => stepped(object).last(dropItem),
     nth: (object, index) => stepped(object).nth(narrow(index), dropItem),
-    // The value's own `fold` and `try_fold`, as its vtable reaches them, or Rust's.
+    // The value's own `fold`, `rfold` and `try_fold`, as its vtable reaches them, or Rust's.
     fold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
       stepped(object).fold(initial, folder, codecs),
+    rfold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A): A => stepped(object).rfold(initial, folder),
+    tryRfold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
+      stepped(object).tryRfold(initial, folder),
     tryFold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
       stepped(object).tryFold(initial, folder, codecs),
     Item_drop: dropItem,
@@ -143,7 +146,7 @@ export interface BorrowGuard<I> {
 export function borrowedRecord<I, T, P extends number | bigint>(
   record: IteratorRecord<I, T, P>,
 ): IteratorRecord<BorrowGuard<I>, T, P> {
-  const { sizeHint, nextBack, len, count, last, nth, fold, tryFold } = record;
+  const { sizeHint, nextBack, len, count, last, nth, fold, rfold, tryFold, tryRfold } = record;
   return {
     next: (guard) => record.next(guard.v),
     sizeHint: sizeHint === undefined ? undefined : (guard) => sizeHint(guard.v),
@@ -158,10 +161,19 @@ export function borrowedRecord<I, T, P extends number | bigint>(
         fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
           fold(guard.v, initial, folder, codecs),
       }),
+    ...(rfold === undefined
+      ? {}
+      : {
+        rfold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A): A => rfold(guard.v, initial, folder),
+      }),
     tryFold: tryFold === undefined
       ? undefined
       : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
         tryFold(guard.v, initial, folder, codecs),
+    tryRfold: tryRfold === undefined
+      ? undefined
+      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
+        tryRfold(guard.v, initial, folder),
     Item_drop: record.Item_drop,
   };
 }
@@ -202,6 +214,7 @@ export function fromRecordHybrid<I, T>(
 ): RecordIter<I, T> {
   const { sizeHint, len, count, last, nth, tryFold } = record;
   const own = record.fold?.bind(record);
+  const ownBack = record.rfold?.bind(record);
   const counted: IteratorRecord<I, T> = {
     next: (target) => record.next(target),
     nextBack: record.nextBack,
@@ -209,9 +222,13 @@ export function fromRecordHybrid<I, T>(
     last,
     nth: nth === undefined ? undefined : (target, index) => nth(target, index),
     tryFold,
+    tryRfold: record.tryRfold,
     ...(own === undefined
       ? {}
       : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A => own(target, initial, folder, codecs) }),
+    ...(ownBack === undefined
+      ? {}
+      : { rfold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => ownBack(target, initial, folder) }),
     sizeHint: sizeHint === undefined
       ? undefined
       : (target) => {
@@ -234,6 +251,7 @@ function hybridCount(value: number | bigint): number {
 export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T, bigint>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
   const { sizeHint, len, count, last, nth, tryFold } = record;
   const own = record.fold?.bind(record);
+  const ownBack = record.rfold?.bind(record);
   const counted: IteratorRecord<I, T> = {
     next: (target) => record.next(target),
     nextBack: record.nextBack,
@@ -241,9 +259,13 @@ export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T
     last,
     nth: nth === undefined ? undefined : (target, index) => nth(target, BigInt(index)),
     tryFold,
+    tryRfold: record.tryRfold,
     ...(own === undefined
       ? {}
       : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A => own(target, initial, folder, codecs) }),
+    ...(ownBack === undefined
+      ? {}
+      : { rfold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => ownBack(target, initial, folder) }),
     sizeHint: sizeHint === undefined
       ? undefined
       : (target) => {

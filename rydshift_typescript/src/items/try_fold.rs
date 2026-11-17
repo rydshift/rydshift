@@ -1,5 +1,6 @@
-//! An impl's own `Iterator::try_fold`, whose result the runtime's `try_fold` hands as a
-//! `ControlFlow`: its function and the member of its impl's record are written alike.
+//! An impl's own `Iterator::try_fold` or `DoubleEndedIterator::try_rfold`, whose result the
+//! runtime's hands as a `ControlFlow`: its function and the member of its impl's record are
+//! written alike.
 
 use std::cell::RefCell;
 
@@ -10,13 +11,14 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 impl TsCodegen<'_, '_> {
     /// The result parameter and accumulated type of `function` where it overrides
-    /// `Iterator::try_fold`, whose result the runtime's `try_fold` hands as a `ControlFlow`.
+    /// `Iterator::try_fold` or `DoubleEndedIterator::try_rfold`, whose result the runtime's
+    /// hands as a `ControlFlow`.
     pub(crate) fn try_fold_override(&self, function: &Function) -> Option<(GenericParamId, Type)> {
         let is_try_fold = self
             .krate
             .symbols
             .get(function.symbol)
-            .is_some_and(|symbol| symbol.name == "try_fold");
+            .is_some_and(|symbol| matches!(symbol.name.as_str(), "try_fold" | "try_rfold"));
         if !is_try_fold {
             return None;
         }

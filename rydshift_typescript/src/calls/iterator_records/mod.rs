@@ -193,6 +193,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         arguments.push(self.js.ident(index));
                     }
                     IteratorOverride::Fold => {
+                        let handed =
+                            self.fold_codec_arguments(function, factory_record.is_some());
                         return Some(self.own_fold_member(
                             params,
                             arguments,
@@ -202,9 +204,12 @@ impl<'a> TsCodegen<'_, 'a> {
                                 &implementation.generics,
                                 &bound.type_arguments,
                             ),
+                            handed,
                         ));
                     }
                     IteratorOverride::TryFold => {
+                        let handed =
+                            self.fold_codec_arguments(function, factory_record.is_some());
                         return Some(self.own_try_fold_member(
                             params,
                             arguments,
@@ -214,6 +219,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 &implementation.generics,
                                 &bound.type_arguments,
                             ),
+                            handed,
                         ));
                     }
                     IteratorOverride::Count | IteratorOverride::Last => {}

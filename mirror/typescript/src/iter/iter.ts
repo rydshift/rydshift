@@ -50,6 +50,14 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
    * build, and one of the runtime's own hands none.
    */
   fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A;
+  /** A double-ended iterator whose impl writes its own `rfold`, which Rust's `rev` folds run through, hands it. */
+  rfold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A;
+  /** One whose impl writes its own `try_rfold`, which Rust's short-circuiting folds from the back use. */
+  readonly tryRfold?: (<A, B>(
+    iterator: I,
+    initial: A,
+    folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+  ) => ControlFlow<B, A>) | undefined;
   /** An iterator whose impl writes its own `try_fold`, which Rust's short-circuiting defaults use. */
   readonly tryFold?: (<A, B>(
     iterator: I,
@@ -73,6 +81,18 @@ type ErasedFold<T> = {
   call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A;
 }["call"];
 
+type ErasedRfold<T> = {
+  call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A): A;
+}["call"];
+
+type ErasedTryRfold<T> = {
+  call<A, B>(
+    iterator: unknown,
+    initial: A,
+    folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+  ): ControlFlow<B, A>;
+}["call"];
+
 type ErasedTryFold<T> = {
   call<A, B>(
     iterator: unknown,
@@ -91,7 +111,9 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly last?: ErasedCall<[unknown], Option<T>> | undefined;
   readonly nth?: ErasedCall<[unknown, P], Option<T>> | undefined;
   readonly fold?: ErasedFold<T> | undefined;
+  readonly rfold?: ErasedRfold<T> | undefined;
   readonly tryFold?: ErasedTryFold<T> | undefined;
+  readonly tryRfold?: ErasedTryRfold<T> | undefined;
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
 
@@ -778,6 +800,16 @@ export class RecordIter<I, T> extends Iter<T> {
   /** The iterator's own `fold`, which takes it, or Rust's; `codecs` are what a call of the program's hands it. */
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A {
     return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder, codecs);
+  }
+  /** The iterator's own `rfold`, which takes it, or Rust's. */
+  override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    return this.record.rfold === undefined ? super.rfold(initial, folder) : this.record.rfold(this.iterator, initial, folder);
+  }
+  /** The iterator's own `try_rfold`, or Rust's default. */
+  override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    return this.record.tryRfold === undefined
+      ? super.tryRfold(initial, folder)
+      : this.record.tryRfold(this.iterator, initial, folder);
   }
   /** The iterator's own `try_fold`, or Rust's default. */
   override tryFold<A, B>(
