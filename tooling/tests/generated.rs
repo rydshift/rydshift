@@ -2,7 +2,8 @@
 //! held as an insta snapshot: a change to it that parity cannot see (an extra witness, an
 //! allocation, a copy) shows as a diff to review (`cargo insta review`). The runner keeps the code
 //! of each module that passed (`target/test-runner/<back end>.generated/<package>/`); one that
-//! failed parity has none kept, and no snapshot taken.
+//! failed parity has none kept, and no snapshot taken. The standard library's sources are written
+//! as `[rust-src]`, wherever this machine keeps them.
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
@@ -15,6 +16,24 @@ fn kept(root: &Path, back_end: &str) -> PathBuf {
     std::env::var_os("RYDSHIFT_TEST_RECORD")
         .map_or_else(|| root.join("target/test-runner"), PathBuf::from)
         .join(format!("{back_end}.generated"))
+}
+
+/// Where the standard library's sources are on this machine, which rustc names the standard
+/// library's call sites by, written in place of each: a snapshot holds no path of one machine's.
+const RUST_SOURCE: &str = "[rust-src]";
+
+/// The standard library's sources of the pinned toolchain, as rustc names them.
+fn rust_source() -> Result<String, String> {
+    let printed = std::process::Command::new("rustc")
+        .args(["--print", "sysroot"])
+        .output()
+        .map_err(|error| format!("cannot run rustc for its sysroot: {error}"))?;
+    if !printed.status.success() {
+        return Err(format!("rustc --print sysroot failed: {}", printed.status));
+    }
+    let sysroot = String::from_utf8(printed.stdout)
+        .map_err(|error| format!("rustc printed a sysroot that is not UTF-8: {error}"))?;
+    Ok(format!("{}/lib/rustlib/src/rust", sysroot.trim_end()))
 }
 
 /// Every file under `directory`, by its path from `directory`, sorted: none where no run kept
@@ -61,6 +80,7 @@ fn generated_code_matches_its_snapshots() -> Result<(), String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .ok_or("the tooling package has no parent directory")?;
+    let sources = rust_source()?;
     let mut changed = Vec::new();
     for back_end in BACK_ENDS {
         let mut settings = insta::Settings::clone_current();
@@ -69,7 +89,8 @@ fn generated_code_matches_its_snapshots() -> Result<(), String> {
         settings.set_omit_expression(true);
         for (name, file) in files(&kept(root, back_end))? {
             let code = std::fs::read_to_string(&file)
-                .map_err(|error| format!("cannot read {}: {error}", file.display()))?;
+                .map_err(|error| format!("cannot read {}: {error}", file.display()))?
+                .replace(&sources, RUST_SOURCE);
             let held = catch_unwind(AssertUnwindSafe(|| {
                 settings.bind(|| insta::assert_snapshot!(name.clone(), code));
             }));
