@@ -134,12 +134,6 @@ export {
 	rposition,
 	rfind,
 	rfold,
-	max,
-	min,
-	maxBy,
-	minBy,
-	maxByKey,
-	minByKey,
 	sum,
 	product,
 	sumOptions,
@@ -167,6 +161,14 @@ export {
 	nextIfEq,
 	drop,
 } from "../consumers.ts";
+export {
+	max,
+	min,
+	maxBy,
+	minBy,
+	maxByKey,
+	minByKey,
+} from "../extremes.ts";
 export {
 	from,
 	of,

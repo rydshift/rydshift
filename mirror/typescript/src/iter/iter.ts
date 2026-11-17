@@ -70,17 +70,17 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
    * An iterator whose impl writes its own of a provided consumer hands it, which Rust calls in
    * place of the default wherever the call is made, generic code's among them.
    */
-  readonly all?: ((iterator: I, predicate: (value: T) => boolean) => boolean) | undefined;
-  readonly any?: ((iterator: I, predicate: (value: T) => boolean) => boolean) | undefined;
-  readonly find?: ((iterator: I, predicate: (value: T) => boolean) => Option<T>) | undefined;
-  readonly rfind?: ((iterator: I, predicate: (value: T) => boolean) => Option<T>) | undefined;
-  readonly position?: ((iterator: I, predicate: (value: T) => boolean) => Option<number>) | undefined;
-  readonly rposition?: ((iterator: I, predicate: (value: T) => boolean) => Option<number>) | undefined;
-  readonly forEach?: ((iterator: I, visitor: (value: T) => void) => undefined) | undefined;
-  readonly reduce?: ((iterator: I, reducer: (accumulator: T, value: T) => T) => Option<T>) | undefined;
-  readonly maxBy?: ((iterator: I, compare: (left: T, right: T) => Ordering) => Option<T>) | undefined;
-  readonly minBy?: ((iterator: I, compare: (left: T, right: T) => Ordering) => Option<T>) | undefined;
-  readonly nthBack?: ((iterator: I, index: number) => Option<T>) | undefined;
+  all?(iterator: I, predicate: (value: T) => boolean): boolean;
+  any?(iterator: I, predicate: (value: T) => boolean): boolean;
+  find?(iterator: I, predicate: (value: T) => boolean): Option<T>;
+  rfind?(iterator: I, predicate: (value: T) => boolean): Option<T>;
+  position?(iterator: I, predicate: (value: T) => boolean): Option<P>;
+  rposition?(iterator: I, predicate: (value: T) => boolean): Option<P>;
+  forEach?(iterator: I, visitor: (value: T) => void): undefined;
+  reduce?(iterator: I, reducer: (accumulator: T, value: T) => T): Option<T>;
+  maxBy?(iterator: I, compare: (left: T, right: T) => Ordering): Option<T>;
+  minBy?(iterator: I, compare: (left: T, right: T) => Ordering): Option<T>;
+  nthBack?(iterator: I, index: P): Option<T>;
   findMap?<U>(iterator: I, mapper: (value: T) => Option<U>): Option<U>;
   /** The glue of its items, where they have some, which generic code drops them with. */
   readonly Item_drop?: ((value: T) => void) | undefined;
@@ -131,6 +131,18 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly rfold?: ErasedRfold<T> | undefined;
   readonly tryFold?: ErasedTryFold<T> | undefined;
   readonly tryRfold?: ErasedTryRfold<T> | undefined;
+  readonly any?: ErasedCall<[unknown, (value: T) => boolean], boolean> | undefined;
+  readonly all?: ErasedCall<[unknown, (value: T) => boolean], boolean> | undefined;
+  readonly find?: ErasedCall<[unknown, (value: T) => boolean], Option<T>> | undefined;
+  readonly rfind?: ErasedCall<[unknown, (value: T) => boolean], Option<T>> | undefined;
+  readonly position?: ErasedCall<[unknown, (value: T) => boolean], Option<P>> | undefined;
+  readonly rposition?: ErasedCall<[unknown, (value: T) => boolean], Option<P>> | undefined;
+  readonly forEach?: ErasedCall<[unknown, (value: T) => void], undefined> | undefined;
+  readonly reduce?: ErasedCall<[unknown, (accumulator: T, value: T) => T], Option<T>> | undefined;
+  readonly maxBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
+  readonly minBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
+  readonly nthBack?: ErasedCall<[unknown, P], Option<T>> | undefined;
+  findMap?<U>(iterator: unknown, mapper: (value: T) => Option<U>): Option<U>;
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
 
@@ -386,8 +398,9 @@ export abstract class Iter<T> implements Iterable<T> {
   ownRposition(_predicate: (value: T) => boolean): Option<number> | undefined {
     return undefined;
   }
-  ownForEach(_visitor: (value: T) => void): undefined | undefined {
-    return undefined;
+  /** Whether the impl's own `for_each` ran, which gives nothing to tell from no such method. */
+  ownForEach(_visitor: (value: T) => void): boolean {
+    return false;
   }
   ownReduce(_reducer: (accumulator: T, value: T) => T): Option<T> | undefined {
     return undefined;
@@ -865,8 +878,10 @@ export class RecordIter<I, T> extends Iter<T> {
   override ownRposition(predicate: (value: T) => boolean): Option<number> | undefined {
     return this.record.rposition?.(this.iterator, predicate);
   }
-  override ownForEach(visitor: (value: T) => void): undefined | undefined {
-    return this.record.forEach?.(this.iterator, visitor);
+  override ownForEach(visitor: (value: T) => void): boolean {
+    if (this.record.forEach === undefined) return false;
+    this.record.forEach(this.iterator, visitor);
+    return true;
   }
   override ownReduce(reducer: (accumulator: T, value: T) => T): Option<T> | undefined {
     return this.record.reduce?.(this.iterator, reducer);

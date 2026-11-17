@@ -6,7 +6,7 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::js::{Param as JsParam, TypeParam};
 use super::super::super::runtime::RuntimeType;
-use super::super::super::runtime::iterator::IteratorOverride;
+use super::super::super::runtime::iterator_overrides::IteratorOverride;
 use super::super::super::runtime::records::RecordParameter;
 
 /// The member's parameter that takes the codecs a call of the program's hands an impl's own.
@@ -51,8 +51,13 @@ impl<'a> TsCodegen<'_, 'a> {
             oxc_ast::ast::Expression::new_ts_as_expression(
                 oxc_span::SPAN,
                 self.js.call(
-                    self.island_member(super::super::super::runtime::island::IslandMember::FoldCodec),
-                    [self.js.ident(FOLD_CODECS), self.js.number(crate::index_number(index))],
+                    self.island_member(
+                        super::super::super::runtime::island::IslandMember::FoldCodec,
+                    ),
+                    [
+                        self.js.ident(FOLD_CODECS),
+                        self.js.number(crate::index_number(index)),
+                    ],
                 ),
                 self.js.ty_never(),
                 &self.js,

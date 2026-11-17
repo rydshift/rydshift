@@ -3,6 +3,7 @@
 mod folds;
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
@@ -14,9 +15,8 @@ use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
-use super::super::runtime::iterator::{
-    IterMethod, IteratorMethod, IteratorOverride, IteratorRecordMethod,
-};
+use super::super::runtime::iterator::{IterMethod, IteratorMethod, IteratorRecordMethod};
+use super::super::runtime::iterator_overrides::{IteratorOverride, OwnConsumer};
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::IteratorSupertrait;
 use super::instantiate::instantiate_type;
@@ -169,12 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let overrides = IteratorOverride::ALL
             .into_iter()
             .filter_map(|overridden| {
-                let rust_name = if overridden == IteratorOverride::TryFold {
-                    "try_fold"
-                } else {
-                    overridden.as_str()
-                };
-                let function = method(rust_name)?;
+                let function = method(overridden.rust_name())?;
                 let iterator = RecordParameter::Iterator.as_str();
                 let index = RecordParameter::Index.as_str();
                 let mut params = vec![JsParam {
@@ -193,8 +188,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         arguments.push(self.js.ident(index));
                     }
                     IteratorOverride::Fold => {
-                        let handed =
-                            self.fold_codec_arguments(function, factory_record.is_some());
+                        let handed = self.fold_codec_arguments(function, factory_record.is_some());
                         return Some(self.own_fold_member(
                             params,
                             arguments,
@@ -208,8 +202,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         ));
                     }
                     IteratorOverride::TryFold => {
-                        let handed =
-                            self.fold_codec_arguments(function, factory_record.is_some());
+                        let handed = self.fold_codec_arguments(function, factory_record.is_some());
                         return Some(self.own_try_fold_member(
                             params,
                             arguments,
@@ -222,9 +215,43 @@ impl<'a> TsCodegen<'_, 'a> {
                             handed,
                         ));
                     }
+                    // What the record's type takes as `unknown`, which the impl's own takes as the
+                    // type its generic parameter is bound to.
+                    IteratorOverride::Consumer(OwnConsumer::NthBack) => {
+                        params.push(JsParam {
+                            name: index.to_string(),
+                            ty: Some(self.compile_type(&Type::Int(IntType::Usize))),
+                            optional: false,
+                        });
+                        arguments.push(self.js.ident(index));
+                    }
+                    IteratorOverride::Consumer(_) => {
+                        let handed = RecordParameter::Value.as_str();
+                        params.push(JsParam {
+                            name: handed.to_string(),
+                            ty: Some(self.js.ty_unknown()),
+                            optional: false,
+                        });
+                        arguments.push(JsExpression::new_ts_as_expression(
+                            SPAN,
+                            self.js.ident(handed),
+                            self.js.ty_never(),
+                            &self.js,
+                        ));
+                    }
                     IteratorOverride::Count | IteratorOverride::Last => {}
                 }
-                let call = self.js.call(callee(function), arguments);
+                let mut call = self.js.call(callee(function), arguments);
+                // What `find_map` gives is of the type its closure maps to, which the record's
+                // type names by a type parameter of its own.
+                if overridden == IteratorOverride::Consumer(OwnConsumer::FindMap) {
+                    call = JsExpression::new_ts_as_expression(
+                        SPAN,
+                        call,
+                        self.js.ty_never(),
+                        &self.js,
+                    );
+                }
                 Some((
                     overridden.as_str().to_string(),
                     self.js.arrow_expr(params, call),

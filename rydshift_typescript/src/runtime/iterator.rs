@@ -21,6 +21,8 @@ pub enum IteratorMethod {
     BorrowedExactSizeRecord,
     /// A box of an iterator, which forwards what Rust's `impl Iterator for Box<I>` forwards.
     Boxed,
+    /// A collection as the iterator that owns it, which drops what it does not give.
+    Owned,
 }
 
 impl IteratorMethod {
@@ -36,6 +38,7 @@ impl IteratorMethod {
             Self::BorrowedDoubleEndedRecord => "borrowedDoubleEndedRecord",
             Self::BorrowedExactSizeRecord => "borrowedExactSizeRecord",
             Self::Boxed => "boxed",
+            Self::Owned => "from",
         }
     }
 
@@ -133,40 +136,6 @@ impl IteratorRecordMethod {
             Self::SizeHint => "sizeHint",
             Self::NextBack => "nextBack",
             Self::Len => "len",
-        }
-    }
-}
-
-/// A method of `Iterator` an impl may write its own of, which a record hands where it does: what
-/// takes the iterator, `count` and `last`, and `nth`.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum IteratorOverride {
-    Count,
-    Last,
-    Nth,
-    /// `fold`, which Rust's other defaults run through.
-    Fold,
-    /// `try_fold`, which Rust's short-circuiting defaults run through.
-    TryFold,
-}
-
-impl IteratorOverride {
-    pub const ALL: [Self; 5] = [
-        Self::Count,
-        Self::Last,
-        Self::Nth,
-        Self::Fold,
-        Self::TryFold,
-    ];
-
-    /// The member of the record, which is the method's name.
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Count => "count",
-            Self::Last => "last",
-            Self::Nth => "nth",
-            Self::Fold => "fold",
-            Self::TryFold => "tryFold",
         }
     }
 }

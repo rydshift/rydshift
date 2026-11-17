@@ -7,12 +7,16 @@ use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
 use crate::js::{Param as JsParam, TypeParam};
-use crate::runtime::iterator::{IteratorOverride, IteratorRecordMethod};
+use crate::runtime::RuntimeType;
+use crate::runtime::iterator::IteratorRecordMethod;
+use crate::runtime::iterator_overrides::{IteratorOverride, OwnConsumer};
 use crate::runtime::records::RecordParameter;
 use crate::types::size_hint_type;
 
 /// The type parameter of what an iterator's own `fold` accumulates.
 const FOLDED: &str = "Folded";
+/// The type parameter of what an iterator's own `find_map` maps to.
+const MAPPED: &str = "Mapped";
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The members of the record of `Iterator` of `iterator`, which yields `item`: its `next`,
@@ -91,6 +95,75 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             self.fold_signature(iterator, &item_type),
         ]
+        .into_iter()
+        .chain(OwnConsumer::ALL.into_iter().map(|consumer| {
+            // A closure is taken as `unknown`, an index as a `usize`.
+            let handed = match consumer {
+                OwnConsumer::NthBack => JsParam {
+                    name: RecordParameter::Index.as_str().to_string(),
+                    ty: Some(self.compile_type(&usize_type)),
+                    optional: false,
+                },
+                OwnConsumer::Any
+                | OwnConsumer::All
+                | OwnConsumer::Find
+                | OwnConsumer::Rfind
+                | OwnConsumer::Position
+                | OwnConsumer::Rposition
+                | OwnConsumer::ForEach
+                | OwnConsumer::Reduce
+                | OwnConsumer::MaxBy
+                | OwnConsumer::MinBy
+                | OwnConsumer::FindMap => JsParam {
+                    name: RecordParameter::Value.as_str().to_string(),
+                    ty: Some(self.js.ty_unknown()),
+                    optional: false,
+                },
+            };
+            let output = match consumer {
+                OwnConsumer::Any | OwnConsumer::All => self.js.ty_boolean(),
+                OwnConsumer::Position | OwnConsumer::Rposition => {
+                    self.compile_type(&Type::Std(StdType::Option, vec![usize_type.clone()]))
+                }
+                OwnConsumer::ForEach => self.compile_type(&Type::Unit),
+                OwnConsumer::Find
+                | OwnConsumer::Rfind
+                | OwnConsumer::Reduce
+                | OwnConsumer::MaxBy
+                | OwnConsumer::MinBy
+                | OwnConsumer::NthBack => self.compile_type(&optional_item),
+                OwnConsumer::FindMap => self.runtime_type_with_arguments(
+                    RuntimeType::Option,
+                    vec![self.js.ty_ref(MAPPED, Vec::new())],
+                ),
+            };
+            let generics = match consumer {
+                OwnConsumer::FindMap => vec![TypeParam {
+                    name: MAPPED.to_string(),
+                    constraint: None,
+                }],
+                OwnConsumer::Any
+                | OwnConsumer::All
+                | OwnConsumer::Find
+                | OwnConsumer::Rfind
+                | OwnConsumer::Position
+                | OwnConsumer::Rposition
+                | OwnConsumer::ForEach
+                | OwnConsumer::Reduce
+                | OwnConsumer::MaxBy
+                | OwnConsumer::MinBy
+                | OwnConsumer::NthBack => Vec::new(),
+            };
+            // A method, whose parameters are checked both ways, so the impl's own of a type
+            // parameter's bound and the runtime's of a function are both held by it.
+            self.js.optional_method_signature(
+                consumer.as_str(),
+                generics,
+                vec![iterator_param(), handed],
+                output,
+            )
+        }))
+        .collect()
     }
 
     /// `fold?<A>(iterator, initial: A, folder: (accumulated: A, value: Item) => A): A`: the

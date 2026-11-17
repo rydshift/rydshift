@@ -236,8 +236,33 @@ export function fromRecordHybrid<I, T>(
         return [hybridCount(lower), upper === null ? null : hybridCount(upper)];
       },
     len: len === undefined ? undefined : (target) => hybridCount(len(target)),
+    ...ownConsumers<I, T, number | bigint>(record, hybridCount, (index) => index),
   };
   return new RecordIter(iterator, counted, dropIterator);
+}
+
+/** The consumers whose own the record's impl writes, with an index `counted` as the runtime counts one and `widened` as the record takes one. */
+function ownConsumers<I, T, P extends number | bigint>(
+  record: ErasedIteratorRecord<T, P>,
+  counted: (value: P) => number,
+  widened: (index: number) => P,
+): Pick<IteratorRecord<I, T>, "any" | "all" | "find" | "rfind" | "position" | "rposition" | "forEach" | "reduce" | "maxBy" | "minBy" | "nthBack" | "findMap"> {
+  const { any, all, find, rfind, forEach, reduce, maxBy, minBy, position, rposition, nthBack, findMap } = record;
+  const indexed = (found: Option<P>): Option<number> => (isPresent(found) ? some(counted(unwrapSome(found))) : null);
+  return {
+    ...(any === undefined ? {} : { any }),
+    ...(all === undefined ? {} : { all }),
+    ...(find === undefined ? {} : { find }),
+    ...(rfind === undefined ? {} : { rfind }),
+    ...(forEach === undefined ? {} : { forEach }),
+    ...(reduce === undefined ? {} : { reduce }),
+    ...(maxBy === undefined ? {} : { maxBy }),
+    ...(minBy === undefined ? {} : { minBy }),
+    ...(position === undefined ? {} : { position: (target: I, predicate: (value: T) => boolean) => indexed(position(target, predicate)) }),
+    ...(rposition === undefined ? {} : { rposition: (target: I, predicate: (value: T) => boolean) => indexed(rposition(target, predicate)) }),
+    ...(nthBack === undefined ? {} : { nthBack: (target: I, index: number) => nthBack(target, widened(index)) }),
+    ...(findMap === undefined ? {} : { findMap: findMap.bind(record) }),
+  };
 }
 
 function hybridCount(value: number | bigint): number {
@@ -273,6 +298,7 @@ export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T
         return [narrow(lower), upper === null ? null : narrow(upper)];
       },
     len: len === undefined ? undefined : (target) => narrow(len(target)),
+    ...ownConsumers<I, T, bigint>(record, narrow, (index) => BigInt(index)),
   };
   return new RecordIter(iterator, counted, dropIterator);
 }
