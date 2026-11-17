@@ -220,16 +220,17 @@ fn widen_bindings(library: &Path, libc: &Path) -> Result<(), String> {
         .map_err(|error| format!("cannot write {}: {error}", checksums.display()))
 }
 
-/// What an island for `target`, which widens `base`, is compiled with: made the first time it is
-/// asked for.
+/// What an island for `target`, which widens `base`, with atomics of `atomic_width` bits at the
+/// widest, is compiled with: made the first time it is asked for.
 pub(super) fn island_toolchain(
     toolchain: &Toolchain,
     target: &IslandTarget,
     base: &str,
+    atomic_width: u64,
 ) -> Result<IslandToolchain, String> {
     let kept = kept()?;
     let island = IslandToolchain {
-        root: kept.join(&target.triple),
+        root: kept.join(format!("{}-atomics-{atomic_width}", target.triple)),
         triple: target.triple.clone(),
     };
     if island.root.is_dir() {
@@ -246,7 +247,7 @@ pub(super) fn island_toolchain(
             root: partial.to_path_buf(),
             triple: target.triple.clone(),
         };
-        let specification = spec::widened(target, base)?;
+        let specification = spec::widened(target, base, atomic_width)?;
         let file = made.specification();
         std::fs::write(&file, specification.to_string())
             .map_err(|error| format!("cannot write {}: {error}", file.display()))?;

@@ -13,7 +13,7 @@ use rydshift_ir::backend::IslandTarget;
 use rydshift_ir::translation::Panics;
 
 use super::super::toolchain::Toolchain;
-use super::toolchain::spec::{WIDEST_ATOMIC, known};
+use super::toolchain::spec::known;
 use super::toolchain::{IslandToolchain, island_toolchain};
 
 /// What cargo is handed as the island's target, whether that is a specification of the
@@ -73,16 +73,18 @@ impl CompiledTarget {
     }
 }
 
-/// The target an island for `target` is compiled as, a specification of the driver's written in
-/// `targets` where it is rustc's own with no atomics of 128 bits.
+/// The target an island for `target` is compiled as, whose widest atomic is `atomic_width`'s, as
+/// the target the crate was analysed for has it: a specification of the driver's written in
+/// `targets` where rustc's own has another.
 pub(super) fn compiled_target(
     toolchain: &Toolchain,
     target: &IslandTarget,
     targets: &Path,
+    atomic_width: u64,
 ) -> Result<CompiledTarget, String> {
     let triple = &target.triple;
     if let Some(base) = &target.widens {
-        let island = island_toolchain(toolchain, target, base)?;
+        let island = island_toolchain(toolchain, target, base, atomic_width)?;
         return Ok(CompiledTarget {
             argument: island.specification().display().to_string(),
             specified: true,
@@ -92,7 +94,7 @@ pub(super) fn compiled_target(
         });
     }
     let known = known(triple)?;
-    if known.max_atomic_width() >= WIDEST_ATOMIC {
+    if known.max_atomic_width() == atomic_width {
         return Ok(CompiledTarget {
             argument: triple.clone(),
             specified: false,
@@ -107,8 +109,8 @@ pub(super) fn compiled_target(
             "rydshift: rustc's specification of `{triple}` is not an object"
         ));
     };
-    fields.insert("max-atomic-width".to_owned(), WIDEST_ATOMIC.into());
-    let name = format!("{triple}-wide-atomics");
+    fields.insert("max-atomic-width".to_owned(), atomic_width.into());
+    let name = format!("{triple}-atomics-{atomic_width}");
     std::fs::create_dir_all(targets)
         .map_err(|error| format!("cannot create {}: {error}", targets.display()))?;
     let file = targets.join(format!("{name}.json"));

@@ -160,7 +160,8 @@ share: values that say when they are made, cloned, compared and dropped, and clo
 Beside it, a package per setting that cannot be scoped to a module, each holding every case of
 that setting: `islands/` (islands, threads in the island's memory, and the translation decisions set by
 table, attribute and item), `wide_atomics/` (atomics of 128 bits, apart since the island is
-compiled for a target without them), `dependent/` (crates from paths,
+compiled for a target whose atomics are as wide as the analysed target's, which may have none
+of 128 bits), `dependent/` (crates from paths,
 crates.io and two sources of one name, also built against a published dependency), `decided/`
 (UTF-16 strings, and TypeScript's `formatting` and `f32` set by module), `numbers/` (the number
 holding with unchecked integers), `wrapping/` (edition 2021 without overflow checks),

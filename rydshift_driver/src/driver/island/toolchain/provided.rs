@@ -14,6 +14,7 @@ use serde::Serialize;
 use super::super::super::back_end::{Plugin, named_capabilities};
 use super::super::super::toolchain::Toolchain;
 use super::island_toolchain;
+use super::spec::known;
 
 /// What an island of one target is compiled with, by path.
 #[derive(Serialize)]
@@ -39,12 +40,14 @@ pub(in crate::driver) fn provide(name: &str, out: &Path) -> Result<ExitCode, Str
         return Err(format!("rydshift: the back end `{name}` has no islands"));
     };
     let toolchain = Toolchain::linked()?;
+    // A crate written by hand is analysed for the host, whose widest atomic the island answers by.
+    let atomic_width = known(rustc_session::config::host_tuple())?.max_atomic_width();
     let mut provided = Vec::new();
     for target in [&host.target, &host.threaded] {
         let Some(base) = &target.widens else {
             continue;
         };
-        let island = island_toolchain(&toolchain, target, base)?;
+        let island = island_toolchain(&toolchain, target, base, atomic_width)?;
         provided.push(Provided {
             triple: target.triple.clone(),
             specification: island.specification(),

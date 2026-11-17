@@ -102,6 +102,7 @@ pub(super) fn build<'selection>(
             host.target.clone()
         },
         threads,
+        atomic_width: session.atomic_width,
         overflow_checks: session.overflow_checks,
         debug_assertions: session.debug_assertions,
         panics: session.panics,

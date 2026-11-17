@@ -97,13 +97,13 @@ pub(in crate::driver) fn build_islands(
     }
     // What is written into a dependency is compiled once for each target an island is
     // compiled for, by the first island of that target.
-    let targets: BTreeMap<&str, &IslandTarget> = islands
+    let targets: BTreeMap<&str, (&IslandTarget, u64)> = islands
         .iter()
-        .filter_map(|(_, held)| held_target(held))
-        .map(|target| (target.triple.as_str(), target))
+        .filter_map(|(_, held)| Some((held_target(held)?, held.last()?.atomic_width)))
+        .map(|(target, width)| (target.triple.as_str(), (target, width)))
         .collect();
-    for target in targets.values() {
-        clean_dependencies(cargo, target)?;
+    for (target, width) in targets.values() {
+        clean_dependencies(cargo, target, *width)?;
     }
     for (built, held) in &islands {
         build_or_leave_out(cargo, manifests, built, held, out)?;

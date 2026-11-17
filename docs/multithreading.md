@@ -28,9 +28,12 @@ value Rust says it is, in the one memory every thread has, and a crate built on 
 included, runs as itself. A program's island holds what its crates set aside, so one crate
 with threads compiles the program's island for them.
 
-rustc's WebAssembly targets have no atomics of 128 bits, so the target an island is compiled for
-declares them (`driver/island/toolchain/spec.rs`, and `driver/island/target.rs` for a target of
-rustc's own). LLVM makes each operation of an
+An island's atomics are as wide as those of the target the crate was analysed for, so
+`target_has_atomic` answers in the island as it did there (`Manifest::atomic_width`). rustc's
+WebAssembly targets have no atomics of 128 bits, so where the analysed target has them the target
+an island is compiled for declares them (`driver/island/toolchain/spec.rs`, and
+`driver/island/target.rs` for a target of rustc's own), and the island toolchain is kept for
+each width. LLVM makes each operation of an
 `AtomicU128` or `AtomicI128` a call of an `__atomic_*_16` function, which the island's support
 implements behind one lock in the shared memory (`mirror/island/src/wide_atomics.rs`), each
 crate of the island writing them weakly. An operation behind a lock is as indivisible and as

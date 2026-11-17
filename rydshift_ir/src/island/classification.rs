@@ -91,6 +91,8 @@ pub struct Session {
     pub root: Option<PathBuf>,
     /// How many bits a pointer is.
     pub pointer_width: u32,
+    /// How many bits the widest atomic is, which `target_has_atomic` answers by.
+    pub atomic_width: u64,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     /// What a panic does, which the island does as the rest of the program does.

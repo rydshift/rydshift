@@ -173,6 +173,8 @@ pub struct IslandBuild {
     pub target: IslandTarget,
     /// Whether anything set aside runs threads, which every crate the island holds then shares.
     pub threads: bool,
+    /// The widest atomic of the target the crate was analysed for.
+    pub atomic_width: u64,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     pub panics: Panics,
@@ -200,6 +202,7 @@ impl IslandBuild {
             unit,
             target: self.target,
             threads: self.threads,
+            atomic_width: self.atomic_width,
             overflow_checks: self.overflow_checks,
             debug_assertions: self.debug_assertions,
             panics: self.panics,
@@ -224,6 +227,9 @@ pub struct Manifest {
     pub target: IslandTarget,
     /// Whether anything set aside runs threads.
     pub threads: bool,
+    /// The widest atomic of the target the crate was analysed for, in bits: the island answers
+    /// `target_has_atomic` as that target does, or it is another program.
+    pub atomic_width: u64,
     /// Whether the crate was analysed with overflow checks. The island is the same program
     /// only when it is compiled the same way.
     pub overflow_checks: bool,

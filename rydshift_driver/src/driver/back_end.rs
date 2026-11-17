@@ -242,10 +242,14 @@ pub(super) fn capabilities(back_end: &dyn Codegen) -> Result<Capabilities, Strin
 }
 
 fn held_to_rustc(target: &IslandTarget) -> Result<(), String> {
-    if let Some(base) = &target.widens {
-        return widened(target, base).map(drop);
-    }
     let sysroot = Sysroot::new(None).default;
+    if let Some(base) = &target.widens {
+        // Whether the target can be made at all, which no width of its atomics changes.
+        let host = TargetTuple::from_tuple(rustc_session::config::host_tuple());
+        let (host, _) = Target::search(&host, &sysroot, true)
+            .map_err(|error| format!("rydshift: rustc does not know its own host: {error}"))?;
+        return widened(target, base, host.max_atomic_width()).map(drop);
+    }
     let (known, _) = Target::search(&TargetTuple::from_tuple(&target.triple), &sysroot, true)
         .map_err(|error| {
             format!(

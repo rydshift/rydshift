@@ -51,14 +51,19 @@ fn run(mut cargo: Process, what: &str) -> Result<(), String> {
     }
 }
 
-/// Cleans what cargo kept of the dependencies the islands hold, for the islands' target `target`:
-/// cargo does not know what is written into their source. Every island of a build writes the
-/// same into a dependency, so the first island compiles it for all of them.
-pub(super) fn clean_dependencies(cargo: &Cargo<'_>, target: &IslandTarget) -> Result<(), String> {
+/// Cleans what cargo kept of the dependencies the islands hold, for the islands' target `target`
+/// with atomics of `atomic_width` bits at the widest: cargo does not know what is written into
+/// their source. Every island of a build writes the same into a dependency, so the first island
+/// compiles it for all of them.
+pub(super) fn clean_dependencies(
+    cargo: &Cargo<'_>,
+    target: &IslandTarget,
+    atomic_width: u64,
+) -> Result<(), String> {
     if cargo.dependencies.is_empty() {
         return Ok(());
     }
-    let compiled = compiled_target(cargo.toolchain, target, cargo.targets)?;
+    let compiled = compiled_target(cargo.toolchain, target, cargo.targets, atomic_width)?;
     let mut clean = cargo.toolchain.cargo();
     clean
         .arg("clean")
@@ -90,7 +95,12 @@ fn build_island(
         return Ok(());
     };
     let name = &manifest.crate_name;
-    let compiled = compiled_target(cargo.toolchain, target, cargo.targets)?;
+    let compiled = compiled_target(
+        cargo.toolchain,
+        target,
+        cargo.targets,
+        manifest.atomic_width,
+    )?;
     // Cargo does not know what is written into a crate, so nothing it kept of an earlier
     // island is the one these manifests describe.
     let mut clean = cargo.toolchain.cargo();

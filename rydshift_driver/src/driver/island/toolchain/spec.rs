@@ -1,16 +1,13 @@
 //! The specification of a target rustc lacks, made of one it has: a WebAssembly target whose
 //! memory is addressed by 64 bits, made of the 32-bit target of the same system. Its atomics are
-//! as wide as Rust's widest, which the island's support implements behind a lock where the
-//! machine has none.
+//! as wide as those of the target the crate was analysed for, which the island's support
+//! implements behind a lock where the machine has none.
 
 use rustc_session::config::Sysroot;
 use rustc_target::json::ToJson;
 use rustc_target::spec::{Target, TargetTuple};
 use rydshift_ir::backend::IslandTarget;
 use serde_json::Value;
-
-/// The widest atomic Rust names, which every island has.
-pub(in crate::driver) const WIDEST_ATOMIC: u64 = 128;
 
 /// The width of a pointer the driver widens a WebAssembly target to.
 const WIDENED: u32 = 64;
@@ -25,8 +22,13 @@ pub(in crate::driver) fn known(triple: &str) -> Result<Target, String> {
         })
 }
 
-/// The specification of `target`, which widens `base`, a target rustc knows.
-pub(in crate::driver) fn widened(target: &IslandTarget, base: &str) -> Result<Value, String> {
+/// The specification of `target`, which widens `base`, a target rustc knows, with atomics of
+/// `atomic_width` bits at the widest.
+pub(in crate::driver) fn widened(
+    target: &IslandTarget,
+    base: &str,
+    atomic_width: u64,
+) -> Result<Value, String> {
     let known = known(base)?;
     let refused = |why: &str| {
         format!(
@@ -63,7 +65,7 @@ pub(in crate::driver) fn widened(target: &IslandTarget, base: &str) -> Result<Va
     );
     fields.insert("llvm-target".to_owned(), llvm_target.into());
     fields.insert("target-pointer-width".to_owned(), WIDENED.into());
-    fields.insert("max-atomic-width".to_owned(), WIDEST_ATOMIC.into());
+    fields.insert("max-atomic-width".to_owned(), atomic_width.into());
     // The linker is told the memory it lays out is addressed by 64 bits.
     if let Some(Value::Object(linkers)) = fields.get_mut("pre-link-args") {
         for (linker, arguments) in linkers.iter_mut() {

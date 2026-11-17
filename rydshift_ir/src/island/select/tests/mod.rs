@@ -151,6 +151,7 @@ pub(super) fn analysed() -> Session {
         unit: Unit::Library,
         root: Some(PathBuf::from("lib.rs")),
         pointer_width: 64,
+        atomic_width: 64,
         overflow_checks: true,
         debug_assertions: false,
         panics: Panics::Throw,
