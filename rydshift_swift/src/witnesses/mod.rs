@@ -20,7 +20,7 @@ mod iterables;
 mod iterators;
 pub(crate) mod names;
 pub(crate) mod operators;
-mod owning;
+pub(crate) mod owning;
 mod owning_boxes;
 mod paths;
 mod places;
@@ -388,7 +388,13 @@ impl SwiftCodegen<'_> {
                 if let Some(kind @ (Witnessed::Clone | Witnessed::Copy)) = witnessed
                     && matches!(proof.trait_ref.self_ty, Type::Function { .. })
                 {
-                    return self.closure_clone_witness(kind, &proof.trait_ref.self_ty, false, span);
+                    return self.closure_clone_witness(
+                        kind,
+                        &proof.trait_ref.self_ty,
+                        false,
+                        owning::Held::AsItself,
+                        span,
+                    );
                 }
                 if matches!(
                     (witnessed, &proof.trait_ref.self_ty),

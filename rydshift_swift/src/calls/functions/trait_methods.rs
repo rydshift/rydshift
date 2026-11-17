@@ -8,6 +8,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
 use crate::generics::type_params;
 use crate::items::objects::calls::ObjectCallSite;
@@ -138,10 +139,12 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
-        values.extend(
-            self.module
-                .proof_witnesses(declared.generics.bounds.iter(), own, span)?,
-        );
+        values.extend(self.module.proof_witnesses(
+            declared.generics.bounds.iter(),
+            &owning_params(&declared.generics),
+            own,
+            span,
+        )?);
         // What the method's own type parameters build that the impl meeting it sorts by, then
         // the values of its own const parameters.
         values.extend(self.module.handed_layouts(

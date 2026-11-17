@@ -1,7 +1,7 @@
 //! The witness metatypes a generic call is handed for its proof-bearing bounds.
 
 use rydshift_ir::call::{Call, Proof};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -11,22 +11,27 @@ use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Expression;
 use crate::witnesses::Witnessed;
+use crate::witnesses::owning::Held;
 
 impl SwiftCodegen<'_> {
-    /// The witnesses a call of a function with `bounds` passes, from the call's proofs.
+    /// The witnesses a call of a function with `bounds` passes, from the call's proofs; the
+    /// callee holds each of `owning` as the runtime's `Owning`.
     pub(crate) fn call_witnesses<'bound>(
         &self,
         bounds: impl Iterator<Item = &'bound TraitRef>,
+        owning: &[GenericParamId],
         call: &Call,
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        self.proof_witnesses(bounds, &call.proofs, span)
+        self.proof_witnesses(bounds, owning, &call.proofs, span)
     }
 
-    /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound.
+    /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound; the
+    /// callee holds each of `owning` as the runtime's `Owning`, which a closure crosses to.
     pub(crate) fn proof_witnesses<'bound>(
         &self,
         bounds: impl Iterator<Item = &'bound TraitRef>,
+        owning: &[GenericParamId],
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
@@ -80,7 +85,11 @@ impl SwiftCodegen<'_> {
                 if let (Some(function), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
                     self.located_callable_wrapper_type(wrapper, function, Some(span))?
                 } else if located_callable && let Some(kind) = callable_clone {
-                    self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, span)?
+                    let held = match &bound.self_ty {
+                        Type::Parameter(param) if owning.contains(param) => Held::Owning,
+                        _ => Held::AsItself,
+                    };
+                    self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, held, span)?
                 } else {
                     self.witness_type(proof, span)?
                 };

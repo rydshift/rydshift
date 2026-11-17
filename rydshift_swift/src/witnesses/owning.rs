@@ -14,6 +14,15 @@ use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 
+/// How generic code holds the closure a witness is of.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Held {
+    /// As the runtime's `Owning`, which a closure crossing to it is made one of.
+    Owning,
+    /// As the closure itself.
+    AsItself,
+}
+
 impl SwiftCodegen<'_> {
     /// The witness of the standard library's `ToString` that `proof` selects: its blanket impl,
     /// which writes the value through the `Display` it is bound by. Its specializations write
@@ -34,15 +43,17 @@ impl SwiftCodegen<'_> {
         ))
     }
 
-    /// The compiler's own `Clone` or `Copy`, `witnessed`, of the closure or function `ty`: the
-    /// runtime's `OwningClone` or `OwningCopy`, which makes one a clone copies what it holds of
-    /// again from clones or copies of them, and otherwise a copy, which holds nothing a clone
+    /// The compiler's own `Clone` or `Copy`, `witnessed`, of the closure or function `ty`, which
+    /// generic code holds as `held`: the runtime's `OwningClone` or `OwningCopy`, which makes one
+    /// a clone copies what it holds of again from clones or copies of them, and an `Owning` that
+    /// holds nothing a clone copies itself; and otherwise a copy, which holds nothing a clone
     /// copies.
     pub(crate) fn closure_clone_witness(
         &self,
         witnessed: Witnessed,
         ty: &Type,
         located: bool,
+        held: Held,
         span: SpanId,
     ) -> Option<SwiftType> {
         let Type::Function {
@@ -59,8 +70,8 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        Some(match cloning {
-            Cloning::Remakes => {
+        Some(match (cloning, held) {
+            (Cloning::Remakes, Held::Owning | Held::AsItself) | (Cloning::Shares, Held::Owning) => {
                 let mut parts = Vec::new();
                 for param in params {
                     parts.push(self.swift_type(param, Some(span))?);
@@ -77,7 +88,7 @@ impl SwiftCodegen<'_> {
                 };
                 runtime_type(remade, parts)
             }
-            Cloning::Shares => {
+            (Cloning::Shares, Held::AsItself) => {
                 runtime_type(Runtime::Copied, vec![self.swift_type(ty, Some(span))?])
             }
         })

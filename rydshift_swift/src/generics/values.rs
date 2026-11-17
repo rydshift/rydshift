@@ -6,7 +6,7 @@
 use std::borrow::Cow;
 
 use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource, TraitId};
-use rydshift_ir::generics::GenericParam;
+use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -139,7 +139,12 @@ impl<'ir> Lowering<'ir, '_> {
             span,
             &mut body,
         )?;
-        values.extend(self.module.call_witnesses(bounds(), call, span)?);
+        let owning: Vec<GenericParamId> = parent
+            .into_iter()
+            .chain(std::iter::once(&function.generics))
+            .flat_map(owning_params)
+            .collect();
+        values.extend(self.module.call_witnesses(bounds(), &owning, call, span)?);
         values.extend(
             self.module
                 .const_argument_values(&call.const_arguments, span)?,
@@ -330,6 +335,7 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         arguments.extend(self.module.proof_witnesses(
             declared.generics.bounds.iter(),
+            &owning_params(&declared.generics),
             &own.proofs,
             span,
         )?);

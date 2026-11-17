@@ -164,7 +164,15 @@ impl<'ir> Lowering<'ir, '_> {
                     Owner::Module | Owner::TraitImpl(_) | Owner::Trait(_) => &[],
                 };
                 let bounds = parent.iter().chain(&function.generics.bounds);
-                (callee, self.module.call_witnesses(bounds, call, span)?)
+                let mut owning = match owner {
+                    Owner::Inherent(implementation) => owning_params(&implementation.generics),
+                    Owner::Module | Owner::TraitImpl(_) | Owner::Trait(_) => Vec::new(),
+                };
+                owning.extend(owning_params(&function.generics));
+                (
+                    callee,
+                    self.module.call_witnesses(bounds, &owning, call, span)?,
+                )
             }
             Owner::TraitImpl(implementation) => {
                 let Some(trait_ref) = &implementation.trait_ref else {
@@ -198,8 +206,12 @@ impl<'ir> Lowering<'ir, '_> {
                 let member = method_name(&name, trait_ref.trait_id);
                 (
                     SwiftExpression::TypeName(witness).member(&member),
-                    self.module
-                        .proof_witnesses(function.generics.bounds.iter(), own, span)?,
+                    self.module.proof_witnesses(
+                        function.generics.bounds.iter(),
+                        &owning_params(&function.generics),
+                        own,
+                        span,
+                    )?,
                 )
             }
             Owner::Trait(trait_item) => {
@@ -231,8 +243,12 @@ impl<'ir> Lowering<'ir, '_> {
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 (
                     SwiftExpression::TypeName(witness).member(&name),
-                    self.module
-                        .proof_witnesses(function.generics.bounds.iter(), own, span)?,
+                    self.module.proof_witnesses(
+                        function.generics.bounds.iter(),
+                        &owning_params(&function.generics),
+                        own,
+                        span,
+                    )?,
                 )
             }
         };
