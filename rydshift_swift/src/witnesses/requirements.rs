@@ -9,7 +9,7 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
-use super::associated::{bound_member, supertrait_position};
+use super::associated::bound_member;
 use super::conversions::Library;
 use super::places::LENT;
 use crate::SwiftCodegen;
@@ -89,6 +89,16 @@ impl SwiftCodegen<'_> {
                 )?);
             }
         }
+        // A bound of a type whose impl of `Iterator` is the crate's, as an impl's method bounds
+        // its own type, yields what that impl gives, which no equality need fix.
+        if bound.trait_id == TraitId::Std(StdTrait::Iterator)
+            && !projections.iter().any(|equality| {
+                matches!(&equality.projection, Type::Projection { trait_ref, .. } if **trait_ref == *bound)
+            })
+            && let Some(item) = self.context.index.iterator_item(&bound.self_ty)
+        {
+            requirements.push(same("Item", &item)?);
+        }
         for equality in projections {
             let Type::Projection {
                 trait_ref,
@@ -97,19 +107,14 @@ impl SwiftCodegen<'_> {
             else {
                 continue;
             };
-            // A double-ended iterator's items are those of its impl of `Iterator`.
-            let (fixed, trait_id) = if **trait_ref == *bound {
-                (witness.clone(), bound.trait_id)
-            } else if let Some(position) = supertrait_position(bound.trait_id, trait_ref.trait_id)
-                && trait_ref.self_ty == bound.self_ty
-            {
-                (
-                    witness.clone().member(&bound_member(position), Vec::new()),
-                    trait_ref.trait_id,
-                )
-            } else {
+            // A double-ended iterator's items are those of its impl of `Iterator`, and a trait's
+            // supertrait's those of the witness of the supertrait it holds.
+            let Some(fixed) =
+                self.user_supertrait_witness(bound, trait_ref, witness.clone(), &mut Vec::new())
+            else {
                 continue;
             };
+            let trait_id = trait_ref.trait_id;
             let build_hasher = matches!(
                 (trait_id, associated),
                 (

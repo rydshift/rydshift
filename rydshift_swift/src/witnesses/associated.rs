@@ -327,7 +327,7 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(witness)
     }
 
-    fn user_supertrait_witness(
+    pub(crate) fn user_supertrait_witness(
         &self,
         bound: &TraitRef,
         target: &TraitRef,
@@ -336,6 +336,12 @@ impl<'ir> SwiftCodegen<'ir> {
     ) -> Option<SwiftType> {
         if bound == target {
             return Some(witness);
+        }
+        // A double-ended iterator's witness names its impl of `Iterator` as a bound.
+        if let Some(position) = supertrait_position(bound.trait_id, target.trait_id)
+            && bound.self_ty == target.self_ty
+        {
+            return Some(witness.member(&bound_member(position), Vec::new()));
         }
         let TraitId::User(symbol) = bound.trait_id else {
             return None;
