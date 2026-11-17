@@ -86,7 +86,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::Std(StdTrait::Copy | StdTrait::Clone)
             )
         };
-        let cloning = member == TraitRecordMember::Clone;
+        // A copy is made of the parts' copies, by their shapes, and never runs a clone; only a
+        // clone that is no copy panics, and drops what it made.
+        let copying = bound.trait_ref.trait_id == TraitId::Std(StdTrait::Copy);
+        let cloning = member == TraitRecordMember::Clone && !copying;
         let records: Option<Vec<_>> = nested
             .iter()
             .filter(|proof| !(identity && proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq)))
@@ -100,11 +103,15 @@ impl<'a> TsCodegen<'_, 'a> {
             // A clone is made by the parts' clones, and a `Cow`'s by the `ToOwned` it is bounded
             // by.
             .filter(|proof| {
-                !cloning
-                    || matches!(
-                        proof.trait_ref.trait_id,
-                        TraitId::Std(StdTrait::Clone | StdTrait::ToOwned)
-                    )
+                if copying {
+                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Copy)
+                } else {
+                    !cloning
+                        || matches!(
+                            proof.trait_ref.trait_id,
+                            TraitId::Std(StdTrait::Clone | StdTrait::ToOwned)
+                        )
+                }
             })
             .take(if cell && member == TraitRecordMember::Clone {
                 1
