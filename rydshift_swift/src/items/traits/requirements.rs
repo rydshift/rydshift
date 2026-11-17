@@ -21,8 +21,8 @@ impl<'ir> SwiftCodegen<'ir> {
     /// it may drop, so an impl's method and the default both meet it.
     pub(in crate::items) fn requirement(
         &self,
-        method: &'ir TraitMethod,
-        trait_item: &'ir Trait,
+        method: &TraitMethod,
+        trait_item: &Trait,
     ) -> Option<Declaration> {
         let parent = &trait_item.generics;
         let mut functions = erased(parent, ErasedOf::Parent);
@@ -44,8 +44,8 @@ impl<'ir> SwiftCodegen<'ir> {
 
     fn declared_requirement(
         &self,
-        method: &'ir TraitMethod,
-        trait_item: &'ir Trait,
+        method: &TraitMethod,
+        trait_item: &Trait,
     ) -> Option<Declaration> {
         let parent = &trait_item.generics;
         let span = self.symbol_span(method.symbol);

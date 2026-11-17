@@ -450,8 +450,21 @@ throwing one (`items/folds.rs`), so defaults dispatch through its override, and 
 hands its closure the same way. An impl's nightly `try_fold` and `try_rfold` similarly take the
 witness's plain throwing folder and represent their `Try` result parameter as
 `Flow<Accumulated, Stop>`; `Try::from_output` makes `.proceed`, so short-circuiting defaults
-dispatch through the override. A call through a bound that reaches an impl's own of any other
-provided method is a need Swift does not express (`Need::ProvidedOverride`).
+dispatch through the override. Every other provided method is a requirement of the runtime's
+`IteratorProvidedWitness`, `DoubleEndedProvidedWitness` or `ExactSizeProvidedWitness`
+(`iter/Provided.swift`), declared as the back end lowers a trait's method: generic at the
+method's own type parameters and the witness of each bound the trait declares it with, then the
+glue of each own type parameter and the caller's location. An impl's own of one meets it through a
+member in that shape built from the trait's declaration at the impl (`items/impls/adapted.rs`),
+and its witness's `owns` names the methods it writes. A call through a bound asks `owns` and calls
+the requirement where the impl writes one; else the impl's own of a method the default reaches,
+as the default reaches it (`ne` through `eq` and `eq_by`, `lt` and its kin through `partial_cmp`
+and `partial_cmp_by`, `cmp` through `cmp_by`, `is_sorted` through `is_sorted_by`, and the keyed
+ones through `map`), whose comparison or closure a helper of the runtime's makes
+(`iter/ProvidedDefaults.swift`); else the standard library's (`calls/provided/`). The default of
+each requirement is never reached. An impl's own of a method whose bounds name `Try`
+(`try_for_each`, `try_collect`, `try_reduce`, `try_find`) is a need Swift does not express
+(`Need::ProvidedOverride`).
 A `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of
 another iterator handed to generic code is witnessed by `Box.Iterator` or `MutRef.Iterator`,

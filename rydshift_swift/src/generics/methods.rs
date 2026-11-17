@@ -104,4 +104,21 @@ impl<'ir> SwiftCodegen<'ir> {
             span,
         )
     }
+
+    /// The same for a method of a trait of the standard library's, which bounds only its own
+    /// parameters and its `Self`.
+    pub(crate) fn standard_drop_glues(
+        &self,
+        own: &Generics,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
+        self.drop_glue_arguments(
+            own_type_params(own),
+            own.bounds.iter(),
+            &owning_params(own),
+            arguments,
+            span,
+        )
+    }
 }

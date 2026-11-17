@@ -17,6 +17,7 @@ mod items;
 mod layouts;
 mod package;
 mod paths;
+mod provided;
 mod runtime;
 pub(crate) mod swift;
 mod types;

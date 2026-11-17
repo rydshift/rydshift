@@ -41,6 +41,7 @@ mod options;
 mod panic;
 pub(crate) mod passed;
 mod paths;
+mod provided;
 mod ranges;
 mod reads;
 mod slices;
@@ -96,9 +97,27 @@ impl<'ir> Lowering<'ir, '_> {
         Some(made)
     }
 
-    /// `call` lowered by what it calls. A standard function Rust tracks the caller of is handed
-    /// the location as the runtime call its family made, where the family did not hand it itself.
+    /// `call` lowered by what it calls: through a bound, a provided method of an iterator trait
+    /// the receiver's impl may write its own of reaches that impl's own (`provided/`).
     fn dispatched(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if let Some(provided) = &call.provided
+            && provided::reaches_own(provided)
+        {
+            return self.provided_call(provided, call, arguments, expression, out);
+        }
+        self.dispatched_item(call, arguments, expression, out)
+    }
+
+    /// `call` lowered by the item it calls. A standard function Rust tracks the caller of is
+    /// handed the location as the runtime call its family made, where the family did not hand it
+    /// itself.
+    fn dispatched_item(
         &mut self,
         call: &'ir Call,
         arguments: &'ir [Expression],

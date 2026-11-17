@@ -48,6 +48,10 @@ pub struct ProvidedCall {
     pub arguments: MethodArguments,
     /// The generics the trait declares the method with, its own after the trait's `Self`.
     pub declared: crate::generics::Generics,
+    /// The types of the parameters the trait declares the method with, `self` first, and of what
+    /// it gives, in the terms of `declared`.
+    pub params: Vec<crate::types::Type>,
+    pub output: crate::types::Type,
     /// The generics each provided method the method's default reaches is declared with, in
     /// whatever order: an impl's own of one is called where it writes none of this one.
     pub links: Vec<ProvidedLink>,

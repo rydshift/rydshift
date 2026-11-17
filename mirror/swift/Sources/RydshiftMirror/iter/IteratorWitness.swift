@@ -5,7 +5,7 @@
 /// `Iterator` of `Value`, as a bound hands it: `next` and `nth` take the iterator through a
 /// `&mut`, as Rust's do, and `count` and `last` take it by value, which they drop once they are
 /// done, and as they panic, as a value of its type drops.
-public protocol IteratorWitness {
+public protocol IteratorWitness: IteratorProvidedWitness {
     associatedtype Value
     associatedtype Item
     static func next(_ iterator: MutRef<Value>) throws(Panic) -> Item?

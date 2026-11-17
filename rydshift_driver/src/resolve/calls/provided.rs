@@ -26,6 +26,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return None;
         }
         let trait_def = self.resolver.tcx.trait_of_assoc(def_id)?;
+        // What the trait declares the method to take and give, of its own parameters.
+        let signature = self.resolver.tcx.instantiate_bound_regions_with_erased(
+            self.resolver
+                .tcx
+                .fn_sig(def_id)
+                .instantiate_identity()
+                .skip_normalization(),
+        );
         Some(Box::new(ProvidedCall {
             method,
             receiver: self.selected_proof(
@@ -50,6 +58,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 )),
             },
             declared: self.resolver.generics(def_id),
+            params: signature
+                .inputs()
+                .iter()
+                .map(|input| self.ty(*input, span))
+                .collect(),
+            output: self.ty(signature.output(), span),
             links: self.resolver.provided_links(method),
         }))
     }

@@ -441,6 +441,7 @@ pub(crate) enum Runtime {
     Process,
     StdLocations,
     Location,
+    OwnedProvided,
     Island,
     IslandCodec,
     IslandCodecs,

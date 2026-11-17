@@ -425,6 +425,7 @@ impl Runtime {
             Runtime::Process => "Process",
             Runtime::StdLocations => "StdLocations",
             Runtime::Location => "Location",
+            Runtime::OwnedProvided => "OwnedProvided",
             Runtime::Island => "Island",
             Runtime::IslandCodec => "IslandCodec",
             Runtime::IslandCodecs => "IslandCodecs",

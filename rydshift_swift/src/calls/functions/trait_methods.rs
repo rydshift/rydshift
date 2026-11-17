@@ -2,19 +2,50 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId};
+use rydshift_ir::call::{Call, CallItem, ConstArgument, Proof, ProofSource, TraitId};
+use rydshift_ir::generics::Generics;
+use rydshift_ir::item::{Lending, Trait};
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
 use crate::generics::type_params;
+use crate::items::inout::declared_place;
 use crate::items::objects::calls::ObjectCallSite;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
+
+/// A call of a requirement on the witness of the impl a proof selects.
+pub(crate) struct WitnessCall<'a> {
+    pub(crate) name: String,
+    pub(crate) witness: SwiftType,
+    /// The method as its trait declares it: generic at `generics`, taking `params`, whose
+    /// borrows outlive as `lending` says, and giving `output`.
+    pub(crate) generics: &'a Generics,
+    pub(crate) params: &'a [Type],
+    pub(crate) lending: &'a [Lending],
+    pub(crate) output: &'a Type,
+    /// The trait of the crate's it is a method of, whose parameters come before its own: none
+    /// for one of the standard library's.
+    pub(crate) trait_item: Option<&'a Trait>,
+    /// The proof of each bound the method declares.
+    pub(crate) proofs: &'a [Proof],
+    /// The trait's type arguments, then the method's own.
+    pub(crate) type_arguments: &'a [Type],
+    /// The method's own type arguments, whose drops it is handed.
+    pub(crate) dropped: &'a [Type],
+    pub(crate) layouts: Option<LayoutSite>,
+    pub(crate) required: Vec<bool>,
+    pub(crate) const_arguments: &'a [ConstArgument],
+    /// What it is handed after the drops, before the caller's location.
+    pub(crate) extra: Vec<SwiftExpression>,
+    pub(crate) caller: Option<CallerLocation>,
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// A call of the method `method` of a trait of the crate's, on the witness of the impl the
@@ -52,8 +83,60 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let name = self.symbol_name(method, span)?;
         let witness = self.module.witness_type(proof, span)?;
+        let trait_item = match &call.item {
+            CallItem::TraitMethod {
+                trait_id: TraitId::User(trait_symbol),
+                ..
+            } => self.module.context.index.trait_item(*trait_symbol),
+            CallItem::TraitMethod {
+                trait_id: TraitId::Std(_),
+                ..
+            }
+            | CallItem::Function(_)
+            | CallItem::Std(_)
+            | CallItem::Host(_) => None,
+        };
+        let Some(trait_item) = trait_item else {
+            self.module
+                .error(span, "rydshift: a call of a method of a trait the crate does not have");
+            return None;
+        };
+        // The trait's type arguments come first, then the method's own, whose drops it is handed.
+        let held = type_params(&trait_item.generics).count();
+        let site = WitnessCall {
+            name,
+            witness,
+            generics: &declared.generics,
+            params: &declared.params,
+            lending: &declared.lending,
+            output: &declared.output,
+            trait_item: Some(trait_item),
+            proofs: own,
+            type_arguments: &call.type_arguments,
+            dropped: call.type_arguments.get(held..).unwrap_or_default(),
+            layouts: call.layouts,
+            required: self.module.required_layouts(method),
+            const_arguments: &call.const_arguments,
+            extra: Vec::new(),
+            caller: call.caller,
+        };
+        self.witness_method_call(&site, arguments, output, span, out)
+    }
+
+    /// A call of the requirement `site` names on its witness: its arguments as the requirement
+    /// takes them, then the witnesses of the method's own bounds, the layouts and the values of
+    /// the const parameters it is handed, the drops of its own type parameters and the caller's
+    /// location.
+    pub(crate) fn witness_method_call(
+        &mut self,
+        site: &WitnessCall<'_>,
+        arguments: &'ir [Expression],
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let places: Vec<Option<&Type>> = (0..arguments.len())
-            .map(|position| crate::items::inout::requirement_place(declared, position))
+            .map(|position| declared_place(site.params, site.lending, position))
             .collect();
         let passed: Vec<bool> = places.iter().map(Option::is_some).collect();
         let generic_slices: Vec<bool> = places
@@ -68,7 +151,7 @@ impl<'ir> Lowering<'ir, '_> {
         for (position, ((value, argument), param)) in values
             .iter_mut()
             .zip(arguments)
-            .zip(&declared.params)
+            .zip(site.params)
             .enumerate()
         {
             if passed.get(position) == Some(&true) {
@@ -108,25 +191,12 @@ impl<'ir> Lowering<'ir, '_> {
             };
             *value = self.lent_object_reference(object, argument_pointee, span)?;
         }
-        let trait_item = match &call.item {
-            CallItem::TraitMethod {
-                trait_id: TraitId::User(trait_symbol),
-                ..
-            } => self.module.context.index.trait_item(*trait_symbol),
-            CallItem::TraitMethod {
-                trait_id: TraitId::Std(_),
-                ..
-            }
-            | CallItem::Function(_)
-            | CallItem::Std(_)
-            | CallItem::Host(_) => None,
-        };
-        let parent = trait_item.map(|trait_item| &trait_item.generics);
+        let parent = site.trait_item.map(|trait_item| &trait_item.generics);
         let signature = Callee {
             parent,
-            own: &declared.generics,
-            params: declared.params.iter().map(Cow::Borrowed).collect(),
-            output: &declared.output,
+            own: site.generics,
+            params: site.params.iter().map(Cow::Borrowed).collect(),
+            output: site.output,
             folds: None,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
@@ -134,49 +204,48 @@ impl<'ir> Lowering<'ir, '_> {
             values,
             &argument_types,
             &signature,
-            &call.type_arguments,
+            site.type_arguments,
             span,
             out,
         )?;
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
         values.extend(self.module.proof_witnesses(
-            declared.generics.bounds.iter(),
-            &owning_params(&declared.generics),
-            own,
+            site.generics.bounds.iter(),
+            &owning_params(site.generics),
+            site.proofs,
             span,
         )?);
         // What the method's own type parameters build that the impl meeting it sorts by, then
         // the values of its own const parameters.
-        values.extend(self.module.handed_layouts(
-            call.layouts,
-            &self.module.required_layouts(method),
-            span,
-        )?);
         values.extend(
             self.module
-                .const_argument_values(&call.const_arguments, span)?,
+                .handed_layouts(site.layouts, &site.required, span)?,
         );
-        // The trait's type arguments come first, then the method's own, whose drops it is handed.
-        if let Some(trait_item) = trait_item {
-            let held = type_params(&trait_item.generics).count();
-            values.extend(self.module.method_drop_glues(
-                trait_item,
-                &declared.generics,
-                call.type_arguments.get(held..).unwrap_or_default(),
-                span,
-            )?);
-        }
-        if let Some(caller) = call.caller {
+        values.extend(
+            self.module
+                .const_argument_values(site.const_arguments, span)?,
+        );
+        values.extend(match site.trait_item {
+            Some(trait_item) => {
+                self.module
+                    .method_drop_glues(trait_item, site.generics, site.dropped, span)?
+            }
+            None => self
+                .module
+                .standard_drop_glues(site.generics, site.dropped, span)?,
+        });
+        values.extend(site.extra.iter().cloned());
+        if let Some(caller) = site.caller {
             values.push(self.caller_location(caller, span)?);
         }
-        let called = SwiftExpression::TypeName(witness)
-            .member(&name)
+        let called = SwiftExpression::TypeName(site.witness.clone())
+            .member(&site.name)
             .call(std::mem::take(values))
             .tried();
         let called = self.given_back(called, given, span, out)?;
         let projected_slice = matches!(
-            (&declared.output, output),
+            (site.output, output),
             (
                 Type::Reference {
                     mutable: true,

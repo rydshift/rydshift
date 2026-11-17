@@ -7,6 +7,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
 use rydshift_ir::item::Impl;
+use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
@@ -21,10 +22,15 @@ use crate::generics::{Protocol, type_params};
 use crate::host::direct::DirectConformance;
 use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::layouts::LayoutScope;
+use crate::provided::CARRIED;
 use crate::runtime::Runtime;
 use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
 
+mod adapted;
 mod associated;
+mod owned;
+
+use owned::{declared_name, owns};
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn implementation(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
@@ -166,6 +172,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 self.associated_members(implementation, trait_item, place)
             })?);
         }
+        let declared_trait = declared;
+        // The provided methods of an iterator trait the impl writes its own of, which a call
+        // through a bound asks the witness about.
+        let mut owned = Vec::new();
         for function in &implementation.functions {
             let declared = self.function(
                 function,
@@ -179,6 +189,25 @@ impl<'ir> SwiftCodegen<'ir> {
             // of a trait that only some impl tracks meets both of that protocol's requirements.
             if let Some(requirement) = function.requirement {
                 members.extend(self.caller_members(&declared, requirement, function.caller)?);
+            }
+            if let Some(trait_item) = declared_trait {
+                members.extend(self.impl_scoped(implementation, || {
+                    self.adapted_members(implementation, trait_item, function, &declared)
+                })?);
+            }
+            if function.declared.is_some()
+                && let TraitId::Std(std_trait) = trait_id
+                && self
+                    .context
+                    .index
+                    .item_name(self.context.krate, function.symbol)
+                    .and_then(|name| ProvidedMethod::of(std_trait, &name))
+                    .is_some_and(|method| !CARRIED.contains(&method))
+            {
+                members.extend(self.impl_scoped(implementation, || {
+                    self.provided_members(implementation, function, &declared)
+                })?);
+                owned.extend(declared_name(&declared));
             }
             // A requirement of the runtime's that takes the location is met, for a method that
             // tracks none, by one that drops it.
@@ -207,6 +236,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(adapter);
             }
             members.push(declared);
+        }
+        if !owned.is_empty() {
+            members.push(owns(&owned));
         }
         // Each default handed constants or layouts the impl takes is reached through a member that
         // hands it those the impl gives its trait and its record holds, and each method that takes

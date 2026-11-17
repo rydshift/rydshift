@@ -2,11 +2,10 @@
 // library's impl of it for its own iterators, and the double-ended iterator a bound hands in
 // that an adapter of the standard library owns.
 
-/// `DoubleEndedIterator` of `Value`, beside `Bound0`, its impl of `Iterator`. A method the impl
-/// writes is its own, and any other Rust's default.
-public protocol DoubleEndedIteratorWitness {
-    associatedtype Value
-    associatedtype Bound0: IteratorWitness where Bound0.Value == Value
+/// `DoubleEndedIterator` of `Value`, beside `Bound0`, its impl of `Iterator`, which
+/// `DoubleEndedProvidedWitness` declares. A method the impl writes is its own, and any other
+/// Rust's default.
+public protocol DoubleEndedIteratorWitness: DoubleEndedProvidedWitness {
     static func nextBack(_ iterator: MutRef<Value>) throws(Panic) -> Bound0.Item?
     static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Bound0.Item?
     static func rfold<Accumulated>(

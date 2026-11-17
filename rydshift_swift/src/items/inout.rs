@@ -67,7 +67,16 @@ pub(crate) fn member_place<'ir>(
 
 /// The type of the place a trait requirement's parameter at `position` is handed `inout`.
 pub(crate) fn requirement_place(method: &TraitMethod, position: usize) -> Option<&Type> {
-    passed_type(method.params.get(position)?, method.lending.get(position))
+    declared_place(&method.params, &method.lending, position)
+}
+
+/// The same of a method declared to take `params`, whose borrows outlive as `lending` says.
+pub(crate) fn declared_place<'ty>(
+    params: &'ty [Type],
+    lending: &[Lending],
+    position: usize,
+) -> Option<&'ty Type> {
+    passed_type(params.get(position)?, lending.get(position))
 }
 
 fn passed_type<'ty>(ty: &'ty Type, lending: Option<&Lending>) -> Option<&'ty Type> {
