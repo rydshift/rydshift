@@ -13,10 +13,10 @@ use oxc_span::{SPAN, SourceType};
 use rydshift_ir::backend::{Items, OutputFile};
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::web::workers::{
     InstanceKey, WorkerEntry, WorkerFunction, WorkerInstances, WorkerRuns,
 };
-use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Code;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::references::References;
@@ -217,7 +217,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         spawned: &[Spawned],
         worker: &WorkerFunction,
-        value: JsExpression<'a>,
+        (value, pointer): (JsExpression<'a>, &Type),
         site: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
@@ -247,10 +247,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 // A generic function is one value whatever its instance, so each place's value
                 // is a function of its own that calls it.
                 let scope = self.names.borrow_mut().fresh("scope");
+                let Type::Function { params, .. } = pointer else {
+                    return self.rejected(
+                        site,
+                        "rydshift: a worker's function value of no function type",
+                    );
+                };
                 let own = js.arrow_expr(
                     vec![JsParam {
                         name: scope.clone(),
-                        ty: None,
+                        ty: params.first().map(|scope| self.compile_type(scope)),
                         optional: false,
                     }],
                     js.call(value, [js.ident(&scope)]),
@@ -343,7 +349,12 @@ impl<'a> TsCodegen<'_, 'a> {
             self.function_returning(declaration.function, declaration.parent_generics, closure);
         let mut arguments: Vec<JsExpression<'a>> =
             params.iter().map(|_| self.js.undefined()).collect();
-        arguments.extend(self.generic_arguments_at(enclosing, *symbol, closure.span, SiteLayouts::Own));
+        arguments.extend(self.generic_arguments_at(
+            enclosing,
+            *symbol,
+            closure.span,
+            SiteLayouts::Own,
+        ));
         Some(self.js.call(self.js.function_expr(around), arguments))
     }
 

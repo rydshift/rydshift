@@ -159,7 +159,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return match (spawned, worker.as_deref()) {
                 (Ok(spawned), Some(worker)) => {
-                    self.worker_entry(&spawned, worker, value, expression.span)
+                    self.worker_entry(&spawned, worker, (value, &expression.ty), expression.span)
                 }
                 (Ok(_), None) | (Err(()), _) => self.rejected(
                     expression.span,

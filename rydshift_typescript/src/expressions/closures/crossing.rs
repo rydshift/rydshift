@@ -9,9 +9,10 @@
 use std::collections::HashMap;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_span::SPAN;
 use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::host::web::workers::{EnclosingInstance, ClosureInstances};
+use rydshift_ir::host::web::workers::{ClosureInstances, EnclosingInstance};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -149,7 +150,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.local_name(*local),
                 self.body.get().and_then(|body| body.local(*local)),
             ) else {
-                return self.rejected(span, "rydshift: a closure borrows a local this body does not declare");
+                return self.rejected(
+                    span,
+                    "rydshift: a closure borrows a local this body does not declare",
+                );
             };
             values.push(js.ident(&name));
             shared.push(name.clone());
@@ -201,19 +205,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             Some(js.arrow(factory_params, Some(self.compile_type(ty)), body)),
             true,
         );
-        let registered = |captured: &Type| {
+        let registered = |wire: JsExpression<'a>| {
             js.call(
                 self.island_iterator(IslandIterator::RegisterClosure),
-                [
-                    self.closure_key(crossing, span),
-                    self.message_wire(captured, &[], span),
-                    js.ident(&factory),
-                ],
+                [self.closure_key(crossing, span), wire, js.ident(&factory)],
             )
         };
         match crossing {
             Crossing::Plain => {
-                let registration = js.expr_stmt(registered(&Type::Tuple(types)));
+                let registration = js.expr_stmt(registered(self.message_wire(
+                    &Type::Tuple(types),
+                    &[],
+                    span,
+                )));
                 let mut registrations = self.object_registrations.borrow_mut();
                 registrations.push(factory_made);
                 registrations.push(registration);
@@ -237,7 +241,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         .map(|ty| self.at_instance(ty, instance))
                         .collect(),
                 );
-                registered(&captured)
+                // The factory is typed by the generic function's parameters, which this instance
+                // fixes: the codec is of what they are here.
+                registered(JsExpression::new_ts_as_expression(
+                    SPAN,
+                    self.message_wire(&captured, &[], span),
+                    js.ty_never(),
+                    js,
+                ))
             }
         }
     }
@@ -290,6 +301,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.body
             .get()
             .and_then(|body| body.local(local))
-            .map_or_else(|| otherwise.to_string(), |declared| value_case(&declared.name))
+            .map_or_else(
+                || otherwise.to_string(),
+                |declared| value_case(&declared.name),
+            )
     }
 }
