@@ -16,7 +16,6 @@ mod promised;
 pub(super) mod substitutions;
 mod try_fold;
 
-
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::Expression;
@@ -361,14 +360,20 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         params.extend(self.bind_parameter_glue(parent, &function.generics));
         // What a callback writes is no value of the function's output.
         let made = matches!(returned, FunctionBody::Made(_));
-        let body = self.bind_parameters(parameters, || match returned {
-            FunctionBody::Whole => self.expression_into(&function_body.value, &Dest::Return),
-            FunctionBody::Returning(value) => self.expression_into(value, &Dest::Return),
-            FunctionBody::Made(made) => {
+        let body = match returned {
+            FunctionBody::Whole => self.bind_parameters(parameters, || {
+                self.expression_into(&function_body.value, &Dest::Return);
+            }),
+            FunctionBody::Returning(value) => self.bind_parameters(parameters, || {
+                self.expression_into(value, &Dest::Return);
+            }),
+            // What a callback writes reads none of the parameters, which its caller hands none
+            // of: they are neither taken apart nor dropped.
+            FunctionBody::Made(made) => self.collect(|| {
                 let value = made();
                 self.push(self.js.ret(Some(value)));
-            }
-        });
+            }),
+        };
         JsFunction {
             type_params: parent
                 .into_iter()
