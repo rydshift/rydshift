@@ -7,6 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -168,7 +169,10 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A closure made a function pointer in code of no type parameters is the module's
         // constant, which it registers, so that a worker's message can name it.
-        if let CoercionKind::ClosureFunctionPointer { .. } = kind {
+        // Only a closure written here is made here; one a local holds was made where it is written.
+        if let CoercionKind::ClosureFunctionPointer { .. } = kind
+            && matches!(operand.kind, ExpressionKind::Closure { .. })
+        {
             if self
                 .item
                 .get()

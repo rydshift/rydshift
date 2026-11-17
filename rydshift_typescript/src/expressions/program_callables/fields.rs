@@ -101,7 +101,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .borrow_mut()
             .iter_mut()
             .find(|outer| {
-                outer.declared == *declared && outer.actual == *actual && outer.direction == direction
+                outer.declared == *declared
+                    && outer.actual == *actual
+                    && outer.direction == direction
             })
             .map(|outer| {
                 outer.recurs = true;
@@ -143,10 +145,11 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(js.ty_undefined()),
             body,
         );
-        vec![
+        // One statement, so what runs it as a call's cleanup keeps the function in scope.
+        vec![js.block(vec![
             js.let_decl(&function, None, Some(turn), true),
             js.expr_stmt(js.call(js.ident(&function), [js.ident(value)])),
-        ]
+        ])]
     }
 
     /// The statements that turn the fields of `value` that hold such a value.
@@ -219,10 +222,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(&field_actual),
                     js,
                 );
-                converted.push(js.expr_stmt(js.assign(
-                    js.target_member(js.ident(value), key),
-                    made,
-                )));
+                converted
+                    .push(js.expr_stmt(js.assign(js.target_member(js.ident(value), key), made)));
             }
             if converted.is_empty() {
                 continue;
@@ -231,8 +232,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 AdtKind::Struct => statements.extend(converted),
                 AdtKind::Enum => {
                     let tag = js.member(js.ident(value), AdtField::Tag.as_str());
-                    let test =
-                        js.binary(tag, BinaryOperator::StrictEquality, js.string(&variant.name));
+                    let test = js.binary(
+                        tag,
+                        BinaryOperator::StrictEquality,
+                        js.string(&variant.name),
+                    );
                     statements.push(js.if_stmt(test, converted, None));
                 }
             }

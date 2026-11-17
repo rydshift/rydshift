@@ -275,8 +275,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let name = self.temp("value");
         let mut remade = None;
+        // The runtime hands it any value, which is the program's of type `made`.
         let mut body = self.collect(|| {
-            remade = Some(self.program_callable(js.ident(&name), made, call, span));
+            let value = JsExpression::new_ts_as_expression(
+                SPAN,
+                js.ident(&name),
+                self.compile_type(made),
+                js,
+            );
+            remade = Some(self.program_callable(value, made, call, span));
         });
         body.push(js.ret(remade));
         js.arrow(

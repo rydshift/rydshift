@@ -18,6 +18,12 @@ use super::super::expressions::coercions::copies::place_key;
 use super::super::runtime::island::IslandMember;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// What a registration hands a value parameter of the function it binds the type parameters
+    /// of, which what it evaluates never reads.
+    fn unhanded_value(&self) -> JsExpression<'a> {
+        JsExpression::new_ts_as_expression(SPAN, self.js.undefined(), self.js.ty_never(), &self.js)
+    }
+
     /// For each instance of each generic function of `values`, each value it makes evaluated
     /// where its type parameters are bound to what a call of it at the instance hands it, which
     /// registers the value for the instance.
@@ -62,7 +68,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let registering =
                     self.function_made(declaration.function, declaration.parent_generics, &made);
                 let mut arguments: Vec<JsExpression<'a>> =
-                    parameters.iter().map(|_| js.undefined()).collect();
+                    parameters.iter().map(|_| self.unhanded_value()).collect();
                 arguments.extend(self.generic_arguments(&instance.enclosing, function, span));
                 statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
             }
@@ -104,7 +110,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             };
             for instance in &linked.instances {
                 let mut handed = vec![js.string(&values_place(linked.function))];
-                handed.extend(values.iter().map(|_| js.undefined()));
+                handed.extend(values.iter().map(|_| self.unhanded_value()));
                 handed.extend(self.generic_arguments(&instance.enclosing, linked.function, symbol.span));
                 statements.push(js.expr_stmt(
                     js.call(self.island_member(IslandMember::RegisterMadeValues), handed),
@@ -168,7 +174,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let registering =
                     self.function_made(declaration.function, declaration.parent_generics, &made);
                 let mut arguments: Vec<JsExpression<'a>> =
-                    values.iter().map(|_| js.undefined()).collect();
+                    values.iter().map(|_| self.unhanded_value()).collect();
                 arguments.extend(self.generic_arguments(&instance.enclosing, *within, closure.span));
                 statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
             }
@@ -266,7 +272,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     js.string(&place_key(written.span)),
                     self.message_wire(&captured, &[], written.span),
                 ];
-                handed.extend(values.iter().map(|_| js.undefined()));
+                handed.extend(values.iter().map(|_| self.unhanded_value()));
                 handed.extend(self.generic_arguments(&instance.enclosing, within, written.span));
                 statements.push(js.expr_stmt(
                     js.call(self.island_member(IslandMember::RegisterMadeClosure), handed),
