@@ -281,11 +281,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     &selected_bound,
                     implementation.generics.bounds.len(),
                     &|candidate| {
+                        // A standard trait declares its bounds of its own `Self`, which the impl
+                        // writes as its type.
                         let substituted = match trait_item {
                             Some(declaration) => {
                                 substitute_trait_ref(candidate, declaration, trait_ref)
                             }
-                            None => candidate.clone(),
+                            None => {
+                                candidate.map_types(|ty| substitute_self(ty, &trait_ref.self_ty))
+                            }
                         };
                         // `Self`'s associated types are what the impl gives them.
                         substituted.map_types(|ty| {

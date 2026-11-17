@@ -2,7 +2,6 @@
 //! of: which a definition is, and the generics the trait declares one with at an impl.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::GenericArgs;
 use rustc_span::Symbol;
 use rydshift_ir::call::ProvidedLink;
 use rydshift_ir::generics::Generics;
@@ -56,18 +55,13 @@ impl Resolver<'_> {
     }
 
     /// For `function`, an impl's own of a provided method of an iterator trait, the generics the
-    /// trait declares that method with at the impl, in the function's own parameters.
+    /// trait declares that method with, of the trait's `Self` and the method's own parameters: a
+    /// call through a bound hands what they bound, whatever the impl's bounds are.
     pub(super) fn declared_by_trait(&self, function: DefId) -> Option<Box<Generics>> {
-        let tcx = self.tcx;
-        let implementation = tcx.impl_of_assoc(function)?;
-        let declared = tcx.associated_item(function).trait_item_def_id()?;
+        // Only an impl's method has an item of its trait it meets.
+        self.tcx.impl_of_assoc(function)?;
+        let declared = self.tcx.associated_item(function).trait_item_def_id()?;
         self.provided_method(declared)?;
-        let trait_ref = tcx.impl_opt_trait_ref(implementation)?.skip_binder();
-        let args = GenericArgs::identity_for_item(tcx, function).rebase_onto(
-            tcx,
-            implementation,
-            trait_ref.args,
-        );
-        Some(Box::new(self.generics_with(function, declared, args)))
+        Some(Box::new(self.generics(declared)))
     }
 }

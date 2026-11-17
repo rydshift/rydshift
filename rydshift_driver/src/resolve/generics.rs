@@ -19,20 +19,7 @@ use super::selection::type_key;
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn generics(&self, def_id: DefId) -> Generics {
-        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
-        self.generics_with(def_id, def_id, identity)
-    }
-
-    /// The type and const parameters of `params_of`, bounded by what `clauses_of` declares
-    /// itself at `args`: an impl's own method as the trait declares it, or an item as itself.
-    pub(super) fn generics_with(
-        &self,
-        params_of: DefId,
-        clauses_of: DefId,
-        args: GenericArgsRef<'tcx>,
-    ) -> Generics {
-        let def_id = params_of;
-        let short_circuiting_fold = self.short_circuiting_fold(clauses_of);
+        let short_circuiting_fold = self.short_circuiting_fold(def_id);
         let definitions = self.tcx.generics_of(def_id);
         let params = definitions
             .own_params
@@ -67,7 +54,8 @@ impl<'tcx> Resolver<'tcx> {
                 })
             })
             .collect();
-        let clauses = self.own_clauses(clauses_of, args);
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self.own_clauses(def_id, identity);
         let trait_clauses = clauses
             .iter()
             .filter(|(clause, _span)| clause.as_trait_clause().is_some())
