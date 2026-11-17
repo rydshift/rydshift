@@ -84,12 +84,20 @@ fn quoted(name: &str) -> String {
     format!("`{name}`")
 }
 
+/// What makes of what an entry gave what the host does: on a Mac `RydshiftApple`'s, which turns
+/// the main run loop between polls of a future, and elsewhere the runtime's, which blocks.
+const HOST_ENTRIES: &str = if cfg!(target_vendor = "apple") {
+    "Entries"
+} else {
+    "BlockingEntries"
+};
+
 /// The source of the program that runs one of `cases` of the crate `krate` by name, against
 /// `package`: the runtime written for a program that aborts on a panic throws none.
 fn entries_source(krate: &str, cases: &[(String, String)], package: RuntimePackage) -> String {
     let run = match package {
-        RuntimePackage::Unwinding => "() throws(Panic) in try Entries.awaited(try",
-        RuntimePackage::Aborting => "() in Entries.awaited(",
+        RuntimePackage::Unwinding => format!("() throws(Panic) in try {HOST_ENTRIES}.awaited(try"),
+        RuntimePackage::Aborting => format!("() in {HOST_ENTRIES}.awaited("),
     };
     let imports: String = RUNTIME_PRODUCTS
         .iter()
