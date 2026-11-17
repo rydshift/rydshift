@@ -1,7 +1,7 @@
 //@ backend: typescript
 #![feature(fn_traits, unboxed_closures)]
 // A value of the program's that implements a function trait, handed to or given back by generic
-// code that takes it as a function inside an entry of a map, which reaches the map's own slot.
+// code that takes it as a function inside a borrow of a cell's value, a guard of the cell's slot.
 
 pub struct Adder {
     pub step: u32,
@@ -27,31 +27,23 @@ impl Fn<(u32,)> for Adder {
     }
 }
 
-fn entered<F: Fn(u32) -> u32>(
-    steps: &mut std::collections::HashMap<u32, F>,
-) -> std::collections::hash_map::Entry<'_, u32, F> {
-    steps.entry(1)
+fn borrowed<F: Fn(u32) -> u32>(cell: &std::cell::RefCell<F>) -> std::cell::Ref<'_, F> {
+    cell.borrow()
 }
 
-pub fn given_back_entry() -> u32 {
-    let mut steps = std::collections::HashMap::from([(1, Adder { step: 1 })]);
-    let entry = entered(&mut steps);
+pub fn given_back_borrow() -> u32 {
+    let cell = std::cell::RefCell::new(Adder { step: 1 });
+    let step = borrowed(&cell);
     //~^ ERROR rydshift: a value of the program's that implements a function trait, given back by generic code that takes it as a function inside what no conversion of it is written of
-    match entry {
-        std::collections::hash_map::Entry::Occupied(occupied) => occupied.get().step,
-        std::collections::hash_map::Entry::Vacant(_) => 0,
-    }
+    step.step
 }
 
-fn applied<F: Fn(u32) -> u32>(entry: std::collections::hash_map::Entry<'_, u32, F>) -> u32 {
-    match entry {
-        std::collections::hash_map::Entry::Occupied(occupied) => occupied.get()(1),
-        std::collections::hash_map::Entry::Vacant(_) => 0,
-    }
+fn applied<F: Fn(u32) -> u32>(step: std::cell::Ref<'_, F>) -> u32 {
+    (*step)(1)
 }
 
-pub fn handed_entry() -> u32 {
-    let mut steps = std::collections::HashMap::from([(1, Adder { step: 2 })]);
-    applied(steps.entry(1))
+pub fn handed_borrow() -> u32 {
+    let cell = std::cell::RefCell::new(Adder { step: 2 });
+    applied(cell.borrow())
     //~^ ERROR rydshift: a value of the program's that implements a function trait, handed to generic code that takes it as a function inside what no conversion of it is written of
 }

@@ -7,7 +7,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::Call;
 use rydshift_ir::generics::Generics;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -38,7 +38,7 @@ const fn turn(position: usize, method: ClosureMethod, remade: bool) -> Turn {
 }
 
 /// The containers turned in place, and how each of their type arguments is.
-const IN_PLACE: [(StdType, &[Turn]); 20] = [
+const IN_PLACE: [(StdType, &[Turn]); 26] = [
     (StdType::Rc, &[turn(0, ClosureMethod::MapShared, false)]),
     (StdType::Weak, &[turn(0, ClosureMethod::MapWeak, false)]),
     (StdType::Cell, &[turn(0, ClosureMethod::MapHeld, false)]),
@@ -65,6 +65,13 @@ const IN_PLACE: [(StdType, &[Turn]); 20] = [
             turn(1, ClosureMethod::MapHashValues, false),
         ],
     ),
+    // An entry reaches its map's values, its own among them.
+    (StdType::HashEntry(EntryVariant::Entry), &[turn(1, ClosureMethod::MapHashEntry, false)]),
+    (StdType::HashEntry(EntryVariant::Occupied), &[turn(1, ClosureMethod::MapHashEntry, false)]),
+    (StdType::HashEntry(EntryVariant::Vacant), &[turn(1, ClosureMethod::MapHashEntry, false)]),
+    (StdType::BTreeEntry(EntryVariant::Entry), &[turn(1, ClosureMethod::MapTreeEntry, false)]),
+    (StdType::BTreeEntry(EntryVariant::Occupied), &[turn(1, ClosureMethod::MapTreeEntry, false)]),
+    (StdType::BTreeEntry(EntryVariant::Vacant), &[turn(1, ClosureMethod::MapTreeEntry, false)]),
     (
         StdType::BTreeMap,
         &[

@@ -6,7 +6,9 @@
 import type { BinaryHeap } from "../collections/binary-heap/binary-heap.ts";
 import { type BTreeMap, handles, valuesMut as treeValues } from "../collections/btree-map/btree-map.ts";
 import { keyAt } from "../collections/btree-map/tree/node.ts";
+import type { BTreeEntry } from "../collections/btree-map/entry.ts";
 import type { BTreeSet } from "../collections/btree-set/btree-set.ts";
+import type { Entry as HashEntry } from "../collections/hash-map/entry.ts";
 import { type HashMap, valuesMut as hashValues } from "../collections/hash-map/hash-map.ts";
 import type { HashSet } from "../collections/hash-set/hash-set.ts";
 import { type LinkedList, places as listPlaces } from "../collections/linked-list/linked-list.ts";
@@ -74,4 +76,14 @@ export function mapHeap<T>(heap: BinaryHeap<T>, mapping: Mapping<T>, remake: Rem
   heap.values.forEach((value, index) => {
     Reflect.set(heap.values, index, mapping(value));
   });
+}
+
+/** Each value of the map a hash map's entry reaches, the entry's own among them. */
+export function mapHashEntry<K, V>(entry: HashEntry<K, V>, mapping: Mapping<V>): undefined {
+  for (const { pair } of entry.store.entries()) Reflect.set(pair, "value", mapping(pair.value));
+}
+
+/** Each value of the map a tree map's entry reaches, the entry's own among them. */
+export function mapTreeEntry<K, V>(entry: BTreeEntry<K, V>, mapping: Mapping<V>): undefined {
+  mapTreeValues(entry.map, mapping);
 }

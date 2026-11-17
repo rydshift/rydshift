@@ -97,6 +97,8 @@ pub enum ClosureMethod {
     MapHashValues,
     MapTreeKeys,
     MapTreeValues,
+    MapHashEntry,
+    MapTreeEntry,
     MapHeld,
 }
 
@@ -131,6 +133,8 @@ impl ClosureMethod {
             Self::MapHashValues => "mapHashValues",
             Self::MapTreeKeys => "mapTreeKeys",
             Self::MapTreeValues => "mapTreeValues",
+            Self::MapHashEntry => "mapHashEntry",
+            Self::MapTreeEntry => "mapTreeEntry",
             Self::MapHeld => "mapHeld",
         }
     }

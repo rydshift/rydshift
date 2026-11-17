@@ -25,11 +25,13 @@ export {
 } from "../closure.ts";
 export {
 	mapDeque,
+	mapHashEntry,
 	mapHashKeys,
 	mapHashSet,
 	mapHashValues,
 	mapHeap,
 	mapList,
+	mapTreeEntry,
 	mapTreeKeys,
 	mapTreeSet,
 	mapTreeValues,
