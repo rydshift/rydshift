@@ -4,6 +4,7 @@
 //! collection that hashes or orders what it holds reads each through the function made of it.
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::Call;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::StdType;
@@ -16,6 +17,7 @@ use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::dynamic::ClosureMethod;
 use super::super::super::runtime::option_result::OptionResultMethod;
 use super::fields::Direction;
+use super::held_by;
 
 /// One type argument of a container turned in place: which, by which runtime function, and
 /// whether that function is handed what remakes a function, for the records it hashes or orders
@@ -88,15 +90,42 @@ pub(super) fn in_place<'ty>(
     Some((turns, held, made))
 }
 
+/// What an iterator of the standard library's `declared` and `actual` both are yields, each way.
+pub(super) fn iterated_items<'ty>(
+    declared: &'ty Type,
+    actual: &'ty Type,
+) -> Option<(&'ty Type, &'ty Type)> {
+    if !matches!(declared, Type::Std(..)) || !matches!(actual, Type::Std(..)) {
+        return None;
+    }
+    Some((declared.iterator_item()?, actual.iterator_item()?))
+}
+
 /// The type arguments of a result `declared` and `actual` both are.
 pub(super) fn result_parts<'ty>(
     declared: &'ty Type,
     actual: &'ty Type,
 ) -> Option<(&'ty [Type], &'ty [Type])> {
-    if let (Type::Std(StdType::Result, held), Type::Std(StdType::Result, made)) = (declared, actual) {
+    // A `ControlFlow` is held as a result, what continues first.
+    if let (
+        Type::Std(StdType::Result | StdType::ControlFlow, held),
+        Type::Std(StdType::Result | StdType::ControlFlow, made),
+    ) = (declared, actual)
+    {
         return Some((held, made));
     }
     None
+}
+
+/// What a `Poll` or a `Bound` `declared` and `actual` both are holds in its variant that holds
+/// one, each way.
+pub(super) fn variant_parts<'ty>(
+    declared: &'ty Type,
+    actual: &'ty Type,
+) -> Option<(&'ty Type, &'ty Type)> {
+    [StdType::Poll, StdType::Bound]
+        .into_iter()
+        .find_map(|holder| held_by(declared, actual, holder))
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -174,6 +203,63 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         value
+    }
+
+    /// `value`, an iterator yielding what the callee declares as `held` and the caller holds as
+    /// `made`, as one that yields each item turned the way `direction` says as it is stepped.
+    pub(super) fn iterated_callables(
+        &self,
+        value: JsExpression<'a>,
+        (held, made): (&Type, &Type),
+        actual: &Type,
+        call: &Call,
+        generics: (Option<&Generics>, &Generics),
+        direction: Direction,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let items = js.call(
+            self.runtime_member(RuntimeValue::Closure, ClosureMethod::ItemsOf.as_str()),
+            [
+                value,
+                self.direction_mapping(held, made, call, generics, direction, span),
+            ],
+        );
+        // What the caller holds is typed as its iterator, which yields its items again.
+        JsExpression::new_ts_as_expression(
+            SPAN,
+            JsExpression::new_ts_as_expression(SPAN, items, js.ty_unknown(), js),
+            self.compile_type(actual),
+            js,
+        )
+    }
+
+    /// `value`, a `Poll` or a `Bound` whose value the callee declares as `held` and the caller
+    /// holds as `made`, as a new one holding it turned the way `direction` says.
+    pub(super) fn variant_callables(
+        &self,
+        value: JsExpression<'a>,
+        (held, made): (&Type, &Type),
+        actual: &Type,
+        call: &Call,
+        generics: (Option<&Generics>, &Generics),
+        direction: Direction,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let turned = js.call(
+            self.runtime_member(RuntimeValue::Closure, ClosureMethod::VariantOf.as_str()),
+            [
+                value,
+                self.direction_mapping(held, made, call, generics, direction, span),
+            ],
+        );
+        JsExpression::new_ts_as_expression(
+            SPAN,
+            JsExpression::new_ts_as_expression(SPAN, turned, js.ty_unknown(), js),
+            self.compile_type(actual),
+            js,
+        )
     }
 
     /// What makes the function generic code takes of a value of type `made`, which a record a

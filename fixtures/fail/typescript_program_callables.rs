@@ -1,8 +1,7 @@
 //@ backend: typescript
 #![feature(fn_traits, unboxed_closures)]
-// A value of the program's that implements a function trait, given back by generic code that
-// takes it as a function inside an adapter of an iterator, whose items a function of the
-// adapter's makes as it steps.
+// A value of the program's that implements a function trait, handed to or given back by generic
+// code that takes it as a function inside an entry of a map, which reaches the map's own slot.
 
 pub struct Adder {
     pub step: u32,
@@ -28,24 +27,31 @@ impl Fn<(u32,)> for Adder {
     }
 }
 
-fn kept<F: Fn(u32) -> u32>(steps: Vec<F>) -> std::iter::Map<std::vec::IntoIter<F>, fn(F) -> F> {
-    steps.into_iter().map(std::convert::identity as fn(F) -> F)
+fn entered<F: Fn(u32) -> u32>(
+    steps: &mut std::collections::HashMap<u32, F>,
+) -> std::collections::hash_map::Entry<'_, u32, F> {
+    steps.entry(1)
 }
 
-pub fn given_back_adapted() -> u32 {
-    let mut kept = kept(vec![Adder { step: 1 }]);
+pub fn given_back_entry() -> u32 {
+    let mut steps = std::collections::HashMap::from([(1, Adder { step: 1 })]);
+    let entry = entered(&mut steps);
     //~^ ERROR rydshift: a value of the program's that implements a function trait, given back by generic code that takes it as a function inside what no conversion of it is written of
-    kept.next().map_or(0, |adder| adder.step)
+    match entry {
+        std::collections::hash_map::Entry::Occupied(occupied) => occupied.get().step,
+        std::collections::hash_map::Entry::Vacant(_) => 0,
+    }
 }
 
-fn applied<F: Fn(u32) -> u32>(mut steps: std::iter::Map<std::vec::IntoIter<F>, fn(F) -> F>) -> u32 {
-    steps.next().map_or(0, |step| step(1))
+fn applied<F: Fn(u32) -> u32>(entry: std::collections::hash_map::Entry<'_, u32, F>) -> u32 {
+    match entry {
+        std::collections::hash_map::Entry::Occupied(occupied) => occupied.get()(1),
+        std::collections::hash_map::Entry::Vacant(_) => 0,
+    }
 }
 
-pub fn handed_adapted() -> u32 {
-    let steps = vec![Adder { step: 2 }]
-        .into_iter()
-        .map(std::convert::identity as fn(Adder) -> Adder);
-    applied(steps)
+pub fn handed_entry() -> u32 {
+    let mut steps = std::collections::HashMap::from([(1, Adder { step: 2 })]);
+    applied(steps.entry(1))
     //~^ ERROR rydshift: a value of the program's that implements a function trait, handed to generic code that takes it as a function inside what no conversion of it is written of
 }

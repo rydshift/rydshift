@@ -13,6 +13,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 pub(crate) mod fields;
+mod given_back;
 mod lent;
 mod records;
 mod shared;
@@ -56,17 +57,17 @@ impl<'a> TsCodegen<'_, 'a> {
         let ProofSource::Local(implementation) = proof.source else {
             return value;
         };
-        let Some(function) = self
-            .index
-            .implementation_of(implementation)
-            .and_then(|implementation| {
-                implementation.functions.iter().find(|function| {
-                    self.krate
-                        .symbols
-                        .get(function.symbol)
-                        .is_some_and(|symbol| symbol.name == method)
+        let Some(function) =
+            self.index
+                .implementation_of(implementation)
+                .and_then(|implementation| {
+                    implementation.functions.iter().find(|function| {
+                        self.krate
+                            .symbols
+                            .get(function.symbol)
+                            .is_some_and(|symbol| symbol.name == method)
+                    })
                 })
-            })
         else {
             return value;
         };
@@ -107,10 +108,8 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.ident(&held_value),
         ];
         made_of.extend(self.drop_function(held).map(|glue| {
-            self.js.arrow_expr(
-                Vec::new(),
-                self.js.call(glue, [self.js.ident(&held_value)]),
-            )
+            self.js
+                .arrow_expr(Vec::new(), self.js.call(glue, [self.js.ident(&held_value)]))
         }));
         let callable = self.js.call(
             self.runtime_member(RuntimeValue::Closure, ClosureMethod::Callable.as_str()),
@@ -181,127 +180,6 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.call(
             self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldGlue.as_str()),
             [glue],
-        )
-    }
-
-    /// `value`, which a call gives back as the callee declares `declared`, of the caller's type
-    /// `actual`: each function generic code was handed for a value of the program's that
-    /// implements a function trait, that value again.
-    pub(super) fn program_values_in(
-        &self,
-        value: JsExpression<'a>,
-        declared: &Type,
-        actual: &Type,
-        call: &Call,
-        generics: (Option<&Generics>, &Generics),
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let (parent, own) = generics;
-        if !self.holds_program_callable(declared, actual, call, generics) {
-            return value;
-        }
-        let direct = self
-            .callable_parameter_type(declared, parent, own)
-            .is_some()
-            || matches!(declared, Type::Reference { pointee, .. }
-                if self.callable_parameter_type(pointee, parent, own).is_some());
-        if direct {
-            let held = self.js.call(
-                self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldBy.as_str()),
-                [value],
-            );
-            return JsExpression::new_ts_as_expression(
-                SPAN,
-                held,
-                self.compile_type(actual),
-                &self.js,
-            );
-        }
-        let mapping = |held: &Type, made: &Type| {
-            self.direction_mapping(held, made, call, generics, Direction::GivenBack, span)
-        };
-        if let Some((held, made)) = transparent(declared, actual) {
-            return self.program_values_in(value, held, made, call, generics, span);
-        }
-        if let Some((held, made)) = held_by(declared, actual, StdType::Option) {
-            return self.js.call(
-                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
-                [value, mapping(held, made)],
-            );
-        }
-        // A borrow of what holds one is a borrow of what the caller lent, which is turned back
-        // as the call ends.
-        if let (Type::Reference { .. }, Type::Reference { .. }) = (declared, actual) {
-            return value;
-        }
-        // A struct or an enum has each field that holds one turned back in place.
-        if let (Type::Adt(..), Type::Adt(..)) = (declared, actual) {
-            let given = self.spill("given", value, actual);
-            let converted = self.adt_fields_converted(
-                &given,
-                declared,
-                actual,
-                call,
-                generics,
-                Direction::GivenBack,
-                span,
-            );
-            for statement in converted {
-                self.push(statement);
-            }
-            return JsExpression::new_ts_as_expression(
-                SPAN,
-                self.js.ident(&given),
-                self.compile_type(actual),
-                &self.js,
-            );
-        }
-        if let Some((held, made)) = held_by(declared, actual, StdType::Vec).or_else(|| {
-            if let (Type::Array { element: held, .. }, Type::Array { element: made, .. }) =
-                (declared, actual)
-            {
-                Some((held.as_ref(), made.as_ref()))
-            } else {
-                None
-            }
-        }) {
-            return self.js.call(
-                self.runtime_member(RuntimeValue::Closure, ClosureMethod::CallablesOf.as_str()),
-                [value, mapping(held, made)],
-            );
-        }
-        if let (Type::Tuple(held), Type::Tuple(made)) = (declared, actual)
-            && held.len() == made.len()
-        {
-            let tuple = self.spill("given", value, actual);
-            let parts: Vec<_> = held
-                .iter()
-                .zip(made)
-                .enumerate()
-                .map(|(position, (held, made))| {
-                    let part = self.js.index(
-                        self.js.ident(&tuple),
-                        self.js.number(index_number(position)),
-                    );
-                    self.program_values_in(part, held, made, call, generics, span)
-                })
-                .collect();
-            return JsExpression::new_ts_as_expression(
-                SPAN,
-                self.js.array(parts),
-                self.compile_type(actual),
-                &self.js,
-            );
-        }
-        if let Some(container) = shared::in_place(declared, actual) {
-            return self.in_place_callables(value, container, actual, call, generics, Direction::GivenBack, span);
-        }
-        if let Some(parts) = shared::result_parts(declared, actual) {
-            return self.result_callables(value, parts, call, generics, Direction::GivenBack, span);
-        }
-        self.rejected(
-            span,
-            "rydshift: a value of the program's that implements a function trait, given back by generic code that takes it as a function inside what no conversion of it is written of",
         )
     }
 
@@ -403,10 +281,40 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.array(parts);
         }
         if let Some(container) = shared::in_place(declared, actual) {
-            return self.in_place_callables(value, container, actual, call, generics, Direction::Handed, span);
+            return self.in_place_callables(
+                value,
+                container,
+                actual,
+                call,
+                generics,
+                Direction::Handed,
+                span,
+            );
+        }
+        if let Some(items) = shared::iterated_items(declared, actual) {
+            return self.iterated_callables(
+                value,
+                items,
+                actual,
+                call,
+                generics,
+                Direction::Handed,
+                span,
+            );
         }
         if let Some(parts) = shared::result_parts(declared, actual) {
             return self.result_callables(value, parts, call, generics, Direction::Handed, span);
+        }
+        if let Some(parts) = shared::variant_parts(declared, actual) {
+            return self.variant_callables(
+                value,
+                parts,
+                actual,
+                call,
+                generics,
+                Direction::Handed,
+                span,
+            );
         }
         self.rejected(
             span,
@@ -502,7 +410,10 @@ pub(super) fn held_by<'ty>(
 
 /// What `declared` and `actual` hold, where both are a box or another wrapper the runtime holds
 /// as the value it wraps.
-pub(super) fn transparent<'ty>(declared: &'ty Type, actual: &'ty Type) -> Option<(&'ty Type, &'ty Type)> {
+pub(super) fn transparent<'ty>(
+    declared: &'ty Type,
+    actual: &'ty Type,
+) -> Option<(&'ty Type, &'ty Type)> {
     [
         StdType::Box,
         StdType::ManuallyDrop,

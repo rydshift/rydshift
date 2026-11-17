@@ -1,4 +1,6 @@
 import type { Clone } from "./traits.ts";
+import type { Iter } from "../iter/iter.ts";
+import { map } from "../iter/adapters.ts";
 import type { Rc, Weak } from "../rc/rc.ts";
 import { isRef, ref } from "./ref.ts";
 import type { LazyCell, OnceCell } from "../cell/once.ts";
@@ -138,6 +140,20 @@ export function heldRecord<R extends object>(record: R, remake: (value: unknown)
       };
     },
   });
+}
+
+/** A `Poll` or a `Bound` holding what `mapping` makes of what `value` holds, where it holds one. */
+export function variantOf<T>(
+  value: { readonly tag: string } | { readonly tag: string; readonly 0: T },
+  mapping: (held: T) => unknown,
+): object {
+  if (!(0 in value)) return value;
+  return { tag: value.tag, 0: mapping(value[0]) };
+}
+
+/** `iterator`, each item it yields made what `mapping` makes of it as it is stepped. */
+export function itemsOf<T>(iterator: Iter<T>, mapping: (value: T) => unknown): Iter<unknown> {
+  return map(iterator, mapping);
 }
 
 /** The functions made of a value of the program's whose value a call by `FnOnce` took. */

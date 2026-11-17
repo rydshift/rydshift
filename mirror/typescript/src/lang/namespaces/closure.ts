@@ -11,6 +11,8 @@ export {
 	heldBy,
 	heldGlue,
 	heldRecord,
+	itemsOf,
+	variantOf,
 	mapInPlace,
 	mapLazy,
 	mapFirst,
