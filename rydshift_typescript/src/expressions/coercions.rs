@@ -4,21 +4,21 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
 use super::super::js::Param as JsParam;
-use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
 use super::super::runtime::iterator::IteratorMethod;
+use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
+use super::super::runtime::{RuntimeType, RuntimeValue};
 
 pub(crate) mod copies;
 
@@ -71,9 +71,18 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let pair = (proof.trait_ref.trait_id, supertrait.trait_ref.trait_id);
-        let member = if pair == (TraitId::Std(StdTrait::DerefMut), TraitId::Std(StdTrait::Deref)) {
+        let member = if pair
+            == (
+                TraitId::Std(StdTrait::DerefMut),
+                TraitId::Std(StdTrait::Deref),
+            ) {
             "deref"
-        } else if pair == (TraitId::Std(StdTrait::IndexMut), TraitId::Std(StdTrait::Index)) {
+        } else if pair
+            == (
+                TraitId::Std(StdTrait::IndexMut),
+                TraitId::Std(StdTrait::Index),
+            )
+        {
             "index"
         } else {
             return record;
@@ -88,7 +97,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let index = self.temp("index");
         let mut params = vec![JsParam {
             name: place.clone(),
-            ty: Some(self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)])),
+            ty: Some(
+                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)]),
+            ),
             optional: false,
         }];
         let mut values = vec![js.member(js.ident(&place), ReferenceField::Value.as_str())];
@@ -168,11 +179,16 @@ impl<'a> TsCodegen<'_, 'a> {
             };
         }
         // A closure made a function pointer in code of no type parameters is the module's
-        // constant, which it registers, so that a worker's message can name it.
+        // constant, which it registers, so that a worker's message can name it, and so is a
+        // standard function or a constructor made one, which is written as a function of its own.
         // Only a closure written here is made here; one a local holds was made where it is written.
-        if let CoercionKind::ClosureFunctionPointer { .. } = kind
-            && matches!(operand.kind, ExpressionKind::Closure { .. })
-        {
+        if matches!(
+            kind,
+            CoercionKind::ClosureFunctionPointer { .. } | CoercionKind::ReifyFunctionPointer { .. }
+        ) && matches!(
+            operand.kind,
+            ExpressionKind::Closure { .. } | ExpressionKind::Constructor { .. }
+        ) {
             if self
                 .item
                 .get()
