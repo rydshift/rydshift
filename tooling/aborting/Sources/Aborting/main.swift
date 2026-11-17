@@ -36,6 +36,10 @@ do {
 /// Writes the aborting form of `module`, against the modules written before it, which `work`
 /// holds built for each platform.
 func write(_ module: Module, root: URL, work: URL) throws {
+    if module.platforms.isEmpty {
+        print("aborting: kept \(module.name), which no platform here type-checks")
+        return
+    }
     let source = root.appending(path: "mirror/swift/Sources/\(module.name)")
     let target = root.appending(path: "mirror/swift-aborting/Sources/\(module.name)")
     let sources = work.appending(path: module.name)
@@ -60,7 +64,7 @@ func write(_ module: Module, root: URL, work: URL) throws {
             try FileManager.default.createDirectory(at: modules, withIntermediateDirectories: true)
             reported.formUnion(
                 try typeChecked(
-                    ["-typecheck"] + platform.arguments(module.name, modules: modules) + paths))
+                    ["-typecheck"] + platform.arguments(module.name, modules: modules, root: root) + paths))
         }
         return reported
     }
@@ -68,7 +72,7 @@ func write(_ module: Module, root: URL, work: URL) throws {
         let modules = work.appending(path: "modules-\(platform.name)")
         let emitted = try typeChecked(
             ["-emit-module", "-emit-module-path", modules.appending(path: "\(module.name).swiftmodule").path]
-                + platform.arguments(module.name, modules: modules) + paths)
+                + platform.arguments(module.name, modules: modules, root: root) + paths)
         if !emitted.isEmpty {
             throw Failure(
                 "\(module.name) does not build for \(platform.name):\n"
