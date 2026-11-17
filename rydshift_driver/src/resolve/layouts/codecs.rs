@@ -73,8 +73,9 @@ fn codec_callee<'tcx>(kind: &DemandKind<'tcx>) -> Option<(DefId, GenericArgsRef<
     }
 }
 
-/// Whether the standard library's method at `path` is one the runtime calls an impl's own of,
-/// and a call of which hands the codecs the impls' own need of what its type parameters build.
+/// Whether a call of the standard library's method at `path` from the program hands the codecs
+/// an impl's own needs of what the method's type parameters build; any other standard method's
+/// impl holds handles in their place.
 pub(in crate::resolve) fn hands_codecs(path: &str) -> bool {
     matches!(
         path,
@@ -456,8 +457,10 @@ impl<'tcx> Resolver<'tcx> {
             tcx.impl_of_assoc(function)?;
             tcx.associated_item(function).trait_item_def_id()?
         };
-        (self.is_user(method) || hands_codecs(&crate::resolve::paths::std_key(tcx, method)))
-            .then_some(method)
+        // A standard trait's method is met as a crate's is: a call of the program's hands an
+        // impl's own the codecs it needs where it is one of `hands_codecs`, and the runtime's
+        // own calls hand none, which the impl's method holds handles in place of.
+        Some(method)
     }
 
     /// `need`, written in the generics of the trait's method `function` meets, in `function`'s:

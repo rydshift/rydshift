@@ -198,15 +198,27 @@ impl<'a> TsCodegen<'_, 'a> {
             // An impl's own `fold` or `try_fold` is handed the codecs it needs of what its own type
             // parameters build by a call of the program's, and by none of the runtime's, whose
             // values it holds as handles.
-            let folds_codecs = trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+            // A standard trait's method of the program's impl is handed the codecs it needs by
+            // a call of the program's only where that call can name them, `fold`'s and
+            // `try_fold`'s right after what they take; any other's are handles, which nothing
+            // hands, after all else.
+            let built = self.built_codecs(implementation.symbol).len();
+            let required = self
+                .krate
+                .layouts_of(function.symbol.krate)
+                .map_or(0, |layouts| layouts.codecs(function.symbol).len())
+                .saturating_sub(built);
+            let folds_codecs = matches!(trait_ref.trait_id, TraitId::Std(_)) && required > 0;
+            let named_codecs = trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
                 && matches!(symbol.name.as_str(), "fold" | "try_fold");
             let fold_codecs = "foldCodecs";
-            if folds_codecs {
-                params.push(JsParam {
-                    name: fold_codecs.to_owned(),
-                    ty: Some(self.js.ty_unknown()),
-                    optional: true,
-                });
+            let codecs_param = || JsParam {
+                name: fold_codecs.to_owned(),
+                ty: Some(self.js.ty_unknown()),
+                optional: true,
+            };
+            if named_codecs {
+                params.push(codecs_param());
             }
             params.extend(own.into_params());
             // A method of a trait whose calls hand a location takes one, which a method that
@@ -228,6 +240,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 let mut location = self.location_param();
                 location.name.insert(0, '_');
                 params.push(location);
+            }
+            if folds_codecs && !named_codecs {
+                params.push(codecs_param());
             }
             arguments.extend(
                 implementation
@@ -308,13 +323,7 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
             arguments.extend(self.forwarded_caller(function, own_caller, span));
             arguments.extend(own_codecs.iter().map(|name| self.js.ident(name)));
-            if folds_codecs {
-                let built = self.built_codecs(implementation.symbol).len();
-                let required = self
-                    .krate
-                    .layouts_of(function.symbol.krate)
-                    .map_or(0, |layouts| layouts.codecs(function.symbol).len())
-                    .saturating_sub(built);
+            if folds_codecs || named_codecs {
                 arguments.extend((0..required).map(|index| {
                     JsExpression::new_ts_as_expression(
                         SPAN,
