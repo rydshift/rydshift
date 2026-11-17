@@ -314,6 +314,13 @@ impl<'ir> Lowering<'ir, '_> {
                 let elements = SwiftExpression::Whole(Box::new(receiver()?.member("elements")));
                 made(self)?.call(vec![elements])
             }
+            // A mutable borrow of a vector as a slice writes back to the vector, as `as_mut_slice`
+            // and a leaked vector are.
+            VecFunction::AsSlice
+                if matches!(ty, Type::Reference { mutable: true, pointee } if matches!(&**pointee, Type::Slice(_))) =>
+            {
+                Runtime::MutSlice.value().call_labelled("vector", receiver()?)
+            }
             // A shared borrow of a vector as a slice is a view of its elements.
             VecFunction::AsSlice => {
                 SwiftExpression::Whole(Box::new(receiver()?.member("elements")))
