@@ -1,6 +1,7 @@
 //! Items.
 
 mod adts;
+mod body_state;
 mod bound_parameters;
 mod clone_call;
 mod clones;
@@ -15,18 +16,14 @@ mod promised;
 pub(super) mod substitutions;
 mod try_fold;
 
-use std::collections::HashMap;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::body::Body;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function, TypeAlias};
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::{
     AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, Type,
 };
@@ -37,7 +34,6 @@ use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility}
 use super::names::{Positional, value_case};
 use super::runtime::RuntimeType;
 use super::types::held_as_runtime_hasher;
-use crate::decisions::Decided;
 
 /// What a generated function returns: its own body, or an expression written in it.
 #[derive(Clone, Copy)]
@@ -193,56 +189,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 bound.self_ty == Type::Parameter(parameter.clone())
                     && bound.trait_id == TraitId::Std(StdTrait::Hasher)
             })
-    }
-
-    /// Starts the code of `body`, a function's or a constant's: none of the locals, flags and
-    /// dictionaries of the last body it compiled.
-    pub(crate) fn start_body(&self, body: &'ir Body) {
-        *self.locals.borrow_mut() = HashMap::new();
-        self.drop_flags.borrow_mut().clear();
-        self.part_flags.borrow_mut().clear();
-        self.matched_alternatives.borrow_mut().clear();
-        self.proof_dictionaries.borrow_mut().clear();
-        self.body.set(Some(body));
-    }
-
-    /// Starts a function's names from the module's, with no locals bound.
-    fn start_function_names(&self) {
-        *self.names.borrow_mut() = self
-            .naming
-            .scopes
-            .get(&self.module.id)
-            .cloned()
-            .unwrap_or_default();
-        // What the module imports is bound for the whole module from the first function that
-        // names it, so no later function may bind its name to something else.
-        for local in self
-            .imports
-            .borrow()
-            .values()
-            .chain(self.type_imports.borrow().values())
-            .chain(self.island_local.borrow().as_ref())
-        {
-            self.names.borrow_mut().reserve(local);
-        }
-    }
-
-    /// Generates `body` as the code of `item`, whose translation decides what it does.
-    pub(crate) fn within_item<T>(&self, item: SymbolId, body: impl FnOnce() -> T) -> T {
-        let outer = self.item.replace(Some(item));
-        let generated = body();
-        self.item.set(outer);
-        generated
-    }
-
-    /// What the item being generated is translated with.
-    pub(crate) fn decided(&self) -> Decided {
-        self.decisions.at(self.item.get())
-    }
-
-    /// Whether the item being generated indexes and unwraps on its author's word.
-    pub(crate) fn unchecked(&self) -> bool {
-        self.decided().bounds == Bounds::Unchecked
     }
 
     fn function(

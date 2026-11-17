@@ -8,7 +8,7 @@ use rydshift_ir::island::shim::entry_exports;
 use rydshift_ir::translation::Panics;
 
 use super::wasm::{Declarations, HostImport, declarations};
-use crate::runtime::island::host_imports;
+use crate::runtime::island_imports::host_imports;
 
 /// What is wrong with `island`.
 pub(crate) fn check_island(island: &BuiltIsland<'_>) -> Result<(), String> {

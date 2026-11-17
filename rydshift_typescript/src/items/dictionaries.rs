@@ -1,12 +1,13 @@
 //! TypeScript types for proof dictionaries passed to generic items.
 
+mod associated;
 mod iterator_types;
 mod objects;
 mod place_records;
 mod std_records;
 mod std_vtables;
 
-use oxc_ast::ast::{TSSignature, TSType};
+use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -15,10 +16,8 @@ use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObje
 
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
-use super::super::drops::carries_associated_glue;
 use super::super::js::Param as JsParam;
 use super::super::names::value_case;
-use super::super::naming::associated_bound_member;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
 use super::super::runtime::records::RecordParameter;
@@ -146,9 +145,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.dyn_runtime_members(),
             ])),
             // An object of auto traits alone is only dropped.
-            TraitId::Std(held) if held.object_only_holds() => {
-                Some(self.dyn_runtime_members())
-            }
+            TraitId::Std(held) if held.object_only_holds() => Some(self.dyn_runtime_members()),
             // A comparison's, a dereference's, an index's, a view's or `ToString`'s.
             TraitId::Std(_) => self.std_object_vtable_type(object),
         }
@@ -337,9 +334,16 @@ impl<'a> TsCodegen<'_, 'a> {
                         &self.required_layouts(method.symbol),
                         method.caller,
                     )
-                    .with_codecs(self.required_codecs(method.symbol, &|ty| {
-                        substitute_trait_type(&inlined(&renamed(ty, &renaming)), trait_item, bound)
-                    }), &self.js);
+                    .with_codecs(
+                        self.required_codecs(method.symbol, &|ty| {
+                            substitute_trait_type(
+                                &inlined(&renamed(ty, &renaming)),
+                                trait_item,
+                                bound,
+                            )
+                        }),
+                        &self.js,
+                    );
                 let selected_callables: Vec<_> = callables
                     .iter()
                     .map(|(parameter, callable)| {
@@ -438,67 +442,5 @@ impl<'a> TsCodegen<'_, 'a> {
                 .chain(associated_drops)
                 .collect(),
         )
-    }
-
-    /// `Name_drop?: (value: T) => void`: the member of a record of `bound` that holds the drop
-    /// glue of the associated type `T`.
-    pub(crate) fn associated_drop_signature(
-        &self,
-        bound: &TraitRef,
-        associated: &AssociatedTypeId,
-    ) -> Option<TSSignature<'a>> {
-        let projection = Type::Projection {
-            trait_ref: Box::new(bound.clone()),
-            associated: associated.clone(),
-        };
-        let glue = self.js.ty_function(
-            vec![JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.compile_type(&projection)),
-                optional: false,
-            }],
-            self.js.ty_void(),
-        );
-        Some(
-            self.js
-                .optional_property_signature(&self.associated_drop_member_name(associated)?, glue),
-        )
-    }
-
-    pub(crate) fn associated_bound_member_name(
-        &self,
-        associated: &AssociatedTypeId,
-        bound_index: usize,
-    ) -> Option<String> {
-        let name = match associated {
-            AssociatedTypeId::User(symbol) => self.krate.symbols.get(*symbol)?.name.as_str(),
-            AssociatedTypeId::Std(associated) => associated.as_str(),
-        };
-        Some(associated_bound_member(name, bound_index))
-    }
-
-    /// The type of the record of a standard trait: its methods, and the glue of each
-    /// associated type they hand out, where that type has some.
-    pub(crate) fn std_dictionary_type(&self, bound: &TraitRef) -> TSType<'a> {
-        let record = self.std_record_type(bound);
-        if !carries_associated_glue(bound.trait_id) {
-            return record;
-        }
-        let drops: Vec<_> = self
-            .dictionary_projections(bound)
-            .iter()
-            .filter_map(|projection| {
-                let Type::Projection { associated, .. } = projection else {
-                    return None;
-                };
-                self.associated_drop_signature(bound, associated)
-            })
-            .collect();
-        if drops.is_empty() {
-            record
-        } else {
-            self.js
-                .ty_intersection(vec![record, self.js.ty_literal(drops)])
-        }
     }
 }

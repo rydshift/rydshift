@@ -1,5 +1,6 @@
 //! The record type of a bound on a standard trait.
 
+mod futures;
 mod iterables;
 mod parts;
 
@@ -321,43 +322,7 @@ impl<'a> TsCodegen<'_, 'a> {
             )),
             // `into_iter`, and the record of `Iterator` of what it makes, which yields `Item`.
             TraitId::Std(StdTrait::IntoIterator) => self.iterable_record_type(bound),
-            TraitId::Std(StdTrait::Future) => {
-                let output = Type::Projection {
-                    trait_ref: Box::new(bound.clone()),
-                    associated: AssociatedTypeId::Std(StdAssociatedType::Output),
-                };
-                let pinned = Type::Reference {
-                    mutable: true,
-                    pointee: Box::new(self_ty.clone()),
-                };
-                let context = Type::Reference {
-                    mutable: true,
-                    pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
-                };
-                self.js.ty_object(vec![(
-                    TraitMethod::Poll.as_str().to_string(),
-                    self.js.ty_function(
-                        vec![
-                            JsParam {
-                                name: RecordParameter::Value.as_str().to_string(),
-                                ty: Some(self.js.ty_union(vec![
-                                    self.compile_type(self_ty),
-                                    self.compile_type(&pinned),
-                                ])),
-                                optional: false,
-                            },
-                            JsParam {
-                                name: RecordParameter::Right.as_str().to_string(),
-                                ty: Some(self.compile_type(&context)),
-                                optional: false,
-                            },
-                            self.location_param(),
-                        ],
-                        self.compile_type(&Type::Std(StdType::Poll, vec![output])),
-                    ),
-                    true,
-                )])
-            }
+            TraitId::Std(StdTrait::Future) => self.future_record_type(bound),
             // `next_back` and `len`, which join the record of `Iterator` of the same iterator.
             TraitId::Std(StdTrait::DoubleEndedIterator) => {
                 let item = Type::Projection {

@@ -11,6 +11,7 @@ pub(crate) mod comparisons;
 pub(crate) mod construction;
 mod conversions;
 mod crossings;
+mod dereferences;
 mod literals;
 pub(super) mod numeric;
 mod operands;
@@ -395,25 +396,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: true,
                 place,
             } => self.mutable_borrow(place, expression.span),
-            ExpressionKind::Deref(inner) if self.generic_reference(&inner.ty) => js.call(
-                self.runtime(RuntimeValue::Deref),
-                [self.compile_expr(without_copy(inner))],
-            ),
-            ExpressionKind::Deref(inner)
-                if matches!(
-                    &inner.ty,
-                    Type::Reference {
-                        mutable: true,
-                        pointee
-                    } if self.reference_is_boxed(pointee)
-                ) =>
-            {
-                js.member(
-                    self.compile_expr(without_copy(inner)),
-                    ReferenceField::Value.as_str(),
-                )
-            }
-            ExpressionKind::Deref(inner) => self.compile_expr(without_copy(inner)),
+            ExpressionKind::Deref(inner) => self.dereferenced(inner),
             ExpressionKind::Tuple(fields) => self.tuple_literal(fields, expression),
             ExpressionKind::Array(elements) => self.array_literal(elements, expression),
             ExpressionKind::Repeat {

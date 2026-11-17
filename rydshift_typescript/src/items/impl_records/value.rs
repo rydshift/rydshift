@@ -11,19 +11,14 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
-use crate::index_number;
-use crate::runtime::island::IslandMember;
 use crate::calls::records::held::Counting;
-use crate::calls::records::members::runtime_bound;
-use crate::drops::carries_associated_glue;
 use crate::index::CrateIndex;
+use crate::index_number;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
-use crate::runtime::records::RecordParameter;
-use crate::runtime::trait_records::TraitMethod;
+use crate::runtime::island::IslandMember;
 use crate::runtime::{RuntimeType, RuntimeValue};
 use crate::types::boxed::boxed_mutable_reference;
-use crate::types::held_as_runtime_hasher;
 
 use super::member_bounds::std_member_contract;
 use crate::items::substitutions::{substitute_self, substitute_trait_ref, substitute_trait_type};
@@ -52,6 +47,7 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
 }
 
 mod copied;
+mod extras;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn impl_record_value(
@@ -141,12 +137,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                 )
                 .forwarding()
-                .with_codecs(declared.map_or_else(Vec::new, |method| {
-                    self.required_codecs(method.symbol, &|ty| match trait_item {
-                        Some(declaration) => substitute_trait_type(ty, declaration, trait_ref),
-                        None => substitute_self(ty, &trait_ref.self_ty),
-                    })
-                }), &self.js);
+                .with_codecs(
+                    declared.map_or_else(Vec::new, |method| {
+                        self.required_codecs(method.symbol, &|ty| match trait_item {
+                            Some(declaration) => substitute_trait_type(ty, declaration, trait_ref),
+                            None => substitute_self(ty, &trait_ref.self_ty),
+                        })
+                    }),
+                    &self.js,
+                );
             let own_caller = own.caller.is_some();
             let own_codecs = own.codec_names();
             let own_consts = own.const_names();
@@ -329,7 +328,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         SPAN,
                         self.js.call(
                             self.island_member(IslandMember::FoldCodec),
-                            [self.js.ident(fold_codecs), self.js.number(index_number(index))],
+                            [
+                                self.js.ident(fold_codecs),
+                                self.js.number(index_number(index)),
+                            ],
                         ),
                         self.js.ty_never(),
                         &self.js,
@@ -451,87 +453,13 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
 
-        // An error has no source where its impl of `Error` does not give one.
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Error)
-            && !properties
-                .iter()
-                .any(|(name, _)| name == TraitMethod::Source.as_str())
-        {
-            let param = JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.compile_type(&Type::Reference {
-                    mutable: false,
-                    pointee: Box::new(implementation.self_ty.clone()),
-                })),
-                optional: false,
-            };
-            properties.push((
-                TraitMethod::Source.as_str().to_string(),
-                self.js.arrow_expr(vec![param], self.js.null()),
-            ));
-        }
-
-        for constant in &implementation.associated_constants {
-            let symbol = self.krate.symbols.get(constant.symbol)?;
-            properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));
-        }
-        for associated in &implementation.associated_types {
-            if !associated.has_own_generics
-                && carries_associated_glue(trait_ref.trait_id)
-                && let Some(glue) = self.drop_function(&associated.ty)
-            {
-                let projection = Type::Projection {
-                    trait_ref: Box::new(trait_ref.clone()),
-                    associated: associated.id.clone(),
-                };
-                let glue = if held_as_runtime_hasher(&projection) {
-                    self.hasher_glue(glue, &associated.ty)
-                } else {
-                    glue
-                };
-                properties.push((self.associated_drop_member_name(&associated.id)?, glue));
-            }
-            for (bound_index, proof) in associated.proofs.iter().enumerate() {
-                // Generic code holds a hasher as the runtime's, so nothing reads the record of
-                // an associated type's `Hasher`.
-                if !runtime_bound(proof.trait_ref.trait_id)
-                    || proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
-                {
-                    continue;
-                }
-                let mut record = self.trait_record(proof, span)?;
-                let supertraits = proof
-                    .supertraits
-                    .iter()
-                    .filter(|nested| runtime_bound(nested.trait_ref.trait_id))
-                    .map(|nested| {
-                        Some((
-                            self.trait_record_member(nested.trait_ref.trait_id, span)?,
-                            self.trait_record(nested, span)?,
-                        ))
-                    })
-                    .collect::<Option<Vec<_>>>()?;
-                if !supertraits.is_empty() {
-                    record = self.js.object_with_spread(record, supertraits);
-                }
-                properties.push((
-                    self.associated_bound_member_name(&associated.id, bound_index)?,
-                    record,
-                ));
-            }
-        }
-        for (index, supertrait) in runtime_supertraits.iter().enumerate() {
-            properties.push((
-                self.trait_record_member(supertrait.trait_id, span)?,
-                self.js.ident(&Positional::Supertrait.name(index)),
-            ));
-        }
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Copy) {
-            properties.push((
-                TraitMethod::Clone.as_str().to_string(),
-                self.copy_record_clone(implementation, span)?,
-            ));
-        }
+        self.record_extras(
+            implementation,
+            trait_ref,
+            runtime_supertraits,
+            span,
+            &mut properties,
+        )?;
         Some(self.js.object(properties))
     }
 }
