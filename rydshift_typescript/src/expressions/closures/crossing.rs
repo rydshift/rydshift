@@ -34,6 +34,10 @@ pub(crate) enum Crossing<'ir> {
     /// The function the module registers for `instance`, written where the enclosing
     /// function's type parameters are bound to it.
     Registered(&'ir EnclosingInstance),
+    /// What makes it at whatever instance the enclosing function's type parameters are bound
+    /// to: the key it is registered under there, and the function that makes it, which a crate
+    /// that links this one registers for the instances it makes.
+    Exported(&'ir ClosureInstances),
 }
 
 /// What the module's function that makes a closure hands it: each capture's value by its local,
@@ -103,7 +107,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         // What the function is handed is written only where the closure is made.
-        let made_here = !matches!(crossing, Crossing::Registered(_));
+        let made_here = !matches!(crossing, Crossing::Registered(_) | Crossing::Exported(_));
         let mut values = Vec::new();
         let mut params = HashMap::new();
         let mut signature = Vec::new();
@@ -155,7 +159,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let factory = match crossing {
             // Module-level, named by the place, as no name of the program's can be.
             Crossing::Plain => format!("closureOf${}_{}", span.krate.0, span.index),
-            Crossing::Instanced(_) | Crossing::Registered(_) => self.temp("closureOf"),
+            Crossing::Instanced(_) | Crossing::Registered(_) | Crossing::Exported(_) => {
+                self.temp("closureOf")
+            }
         };
         let previous = self.closure_supply.replace(Some(ClosureSupply {
             span,
@@ -218,6 +224,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.push(factory_made);
                 js.call(js.ident(&factory), values)
             }
+            Crossing::Exported(_) => {
+                self.push(factory_made);
+                js.array([self.closure_key(crossing, span), js.ident(&factory)])
+            }
             // What it captures crosses as its types at the instance.
             Crossing::Registered(instance) => {
                 self.push(factory_made);
@@ -238,7 +248,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let place = place_key(span);
         match crossing {
             Crossing::Plain => js.string(&place),
-            Crossing::Instanced(instances) => js.binary(
+            Crossing::Instanced(instances) | Crossing::Exported(instances) => js.binary(
                 js.string(&format!("{place}:")),
                 BinaryOperator::Addition,
                 self.instance_place_key(instances.keyed_by, &instances.consts, span),
@@ -252,7 +262,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     /// `ty`, written in the function `instance` calls, at that instance.
-    fn at_instance(&self, ty: &Type, instance: &EnclosingInstance) -> Type {
+    pub(crate) fn at_instance(&self, ty: &Type, instance: &EnclosingInstance) -> Type {
         let rydshift_ir::call::CallItem::Function(symbol) = instance.enclosing.item else {
             return ty.clone();
         };

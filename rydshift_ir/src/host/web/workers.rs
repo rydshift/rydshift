@@ -37,10 +37,32 @@ pub struct WorkerInstance {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct ClosureInstances {
     pub span: crate::symbol::SpanId,
+    /// The closure's path in every build of its crate, by which a crate that links this one
+    /// registers it for the instances it makes.
+    pub key: crate::link::ItemPath,
     /// The layouts of the enclosing function's type parameters, whose identities key an instance.
     pub keyed_by: crate::layout::LayoutSite,
     /// The enclosing function's const parameters, whose values key an instance after its types.
     pub consts: Vec<crate::generics::GenericParamId>,
+    pub instances: Vec<EnclosingInstance>,
+}
+
+/// A closure written in a generic function of a linked crate that a worker's message of this
+/// crate may hold: the linked crate's module registers what makes it at an instance, which this
+/// crate's registrations call for each instance of the function it makes.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct LinkedClosureInstances {
+    /// The closure's path, which the linked crate's `ClosureInstances` carries too.
+    pub key: crate::link::ItemPath,
+    pub instances: Vec<EnclosingInstance>,
+}
+
+/// A generic function of a linked crate that makes functions values a worker's message of this
+/// crate may hold: the linked crate's module registers what evaluates them at an instance, which
+/// this crate's registrations call for each instance of the function it makes.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct LinkedValueInstances {
+    pub function: crate::symbol::SymbolId,
     pub instances: Vec<EnclosingInstance>,
 }
 

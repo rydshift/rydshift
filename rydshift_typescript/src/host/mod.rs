@@ -9,6 +9,7 @@ mod detection;
 pub(crate) mod functions;
 mod output;
 mod recursive;
+mod registrations;
 mod structures;
 pub(crate) mod worker;
 

@@ -144,6 +144,12 @@ pub struct Resolver<'tcx> {
     valued_owners: RefCell<FxHashSet<LocalDefId>>,
     /// Whether a worker's message was walked, which only a crate that spawns workers does.
     messages_walked: Cell<bool>,
+    /// The closures of linked crates a worker's message may hold, each with a body of the
+    /// crate's that found it, whose context its instances are resolved in.
+    linked_crossing: RefCell<Vec<(DefId, LocalDefId)>>,
+    /// A body that walked a worker's message, whose context what the crate registers for linked
+    /// crates' generic functions is resolved in.
+    messages_owner: Cell<Option<LocalDefId>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -334,7 +340,7 @@ impl<'tcx> Resolver<'tcx> {
 }
 
 /// The path of `def_id` that every build of its crate gives it.
-fn item_path(tcx: TyCtxt<'_>, def_id: DefId) -> ItemPath {
+pub(in crate::resolve) fn item_path(tcx: TyCtxt<'_>, def_id: DefId) -> ItemPath {
     ItemPath(tcx.def_path(def_id).to_string_no_crate_verbose())
 }
 
@@ -455,6 +461,8 @@ pub fn declare_crate(
         closure_spans: RefCell::default(),
         valued_owners: RefCell::default(),
         messages_walked: Cell::new(false),
+        linked_crossing: RefCell::default(),
+        messages_owner: Cell::new(None),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

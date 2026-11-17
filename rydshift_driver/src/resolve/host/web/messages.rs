@@ -111,6 +111,9 @@ impl<'tcx> MessageCx<'_, 'tcx> {
     ) -> Option<Uncopied<'tcx>> {
         let tcx = self.resolver.tcx;
         self.resolver.messages_walked.set(true);
+        if self.resolver.messages_owner.get().is_none() {
+            self.resolver.messages_owner.set(self.owner.as_local());
+        }
         let ty = tcx
             .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
             .unwrap_or(ty);
@@ -146,7 +149,7 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             // A closure is code both sides load, and crosses as what it captured: a capture by
             // a shared borrow as a copy of what it borrows.
             TyKind::Closure(closure, args) => {
-                self.resolver.record_crossing_closure(*closure);
+                self.resolver.record_crossing_closure(*closure, Some(self.owner));
                 args.as_closure()
                     .upvar_tys()
                     .iter()

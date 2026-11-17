@@ -189,6 +189,12 @@ pub struct Crate {
     /// The generic functions that make functions values a worker's message may hold, with the
     /// instances each value is registered for.
     pub value_instances: Vec<host::web::workers::ValueInstances>,
+    /// The closures of linked crates' generic functions its messages may hold, with the
+    /// instances of each function it makes.
+    pub linked_closure_instances: Vec<host::web::workers::LinkedClosureInstances>,
+    /// The generic functions of linked crates that make functions values its messages may hold,
+    /// with the instances of each it makes.
+    pub linked_value_instances: Vec<host::web::workers::LinkedValueInstances>,
 }
 
 impl Crate {

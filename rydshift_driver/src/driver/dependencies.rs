@@ -247,6 +247,8 @@ impl Crates<'_> {
             crossing_closures: parts.linked.crossing_closures,
             closure_instances: parts.linked.closure_instances,
             value_instances: parts.linked.value_instances,
+            linked_closure_instances: Vec::new(),
+            linked_value_instances: Vec::new(),
         };
         Ok((krate, parts.linked.spans, built))
     }

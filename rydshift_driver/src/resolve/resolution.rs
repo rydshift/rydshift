@@ -100,8 +100,10 @@ pub fn resolve_crate<'tcx>(
     // demands the layouts it hands.
     let closure_instances = resolver.closure_instances();
     let value_instances = resolver.value_instances();
+    let linked_closure_instances = resolver.linked_closure_instances();
+    let linked_value_instances = resolver.linked_value_instances();
     let settled = resolver.settle_layouts();
-    resolver.refuse_late_closures(&closure_instances);
+    resolver.refuse_late_closures(&closure_instances, &linked_closure_instances);
     let identities = resolver.settle_identities();
     let mut composed_identities = BTreeMap::new();
     for entry in identities
@@ -189,6 +191,8 @@ pub fn resolve_crate<'tcx>(
             crossing_closures,
             closure_instances,
             value_instances,
+            linked_closure_instances,
+            linked_value_instances,
         },
         spans,
     }

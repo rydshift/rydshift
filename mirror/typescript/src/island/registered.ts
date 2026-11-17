@@ -98,6 +98,42 @@ export function registerClosure<C extends unknown[], F>(key: string, wire: Wire<
 	});
 }
 
+/**
+ * What makes a closure written in generic code, by where it is written: handed what a call of the
+ * function around it hands it, it gives the key the closure is registered under at that instance
+ * and the function that makes it of what it captured.
+ */
+const makers = new Map<string, (...handed: unknown[]) => unknown>();
+
+/** Registers `maker`, what makes the closure written at `place` at any instance of its code. */
+export function registerMaker(place: string, maker: (...handed: unknown[]) => unknown): undefined {
+	makers.set(place, maker);
+}
+
+/**
+ * Registers the closure written at `place`, in a linked crate's generic code, at the instance
+ * `handed` makes: what its maker makes of `handed`, with `wire`, the codec of what it captured
+ * at that instance.
+ */
+export function registerMadeClosure<C extends unknown[]>(place: string, wire: Wire<C>, ...handed: unknown[]): undefined {
+	const maker = makers.get(place) ?? panic(`rydshift: no module registered what makes the closure written at \`${place}\``);
+	const made = maker(...handed);
+	if (!Array.isArray(made)) return panic("rydshift: a closure's maker made no key and function");
+	const [key, make]: unknown[] = made;
+	if (typeof key !== "string" || typeof make !== "function") return panic("rydshift: a closure's maker made no key and function");
+	registerClosure(key, wire, (...captures: C) => Reflect.apply(make, undefined, captures));
+}
+
+/**
+ * Registers the values a linked crate's generic function makes, at the instance `handed` makes:
+ * its maker, registered under `place`, evaluates each, which registers it for that instance.
+ */
+export function registerMadeValues(place: string, ...handed: unknown[]): undefined {
+	const maker = makers.get(place) ?? panic(`rydshift: no module registered what makes the values of \`${place}\``);
+	maker(...handed);
+	return undefined;
+}
+
 /** Marks `made`, the closure the function registered under `key` made of `captures`, so a message can copy it. */
 export function closureMade<F>(key: string, captures: readonly unknown[], made: F): F {
 	if ((typeof made === "function" || (typeof made === "object" && made !== null)) && !Object.hasOwn(made, MADE)) {

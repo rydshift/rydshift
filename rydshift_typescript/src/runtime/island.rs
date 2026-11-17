@@ -91,6 +91,9 @@ pub enum IslandMember {
     /// declares, under its key.
     RegisterValue,
     InstanceValue,
+    RegisterMaker,
+    RegisterMadeClosure,
+    RegisterMadeValues,
     /// The codec of a thread-local's key in a message, which crosses as its key.
     LocalKey,
     /// What registers how a trait object made at one place crosses a message.
@@ -256,6 +259,9 @@ impl IslandMember {
             Self::FunctionValue => "functionValue",
             Self::RegisterValue => "registerValue",
             Self::InstanceValue => "instanceValue",
+            Self::RegisterMaker => "registerMaker",
+            Self::RegisterMadeClosure => "registerMadeClosure",
+            Self::RegisterMadeValues => "registerMadeValues",
             Self::LocalKey => "localKey",
             Self::RegisterObject => "registerObject",
             Self::DynObject => "dynObject",
