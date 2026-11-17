@@ -3,7 +3,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::fmt::{DebugBuilder, FmtFunction, Written};
+use rydshift_ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, Written};
 use rydshift_ir::std_item::{StdType, StdType::Formatter};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::{FmtMethod, WriterMethod};
+use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::methods::member_case;
@@ -136,9 +137,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(records) = records else {
                     return self.rejected(span, "rydshift: debug builder entries have no record");
                 };
+                let mut handed: Vec<JsExpression<'a>> = values.collect();
+                // An array or a vector `entries` takes by value gives it each entry, which it
+                // drops once written; what a panic leaves the iterator drops.
+                let element = arguments
+                    .get(1)
+                    .filter(|_| method == BuilderMethod::Entries)
+                    .and_then(|iterable| match &iterable.ty {
+                        Type::Array { element, .. } => Some(element.as_ref()),
+                        Type::Std(StdType::Vec, held) => held.first(),
+                        _ => None,
+                    });
+                let glue = element.and_then(|element| self.drop_function(element));
+                if let (Some(element), Some(slot)) =
+                    (element.filter(|_| glue.is_some()), handed.get_mut(1))
+                    && let Some(owned_glue) = self.drop_function(element)
+                {
+                    let iterable = std::mem::replace(slot, js.undefined());
+                    *slot = js.call(
+                        self.runtime_member(RuntimeValue::Iter, IteratorMethod::Owned.as_str()),
+                        [iterable, owned_glue],
+                    );
+                }
                 js.call(
                     self.runtime_member(namespace, &member_case(method.name())),
-                    values.chain(records),
+                    handed.into_iter().chain(records).chain(glue),
                 )
             }
             FmtFunction::Write(written) => {

@@ -224,8 +224,15 @@ export function entryDebugList<T>(self: DebugList, value: T, record?: Debug<T>):
 	return self;
 }
 
-export function entriesDebugList<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>): DebugList {
-	consume(values, (value) => entryDebugList(self, value, record));
+/** Writes each value; one taken by value is dropped with `dropValue` once written, or as a panic unwinds out of its write. */
+export function entriesDebugList<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>, dropValue?: (value: T) => void): DebugList {
+	consume(values, (value) => {
+		try {
+			entryDebugList(self, value, record);
+		} finally {
+			dropValue?.(value);
+		}
+	});
 	return self;
 }
 
@@ -305,8 +312,21 @@ export function valueDebugMap<V>(self: DebugMap, value: V, record?: Debug<V>): D
 	return self;
 }
 
-export function entriesDebugMap<K, V>(self: DebugMap, values: Iterable<readonly [K, V]>, keyRecord: Debug<K>, valueRecord: Debug<V>): DebugMap {
-	consume(values, (entry) => entryDebugMap(self, entry[0], entry[1], keyRecord, valueRecord));
+/** Writes each entry; one taken by value is dropped with `dropEntry` once written, or as a panic unwinds out of its write. */
+export function entriesDebugMap<K, V>(
+	self: DebugMap,
+	values: Iterable<readonly [K, V]>,
+	keyRecord: Debug<K>,
+	valueRecord: Debug<V>,
+	dropEntry?: (entry: readonly [K, V]) => void,
+): DebugMap {
+	consume(values, (entry) => {
+		try {
+			entryDebugMap(self, entry[0], entry[1], keyRecord, valueRecord);
+		} finally {
+			dropEntry?.(entry);
+		}
+	});
 	return self;
 }
 
