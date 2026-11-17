@@ -10,6 +10,7 @@ use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{
     ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, ComputedLength, FloatType,
     IntType, StdAssociatedType, TraitObject, Type,
@@ -332,6 +333,21 @@ impl<'tcx> Resolver<'tcx> {
                 let Some(trait_def) = self.tcx.trait_of_assoc(associated_def) else {
                     return self.unresolved_type(ty, span);
                 };
+                // A projection of a type its impl is known for, as an impl's method's bounds name
+                // `Self::Item` of the impl's own type, is what that impl gives it.
+                if !self.pinning.get()
+                    && alias.args.types().next().is_some_and(|self_ty| {
+                        !matches!(self_ty.kind(), TyKind::Param(_))
+                            && !(matches!(self_ty.kind(), TyKind::Alias(..)) && self_ty.has_param())
+                    })
+                    && let Ok(normalized) = self.tcx.try_normalize_erasing_regions(
+                        self.typing_env(),
+                        ty::Unnormalized::new_wip(ty),
+                    )
+                    && normalized != ty
+                {
+                    return self.resolve_type(normalized, span);
+                }
                 if self.resolving_short_circuiting_fold()
                     && !self.is_user(trait_def)
                     && super::paths::std_path(self.tcx, trait_def) == "core::ops::try_trait::Try"
@@ -367,21 +383,27 @@ impl<'tcx> Resolver<'tcx> {
                         None => return self.unresolved_type(ty, span),
                     }
                 };
+                let trait_ref = TraitRef {
+                    trait_id,
+                    self_ty: alias
+                        .args
+                        .types()
+                        .next()
+                        .map_or(Type::Never, |self_ty| self.resolve_type(self_ty, span)),
+                    arguments: alias
+                        .args
+                        .types()
+                        .skip(1)
+                        .map(|argument| self.resolve_type(argument, span))
+                        .collect(),
+                };
+                // What the standard library's impls of `Try` and `Residual` give a type of their
+                // families, where the item's own bounds hide those impls.
+                if let Some(made) = standard_projection(&trait_ref, &associated) {
+                    return made;
+                }
                 Type::Projection {
-                    trait_ref: Box::new(TraitRef {
-                        trait_id,
-                        self_ty: alias
-                            .args
-                            .types()
-                            .next()
-                            .map_or(Type::Never, |self_ty| self.resolve_type(self_ty, span)),
-                        arguments: alias
-                            .args
-                            .types()
-                            .skip(1)
-                            .map(|argument| self.resolve_type(argument, span))
-                            .collect(),
-                    }),
+                    trait_ref: Box::new(trait_ref),
                     associated,
                 }
             }

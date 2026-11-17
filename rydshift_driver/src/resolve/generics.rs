@@ -100,8 +100,13 @@ impl<'tcx> Resolver<'tcx> {
                     projection.def_id(),
                     projection.projection_term.args,
                 );
+                // What the equality pins is the projection, which its bound's types would
+                // otherwise normalize away.
+                let outer = self.pinning.replace(true);
+                let projection = self.resolve_type(ty, span);
+                self.pinning.set(outer);
                 Some(ProjectionEquality {
-                    projection: self.resolve_type(ty, span),
+                    projection,
                     value: self.resolve_type(value, span),
                 })
             })

@@ -137,6 +137,9 @@ pub struct Resolver<'tcx> {
     /// Whether what cannot be translated goes unreported, while a type's fields are searched
     /// for their projections: resolving the type reports it.
     quiet: Cell<bool>,
+    /// Whether a projection of a known type is kept as written, as the side of a bound's
+    /// equality that names what the equality pins.
+    pinning: Cell<bool>,
     /// The closures of the crate a worker's message may hold (`host/web/messages.rs`).
     crossing_closures: RefCell<FxHashSet<LocalDefId>>,
     /// Where each closure resolved so far is written.
@@ -459,6 +462,7 @@ pub fn declare_crate(
         adt_projections: RefCell::default(),
         recorded_projections: RefCell::default(),
         quiet: Cell::new(false),
+        pinning: Cell::new(false),
         crossing_closures: RefCell::default(),
         closure_spans: RefCell::default(),
         valued_owners: RefCell::default(),
