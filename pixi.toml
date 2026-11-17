@@ -106,6 +106,8 @@ nodejs = ">=24"
 deno = { version = "*", channel = "https://prefix.dev/github-releases" }
 # The linker driver (`cc`) rustc invokes to link binaries.
 c-compiler = "*"
+# Configures the wasi-libc a 64-bit island's standard library is built on.
+cmake = ">=4.5.0,<5"
 
 [activation.env]
 # Share toolchains with the global rustup install instead of re-downloading
