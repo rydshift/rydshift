@@ -1,0 +1,18 @@
+[package]
+name = "reference_math"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+libm = { path = "../libm" }
+
+# Its exports are the C library's names, `no_mangle`, and two write through the pointer C hands.
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+undocumented_unsafe_blocks = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

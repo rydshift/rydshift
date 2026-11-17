@@ -59,6 +59,8 @@ fn run_reporting_to(run: fn(), path: &Path) {
 }
 
 fn main() {
+    // The float functions are Rust's own libm's, not the platform's (`mirror/reference_math`).
+    reference_math::linked();
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let (package, module, name, panic_file) = match arguments.as_slice() {
         [list] if list == "--list" => {

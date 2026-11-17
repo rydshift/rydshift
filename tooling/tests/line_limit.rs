@@ -10,6 +10,8 @@ const SOURCES: [&str; 6] = ["rs", "ts", "js", "mjs", "svelte", "swift"];
 const FIXTURES: &str = "fixtures/";
 /// A class is not split: the iterator and the adapters that extend it.
 const ITERATOR: &str = "mirror/typescript/src/iter/iter.ts";
+/// The toolchain's own libm, copied as it is (`pixi run generate:libm`).
+const LIBM: &str = "mirror/libm/";
 
 #[test]
 fn no_source_file_exceeds_the_line_limit() {
@@ -26,7 +28,7 @@ fn no_source_file_exceeds_the_line_limit() {
             .extension()
             .and_then(|extension| extension.to_str())
             .is_some_and(|extension| SOURCES.contains(&extension));
-        if !is_source || file.starts_with(FIXTURES) || file == ITERATOR {
+        if !is_source || file.starts_with(FIXTURES) || file.starts_with(LIBM) || file == ITERATOR {
             continue;
         }
         // A file git lists and the tree no longer has was deleted and not yet committed.
