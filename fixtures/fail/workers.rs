@@ -133,23 +133,6 @@ pub fn run_reading(scope: WorkerScope<std::fs::File, u8>) {
     let _ = scope;
 }
 
-// A standard trait's method of its own type parameters that the runtime calls with its own
-// hasher, which it hands no codec of.
-pub struct Keyed {
-    pub scope: Global,
-}
-
-impl std::hash::Hash for Keyed {
-    fn hash<Hashing>(&self, state: &mut Hashing)
-    //~^ ERROR rydshift: a trait's method spawns a worker, or calls what does, whose messages its type parameters choose, and a trait's record hands its methods no codec of them
-    where
-        Hashing: std::hash::Hasher,
-    {
-        let _ = Worker::spawn(&self.scope, run_generic::<Hashing>);
-        let _ = state;
-    }
-}
-
 pub fn run_generic<Message>(scope: WorkerScope<Message, u8>) {
     let _ = scope;
 }

@@ -1,7 +1,8 @@
 //! A worker declared by the program's own bindings, whose messages need not outlive the program:
 //! an iterator's own `fold` sends what it folds into, which a call of the program's hands the
 //! codec of and one of the standard library's own, `count`'s, holds as a handle; and an impl's
-//! method sends a type of its impl's parameter and its own both, whose codec it looks up.
+//! method sends a type of its impl's parameter and its own both, whose codec it looks up; and a
+//! key's own `hash` sends the hasher it is hashed into.
 
 /// The platform's types the iterator spawns its worker through, declared as a binding is.
 pub mod platform {
@@ -140,3 +141,37 @@ impl<Held: Family> Sends for Holder<Held> {
 pub fn families_through(scope: &Global) {
     Holder::<Boxes>(std::marker::PhantomData).send::<u8>(scope);
 }
+
+/// What spawns a worker for the hasher it is hashed into, which the runtime's own hashing hands
+/// as a handle.
+pub struct Keyed<'scope> {
+    pub scope: &'scope Global,
+    pub key: u8,
+}
+
+impl PartialEq for Keyed<'_> {
+    fn eq(&self, other: &Self) -> bool {
+        self.key == other.key
+    }
+}
+
+impl Eq for Keyed<'_> {}
+
+impl std::hash::Hash for Keyed<'_> {
+    fn hash<Hashing: std::hash::Hasher>(&self, state: &mut Hashing) {
+        let _ = Worker::spawn(self.scope, held::<Hashing>);
+        state.write_u8(self.key);
+    }
+}
+
+/// Hashes a key that spawns a worker for its hasher, by the program's call and in a set.
+pub fn hashes_through(scope: &Global) -> usize {
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    std::hash::Hash::hash(&Keyed { scope, key: 1 }, &mut hasher);
+    let _ = std::hash::Hasher::finish(&hasher);
+    let mut keys = std::collections::HashSet::new();
+    keys.insert(Keyed { scope, key: 2 });
+    keys.insert(Keyed { scope, key: 2 });
+    keys.len()
+}
+
