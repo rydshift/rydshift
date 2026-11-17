@@ -36,8 +36,7 @@ mod slices;
 mod subjects;
 mod text;
 use std::cell::{LazyCell, OnceCell, RefCell};
-use std::cmp::Ordering;
-use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::collections::{BTreeMap, VecDeque};
 use std::io;
 use std::ops::{Add, Mul, Sub};
 use std::panic::{AssertUnwindSafe, Location};
@@ -56,9 +55,8 @@ thread_local! {
 }
 
 fn caught_location(operation: impl FnOnce()) -> io::Result<String> {
-    caught(operation)?.ok_or_else(|| {
-        io::Error::other("the location oracle's operation did not panic")
-    })
+    caught(operation)?
+        .ok_or_else(|| io::Error::other("the location oracle's operation did not panic"))
 }
 
 /// Where `operation` panicked, or `None` where it ran to its end.
@@ -134,44 +132,7 @@ fn main() -> io::Result<()> {
     }
 
     integers::record_sites()?;
-    record(
-        "capacityOverflow",
-        caught_location(|| {
-            let _vector = Vec::<u8>::with_capacity(usize::MAX);
-        }),
-    )?;
-    record(
-        "sliceRepeatCapacityOverflow",
-        caught_location(|| {
-            let _repeated = b"0123456789abcdef".repeat(usize::MAX);
-        }),
-    )?;
-    record(
-        "hashTableCapacityOverflow",
-        caught_location(|| {
-            let _map = HashMap::<u8, u8>::with_capacity(usize::MAX);
-        }),
-    )?;
-    record(
-        "sortOrderViolation",
-        caught_location(|| {
-            // Answers that no order gives, which the merge of Rust's small sort detects.
-            let mut values: Vec<u64> = (0..32_u64)
-                .map(|index| index.wrapping_mul(2_654_435_761) % 97)
-                .collect();
-            let mut state = 0_u64;
-            values.sort_by(|_, _| {
-                state = state
-                    .wrapping_mul(6_364_136_223_846_793_005)
-                    .wrapping_add(1_442_695_040_888_963_407);
-                if state >> 63 == 0 {
-                    Ordering::Less
-                } else {
-                    Ordering::Greater
-                }
-            });
-        }),
-    )?;
+    collections::record_capacities()?;
     children::record()?;
     record_caught("exactSizeIteratorLen", || {
         let _length = BadExact.len();
