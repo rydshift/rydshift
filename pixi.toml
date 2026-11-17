@@ -128,3 +128,10 @@ CARGO_HOME = "$HOME/.cargo"
 # macOS links with the ld64 that `c-compiler` brings.
 [target.linux-64.dependencies]
 mold = ">=2.40"
+
+# The libraries headless WebKit needs and a Linux host may lack, from the global pixi environment
+# `webkit` (gtk4, libgraphene, libevent, gstreamer, gst-plugins-base, gst-plugins-bad, libavif,
+# harfbuzz, enchant, hyphen, libgles, and libmanette from prefix.dev/rymskip/theedstow), which the
+# playground's Playwright config starts WebKit with.
+[target.linux-64.activation.env]
+WEBKIT_LIBRARY_PATH = "$HOME/.pixi/envs/webkit/lib"

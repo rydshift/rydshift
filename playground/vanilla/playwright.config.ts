@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 import { playgroundPort } from "./port.ts";
+import { webkitLaunch } from "./webkit-launch.ts";
 
 const PLAYGROUND = `http://localhost:${playgroundPort()}`;
 
@@ -25,7 +26,7 @@ export default defineConfig({
 		},
 		{
 			name: "webkit",
-			use: { ...devices["Desktop Safari"] },
+			use: { ...devices["Desktop Safari"], launchOptions: webkitLaunch() },
 		},
 	],
 	webServer: {

@@ -131,6 +131,15 @@ The tests use whatever already answers on port 3000 and start the playground onl
 nothing does, so with another program on that port they run against it.
 `PLAYGROUND_PORT=<port>` moves the server and the tests together.
 
+On Linux, headless WebKit needs libraries a host may lack. The global pixi environment `webkit`
+holds them, libmanette from `prefix.dev/rymskip/theedstow`, and `pixi.toml` points
+`WEBKIT_LIBRARY_PATH` at its `lib`, which `webkit-launch.ts` starts WebKit with:
+
+```bash
+pixi global install --environment webkit --channel conda-forge --channel https://prefix.dev/rymskip/theedstow \
+  gtk4 libgraphene libevent gstreamer gst-plugins-base gst-plugins-bad libavif harfbuzz enchant hyphen libgles libmanette
+```
+
 A change to the TypeScript back end or its runtime is not verified until that spec has run; a
 change to another back end, its runtime or its platform's bindings is verified by that back end's
 own suites and playground, not this one. The SvelteKit playground has a crate of its own, a
