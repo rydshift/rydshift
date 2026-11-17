@@ -219,6 +219,13 @@ fn leaked() {
     }));
     counting();
     println!("leaked {}", counting());
+    println!("leaked {}", called_twice(counting));
+}
+
+/// Calls a function twice through a borrow of it, which a call hands as a reborrow.
+fn called_twice(function: &mut dyn FnMut() -> u32) -> u32 {
+    function();
+    function()
 }
 
 fn counted() {

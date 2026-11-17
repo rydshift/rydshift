@@ -21,7 +21,7 @@ use rydshift_ir::types::Type;
 
 use super::body::BodyResolver;
 use super::classify::scan::static_mut_place;
-use super::for_loops::looped_under_scopes;
+use super::for_loops::{looped_under_scopes, strip_scopes};
 use super::paths::std_key;
 use helpers::{
     binary_op, binary_panics, contains_dynamic, dynamic_behind_references, index_expression,
@@ -313,7 +313,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             // A borrow of a trait object, or of a reference to one, is that trait object:
             // `&*shape` is `shape`. A box of one is a value of its own and stays borrowed.
-            ExprKind::Borrow { arg, .. } if dynamic_behind_references(thir[*arg].ty) => {
+            ExprKind::Borrow { borrow_kind, arg } if dynamic_behind_references(thir[*arg].ty) => {
+                // A reborrow of a reference as mutable as itself is the reference: a `&mut` of a
+                // function is no object a back end can borrow again from what it points at.
+                if let ExprKind::Deref { arg: reference } = &thir[strip_scopes(thir, *arg)].kind
+                    && let TyKind::Ref(_, _, mutability) = thir[*reference].ty.kind()
+                    && mutability.is_mut() == matches!(borrow_kind, BorrowKind::Mut { .. })
+                {
+                    return self.expr(*reference);
+                }
                 return self.expr(*arg);
             }
             ExprKind::Borrow { borrow_kind, arg } => ExpressionKind::Borrow {

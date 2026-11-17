@@ -3,7 +3,7 @@
 use rustc_middle::middle::region::Scope;
 use rustc_middle::thir::{ArmId, ExprId, ExprKind, Pat, PatKind, StmtKind, Thir};
 
-fn strip_scopes(thir: &Thir<'_>, mut id: ExprId) -> ExprId {
+pub(super) fn strip_scopes(thir: &Thir<'_>, mut id: ExprId) -> ExprId {
     while let ExprKind::Scope { value, .. } = &thir[id].kind {
         id = *value;
     }
