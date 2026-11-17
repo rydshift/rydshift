@@ -313,6 +313,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
             }
         }
+        // A boxed trait object is made of the value with the record of its impl, or of text.
+        if method == StdTraitMethodName::From
+            && let Type::Std(StdType::Box, held) = &proof.trait_ref.self_ty
+            && matches!(held.first(), Some(Type::TraitObject(_)))
+            && let Some(source) = proof.trait_ref.arguments.first()
+        {
+            return match self.operands(arguments).into_iter().next() {
+                Some(value) => self
+                    .standard_from(proof, source, value, span)
+                    .unwrap_or_else(|| self.js.undefined()),
+                None => self.rejected(span, "rydshift: `from` without its value"),
+            };
+        }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),

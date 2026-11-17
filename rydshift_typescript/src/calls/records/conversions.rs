@@ -43,7 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `value`, a `source`, as the standard impl of `From` `bound` proves makes it.
-    fn standard_from(
+    pub(crate) fn standard_from(
         &self,
         bound: &Proof,
         source: &Type,
@@ -51,6 +51,10 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let target = &bound.trait_ref.self_ty;
+        // `impl<T> From<T> for T`: the value is its own conversion.
+        if source == target {
+            return Some(value);
+        }
         Some(
             if let Type::Std(StdType::Box, arguments) = target
                 && let Some(Type::TraitObject(object)) = arguments.first()
