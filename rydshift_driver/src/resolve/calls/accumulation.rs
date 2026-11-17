@@ -13,10 +13,13 @@ use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::vec::VecFunction;
 
+use rydshift_ir::expression::ExpressionKind;
+use rydshift_ir::provided::ProvidedMethod;
+
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
 use super::super::selection::std_trait_def;
-use super::site::CallSite;
+use super::site::{CallOperands, CallSite};
 
 /// A method generic over an iterator or an iterable, whose trait a type implements to be
 /// made of the items, or to take them in.
@@ -35,6 +38,17 @@ impl Accumulation {
             Some(Self::Product)
         } else if item == StdItem::Vec(VecFunction::Extend) {
             Some(Self::Extend)
+        } else {
+            None
+        }
+    }
+
+    /// The accumulation `Sum::sum` or `Product::product`, `method`, is, where it is one.
+    fn of_method(method: StdTraitMethodName) -> Option<Self> {
+        if method == StdTraitMethodName::Sum {
+            Some(Self::Sum)
+        } else if method == StdTraitMethodName::Product {
+            Some(Self::Product)
         } else {
             None
         }
@@ -123,6 +137,55 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdTrait::IntoIterator,
             site.span,
         )
+    }
+
+    /// `Sum::sum` or `Product::product`, `method`, called as itself at `generic_args`: the impl's
+    /// method where a bound hands it in or the crate writes it, and otherwise the iterator's own
+    /// `sum` or `product` into the type, which is what the standard library's impls are.
+    pub(super) fn explicit_accumulation(
+        &mut self,
+        method: StdTraitMethod,
+        generic_args: GenericArgsRef<'tcx>,
+        site: &CallSite<'tcx>,
+        operands: CallOperands<'_>,
+    ) -> Option<ExpressionKind> {
+        let tcx = self.resolver.tcx;
+        let mut types = generic_args.types();
+        let (made, item, iterator) = (types.next()?, types.next()?, types.next()?);
+        if let Some(call) = self.recorded_call(
+            method,
+            [made, item, iterator],
+            StdTrait::Iterator,
+            site.span,
+        ) {
+            return Some(ExpressionKind::Call {
+                call,
+                arguments: self.resolved_operands(operands),
+            });
+        }
+        let (provided, function) = match Accumulation::of_method(method.method)? {
+            Accumulation::Sum => (ProvidedMethod::Sum, IterFunction::Sum),
+            Accumulation::Product => (ProvidedMethod::Product, IterFunction::Product),
+            // `extend` is no method of `Sum` or `Product`.
+            Accumulation::Extend => return None,
+        };
+        let accumulated = self.resolver.provided_def(provided)?;
+        let arguments = tcx.mk_args(&[iterator.into(), made.into()]);
+        let std_item = StdItem::Iter(function);
+        Some(ExpressionKind::Call {
+            call: Call {
+                item: CallItem::Std(std_item),
+                type_arguments: Vec::new(),
+                selected_self_ty: None,
+                const_arguments: Vec::new(),
+                proofs: self.std_impls(std_item, accumulated, arguments, site),
+                layouts: self.requirement_site(accumulated, arguments, site.span),
+                caller: None,
+                site: None,
+                provided: None,
+            },
+            arguments: self.std_arguments(accumulated, arguments, site, operands),
+        })
     }
 
     /// A call of `method` of the impl of its trait for `self_ty` over `argument`, when a bound

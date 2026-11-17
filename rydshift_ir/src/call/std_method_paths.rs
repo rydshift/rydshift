@@ -38,6 +38,14 @@ impl StdTraitMethod {
                 trait_id: StdTrait::IntoIterator,
                 method: StdTraitMethodName::IntoIterator,
             },
+            "core::iter::traits::accum::Sum::sum" => Self {
+                trait_id: StdTrait::Sum,
+                method: StdTraitMethodName::Sum,
+            },
+            "core::iter::traits::accum::Product::product" => Self {
+                trait_id: StdTrait::Product,
+                method: StdTraitMethodName::Product,
+            },
             "core::iter::traits::collect::FromIterator::from_iter"
             | "core::iter::traits::iterator::Iterator::collect" => Self {
                 trait_id: StdTrait::FromIterator,

@@ -78,6 +78,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.std_arguments(def_id, generic_args, site, operands),
             ));
         }
+        if matches!(
+            method.method,
+            StdTraitMethodName::Sum | StdTraitMethodName::Product
+        ) {
+            return self
+                .explicit_accumulation(method, generic_args, site, operands)
+                .ok_or_else(|| {
+                    Box::new(self.unsupported_call(site, "a sum or a product of no iterator"))
+                });
+        }
         // A collection whose impl a bound hands in or the crate writes is made by that impl.
         if method.method == StdTraitMethodName::FromIterator
             && let Some(call) = self.recorded_collection(def_id, generic_args, site)

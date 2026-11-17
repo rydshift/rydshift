@@ -220,6 +220,12 @@ pub fn main() {
     reached(|| Reached(4));
     reached(|| [3_u32, 4].into_iter());
     println!("{:?}", largest_by_key([2_u32, 5, 1].into_iter()));
+    // A sum or a product called as the trait's own, of the standard library's impl.
+    println!(
+        "{} {}",
+        <u32 as std::iter::Sum>::sum([1_u32, 2].into_iter()),
+        <u32 as std::iter::Product>::product([3_u32, 4].into_iter())
+    );
 }
 
 pub fn panic_case_own_map_through_a_bound() {
