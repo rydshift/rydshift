@@ -16,6 +16,7 @@ mod parts;
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::{is_erased_runtime_type, std_path};
+use crate::resolve::selection::reveal_opaque;
 use parts::{Held, Parts, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
@@ -114,6 +115,9 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         if self.resolver.messages_owner.get().is_none() {
             self.resolver.messages_owner.set(self.owner.as_local());
         }
+        // A type an opaque return names crosses as the type it is: a call outside the function
+        // that defines it records it as rigid, which normalizing leaves as it is.
+        let ty = reveal_opaque(tcx, ty);
         let ty = tcx
             .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
             .unwrap_or(ty);
@@ -141,7 +145,9 @@ impl<'tcx> MessageCx<'_, 'tcx> {
                     return Some(Uncopied::Place(ty));
                 }
                 // An iterator of the standard library is named as type resolution names it.
-                match StdType::parse(&path).or_else(|| StdIterator::parse(&path).map(StdType::Iterated)) {
+                match StdType::parse(&path)
+                    .or_else(|| StdIterator::parse(&path).map(StdType::Iterated))
+                {
                     Some(standard) => self.standard_uncopied(standard, ty, args, messages, span),
                     None => self.adt_uncopied(adt.did(), ty, args, messages, span),
                 }
@@ -149,7 +155,8 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             // A closure is code both sides load, and crosses as what it captured: a capture by
             // a shared borrow as a copy of what it borrows.
             TyKind::Closure(closure, args) => {
-                self.resolver.record_crossing_closure(*closure, Some(self.owner));
+                self.resolver
+                    .record_crossing_closure(*closure, Some(self.owner));
                 args.as_closure()
                     .upvar_tys()
                     .iter()
@@ -235,8 +242,10 @@ impl<'tcx> MessageCx<'_, 'tcx> {
     ) -> Option<Uncopied<'tcx>> {
         // An allocator holds nothing and stands for nothing translated.
         let tcx = self.resolver.tcx;
-        let types: Vec<Ty<'tcx>> =
-            args.types().filter(|argument| !is_erased_runtime_type(tcx, *argument)).collect();
+        let types: Vec<Ty<'tcx>> = args
+            .types()
+            .filter(|argument| !is_erased_runtime_type(tcx, *argument))
+            .collect();
         let flattened: Vec<Ty<'tcx>>;
         let held = match parts(standard) {
             Parts::Own => return None,

@@ -119,4 +119,12 @@ pub fn closed_through(scope: &Global) {
     closing_over(scope, 7_u8);
 }
 
+/// A closure behind an opaque return, which a caller outside this function names only as that.
+fn offsetting(offset: u8) -> impl Fn(u8) -> u8 + 'static {
+    move |value| value.saturating_add(offset)
+}
 
+/// Spawns a worker for the type of a closure an opaque return names.
+pub fn opaque_through(scope: &Global) {
+    spawning_for(scope, offsetting(3));
+}
