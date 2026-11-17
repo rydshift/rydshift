@@ -15,7 +15,7 @@ use rydshift_ir::types::Type;
 mod parts;
 
 use crate::resolve::Resolver;
-use crate::resolve::paths::std_path;
+use crate::resolve::paths::{is_erased_runtime_type, std_path};
 use parts::{Held, Parts, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
@@ -233,7 +233,10 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         messages: &mut Messages<'tcx>,
         span: Span,
     ) -> Option<Uncopied<'tcx>> {
-        let types: Vec<Ty<'tcx>> = args.types().collect();
+        // An allocator holds nothing and stands for nothing translated.
+        let tcx = self.resolver.tcx;
+        let types: Vec<Ty<'tcx>> =
+            args.types().filter(|argument| !is_erased_runtime_type(tcx, *argument)).collect();
         let flattened: Vec<Ty<'tcx>>;
         let held = match parts(standard) {
             Parts::Own => return None,

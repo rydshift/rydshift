@@ -53,7 +53,7 @@ pub(super) fn is_transparent_wrapper(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
     TransparentWrapper::parse(&std_path(tcx, def_id)).is_some()
 }
 
-pub(super) fn is_erased_runtime_type(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
+pub(in crate::resolve) fn is_erased_runtime_type(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
     let TyKind::Adt(adt, _) = ty.kind() else {
         return false;
     };

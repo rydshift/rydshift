@@ -12,7 +12,7 @@ use rydshift_ir::types::StdAssociatedType;
 use rydshift_ir::types::Type;
 
 use super::super::Resolver;
-use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
+use super::super::paths::{is_cow, is_erased_runtime_type, is_transparent_wrapper, std_path};
 use super::super::selection::{reveal_opaque, select_impl, std_trait_def};
 
 impl<'tcx> Resolver<'tcx> {
@@ -339,7 +339,10 @@ impl<'tcx> Resolver<'tcx> {
         let TyKind::Adt(_, args) = ty.kind() else {
             return None;
         };
-        let mut types = args.types();
+        // An allocator holds nothing and stands for nothing translated.
+        let tcx = self.tcx;
+        let unerased = || args.types().filter(move |argument| !is_erased_runtime_type(tcx, *argument));
+        let mut types = unerased();
         let mut named = match iterator.named_types() {
             NamedTypes::Item => Vec::new(),
             NamedTypes::Source => vec![self.iterator_item(types.next()?)?],
@@ -349,7 +352,7 @@ impl<'tcx> Resolver<'tcx> {
                 vec![source, types.next()?]
             }
         };
-        let held: Vec<Ty<'tcx>> = args.types().take(iterator.held_arguments()).collect();
+        let held: Vec<Ty<'tcx>> = unerased().take(iterator.held_arguments()).collect();
         if held.len() != iterator.held_arguments() {
             return None;
         }
