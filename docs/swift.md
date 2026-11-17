@@ -439,12 +439,19 @@ stepped by its witness of the runtime's `IteratorWitness` where the standard lib
 drops a value it steps or makes one of through `_dropValue` (`IteratingAs` by the iterator's own
 `drop`, a borrow's not at all), and a crate impl's witness is an `IteratorImplWitness`, whose
 `_dropItem` lets Rust's default `nth`, `count` and `last` drop what they pass over, the holders forwarding `count`, `last`, `fold`,
-`try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do.
-An impl's `fold` takes the witness's ordinary two-argument folder rather than the caller-located
-callable convention of unconstrained generic functions, so defaults dispatch through its override.
-An impl's nightly `try_fold` similarly takes the witness's plain throwing folder and represents
-its `Try` result parameter as `Flow<Accumulated, Stop>`; `Try::from_output` makes `.proceed`, so
-short-circuiting defaults dispatch through the override.
+`try_fold` and `for_each` to it, and a holder that owns the iterator the provided consumers of one
+closure (`any`, `all`, `find`, `position`, `find_map`, `reduce`, `max_by`, `min_by`), which
+Rust's `&mut I` forwards none of (`iter/OwnConsumers.swift`), so the runtime's consumers call an
+impl's own where Rust's do. Its `DoubleEndedIterator` witness requires `rfold` and `try_rfold`,
+which the double-ended holders fold from the back through.
+An impl's `fold`, `rfold` and `for_each` take the witness's ordinary closure rather than the
+caller-located callable convention of unconstrained generic functions, and its consumers a plain
+throwing one (`items/folds.rs`), so defaults dispatch through its override, and a call of one
+hands its closure the same way. An impl's nightly `try_fold` and `try_rfold` similarly take the
+witness's plain throwing folder and represent their `Try` result parameter as
+`Flow<Accumulated, Stop>`; `Try::from_output` makes `.proceed`, so short-circuiting defaults
+dispatch through the override. A call through a bound that reaches an impl's own of any other
+provided method is a need Swift does not express (`Need::ProvidedOverride`).
 A `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of
 another iterator handed to generic code is witnessed by `Box.Iterator` or `MutRef.Iterator`,

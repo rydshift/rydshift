@@ -1,6 +1,6 @@
-// `IntoIterator` as a witness, the standard library's impls of it and of `Iterator`, and the
-// iterators the standard library's adapters hold that generic code hands them: one a bound
-// steps, owned and dropped with what drops it.
+// `IntoIterator` as a witness, the standard library's impls of it, and the iterators the
+// standard library's adapters hold that generic code hands them: one a bound steps, owned and
+// dropped with what drops it.
 
 /// `IntoIterator` of `Value`: what `into_iter` makes, `IntoIter`, is stepped by `IntoIterBound0`,
 /// its impl of `Iterator`, gives `Item`s, and is dropped by `_dropIntoIter`, which generic code
@@ -36,127 +36,6 @@ public enum IntoIteratorGlue<Witness: IntoIteratorWitness>: DropGlue {
 /// iterators, which drops what it still holds.
 extension IntoIteratorWitness where IntoIter: Iter<Item> {
     public static func _dropIntoIter(_ iterator: IntoIter) throws(Panic) { try iterator.drop() }
-}
-
-/// What a standard iterator of the class `Source` is to a bound by `Iterator`: the iterator,
-/// stepped by its own methods, as the class it is. `count` and `last` take it, and drop what it
-/// still holds once they are done, and as they panic.
-public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
-    public typealias Value = Source
-
-    public static func next(_ iterator: MutRef<Source>) throws(Panic) -> Item? {
-        try iterator.value.next()
-    }
-
-    public static func sizeHint(_ iterator: Source) throws(Panic) -> SizeHint {
-        try iterator.sizeHint()
-    }
-
-    public static func nth(_ iterator: MutRef<Source>, _ index: Swift.UInt) throws(Panic) -> Item? {
-        try iterator.value.nth(index)
-    }
-
-    public static func count(_ iterator: Source) throws(Panic) -> Swift.UInt {
-        try Panics.withCleanup({ () throws(Panic) in try iterator.count() }) { () throws(Panic) in try iterator.drop() }
-    }
-
-    public static func last(_ iterator: Source) throws(Panic) -> Item? {
-        try Panics.withCleanup({ () throws(Panic) in try iterator.last() }) { () throws(Panic) in try iterator.drop() }
-    }
-
-    public static func count(_ iterator: Source, at location: Location) throws(Panic) -> Swift.UInt {
-        try Panics.withCleanup({ () throws(Panic) in try iterator.count(at: location) }) {
-            () throws(Panic) in try iterator.drop()
-        }
-    }
-
-    public static func last(_ iterator: Source, at location: Location) throws(Panic) -> Item? {
-        try Panics.withCleanup({ () throws(Panic) in try iterator.last(at: location) }) {
-            () throws(Panic) in try iterator.drop()
-        }
-    }
-    public static func fold<Accumulated>(
-        _ iterator: Source, _ initial: Accumulated,
-        _ folder: Owning<Accumulated, Item, Accumulated>
-    ) throws(Panic) -> Accumulated {
-        try Panics.withCleanup({ () throws(Panic) -> Accumulated in
-            try iterator.fold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Accumulated in
-                try folder.call(accumulated, item)
-            }
-        }) { () throws(Panic) in
-            try iterator.drop()
-        }
-    }
-
-    public static func tryFold<Accumulated, Stop>(
-        _ iterator: MutRef<Source>, _ initial: Accumulated,
-        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try iterator.value.tryFold(initial, folder)
-    }
-
-    public static func forEach(_ iterator: Source, _ visitor: Owning<Item, Void>) throws(Panic) {
-        try Panics.withCleanup({ () throws(Panic) in
-            try iterator.forEach { (item: Item) throws(Panic) in try visitor.call(item) }
-        }) { () throws(Panic) in
-            try iterator.drop()
-        }
-    }
-
-    public static func _dropValue(_ iterator: Source) throws(Panic) {
-        try iterator.drop()
-    }
-}
-
-/// What a `&mut` of a standard iterator of the class `Source` is to a bound by `Iterator`, Rust's
-/// `impl Iterator for &mut I`: `count` and `last` step the iterator it borrows, dropping what they
-/// pass over, and leave it to its owner.
-public enum IteratingThrough<Item, Source: Iter<Item>>: IteratorWitness {
-    public typealias Value = Source
-
-    public static func next(_ iterator: MutRef<Source>) throws(Panic) -> Item? {
-        try iterator.value.next()
-    }
-
-    public static func sizeHint(_ iterator: Source) throws(Panic) -> SizeHint {
-        try iterator.sizeHint()
-    }
-
-    public static func nth(_ iterator: MutRef<Source>, _ index: Swift.UInt) throws(Panic) -> Item? {
-        try iterator.value.nth(index)
-    }
-
-    public static func count(_ iterator: Source) throws(Panic) -> Swift.UInt {
-        try iterator.byRef().count()
-    }
-
-    public static func last(_ iterator: Source) throws(Panic) -> Item? {
-        try iterator.byRef().last()
-    }
-    public static func fold<Accumulated>(
-        _ iterator: Source, _ initial: Accumulated,
-        _ folder: Owning<Accumulated, Item, Accumulated>
-    ) throws(Panic) -> Accumulated {
-        folded(try iterator.tryFold(initial) {
-            (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Never> in
-            .proceed(try folder.call(accumulated, item))
-        })
-    }
-
-    public static func tryFold<Accumulated, Stop>(
-        _ iterator: MutRef<Source>, _ initial: Accumulated,
-        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try iterator.value.tryFold(initial, folder)
-    }
-
-    public static func forEach(_ iterator: Source, _ visitor: Owning<Item, Void>) throws(Panic) {
-        _ = try fold(iterator, (), Owning({ (_: Void, item: Item) throws(Panic) -> Void in
-            try visitor.call(item)
-        }, drop: nil))
-    }
-    /// A borrow drops nothing of the iterator it borrows.
-    public static func _dropValue(_ iterator: Source) throws(Panic) {}
 }
 
 /// `impl<I: Iterator> IntoIterator for I` of a standard iterator: the iterator itself, stepped by
@@ -322,6 +201,35 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func dropImpl() throws(Panic) {
         guard !taken else { return }
         try dropIterator(iterator)
+    }
+
+    // The impl's own provided consumers, which its witness gives Rust's defaults of.
+    override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        try Witness.any(place, predicate)
+    }
+    override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        try Witness.all(place, predicate)
+    }
+    override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Item?? {
+        .some(try Witness.find(place, predicate))
+    }
+    override func ownPositionImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
+        .some(try Witness.position(place, predicate))
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Witness.Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? {
+        .some(try Witness.findMap(place, mapper))
+    }
+    override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item) throws(Panic) -> Witness.Item?? {
+        taken = true
+        return .some(try Witness.reduce(iterator, reducer))
+    }
+    override func ownMaxByImpl(_ compare: (Witness.Item, Witness.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Item?? {
+        taken = true
+        return .some(try Witness.maxBy(iterator, compare))
+    }
+    override func ownMinByImpl(_ compare: (Witness.Item, Witness.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Item?? {
+        taken = true
+        return .some(try Witness.minBy(iterator, compare))
     }
 
     override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }

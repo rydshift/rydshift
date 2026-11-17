@@ -121,6 +121,35 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         dropIterator(iterator)
     }
 
+    // The impl's own provided consumers, which its witness gives Rust's defaults of.
+    override func ownAnyImpl(_ predicate: (Witness.Bound0.Item) -> Swift.Bool) -> Swift.Bool? {
+        Witness.Bound0.any(place, predicate)
+    }
+    override func ownAllImpl(_ predicate: (Witness.Bound0.Item) -> Swift.Bool) -> Swift.Bool? {
+        Witness.Bound0.all(place, predicate)
+    }
+    override func ownFindImpl(_ predicate: (Witness.Bound0.Item) -> Swift.Bool) -> Witness.Bound0.Item?? {
+        .some(Witness.Bound0.find(place, predicate))
+    }
+    override func ownPositionImpl(_ predicate: (Witness.Bound0.Item) -> Swift.Bool) -> Swift.UInt?? {
+        .some(Witness.Bound0.position(place, predicate))
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Witness.Bound0.Item) -> Mapped?) -> Mapped?? {
+        .some(Witness.Bound0.findMap(place, mapper))
+    }
+    override func ownReduceImpl(_ reducer: (Witness.Bound0.Item, Witness.Bound0.Item) -> Witness.Bound0.Item) -> Witness.Bound0.Item?? {
+        taken = true
+        return .some(Witness.Bound0.reduce(iterator, reducer))
+    }
+    override func ownMaxByImpl(_ compare: (Witness.Bound0.Item, Witness.Bound0.Item) -> Ordering) -> Witness.Bound0.Item?? {
+        taken = true
+        return .some(Witness.Bound0.maxBy(iterator, compare))
+    }
+    override func ownMinByImpl(_ compare: (Witness.Bound0.Item, Witness.Bound0.Item) -> Ordering) -> Witness.Bound0.Item?? {
+        taken = true
+        return .some(Witness.Bound0.minBy(iterator, compare))
+    }
+
     override func nextImpl() -> Witness.Bound0.Item? { Witness.Bound0.next(place) }
     override func nextBackImpl() -> Witness.Bound0.Item? { Witness.nextBack(place) }
     override func sizeHintImpl() -> SizeHint { Witness.Bound0.sizeHint(iterator) }

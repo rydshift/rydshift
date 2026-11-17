@@ -274,6 +274,17 @@ public class Iter<Item> {
         }
         return .proceed(accumulated)
     }
+
+    // An impl's own of each provided consumer, which a holder of an iterator of the program's
+    // answers from its witness (`OwnConsumers.swift`); no other iterator has one.
+    func ownAnyImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? { nil }
+    func ownAllImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? { nil }
+    func ownFindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item?? { nil }
+    func ownPositionImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? { nil }
+    func ownFindMapImpl<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? { nil }
+    func ownReduceImpl(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?? { nil }
+    func ownMaxByImpl(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? { nil }
+    func ownMinByImpl(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? { nil }
 }
 
 /// `usize::saturating_add`.

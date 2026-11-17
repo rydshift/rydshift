@@ -21,19 +21,19 @@ impl Iterator for Counter {
         Some(left)
     }
 
-    fn any<F: FnMut(u32) -> bool>(&mut self, _predicate: F) -> bool {
-        true
+    fn max(self) -> Option<u32> {
+        Some(self.left)
     }
 }
 
-// An impl's own `any` meets no requirement of the runtime's iterator witness, so a call through a
-// bound does not reach it.
-fn some_odd<I: Iterator<Item = u32>>(mut items: I) -> bool {
-    items.any(|item| item % 2 == 1)
+// An impl's own `max` takes the records of bounds of its own, which no requirement of the
+// runtime's iterator witness hands, so a call through a bound does not reach it.
+fn largest<I: Iterator<Item = u32>>(items: I) -> Option<u32> {
+    items.max()
     //~^ ERROR rydshift: the Swift back end cannot translate this Rust (calls through a bound of an iterator's own provided method)
     //~^^ HELP set `islands = true` in rydshift.toml, or pass `--islands`
 }
 
-pub fn counted() -> bool {
-    some_odd(Counter { left: 3 })
+pub fn counted() -> Option<u32> {
+    largest(Counter { left: 3 })
 }

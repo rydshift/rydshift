@@ -1,0 +1,180 @@
+// The provided consumers of one closure an impl of `Iterator` may write its own of: Rust's
+// defaults for an impl of the program's, and what the runtime's consumers ask of an iterator
+// before running their own. A holder that owns an iterator of the program's answers from its
+// witness, as Rust calls an impl's own wherever the call is made; `&mut I` forwards none of them.
+
+extension IteratorImplWitness {
+    /// What `body` gives of `item`, which a panic of `body` drops as it unwinds.
+    static func guarding<Result>(_ item: Item, _ body: () throws(Panic) -> Result) throws(Panic) -> Result {
+        do {
+            return try body()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try _dropItem(item) }
+            throw panic
+        }
+    }
+
+    /// What a `try_fold` that stops at a value gives: the value, where one stopped it.
+    static func stoppedAt<Found>(_ flow: Flow<Void, Found>) -> Found? {
+        switch flow {
+        case .proceed: return nil
+        case .stop(let found): return found
+        }
+    }
+
+    public static func any(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)
+        -> Swift.Bool
+    {
+        stoppedAt(try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Void> in
+            try predicate(item) ? .stop(()) : .proceed(())
+        }) != nil
+    }
+
+    public static func all(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)
+        -> Swift.Bool
+    {
+        stoppedAt(try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Void> in
+            try predicate(item) ? .proceed(()) : .stop(())
+        }) == nil
+    }
+
+    /// `find`: each item the predicate rejects dropped, and the one it judges as it panics.
+    public static func find(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool)
+        throws(Panic) -> Item?
+    {
+        stoppedAt(try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Item> in
+            if try guarding(item, { () throws(Panic) in try predicate(item) }) { return .stop(item) }
+            try _dropItem(item)
+            return .proceed(())
+        })
+    }
+
+    public static func position(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool)
+        throws(Panic) -> Swift.UInt?
+    {
+        let flow = try tryFold(iterator, 0) {
+            (index: Swift.UInt, item: Item) throws(Panic) -> Flow<Swift.UInt, Swift.UInt> in
+            try predicate(item)
+                ? .stop(index)
+                : .proceed(try Integer<Swift.UInt>.add(index, 1, at: StdLocations.current.iterators.iteratorPositionAdd))
+        }
+        guard case .stop(let index) = flow else { return nil }
+        return index
+    }
+
+    public static func findMap<Mapped>(_ iterator: MutRef<Value>, _ mapper: (Item) throws(Panic) -> Mapped?)
+        throws(Panic) -> Mapped?
+    {
+        stoppedAt(try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Mapped> in
+            guard let mapped = try mapper(item) else { return .proceed(()) }
+            return .stop(mapped)
+        })
+    }
+
+    /// `next`, then `fold` of the rest from it, which owns `iterator`: dropped where `next` gives
+    /// nothing, and as it panics.
+    public static func reduce(_ iterator: Value, _ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic)
+        -> Item?
+    {
+        var held = iterator
+        let place = MutRef(get: { held }, set: { (written: Value) in held = written })
+        let first: Item?
+        do {
+            first = try next(place)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try _dropValue(held) }
+            throw panic
+        }
+        guard let first else {
+            try _dropValue(held)
+            return nil
+        }
+        return try withoutActuallyEscaping(reducer) {
+            (escaped: @escaping (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item in
+            try fold(held, first, Owning(escaped, drop: nil))
+        }
+    }
+
+    /// `compare` of the best so far and the next, which a panic of it drops as it unwinds, the
+    /// later first.
+    static func weighed(_ best: Item, _ item: Item, _ compare: (Item, Item) throws(Panic) -> Ordering)
+        throws(Panic) -> Ordering
+    {
+        do {
+            return try compare(best, item)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try _dropItem(item) }) { () throws(Panic) in
+                    try _dropItem(best)
+                }
+            }
+            throw panic
+        }
+    }
+
+    /// `max_by`, through the impl's `reduce`: of equal items the last, each other dropped.
+    public static func maxBy(_ iterator: Value, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
+        -> Item?
+    {
+        try reduce(iterator) { (best: Item, item: Item) throws(Panic) -> Item in
+            let keepsBest = try weighed(best, item, compare) == .Greater
+            try _dropItem(keepsBest ? item : best)
+            return keepsBest ? best : item
+        }
+    }
+
+    /// `min_by`, through the impl's `reduce`: of equal items the first, each other dropped.
+    public static func minBy(_ iterator: Value, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
+        -> Item?
+    {
+        try reduce(iterator) { (best: Item, item: Item) throws(Panic) -> Item in
+            let keepsBest = try weighed(best, item, compare) != .Greater
+            try _dropItem(keepsBest ? item : best)
+            return keepsBest ? best : item
+        }
+    }
+}
+
+extension Iter {
+    /// The impl's own of each provided consumer, where the iterator's holder answers one; a
+    /// consumer that gives an optional gives it as the answer held in another.
+    func ownAny(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        if let exchange { return try exchange.ownAny(predicate) }
+        return try ownAnyImpl(predicate)
+    }
+
+    func ownAll(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        if let exchange { return try exchange.ownAll(predicate) }
+        return try ownAllImpl(predicate)
+    }
+
+    func ownFind(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownFind(predicate) }
+        return try ownFindImpl(predicate)
+    }
+
+    func ownPosition(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
+        if let exchange { return try exchange.ownPosition(predicate) }
+        return try ownPositionImpl(predicate)
+    }
+
+    func ownFindMap<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? {
+        if let exchange { return try exchange.ownFindMap(mapper) }
+        return try ownFindMapImpl(mapper)
+    }
+
+    func ownReduce(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownReduce(reducer) }
+        return try ownReduceImpl(reducer)
+    }
+
+    func ownMaxBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownMaxBy(compare) }
+        return try ownMaxByImpl(compare)
+    }
+
+    func ownMinBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownMinBy(compare) }
+        return try ownMinByImpl(compare)
+    }
+}

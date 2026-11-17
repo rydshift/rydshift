@@ -4,6 +4,7 @@
 
 extension Iter {
     public func reduce(_ reducer: (Item, Item) -> Item) -> Item? {
+        if case .some(let own) = ownReduce(reducer) { return own }
         guard let first = next() else { return nil }
         return fold(first, reducer)
     }
@@ -17,20 +18,23 @@ extension Iter {
     }
 
     public func all(_ predicate: (Item) -> Swift.Bool) -> Swift.Bool {
-        stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Void> in
+        if let own = ownAll(predicate) { return own }
+        return stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Void> in
             predicate(item) ? .proceed(()) : .stop(())
         }) == nil
     }
 
     public func any(_ predicate: (Item) -> Swift.Bool) -> Swift.Bool {
-        stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Void> in
+        if let own = ownAny(predicate) { return own }
+        return stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Void> in
             predicate(item) ? .stop(()) : .proceed(())
         }) != nil
     }
 
     /// `find`: each item the predicate rejects dropped.
     public func find(_ predicate: (Item) -> Swift.Bool) -> Item? {
-        stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Item> in
+        if case .some(let own) = ownFind(predicate) { return own }
+        return stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Item> in
             kept(item, predicate) ? .stop(item) : .proceed(())
         })
     }
@@ -42,13 +46,15 @@ extension Iter {
     }
 
     public func findMap<Mapped>(_ mapper: (Item) -> Mapped?) -> Mapped? {
-        stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Mapped> in
+        if case .some(let own) = ownFindMap(mapper) { return own }
+        return stopped(tryFold(()) { (_: Void, item: Item) -> Flow<Void, Mapped> in
             guard let mapped = mapper(item) else { return .proceed(()) }
             return .stop(mapped)
         })
     }
 
     public func position(_ predicate: (Item) -> Swift.Bool) -> Swift.UInt? {
+        if case .some(let own) = ownPosition(predicate) { return own }
         let flow = tryFold(0) { (index: Swift.UInt, item: Item) -> Flow<Swift.UInt, Swift.UInt> in
             predicate(item) ? .stop(index) : .proceed(Integer<Swift.UInt>.add(
                 index, 1, at: StdLocations.current.iterators.iteratorPositionAdd))
@@ -85,14 +91,16 @@ extension Iter {
 
     /// `max_by`: of equal items, the last; each other dropped.
     public func maxBy(_ compare: (Item, Item) -> Ordering) -> Item? {
-        reduce { (best: Item, item: Item) in
+        if case .some(let own) = ownMaxBy(compare) { return own }
+        return reduce { (best: Item, item: Item) in
             chosen(best, item, keepsBest: weighed(best, item, compare) == .Greater)
         }
     }
 
     /// `min_by`: of equal items, the first; each other dropped.
     public func minBy(_ compare: (Item, Item) -> Ordering) -> Item? {
-        reduce { (best: Item, item: Item) in
+        if case .some(let own) = ownMinBy(compare) { return own }
+        return reduce { (best: Item, item: Item) in
             chosen(best, item, keepsBest: weighed(best, item, compare) != .Greater)
         }
     }

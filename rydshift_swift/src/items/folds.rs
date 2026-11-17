@@ -1,6 +1,7 @@
-//! An impl's own fold of the iterator traits, whose folder the runtime's iterator witnesses hand
-//! as they hand their own: `Iterator`'s `fold` and `try_fold`, and `DoubleEndedIterator`'s
-//! `rfold` and `try_rfold`. A call of one hands its folder as the function takes it.
+//! An impl's own fold or provided consumer of the iterator traits, whose closure the runtime's
+//! iterator witnesses hand as they hand their own: `Iterator`'s `fold`, `try_fold`, `for_each`
+//! and consumers of one closure, and `DoubleEndedIterator`'s `rfold` and `try_rfold`. A call of
+//! one hands its closure as the function takes it.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
@@ -18,6 +19,9 @@ pub(crate) enum Fold {
     Plain,
     /// `try_fold` or `try_rfold`, whose folder and result are the runtime's flow.
     ShortCircuiting,
+    /// A provided consumer of one closure, such as `any` or `reduce`, which the witness hands as a
+    /// Swift function.
+    Consumer,
 }
 
 /// The fold that `name`, a method of an impl of `trait_id`, overrides, where it overrides one.
@@ -28,6 +32,10 @@ pub(crate) fn overridden(trait_id: TraitId, name: &str) -> Option<Fold> {
     let (folds, fold) = match name {
         "fold" => (StdTrait::Iterator, Fold::Plain),
         "try_fold" => (StdTrait::Iterator, Fold::ShortCircuiting),
+        "for_each" => (StdTrait::Iterator, Fold::Plain),
+        "any" | "all" | "find" | "position" | "find_map" | "reduce" | "max_by" | "min_by" => {
+            (StdTrait::Iterator, Fold::Consumer)
+        }
         "rfold" => (StdTrait::DoubleEndedIterator, Fold::Plain),
         "try_rfold" => (StdTrait::DoubleEndedIterator, Fold::ShortCircuiting),
         _ => return None,
@@ -36,12 +44,13 @@ pub(crate) fn overridden(trait_id: TraitId, name: &str) -> Option<Fold> {
 }
 
 /// Fits `erased`, the closures a function that overrides `fold` takes, to its folder, which
-/// reports no location, and is a Swift function where the fold short-circuits.
+/// reports no location, and is a Swift function where the fold short-circuits or consumes.
 pub(crate) fn fit_folders(fold: Fold, erased: &mut [Erased]) {
     for closure in erased.iter_mut() {
         closure.located = false;
-        if fold == Fold::ShortCircuiting {
-            closure.held = ErasedAs::Function;
+        match fold {
+            Fold::Plain => {}
+            Fold::ShortCircuiting | Fold::Consumer => closure.held = ErasedAs::Function,
         }
     }
 }
@@ -61,7 +70,7 @@ pub(super) fn fitted_fold(
     let fold = overridden(*trait_id, name?)?;
     fit_folders(fold, erased);
     match fold {
-        Fold::Plain => None,
+        Fold::Plain | Fold::Consumer => None,
         Fold::ShortCircuiting => match (&function.output, &function.code) {
             (Type::Parameter(result), Code::Body { params, .. }) => params
                 .get(1)

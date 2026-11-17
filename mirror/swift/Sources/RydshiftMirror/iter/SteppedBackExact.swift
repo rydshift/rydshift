@@ -13,6 +13,42 @@ public final class SteppedBackExact<
     }
 
     override func dropImpl() throws(Panic) { try base.drop() }
+    override func ownAnyImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        try base.ownAny(predicate)
+    }
+    override func ownAllImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        try base.ownAll(predicate)
+    }
+    override func ownFindImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic)
+        -> Back.Bound0.Item??
+    {
+        try base.ownFind(predicate)
+    }
+    override func ownPositionImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic)
+        -> Swift.UInt??
+    {
+        try base.ownPosition(predicate)
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Back.Bound0.Item) throws(Panic) -> Mapped?) throws(Panic)
+        -> Mapped??
+    {
+        try base.ownFindMap(mapper)
+    }
+    override func ownReduceImpl(
+        _ reducer: (Back.Bound0.Item, Back.Bound0.Item) throws(Panic) -> Back.Bound0.Item
+    ) throws(Panic) -> Back.Bound0.Item?? {
+        try base.ownReduce(reducer)
+    }
+    override func ownMaxByImpl(_ compare: (Back.Bound0.Item, Back.Bound0.Item) throws(Panic) -> Ordering)
+        throws(Panic) -> Back.Bound0.Item??
+    {
+        try base.ownMaxBy(compare)
+    }
+    override func ownMinByImpl(_ compare: (Back.Bound0.Item, Back.Bound0.Item) throws(Panic) -> Ordering)
+        throws(Panic) -> Back.Bound0.Item??
+    {
+        try base.ownMinBy(compare)
+    }
     override func nextImpl() throws(Panic) -> Back.Bound0.Item? { try base.next() }
     override func nextBackImpl() throws(Panic) -> Back.Bound0.Item? { try base.nextBack() }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try base.sizeHint() }
