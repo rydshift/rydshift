@@ -118,6 +118,19 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mut arguments: Vec<JsExpression<'a>> = values.collect();
+        // A fold hands an impl's own the codecs it needs of what its type parameters build.
+        if matches!(
+            function,
+            IterFunction::Fold
+                | IterFunction::TryFold
+                | IterFunction::TryFoldOption
+                | IterFunction::TryFoldResult
+        ) {
+            let codecs = self.site_codecs(layouts, span);
+            if !codecs.is_empty() {
+                arguments.push(self.js.array(codecs));
+            }
+        }
         // A scan owns its state, which it drops with itself.
         if function == IterFunction::Scan {
             arguments.extend(

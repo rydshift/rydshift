@@ -1,6 +1,7 @@
 //! The record a local impl is at run time: each method of the trait, bound to the impl's.
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
@@ -10,6 +11,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
+use crate::index_number;
+use crate::runtime::island::IslandMember;
 use crate::calls::records::held::Counting;
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
@@ -192,6 +195,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 })
                 .collect();
+            // An impl's own `fold` or `try_fold` is handed the codecs it needs of what its own type
+            // parameters build by a call of the program's, and by none of the runtime's, whose
+            // values it holds as handles.
+            let folds_codecs = trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                && matches!(symbol.name.as_str(), "fold" | "try_fold");
+            let fold_codecs = "foldCodecs";
+            if folds_codecs {
+                params.push(JsParam {
+                    name: fold_codecs.to_owned(),
+                    ty: Some(self.js.ty_unknown()),
+                    optional: true,
+                });
+            }
             params.extend(own.into_params());
             // A method of a trait whose calls hand a location takes one, which a method that
             // tracks no caller ignores.
@@ -292,6 +308,25 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
             arguments.extend(self.forwarded_caller(function, own_caller, span));
             arguments.extend(own_codecs.iter().map(|name| self.js.ident(name)));
+            if folds_codecs {
+                let built = self.built_codecs(implementation.symbol).len();
+                let required = self
+                    .krate
+                    .layouts_of(function.symbol.krate)
+                    .map_or(0, |layouts| layouts.codecs(function.symbol).len())
+                    .saturating_sub(built);
+                arguments.extend((0..required).map(|index| {
+                    JsExpression::new_ts_as_expression(
+                        SPAN,
+                        self.js.call(
+                            self.island_member(IslandMember::FoldCodec),
+                            [self.js.ident(fold_codecs), self.js.number(index_number(index))],
+                        ),
+                        self.js.ty_never(),
+                        &self.js,
+                    )
+                }));
+            }
             arguments.extend(
                 self.built_codecs(implementation.symbol)
                     .iter()

@@ -44,17 +44,25 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   readonly count?: ((iterator: I) => P) | undefined;
   readonly last?: ((iterator: I) => Option<T>) | undefined;
   readonly nth?: ((iterator: I, index: P) => Option<T>) | undefined;
-  /** An iterator whose impl writes its own `fold`, which Rust's other defaults run through, hands it. */
-  fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A;
+  /**
+   * An iterator whose impl writes its own `fold`, which Rust's other defaults run through, hands
+   * it; a call from the program hands the codecs the impl needs of what its type parameters
+   * build, and one of the runtime's own hands none.
+   */
+  fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A;
   /** An iterator whose impl writes its own `try_fold`, which Rust's short-circuiting defaults use. */
   readonly tryFold?: (<A, B>(
     iterator: I,
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+    codecs?: FoldCodecs,
   ) => ControlFlow<B, A>) | undefined;
   /** The glue of its items, where they have some, which generic code drops them with. */
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
+
+/** The codecs a call of `fold` or `try_fold` hands an impl's own, in the order it needs them. */
+export type FoldCodecs = readonly unknown[];
 
 /** An iterator record called across an erased trait-object boundary. */
 type ErasedCall<Args extends unknown[], Output> = {
@@ -62,7 +70,7 @@ type ErasedCall<Args extends unknown[], Output> = {
 }["call"];
 
 type ErasedFold<T> = {
-  call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A): A;
+  call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A;
 }["call"];
 
 type ErasedTryFold<T> = {
@@ -70,6 +78,7 @@ type ErasedTryFold<T> = {
     iterator: unknown,
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+    codecs?: FoldCodecs,
   ): ControlFlow<B, A>;
 }["call"];
 
@@ -336,7 +345,8 @@ export abstract class Iter<T> implements Iterable<T> {
     });
   }
 
-  fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+  /** Rust's `fold` over `next`; the codecs a call hands are an impl's own `fold`'s alone. */
+  fold<A>(initial: A, folder: (accumulated: A, value: T) => A, _codecs?: FoldCodecs): A {
     let accumulated = initial;
     while (true) {
       const value = owning(this, () => this.next());
@@ -362,7 +372,7 @@ export abstract class Iter<T> implements Iterable<T> {
     }
   }
 
-  tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+  tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, _codecs?: FoldCodecs): ControlFlow<B, A> {
     let accumulated = initial;
     while (true) {
       const value = this.next();
@@ -765,18 +775,19 @@ export class RecordIter<I, T> extends Iter<T> {
     if (this.record.last !== undefined) return this.record.last(this.iterator);
     return this.iterator instanceof Iter ? this.iterator.last(dropItem, at) : super.last(dropItem);
   }
-  /** The iterator's own `fold`, which takes it, or Rust's. */
-  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder);
+  /** The iterator's own `fold`, which takes it, or Rust's; `codecs` are what a call of the program's hands it. */
+  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A {
+    return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder, codecs);
   }
   /** The iterator's own `try_fold`, or Rust's default. */
   override tryFold<A, B>(
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+    codecs?: FoldCodecs,
   ): ControlFlow<B, A> {
     return this.record.tryFold === undefined
       ? super.tryFold(initial, folder)
-      : this.record.tryFold(this.iterator, initial, folder);
+      : this.record.tryFold(this.iterator, initial, folder, codecs);
   }
   /** The iterator's own `nth`, or Rust's. */
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {

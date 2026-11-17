@@ -73,6 +73,16 @@ fn codec_callee<'tcx>(kind: &DemandKind<'tcx>) -> Option<(DefId, GenericArgsRef<
     }
 }
 
+/// Whether the standard library's method at `path` is one the runtime calls an impl's own of,
+/// and a call of which hands the codecs the impls' own need of what its type parameters build.
+pub(in crate::resolve) fn hands_codecs(path: &str) -> bool {
+    matches!(
+        path,
+        "core::iter::traits::iterator::Iterator::fold"
+            | "core::iter::traits::iterator::Iterator::try_fold"
+    )
+}
+
 fn add_need<'tcx>(needs: &mut CodecNeeds<'tcx>, owner: DefId, need: Ty<'tcx>) -> bool {
     let owned = needs.entry(owner).or_default();
     if owned.contains(&need) {
@@ -328,7 +338,8 @@ impl<'tcx> Resolver<'tcx> {
             tcx.impl_of_assoc(function)?;
             tcx.associated_item(function).trait_item_def_id()?
         };
-        self.is_user(method).then_some(method)
+        (self.is_user(method) || hands_codecs(&crate::resolve::paths::std_key(tcx, method)))
+            .then_some(method)
     }
 
     /// `need`, written in the generics of the trait's method `function` meets, in `function`'s:
@@ -399,7 +410,8 @@ impl<'tcx> Resolver<'tcx> {
         item: DefId,
         needs: &CodecNeeds<'tcx>,
     ) -> Result<Vec<Ty<'tcx>>, String> {
-        if item.is_local() {
+        // A standard method an impl of the crate meets is required what that impl needs.
+        if item.is_local() || needs.contains_key(&item) {
             return Ok(needs.get(&item).cloned().unwrap_or_default());
         }
         let Some(written) = self

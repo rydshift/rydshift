@@ -94,6 +94,7 @@ pub enum IslandMember {
     RegisterMaker,
     RegisterMadeClosure,
     RegisterMadeValues,
+    FoldCodec,
     /// The codec of a thread-local's key in a message, which crosses as its key.
     LocalKey,
     /// What registers how a trait object made at one place crosses a message.
@@ -262,6 +263,7 @@ impl IslandMember {
             Self::RegisterMaker => "registerMaker",
             Self::RegisterMadeClosure => "registerMadeClosure",
             Self::RegisterMadeValues => "registerMadeValues",
+            Self::FoldCodec => "foldCodec",
             Self::LocalKey => "localKey",
             Self::RegisterObject => "registerObject",
             Self::DynObject => "dynObject",

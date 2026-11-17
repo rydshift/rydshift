@@ -169,3 +169,4 @@ export { escapeDebug as escapeCharDebug } from "../../char/char.ts";
 export { escapeByte } from "../../vec/ascii.ts";
 export { cloneShared } from "../../lang/closure.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";
+export { foldCodec, HANDLED as handled } from "../handles.ts";

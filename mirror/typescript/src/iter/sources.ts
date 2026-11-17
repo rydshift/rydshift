@@ -3,7 +3,7 @@ import type { Clone, Default } from "../lang/traits.ts";
 import type { Dyn } from "../lang/index.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import { ArrayIter, BoxedIter, isPresent, proceed, type ControlFlow, type ErasedIteratorRecord, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
+import { ArrayIter, BoxedIter, isPresent, proceed, type ControlFlow, type ErasedIteratorRecord, type FoldCodecs, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
 
 /**
  * `iterable` as an iterator. A collection handed over by value is owned by the iterator, which
@@ -93,8 +93,8 @@ export function mutRefRecord<I, T, P extends number | bigint>(record: IteratorRe
     ...(tryFold === undefined
       ? {}
       : {
-        fold: <A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A =>
-          tryFold<A, never>(iterator, initial, (accumulated, value) => proceed(folder(accumulated, value)))["0"],
+        fold: <A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
+          tryFold<A, never>(iterator, initial, (accumulated, value) => proceed(folder(accumulated, value)), codecs)["0"],
       }),
     Item_drop: record.Item_drop,
   };
@@ -125,6 +125,11 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
     len: (object) => widen(stepped(object).len()),
     last: (object) => stepped(object).last(dropItem),
     nth: (object, index) => stepped(object).nth(narrow(index), dropItem),
+    // The value's own `fold` and `try_fold`, as its vtable reaches them, or Rust's.
+    fold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
+      stepped(object).fold(initial, folder, codecs),
+    tryFold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
+      stepped(object).tryFold(initial, folder, codecs),
     Item_drop: dropItem,
   };
 }
@@ -150,13 +155,13 @@ export function borrowedRecord<I, T, P extends number | bigint>(
     ...(fold === undefined
       ? {}
       : {
-        fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A): A =>
-          fold(guard.v, initial, folder),
+        fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
+          fold(guard.v, initial, folder, codecs),
       }),
     tryFold: tryFold === undefined
       ? undefined
-      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
-        tryFold(guard.v, initial, folder),
+      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
+        tryFold(guard.v, initial, folder, codecs),
     Item_drop: record.Item_drop,
   };
 }
@@ -206,7 +211,7 @@ export function fromRecordHybrid<I, T>(
     tryFold,
     ...(own === undefined
       ? {}
-      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => own(target, initial, folder) }),
+      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A => own(target, initial, folder, codecs) }),
     sizeHint: sizeHint === undefined
       ? undefined
       : (target) => {
@@ -238,7 +243,7 @@ export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T
     tryFold,
     ...(own === undefined
       ? {}
-      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => own(target, initial, folder) }),
+      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A => own(target, initial, folder, codecs) }),
     sizeHint: sizeHint === undefined
       ? undefined
       : (target) => {

@@ -4,7 +4,7 @@
 //! that its sites demand, and each site hands on what it demands: the layout, where the type is
 //! known, and one of what its item needs otherwise.
 
-mod codecs;
+pub(in crate::resolve) mod codecs;
 mod composed;
 mod concrete;
 mod demands;

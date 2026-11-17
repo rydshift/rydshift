@@ -22,6 +22,28 @@ use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// What `item`, called at `generic_args`, reads the layouts of, when it reads any.
+    /// The site of a call of a standard method the runtime calls an impl's own of, where it is
+    /// one: what it hands the impls' own of the codecs they need.
+    pub(super) fn requirement_site(
+        &self,
+        method: rustc_hir::def_id::DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Option<LayoutSite> {
+        let tcx = self.resolver.tcx;
+        crate::resolve::layouts::codecs::hands_codecs(&crate::resolve::paths::std_key(tcx, method))
+            .then(|| {
+                self.resolver.layout_site(
+                    self.owner,
+                    span,
+                    crate::resolve::layouts::DemandKind::Requirement {
+                        method,
+                        arguments: generic_args,
+                    },
+                )
+            })
+    }
+
     pub(super) fn std_layouts(
         &self,
         item: StdItem,

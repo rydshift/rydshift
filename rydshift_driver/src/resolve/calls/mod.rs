@@ -296,7 +296,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 selected_self_ty: None,
                                 const_arguments: Vec::new(),
                                 proofs: self.std_impls(item, def_id, generic_args, site),
-                                layouts: None,
+                                layouts: self.requirement_site(def_id, generic_args, span),
                                 caller: None,
                                 site: None,
                             },
@@ -342,7 +342,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             selected_self_ty: None,
                             const_arguments: Vec::new(),
                             proofs: self.std_impls(item, def_id, generic_args, site),
-                            layouts: self.std_layouts(item, generic_args, span),
+                            layouts: self
+                                .std_layouts(item, generic_args, span)
+                                .or_else(|| self.requirement_site(def_id, generic_args, span)),
                             caller: None,
                             site: None,
                         },

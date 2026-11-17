@@ -24,6 +24,7 @@ import {
   pullBack,
   stop,
   type ControlFlow,
+  type FoldCodecs,
   type ProductOps,
   type SumOps,
 } from "./iter.ts";
@@ -127,8 +128,9 @@ export function nth<T>(self: Iter<T>, index: number, dropItem?: (value: T) => vo
   return self.nth(index, dropItem);
 }
 
-export function fold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => U): U {
-  return self.fold(initial, folder);
+/** `fold`, handing an impl's own the codecs `codecs` its call hands, where it hands any. */
+export function fold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => U, codecs?: FoldCodecs): U {
+  return self.fold(initial, folder, codecs);
 }
 
 export function rfold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => U): U {
@@ -403,19 +405,29 @@ export function unzipWith<A, B, C, D>(self: Iter<[A, B]>, leftCollector: (values
   return [leftCollector(of(left)), rightCollector(of(right))];
 }
 
-export function tryFoldOption<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => Option<U>): Option<U> {
+export function tryFoldOption<T, U>(
+  self: Iter<T>,
+  initial: U,
+  folder: (accumulator: U, value: T) => Option<U>,
+  codecs?: FoldCodecs,
+): Option<U> {
   const flow = self.tryFold<U, null>(initial, (accumulated, value) => {
     const result = folder(accumulated, value);
     return isPresent(result) ? proceed(unwrapSome(result)) : stop(null);
-  });
+  }, codecs);
   return flow.tag === "Break" ? null : some(flow[0]);
 }
 
-export function tryFoldResult<T, U, E>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => Result<U, E>): Result<U, E> {
+export function tryFoldResult<T, U, E>(
+  self: Iter<T>,
+  initial: U,
+  folder: (accumulator: U, value: T) => Result<U, E>,
+  codecs?: FoldCodecs,
+): Result<U, E> {
   const flow = self.tryFold<U, Result<never, E>>(initial, (accumulated, value) => {
     const result = folder(accumulated, value);
     return result.ok ? proceed(result.value) : stop(result);
-  });
+  }, codecs);
   return flow.tag === "Break" ? flow[0] : { ok: true, value: flow[0] };
 }
 
@@ -427,8 +439,13 @@ export function tryForEachResult<T, E>(self: Iter<T>, visitor: (value: T) => Res
   return tryFoldResult<T, undefined, E>(self, undefined, (_state, value) => visitor(value));
 }
 
-export function tryFoldControlFlow<T, U, B>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => ControlFlow<B, U>): ControlFlow<B, U> {
-  return self.tryFold(initial, folder);
+export function tryFoldControlFlow<T, U, B>(
+  self: Iter<T>,
+  initial: U,
+  folder: (accumulator: U, value: T) => ControlFlow<B, U>,
+  codecs?: FoldCodecs,
+): ControlFlow<B, U> {
+  return self.tryFold(initial, folder, codecs);
 }
 
 export function tryForEachControlFlow<T, B>(self: Iter<T>, visitor: (value: T) => ControlFlow<B, void>): ControlFlow<B, void> {
