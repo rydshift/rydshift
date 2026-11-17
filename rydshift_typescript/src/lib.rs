@@ -110,6 +110,7 @@ impl Codegen for TypeScript {
             index: &index,
             diagnostics,
             items,
+            function_values: host::functions::crate_function_values(&index, krate, items),
             kernels: KernelUse::new(self.islands),
         };
         let mut files: Vec<OutputFile> = krate
@@ -167,6 +168,9 @@ struct CrateContext<'ir> {
     diagnostics: &'ir dyn Diagnostics,
     /// Which items of the crate are generated.
     items: &'ir Items,
+    /// The functions of no type parameters the crate makes values of, each registered by the
+    /// module that declares it.
+    function_values: Vec<SymbolId>,
     kernels: KernelUse,
 }
 
@@ -188,6 +192,8 @@ pub struct TsCodegen<'ir, 'a> {
     naming: &'ir Naming,
     index: &'ir CrateIndex<'ir>,
     diagnostics: &'ir dyn Diagnostics,
+    /// What `CrateContext::function_values` holds.
+    function_values: &'ir [SymbolId],
     kernels: &'ir KernelUse,
     /// Whether anything in this module could not be generated.
     failed: Cell<bool>,
@@ -306,6 +312,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             index: context.index,
             diagnostics: context.diagnostics,
             items: context.items,
+            function_values: &context.function_values,
             kernels: &context.kernels,
             failed: Cell::new(false),
             js: Js::new(allocator),

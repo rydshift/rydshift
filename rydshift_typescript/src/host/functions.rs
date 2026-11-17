@@ -92,6 +92,14 @@ impl References for FunctionValues<'_, '_> {
         if matches!(operand.kind, ExpressionKind::Closure { .. }) && self.plain_function {
             self.registers = true;
         }
+        // A function of no type parameters made a pointer is the item itself, which the module
+        // registers under its key.
+        if let ExpressionKind::Item(symbol) = operand.kind
+            && plain_function(self.index, symbol)
+            && !self.found.contains(&symbol)
+        {
+            self.found.push(symbol);
+        }
     }
 
     fn function_value(&mut self, call: &Call) {
@@ -126,6 +134,23 @@ impl References for FunctionValues<'_, '_> {
             self.values.push((within, value.clone()));
         }
     }
+}
+
+/// The functions of no type parameters every module of `krate` makes values of, of the items
+/// `items` generates.
+pub(crate) fn crate_function_values(
+    index: &CrateIndex<'_>,
+    krate: &rydshift_ir::Crate,
+    items: &Items,
+) -> Vec<SymbolId> {
+    let mut functions: Vec<SymbolId> = krate
+        .modules
+        .iter()
+        .flat_map(|module| function_values(index, krate, items, module).functions)
+        .collect();
+    functions.sort();
+    functions.dedup();
+    functions
 }
 
 /// Whether `symbol` is a function of no type parameters, its own or its impl's or trait's.
@@ -222,9 +247,19 @@ pub(crate) fn registering_files(context: &CrateContext<'_>) -> Vec<PathBuf> {
         .filter(|module| {
             let found = function_values(context.index, context.krate, context.items, module);
             // The root module registers the closures of linked crates the crate's messages hold.
-            let root = context.krate.modules.first().is_some_and(|root| root.id == module.id);
+            let root = context
+                .krate
+                .modules
+                .first()
+                .is_some_and(|root| root.id == module.id);
             found.registers
-                || !found.functions.is_empty()
+                || context.function_values.iter().any(|symbol| {
+                    context
+                        .krate
+                        .symbols
+                        .get(*symbol)
+                        .is_some_and(|declared| declared.module == module.id)
+                })
                 || !thread_locals(context.items, module).is_empty()
                 || (root
                     && !(context.krate.linked_closure_instances.is_empty()
@@ -247,7 +282,10 @@ pub(crate) fn registrations_module(context: &CrateContext<'_>) -> Option<OutputF
     let mut statements: Vec<Statement<'_>> = registering_files(context)
         .iter()
         .map(|registering| {
-            js.import_for_effect(&styled_address(relative_specifier(&file, registering), imports))
+            js.import_for_effect(&styled_address(
+                relative_specifier(&file, registering),
+                imports,
+            ))
         })
         .collect();
     statements.extend(krate.linked.iter().map(|linked| {
@@ -285,9 +323,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         closures.extend(self.value_registrations_of(&found.values));
         closures.extend(self.linked_closure_registrations());
         closures.extend(self.linked_value_registrations());
-        let functions = found.functions.into_iter().filter_map(|symbol| {
-            let span = self.krate.symbols.get(symbol)?.span;
-            Some(register(symbol, self.symbol(symbol, span)))
+        // Each is registered where it is declared, which has made it before anything registers:
+        // a module that imports it may run while the declaring module waits on its imports.
+        let functions = self.function_values.iter().filter_map(|symbol| {
+            let declared = self.krate.symbols.get(*symbol)?;
+            (declared.module == self.module.id)
+                .then(|| register(*symbol, self.symbol(*symbol, declared.span)))
         });
         let locals = thread_locals(self.items, self.module)
             .into_iter()
@@ -297,5 +338,4 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             });
         functions.chain(locals).chain(closures).collect()
     }
-
 }
