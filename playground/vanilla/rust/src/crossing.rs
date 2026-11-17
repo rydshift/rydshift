@@ -1,6 +1,6 @@
 //! Iterators part way along, the functions they call, and closures, sent to a worker: each
 //! message a copy that goes on where the original would have, calling the same functions, and a
-//! closure that holds a copy of what it captured.
+//! closure that holds a copy of what it captured, one made in generic code among them.
 
 use std::cell::LazyCell;
 use std::collections::BTreeSet;
@@ -22,9 +22,15 @@ fn greeting() -> String {
     String::from("made lazily")
 }
 
+/// A closure made in generic code, which multiplies by what it captured.
+fn scaling<T: Into<u32> + Copy + 'static>(factor: T) -> impl Fn(u32) -> u32 + 'static {
+    move |value| value.saturating_mul(factor.into())
+}
+
 /// What the page sends: iterators that call functions of the crate's and a closure, text and a
-/// path stepped part way, a set operation, a constructor made a function and a lazy cell.
-pub struct Crossing<F> {
+/// path stepped part way, a set operation, a constructor made a function, a lazy cell, a slice's
+/// exact chunks, text split by a closure and a closure made in generic code.
+pub struct Crossing<F, P: FnMut(char) -> bool, S> {
     pub mapped: std::iter::Map<std::vec::IntoIter<u32>, fn(u32) -> u32>,
     pub filtered: std::iter::Filter<std::vec::IntoIter<u32>, F>,
     pub powers: std::iter::Successors<u32, fn(&u32) -> Option<u32>>,
@@ -33,10 +39,19 @@ pub struct Crossing<F> {
     pub difference: std::collections::btree_set::Difference<'static, u32>,
     pub wrap: fn(u32) -> Option<u32>,
     pub lazy: LazyCell<String, fn() -> String>,
+    pub chunks: std::slice::ChunksExact<'static, u32>,
+    pub words: std::str::Split<'static, P>,
+    pub scaled: S,
 }
 
 /// The message the page sends, each iterator part way along.
-pub fn sent(threshold: u32) -> Crossing<impl FnMut(&u32) -> bool + 'static> {
+pub fn sent(
+    threshold: u32,
+) -> Crossing<
+    impl FnMut(&u32) -> bool + 'static,
+    impl FnMut(char) -> bool + 'static,
+    impl Fn(u32) -> u32 + 'static,
+> {
     let mut mapped = vec![1_u32, 2, 3, 4].into_iter().map(tripled as fn(u32) -> u32);
     let _ = mapped.next();
     let filtered = vec![5_u32, 10, 15, 20].into_iter().filter(move |value| *value > threshold);
@@ -50,6 +65,12 @@ pub fn sent(threshold: u32) -> Crossing<impl FnMut(&u32) -> bool + 'static> {
     let second: &'static BTreeSet<u32> = Box::leak(Box::new(BTreeSet::from([2, 4])));
     let mut difference = first.difference(second);
     let _ = difference.next();
+    let values: &'static [u32] = Box::leak(Box::new([1, 2, 3, 4, 5, 6, 7]));
+    let mut chunks = values.chunks_exact(2);
+    let _ = chunks.next();
+    let separator = ',';
+    let mut words = "alpha,beta;gamma,delta".split(move |character| character == separator || character == ';');
+    let _ = words.next();
     Crossing {
         mapped,
         filtered,
@@ -59,11 +80,19 @@ pub fn sent(threshold: u32) -> Crossing<impl FnMut(&u32) -> bool + 'static> {
         difference,
         wrap: Some,
         lazy: LazyCell::new(greeting),
+        chunks,
+        words,
+        scaled: scaling(3_u8),
     }
 }
 
 /// What the worker makes of what it is sent, as the page shows it.
-pub fn summary<F: FnMut(&u32) -> bool + 'static>(crossing: Crossing<F>) -> String {
+pub fn summary<F, P, S>(crossing: Crossing<F, P, S>) -> String
+where
+    F: FnMut(&u32) -> bool + 'static,
+    P: FnMut(char) -> bool + 'static,
+    S: Fn(u32) -> u32 + 'static,
+{
     let mapped: Vec<u32> = crossing.mapped.collect();
     let filtered: Vec<u32> = crossing.filtered.collect();
     let powers: Vec<u32> = crossing.powers.collect();
@@ -73,28 +102,42 @@ pub fn summary<F: FnMut(&u32) -> bool + 'static>(crossing: Crossing<F>) -> Strin
         .map(|component| component.as_os_str().to_string_lossy().into_owned())
         .collect();
     let difference: Vec<u32> = crossing.difference.copied().collect();
+    let remainder = crossing.chunks.remainder().to_vec();
+    let chunks: Vec<Vec<u32>> = crossing.chunks.map(<[u32]>::to_vec).collect();
+    let words: Vec<&str> = crossing.words.collect();
     format!(
-        "mapped {mapped:?}; filtered {filtered:?}; powers {powers:?}; escaped {escaped}; components {}; difference {difference:?}; wrapped {:?}; lazy {}",
+        "mapped {mapped:?}; filtered {filtered:?}; powers {powers:?}; escaped {escaped}; components {}; difference {difference:?}; wrapped {:?}; lazy {}; chunks {chunks:?} {remainder:?}; words {words:?}; scaled {}",
         components.join("|"),
         (crossing.wrap)(7),
         *crossing.lazy,
+        (crossing.scaled)(14),
     )
 }
 
 /// Runs in the worker: answers each message with what it makes of it.
-pub fn answer_crossing<F: FnMut(&u32) -> bool + 'static>(scope: WorkerScope<Crossing<F>, String>) {
+pub fn answer_crossing<F, P, S>(scope: WorkerScope<Crossing<F, P, S>, String>)
+where
+    F: FnMut(&u32) -> bool + 'static,
+    P: FnMut(char) -> bool + 'static,
+    S: Fn(u32) -> u32 + 'static,
+{
     let replying = scope.clone();
     scope
         .on_message(move |crossing| replying.post(&summary(crossing)))
         .forget();
 }
 
-/// Spawns the worker for messages of the closure `_filter`'s type.
-fn spawned_for<F: FnMut(&u32) -> bool + 'static>(
+/// Spawns the worker for messages of the type of `_probe`, whose closures name it.
+fn spawned_for<F, P, S>(
     page: &Page,
-    _filter: &Crossing<F>,
-) -> Result<Worker<Crossing<F>, String>, rydshift::web::Error> {
-    Ok(Worker::spawn(page.scope(), answer_crossing::<F>)?)
+    _probe: &Crossing<F, P, S>,
+) -> Result<Worker<Crossing<F, P, S>, String>, rydshift::web::Error>
+where
+    F: FnMut(&u32) -> bool + 'static,
+    P: FnMut(char) -> bool + 'static,
+    S: Fn(u32) -> u32 + 'static,
+{
+    Ok(Worker::spawn(page.scope(), answer_crossing::<F, P, S>)?)
 }
 
 pub fn wire(page: &Page) -> Result<(), PageError> {
@@ -126,7 +169,7 @@ mod tests {
     fn what_the_worker_answers() {
         assert_eq!(
             summary(sent(9)),
-            "mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily"
+            "mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words [\"beta\", \"gamma\", \"delta\"]; scaled 42"
         );
     }
 }
