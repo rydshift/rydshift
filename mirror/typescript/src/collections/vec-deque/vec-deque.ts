@@ -258,7 +258,9 @@ export function from<T>(values: Iterable<T>, layout?: SortLayout, dropValue?: (v
       const buffer = values.dequeBuffer;
       const deque = ringOf(values.takeRest(), 0, buffer);
       if (zeroSized(deque)) {
-        deque.zeroHead = zeroWrapAdd(values.dequeHead, BigInt(consumed));
+        // Each element consumed was a `pop_front`, which moves the head one along the ring of
+        // `usize::MAX` slots: one `wrap_add` of them all would wrap at `2 ** 64` instead.
+        deque.zeroHead = (values.dequeHead + BigInt(consumed)) % USIZE_MAX;
         return deque;
       }
       const size = deque.ring.length;
