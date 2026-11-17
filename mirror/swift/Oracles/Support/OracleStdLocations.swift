@@ -204,6 +204,7 @@ public func oracleStdLocationsTable() -> StdLocations {
             ioSlicesMutAdvance: oraclePanicLocation,
             ioReadProbe: oraclePanicLocation,
             ioReadBufAdvance: oraclePanicLocation,
+            borrowedCursorAppend: oraclePanicLocation,
             ioReadExactSlice: oraclePanicLocation,
             bufWriterFlushConsumed: oraclePanicLocation,
             lineWriterShimTail: oraclePanicLocation,

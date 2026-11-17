@@ -619,13 +619,6 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Iterators(IteratorsSite::RangeCountOverflow) => {
             (File::Library("library/core/src/iter/range.rs"), 1568, 14)
         }
-        StdPanicSite::Library(LibrarySite::CondvarMixedMutexes) => (
-            File::Compiled(
-                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/sys/sync/condvar/pthread.rs",
-            ),
-            39,
-            18,
-        ),
         StdPanicSite::Collections(CollectionsSite::BtreeRangeEqualCompare) => {
             (File::Library("library/core/src/cmp.rs"), 2431, 13)
         }
@@ -1565,6 +1558,13 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             File::Library("library/core/src/slice/sort/select.rs"),
             29,
             9,
+        ),
+        StdPanicSite::Library(LibrarySite::CondvarMixedMutexes) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/sys/sync/condvar/pthread.rs",
+            ),
+            39,
+            18,
         ),
         StdPanicSite::Iterators(IteratorsSite::IteratorCountAdd) => (
             File::Library("library/core/src/iter/traits/iterator.rs"),

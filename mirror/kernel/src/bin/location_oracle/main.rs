@@ -56,6 +56,13 @@ thread_local! {
 }
 
 fn caught_location(operation: impl FnOnce()) -> io::Result<String> {
+    caught(operation)?.ok_or_else(|| {
+        io::Error::other("the location oracle's operation did not panic")
+    })
+}
+
+/// Where `operation` panicked, or `None` where it ran to its end.
+fn caught(operation: impl FnOnce()) -> io::Result<Option<String>> {
     let found = Arc::new(Mutex::new(None));
     let recorded = Arc::clone(&found);
     let previous = std::panic::take_hook();
@@ -69,12 +76,12 @@ fn caught_location(operation: impl FnOnce()) -> io::Result<String> {
     let outcome = std::panic::catch_unwind(AssertUnwindSafe(operation));
     std::panic::set_hook(previous);
     if outcome.is_ok() {
-        return Err(io::Error::other(
-            "the location oracle's operation did not panic",
-        ));
+        return Ok(None);
     }
     let location = found.lock().ok().and_then(|held| held.clone());
-    location.ok_or_else(|| io::Error::other("the panic hook reported no location"))
+    location
+        .map(Some)
+        .ok_or_else(|| io::Error::other("the panic hook reported no location"))
 }
 
 fn written(location: &Location<'_>) -> String {
@@ -415,7 +422,9 @@ fn main() -> io::Result<()> {
     record_caught("rangeCountOverflow", || {
         let _count = (0_u64..=u64::MAX).count();
     })?;
-    record_caught("condvarMixedMutexes", || {
+    // A condition variable checks the mutex it waits with only where the standard library builds
+    // it on pthread's; on a host whose does not, the site is located in that source instead.
+    let mixed = caught(|| {
         let condition = std::sync::Condvar::new();
         let first = Mutex::new(());
         let second = Mutex::new(());
@@ -426,6 +435,17 @@ fn main() -> io::Result<()> {
             let _waited = condition.wait_timeout(guard, Duration::ZERO);
         }
     })?;
+    match mixed {
+        Some(location) => record("condvarMixedMutexes", Ok(location))?,
+        None => match family_field("condvarMixedMutexes") {
+            Some(field) => println!("{field}\tunreachable"),
+            None => {
+                return Err(io::Error::other(
+                    "the location oracle has no family for condvarMixedMutexes",
+                ));
+            }
+        },
+    }
     collections::record()?;
     iterators::record_cases()?;
     forwarded::record()?;

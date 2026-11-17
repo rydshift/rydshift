@@ -206,6 +206,7 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		ioSlicesMutAdvance: TEST_LOCATION,
 		ioReadProbe: TEST_LOCATION,
 		ioReadBufAdvance: TEST_LOCATION,
+		borrowedCursorAppend: TEST_LOCATION,
 		ioReadExactSlice: TEST_LOCATION,
 		bufWriterFlushConsumed: TEST_LOCATION,
 		lineWriterShimTail: TEST_LOCATION,
