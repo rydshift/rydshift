@@ -2,7 +2,7 @@
 
 use std::env;
 use std::fs;
-use std::io::{self, Read};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 use std::thread;
@@ -174,6 +174,10 @@ fn join_reader(
     }
 }
 
+/// What every program the runner runs reads on its standard input, then the end of it: the
+/// same on each side, so what a program reads of it is compared as any output is.
+const PROGRAM_STDIN: &[u8] = b"first line\nsecond line\nlast, with no newline";
+
 pub(super) fn run_command(
     mut command: Command,
     root: &Path,
@@ -182,6 +186,7 @@ pub(super) fn run_command(
 ) -> Result<ProcessOutput, RunnerError> {
     command
         .current_dir(root)
+        .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
     if verbose {
@@ -197,6 +202,16 @@ pub(super) fn run_command(
     let stderr = child.stderr.take().ok_or_else(|| {
         RunnerError::Message(format!("failed to capture stderr for {description}"))
     })?;
+    let mut stdin = child
+        .stdin
+        .take()
+        .ok_or_else(|| RunnerError::Message(format!("failed to open stdin for {description}")))?;
+    let stdin_writer = thread::spawn(move || match stdin.write_all(PROGRAM_STDIN) {
+        Ok(()) => Ok(()),
+        // A program that ends without reading all of it closes the pipe, which is no failure.
+        Err(error) if error.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        Err(error) => Err(RunnerError::io("failed to write subprocess stdin", error)),
+    });
     let stdout_reader = pipe_reader(stdout, "subprocess stdout");
     let stderr_reader = pipe_reader(stderr, "subprocess stderr");
     let started = Instant::now();
@@ -217,6 +232,14 @@ pub(super) fn run_command(
             None => thread::sleep(Duration::from_millis(10)),
         }
     };
+    match stdin_writer.join() {
+        Ok(written) => written?,
+        Err(_) => {
+            return Err(RunnerError::Message(format!(
+                "the stdin writer of {description} terminated unexpectedly"
+            )));
+        }
+    }
     Ok(ProcessOutput {
         status,
         stdout: join_reader(stdout_reader, "stdout")?,
