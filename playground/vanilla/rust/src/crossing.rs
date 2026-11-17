@@ -22,6 +22,16 @@ fn greeting() -> String {
     String::from("made lazily")
 }
 
+/// What generic code makes a value of, at whatever type it is chosen.
+fn doubled<T: Copy + std::ops::Add<Output = T>>(value: T) -> T {
+    value + value
+}
+
+/// A function generic code makes a value of, of the type it is chosen at.
+fn doubling<T: Copy + std::ops::Add<Output = T>>() -> fn(T) -> T {
+    doubled::<T>
+}
+
 /// A closure made in generic code, which multiplies by what it captured.
 fn scaling<T: Into<u32> + Copy + 'static>(factor: T) -> impl Fn(u32) -> u32 + 'static {
     move |value| value.saturating_mul(factor.into())
@@ -42,6 +52,7 @@ pub struct Crossing<F, P: FnMut(char) -> bool, S> {
     pub chunks: std::slice::ChunksExact<'static, u32>,
     pub words: std::str::Split<'static, P>,
     pub scaled: S,
+    pub doubling: fn(u32) -> u32,
 }
 
 /// The message the page sends, each iterator part way along.
@@ -83,6 +94,7 @@ pub fn sent(
         chunks,
         words,
         scaled: scaling(3_u8),
+        doubling: doubling::<u32>(),
     }
 }
 
@@ -106,11 +118,13 @@ where
     let chunks: Vec<Vec<u32>> = crossing.chunks.map(<[u32]>::to_vec).collect();
     let words: Vec<&str> = crossing.words.collect();
     format!(
-        "mapped {mapped:?}; filtered {filtered:?}; powers {powers:?}; escaped {escaped}; components {}; difference {difference:?}; wrapped {:?}; lazy {}; chunks {chunks:?} {remainder:?}; words {words:?}; scaled {}",
+        "mapped {mapped:?}; filtered {filtered:?}; powers {powers:?}; escaped {escaped}; components {}; difference {difference:?}; wrapped {:?}; lazy {}; chunks {chunks:?} {remainder:?}; words {words:?}; scaled {}; doubled {} {}",
         components.join("|"),
         (crossing.wrap)(7),
         *crossing.lazy,
         (crossing.scaled)(14),
+        (crossing.doubling)(21),
+        std::ptr::fn_addr_eq(crossing.doubling, doubling::<u32>()),
     )
 }
 
@@ -169,7 +183,7 @@ mod tests {
     fn what_the_worker_answers() {
         assert_eq!(
             summary(sent(9)),
-            "mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words [\"beta\", \"gamma\", \"delta\"]; scaled 42"
+            "mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words [\"beta\", \"gamma\", \"delta\"]; scaled 42; doubled 42 true"
         );
     }
 }

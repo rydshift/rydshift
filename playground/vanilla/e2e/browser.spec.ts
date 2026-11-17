@@ -130,7 +130,7 @@ test.describe("Browser card", () => {
 		await openPage(page);
 		await page.locator("#crossing-send").click();
 		await expect(page.locator("#crossing-result")).toHaveText(
-			'mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words ["beta", "gamma", "delta"]; scaled 42',
+			'mapped [6, 9, 12]; filtered [10, 15, 20]; powers [2, 4, 8, 16, 32, 64]; escaped \\tb\\"c; components srv|data|archive.tar; difference [3, 5]; wrapped Some(7); lazy made lazily; chunks [[3, 4], [5, 6]] [7]; words ["beta", "gamma", "delta"]; scaled 42; doubled 42 true',
 		);
 	});
 
