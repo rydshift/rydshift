@@ -7,7 +7,7 @@ use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::js::Param as JsParam;
+use super::super::js::{Js, Param as JsParam};
 use super::super::names::Positional;
 use super::super::runtime::RuntimeType;
 
@@ -35,8 +35,20 @@ impl<'a> MemberGenerics<'a> {
         self.consts.iter().map(|param| param.name.clone()).collect()
     }
 
-    /// The member as it also takes `codecs`, the codecs each call of the method hands.
-    pub fn with_codecs(mut self, codecs: Vec<JsParam<'a>>) -> Self {
+    /// The member as it also takes `codecs`, the codecs each call of the method hands. A
+    /// caller's location that may be left out is still a parameter before them, which each call
+    /// hands `undefined` where it has none.
+    pub fn with_codecs(mut self, codecs: Vec<JsParam<'a>>, js: &Js<'a>) -> Self {
+        if !codecs.is_empty()
+            && let Some(caller) = self.caller.as_mut()
+            && caller.optional
+        {
+            caller.optional = false;
+            caller.ty = caller
+                .ty
+                .take()
+                .map(|ty| js.ty_union(vec![ty, js.ty_undefined()]));
+        }
         self.codecs = codecs;
         self
     }

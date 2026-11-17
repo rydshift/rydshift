@@ -339,7 +339,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                     .with_codecs(self.required_codecs(method.symbol, &|ty| {
                         substitute_trait_type(&inlined(&renamed(ty, &renaming)), trait_item, bound)
-                    }));
+                    }), &self.js);
                 let selected_callables: Vec<_> = callables
                     .iter()
                     .map(|(parameter, callable)| {

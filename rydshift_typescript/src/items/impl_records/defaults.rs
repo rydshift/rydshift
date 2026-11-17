@@ -71,9 +71,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     method.caller,
                 )
                 .forwarding()
-                .with_codecs(self.required_codecs(method.symbol, &|ty| {
-                    substitute_trait_type(ty, declaration, trait_ref)
-                }));
+                .with_codecs(
+                    self.required_codecs(method.symbol, &|ty| {
+                        substitute_trait_type(ty, declaration, trait_ref)
+                    }),
+                    &self.js,
+                );
             let own_caller = own.caller.is_some();
             let own_dictionaries = own.dictionary_names();
             let own_codecs = own.codec_names();

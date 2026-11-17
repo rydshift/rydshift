@@ -146,7 +146,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         Some(declaration) => substitute_trait_type(ty, declaration, trait_ref),
                         None => substitute_self(ty, &trait_ref.self_ty),
                     })
-                }));
+                }), &self.js);
             let own_caller = own.caller.is_some();
             let own_codecs = own.codec_names();
             let own_consts = own.const_names();
