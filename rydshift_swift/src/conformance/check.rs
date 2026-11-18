@@ -316,7 +316,6 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
         let mut command = swiftc(&runtime, deployment, Compilation::WholeModule);
         islands.include(&mut command);
-        link(&mut command, None, &library_archive(out, krate));
         command
             .args(["-parse-as-library", "-module-name", "conformance_entries"])
             .arg("-I")
@@ -330,7 +329,11 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
                     .map(|product| format!("-l{product}")),
             )
             .arg(format!("-l{krate}"))
-            .args(&linked)
+            .args(&linked);
+        // A linker that reads archives in order, as GNU's does, finds the island's functions
+        // only after the libraries that call them.
+        link(&mut command, None, &library_archive(out, krate));
+        command
             .arg(&source)
             .arg("-o")
             .arg(build.join(ENTRIES));
@@ -348,11 +351,6 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         }
         let mut command = swiftc(&runtime, deployment, Compilation::WholeModule);
         islands.include(&mut command);
-        link(
-            &mut command,
-            Some(&binary_archive(out, binary)),
-            &library_archive(out, krate),
-        );
         command
             .args(["-parse-as-library", "-module-name", binary])
             .arg("-I")
@@ -368,7 +366,13 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         if !library.is_empty() {
             command.arg(format!("-l{krate}"));
         }
-        command.args(&linked).args(&files).arg("-o").arg(&program);
+        command.args(&linked);
+        link(
+            &mut command,
+            Some(&binary_archive(out, binary)),
+            &library_archive(out, krate),
+        );
+        command.args(&files).arg("-o").arg(&program);
         if let Some(reported) = compiled(command)? {
             let mut binary_report = CheckReport::default();
             attribute(out, &arguments.shared, &reported, &mut binary_report);
