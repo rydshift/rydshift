@@ -5,6 +5,8 @@ use std::rc::Rc;
 
 use super::record_caught;
 
+mod adapters;
+mod consumers;
 mod folds;
 mod tracked;
 
@@ -50,6 +52,67 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "iteratorReduceFold", "iteratorAdvanceByTryFold", "iteratorTryForEachTryFold", "iteratorTryReduceTryFold",
         "iteratorAllTryFold", "iteratorAnyTryFold", "iteratorFindTryFold", "iteratorFindMapTryFold",
         "iteratorTryFindTryFold", "iteratorPositionTryFold", "iteratorAdvanceBackByTryRfold", "iteratorRfindTryRfold", "iteratorRpositionTryRfold",
+        "iteratorMaxReduce", "iteratorMinReduce", "iteratorMaxByReduce", "iteratorMinByReduce",
+        "iteratorIsSortedByAll", "iteratorRpositionLen", "iteratorLenSizeHint", "iteratorIsEmptyLen",
+        "iteratorPartitionInPlaceFind", "iteratorPartitionInPlaceRfind", "iteratorIsPartitionedAll", "iteratorIsPartitionedAny",
+        "mapNextNext", "mapTryFoldTryFold", "mapSizeHintSizeHint", "mapFoldFold",
+        "mapNextBackNextBack", "mapTryRfoldTryRfold", "mapRfoldRfold", "mapLenLen",
+        "filterNextFind", "filterTryFoldTryFold", "filterSizeHintSizeHint", "filterCountSizeHint",
+        "filterFoldFold", "filterNextBackRfind", "filterTryRfoldTryRfold", "filterRfoldRfold",
+        "filterMapNextFindMap", "filterMapTryFoldTryFold", "filterMapSizeHintSizeHint", "filterMapFoldFold",
+        "filterMapNextBackTryRfold", "filterMapTryRfoldTryRfold", "filterMapRfoldRfold", "enumerateNextNext",
+        "enumerateNthNth", "enumerateAdvanceByAdvanceBy", "enumerateSizeHintSizeHint", "enumerateCountCount",
+        "enumerateFoldFold", "enumerateTryFoldTryFold", "enumerateNextBackNextBack", "enumerateNextBackLen",
+        "enumerateNthBackNthBack", "enumerateNthBackLen", "enumerateAdvanceBackByAdvanceBackBy", "enumerateRfoldLen",
+        "enumerateRfoldRfold", "enumerateTryRfoldLen", "enumerateTryRfoldTryRfold", "enumerateLenLen",
+        "peekableNextNext", "peekableNthNth", "peekableTryFoldTryFold", "peekableSizeHintSizeHint",
+        "peekableCountCount", "peekableLastLast", "peekableFoldFold", "peekableNextBackNextBack",
+        "peekableTryRfoldTryRfold", "peekableRfoldRfold", "skipWhileNextFind", "skipWhileTryFoldTryFold",
+        "skipWhileSizeHintSizeHint", "skipWhileFoldFold", "takeWhileNextNext", "takeWhileTryFoldTryFold",
+        "takeWhileSizeHintSizeHint", "mapWhileNextNext", "mapWhileTryFoldTryFold", "mapWhileSizeHintSizeHint",
+        "skipNextNth", "skipNextNext", "skipNthNth", "skipAdvanceByAdvanceBy",
+        "skipSizeHintSizeHint", "skipCountNth", "skipCountCount", "skipLastNth",
+        "skipLastLast", "skipFoldNth", "skipFoldFold", "skipTryFoldNth",
+        "skipTryFoldTryFold", "skipNextBackNextBack", "skipNthBackNthBackIter1", "skipAdvanceBackByAdvanceBackBy",
+        "skipNthBackNthBackIter2", "skipTryRfoldTryRfold", "takeNextNext", "takeNthNthIter1",
+        "takeAdvanceByAdvanceBy", "takeSizeHintSizeHint", "takeCountAdvanceBy", "takeTryFoldTryFold",
+        "takeNthNthIter2", "takeForEachTryFold", "takeNextBackLen", "takeNextBackNthBack",
+        "takeNthBackLen", "takeNthBackNthBackIter1", "takeAdvanceBackByLen", "takeAdvanceBackByAdvanceBackBy",
+        "takeNthBackNthBackIter2", "takeRfoldLen", "takeRfoldNthBack", "takeRfoldRfold",
+        "takeTryRfoldLen", "takeTryRfoldNthBack", "takeTryRfoldTryRfold", "stepByImplNextNth",
+        "stepByImplNthNext", "stepByImplNthNth", "stepByImplTryFoldNext", "stepByImplTryFoldNth",
+        "stepByImplSizeHintSizeHint", "stepByImplFoldNext", "stepByImplFoldNth", "stepByNextBackIndexLen",
+        "stepByBackImplNextBackNthBack", "stepByBackImplNthBackNthBack", "stepByBackImplTryRfoldNthBack", "stepByBackImplRfoldNthBack",
+        "scanNextNext", "scanTryFoldTryFold", "scanSizeHintSizeHint", "inspectNextNext",
+        "inspectTryFoldTryFold", "inspectSizeHintSizeHint", "inspectFoldFold", "inspectNextBackNextBack",
+        "inspectTryRfoldTryRfold", "inspectRfoldRfold", "inspectLenLen", "fnShimNext",
+        "fuseImplNthNth", "fuseImplAdvanceByAdvanceBy", "fuseSizeHintSizeHint", "fuseCountCount",
+        "fuseLastLast", "fuseFoldFold", "fuseImplTryFoldTryFold", "fuseImplFindFind",
+        "fuseImplNextBackNextBack", "fuseImplNthBackNthBack", "fuseImplTryRfoldTryRfold", "fuseRfoldRfold",
+        "fuseImplRfindRfind", "fuseLenLen", "revNextNextBack", "revNthNthBack",
+        "revAdvanceByAdvanceBackBy", "revSizeHintSizeHint", "revFoldRfold", "revTryFoldTryRfold",
+        "revFindRfind", "revNextBackNext", "revNthBackNth", "revAdvanceBackByAdvanceBy",
+        "revRfoldFold", "revTryRfoldTryFold", "revRfindFind", "revLenLen",
+        "chainNextNext", "chainNthAdvanceBy", "chainNthNth", "chainAdvanceByAdvanceByA1",
+        "chainAdvanceByAdvanceByB2", "chainSizeHintSizeHintA1", "chainSizeHintSizeHintB2", "chainCountCountA1",
+        "chainCountCountB2", "fnShimLast", "chainNthNext", "chainFoldFoldA1",
+        "chainFoldFoldB2", "chainTryFoldTryFoldA1", "chainTryFoldTryFoldB2", "chainFindFindA1",
+        "chainFindFindInner2", "chainNextBackNextBack", "chainNthBackAdvanceBackBy", "chainNthBackNthBack",
+        "chainAdvanceBackByAdvanceBackByB1", "chainAdvanceBackByAdvanceBackByA2", "chainNthBackNextBack", "chainRfoldRfoldB1",
+        "chainRfoldRfoldA2", "chainTryRfoldTryRfoldB1", "chainTryRfoldTryRfoldA2", "chainRfindRfindB1",
+        "chainRfindRfindInner2", "peekablePeekNext", "peekablePeekMutNext", "zipGetUncheckedNext",
+        "zipImplSizeHintSizeHintA1", "zipImplSizeHintSizeHintB2", "zipGetUncheckedLen", "zipGetUncheckedNextBack",
+        "cycleNextNext", "cycleAdvanceByAdvanceByIter1", "cycleSizeHintSizeHint", "cycleAdvanceByAdvanceByIter2",
+        "cycleTryFoldTryFoldIter1", "cycleTryFoldTryFoldIter2", "flattenCompatAdvanceByAdvanceBy", "flattenCompatCountCount",
+        "flattenCompatLastLast", "flattenCompatFoldFold", "flattenCompatTryFoldTryFold", "flattenCompatNextBackNextBack",
+        "flattenCompatAdvanceBackByAdvanceBackBy", "flattenCompatRfoldRfold", "flattenCompatTryRfoldTryRfold", "mutRefSizeHintSizeHint",
+        "mutRefTryFoldTryFold", "mutRefNextNext", "mutRefTryRfoldTryRfold", "copiedNextNext",
+        "copiedNthNth", "copiedAdvanceByAdvanceBy", "copiedSizeHintSizeHint", "copiedCountCount",
+        "copiedLastLast", "copiedFoldFold", "copiedTryFoldTryFold", "copiedNextBackNextBack",
+        "copiedAdvanceBackByAdvanceBackBy", "copiedRfoldRfold", "copiedTryRfoldTryRfold", "copiedLenLen",
+        "clonedNextNext", "clonedTryFoldTryFold", "clonedSizeHintSizeHint", "clonedNextBackNextBack",
+        "clonedTryRfoldTryRfold", "clonedLenLen", "mutRefNthNth", "mutRefAdvanceByAdvanceBy",
+        "mutRefNextBackNextBack", "mutRefNthBackNthBack", "mutRefAdvanceBackByAdvanceBackBy", "mutRefLenLen",
         "peekableCountAdd", "chainCountAdd",
         "flattenCountIteratorAdd", "enumerateNextAdd", "enumerateNthPositionAdd",
         "enumerateNthCountAdd", "enumerateAdvanceByAdd", "enumerateFoldAdd",
@@ -381,6 +444,8 @@ fn record_reached_sites() -> io::Result<()> {
 pub(super) fn record_cases() -> io::Result<()> {
     record_reached_sites()?;
     folds::record_fold_sites()?;
+    consumers::record_consumer_sites()?;
+    adapters::record_adapter_sites()?;
     record_clone_sites()?;
     record_cycle_sites()?;
     record_cloned_sites()?;
