@@ -2,7 +2,8 @@
 // the small sorts. Every function works on `values` from `start`, its positions absolute, so a
 // comparison that panics leaves the slice exactly as Rust's guards leave it.
 import { LITERAL, panic } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { SORT_ORDER_VIOLATION } from "../../lang/std-locations.ts";
 import { hasElement } from "../../vec/element.ts";
 import type { SortLayout } from "./layout.ts";
 
@@ -51,7 +52,7 @@ export function lengthLog2(length: number): number {
 }
 
 export function panicOnOrdViolation(): never {
-  return panic("user-provided comparison function does not correctly implement a total order", LITERAL, "report", stdLocations().slices.sortOrderViolation);
+  return panic("user-provided comparison function does not correctly implement a total order", LITERAL, "report", stdAt(SORT_ORDER_VIOLATION));
 }
 
 /** `insert_tail`: sorts `begin..=tail`, of which `begin..tail` is sorted. */

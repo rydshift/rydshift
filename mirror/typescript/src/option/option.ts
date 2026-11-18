@@ -14,7 +14,13 @@ import type {
 	PartialOrd,
 } from "../lang/traits.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	OPTION_CLONED_VALUE,
+	OPTION_CLONE_VALUE,
+	OPTION_EQ_VALUE,
+	OPTION_PARTIAL_CMP_VALUE,
+} from "../lang/std-locations.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
 import type { Option } from "./index.ts";
 import { empty, of, once } from "../iter/sources.ts";
@@ -243,7 +249,7 @@ export function copied<O extends Option<unknown>>(value: O): O {
 	}
 
 export function cloned<T>(value: Option<T>, record: Clone<T>): Option<T> {
-		return present(value) ? some(record.clone(unwrapSome<T>(value), stdLocations().library.optionClonedValue)) : null;
+		return present(value) ? some(record.clone(unwrapSome<T>(value), stdAt(OPTION_CLONED_VALUE))) : null;
 	}
 
 export function unzip<T, U>(
@@ -284,7 +290,7 @@ export function PartialEq<T>(inner: PartialEq<T>): PartialEq<Option<T>> {
 			eq: (left, right) =>
 				!present(left)
 					? !present(right)
-					: present(right) && inner.eq(unwrapSome(left), unwrapSome(right), stdLocations().library.optionEqValue),
+					: present(right) && inner.eq(unwrapSome(left), unwrapSome(right), stdAt(OPTION_EQ_VALUE)),
 		};
 	}
 
@@ -310,7 +316,7 @@ export function PartialOrd<T>(inner: PartialOrd<T>): PartialOrd<Option<T>> {
 						: "Less"
 					: !present(right)
 						? "Greater"
-						: inner.partialCmp(unwrapSome(left), unwrapSome(right), stdLocations().library.optionPartialCmpValue),
+						: inner.partialCmp(unwrapSome(left), unwrapSome(right), stdAt(OPTION_PARTIAL_CMP_VALUE)),
 		};
 	}
 
@@ -328,7 +334,7 @@ export function Debug<T>(inner: Debug<T>): Debug<Option<T>> {
 export function Clone<T>(inner: Clone<T>): Clone<Option<T>> {
 		return {
 			clone: (value) =>
-				present(value) ? some(inner.clone(unwrapSome(value), stdLocations().library.optionCloneValue)) : null,
+				present(value) ? some(inner.clone(unwrapSome(value), stdAt(OPTION_CLONE_VALUE))) : null,
 		};
 	}
 

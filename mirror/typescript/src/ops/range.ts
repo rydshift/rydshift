@@ -3,7 +3,15 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	RANGE_CLONE_END,
+	RANGE_CLONE_START,
+	RANGE_FROM_CLONE_START,
+	RANGE_INCLUSIVE_CLONE_END,
+	RANGE_INCLUSIVE_CLONE_START,
+	STEP_FORWARD,
+} from "../lang/std-locations.ts";
 import type {
   Clone,
   Debug,
@@ -134,8 +142,8 @@ export class RangeImpl<T> extends Iter<T>
   }
   cloneWith(element: Clone<T>): Range<T> {
     return new RangeImpl(
-      element.clone(this.start, stdLocations().library.rangeCloneStart),
-      element.clone(this.end, stdLocations().library.rangeCloneEnd),
+      element.clone(this.start, stdAt(RANGE_CLONE_START)),
+      element.clone(this.end, stdAt(RANGE_CLONE_END)),
       this.step,
     );
   }
@@ -284,9 +292,9 @@ export class RangeInclusiveImpl<T> extends Iter<T>
     return new RangeInclusiveImpl(
       element.clone(
         this.start,
-        stdLocations().library.rangeInclusiveCloneStart,
+        stdAt(RANGE_INCLUSIVE_CLONE_START),
       ),
-      element.clone(this.end, stdLocations().library.rangeInclusiveCloneEnd),
+      element.clone(this.end, stdAt(RANGE_INCLUSIVE_CLONE_END)),
       this.step,
       this.done,
     );
@@ -326,7 +334,7 @@ export class RangeFromImpl<T> extends Iter<T> implements RangeFrom<T> {
         this.overflowMessage,
         LITERAL,
         "report",
-        stdLocations().iterators.stepForward,
+        stdAt(STEP_FORWARD),
       );
     }
     const value = this.start;
@@ -335,7 +343,7 @@ export class RangeFromImpl<T> extends Iter<T> implements RangeFrom<T> {
   }
   cloneWith(element: Clone<T>): RangeFrom<T> {
     return new RangeFromImpl(
-      element.clone(this.start, stdLocations().library.rangeFromCloneStart),
+      element.clone(this.start, stdAt(RANGE_FROM_CLONE_START)),
       this.maximum,
       this.forward,
       this.overflowMessage,

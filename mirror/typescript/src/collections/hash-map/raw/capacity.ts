@@ -4,7 +4,8 @@
 // `TryReserveError` where it is not.
 
 import { LITERAL, panic } from "../../../lang/panic.ts";
-import { stdLocations } from "../../../lang/std-locations.ts";
+import { stdAt } from "../../../lang/std-site.ts";
+import { HASH_TABLE_CAPACITY_OVERFLOW } from "../../../lang/std-locations.ts";
 import { type Count, exactCount } from "../../../vec/capacity.ts";
 import type { Group } from "./group.ts";
 
@@ -13,7 +14,7 @@ const ISIZE_MAX = (1n << 63n) - 1n;
 
 /** hashbrown's panic where the room asked for cannot be counted or laid out. */
 export function hashCapacityOverflow(): never {
-  return panic("Hash table capacity overflow", LITERAL, "report", stdLocations().collections.hashTableCapacityOverflow);
+  return panic("Hash table capacity overflow", LITERAL, "report", stdAt(HASH_TABLE_CAPACITY_OVERFLOW));
 }
 
 /** `capacity_to_buckets` for a small table: rounded up so a table of small items fills a group. */

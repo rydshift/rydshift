@@ -12,7 +12,12 @@ import { some, unwrapSome } from "../../option/option.ts";
 import type { ArrayIter, DoubleEndedIter, Iter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	BTREE_MAP_PARTIAL_CMP_KEY,
+	BTREE_SET_FROM_ITER_LT,
+	BTREE_SET_GET_OR_INSERT_WITH_EQ,
+} from "../../lang/std-locations.ts";
 import {
   BTreeMap,
   type Borrow,
@@ -75,7 +80,7 @@ export function from<T>(
 ): BTreeSet<T> {
   const kept = sortedDistinct(
     Array.from(values),
-    (left, right) => lessThan(order, left, right, stdLocations().collections.btreeSetFromIterLt),
+    (left, right) => lessThan(order, left, right, stdAt(BTREE_SET_FROM_ITER_LT)),
     (left, right) => notEqual(eq, left, right),
     layout,
     dropValue,
@@ -115,7 +120,7 @@ export function getOrInsertWith<T>(
   const made = producer(value);
   let equal: boolean;
   try {
-    equal = eq.eq(made, value, stdLocations().collections.btreeSetGetOrInsertWithEq);
+    equal = eq.eq(made, value, stdAt(BTREE_SET_GET_OR_INSERT_WITH_EQ));
   } catch (error) {
     unwinding(error, () => dropValue?.(made));
     throw error;
@@ -240,7 +245,7 @@ export function PartialOrdBTreeSet<T>(element: PartialOrd<T>): PartialOrd<BTreeS
         const ordering = element.partialCmp(
           unwrapSome<T>(leftValue),
           unwrapSome<T>(rightValue),
-          stdLocations().collections.btreeMapPartialCmpKey,
+          stdAt(BTREE_MAP_PARTIAL_CMP_KEY),
         );
         if (ordering === null || ordering !== "Equal") return ordering;
       }

@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 use oxc_ast::ast::{LogicalOperator, Statement};
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::item::{CallerKind, Function};
+use rydshift_ir::std_sites::{self, SiteFile};
 use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId, StdPanicSite};
 
 use super::TsCodegen;
@@ -23,9 +24,13 @@ pub(crate) enum LocationMember {
     File,
     Line,
     Column,
-    /// The program's table of the standard library's own panic locations.
-    Std,
-    /// Sets that table.
+    /// A standard-library panic site in a file of the library's source the program instantiates.
+    LibrarySite,
+    /// A standard-library panic site in a file compiled with the library.
+    CompiledSite,
+    /// Where the program places a standard-library site.
+    StdAt,
+    /// Sets where the program's build read the library's source, which places every site.
     SetStd,
 }
 
@@ -36,17 +41,20 @@ impl LocationMember {
             Self::File => "file",
             Self::Line => "line",
             Self::Column => "column",
-            Self::Std => "std",
+            Self::LibrarySite => "librarySite",
+            Self::CompiledSite => "compiledSite",
+            Self::StdAt => "stdAt",
             Self::SetStd => "setStd",
         }
     }
 }
 
-/// The constant of each panic location a module hands, by its file, line and column, each
-/// declared once at the top of the module.
+/// The constant of each panic location a module hands, by its file, line and column, and of each
+/// standard-library site, each declared once at the top of the module.
 #[derive(Default)]
 pub(crate) struct ModuleLocations<'a> {
     names: BTreeMap<(u32, u32, u32), String>,
+    sites: BTreeMap<StdPanicSite, String>,
     pub(crate) statements: Vec<Statement<'a>>,
 }
 
@@ -122,15 +130,37 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Where the program's table places `site`, a panic of the standard library's own.
+    /// Where the program places `site`, a panic of the standard library's own: a constant of the
+    /// module the runtime places as it is read, as a dependency cannot know where the program's
+    /// build read the library's source.
     pub(crate) fn std_location(&self, site: StdPanicSite) -> JsExpression<'a> {
-        let (family, field) = site.member();
-        let table = self.js.call(
-            self.runtime_member(RuntimeValue::Location, LocationMember::Std.as_str()),
-            [],
-        );
-        self.js
-            .member(self.js.member(table, family.as_str()), &field)
+        let known = self.locations.borrow().sites.get(&site).cloned();
+        let name = known.unwrap_or_else(|| {
+            let (file, line, column) = std_sites::location(site);
+            let (made, path) = match file {
+                SiteFile::Library(relative) => (LocationMember::LibrarySite, relative),
+                SiteFile::Compiled(path) => (LocationMember::CompiledSite, path),
+            };
+            let made = self.js.call(
+                self.runtime_member(RuntimeValue::Location, made.as_str()),
+                [
+                    self.js.string(path),
+                    self.js.number(f64::from(line)),
+                    self.js.number(f64::from(column)),
+                ],
+            );
+            let mut locations = self.locations.borrow_mut();
+            let name = Positional::StdSite.name(locations.sites.len());
+            locations
+                .statements
+                .push(self.js.let_decl(&name, None, Some(made), true));
+            locations.sites.insert(site, name.clone());
+            name
+        });
+        self.js.call(
+            self.runtime_member(RuntimeValue::Location, LocationMember::StdAt.as_str()),
+            [self.js.ident(&name)],
+        )
     }
 
     /// The location a call hands what it calls, where it hands one.

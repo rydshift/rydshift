@@ -4,7 +4,8 @@ import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts"
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { withCleanup } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { OPTION_CLONE_VALUE, REPEAT_WITH_CLONE } from "../lang/std-locations.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
@@ -56,7 +57,7 @@ export function onceWith<T>(make: () => T): OnceWith<T> {
 export function cloneOnceWith<T>(make: Clone<() => T>): Clone<OnceWith<T>> {
   return {
     clone: (iterator) =>
-      new OnceWith(iterator.make === null ? null : make.clone(iterator.make, stdLocations().library.optionCloneValue)),
+      new OnceWith(iterator.make === null ? null : make.clone(iterator.make, stdAt(OPTION_CLONE_VALUE))),
   };
 }
 
@@ -94,7 +95,7 @@ export function repeatWith<T>(make: () => T): RepeatWith<T> {
 
 /** `#[derive(Clone)]`: a clone of its closure. */
 export function cloneRepeatWith<T>(make: Clone<() => T>): Clone<RepeatWith<T>> {
-  return { clone: (iterator) => new RepeatWith(make.clone(iterator.make, stdLocations().iterators.repeatWithClone)) };
+  return { clone: (iterator) => new RepeatWith(make.clone(iterator.make, stdAt(REPEAT_WITH_CLONE))) };
 }
 
 /** `RepeatWith { .. }`. */

@@ -3,7 +3,8 @@
 // vector is the array it holds, so what it grows by is kept beside it, by the array. One made
 // where nothing handed the layout keeps none, and its capacity cannot be read.
 import { LITERAL, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { CAPACITY_OVERFLOW } from "../lang/std-locations.ts";
 import { exactSize, type RustLayout } from "../slice/sort/rust-layout.ts";
 
 const USIZE_MAX_EXACT = (1n << 64n) - 1n;
@@ -41,7 +42,7 @@ function overflows(count: Count, layout: RustLayout): boolean {
 }
 
 export function capacityOverflow(): never {
-	return panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow);
+	return panic("capacity overflow", LITERAL, "report", stdAt(CAPACITY_OVERFLOW));
 }
 
 /** `RawVec::grow_amortized(len, additional)`: the cap it grows to, or `undefined` where that overflows. */

@@ -146,6 +146,11 @@ pub(crate) fn location_literal(
     let file = usize::try_from(location.file.0)
         .ok()
         .and_then(|index| source_files.get(index))?;
+    Some(path_literal(file, location.line, location.column))
+}
+
+/// The runtime's `Location` at `line` and `column` of the file named `file`.
+pub(crate) fn path_literal(file: &str, line: u32, column: u32) -> Expression {
     let integer = |value| Expression::Typed {
         literal: Literal::Integer {
             magnitude: u128::from(value),
@@ -153,20 +158,18 @@ pub(crate) fn location_literal(
         },
         ty: Type::named("Swift", &["UInt32"]),
     };
-    Some(
-        Expression::TypeName(Runtime::Location.ty(Vec::new())).call_with(vec![
-            Argument {
-                label: Some("file".to_owned()),
-                value: Expression::Literal(Literal::String(file.clone())),
-            },
-            Argument {
-                label: Some("line".to_owned()),
-                value: integer(location.line),
-            },
-            Argument {
-                label: Some("column".to_owned()),
-                value: integer(location.column),
-            },
-        ]),
-    )
+    Expression::TypeName(Runtime::Location.ty(Vec::new())).call_with(vec![
+        Argument {
+            label: Some("file".to_owned()),
+            value: Expression::Literal(Literal::String(file.to_owned())),
+        },
+        Argument {
+            label: Some("line".to_owned()),
+            value: integer(line),
+        },
+        Argument {
+            label: Some("column".to_owned()),
+            value: integer(column),
+        },
+    ])
 }

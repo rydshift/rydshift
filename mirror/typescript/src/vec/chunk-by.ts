@@ -5,7 +5,8 @@ import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builder
 import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import { Iter } from "../iter/iter.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { CHUNK_BY_CLONE } from "../lang/std-locations.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
@@ -79,7 +80,7 @@ export function cloneChunkBy<T>(joins: Clone<(left: T, right: T) => boolean>): C
   return {
     clone: (chunks) => {
       if (!(chunks instanceof ChunkBy)) throw new Error("rydshift: a clone of runs of a slice no `chunk_by` made");
-      const predicate = joins.clone(chunks.joins, stdLocations().iterators.chunkByClone);
+      const predicate = joins.clone(chunks.joins, stdAt(CHUNK_BY_CLONE));
       return new ChunkBy(chunks.values, predicate, chunks.mutable, chunks.piece, chunks.start, chunks.end);
     },
   };

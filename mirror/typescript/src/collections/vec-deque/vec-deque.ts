@@ -10,7 +10,8 @@ import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { VEC_DEQUE_RESERVE, VEC_DEQUE_RESERVE_EXACT, VEC_DEQUE_SLICE_RANGES } from "../../lang/std-locations.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import { ArrayIter, Iter } from "../../iter/iter.ts";
 import { collectVec } from "../../iter/collect.ts";
@@ -174,13 +175,13 @@ function reserved<T>(deque: VecDeque<T>, additional: Count, grown: (buffer: Buff
 
 /** `reserve`: its length and what is asked for must fit a `usize`, then room as a vector's. */
 export function reserve<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): undefined {
-  reserveRing(deque.len, additional, layout, stdLocations().collections.vecDequeReserve);
+  reserveRing(deque.len, additional, layout, stdAt(VEC_DEQUE_RESERVE));
   return reserved(deque, additional, (buffer) => reserveBuffer(buffer, deque.len, additional));
 }
 
 /** `reserve_exact`: as `reserve`, grown to exactly the room asked for. */
 export function reserveExact<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): undefined {
-  reserveRing(deque.len, additional, layout, stdLocations().collections.vecDequeReserveExact);
+  reserveRing(deque.len, additional, layout, stdAt(VEC_DEQUE_RESERVE_EXACT));
   return reserved(deque, additional, (buffer) => reserveBufferExactly(buffer, deque.len, additional));
 }
 
@@ -473,13 +474,13 @@ export function asMutSlices<T>(self: VecDeque<T>): [SliceMut<T>, SliceMut<T>] {
 
 /** `range` and `range_mut`: the elements at the positions `bounds` names, which must be in it. */
 export function range<T>(self: VecDeque<T>, bounds: RangeBounds<number>): ArrayIter<T> {
-  const [start, end] = sliceRange(bounds, self.len, stdLocations().collections.vecDequeSliceRanges);
+  const [start, end] = sliceRange(bounds, self.len, stdAt(VEC_DEQUE_SLICE_RANGES));
   const elementsIn = Array.from({ length: end - start }, (_slot, offset) => element(self, start + offset));
   return new DequeIter(elementsIn, firstLength(self, start, end), "Iter");
 }
 
 export function rangeMut<T>(self: VecDeque<T>, bounds: RangeBounds<number>): ArrayIter<Ref<T>> {
-  const [start, end] = sliceRange(bounds, self.len, stdLocations().collections.vecDequeSliceRanges);
+  const [start, end] = sliceRange(bounds, self.len, stdAt(VEC_DEQUE_SLICE_RANGES));
   const places = Array.from({ length: end - start }, (_slot, offset) => place(self, start + offset));
   return new DequeIter(places, firstLength(self, start, end), "IterMut");
 }

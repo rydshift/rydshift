@@ -8,7 +8,8 @@ import { debugStruct, fieldDebugStruct, finishNonExhaustiveDebugStruct } from ".
 import type { Arguments } from "../../fmt/arguments.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
 import { FORMATTED, panic } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { LINE_WRITER_SHIM_TAIL } from "../../lang/std-locations.ts";
 import type { Debug } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { Result } from "../../result/index.ts";
@@ -97,7 +98,7 @@ function write<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<ByteCount
 				`range start index ${count} out of range for slice of length ${all.length}`,
 				FORMATTED,
 				"report",
-				stdLocations().text.lineWriterShimTail,
+				stdAt(LINE_WRITER_SHIM_TAIL),
 			),
 		);
 		tail = all.slice(start);

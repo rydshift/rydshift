@@ -5,7 +5,8 @@
 // Swift runtime grants it.
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { CAPACITY_OVERFLOW } from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { exactSize, type LayoutSize } from "../slice/sort/rust-layout.ts";
 import { type Count, exactCount, layoutOf, made, reserved, reservedExactly, shrunk, triedReserved } from "./capacity.ts";
@@ -23,7 +24,7 @@ export function fits(count: bigint, size: LayoutSize): boolean {
 
 /** Room for `count` elements of `size` bytes: a capacity overflow where they do not fit. */
 export function room(count: bigint, size: LayoutSize): undefined {
-  if (!fits(count, size)) panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow);
+  if (!fits(count, size)) panic("capacity overflow", LITERAL, "report", stdAt(CAPACITY_OVERFLOW));
   return undefined;
 }
 

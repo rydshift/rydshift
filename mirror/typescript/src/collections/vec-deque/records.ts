@@ -2,7 +2,8 @@
 // `Clone` into a deque with room for them alone, and its `Default`.
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { CLONED_ITERATOR_ELEMENT, VEC_DEQUE_EQ_SLICE } from "../../lang/std-locations.ts";
 import { cloneEach } from "../../vec/element.ts";
 import { Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
@@ -16,7 +17,7 @@ export function PartialEqVecDeque<T>(compared: PartialEq<T>): PartialEq<VecDeque
     eq: (left, right) => {
       if (left.len !== right.len) return false;
       for (let index = 0; index < left.len; index += 1) {
-        if (!compared.eq(element(left, index), element(right, index), stdLocations().collections.vecDequeEqSlice)) {
+        if (!compared.eq(element(left, index), element(right, index), stdAt(VEC_DEQUE_EQ_SLICE))) {
           return false;
         }
       }
@@ -53,7 +54,7 @@ export function HashVecDeque<T>(hashed: Hash<T>): Hash<VecDeque<T>> {
  * the clones already made. `clone_from` clears the deque, reserves room for the source's elements
  * at once, then pushes each clone, as `extend` of a `TrustedLen` iterator does. */
 export function CloneVecDeque<T>(cloned: Clone<T>, dropElement?: (value: T) => void): Clone<VecDeque<T>> {
-  const each = (value: T) => cloned.clone(value, stdLocations().collections.clonedIteratorElement);
+  const each = (value: T) => cloned.clone(value, stdAt(CLONED_ITERATOR_ELEMENT));
   return {
     clone: (source) =>
       ringOf(

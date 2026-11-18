@@ -16,7 +16,16 @@ import {
 } from "../fmt/builders.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	DURATION_ADD,
+	DURATION_FROM_SECS_F32,
+	DURATION_FROM_SECS_F64,
+	DURATION_MUL,
+	DURATION_MUL_SCALAR,
+	DURATION_NEW,
+	DURATION_SUB,
+} from "../lang/std-locations.ts";
 import { fromBigIntF32 } from "../num/float/general.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
@@ -273,7 +282,7 @@ export const Div = { div: div };
 
 export function newDuration(secs: bigint, nanos: number): Duration {
   const carry = BigInt(Math.floor(nanos / 1_000_000_000));
-  if (secs > U64_MAX - carry) return panic("adding carry-over seconds from nanoseconds should not exceed u64::MAX", LITERAL, "report", stdLocations().library.durationNew);
+  if (secs > U64_MAX - carry) return panic("adding carry-over seconds from nanoseconds should not exceed u64::MAX", LITERAL, "report", stdAt(DURATION_NEW));
   return new Duration(secs + carry, nanos % 1_000_000_000);
 }
 
@@ -308,12 +317,12 @@ export function tryFromFloat(secs: number, single: boolean): Result<Duration, Tr
 
 export function fromSecsF64(secs: number): Duration {
   const result = tryFromSecsF64(secs);
-  return result.ok ? result.value : panic(result.error.message, FORMATTED, "report", stdLocations().library.durationFromSecsF64);
+  return result.ok ? result.value : panic(result.error.message, FORMATTED, "report", stdAt(DURATION_FROM_SECS_F64));
 }
 
 export function fromSecsF32(secs: number): Duration {
   const result = tryFromSecsF32(secs);
-  return result.ok ? result.value : panic(result.error.message, FORMATTED, "report", stdLocations().library.durationFromSecsF32);
+  return result.ok ? result.value : panic(result.error.message, FORMATTED, "report", stdAt(DURATION_FROM_SECS_F32));
 }
 
 export function isZero(value: Duration): boolean { return value.secs === 0n && value.nanos === 0; }
@@ -387,22 +396,22 @@ export function absDiff(left: Duration, right: Duration): Duration {
 }
 
 export function add(left: Duration, right: Duration): Duration {
-  return checkedAdd(left, right) ?? panic("adding durations should not exceed u64::MAX", LITERAL, "report", stdLocations().library.durationAdd);
+  return checkedAdd(left, right) ?? panic("adding durations should not exceed u64::MAX", LITERAL, "report", stdAt(DURATION_ADD));
 }
 
 export function sub(left: Duration, right: Duration): Duration {
-  return checkedSub(left, right) ?? panic("subtracting durations should not be negative", LITERAL, "report", stdLocations().library.durationSub);
+  return checkedSub(left, right) ?? panic("subtracting durations should not be negative", LITERAL, "report", stdAt(DURATION_SUB));
 }
 
 export function mul(value: Duration, scalar: number): Duration {
   return checkedMul(value, scalar) ??
-    panic("multiplying duration by scalar should not exceed u64::MAX", LITERAL, "report", stdLocations().library.durationMul);
+    panic("multiplying duration by scalar should not exceed u64::MAX", LITERAL, "report", stdAt(DURATION_MUL));
 }
 
 /** `u32 * Duration`, which multiplies the other way round inside the library. */
 export function mulDuration(scalar: number, value: Duration): Duration {
   return checkedMul(value, scalar) ??
-    panic("multiplying duration by scalar should not exceed u64::MAX", LITERAL, "report", stdLocations().library.durationMulScalar);
+    panic("multiplying duration by scalar should not exceed u64::MAX", LITERAL, "report", stdAt(DURATION_MUL_SCALAR));
 }
 
 export function div(value: Duration, scalar: number, at?: Location): Duration {

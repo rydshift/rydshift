@@ -3,7 +3,17 @@
 // two slices by Rust's cases, and what grows the deque reserves as Rust's does first.
 import type { Ordering } from "../../cmp/index.ts";
 import { LITERAL, panic, unwinding } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	REPEAT_NNEXT_CLONE,
+	VEC_DEQUE_CONTAINS_ELEMENT,
+	VEC_DEQUE_INSERT,
+	VEC_DEQUE_ROTATE_LEFT,
+	VEC_DEQUE_ROTATE_RIGHT,
+	VEC_DEQUE_SPLIT_OFF,
+	VEC_DEQUE_SWAP_FIRST,
+	VEC_DEQUE_SWAP_SECOND,
+} from "../../lang/std-locations.ts";
 import type { Clone, Ord, PartialEq } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { Option } from "../../option/index.ts";
@@ -33,8 +43,8 @@ function swapAt<T>(self: VecDeque<T>, first: number, second: number): undefined 
 
 /** `swap`: the elements at `first` and `second`, which must be in the deque. */
 export function swap<T>(self: VecDeque<T>, first: number, second: number): undefined {
-  if (first >= self.len) panic("assertion failed: i < self.len()", LITERAL, "report", stdLocations().collections.vecDequeSwapFirst);
-  if (second >= self.len) panic("assertion failed: j < self.len()", LITERAL, "report", stdLocations().collections.vecDequeSwapSecond);
+  if (first >= self.len) panic("assertion failed: i < self.len()", LITERAL, "report", stdAt(VEC_DEQUE_SWAP_FIRST));
+  if (second >= self.len) panic("assertion failed: j < self.len()", LITERAL, "report", stdAt(VEC_DEQUE_SWAP_SECOND));
   return swapAt(self, first, second);
 }
 
@@ -53,7 +63,7 @@ export function swapRemoveBack<T>(self: VecDeque<T>, index: number): Option<T> {
 /** `insert`: `value` at `index`, which may be the end, the elements on its shorter side moved to
  * make room. */
 export function insert<T>(self: VecDeque<T>, index: number, value: T): undefined {
-  if (index > self.len) panic("index out of bounds", LITERAL, "report", stdLocations().collections.vecDequeInsert);
+  if (index > self.len) panic("index out of bounds", LITERAL, "report", stdAt(VEC_DEQUE_INSERT));
   if (zeroSized(self) ? false : self.len === self.ring.length) grow(self);
   const after = self.len - index;
   if (zeroSized(self)) {
@@ -105,7 +115,7 @@ export function remove<T>(self: VecDeque<T>, index: number): Option<T> {
  * past them. */
 export function rotateLeft<T>(self: VecDeque<T>, middle: number): undefined {
   if (middle > self.len) {
-    panic("assertion failed: n <= self.len()", LITERAL, "report", stdLocations().collections.vecDequeRotateLeft);
+    panic("assertion failed: n <= self.len()", LITERAL, "report", stdAt(VEC_DEQUE_ROTATE_LEFT));
   }
   const rest = self.len - middle;
   return middle <= rest ? rotatedLeft(self, middle) : rotatedRight(self, rest);
@@ -113,7 +123,7 @@ export function rotateLeft<T>(self: VecDeque<T>, middle: number): undefined {
 
 export function rotateRight<T>(self: VecDeque<T>, middle: number): undefined {
   if (middle > self.len) {
-    panic("assertion failed: n <= self.len()", LITERAL, "report", stdLocations().collections.vecDequeRotateRight);
+    panic("assertion failed: n <= self.len()", LITERAL, "report", stdAt(VEC_DEQUE_ROTATE_RIGHT));
   }
   const rest = self.len - middle;
   return middle <= rest ? rotatedRight(self, middle) : rotatedLeft(self, rest);
@@ -263,7 +273,7 @@ export function resize<T>(self: VecDeque<T>, length: number, value: T, clone: Cl
   const extra = length - self.len;
   try {
     reserve(self, extra, undefined);
-    for (let count = 1; count < extra; count += 1) pushBack(self, clone.clone(value, stdLocations().iterators.repeatNNextClone));
+    for (let count = 1; count < extra; count += 1) pushBack(self, clone.clone(value, stdAt(REPEAT_NNEXT_CLONE)));
   } catch (error) {
     unwinding(error, () => dropValue?.(value));
     throw error;
@@ -282,7 +292,7 @@ export function resizeWith<T>(self: VecDeque<T>, length: number, make: () => T, 
 
 /** The elements from `at` on, moved into a deque of their own with room for them alone. */
 export function splitOff<T>(self: VecDeque<T>, at: number): VecDeque<T> {
-  if (at > self.len) panic("`at` out of bounds", LITERAL, "report", stdLocations().collections.vecDequeSplitOff);
+  if (at > self.len) panic("`at` out of bounds", LITERAL, "report", stdAt(VEC_DEQUE_SPLIT_OFF));
   const moved = Array.from({ length: self.len - at }, (_slot, offset) => element(self, at + offset));
   const buffer = self.buffer === undefined ? undefined : { layout: self.buffer.layout, cap: moved.length };
   if (zeroSized(self)) self.ring.length = at;
@@ -382,7 +392,7 @@ export function popBackIfHeld<T>(self: VecDeque<T>, predicate: (value: T) => boo
 /** Whether an element is equal to `value`, each asked of the element, front to back. */
 export function contains<T>(self: VecDeque<T>, value: T, eq: PartialEq<T>): boolean {
   for (let index = 0; index < self.len; index += 1) {
-    if (eq.eq(element(self, index), value, stdLocations().collections.vecDequeContainsElement)) return true;
+    if (eq.eq(element(self, index), value, stdAt(VEC_DEQUE_CONTAINS_ELEMENT))) return true;
   }
   return false;
 }

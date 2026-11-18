@@ -144,7 +144,7 @@ pub fn resolve_crate<'tcx>(
     let failure = resolver.failure.get();
     let program = resolver.program();
     let integer_sites = resolver.integer_sites.take().into_iter().collect();
-    let std_locations = super::std_locations::resolve(&resolver);
+    let std_source = super::std_locations::resolve(&resolver);
     let payload_identities = super::std_locations::payload_identities(tcx);
     let crossing_closures = resolver.crossing_closure_spans();
     let spans = resolver.spans.into_inner();
@@ -163,7 +163,7 @@ pub fn resolve_crate<'tcx>(
             name: tcx.crate_name(LOCAL_CRATE).to_string(),
             key: local_crate_key(tcx),
             source_files,
-            std_locations,
+            std_source,
             payload_identities,
             composed_identities: composed_identities.into_values().collect(),
             origin,

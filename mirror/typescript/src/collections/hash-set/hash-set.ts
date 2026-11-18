@@ -50,7 +50,8 @@ import { type HashDrain, drainStore } from "../hash-map/drain.ts";
 import { chain, filter } from "../../iter/adapters.ts";
 import { all } from "../../iter/consumers.ts";
 import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
 import { cloneShared } from "../../lang/closure.ts";
 import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 
@@ -179,7 +180,7 @@ export function getOrInsertWith<T, S>(
   if (found !== null) return found.pair.key;
   const made = producer(value);
   guarded(() => {
-    if (!self.map.keyEq.eq(value, made, stdLocations().collections.hashMapEquivalentKey)) {
+    if (!self.map.keyEq.eq(value, made, stdAt(HASH_MAP_EQUIVALENT_KEY))) {
       panic("key used for Entry creation is not equivalent to the one used for insertion");
     }
     insertGrowing(self.map, hash, made, true, dropValue === undefined ? undefined : { key: dropValue });

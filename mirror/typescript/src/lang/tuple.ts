@@ -6,7 +6,18 @@ import { greaterOrEqual, greaterThan, lessOrEqual, lessThan, notEqual } from "..
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import { dropEach } from "../vec/element.ts";
 import { unwinding } from "./panic.ts";
-import { stdLocations } from "./std-locations.ts";
+import { stdAt } from "./std-site.ts";
+import {
+	PARTIAL_ORD_CHAINING_GREATER_PARTIAL_CMP,
+	PARTIAL_ORD_CHAINING_LESS_PARTIAL_CMP,
+	TUPLE_CLONE_FIELD,
+	TUPLE_EQ_FIELD,
+	TUPLE_GE_LAST_FIELD,
+	TUPLE_GT_LAST_FIELD,
+	TUPLE_LE_LAST_FIELD,
+	TUPLE_LT_LAST_FIELD,
+	TUPLE_PARTIAL_CMP_FIELD,
+} from "./std-locations.ts";
 import type { Location } from "./location.ts";
 
 type TupleValue = unknown[];
@@ -58,7 +69,7 @@ export function copy<T extends TupleValue>(value: T): [...T] { return [...value]
 /** `==` is every field's `==`, and `!=` any field's `!=`, each in order until one decides. */
 export function PartialEq<T extends TupleValue>(records: readonly PartialEq<unknown>[]): PartialEq<T> {
 	return {
-		eq: (left, right) => records.every((record, index) => record.eq(left[index], right[index], stdLocations().library.tupleEqField)),
+		eq: (left, right) => records.every((record, index) => record.eq(left[index], right[index], stdAt(TUPLE_EQ_FIELD))),
 		ne: (left, right) => records.some((record, index) => notEqual(record, left[index], right[index])),
 	};
 }
@@ -91,15 +102,15 @@ export function PartialOrd<T extends TupleValue>(records: readonly PartialOrd<un
 			for (let index = 0; index < records.length; index += 1) {
 				const record = records[index];
 				if (record === undefined) continue;
-				const result = record.partialCmp(left[index], right[index], stdLocations().library.tuplePartialCmpField);
+				const result = record.partialCmp(left[index], right[index], stdAt(TUPLE_PARTIAL_CMP_FIELD));
 				if (result === null || result !== "Equal") return result;
 			}
 			return "Equal";
 		},
-		lt: lexical((record, left, right) => lessThan(record, left, right, stdLocations().library.tupleLtLastField), (ordering) => ordering === "Less", stdLocations().library.partialOrdChainingLessPartialCmp),
-		le: lexical((record, left, right) => lessOrEqual(record, left, right, stdLocations().library.tupleLeLastField), (ordering) => ordering === "Less", stdLocations().library.partialOrdChainingLessPartialCmp),
-		gt: lexical((record, left, right) => greaterThan(record, left, right, stdLocations().library.tupleGtLastField), (ordering) => ordering === "Greater", stdLocations().library.partialOrdChainingGreaterPartialCmp),
-		ge: lexical((record, left, right) => greaterOrEqual(record, left, right, stdLocations().library.tupleGeLastField), (ordering) => ordering === "Greater", stdLocations().library.partialOrdChainingGreaterPartialCmp),
+		lt: lexical((record, left, right) => lessThan(record, left, right, stdAt(TUPLE_LT_LAST_FIELD)), (ordering) => ordering === "Less", stdAt(PARTIAL_ORD_CHAINING_LESS_PARTIAL_CMP)),
+		le: lexical((record, left, right) => lessOrEqual(record, left, right, stdAt(TUPLE_LE_LAST_FIELD)), (ordering) => ordering === "Less", stdAt(PARTIAL_ORD_CHAINING_LESS_PARTIAL_CMP)),
+		gt: lexical((record, left, right) => greaterThan(record, left, right, stdAt(TUPLE_GT_LAST_FIELD)), (ordering) => ordering === "Greater", stdAt(PARTIAL_ORD_CHAINING_GREATER_PARTIAL_CMP)),
+		ge: lexical((record, left, right) => greaterOrEqual(record, left, right, stdAt(TUPLE_GE_LAST_FIELD)), (ordering) => ordering === "Greater", stdAt(PARTIAL_ORD_CHAINING_GREATER_PARTIAL_CMP)),
 	};
 }
 
@@ -107,7 +118,7 @@ export function Ord<T extends TupleValue>(records: readonly Ord<unknown>[]): Ord
 
 export function Hash<T extends TupleValue>(records: readonly Hash<unknown>[]): Hash<T> { return { hash: (value, state: Hasher) => { for (let index = 0; index < records.length; index += 1) records[index]?.hash(value[index], state); return undefined; } }; }
 
-export function Clone<T extends TupleValue>(records: readonly Clone<unknown>[], drops?: TupleDrops<T>, site: Location = stdLocations().library.tupleCloneField): Clone<T> { return { clone: (value) => cloneTuple(value, records, drops, site) }; }
+export function Clone<T extends TupleValue>(records: readonly Clone<unknown>[], drops?: TupleDrops<T>, site: Location = stdAt(TUPLE_CLONE_FIELD)): Clone<T> { return { clone: (value) => cloneTuple(value, records, drops, site) }; }
 
 export function Default<T extends TupleValue>(records: { [K in keyof T]: Default<T[K]> }): Default<T> { return { default: () => defaultTuple(records) }; }
 

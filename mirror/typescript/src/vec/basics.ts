@@ -5,7 +5,16 @@ import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
 import { FORMATTED, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	SLICE_EXTEND_FROM_SLICE_CLONE,
+	VEC_CLONE_ELEMENT,
+	VEC_DEDUP_BY_KEY_EQ,
+	VEC_DEDUP_EQ,
+	VEC_DRAIN_RANGE,
+	VEC_EXTEND_WITH_CLONE,
+	VEC_SWAP_REMOVE,
+} from "../lang/std-locations.ts";
 import { cloneEach, dropEach } from "./element.ts";
 import { type ArrayIter, ByRefIter, isPresent, Iter, type SpliceIter } from "../iter/iter.ts";
 import { collectVec } from "../iter/collect.ts";
@@ -89,7 +98,7 @@ export function swapRemove<T>(values: T[], index: number): T {
       `swap_remove index (is ${index}) should be < len (is ${values.length})`,
       FORMATTED,
       "report",
-      stdLocations().collections.vecSwapRemove,
+      stdAt(VEC_SWAP_REMOVE),
     );
   }
   const removed = checked(values, index);
@@ -144,7 +153,7 @@ export function extendFromSlice<T>(
 ): undefined {
   reserved(values, length(extra));
   for (const value of extra) {
-    values.push(clone === undefined ? value : clone.clone(value, stdLocations().slices.sliceExtendFromSliceClone));
+    values.push(clone === undefined ? value : clone.clone(value, stdAt(SLICE_EXTEND_FROM_SLICE_CLONE)));
   }
 }
 
@@ -209,7 +218,7 @@ export function dedup<T>(
   eq: PartialEq<T>,
   dropValue?: (value: T) => void,
 ): undefined {
-  dedupBy(values, (left, right) => eq.eq(left.v, right.v, stdLocations().collections.vecDedupEq), dropValue);
+  dedupBy(values, (left, right) => eq.eq(left.v, right.v, stdAt(VEC_DEDUP_EQ)), dropValue);
 }
 
 export function dedupBy<T>(
@@ -254,7 +263,7 @@ function sameKey<T, K>(
   const leftKey = key(left);
   return withCleanup(() => {
     const rightKey = key(right);
-    return withCleanup(() => eq.eq(leftKey, rightKey, stdLocations().collections.vecDedupByKeyEq), () => dropKey?.(rightKey));
+    return withCleanup(() => eq.eq(leftKey, rightKey, stdAt(VEC_DEDUP_BY_KEY_EQ)), () => dropKey?.(rightKey));
   }, () => dropKey?.(leftKey));
 }
 
@@ -283,7 +292,7 @@ export function drain<T>(
   range: SliceRange,
   dropValue?: (value: T) => void,
 ): ArrayIter<T> {
-  const [start, end] = sliceRange(range, values.length, stdLocations().collections.vecDrainRange);
+  const [start, end] = sliceRange(range, values.length, stdAt(VEC_DRAIN_RANGE));
   return of(values.splice(start, end - start), dropValue);
 }
 
@@ -293,7 +302,7 @@ export function splice<T>(
   replacements: Iterable<T>,
   dropValue?: (value: T) => void,
 ): SpliceIter<T> {
-  const [start, end] = sliceRange(range, values.length, stdLocations().collections.vecDrainRange);
+  const [start, end] = sliceRange(range, values.length, stdAt(VEC_DRAIN_RANGE));
   const removed = values.splice(start, end - start);
   return spliceIter(removed, () => placeSpliced(values, start, end - start, replacements, dropValue), dropValue);
 }
@@ -385,7 +394,7 @@ export function resize<T>(
     // A clone that panics drops the value; the clones already made stay in the vector.
     try {
       while (values.length + 1 < newLength) {
-        values.push(clone === undefined ? value : clone.clone(value, stdLocations().collections.vecExtendWithClone));
+        values.push(clone === undefined ? value : clone.clone(value, stdAt(VEC_EXTEND_WITH_CLONE)));
       }
     } catch (error) {
       unwinding(error, () => dropValue?.(value));
@@ -416,7 +425,7 @@ export function resizeWith<T>(
 export function fromElem<T>(value: T, count: number, clone: Clone<T>, dropValue?: (value: T) => void): T[] {
   const values: T[] = [];
   try {
-    while (values.length + 1 < count) values.push(clone.clone(value, stdLocations().collections.vecExtendWithClone));
+    while (values.length + 1 < count) values.push(clone.clone(value, stdAt(VEC_EXTEND_WITH_CLONE)));
   } catch (error) {
     unwinding(error, () => withCleanup(() => dropValue?.(value), () => {
       if (dropValue !== undefined) dropEach(values, dropValue);
@@ -450,7 +459,7 @@ export function toVec<T>(
   values: Slice<T>,
   clone?: Clone<T>,
   dropValue?: (value: T) => void,
-  site: Location = stdLocations().collections.vecCloneElement,
+  site: Location = stdAt(VEC_CLONE_ELEMENT),
 ): T[] {
   const array = arrayOf(values);
   return clone === undefined ? [...array] : cloneEach(array, (value) => clone.clone(value, site), dropValue);

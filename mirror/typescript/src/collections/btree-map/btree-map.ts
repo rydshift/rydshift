@@ -12,7 +12,6 @@ import type { RangeBounds } from "../../ops/range.ts";
 import { type Bound, endOf, startOf } from "../../ops/bound.ts";
 import { FORMATTED, LITERAL, panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
 import { greaterThan } from "../../cmp/cmp.ts";
 import { of, uncounted } from "../../iter/sources.ts";
 import { dropEach } from "../../vec/element.ts";

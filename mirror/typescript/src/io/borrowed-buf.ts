@@ -6,7 +6,8 @@ import { DebugBool } from "../bool/bool.ts";
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builders.ts";
 import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { BORROWED_CURSOR_APPEND, IO_READ_BUF_ADVANCE } from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import type { Result } from "../result/index.ts";
@@ -107,7 +108,7 @@ export function cursorAsMut<T>(cursor: BorrowedCursor<T>): MutSlice<T> {
 /** `advance_checked`: `n` more filled, of what is known to be initialized. */
 export function cursorAdvanceChecked<T>(cursor: BorrowedCursor<T>, n: number): BorrowedCursor<T> {
 	const initUnfilled = cursor.buf.init ? cursorCapacity(cursor) : 0;
-	if (n > initUnfilled) panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdLocations().text.ioReadBufAdvance);
+	if (n > initUnfilled) panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdAt(IO_READ_BUF_ADVANCE));
 	cursor.buf.filled += n;
 	return cursor;
 }
@@ -120,7 +121,7 @@ export function cursorAdvance<T>(cursor: BorrowedCursor<T>, n: number): Borrowed
 /** `append`: `values` copied into the part not yet filled, which then is. */
 export function cursorAppend<T>(cursor: BorrowedCursor<T>, values: Slice<T>): undefined {
 	if (cursorCapacity(cursor) < length(values)) {
-		panic("assertion failed: self.capacity() >= buf.len()", LITERAL, "report", stdLocations().text.borrowedCursorAppend);
+		panic("assertion failed: self.capacity() >= buf.len()", LITERAL, "report", stdAt(BORROWED_CURSOR_APPEND));
 	}
 	const start = cursor.buf.filled;
 	for (let index = 0; index < length(values); index += 1) set(cursor.buf.buf, start + index, checked(values, index));

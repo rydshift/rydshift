@@ -16,7 +16,15 @@ import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	BINARY_HEAP_SIFT_DOWN_CHILDREN_LE,
+	BINARY_HEAP_SIFT_DOWN_ELEMENT_GE,
+	BINARY_HEAP_SIFT_DOWN_LAST_LT,
+	BINARY_HEAP_SIFT_DOWN_TO_BOTTOM_CHILDREN_LE,
+	BINARY_HEAP_SIFT_UP_LE,
+	VEC_CLONE_ELEMENT,
+} from "../../lang/std-locations.ts";
 import { reserveExact as reserveExactVec, reserve as reserveVec, room, tryReserve as tryReserveVec, tryReserveExact as tryReserveExactVec } from "../../vec/room.ts";
 import type { TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
 import type { Result } from "../../result/index.ts";
@@ -121,7 +129,7 @@ function siftUp<T>(heap: BinaryHeap<T>, start: number, position: number): number
   return withHole(heap, position, (element, hole) => {
     while (hole.position > start) {
       const parent = Math.floor((hole.position - 1) / 2);
-      if (lessOrEqual(heap.order, element, at(heap, parent), stdLocations().collections.binaryHeapSiftUpLe)) return;
+      if (lessOrEqual(heap.order, element, at(heap, parent), stdAt(BINARY_HEAP_SIFT_UP_LE))) return;
       moveHole(heap, hole, parent);
     }
   });
@@ -132,12 +140,12 @@ function siftDownRange<T>(heap: BinaryHeap<T>, position: number, end: number): n
   return withHole(heap, position, (element, hole) => {
     let child = 2 * hole.position + 1;
     while (child <= Math.max(end - 2, 0)) {
-      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1), stdLocations().collections.binaryHeapSiftDownChildrenLe)) child += 1;
-      if (greaterOrEqual(heap.order, element, at(heap, child), stdLocations().collections.binaryHeapSiftDownElementGe)) return;
+      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1), stdAt(BINARY_HEAP_SIFT_DOWN_CHILDREN_LE))) child += 1;
+      if (greaterOrEqual(heap.order, element, at(heap, child), stdAt(BINARY_HEAP_SIFT_DOWN_ELEMENT_GE))) return;
       moveHole(heap, hole, child);
       child = 2 * hole.position + 1;
     }
-    if (child === end - 1 && lessThan(heap.order, element, at(heap, child), stdLocations().collections.binaryHeapSiftDownLastLt)) {
+    if (child === end - 1 && lessThan(heap.order, element, at(heap, child), stdAt(BINARY_HEAP_SIFT_DOWN_LAST_LT))) {
       moveHole(heap, hole, child);
     }
   });
@@ -149,7 +157,7 @@ function siftDownToBottom<T>(heap: BinaryHeap<T>, position: number): void {
   const bottom = withHole(heap, position, (_element, hole) => {
     let child = 2 * hole.position + 1;
     while (child <= Math.max(end - 2, 0)) {
-      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1), stdLocations().collections.binaryHeapSiftDownToBottomChildrenLe)) child += 1;
+      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1), stdAt(BINARY_HEAP_SIFT_DOWN_TO_BOTTOM_CHILDREN_LE))) child += 1;
       moveHole(heap, hole, child);
       child = 2 * hole.position + 1;
     }
@@ -382,7 +390,7 @@ export function CloneBinaryHeap<T>(element: Clone<T>, dropElement?: (value: T) =
   return {
     clone: (source) => {
       const heap = newBinaryHeap(source.order);
-      heap.values = made(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.vecCloneElement), dropElement), layoutOf(source.values));
+      heap.values = made(cloneEach(source.values, (value) => element.clone(value, stdAt(VEC_CLONE_ELEMENT)), dropElement), layoutOf(source.values));
       return heap;
     },
     /**
@@ -409,7 +417,7 @@ export function CloneBinaryHeap<T>(element: Clone<T>, dropElement?: (value: T) =
       }
       for (const value of source.values.slice(common)) {
         grownByOne(target.values);
-        target.values.push(element.clone(value, stdLocations().collections.vecCloneElement));
+        target.values.push(element.clone(value, stdAt(VEC_CLONE_ELEMENT)));
       }
       return undefined;
     },

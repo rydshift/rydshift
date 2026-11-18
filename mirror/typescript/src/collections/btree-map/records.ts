@@ -8,7 +8,16 @@ import { dropEach } from "../../vec/element.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { BTreeMap, dropPair, len, newBTreeMap } from "./btree-map.ts";
 import { Node, at, child, len as nodeLen, pairsInDropOrder, push, pushInternalLevel } from "./tree/node.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	BTREE_MAP_CLONE_INTERNAL_KEY,
+	BTREE_MAP_CLONE_INTERNAL_VALUE,
+	BTREE_MAP_CLONE_LEAF_KEY,
+	BTREE_MAP_CLONE_LEAF_VALUE,
+	BTREE_MAP_EQ_ELEMENT,
+	BTREE_MAP_PARTIAL_CMP_KEY,
+	BTREE_MAP_PARTIAL_CMP_VALUE,
+} from "../../lang/std-locations.ts";
 
 /** Equal lengths, then each pair of one equal to the pair of the other in its place, in order. */
 export function PartialEqBTreeMap<K, V>(keyEq: PartialEq<K>, valueEq: PartialEq<V>): PartialEq<BTreeMap<K, V>> {
@@ -19,7 +28,7 @@ export function PartialEqBTreeMap<K, V>(keyEq: PartialEq<K>, valueEq: PartialEq<
       let index = 0;
       for (const [key, value] of left) {
         const [otherKey, otherValue] = at(others, index);
-        if (!keyEq.eq(key, otherKey, stdLocations().collections.btreeMapEqElement) || !valueEq.eq(value, otherValue, stdLocations().collections.btreeMapEqElement)) return false;
+        if (!keyEq.eq(key, otherKey, stdAt(BTREE_MAP_EQ_ELEMENT)) || !valueEq.eq(value, otherValue, stdAt(BTREE_MAP_EQ_ELEMENT))) return false;
         index += 1;
       }
       return true;
@@ -39,14 +48,14 @@ export function PartialOrdBTreeMap<K, V>(keyOrd: PartialOrd<K>, valueOrd: Partia
         if (leftEntry === undefined || rightEntry === undefined) {
           throw new Error("invalid BTreeMap storage");
         }
-        const keyOrdering = keyOrd.partialCmp(leftEntry[0], rightEntry[0], stdLocations().collections.btreeMapPartialCmpKey);
+        const keyOrdering = keyOrd.partialCmp(leftEntry[0], rightEntry[0], stdAt(BTREE_MAP_PARTIAL_CMP_KEY));
         if (keyOrdering === null || keyOrdering !== "Equal") {
           return keyOrdering;
         }
         const valueOrdering = valueOrd.partialCmp(
           leftEntry[1],
           rightEntry[1],
-          stdLocations().collections.btreeMapPartialCmpValue,
+          stdAt(BTREE_MAP_PARTIAL_CMP_VALUE),
         );
         if (valueOrdering === null || valueOrdering !== "Equal") {
           return valueOrdering;
@@ -117,11 +126,11 @@ function cloneSubtree<K, V>(
 ): Node<K, V> {
   const pair = (index: number): [K, V] => {
     const keyAt = node.edges === null
-      ? stdLocations().collections.btreeMapCloneLeafKey
-      : stdLocations().collections.btreeMapCloneInternalKey;
+      ? stdAt(BTREE_MAP_CLONE_LEAF_KEY)
+      : stdAt(BTREE_MAP_CLONE_INTERNAL_KEY);
     const valueAt = node.edges === null
-      ? stdLocations().collections.btreeMapCloneLeafValue
-      : stdLocations().collections.btreeMapCloneInternalValue;
+      ? stdAt(BTREE_MAP_CLONE_LEAF_VALUE)
+      : stdAt(BTREE_MAP_CLONE_INTERNAL_VALUE);
     const key = keyClone.clone(at(node.keys, index), keyAt);
     const value = guarded(() => valueClone.clone(at(node.values, index), valueAt), () => drops?.key?.(key));
     return [key, value];

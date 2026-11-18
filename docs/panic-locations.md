@@ -77,13 +77,14 @@ conformance runner holds each panic's header to Rust's.
   `#[track_caller]`: overflow in `Sum` and `pow`, capacity overflow, a sort's order violation, a
   derived `clone` an adapter calls. Each is a `StdPanicSite` (`rydshift_ir/src/std_sites/`, one
   file per family, declared through `sites!`). Its file, line and column are constants of the
-  toolchain, in the driver's `resolve/std_locations/table.rs`, which `pixi run
+  toolchain, in the IR's `std_sites/table.rs` (`std_sites::location`), which `pixi run
   generate:locations` writes from the location oracle and which records the rustc commit it was
   written for. Code compiled with the standard library is named as rustc's build named it
   (`/rustc/<commit>/library/...`, and std's dependencies under `/cargo/registry/`); code the
   program instantiates is named from where the session reads the library's source, the local
   `rust-src` where it is installed, which the driver reads off the session's own name for
-  `core::panicking`'s file. A driver of another rustc refuses the table.
+  `core::panicking`'s file and the crate carries as `Crate::std_source`. A driver of another
+  rustc refuses the table.
 
 ## The runtime's table
 
@@ -92,7 +93,8 @@ Each crate's root module declares `crate._stdLocations`, a `StdLocations` of its
 site (`mirror/swift/Sources/RydshiftMirror/lang/std-locations/`), in the order the IR's
 `sites!` declares them. `pixi run generate:locations` writes those structs from the IR's sites
 (`mirror/kernel/swift-locations.ts`), with the runtime tests' table, and fails where the oracle
-located other sites than the IR declares. The runtime reads a site as
+located other sites than the IR declares. The Swift back end places each site from the IR's table
+and the crate's `std_source`. The runtime reads a site as
 `StdLocations.current.<family>.<site>`, and reading it before the table is set is a fatal error.
 
 The table is set by:
@@ -109,12 +111,18 @@ In TypeScript, a function of the runtime that Rust tracks the caller of takes `a
 last, and so do the methods of the runtime's records of the tracked traits; a call Rust hands a
 location to is handed it last where its family did not hand it (`expressions/calls.rs`), and a
 call whose lowering is no runtime call is an error at its span. `pixi run generate:locations`
-writes the runtime's table as one interface per family (`mirror/typescript/src/lang/std-locations.ts`,
-from `mirror/kernel/typescript-locations.ts`), with the tests' table, which Vitest's setup sets.
-Each crate that has a table writes it as a module of its own, `<crate>.std-locations.ts` beside
-its island's loader, which every module of the crate imports first, as any of them may be the
-first one loaded (`rydshift_typescript/src/std_locations.rs`). The runtime reads a site as
-`stdLocations().<family>.<site>`, and reading it before the table is set throws. A
+writes the runtime's table as one constant per site, a `StdSite` of its file, line and column
+(`mirror/typescript/src/lang/std-locations.ts`, from `mirror/kernel/typescript-locations.ts`),
+which the runtime code that reports the site imports, so that a bundle keeps only the sites the
+program reaches. The program places them: its crate writes a module of its own,
+`<crate>.std-locations.ts` beside its island's loader, which every module of the crate imports
+first, as any of them may be the first one loaded (`rydshift_typescript/src/std_locations.rs`),
+and which sets where its build read the library's source (`Location.setStd`). The runtime reads
+a site as `stdAt(SITE)` (`lang/std-site.ts`), which places it once per placement, and reading
+one before the program set its source throws; Vitest's setup places every site at the tests' own
+location. Generated code declares each site it hands as a constant of its module
+(`Location.librarySite`, `Location.compiledSite`) and reads it with `Location.stdAt`, as a
+dependency is compiled without the program's source. A
 `#[track_caller]` async body reads its caller as `Future.caller()`: the location of the poll
 resuming it, which `poll` records while the body runs.
 

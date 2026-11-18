@@ -2,7 +2,42 @@ import type { Ordering } from "../cmp/index.ts";
 import { FORMATTED, LITERAL, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import type { Buffer } from "../vec/capacity.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	CHAIN_COUNT_FIRST,
+	CHAIN_COUNT_SECOND,
+	CHAIN_LAST_FIRST,
+	CHAIN_LAST_SECOND,
+	CLONED_FOLD_CLONE,
+	CLONED_ITEM_CLONE,
+	CLONED_OPTION_CLONE,
+	CLONED_RFOLD_CLONE,
+	CLONED_TRY_FOLD_CLONE,
+	COPIED_COUNT_SOURCE,
+	COPIED_LAST_SOURCE,
+	CYCLE_ADVANCE_BY_CLONE,
+	CYCLE_NEXT_CLONE,
+	CYCLE_TRY_FOLD_CLONE,
+	ENUMERATE_COUNT_SOURCE,
+	EXACT_SIZE_ADVANCE_BACK_BY,
+	EXACT_SIZE_ITERATOR_LEN,
+	FLATTEN_COUNT_INNER,
+	FLATTEN_LAST_INNER,
+	FUSE_COUNT_SOURCE,
+	FUSE_LAST_SOURCE,
+	ITERATOR_NTH_ADVANCE_BY,
+	ITERATOR_NTH_BACK_ADVANCE_BACK_BY,
+	MAP_CLOSURE_CALL,
+	PEEKABLE_COUNT_PEEKED,
+	PEEKABLE_COUNT_SOURCE,
+	PEEKABLE_LAST_SOURCE,
+	PEEKABLE_NEXT_IF_EQ,
+	REPEAT_NEXT_CLONE,
+	REPEAT_NNEXT_CLONE,
+	SKIP_COUNT_SOURCE,
+	SKIP_LAST_SOURCE,
+	ZIP_NEXT_BACK_MISMATCH,
+} from "../lang/std-locations.ts";
 import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
@@ -364,7 +399,7 @@ export abstract class Iter<T> implements Iterable<T> {
     const [lower, upper] = this.sizeHint();
     if (!isPresent(upper) || unwrapSome(upper) !== lower) {
       const left = isPresent(upper) ? `Some(${unwrapSome(upper)})` : "None";
-      panic(`assertion \`left == right\` failed\n  left: ${left}\n right: Some(${lower})`, FORMATTED, "report", stdLocations().iterators.exactSizeIteratorLen);
+      panic(`assertion \`left == right\` failed\n  left: ${left}\n right: Some(${lower})`, FORMATTED, "report", stdAt(EXACT_SIZE_ITERATOR_LEN));
     }
     return lower;
   }
@@ -422,12 +457,12 @@ export abstract class Iter<T> implements Iterable<T> {
 
   /** The item `index` places on, each one before it dropped with `dropItem` or as the source would. */
   nth(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.advanceBy(index, dropItem, stdLocations().iterators.iteratorNthAdvanceBy) === 0 ? this.next() : null;
+    return this.advanceBy(index, dropItem, stdAt(ITERATOR_NTH_ADVANCE_BY)) === 0 ? this.next() : null;
   }
 
   /** As `nth`, from the back. */
   nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.advanceBackBy(index, dropItem, stdLocations().iterators.iteratorNthBackAdvanceBackBy) === 0
+    return this.advanceBackBy(index, dropItem, stdAt(ITERATOR_NTH_BACK_ADVANCE_BACK_BY)) === 0
       ? pullBack(this)
       : null;
   }
@@ -1102,7 +1137,7 @@ export class RepeatIter<T> extends Iter<T> {
     return true;
   }
   next(): Option<T> {
-    return some(this.cloneRecord.clone(this.value, stdLocations().iterators.repeatNextClone));
+    return some(this.cloneRecord.clone(this.value, stdAt(REPEAT_NEXT_CLONE)));
   }
   override nextBack(): Option<T> {
     return some(this.cloneRecord.clone(this.value));
@@ -1163,7 +1198,7 @@ export class RepeatNIter<T> extends Iter<T> implements DoubleEndedIter<T> {
     const held = this.held;
     if (held === null) return null;
     if (held.remaining > 1) {
-      const copy = this.cloneRecord.clone(held.value, stdLocations().iterators.repeatNNextClone);
+      const copy = this.cloneRecord.clone(held.value, stdAt(REPEAT_NNEXT_CLONE));
       held.remaining -= 1;
       return some(copy);
     }
@@ -1277,11 +1312,11 @@ export class MapIter<T, U> extends Iter<U> {
   }
   next(): Option<U> {
     const value = this.source.next();
-    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.mapClosureCall)) : null;
+    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdAt(MAP_CLOSURE_CALL))) : null;
   }
   override nextBack(): Option<U> {
     const value = pullBack(this.source);
-    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.mapClosureCall)) : null;
+    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdAt(MAP_CLOSURE_CALL))) : null;
   }
   override sizeHint(): [number, Option<number>] {
     return this.source.sizeHint();
@@ -1296,13 +1331,13 @@ export class MapIter<T, U> extends Iter<U> {
     return this.source.access;
   }
   override itemAt(index: number): U {
-    return this.mapped(this.source.itemAt(index), () => stdLocations().iterators.clonedItemClone);
+    return this.mapped(this.source.itemAt(index), () => stdAt(CLONED_ITEM_CLONE));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedFoldClone))),
+        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_FOLD_CLONE)))),
       () => dropClosure(this.mapper),
     );
   }
@@ -1310,15 +1345,15 @@ export class MapIter<T, U> extends Iter<U> {
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedRfoldClone))),
+        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_RFOLD_CLONE)))),
       () => dropClosure(this.mapper),
     );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
-    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedTryFoldClone)));
+    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))));
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
-    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedTryFoldClone)));
+    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))));
   }
   override drop(): undefined {
     return droppedWith(this.source, this.mapper);
@@ -1368,10 +1403,10 @@ export class CopiedIter<T> extends MapIter<T, T> {
     return new CopiedIter(source, mapper);
   }
   override count(dropItem?: (value: T) => void): number {
-    return this.source.count(dropItem, stdLocations().iterators.copiedCountSource);
+    return this.source.count(dropItem, stdAt(COPIED_COUNT_SOURCE));
   }
   override last(dropItem?: (value: T) => void): Option<T> {
-    const value = this.source.last(dropItem, stdLocations().iterators.copiedLastSource);
+    const value = this.source.last(dropItem, stdAt(COPIED_LAST_SOURCE));
     return isPresent(value) ? some(this.mapper(unwrapSome(value))) : null;
   }
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
@@ -1388,7 +1423,7 @@ export class ClonedIter<T> extends MapIter<T, T> {
   ) {
     super(
       source,
-      (value) => cloneRecord.clone(value, stdLocations().iterators.clonedOptionClone),
+      (value) => cloneRecord.clone(value, stdAt(CLONED_OPTION_CLONE)),
       (value, at) => cloneRecord.clone(value, at),
     );
   }
@@ -1609,7 +1644,7 @@ export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[
     return this.source.advanceBackBy(count, this.sourceGlue(dropItem));
   }
   override count(dropItem?: (value: [C, T]) => void): number {
-    return this.source.count(this.sourceGlue(dropItem), stdLocations().iterators.enumerateCountSource);
+    return this.source.count(this.sourceGlue(dropItem), stdAt(ENUMERATE_COUNT_SOURCE));
   }
   override sizeHint(): [number, Option<number>] {
     return this.source.sizeHint();
@@ -1796,7 +1831,7 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
     const right = pullBack(this.right);
     if (isPresent(left) && isPresent(right)) return some([unwrapSome(left), unwrapSome(right)]);
     if (!isPresent(left) && !isPresent(right)) return null;
-    return panic("internal error: entered unreachable code", LITERAL, "report", stdLocations().iterators.zipNextBackMismatch);
+    return panic("internal error: entered unreachable code", LITERAL, "report", stdAt(ZIP_NEXT_BACK_MISMATCH));
   }
   override len(): number {
     return this.positional ? this.length - this.index : Math.min(this.left.len(), this.right.len());
@@ -1881,18 +1916,16 @@ export class ChainIter<T> extends Iter<T> {
     const second = this.second;
     this.first = null;
     this.second = null;
-    const sites = stdLocations().iterators;
-    const firstCount = owningRest(second, () => first?.count(dropItem, sites.chainCountFirst) ?? 0);
-    return firstCount + (second?.count(dropItem, sites.chainCountSecond) ?? 0);
+    const firstCount = owningRest(second, () => first?.count(dropItem, stdAt(CHAIN_COUNT_FIRST)) ?? 0);
+    return firstCount + (second?.count(dropItem, stdAt(CHAIN_COUNT_SECOND)) ?? 0);
   }
   override last(dropItem?: (value: T) => void): Option<T> {
     const first = this.first;
     const second = this.second;
     this.first = null;
     this.second = null;
-    const sites = stdLocations().iterators;
-    const firstLast: Option<T> = owningRest(second, (): Option<T> => (first === null ? null : first.last(dropItem, sites.chainLastFirst)));
-    const secondLast: Option<T> = second === null ? null : second.last(dropItem, sites.chainLastSecond);
+    const firstLast: Option<T> = owningRest(second, (): Option<T> => (first === null ? null : first.last(dropItem, stdAt(CHAIN_LAST_FIRST))));
+    const secondLast: Option<T> = second === null ? null : second.last(dropItem, stdAt(CHAIN_LAST_SECOND));
     if (isPresent(secondLast)) {
       if (isPresent(firstLast)) this.release(unwrapSome<T>(firstLast), dropItem);
       return secondLast;
@@ -2226,14 +2259,14 @@ export class SkipIter<T> extends Iter<T> {
       this.drop();
       return 0;
     }
-    return this.source.count(dropItem, stdLocations().iterators.skipCountSource);
+    return this.source.count(dropItem, stdAt(SKIP_COUNT_SOURCE));
   }
   override last(dropItem?: (value: T) => void): Option<T> {
     if (!owning(this, () => this.skipped())) {
       this.drop();
       return null;
     }
-    return this.source.last(dropItem, stdLocations().iterators.skipLastSource);
+    return this.source.last(dropItem, stdAt(SKIP_LAST_SOURCE));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     const passing = this.skipped();
@@ -2289,7 +2322,7 @@ export class SkipIter<T> extends Iter<T> {
   }
   override advanceBackBy(count: number, dropItem?: (value: T) => void): number {
     const taken = Math.min(this.len(), count);
-    if (this.source.advanceBackBy(taken, dropItem) !== 0) panic("ExactSizeIterator contract violation", LITERAL, "report", stdLocations().iterators.exactSizeAdvanceBackBy);
+    if (this.source.advanceBackBy(taken, dropItem) !== 0) panic("ExactSizeIterator contract violation", LITERAL, "report", stdAt(EXACT_SIZE_ADVANCE_BACK_BY));
     return count - taken;
   }
   override discard(value: T): undefined {
@@ -2934,7 +2967,7 @@ export class Flattening<S, T> extends Iter<T> {
         return counted + 1;
       });
     }
-    return this.innerFold(0, (counted, iterator) => counted + iterator.count(dropItem, stdLocations().iterators.flattenCountInner));
+    return this.innerFold(0, (counted, iterator) => counted + iterator.count(dropItem, stdAt(FLATTEN_COUNT_INNER)));
   }
   override last(dropItem?: (value: T) => void): Option<T> {
     const keep = (previous: Option<T>, latest: Option<T>): Option<T> => {
@@ -2948,7 +2981,7 @@ export class Flattening<S, T> extends Iter<T> {
       if (source === null) return null;
       return source.fold<Option<T>>(null, (previous, value) => keep(previous, this.only(value)));
     }
-    return this.innerFold<Option<T>>(null, (previous, iterator) => keep(previous, iterator.last(dropItem, stdLocations().iterators.flattenLastInner)));
+    return this.innerFold<Option<T>>(null, (previous, iterator) => keep(previous, iterator.last(dropItem, stdAt(FLATTEN_LAST_INNER))));
   }
   override drop(): undefined {
     const outer = this.source;
@@ -3158,10 +3191,10 @@ export class FuseIter<T> extends Iter<T> {
     return this.source.itemAt(index);
   }
   override count(dropItem?: (value: T) => void): number {
-    return this.source === null ? 0 : this.source.count(dropItem, stdLocations().iterators.fuseCountSource);
+    return this.source === null ? 0 : this.source.count(dropItem, stdAt(FUSE_COUNT_SOURCE));
   }
   override last(dropItem?: (value: T) => void): Option<T> {
-    return this.source === null ? null : this.source.last(dropItem, stdLocations().iterators.fuseLastSource);
+    return this.source === null ? null : this.source.last(dropItem, stdAt(FUSE_LAST_SOURCE));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     return this.source === null ? initial : this.source.fold(initial, folder);
@@ -3215,13 +3248,13 @@ export class CycleIter<T> extends Iter<T> {
   next(): Option<T> {
     const value = this.running.next();
     if (isPresent(value)) return value;
-    this.restart(stdLocations().iterators.cycleNextClone);
+    this.restart(stdAt(CYCLE_NEXT_CLONE));
     return this.running.next();
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     let flow = this.running.tryFold(initial, folder);
     if (flow.tag === "Break") return flow;
-    this.restart(stdLocations().iterators.cycleTryFoldClone);
+    this.restart(stdAt(CYCLE_TRY_FOLD_CLONE));
     let empty = true;
     flow = this.running.tryFold(flow[0], (accumulated, value) => {
       empty = false;
@@ -3229,7 +3262,7 @@ export class CycleIter<T> extends Iter<T> {
     });
     if (flow.tag === "Break" || empty) return flow;
     for (;;) {
-      this.restart(stdLocations().iterators.cycleTryFoldClone);
+      this.restart(stdAt(CYCLE_TRY_FOLD_CLONE));
       flow = this.running.tryFold(flow[0], folder);
       if (flow.tag === "Break") return flow;
     }
@@ -3237,7 +3270,7 @@ export class CycleIter<T> extends Iter<T> {
   override advanceBy(count: number, dropItem?: (value: T) => void): number {
     let left = this.running.advanceBy(count, dropItem);
     while (left > 0) {
-      this.restart(stdLocations().iterators.cycleAdvanceByClone);
+      this.restart(stdAt(CYCLE_ADVANCE_BY_CLONE));
       const rest = this.running.advanceBy(left, dropItem);
       if (rest === 0 || rest === left) return rest;
       left = rest;
@@ -3290,17 +3323,17 @@ export class Peekable<T> extends Iter<T> {
     return null;
   }
   nextIfEq(expected: T, eq: PartialEq<T>): Option<T> {
-    return this.nextIf((value) => eq.eq(value, expected, stdLocations().iterators.peekableNextIfEq));
+    return this.nextIf((value) => eq.eq(value, expected, stdAt(PEEKABLE_NEXT_IF_EQ)));
   }
   override count(dropItem?: (value: T) => void): number {
     const held = this.taken();
-    if (held === undefined) return this.source.count(dropItem, stdLocations().iterators.peekableCountSource);
+    if (held === undefined) return this.source.count(dropItem, stdAt(PEEKABLE_COUNT_SOURCE));
     if (!isPresent(held.value)) {
       this.drop();
       return 0;
     }
     this.release(unwrapSome(held.value), dropItem);
-    return 1 + this.source.count(dropItem, stdLocations().iterators.peekableCountPeeked);
+    return 1 + this.source.count(dropItem, stdAt(PEEKABLE_COUNT_PEEKED));
   }
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
     const held = this.taken();
@@ -3316,7 +3349,7 @@ export class Peekable<T> extends Iter<T> {
       this.drop();
       return null;
     }
-    const latest = owning(this, () => this.source.last(dropItem, stdLocations().iterators.peekableLastSource), () => {
+    const latest = owning(this, () => this.source.last(dropItem, stdAt(PEEKABLE_LAST_SOURCE)), () => {
       if (held !== undefined && isPresent(held.value)) this.release(unwrapSome(held.value), dropItem);
     });
     if (isPresent(latest)) {

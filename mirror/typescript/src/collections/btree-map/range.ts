@@ -5,7 +5,15 @@ import { uncounted } from "../../iter/sources.ts";
 import type { UncountedIter } from "../../iter/iter.ts";
 import { FORMATTED, panic } from "../../lang/panic.ts";
 import type { Ref } from "../../lang/ref.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	BTREE_RANGE_EQUAL_COMPARE,
+	BTREE_RANGE_EQUAL_EXCLUDED,
+	BTREE_RANGE_GREATER_COMPARE,
+	BTREE_RANGE_REVERSED,
+	BTREE_SET_RANGE_EQUAL_EXCLUDED,
+	BTREE_SET_RANGE_REVERSED,
+} from "../../lang/std-locations.ts";
 import type { PartialEq, PartialOrd } from "../../lang/traits.ts";
 import { type Bound, endOf, startOf } from "../../ops/bound.ts";
 import type { RangeBounds } from "../../ops/range.ts";
@@ -60,13 +68,12 @@ function rangeHandles<K, V>(
   if (self.root === null) return [];
   const start = startOf(bounds);
   const end = endOf(bounds);
-  const sites = stdLocations().collections;
   const map = collectionName === "BTreeMap";
-  if (start.tag === "Excluded" && end.tag === "Excluded" && equal.eq(start[0], end[0], sites.btreeRangeEqualCompare)) {
-    panic(`range start and end are equal and excluded in ${collectionName}`, FORMATTED, "report", map ? sites.btreeRangeEqualExcluded : sites.btreeSetRangeEqualExcluded);
+  if (start.tag === "Excluded" && end.tag === "Excluded" && equal.eq(start[0], end[0], stdAt(BTREE_RANGE_EQUAL_COMPARE))) {
+    panic(`range start and end are equal and excluded in ${collectionName}`, FORMATTED, "report", map ? stdAt(BTREE_RANGE_EQUAL_EXCLUDED) : stdAt(BTREE_SET_RANGE_EQUAL_EXCLUDED));
   }
-  if (start.tag !== "Unbounded" && end.tag !== "Unbounded" && greaterThan(order, start[0], end[0], sites.btreeRangeGreaterCompare)) {
-    panic(`range start is greater than range end in ${collectionName}`, FORMATTED, "report", map ? sites.btreeRangeReversed : sites.btreeSetRangeReversed);
+  if (start.tag !== "Unbounded" && end.tag !== "Unbounded" && greaterThan(order, start[0], end[0], stdAt(BTREE_RANGE_GREATER_COMPARE))) {
+    panic(`range start is greater than range end in ${collectionName}`, FORMATTED, "report", map ? stdAt(BTREE_RANGE_REVERSED) : stdAt(BTREE_SET_RANGE_REVERSED));
   }
   const edges = leafEdgesSpanning(self.root, searchBound(start), searchBound(end), compareOf(self));
   if (edges === null) return [];

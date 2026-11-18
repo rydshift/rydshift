@@ -1,56 +1,26 @@
 //! The locations of panics raised inside the standard library rather than at a tracked caller.
 //!
-//! Each is a constant of the toolchain (`table.rs`, which `pixi run generate:locations` writes
-//! from the location oracle). Code compiled with the standard library is named as rustc's build
-//! named it; code the program instantiates is named from where this session reads the library's
-//! source, which the session's own source map says.
-
-mod table;
+//! Each is a constant of the toolchain (`rydshift_ir::std_sites::location`, which `pixi run
+//! generate:locations` writes from the location oracle). Code compiled with the standard library
+//! is named as rustc's build named it; code the program instantiates is named from where this
+//! session reads the library's source, which the session's own source map says, and which the
+//! crate carries.
 
 use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::CRATE_DEF_ID;
 use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::RemapPathScopeComponents;
 use rydshift_ir::call::{PayloadIdentities, TypeIdentity};
-use rydshift_ir::std_sites::{CollectionsSite, IteratorsSite, LibrarySite, SlicesSite, TextSite};
-use rydshift_ir::symbol::{PanicLocation, StdPanicSite};
+use rydshift_ir::std_sites::COMMIT;
 
 use super::Resolver;
-use table::COMMIT;
-
-/// Where a site's file is.
-pub(super) enum File {
-    /// Compiled with the standard library: named as rustc's build named it.
-    Compiled(&'static str),
-    /// Instantiated by the program: its path in the library's source, named from where the
-    /// session reads that source.
-    Library(&'static str),
-}
 
 /// The file of `core::panicking::panic`, whose name says where the session reads the source.
 const PANICKING: &str = "library/core/src/panicking.rs";
 
-/// Every site of every family, in each family's order.
-fn sites() -> impl Iterator<Item = StdPanicSite> {
-    let collections = CollectionsSite::ALL
-        .iter()
-        .copied()
-        .map(StdPanicSite::Collections);
-    let slices = SlicesSite::ALL.iter().copied().map(StdPanicSite::Slices);
-    let iterators = IteratorsSite::ALL
-        .iter()
-        .copied()
-        .map(StdPanicSite::Iterators);
-    let text = TextSite::ALL.iter().copied().map(StdPanicSite::Text);
-    let library = LibrarySite::ALL.iter().copied().map(StdPanicSite::Library);
-    collections
-        .chain(slices)
-        .chain(iterators)
-        .chain(text)
-        .chain(library)
-}
-
-pub(super) fn resolve(resolver: &Resolver<'_>) -> Vec<(StdPanicSite, PanicLocation)> {
+/// Where the session reads the standard library's source, which the file of each of its panics
+/// the program instantiates is below, when the table was written for this rustc.
+pub(super) fn resolve(resolver: &Resolver<'_>) -> Option<String> {
     let tcx = resolver.tcx;
     let crate_span = tcx.def_span(CRATE_DEF_ID);
     let version = rustc_interface::util::rustc_version_str().unwrap_or_default();
@@ -61,25 +31,16 @@ pub(super) fn resolve(resolver: &Resolver<'_>) -> Vec<(StdPanicSite, PanicLocati
                 "rydshift: the standard library's panic locations were written for rustc {COMMIT}, not {version}: run `pixi run generate:locations`"
             ),
         );
-        return Vec::new();
+        return None;
     }
-    let Some(base) = source_base(tcx) else {
+    let base = source_base(tcx);
+    if base.is_none() {
         resolver.error(
             crate_span,
             "rydshift: the session names no source of the standard library's panic locations",
         );
-        return Vec::new();
-    };
-    sites()
-        .map(|site| {
-            let (file, line, column) = table::location(site);
-            let path = match file {
-                File::Compiled(path) => path.to_owned(),
-                File::Library(relative) => format!("{base}{relative}"),
-            };
-            (site, resolver.file_location(path, line, column))
-        })
-        .collect()
+    }
+    base
 }
 
 /// rustc's identities of `&'static str` and `String`, the types the runtime makes a panic's

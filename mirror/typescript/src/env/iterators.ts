@@ -8,7 +8,8 @@ import { render } from "../fmt/text.ts";
 import { Iter } from "../iter/iter.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { ENV_ARGS_NEXT, ENV_ARGS_NEXT_BACK, ENV_VARS_KEY, ENV_VARS_VALUE } from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
@@ -62,12 +63,12 @@ export class Args<T> extends Iter<T> {
 
 	next(): Option<T> {
 		const next = this.inner.next();
-		return next === null ? null : some(unwrapped(next, this.holding, stdLocations().library.envArgsNext));
+		return next === null ? null : some(unwrapped(next, this.holding, stdAt(ENV_ARGS_NEXT)));
 	}
 
 	override nextBack(): Option<T> {
 		const last = this.inner.nextBack();
-		return last === null ? null : some(unwrapped(last, this.holding, stdLocations().library.envArgsNextBack));
+		return last === null ? null : some(unwrapped(last, this.holding, stdAt(ENV_ARGS_NEXT_BACK)));
 	}
 
 	override sizeHint(): [number, Option<number>] {
@@ -100,9 +101,8 @@ export class Vars<T> extends Iter<[T, T]> {
 	next(): Option<[T, T]> {
 		const next = this.inner.next();
 		if (next === null) return null;
-		const library = stdLocations().library;
-		const key = unwrapped(next[0], this.holding, library.envVarsKey);
-		return [key, unwrapped(next[1], this.holding, library.envVarsValue)];
+		const key = unwrapped(next[0], this.holding, stdAt(ENV_VARS_KEY));
+		return [key, unwrapped(next[1], this.holding, stdAt(ENV_VARS_VALUE))];
 	}
 
 	override sizeHint(): [number, Option<number>] {

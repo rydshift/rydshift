@@ -11,7 +11,8 @@ import { SliceMut } from "./slice-mut.ts";
 import { bufferOf } from "./capacity.ts";
 import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { SLICE_CONTAINS_COMPARE } from "../lang/std-locations.ts";
 import type { Integer } from "../num/integer/spec.ts";
 
 /** `&mut [T]`: a whole array, or a view of part of one. */
@@ -204,7 +205,7 @@ export function contains<T>(
   eq: PartialEq<T>,
 ): boolean {
   for (const value of values) {
-    if (eq.eq(value, target, stdLocations().slices.sliceContainsCompare)) {
+    if (eq.eq(value, target, stdAt(SLICE_CONTAINS_COMPARE))) {
       return true;
     }
   }

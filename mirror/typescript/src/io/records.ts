@@ -5,7 +5,8 @@ import type { Formatter } from "../fmt/fmt.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { ref } from "../lang/ref.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { CURSOR_CLONE_FROM_INNER, CURSOR_CLONE_INNER, CURSOR_EQ_INNER } from "../lang/std-locations.ts";
 import type { Clone, Debug, Default, PartialEq } from "../lang/traits.ts";
 import { DebugBool } from "../bool/bool.ts";
 import { I64, U8, U64 } from "../num/integer/index.ts";
@@ -34,9 +35,9 @@ export function CursorDebug<T>(inner: Debug<T>): Debug<Cursor<T>> {
  * holds from the source's, in place. */
 export function CursorClone<T>(inner: Clone<T>): Clone<Cursor<T>> {
 	return {
-		clone: (cursor) => new Cursor(inner.clone(cursor.inner, stdLocations().library.cursorCloneInner), cursor.pos),
+		clone: (cursor) => new Cursor(inner.clone(cursor.inner, stdAt(CURSOR_CLONE_INNER)), cursor.pos),
 		cloneFrom: (target: Cursor<T>, source: Cursor<T>) => {
-			const at = stdLocations().library.cursorCloneFromInner;
+			const at = stdAt(CURSOR_CLONE_FROM_INNER);
 			const cloneFrom = inner.cloneFrom;
 			if (cloneFrom !== undefined) {
 				cloneFrom(ref(() => target.inner, (value: T) => { target.inner = value; }), source.inner, at);
@@ -53,7 +54,7 @@ export function CursorClone<T>(inner: Clone<T>): Clone<Cursor<T>> {
 export function CursorPartialEq<T>(inner: PartialEq<T>): PartialEq<Cursor<T>> {
 	return {
 		eq: (left, right) =>
-			inner.eq(left.inner, right.inner, stdLocations().library.cursorEqInner) && left.pos === right.pos,
+			inner.eq(left.inner, right.inner, stdAt(CURSOR_EQ_INNER)) && left.pos === right.pos,
 	};
 }
 

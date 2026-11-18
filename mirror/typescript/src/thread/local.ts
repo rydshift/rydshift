@@ -21,7 +21,8 @@ import { err, ok } from "../result/result.ts";
 import { FORMATTED, panic, unwinding } from "../lang/panic.ts";
 import type { Glue } from "../lang/closure.ts";
 import { atMainThreadEnd } from "../process/main-thread-end.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { REF_CELL_THREAD_LOCAL, THREAD_LOCAL_ACCESS } from "../lang/std-locations.ts";
 import type { Result } from "../result/index.ts";
 import type { Debug, Default, Display } from "../lang/traits.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
@@ -102,7 +103,7 @@ function accessPanic(): never {
 		"cannot access a Thread Local Storage value during or after destruction: AccessError",
 		FORMATTED,
 		"report",
-		stdLocations().library.threadLocalAccess,
+		stdAt(THREAD_LOCAL_ACCESS),
 	);
 }
 
@@ -180,7 +181,7 @@ export function setRefCell<T>(key: LocalKey<RefCell<T>>, value: T, dropValue?: G
 	if (!slot.alive) return refusedSet(key, () => newRefCell(value));
 	let previous: T;
 	try {
-		previous = replaceRefCell(slot.value, value, stdLocations().library.refCellThreadLocal);
+		previous = replaceRefCell(slot.value, value, stdAt(REF_CELL_THREAD_LOCAL));
 	} catch (error) {
 		if (dropValue !== undefined) unwinding(error, () => dropValue(value));
 		throw error;
@@ -193,12 +194,12 @@ export function takeRefCellKey<T>(key: LocalKey<RefCell<T>>, defaultRecord: Defa
 }
 
 export function replaceRefCellKey<T>(key: LocalKey<RefCell<T>>, value: T): T {
-	return replaceRefCell(valueOf(key), value, stdLocations().library.refCellThreadLocal);
+	return replaceRefCell(valueOf(key), value, stdAt(REF_CELL_THREAD_LOCAL));
 }
 
 /** `with_borrow`: `body` handed the value under a shared borrow, given back however it ends. */
 export function withBorrow<T, R>(key: LocalKey<RefCell<T>>, body: (value: T) => R): R {
-	const guard = borrowRefCell(valueOf(key), stdLocations().library.refCellThreadLocal);
+	const guard = borrowRefCell(valueOf(key), stdAt(REF_CELL_THREAD_LOCAL));
 	try {
 		return body(guard.v);
 	} finally {
@@ -208,7 +209,7 @@ export function withBorrow<T, R>(key: LocalKey<RefCell<T>>, body: (value: T) => 
 
 /** `with_borrow_mut` of a value-like value: `body` handed the guard, which is the place of it. */
 export function withBorrowMut<T, R>(key: LocalKey<RefCell<T>>, body: (place: BorrowRefMut<T>) => R): R {
-	const guard = borrowMut(valueOf(key), stdLocations().library.refCellThreadLocal);
+	const guard = borrowMut(valueOf(key), stdAt(REF_CELL_THREAD_LOCAL));
 	try {
 		return body(guard);
 	} finally {
@@ -218,7 +219,7 @@ export function withBorrowMut<T, R>(key: LocalKey<RefCell<T>>, body: (place: Bor
 
 /** `with_borrow_mut` of an object, which is its own mutable borrow. */
 export function withBorrowMutObject<T, R>(key: LocalKey<RefCell<T>>, body: (value: T) => R): R {
-	const guard = borrowMut(valueOf(key), stdLocations().library.refCellThreadLocal);
+	const guard = borrowMut(valueOf(key), stdAt(REF_CELL_THREAD_LOCAL));
 	try {
 		return body(guard.v);
 	} finally {

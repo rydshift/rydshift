@@ -15,7 +15,13 @@ import type { Ordering } from "../cmp/index.ts";
 import { checked } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	PARTIAL_EQ_NE_EQ,
+	SLICE_NE_ELEMENT,
+	SLICE_PARTIAL_COMPARE_ELEMENT,
+	VEC_CLONE_ELEMENT,
+} from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { layoutOf, made } from "./capacity.ts";
 import type { Location } from "../lang/location.ts";
@@ -64,14 +70,14 @@ export function map<T, U>(
   return made;
 }
 
-export function PartialEq<T, U = T>(element: PartialEq<T, U>, site: Location = stdLocations().slices.sliceNeElement): PartialEq<T[], U[]> {
+export function PartialEq<T, U = T>(element: PartialEq<T, U>, site: Location = stdAt(SLICE_NE_ELEMENT)): PartialEq<T[], U[]> {
   return {
     eq: (left, right) =>
       left.length === right.length &&
       !left.some((value, index) => {
         const other = checked(right, index);
         return element.ne === undefined
-          ? !element.eq(value, other, stdLocations().library.partialEqNeEq)
+          ? !element.eq(value, other, stdAt(PARTIAL_EQ_NE_EQ))
           : element.ne(value, other, site);
       }),
   };
@@ -85,7 +91,7 @@ export function PartialOrd<T>(element: PartialOrd<T>): PartialOrd<T[]> {
         const ordering = element.partialCmp(
           checked(left, index),
           checked(right, index),
-          stdLocations().slices.slicePartialCompareElement,
+          stdAt(SLICE_PARTIAL_COMPARE_ELEMENT),
         );
         if (ordering === null || ordering !== "Equal") return ordering;
       }
@@ -115,7 +121,7 @@ export function Hash<T>(element: Hash<T>): Hash<T[]> {
 
 /** Each element cloned in order; a clone that panics drops the clones already made. */
 /** A clone has room for exactly what it holds, as `to_vec` makes it. */
-export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void, site: Location = stdLocations().collections.vecCloneElement): Clone<T[]> {
+export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void, site: Location = stdAt(VEC_CLONE_ELEMENT)): Clone<T[]> {
   return {
     clone: (values) => made(cloneEach(values, (value) => element.clone(value, site), dropElement), layoutOf(values)),
   };

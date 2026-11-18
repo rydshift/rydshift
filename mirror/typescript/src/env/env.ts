@@ -6,7 +6,8 @@
 import { render } from "../fmt/text.ts";
 import { Display as IoErrorDisplay, IoError } from "../io/error.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { ENV_REMOVE_VAR, ENV_SET_VAR } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import type { Iter } from "../iter/iter.ts";
@@ -105,7 +106,7 @@ export function setVariable(key: readonly number[], value: readonly number[]): u
 			`failed to set environment variable \`${render(key, DebugOsStr.fmt)}\` to \`${render(value, DebugOsStr.fmt)}\`: ${described}`,
 			FORMATTED,
 			"report",
-			stdLocations().library.envSetVar,
+			stdAt(ENV_SET_VAR),
 		);
 	}
 	variables().set(keyOf(key), [toOsString(key), toOsString(value)]);
@@ -123,7 +124,7 @@ export function removeVariable(key: readonly number[]): undefined {
 			`failed to remove environment variable \`${render(key, DebugOsStr.fmt)}\`: ${described}`,
 			FORMATTED,
 			"report",
-			stdLocations().library.envRemoveVar,
+			stdAt(ENV_REMOVE_VAR),
 		);
 	}
 	variables().delete(keyOf(key));

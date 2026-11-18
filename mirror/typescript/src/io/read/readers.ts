@@ -6,7 +6,8 @@ import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
 import { asSlices, slot, type VecDeque } from "../../collections/vec-deque/vec-deque.ts";
 import { clear as clearDeque } from "../../collections/vec-deque/moves.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { SLICE_BUF_READ_CONSUME, VEC_DEQUE_DRAIN_RANGE } from "../../lang/std-locations.ts";
 import type { Result } from "../../result/index.ts";
 import { err, ok } from "../../result/result.ts";
 import { extendFromSlice } from "../../vec/basics.ts";
@@ -79,7 +80,7 @@ export const SliceBufRead: BufReadRecord<Ref<Slice<number>>> = {
 				`range start index ${count} out of range for slice of length ${length(held)}`,
 				LITERAL,
 				"report",
-				stdLocations().text.sliceBufReadConsume,
+				stdAt(SLICE_BUF_READ_CONSUME),
 			),
 		);
 		reader.v = sliceMut(held, start, length(held));
@@ -375,7 +376,7 @@ export const DequeBufRead: BufReadRecord<VecDeque<number>> = {
 				`range end index ${count} out of range for slice of length ${deque.len}`,
 				FORMATTED,
 				"report",
-				stdLocations().collections.vecDequeDrainRange,
+				stdAt(VEC_DEQUE_DRAIN_RANGE),
 			),
 		);
 		return drainedFront(deque, end);

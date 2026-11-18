@@ -357,7 +357,7 @@ each panic as it begins, with where it began (`PanicHookInfo`, `lang/panic.ts`):
 own `panic!`, `panic_any` and assertions hand their location, a `#[track_caller]` function or
 closure takes its caller's as its last parameter before its glue (`caller0`, `locations.rs`),
 and `Location::caller` is that location. The runtime's own panics carry the location their
-call was handed, or their site in the program's table of the standard library's
+call was handed, or their site of the standard library's, as the program places it
 (`docs/panic-locations.md`). A caught panic payload carries the optional dynamic layout that
 trait-object operations read. Rust's `Layout` is the memory-only `RustLayout`; `SortLayout`
 adds the traits, name and identity used when generated collections operate on an element type.

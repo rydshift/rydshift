@@ -8,7 +8,15 @@ import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.t
 import type { Glue } from "../lang/closure.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	LAZY_CELL_POISONED,
+	LAZY_LOCK_POISONED,
+	ONCE_CELL_CLONE_VALUE,
+	ONCE_CELL_REENTRANT_INIT,
+	ONCE_LOCK_CLONE_VALUE,
+	REF_EQ_VALUE,
+} from "../lang/std-locations.ts";
 import type { Clone, Debug, Default, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
@@ -110,7 +118,7 @@ function initialized<T>(
   if (cell.slot.full) {
     if (cell.kind === "lock") waitForever();
     try {
-      panic("reentrant init", LITERAL, "report", stdLocations().library.onceCellReentrantInit);
+      panic("reentrant init", LITERAL, "report", stdAt(ONCE_CELL_REENTRANT_INIT));
     } catch (thrown) {
       unwinding(thrown, () => {
         if (dropValue !== undefined) dropValue(value);
@@ -157,7 +165,7 @@ export function PartialEqOnce<T>(inner: PartialEq<T>): PartialEq<OnceCell<T>> {
   return {
     eq: (left, right) => {
       if (!left.slot.full || !right.slot.full) return left.slot.full === right.slot.full;
-      return inner.eq(left.slot.value, right.slot.value, stdLocations().library.refEqValue);
+      return inner.eq(left.slot.value, right.slot.value, stdAt(REF_EQ_VALUE));
     },
   };
 }
@@ -168,8 +176,8 @@ export function CloneOnce<T>(inner: Clone<T>): Clone<OnceCell<T>> {
     clone: (cell) => {
       if (!cell.slot.full) return newOnce(cell.kind);
       const site = cell.kind === "cell"
-        ? stdLocations().library.onceCellCloneValue
-        : stdLocations().library.onceLockCloneValue;
+        ? stdAt(ONCE_CELL_CLONE_VALUE)
+        : stdAt(ONCE_LOCK_CLONE_VALUE);
       return fromOnce(inner.clone(cell.slot.value, site), cell.kind);
     },
   };
@@ -243,14 +251,14 @@ function poisoned(kind: Kind): never {
       "LazyCell instance has previously been poisoned",
       LITERAL,
       "report",
-      stdLocations().library.lazyCellPoisoned,
+      stdAt(LAZY_CELL_POISONED),
     );
   }
   panic(
     "LazyLock instance has previously been poisoned",
     LITERAL,
     "report",
-    stdLocations().library.lazyLockPoisoned,
+    stdAt(LAZY_LOCK_POISONED),
   );
 }
 

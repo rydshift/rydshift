@@ -5,7 +5,8 @@ import type { Display as DisplayRecord } from "../lang/traits.ts";
 import type { Location } from "../lang/location.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { STRING_DISPLAY, STRING_FORMAT } from "../lang/std-locations.ts";
 import { from, newString, withCapacity } from "./basics.ts";
 import { grownCapacity } from "./capacity.ts";
 import { RustString } from "./rust-string.ts";
@@ -47,15 +48,15 @@ function driven(initial: RustString, write: (formatter: Formatter) => unknown, f
 
 export function format(argumentsValue: Arguments): RustString {
 	if (argumentsValue.args.length === 0 && argumentsValue.pieces.length <= 1) return from(argumentsValue.pieces[0] ?? "");
-	return driven(withCapacity(estimatedCapacity(argumentsValue)), (formatter) => writeFmt(formatter, argumentsValue), `${STREAM_DID_NOT}: Error`, stdLocations().text.stringFormat);
+	return driven(withCapacity(estimatedCapacity(argumentsValue)), (formatter) => writeFmt(formatter, argumentsValue), `${STREAM_DID_NOT}: Error`, stdAt(STRING_FORMAT));
 }
 
 export function shown<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown): RustString {
-	return driven(newString(), (formatter) => formatterFunction(value, formatter), `${STREAM_DID_NOT}: Error`, stdLocations().text.stringFormat);
+	return driven(newString(), (formatter) => formatterFunction(value, formatter), `${STREAM_DID_NOT}: Error`, stdAt(STRING_FORMAT));
 }
 
 export function display<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown): RustString {
-	return driven(newString(), (formatter) => formatterFunction(value, formatter), "a Display implementation returned an error unexpectedly: Error", stdLocations().text.stringDisplay);
+	return driven(newString(), (formatter) => formatterFunction(value, formatter), "a Display implementation returned an error unexpectedly: Error", stdAt(STRING_DISPLAY));
 }
 
 export function toString<T>(value: T, displayRecord: DisplayRecord<T>): RustString {

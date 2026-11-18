@@ -1,7 +1,8 @@
 // The standard library's adapters of a reader: `Take` and `Chain` with their records.
 import { LITERAL, panic } from "../../lang/panic.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { IO_TAKE_LIMIT } from "../../lang/std-locations.ts";
 import { some } from "../../option/option.ts";
 import type { Result } from "../../result/index.ts";
 import { err, ok } from "../../result/result.ts";
@@ -110,7 +111,7 @@ export function takeRead<T, R>(inner: IoReadRecord<R>, reach: Reach<T, R>): IoRe
 			const read = inner.read(held(take), sliceMut(buf, 0, max));
 			if (read.ok) {
 				if (BigInt(read.value) > take.limit) {
-					panic("number of read bytes exceeds limit", LITERAL, "report", stdLocations().text.ioTakeLimit);
+					panic("number of read bytes exceeds limit", LITERAL, "report", stdAt(IO_TAKE_LIMIT));
 				}
 				take.limit -= BigInt(read.value);
 			}

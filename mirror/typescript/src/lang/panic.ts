@@ -1,7 +1,8 @@
 import { abort, ProcessAbort, ProcessExit, writeStderr } from "../io/io.ts";
 import { drop as dropClosure } from "./closure.ts";
 import type { Location } from "./location.ts";
-import { stdLocations } from "./std-locations.ts";
+import { stdAt } from "./std-site.ts";
+import { PANIC_IN_CLEANUP, PANIC_SET_HOOK, PANIC_TAKE_HOOK } from "./std-locations.ts";
 
 /**
  * What a panic carries, as Rust's payload is chosen: the message of a `panic!` that formats
@@ -130,7 +131,7 @@ function runHook(info: PanicHookInfo, reports: boolean): undefined {
 
 /** `panic::set_hook`, which a thread that is panicking may not call: drops the hook it replaces. */
 export function setHook(hook: PanicHook): undefined {
-	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", stdLocations().library.panicSetHook);
+	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", stdAt(PANIC_SET_HOOK));
 	const replaced = installed;
 	installed = hook === defaultHook ? null : hook;
 	dropClosure(replaced);
@@ -139,7 +140,7 @@ export function setHook(hook: PanicHook): undefined {
 
 /** `panic::take_hook`: the installed hook, or the default one, leaving the default installed. */
 export function takeHook(): PanicHook {
-	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", stdLocations().library.panicTakeHook);
+	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", stdAt(PANIC_TAKE_HOOK));
 	const taken = installed ?? defaultHook;
 	installed = null;
 	return taken;
@@ -196,7 +197,7 @@ export function withCleanup<R>(body: () => R, finalizer: () => void): R {
  * reported as they began.
  */
 function abortInCleanup(): never {
-	if (reporting) writeStderr(panicReport("panic in a destructor during cleanup", stdLocations().library.panicInCleanup));
+	if (reporting) writeStderr(panicReport("panic in a destructor during cleanup", stdAt(PANIC_IN_CLEANUP)));
 	writeStderr("thread caused non-unwinding panic. aborting.\n");
 	return abort();
 }

@@ -2,7 +2,8 @@ import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { CYCLE_NEW_CLONE, FN_MUT_CALL_MUT, MAP_CLOSURE_CALL, STEP_BY_ZERO } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import { ByRefIter, ChainIter, ClonedIter, CopiedIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
 import { from } from "./sources.ts";
@@ -21,10 +22,10 @@ export function mapTracked<T, U>(
   self: Iter<T>, mapper: (value: T, caller: Location, traitCaller: Location) => U,
 ): MapIter<T, U> {
   const tracked = (value: T, caller: Location): U =>
-    mapper(value, caller, stdLocations().library.fnMutCallMut);
+    mapper(value, caller, stdAt(FN_MUT_CALL_MUT));
   return new MapIter(
     self,
-    (value: T): U => tracked(value, stdLocations().iterators.mapClosureCall),
+    (value: T): U => tracked(value, stdAt(MAP_CLOSURE_CALL)),
     tracked,
     mapper,
   );
@@ -85,7 +86,7 @@ export function mapWhile<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): 
 /** A step of zero panics, dropping the source, a parameter of Rust's `StepBy::new`. */
 export function stepBy<T>(self: Iter<T>, step: number, dropItem?: (value: T) => void): StepByIter<T> {
   if (!Number.isInteger(step) || step <= 0) {
-    withCleanup(() => panic("assertion failed: step != 0", LITERAL, "report", stdLocations().iterators.stepByZero), () => self.drop());
+    withCleanup(() => panic("assertion failed: step != 0", LITERAL, "report", stdAt(STEP_BY_ZERO)), () => self.drop());
   }
   return new StepByIter(self, step, dropItem);
 }
@@ -169,7 +170,7 @@ export function fuseFused<T>(self: Iter<T>): FuseIter<T> {
 
 /** `cycle`, given the record of `Clone` of the iterator's type. */
 export function cycle<T>(self: Iter<T>, cloneIterator: Clone<Iter<T>>): CycleIter<T> {
-  return new CycleIter(cloneIterator.clone(self, stdLocations().iterators.cycleNewClone), self, cloneIterator);
+  return new CycleIter(cloneIterator.clone(self, stdAt(CYCLE_NEW_CLONE)), self, cloneIterator);
 }
 
 export function cloned<U>(self: Iter<U>, cloneRecord: Clone<U>): ClonedIter<U> {

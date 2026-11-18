@@ -149,8 +149,10 @@ pub struct Crate {
     pub key: CrateKey,
     /// The files its panic locations name, in the order they were interned.
     pub source_files: Vec<String>,
-    /// Panics raised inside the standard library that the program's runtime may raise.
-    pub std_locations: Vec<(symbol::StdPanicSite, symbol::PanicLocation)>,
+    /// Where the session that compiled the crate reads the standard library's source, below which
+    /// the file of each of the library's own panics the program instantiates is
+    /// (`std_sites::location`): none in a dependency, as the program's crate places them.
+    pub std_source: Option<String>,
     /// The identities of the types a panic's payload is made of, which the crate that builds the
     /// program hands the runtime with its panic locations.
     pub payload_identities: Option<call::PayloadIdentities>,

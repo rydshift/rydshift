@@ -7,7 +7,18 @@ import { err, ok } from "../../result/result.ts";
 import type { Result } from "../../result/index.ts";
 import type { Integer } from "../../num/integer/spec.ts";
 import type { IntegerNamespace } from "../../num/integer/types.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	ATOMIC_ACQUIRE_STORE,
+	ATOMIC_ACQ_REL_FAILURE,
+	ATOMIC_ACQ_REL_LOAD,
+	ATOMIC_ACQ_REL_STORE,
+	ATOMIC_ACQ_REL_WEAK_FAILURE,
+	ATOMIC_FENCE_ORDERING,
+	ATOMIC_RELEASE_FAILURE,
+	ATOMIC_RELEASE_LOAD,
+	ATOMIC_RELEASE_WEAK_FAILURE,
+} from "../../lang/std-locations.ts";
 
 export type AtomicOrdering = "Relaxed" | "Release" | "Acquire" | "AcqRel" | "SeqCst";
 
@@ -51,13 +62,13 @@ export function newAtomicBool(value: boolean): AtomicCell<boolean> { return new 
 // Rust's atomics track no caller: an ordering an operation cannot have panics in the library,
 // each at the arm of its own.
 function checkLoad(ordering: AtomicOrdering): void {
-	if (ordering === "Release") panic("there is no such thing as a release load", LITERAL, "report", stdLocations().library.atomicReleaseLoad);
-	if (ordering === "AcqRel") panic("there is no such thing as an acquire-release load", LITERAL, "report", stdLocations().library.atomicAcqRelLoad);
+	if (ordering === "Release") panic("there is no such thing as a release load", LITERAL, "report", stdAt(ATOMIC_RELEASE_LOAD));
+	if (ordering === "AcqRel") panic("there is no such thing as an acquire-release load", LITERAL, "report", stdAt(ATOMIC_ACQ_REL_LOAD));
 }
 
 function checkStore(ordering: AtomicOrdering): void {
-	if (ordering === "Acquire") panic("there is no such thing as an acquire store", LITERAL, "report", stdLocations().library.atomicAcquireStore);
-	if (ordering === "AcqRel") panic("there is no such thing as an acquire-release store", LITERAL, "report", stdLocations().library.atomicAcqRelStore);
+	if (ordering === "Acquire") panic("there is no such thing as an acquire store", LITERAL, "report", stdAt(ATOMIC_ACQUIRE_STORE));
+	if (ordering === "AcqRel") panic("there is no such thing as an acquire-release store", LITERAL, "report", stdAt(ATOMIC_ACQ_REL_STORE));
 }
 
 function checkFailure(ordering: AtomicOrdering, acqRel: Location, release: Location): void {
@@ -91,7 +102,7 @@ function exchanged<T extends Integer | boolean>(cell: AtomicCell<T>, current: T,
 export function compareExchange<T extends Integer | boolean>(
 	cell: AtomicCell<T>, current: T, replacement: T, _success: AtomicOrdering, failure: AtomicOrdering,
 ): Result<T, T> {
-	checkFailure(failure, stdLocations().library.atomicAcqRelFailure, stdLocations().library.atomicReleaseFailure);
+	checkFailure(failure, stdAt(ATOMIC_ACQ_REL_FAILURE), stdAt(ATOMIC_RELEASE_FAILURE));
 	return exchanged(cell, current, replacement);
 }
 
@@ -99,7 +110,7 @@ export function compareExchange<T extends Integer | boolean>(
 export function compareExchangeWeak<T extends Integer | boolean>(
 	cell: AtomicCell<T>, current: T, replacement: T, _success: AtomicOrdering, failure: AtomicOrdering,
 ): Result<T, T> {
-	checkFailure(failure, stdLocations().library.atomicAcqRelWeakFailure, stdLocations().library.atomicReleaseWeakFailure);
+	checkFailure(failure, stdAt(ATOMIC_ACQ_REL_WEAK_FAILURE), stdAt(ATOMIC_RELEASE_WEAK_FAILURE));
 	return exchanged(cell, current, replacement);
 }
 
@@ -189,7 +200,7 @@ export function DefaultAtomicBool(): Default<AtomicCell<boolean>> {
 
 export function fence(ordering: AtomicOrdering): undefined {
 	if (ordering === "Relaxed") {
-		panic("there is no such thing as a relaxed fence", undefined, "report", stdLocations().library.atomicFenceOrdering);
+		panic("there is no such thing as a relaxed fence", undefined, "report", stdAt(ATOMIC_FENCE_ORDERING));
 	}
 }
 

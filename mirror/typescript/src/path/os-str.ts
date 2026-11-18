@@ -5,7 +5,14 @@
 import type { Cow } from "../borrow/cow.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	OS_STRING_TRUNCATE_BOUNDARY,
+	OS_STR_SLICE_END,
+	OS_STR_SLICE_RANGE,
+	OS_STR_SLICE_START,
+	OS_STR_SPLIT_AT_BOUNDARY,
+} from "../lang/std-locations.ts";
 import { toAsciiUppercase as upperByte, toLowercase as lowerByte } from "../num/ascii.ts";
 import type { Option } from "../option/index.ts";
 import type { Result } from "../result/index.ts";
@@ -247,14 +254,14 @@ function checkBoundary(bytes: readonly number[], index: number, at: Location): u
 /** `OsString::truncate` (unstable `os_string_truncate`): a length past the end is ignored. */
 export function truncate(bytes: OsBytes, length: number): undefined {
 	if (length > bytes.length) return undefined;
-	checkBoundary(bytes, length, stdLocations().text.osStringTruncateBoundary);
+	checkBoundary(bytes, length, stdAt(OS_STRING_TRUNCATE_BOUNDARY));
 	bytes.length = length;
 	return undefined;
 }
 
 /** `OsStr::split_at` (unstable `os_str_split_at`). */
 export function splitAt(bytes: readonly number[], middle: number): [OsBytes, OsBytes] {
-	checkBoundary(bytes, middle, stdLocations().text.osStrSplitAtBoundary);
+	checkBoundary(bytes, middle, stdAt(OS_STR_SPLIT_AT_BOUNDARY));
 	return [bytes.slice(0, middle), bytes.slice(middle)];
 }
 
@@ -265,9 +272,9 @@ export function splitAtChecked(bytes: readonly number[], middle: number): Option
 
 /** `OsStr::slice_encoded_bytes` (unstable `os_str_slice`): the range checked, then each end. */
 export function sliceEncodedBytes(bytes: readonly number[], range: SliceRange): OsBytes {
-	const [start, end] = sliceRange(range, bytes.length, stdLocations().text.osStrSliceRange);
-	checkBoundary(bytes, start, stdLocations().text.osStrSliceStart);
-	checkBoundary(bytes, end, stdLocations().text.osStrSliceEnd);
+	const [start, end] = sliceRange(range, bytes.length, stdAt(OS_STR_SLICE_RANGE));
+	checkBoundary(bytes, start, stdAt(OS_STR_SLICE_START));
+	checkBoundary(bytes, end, stdAt(OS_STR_SLICE_END));
 	return bytes.slice(start, end);
 }
 

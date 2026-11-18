@@ -4,7 +4,13 @@
 
 import { LITERAL, panic } from "../lang/panic.ts";
 import { ref, type Ref } from "../lang/ref.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	IO_SLICES_ADVANCE,
+	IO_SLICES_MUT_ADVANCE,
+	IO_SLICE_ADVANCE,
+	IO_SLICE_MUT_ADVANCE,
+} from "../lang/std-locations.ts";
 import type { Result } from "../result/index.ts";
 import { err } from "../result/result.ts";
 import { arrayOf, length, type MutSlice, set, type Slice, slice, sliceMut } from "../vec/indexing.ts";
@@ -15,7 +21,7 @@ const OK: Result<undefined, IoError> = Object.freeze({ ok: true, value: undefine
 /** `IoSlice::advance`: the buffer moved past `n` bytes, which it must hold. */
 export function advance(buffer: Ref<Slice<number>>, n: number): undefined {
 	if (length(buffer.v) < n) {
-		return panic("advancing IoSlice beyond its length", LITERAL, "report", stdLocations().text.ioSliceAdvance);
+		return panic("advancing IoSlice beyond its length", LITERAL, "report", stdAt(IO_SLICE_ADVANCE));
 	}
 	buffer.v = slice(buffer.v, n, length(buffer.v));
 	return undefined;
@@ -24,7 +30,7 @@ export function advance(buffer: Ref<Slice<number>>, n: number): undefined {
 /** `IoSliceMut::advance`: the buffer, still a view of what it borrows, moved past `n` bytes. */
 export function advanceMut(buffer: Ref<MutSlice<number>>, n: number): undefined {
 	if (length(buffer.v) < n) {
-		return panic("advancing IoSliceMut beyond its length", LITERAL, "report", stdLocations().text.ioSliceMutAdvance);
+		return panic("advancing IoSliceMut beyond its length", LITERAL, "report", stdAt(IO_SLICE_MUT_ADVANCE));
 	}
 	buffer.v = sliceMut(buffer.v, n, length(buffer.v));
 	return undefined;
@@ -49,7 +55,7 @@ export function advanceSlices(buffers: Ref<MutSlice<Slice<number>>>, n: number):
 	buffers.v = sliceMut(buffers.v, remove, length(buffers.v));
 	if (length(buffers.v) === 0) {
 		if (left !== 0) {
-			return panic("advancing io slices beyond their length", LITERAL, "report", stdLocations().text.ioSlicesAdvance);
+			return panic("advancing io slices beyond their length", LITERAL, "report", stdAt(IO_SLICES_ADVANCE));
 		}
 		return undefined;
 	}
@@ -64,7 +70,7 @@ export function advanceSlicesMut(buffers: Ref<MutSlice<MutSlice<number>>>, n: nu
 	buffers.v = sliceMut(buffers.v, remove, length(buffers.v));
 	if (length(buffers.v) === 0) {
 		if (left !== 0) {
-			return panic("advancing io slices beyond their length", LITERAL, "report", stdLocations().text.ioSlicesMutAdvance);
+			return panic("advancing io slices beyond their length", LITERAL, "report", stdAt(IO_SLICES_MUT_ADVANCE));
 		}
 		return undefined;
 	}

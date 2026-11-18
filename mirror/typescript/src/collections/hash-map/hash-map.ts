@@ -16,7 +16,8 @@ import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { entriesByValue, keysByValue, type MapHalf, valuesByValue } from "../map-half.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
 import { BuildHasherRandomState, type RandomState, newRandomState } from "../../hash/random.ts";
 import { type HashDrain, drainStore } from "./drain.ts";
 import type { Group } from "./raw/group.ts";
@@ -153,7 +154,7 @@ export function tryReserve<K, V, S>(self: HashMap<K, V, S>, additional: Count, d
 
 /** Whether a stored key is `key`, asked of `key` (`equivalent_key`), as all but `entry` ask it. */
 export function givenFirst<K, V, S>(self: HashMap<K, V, S>, key: K): (stored: K) => boolean {
-  return (stored) => self.keyEq.eq(key, stored, stdLocations().collections.hashMapEquivalentKey);
+  return (stored) => self.keyEq.eq(key, stored, stdAt(HASH_MAP_EQUIVALENT_KEY));
 }
 
 /** The entry of `key`, or null: an empty map hashes nothing (`get`, `contains_key`). */

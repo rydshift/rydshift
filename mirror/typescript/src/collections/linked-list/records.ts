@@ -11,7 +11,13 @@ import { listOf, remaining } from "../../iter/debug.ts";
 import { ArrayIter } from "../../iter/iter.ts";
 import { unwinding } from "../../lang/panic.ts";
 import { deref, ref, type Ref } from "../../lang/ref.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import {
+	CLONED_ITERATOR_ELEMENT,
+	ITERATOR_EQ_ITEM,
+	ITERATOR_PARTIAL_CMP_ITEM,
+	LINKED_LIST_CLONE_FROM_ELEMENT,
+} from "../../lang/std-locations.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
 import { Debug as DebugUsize } from "../../num/integer/namespaces/usize.ts";
 import { dropLinkedList, elements, LinkedList, newLinkedList, places, popBackNode, pushBack } from "./linked-list.ts";
@@ -92,7 +98,7 @@ export function PartialEqLinkedList<T>(compared: PartialEq<T>): PartialEq<Linked
 			if (left.len !== right.len) return false;
 			let other = right.head;
 			for (let node = left.head; node !== null && other !== null; node = node.next, other = other.next) {
-				if (!compared.eq(node.element, other.element, stdLocations().iterators.iteratorEqItem)) return false;
+				if (!compared.eq(node.element, other.element, stdAt(ITERATOR_EQ_ITEM))) return false;
 			}
 			return true;
 		},
@@ -106,7 +112,7 @@ export function PartialOrdLinkedList<T>(compared: PartialOrd<T>): PartialOrd<Lin
 			let other = right.head;
 			for (let node = left.head; node !== null; node = node.next, other = other.next) {
 				if (other === null) return "Greater";
-				const order = compared.partialCmp(node.element, other.element, stdLocations().iterators.iteratorPartialCmpItem);
+				const order = compared.partialCmp(node.element, other.element, stdAt(ITERATOR_PARTIAL_CMP_ITEM));
 				if (order !== "Equal") return order;
 			}
 			return other === null ? "Equal" : "Less";
@@ -144,7 +150,7 @@ export function HashLinkedList<T>(hashed: Hash<T>): Hash<LinkedList<T>> {
  * made before it, front to back. `clone_from`: each element of the list cloned from the one
  * opposite in place, the list cut back from its end to the source's length, then extended. */
 export function CloneLinkedList<T>(cloned: Clone<T>, dropElement?: (value: T) => void): Clone<LinkedList<T>> {
-	const each = (value: T) => cloned.clone(value, stdLocations().collections.clonedIteratorElement);
+	const each = (value: T) => cloned.clone(value, stdAt(CLONED_ITERATOR_ELEMENT));
 	const extended = (list: LinkedList<T>, values: Iterable<T>) => {
 		try {
 			for (const value of values) pushBack(list, each(value));
@@ -168,10 +174,10 @@ export function CloneLinkedList<T>(cloned: Clone<T>, dropElement?: (value: T) =>
 				if (cloned.cloneFrom !== undefined) {
 					cloned.cloneFrom(ref(() => opposite.element, (written: T) => {
 						opposite.element = written;
-					}), value, stdLocations().collections.linkedListCloneFromElement);
+					}), value, stdAt(LINKED_LIST_CLONE_FROM_ELEMENT));
 				} else {
 					const old = opposite.element;
-					opposite.element = cloned.clone(value, stdLocations().collections.linkedListCloneFromElement);
+					opposite.element = cloned.clone(value, stdAt(LINKED_LIST_CLONE_FROM_ELEMENT));
 					dropElement?.(old);
 				}
 			}

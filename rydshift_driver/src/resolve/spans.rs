@@ -37,15 +37,6 @@ impl SpanTable {
         }
     }
 
-    /// The location at `line` and `column` of the file rustc names `file`.
-    pub(super) fn file_location(&mut self, file: String, line: u32, column: u32) -> PanicLocation {
-        PanicLocation {
-            file: intern_source_file(&mut self.source_files, file),
-            line,
-            column,
-        }
-    }
-
     pub(super) fn source_files(&self) -> &[String] {
         &self.source_files
     }

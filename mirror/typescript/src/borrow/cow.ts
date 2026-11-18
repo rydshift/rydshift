@@ -3,7 +3,8 @@ import type { Clone, Debug, Default, Display, Hash, Ord, PartialEq, PartialOrd }
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { COW_EQ_VALUE, COW_PARTIAL_CMP_VALUE } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import type { SliceMut } from "../vec/slice-mut.ts";
@@ -100,11 +101,11 @@ export function Clone<B, O>(owned: ToOwned<B, O>): Clone<Cow<B, O>> {
 
 /** `PartialEq`: what each borrows, compared by `B`'s. */
 export function PartialEq<B, O, C, P>(inner: PartialEq<B>, owned: ToOwned<B, O>, _right: ToOwned<C, P>): PartialEq<Cow<B, O>> {
-	return { eq: (left, right) => inner.eq(borrowed(left, owned), borrowed(right, owned), stdLocations().library.cowEqValue) };
+	return { eq: (left, right) => inner.eq(borrowed(left, owned), borrowed(right, owned), stdAt(COW_EQ_VALUE)) };
 }
 
 export function PartialOrd<B, O>(inner: PartialOrd<B>, owned: ToOwned<B, O>): PartialOrd<Cow<B, O>> {
-	return { partialCmp: (left, right): Ordering | null => inner.partialCmp(borrowed(left, owned), borrowed(right, owned), stdLocations().library.cowPartialCmpValue) };
+	return { partialCmp: (left, right): Ordering | null => inner.partialCmp(borrowed(left, owned), borrowed(right, owned), stdAt(COW_PARTIAL_CMP_VALUE)) };
 }
 
 export function Ord<B, O>(inner: Ord<B>, owned: ToOwned<B, O>): Ord<Cow<B, O>> {

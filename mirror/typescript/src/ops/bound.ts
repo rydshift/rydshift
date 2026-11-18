@@ -4,7 +4,16 @@ import { type Hasher, writeIsize } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
 import type { Clone, Debug, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { RangeBounds } from "./range.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	BOUND_CLONED_VALUE,
+	BOUND_CLONE_VALUE,
+	BOUND_EQ_VALUE,
+	RANGE_BOUNDS_CONTAINS_EXCLUDED_END,
+	RANGE_BOUNDS_CONTAINS_EXCLUDED_START,
+	RANGE_BOUNDS_CONTAINS_INCLUDED_END,
+	RANGE_BOUNDS_CONTAINS_INCLUDED_START,
+} from "../lang/std-locations.ts";
 import { unwinding } from "../lang/panic.ts";
 
 /** `core::ops::Bound`: one end of a range, which holds its value unless it is unbounded. */
@@ -49,7 +58,7 @@ export function asRef<T>(self: Bound<T>): Bound<T> {
 
 /** `Bound::cloned`. */
 export function cloned<T>(self: Bound<T>, record: Clone<T>): Bound<T> {
-	return map(self, (value) => record.clone(value, stdLocations().library.boundClonedValue));
+	return map(self, (value) => record.clone(value, stdAt(BOUND_CLONED_VALUE)));
 }
 
 /**
@@ -145,28 +154,28 @@ export function traitContains<R, T>(
 ): boolean {
 	const first = record.startBound(value);
 	const afterStart = first.tag === "Included"
-		? lessOrEqual(start, first[0], item, stdLocations().library.rangeBoundsContainsIncludedStart)
+		? lessOrEqual(start, first[0], item, stdAt(RANGE_BOUNDS_CONTAINS_INCLUDED_START))
 		: first.tag === "Excluded"
-		? lessThan(start, first[0], item, stdLocations().library.rangeBoundsContainsExcludedStart)
+		? lessThan(start, first[0], item, stdAt(RANGE_BOUNDS_CONTAINS_EXCLUDED_START))
 		: true;
 	if (!afterStart) return false;
 	const last = record.endBound(value);
 	return last.tag === "Included"
-		? lessOrEqual(end, item, last[0], stdLocations().library.rangeBoundsContainsIncludedEnd)
+		? lessOrEqual(end, item, last[0], stdAt(RANGE_BOUNDS_CONTAINS_INCLUDED_END))
 		: last.tag === "Excluded"
-		? lessThan(end, item, last[0], stdLocations().library.rangeBoundsContainsExcludedEnd)
+		? lessThan(end, item, last[0], stdAt(RANGE_BOUNDS_CONTAINS_EXCLUDED_END))
 		: true;
 }
 
 export function Clone<T>(inner: Clone<T>): Clone<Bound<T>> {
-	return { clone: (value) => map(value, (held) => inner.clone(held, stdLocations().library.boundCloneValue)) };
+	return { clone: (value) => map(value, (held) => inner.clone(held, stdAt(BOUND_CLONE_VALUE))) };
 }
 
 export function PartialEq<T>(inner: PartialEq<T>): PartialEq<Bound<T>> {
 	return {
 		eq: (left, right) => {
 			if (left.tag === "Unbounded" || right.tag === "Unbounded") return left.tag === right.tag;
-			return left.tag === right.tag && inner.eq(left[0], right[0], stdLocations().library.boundEqValue);
+			return left.tag === right.tag && inner.eq(left[0], right[0], stdAt(BOUND_EQ_VALUE));
 		},
 	};
 }

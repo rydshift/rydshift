@@ -254,16 +254,6 @@ impl<'tcx> Resolver<'tcx> {
         self.spans.borrow_mut().caller_location(self.tcx, span)
     }
 
-    /// The location at `line` and `column` of the file rustc names `file`.
-    pub(in crate::resolve) fn file_location(
-        &self,
-        file: String,
-        line: u32,
-        column: u32,
-    ) -> PanicLocation {
-        self.spans.borrow_mut().file_location(file, line, column)
-    }
-
     /// The item `def_id` is: one of the crate's, or one of a crate it links.
     pub fn symbol_of(&self, def_id: DefId) -> Option<SymbolId> {
         let own = self.symbol_ids.borrow().get(&def_id).copied();

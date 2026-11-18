@@ -5,7 +5,8 @@
 import type { Cow } from "../borrow/cow.ts";
 import { Formatter, StringSink } from "../fmt/fmt.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { PATH_VALIDATE_EXTENSION } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
@@ -166,7 +167,7 @@ function validateExtension(extension: readonly number[]): undefined {
 	if (!extension.includes(SEPARATOR)) return undefined;
 	const sink = new StringSink();
 	debugOsStr(extension, new Formatter(undefined, sink));
-	panic(`extension cannot contain path separators: ${sink.text}`, FORMATTED, "report", stdLocations().text.pathValidateExtension);
+	panic(`extension cannot contain path separators: ${sink.text}`, FORMATTED, "report", stdAt(PATH_VALIDATE_EXTENSION));
 }
 
 /** The extension pushed after a dot, with room for both reserved exactly first. */

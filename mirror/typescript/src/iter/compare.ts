@@ -7,7 +7,8 @@ import { from, of } from "./sources.ts";
 import { map } from "./adapters.ts";
 import { lessOrEqual } from "../cmp/cmp.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { ITERATOR_EQ_ITEM, ITERATOR_PARTIAL_CMP_ITEM } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 
 /** A collection handed over by value is iterated as its owner. */
@@ -69,7 +70,7 @@ export function eq<T, U>(self: Iter<T>, against: Iterable<U>, eq: PartialEq<T, U
   }
   return walk(self,
     other,
-    (left, right) => (eq.eq(left, right, stdLocations().iterators.iteratorEqItem) ? undefined : false),
+    (left, right) => (eq.eq(left, right, stdAt(ITERATOR_EQ_ITEM)) ? undefined : false),
     (ordering) => ordering === "Equal",
     dropItem,
     dropOther,
@@ -114,7 +115,7 @@ export function partialCmp<T, U>(self: Iter<T>, other: Iterable<U>, ord: { parti
   const verdict = beside<T, U, { readonly ordering: Ordering | null }>(self,
     other,
     (left, right) => {
-      const ordering = ord.partialCmp(left, right, stdLocations().iterators.iteratorPartialCmpItem);
+      const ordering = ord.partialCmp(left, right, stdAt(ITERATOR_PARTIAL_CMP_ITEM));
       return ordering === "Equal" ? undefined : { ordering };
     },
     (ordering) => ({ ordering }),

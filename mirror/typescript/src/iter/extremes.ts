@@ -8,7 +8,8 @@ import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { ITERATOR_MAX_BY_KEY_COMPARE, ITERATOR_MIN_BY_KEY_COMPARE } from "../lang/std-locations.ts";
 import { Iter, isPresent, lend } from "./iter.ts";
 import { of } from "./sources.ts";
 import { holdingTwo, reduce } from "./consumers.ts";
@@ -111,7 +112,7 @@ export function maxByKey<T, K>(
   dropItem?: (value: T) => void,
   dropKey?: (key: K) => void,
 ): Option<T> {
-  return byKey(self, key, order, stdLocations().library.iteratorMaxByKeyCompare, (laterLess) => !laterLess, dropItem, dropKey);
+  return byKey(self, key, order, stdAt(ITERATOR_MAX_BY_KEY_COMPARE), (laterLess) => !laterLess, dropItem, dropKey);
 }
 
 export function minByKey<T, K>(
@@ -122,6 +123,6 @@ export function minByKey<T, K>(
   dropItem?: (value: T) => void,
   dropKey?: (key: K) => void,
 ): Option<T> {
-  return byKey(self, key, order, stdLocations().library.iteratorMinByKeyCompare, (laterLess) => laterLess, dropItem, dropKey);
+  return byKey(self, key, order, stdAt(ITERATOR_MIN_BY_KEY_COMPARE), (laterLess) => laterLess, dropItem, dropKey);
 }
 

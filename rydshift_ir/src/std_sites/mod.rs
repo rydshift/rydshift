@@ -24,13 +24,36 @@ mod collections;
 mod iterators;
 mod library;
 mod slices;
+mod table;
 mod text;
 
 pub use collections::CollectionsSite;
 pub use iterators::IteratorsSite;
 pub use library::LibrarySite;
 pub use slices::SlicesSite;
+pub use table::{COMMIT, location};
 pub use text::TextSite;
+
+/// Where a site's file is, which `location` gives with its line and column.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SiteFile {
+    /// Compiled with the standard library: named as rustc's build named it.
+    Compiled(&'static str),
+    /// Instantiated by the program: its path in the library's source, named from where the
+    /// session that compiles the program reads that source.
+    Library(&'static str),
+}
+
+impl SiteFile {
+    /// The file's path, a library file's below `source`, where the session reads the library's
+    /// source.
+    pub fn path(self, source: &str) -> String {
+        match self {
+            Self::Compiled(path) => path.to_owned(),
+            Self::Library(relative) => format!("{source}{relative}"),
+        }
+    }
+}
 
 /// The family of the runtime's table of standard-library locations a site belongs to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -65,6 +88,20 @@ impl SiteFamily {
 }
 
 impl crate::symbol::StdPanicSite {
+    /// Every site of every family, in each family's order.
+    pub fn all() -> impl Iterator<Item = Self> {
+        let collections = CollectionsSite::ALL.iter().copied().map(Self::Collections);
+        let slices = SlicesSite::ALL.iter().copied().map(Self::Slices);
+        let iterators = IteratorsSite::ALL.iter().copied().map(Self::Iterators);
+        let text = TextSite::ALL.iter().copied().map(Self::Text);
+        let library = LibrarySite::ALL.iter().copied().map(Self::Library);
+        collections
+            .chain(slices)
+            .chain(iterators)
+            .chain(text)
+            .chain(library)
+    }
+
     /// The family of the runtime's table that holds the site, and its field there: the
     /// variant's name in lower camel case.
     pub fn member(self) -> (SiteFamily, String) {

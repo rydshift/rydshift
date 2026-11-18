@@ -6,7 +6,8 @@
 import type { Arguments } from "../fmt/arguments.ts";
 import { shown } from "../fmt/text.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { PRINT_FORMATTER_ERROR, PRINT_STDERR, PRINT_STDOUT } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import type { Result } from "../result/index.ts";
 import { ok } from "../result/result.ts";
@@ -42,7 +43,7 @@ function rawRecord(error: boolean): IoWriteRecord<unknown> {
 			return OK;
 		},
 		writeAllVectored: (raw, buffers) => defaultWriteAllVectored(record, raw, buffers),
-		writeFmt: (raw, argumentsValue) => writeFmtPieces(record, raw, argumentsValue, stdLocations().text.printFormatterError),
+		writeFmt: (raw, argumentsValue) => writeFmtPieces(record, raw, argumentsValue, stdAt(PRINT_FORMATTER_ERROR)),
 	};
 	return record;
 }
@@ -65,7 +66,7 @@ export const StdoutWrite: IoWriteRecord<unknown> = {
 	flush: () => LineWriterWrite.flush(stdoutLine()),
 	writeAll: (_handle, bytes) => LineWriterWrite.writeAll(stdoutLine(), bytes),
 	writeAllVectored: (_handle, buffers) => LineWriterWrite.writeAllVectored(stdoutLine(), buffers),
-	writeFmt: (handle, argumentsValue) => writeFmtPieces(StdoutWrite, handle, argumentsValue, stdLocations().text.printFormatterError),
+	writeFmt: (handle, argumentsValue) => writeFmtPieces(StdoutWrite, handle, argumentsValue, stdAt(PRINT_FORMATTER_ERROR)),
 };
 
 /** `io::Write` of standard error's handle and its lock: the raw stream's. */
@@ -98,13 +99,13 @@ function failedPrinting(label: string, error: IoError, location: Location): neve
 /** `print!`: `write_fmt` to standard output, a failure of the stream raised. */
 export function print(argumentsValue: Arguments): undefined {
 	const result = StdoutWrite.writeFmt(undefined, argumentsValue);
-	if (!result.ok) failedPrinting("stdout", result.error, stdLocations().text.printStdout);
+	if (!result.ok) failedPrinting("stdout", result.error, stdAt(PRINT_STDOUT));
 }
 
 /** `eprint!`: `write_fmt` to standard error, a failure of the stream raised. */
 export function eprint(argumentsValue: Arguments): undefined {
 	const result = StderrWrite.writeFmt(undefined, argumentsValue);
-	if (!result.ok) failedPrinting("stderr", result.error, stdLocations().text.printStderr);
+	if (!result.ok) failedPrinting("stderr", result.error, stdAt(PRINT_STDERR));
 }
 
 const encoder = new TextEncoder();

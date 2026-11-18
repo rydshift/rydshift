@@ -1,6 +1,7 @@
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { ORD_CLAMP_DEFAULT } from "../../lang/std-locations.ts";
 import { nextPowerOfTwoAt } from "./sites.ts";
 import { TryFromIntError } from "./errors.ts";
 import type { Integer } from "./spec.ts";
@@ -25,7 +26,7 @@ export function max<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
 /** `Ord::clamp`'s default, which an integer keeps: its bounds are asserted in the library. */
 export function clamp<T extends Integer>(spec: IntegerState<T>, value: T, minimum: T, maximum: T): T {
   if (bigintValue(spec, minimum) > bigintValue(spec, maximum)) {
-    panic("assertion failed: min <= max", LITERAL, "report", stdLocations().library.ordClampDefault);
+    panic("assertion failed: min <= max", LITERAL, "report", stdAt(ORD_CLAMP_DEFAULT));
   }
   return bigintValue(spec, value) < bigintValue(spec, minimum)
     ? minimum

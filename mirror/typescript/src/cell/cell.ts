@@ -7,7 +7,8 @@ import type { Ordering } from "../cmp/index.ts";
 import { ref, REF_BRAND, type Ref } from "../lang/ref.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { CELL_EQ_VALUE, REF_CELL_SWAP_OTHER, REF_CELL_SWAP_SELF, REF_CELL_TAKE } from "../lang/std-locations.ts";
 import type { Glue } from "../lang/closure.ts";
 import {
   type BorrowOwner,
@@ -86,7 +87,7 @@ export function swapCell<T>(left: Cell<T>, right: Cell<T>): undefined {
 
 /** `impl<T: PartialEq + Copy>`, which compares by the value's own: `Copy` needs no record. */
 export function PartialEqCell<T>(inner: PartialEq<T>): PartialEq<Cell<T>> {
-  return { eq: (left, right) => inner.eq(left.value, right.value, stdLocations().library.cellEqValue) };
+  return { eq: (left, right) => inner.eq(left.value, right.value, stdAt(CELL_EQ_VALUE)) };
 }
 
 export function PartialOrdCell<T>(inner: PartialOrd<T>): PartialOrd<Cell<T>> {
@@ -184,13 +185,13 @@ export function replaceWithRef<T>(source: RefCell<T>, operation: (value: Ref<T>)
 }
 
 export function takeRefCell<T>(source: RefCell<T>, defaultRecord: Default<T>): T {
-  return replaceRefCell(source, defaultRecord.default(), stdLocations().library.refCellTake);
+  return replaceRefCell(source, defaultRecord.default(), stdAt(REF_CELL_TAKE));
 }
 
 export function swapRefCell<T>(left: RefCell<T>, right: RefCell<T>): undefined {
-  const leftGuard = borrowMut(left, stdLocations().library.refCellSwapSelf);
+  const leftGuard = borrowMut(left, stdAt(REF_CELL_SWAP_SELF));
   try {
-    const rightGuard = borrowMut(right, stdLocations().library.refCellSwapOther);
+    const rightGuard = borrowMut(right, stdAt(REF_CELL_SWAP_OTHER));
     try {
       const value = leftGuard.v;
       leftGuard.v = rightGuard.v;

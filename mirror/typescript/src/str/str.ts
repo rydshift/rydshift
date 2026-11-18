@@ -1,7 +1,6 @@
 import { FORMATTED, LITERAL, panic, unwinding } from "../lang/panic.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import {

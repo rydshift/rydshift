@@ -6,7 +6,8 @@ import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builder
 import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { SLICE_SPLIT_CLONE, SLICE_SPLIT_INCLUSIVE_CLONE } from "../lang/std-locations.ts";
 import { Iter } from "../iter/iter.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
@@ -73,8 +74,8 @@ class Runs<T, Piece extends Slice<T>> extends Iter<Piece> {
    * iterator makes where the `cut` says. */
   cloneWith(matches: Clone<(element: T) => boolean>): Runs<T, Piece> {
     const site = this.cut === "split"
-      ? stdLocations().iterators.sliceSplitClone
-      : stdLocations().iterators.sliceSplitInclusiveClone;
+      ? stdAt(SLICE_SPLIT_CLONE)
+      : stdAt(SLICE_SPLIT_INCLUSIVE_CLONE);
     const copy = new Runs(this.values, matches.clone(this.matches, site), this.cut, this.piece, this.mutable);
     copy.start = this.start;
     copy.end = this.end;

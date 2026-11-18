@@ -122,6 +122,8 @@ pub enum Positional {
     Caller,
     /// A module's constant of a panic location it hands.
     PanicSite,
+    /// A module's constant of a standard-library panic site it hands, which the program places.
+    StdSite,
     /// A type parameter standing for an associated type that is not known.
     Associated,
     /// A type parameter Rust gives no usable name.
@@ -129,7 +131,7 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 13] = [
+    const ALL: [Self; 14] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -141,6 +143,7 @@ impl Positional {
         Self::RequiredCodec,
         Self::Caller,
         Self::PanicSite,
+        Self::StdSite,
         Self::Associated,
         Self::Parameter,
     ];
@@ -158,6 +161,7 @@ impl Positional {
             Self::RequiredCodec => "requiredCodec",
             Self::Caller => "caller",
             Self::PanicSite => "panicSite",
+            Self::StdSite => "stdSite",
             Self::Associated => "Associated",
             Self::Parameter => "Parameter",
         }

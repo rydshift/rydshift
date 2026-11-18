@@ -1,6 +1,7 @@
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { FUTURE_POLL_AFTER_END } from "../lang/std-locations.ts";
 import { deref, type Ref } from "../lang/ref.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import { address } from "../lang/address.ts";
@@ -210,7 +211,7 @@ export function stepFuture<T>(self: Future<T>, context: Context, at?: Location):
 	const stage = self.stage;
 	switch (stage.kind) {
 		case "ended":
-			return panic(stage.message, LITERAL, "report", stdLocations().library.futurePollAfterEnd);
+			return panic(stage.message, LITERAL, "report", stdAt(FUTURE_POLL_AFTER_END));
 		case "dropped":
 			return panic("internal error: a future polled after it was dropped");
 		case "unstarted":

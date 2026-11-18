@@ -229,7 +229,7 @@ impl Crates<'_> {
             name,
             key,
             source_files,
-            std_locations: Vec::new(),
+            std_source: None,
             payload_identities,
             composed_identities: Vec::new(),
             origin,

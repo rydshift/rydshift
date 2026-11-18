@@ -8,7 +8,16 @@ import { drop as dropClosure } from "../lang/closure.ts";
 import { calledOnce } from "../lang/called-once.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	RESULT_CLONED_VALUE,
+	RESULT_CLONE_ERR,
+	RESULT_CLONE_OK,
+	RESULT_EQ_ERR,
+	RESULT_EQ_OK,
+	RESULT_PARTIAL_CMP_ERR,
+	RESULT_PARTIAL_CMP_OK,
+} from "../lang/std-locations.ts";
 
 export type OkPayload<R> = R extends { readonly ok: true; readonly value: infer T } ? T : never;
 export type ErrPayload<R> = R extends { readonly ok: false; readonly error: infer E } ? E : never;
@@ -185,24 +194,24 @@ export function iter<T, E>(value: Result<T, E>): ArrayIter<T> { return value.ok 
 
 export function copied<T, E>(value: Result<T, E>): Result<T, E> { return value; }
 
-export function cloned<T, E>(value: Result<T, E>, record: Clone<T>): Result<T, E> { return value.ok ? { ok: true, value: record.clone(value.value, stdLocations().library.resultClonedValue) } : value; }
+export function cloned<T, E>(value: Result<T, E>, record: Clone<T>): Result<T, E> { return value.ok ? { ok: true, value: record.clone(value.value, stdAt(RESULT_CLONED_VALUE)) } : value; }
 
 export function transpose<T, E>(value: Result<OptionType<T>, E>): OptionType<Result<T, E>> { return value.ok ? (value.value === null ? null : some({ ok: true, value: unwrapSome<T>(value.value) })) : some(value); }
 
 export function flatten<T, E>(value: Result<Result<T, E>, E>): Result<T, E> { return value.ok ? value.value : value; }
 
-export function PartialEq<T, E>(okRecord: PartialEq<T>, errorRecord: PartialEq<E>): PartialEq<Result<T, E>> { return { eq: (left, right) => left.ok ? right.ok && okRecord.eq(left.value, right.value, stdLocations().library.resultEqOk) : !right.ok && errorRecord.eq(left.error, right.error, stdLocations().library.resultEqErr) }; }
+export function PartialEq<T, E>(okRecord: PartialEq<T>, errorRecord: PartialEq<E>): PartialEq<Result<T, E>> { return { eq: (left, right) => left.ok ? right.ok && okRecord.eq(left.value, right.value, stdAt(RESULT_EQ_OK)) : !right.ok && errorRecord.eq(left.error, right.error, stdAt(RESULT_EQ_ERR)) }; }
 
 export function Ord<T, E>(okRecord: Ord<T>, errorRecord: Ord<E>): Ord<Result<T, E>> { return { cmp: (left, right) => left.ok ? (right.ok ? okRecord.cmp(left.value, right.value) : "Less") : right.ok ? "Greater" : errorRecord.cmp(left.error, right.error) }; }
 
-export function PartialOrd<T, E>(okRecord: PartialOrd<T>, errorRecord: PartialOrd<E>): PartialOrd<Result<T, E>> { return { partialCmp: (left, right) => left.ok ? (right.ok ? okRecord.partialCmp(left.value, right.value, stdLocations().library.resultPartialCmpOk) : "Less") : right.ok ? "Greater" : errorRecord.partialCmp(left.error, right.error, stdLocations().library.resultPartialCmpErr) }; }
+export function PartialOrd<T, E>(okRecord: PartialOrd<T>, errorRecord: PartialOrd<E>): PartialOrd<Result<T, E>> { return { partialCmp: (left, right) => left.ok ? (right.ok ? okRecord.partialCmp(left.value, right.value, stdAt(RESULT_PARTIAL_CMP_OK)) : "Less") : right.ok ? "Greater" : errorRecord.partialCmp(left.error, right.error, stdAt(RESULT_PARTIAL_CMP_ERR)) }; }
 
 export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Result<T, E>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Ok"), value.value, okRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Err"), value.error, errorRecord)); } }; }
 
 /** The `Debug` of a `ControlFlow`, held as the result of what it continues with and what it breaks with. */
 export function DebugControlFlow<C, B>(continueRecord: Debug<C>, breakRecord: Debug<B>): Debug<Result<C, B>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Continue"), value.value, continueRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Break"), value.error, breakRecord)); } }; }
 
-export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value, stdLocations().library.resultCloneOk) } : { ok: false, error: errorRecord.clone(value.error, stdLocations().library.resultCloneErr) } }; }
+export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value, stdAt(RESULT_CLONE_OK)) } : { ok: false, error: errorRecord.clone(value.error, stdAt(RESULT_CLONE_ERR)) } }; }
 
 export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeIsizeHasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }
 

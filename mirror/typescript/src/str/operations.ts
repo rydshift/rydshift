@@ -1,6 +1,5 @@
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import type { Slice } from "../vec/indexing.ts";
 import { some, unwrapSome } from "../option/option.ts";

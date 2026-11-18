@@ -9,7 +9,8 @@ import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebug
 import { type Arguments } from "../../fmt/arguments.ts";
 import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
 import { FORMATTED, panic } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { BUF_WRITER_FLUSH_CONSUMED } from "../../lang/std-locations.ts";
 import type { Debug, Display } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import type { Result } from "../../result/index.ts";
@@ -95,7 +96,7 @@ export function flushBuf<W>(writer: BufWriter<W>): Result<undefined, IoError> {
 				`range start index ${count} out of range for slice of length ${writer.buf.length}`,
 				FORMATTED,
 				"report",
-				stdLocations().text.bufWriterFlushConsumed,
+				stdAt(BUF_WRITER_FLUSH_CONSUMED),
 			),
 		);
 		if (taken > 0) writer.buf.splice(0, taken);

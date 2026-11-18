@@ -21,7 +21,6 @@ import { type Buffer, capacityOverflow, full, inPlaceCap, made, minimumNonZeroCa
 import { fold } from "./consumers.ts";
 import { of } from "./sources.ts";
 import { dropEach } from "../vec/element.ts";
-import { stdLocations } from "../lang/std-locations.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 
 /**

@@ -3,7 +3,23 @@ import { writeStr as writeStrFormatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	RANGE_CLONE_END,
+	RANGE_CLONE_START,
+	RANGE_EQ_END,
+	RANGE_EQ_START,
+	RANGE_FROM_CLONE_START,
+	RANGE_FROM_EQ_START,
+	RANGE_INCLUSIVE_CLONE_END,
+	RANGE_INCLUSIVE_CLONE_START,
+	RANGE_INCLUSIVE_EQ_END,
+	RANGE_INCLUSIVE_EQ_START,
+	RANGE_TO_CLONE_END,
+	RANGE_TO_EQ_END,
+	RANGE_TO_INCLUSIVE_CLONE_END,
+	RANGE_TO_INCLUSIVE_EQ_END,
+} from "../lang/std-locations.ts";
 import type {
   Clone,
   Debug,
@@ -107,8 +123,8 @@ export function PartialEqRange<T>(element: PartialEq<T>): PartialEq<Range<T>> {
       element.eq(
         left.start,
         right.start,
-        stdLocations().library.rangeEqStart,
-      ) && element.eq(left.end, right.end, stdLocations().library.rangeEqEnd),
+        stdAt(RANGE_EQ_START),
+      ) && element.eq(left.end, right.end, stdAt(RANGE_EQ_END)),
   };
 }
 
@@ -116,8 +132,8 @@ export function CloneRange<T>(element: Clone<T>): Clone<Range<T>> {
   return {
     clone: (value) =>
       value instanceof RangeImpl ? value.cloneWith(element) : new RangeImpl(
-        element.clone(value.start, stdLocations().library.rangeCloneStart),
-        element.clone(value.end, stdLocations().library.rangeCloneEnd),
+        element.clone(value.start, stdAt(RANGE_CLONE_START)),
+        element.clone(value.end, stdAt(RANGE_CLONE_END)),
         null,
       ),
   };
@@ -176,12 +192,12 @@ export function PartialEqRangeInclusive<T>(
       element.eq(
         left.start,
         right.start,
-        stdLocations().library.rangeInclusiveEqStart,
+        stdAt(RANGE_INCLUSIVE_EQ_START),
       ) &&
       element.eq(
         left.end,
         right.end,
-        stdLocations().library.rangeInclusiveEqEnd,
+        stdAt(RANGE_INCLUSIVE_EQ_END),
       ) && left.exhausted === right.exhausted,
   };
 }
@@ -196,11 +212,11 @@ export function CloneRangeInclusive<T>(
         : new RangeInclusiveImpl(
           element.clone(
             value.start,
-            stdLocations().library.rangeInclusiveCloneStart,
+            stdAt(RANGE_INCLUSIVE_CLONE_START),
           ),
           element.clone(
             value.end,
-            stdLocations().library.rangeInclusiveCloneEnd,
+            stdAt(RANGE_INCLUSIVE_CLONE_END),
           ),
           null,
           value.exhausted,
@@ -263,7 +279,7 @@ export function PartialEqRangeFrom<T>(
       element.eq(
         left.start,
         right.start,
-        stdLocations().library.rangeFromEqStart,
+        stdAt(RANGE_FROM_EQ_START),
       ),
   };
 }
@@ -276,7 +292,7 @@ export function CloneRangeFrom<T>(element: Clone<T>): Clone<RangeFrom<T>> {
         : new RangeFromImpl(
           element.clone(
             value.start,
-            stdLocations().library.rangeFromCloneStart,
+            stdAt(RANGE_FROM_CLONE_START),
           ),
           undefined,
           null,
@@ -305,7 +321,7 @@ export function PartialEqRangeTo<T>(
 ): PartialEq<RangeTo<T>> {
   return {
     eq: (left, right) =>
-      element.eq(left.end, right.end, stdLocations().library.rangeToEqEnd),
+      element.eq(left.end, right.end, stdAt(RANGE_TO_EQ_END)),
   };
 }
 
@@ -313,7 +329,7 @@ export function CloneRangeTo<T>(element: Clone<T>): Clone<RangeTo<T>> {
   return {
     clone: (value) =>
       new RangeToImpl(
-        element.clone(value.end, stdLocations().library.rangeToCloneEnd),
+        element.clone(value.end, stdAt(RANGE_TO_CLONE_END)),
       ),
   };
 }
@@ -341,7 +357,7 @@ export function PartialEqRangeToInclusive<T>(
       element.eq(
         left.end,
         right.end,
-        stdLocations().library.rangeToInclusiveEqEnd,
+        stdAt(RANGE_TO_INCLUSIVE_EQ_END),
       ),
   };
 }
@@ -354,7 +370,7 @@ export function CloneRangeToInclusive<T>(
       new RangeToInclusiveImpl(
         element.clone(
           value.end,
-          stdLocations().library.rangeToInclusiveCloneEnd,
+          stdAt(RANGE_TO_INCLUSIVE_CLONE_END),
         ),
       ),
   };

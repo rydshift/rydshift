@@ -1,7 +1,8 @@
 // `fmt::DebugStruct`, `DebugTuple`, `DebugList`, `DebugSet` and `DebugMap`, as Rust's write them:
 // each part written as it comes, and under `{:#?}` each field through a `PadAdapter`.
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { DEBUG_MAP, DEBUG_STRUCT_FIELDS_FINISH } from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
 import { consume } from "../iter/consume.ts";
 import { failed, type FmtResult, Formatter, type FormatSink, OK_UNIT, outcome, pretty, written, writeStrFormatter } from "./fmt.ts";
@@ -277,7 +278,7 @@ export function entryDebugMap<K, V>(self: DebugMap, key: K, value: V, keyRecord?
 
 export function keyDebugMap<K>(self: DebugMap, key: K, record?: Debug<K>): DebugMap {
 	if (failed(self.result)) return self;
-	if (self.hasKey) panic("attempted to begin a new map entry without completing the previous one", LITERAL, "report", stdLocations().text.debugMap);
+	if (self.hasKey) panic("attempted to begin a new map entry without completing the previous one", LITERAL, "report", stdAt(DEBUG_MAP));
 	const formatter = self.formatter;
 	if (pretty(formatter)) {
 		self.adapter = new PadAdapter(formatter.sink);
@@ -300,7 +301,7 @@ export function keyDebugMap<K>(self: DebugMap, key: K, record?: Debug<K>): Debug
 
 export function valueDebugMap<V>(self: DebugMap, value: V, record?: Debug<V>): DebugMap {
 	if (!failed(self.result)) {
-		if (!self.hasKey) panic("attempted to format a map value before its key", LITERAL, "report", stdLocations().text.debugMap);
+		if (!self.hasKey) panic("attempted to format a map value before its key", LITERAL, "report", stdAt(DEBUG_MAP));
 		const formatter = self.formatter;
 		if (pretty(formatter)) {
 			const writer = wrapped(formatter, self.adapter);
@@ -332,7 +333,7 @@ export function entriesDebugMap<K, V>(
 
 export function finishDebugMap(self: DebugMap): FmtResult {
 	if (failed(self.result)) return self.result;
-	if (self.hasKey) panic("attempted to finish a map with a partial entry", LITERAL, "report", stdLocations().text.debugMap);
+	if (self.hasKey) panic("attempted to finish a map with a partial entry", LITERAL, "report", stdAt(DEBUG_MAP));
 	self.result = writeStrFormatter(self.formatter, "}");
 	return self.result;
 }
@@ -340,7 +341,7 @@ export function finishDebugMap(self: DebugMap): FmtResult {
 /** `finish_non_exhaustive`: `..` where the entries end. */
 export function finishNonExhaustiveDebugMap(self: DebugMap): FmtResult {
 	if (failed(self.result)) return self.result;
-	if (self.hasKey) panic("attempted to finish a map with a partial entry", LITERAL, "report", stdLocations().text.debugMap);
+	if (self.hasKey) panic("attempted to finish a map with a partial entry", LITERAL, "report", stdAt(DEBUG_MAP));
 	const formatter = self.formatter;
 	if (!self.hasFields) self.result = writeStrFormatter(formatter, "..}");
 	else if (pretty(formatter)) {
@@ -351,7 +352,7 @@ export function finishNonExhaustiveDebugMap(self: DebugMap): FmtResult {
 }
 
 export function debugStructFieldsFinish(formatter: Formatter, name: string, names: readonly string[], values: readonly unknown[], records: readonly Debug<unknown>[] = []): FmtResult {
-	if (names.length !== values.length) panic(`assertion \`left == right\` failed\n  left: ${names.length}\n right: ${values.length}`, FORMATTED, "report", stdLocations().text.debugStructFieldsFinish);
+	if (names.length !== values.length) panic(`assertion \`left == right\` failed\n  left: ${names.length}\n right: ${values.length}`, FORMATTED, "report", stdAt(DEBUG_STRUCT_FIELDS_FINISH));
 	const builder = debugStruct(formatter, name);
 	for (let index = 0; index < names.length; index += 1) {
 		const fieldName = names[index];

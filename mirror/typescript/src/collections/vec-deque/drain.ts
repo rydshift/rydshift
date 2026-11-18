@@ -9,7 +9,8 @@ import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { sliceRange } from "../../slice/range.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { VEC_DEQUE_DRAIN_RANGE } from "../../lang/std-locations.ts";
 import { dropEach, hasElement } from "../../vec/element.ts";
 import { element, held, slot, type VecDeque, wrapCopy, zeroSized } from "./vec-deque.ts";
 
@@ -126,6 +127,6 @@ export class DequeDrain<T> extends Iter<T> implements DoubleEndedIter<T> {
 /** `drain`: the named elements, whose iterator drops what it does not give, then joins what is
  * before them and after them as Rust's does. */
 export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): DequeDrain<T> {
-  const [start, end] = sliceRange(bounds, self.len, stdLocations().collections.vecDequeDrainRange);
+  const [start, end] = sliceRange(bounds, self.len, stdAt(VEC_DEQUE_DRAIN_RANGE));
   return new DequeDrain(self, start, end, dropValue);
 }

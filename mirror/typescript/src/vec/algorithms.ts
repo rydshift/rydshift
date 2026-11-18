@@ -2,7 +2,8 @@ import type { Clone, Ord, PartialEq } from "../lang/traits.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { ROTATE_LEFT, SLICE_JOIN_SEPARATOR_CLONE, SLICE_ROTATE_RIGHT } from "../lang/std-locations.ts";
 import { dropEach } from "./element.ts";
 import { Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
@@ -117,7 +118,7 @@ export function fillWith<T>(values: Slice<T>, makeValue: () => T, dropValue?: (v
 }
 
 export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
-  if (amount > length(values)) panic("assertion failed: mid <= self.len()", LITERAL, "report", stdLocations().slices.rotateLeft);
+  if (amount > length(values)) panic("assertion failed: mid <= self.len()", LITERAL, "report", stdAt(ROTATE_LEFT));
   const copy = arrayOf(values).slice();
   for (let index = 0; index < copy.length; index += 1) {
     const value = copy[(index + amount) % copy.length];
@@ -126,7 +127,7 @@ export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
 }
 
 export function rotateRight<T>(values: Slice<T>, amount: number): undefined {
-  if (amount > length(values)) panic("assertion failed: k <= self.len()", LITERAL, "report", stdLocations().library.sliceRotateRight);
+  if (amount > length(values)) panic("assertion failed: k <= self.len()", LITERAL, "report", stdAt(SLICE_ROTATE_RIGHT));
   if (length(values) !== 0) rotateLeft(values, length(values) - amount);
 }
 
@@ -170,7 +171,7 @@ export function join<T>(
   return building((output) => {
     let index = 0;
     for (const part of values) {
-      if (index !== 0) output.push(clone === undefined ? separator : clone.clone(separator, stdLocations().slices.sliceJoinSeparatorClone));
+      if (index !== 0) output.push(clone === undefined ? separator : clone.clone(separator, stdAt(SLICE_JOIN_SEPARATOR_CLONE)));
       extendFromSlice(output, part, clone);
       index += 1;
     }

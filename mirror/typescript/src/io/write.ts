@@ -7,7 +7,8 @@ import { pushBack, reserve as reserveDeque } from "../collections/vec-deque/vec-
 import { DEFAULT_SPEC, FmtError, type FmtResult, Formatter, OK_UNIT, writeFmt as formatInto } from "../fmt/fmt.ts";
 import { STREAM_DID_NOT } from "../fmt/text.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { IO_WRITE_ALL_SLICE, IO_WRITE_FMT_FORMATTER_ERROR } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import type { ByteCount } from "./count.ts";
 import type { Result } from "../result/index.ts";
@@ -60,7 +61,7 @@ export function defaultWriteAll<W>(record: IoWriteRecord<W, number | bigint>, wr
 				`range start index ${written.value} out of range for slice of length ${rest.length}`,
 				FORMATTED,
 				"report",
-				stdLocations().text.ioWriteAllSlice,
+				stdAt(IO_WRITE_ALL_SLICE),
 			);
 		}
 		rest = rest.slice(count);
@@ -74,7 +75,7 @@ export function defaultWriteAll<W>(record: IoWriteRecord<W, number | bigint>, wr
  * not, as Rust's adapter does.
  */
 export function defaultWriteFmt<W>(record: IoWriteRecord<W, number | bigint>, writer: W, argumentsValue: Arguments): Result<undefined, IoError> {
-	return writeFmtPieces(record, writer, argumentsValue, stdLocations().text.ioWriteFmtFormatterError);
+	return writeFmtPieces(record, writer, argumentsValue, stdAt(IO_WRITE_FMT_FORMATTER_ERROR));
 }
 
 /** `write_fmt`'s default, its panic at `location`: the program's instance of it, or the standard

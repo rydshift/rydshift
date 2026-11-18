@@ -1,12 +1,12 @@
 //! The entry of a binary's root file, `@main`, and how what `main` gives ends the process.
 
-use rydshift_ir::std_sites::SiteFamily;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::{self, SiteFamily};
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::translation::Panics;
 use rydshift_ir::{CrateKind, Termination};
 
 use crate::SwiftCodegen;
-use crate::body::locations::location_literal;
+use crate::body::locations::path_literal;
 use crate::paths;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
@@ -89,19 +89,15 @@ impl SwiftCodegen<'_> {
     /// entry sets.
     pub(super) fn std_locations_declaration(&self) -> Option<Declaration> {
         // A dependency carries no table: the program's own crate sets the one it runs with.
-        if self.context.krate.std_locations.is_empty() {
-            return None;
-        }
+        let source = self.context.krate.std_source.as_deref()?;
         let mut collections = Vec::new();
         let mut slices = Vec::new();
         let mut iterators = Vec::new();
         let mut text = Vec::new();
         let mut library = Vec::new();
-        for (site, location) in &self.context.krate.std_locations {
-            let Some(value) = location_literal(&self.context.krate.source_files, *location) else {
-                self.error_unplaced("rydshift: a panic location names no source file");
-                return None;
-            };
+        for site in StdPanicSite::all() {
+            let (file, line, column) = std_sites::location(site);
+            let value = path_literal(&file.path(source), line, column);
             let (family, field) = site.member();
             let fields = match family {
                 SiteFamily::Collections => &mut collections,

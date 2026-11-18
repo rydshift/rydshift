@@ -10,7 +10,8 @@ import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
 import type { Poll } from "./future.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { POLL_CLONE_READY, POLL_EQ_READY, POLL_PARTIAL_CMP_READY } from "../lang/std-locations.ts";
 
 function ready<T>(value: T): Poll<T> {
 	return { tag: "Ready", 0: value };
@@ -102,14 +103,14 @@ export function readySomeErr<T, E>(error: E): Poll<Option<Result<T, E>>> {
 export function PartialEq<T>(inner: PartialEq<T>): PartialEq<Poll<T>> {
 	return {
 		eq: (left, right) =>
-			left.tag === "Ready" ? right.tag === "Ready" && inner.eq(left[0], right[0], stdLocations().library.pollEqReady) : right.tag === "Pending",
+			left.tag === "Ready" ? right.tag === "Ready" && inner.eq(left[0], right[0], stdAt(POLL_EQ_READY)) : right.tag === "Pending",
 	};
 }
 
 export function PartialOrd<T>(inner: PartialOrd<T>): PartialOrd<Poll<T>> {
 	return {
 		partialCmp: (left, right) => {
-			if (left.tag === "Ready" && right.tag === "Ready") return inner.partialCmp(left[0], right[0], stdLocations().library.pollPartialCmpReady);
+			if (left.tag === "Ready" && right.tag === "Ready") return inner.partialCmp(left[0], right[0], stdAt(POLL_PARTIAL_CMP_READY));
 			if (left.tag === right.tag) return "Equal";
 			return left.tag === "Ready" ? "Less" : "Greater";
 		},
@@ -127,7 +128,7 @@ export function Ord<T>(inner: Ord<T>): Ord<Poll<T>> {
 }
 
 export function Clone<T>(inner: Clone<T>): Clone<Poll<T>> {
-	return { clone: (value) => (value.tag === "Ready" ? ready(inner.clone(value[0], stdLocations().library.pollCloneReady)) : pending()) };
+	return { clone: (value) => (value.tag === "Ready" ? ready(inner.clone(value[0], stdAt(POLL_CLONE_READY))) : pending()) };
 }
 
 export function Debug<T>(inner: Debug<T>): Debug<Poll<T>> {

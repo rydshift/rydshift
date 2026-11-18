@@ -5,7 +5,8 @@ import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { type HashMap, placeOf } from "./hash-map.ts";
 import type { Located, Pair } from "./store/store.ts";
@@ -19,7 +20,7 @@ export function locatedBorrowed<K, V, S, Q>(
   if (self.store.len() === 0) return null;
   const hash = self.store.hashed ? hashOne(building, self.state, key, hashing) : 0n;
   return self.store.find(hash, key, (stored) =>
-    comparing.eq(key, borrowing.borrow(stored), stdLocations().collections.hashMapEquivalentKey)
+    comparing.eq(key, borrowing.borrow(stored), stdAt(HASH_MAP_EQUIVALENT_KEY))
   )?.pair ?? null;
 }
 
@@ -29,7 +30,7 @@ export function locateBorrowed<K, V, S, Q>(
 ): { hash: bigint; found: Located<K, V> | null } {
   const hash = self.store.hashed ? hashOne(building, self.state, key, hashing) : 0n;
   const found = self.store.find(hash, key, (stored) =>
-    comparing.eq(key, borrowing.borrow(stored), stdLocations().collections.hashMapEquivalentKey)
+    comparing.eq(key, borrowing.borrow(stored), stdAt(HASH_MAP_EQUIVALENT_KEY))
   );
   return { hash, found };
 }

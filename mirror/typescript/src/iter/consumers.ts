@@ -12,7 +12,6 @@ import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
-import { stdLocations } from "../lang/std-locations.ts";
 import { cell, deref, type Ref } from "../lang/ref.ts";
 import {
   Iter,

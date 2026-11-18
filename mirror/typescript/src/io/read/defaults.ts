@@ -10,7 +10,8 @@ import { capacity, made } from "../../vec/capacity.ts";
 import { arrayOf, length, type MutSlice, set, type Slice, sliceMut } from "../../vec/indexing.ts";
 import { reserve } from "../../vec/room.ts";
 import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { IO_READ_BUF_ADVANCE, IO_READ_EXACT_SLICE, IO_READ_PROBE } from "../../lang/std-locations.ts";
 import type { ByteCount } from "../count.ts";
 import { IoError, kind } from "../error.ts";
 import { defaultReadVectored } from "../vectored.ts";
@@ -81,7 +82,7 @@ export function defaultReadBuf<R, Count extends number | bigint>(
 	}
 	const read = record.read(reader, buf);
 	if (read.ok && read.value > length(buf)) {
-		panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdLocations().text.ioReadBufAdvance);
+		panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdAt(IO_READ_BUF_ADVANCE));
 	}
 	return read;
 }
@@ -219,7 +220,7 @@ export function defaultReadExact<R>(record: IoReadRecord<R, number | bigint>, re
 				`range start index ${count} out of range for slice of length ${length(rest)}`,
 				FORMATTED,
 				"report",
-				stdLocations().text.ioReadExactSlice,
+				stdAt(IO_READ_EXACT_SLICE),
 			);
 		}
 		rest = sliceMut(rest, Number(count), length(rest));
@@ -245,7 +246,7 @@ function smallProbeRead<R>(record: IoReadRecord<R, number | bigint>, reader: R, 
 				`range end index ${read.value} out of range for slice of length ${PROBE_SIZE}`,
 				FORMATTED,
 				"report",
-				stdLocations().text.ioReadProbe,
+				stdAt(IO_READ_PROBE),
 			);
 		}
 		const count = Number(read.value);

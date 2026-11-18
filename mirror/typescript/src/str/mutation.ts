@@ -1,6 +1,7 @@
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdLocations } from "../lang/std-locations.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { STR_SPLIT_AT } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { Iter } from "../iter/iter.ts";
@@ -161,7 +162,7 @@ export function ceilCharBoundary(value: string, byteIndex: Integer): number {
 }
 
 export function splitAt(value: string, byteIndex: Integer): [string, string] {
-  const at = stdLocations().text.strSplitAt;
+  const at = stdAt(STR_SPLIT_AT);
   return [
     slice(value, 0, byteIndex, at),
     slice(value, byteIndex, textLength(value), at),

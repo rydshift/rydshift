@@ -5,7 +5,8 @@
 
 import { LITERAL, panic } from "../../lang/panic.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { LINKED_LIST_CONTAINS_ELEMENT, LINKED_LIST_REMOVE, LINKED_LIST_SPLIT_OFF } from "../../lang/std-locations.ts";
 import type { PartialEq } from "../../lang/traits.ts";
 import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
@@ -140,7 +141,7 @@ export function clear<T>(list: LinkedList<T>, dropElement?: (value: T) => void):
 /** `contains`: `iter().any(|e| e == x)`, front to back. */
 export function contains<T>(list: LinkedList<T>, value: T, eq: PartialEq<T>): boolean {
 	for (const element of list) {
-		if (eq.eq(element, value, stdLocations().collections.linkedListContainsElement)) return true;
+		if (eq.eq(element, value, stdAt(LINKED_LIST_CONTAINS_ELEMENT))) return true;
 	}
 	return false;
 }
@@ -179,7 +180,7 @@ function nodeAt<T>(list: LinkedList<T>, index: number): ListNode<T> | null {
  * them from the nearer end. */
 export function splitOff<T>(list: LinkedList<T>, at: number): LinkedList<T> {
 	if (at > list.len) {
-		panic("Cannot split off at a nonexistent index", LITERAL, "report", stdLocations().collections.linkedListSplitOff);
+		panic("Cannot split off at a nonexistent index", LITERAL, "report", stdAt(LINKED_LIST_SPLIT_OFF));
 	}
 	if (at === 0) return taken(list);
 	const before = nodeAt(list, at - 1);
@@ -198,7 +199,7 @@ export function splitOff<T>(list: LinkedList<T>, at: number): LinkedList<T> {
 /** `remove` (unstable `linked_list_remove`): the element at `at`, unlinked. */
 export function remove<T>(list: LinkedList<T>, at: number): T {
 	if (at >= list.len) {
-		panic("Cannot remove at an index outside of the list bounds", LITERAL, "report", stdLocations().collections.linkedListRemove);
+		panic("Cannot remove at an index outside of the list bounds", LITERAL, "report", stdAt(LINKED_LIST_REMOVE));
 	}
 	const node = nodeAt(list, at);
 	if (node === null) throw new RangeError("a list's node within its length is missing");

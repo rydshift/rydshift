@@ -6,7 +6,8 @@ import { type ByteCount, madeCount, wrappingAdd } from "../count.ts";
 import { totalLength } from "../vectored.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
-import { stdLocations } from "../../lang/std-locations.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { BUF_READER_PEEK_CAPACITY, BUF_READER_STREAM_POSITION } from "../../lang/std-locations.ts";
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
 import type { Debug } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
@@ -95,7 +96,7 @@ function fill<R, H>(reader: BufReader<R>, inner: IoReadRecord<H>, held: H): Resu
  * gives nothing more. */
 export function peekBufReader<R, H>(reader: BufReader<R>, n: number, inner: IoReadRecord<H>, reach: Reach<R, H>): Result<number[], IoError> {
 	if (n > reader.buf.length) {
-		panic("assertion failed: n <= self.capacity()", LITERAL, "report", stdLocations().text.bufReaderPeekCapacity);
+		panic("assertion failed: n <= self.capacity()", LITERAL, "report", stdAt(BUF_READER_PEEK_CAPACITY));
 	}
 	while (n > reader.filled - reader.pos) {
 		if (reader.pos > 0) {
@@ -258,7 +259,7 @@ export function bufReaderSeek<R, H>(inner: SeekRecord<H>, reach: Reach<R, H>): S
 					"overflow when subtracting remaining buffer size from inner stream position",
 					LITERAL,
 					"report",
-					stdLocations().text.bufReaderStreamPosition,
+					stdAt(BUF_READER_STREAM_POSITION),
 				);
 			}
 			return ok(position.value - remainder);
