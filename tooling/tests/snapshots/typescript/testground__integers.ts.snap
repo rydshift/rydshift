@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, Option, Result, Tuple, Range, ref, ParseIntError, ParseFloatError, TryFromIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, Mem, Option, Result, Tuple, Range, ref, ParseIntError, ParseFloatError, TryFromIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, AtomicType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/integers.rs", 14, 6);
 const panicSite1 = Location.at("tooling/testground/src/integers.rs", 14, 17);
@@ -13542,8 +13542,8 @@ function conversions(): undefined {
 		}
 	]);
 	print(v16);
-	const pastTie: bigint = U64.Add.add(U64.Add.add(U64.shl(1n, 60, panicSite20), U64.shl(1n, 36, panicSite21), panicSite20), 1n, panicSite20);
-	const wide: bigint = U128.Add.add(U128.Add.add(U128.shl(1n, 100, panicSite22), U128.shl(1n, 76, panicSite23), panicSite22), 1n, panicSite22);
+	const pastTie: bigint = U64.add(U64.add(U64.shl(1n, 60, panicSite20), U64.shl(1n, 36, panicSite21), panicSite20), 1n, panicSite20);
+	const wide: bigint = U128.add(U128.add(U128.shl(1n, 100, panicSite22), U128.shl(1n, 76, panicSite23), panicSite22), 1n, panicSite22);
 	let v17!: Arguments;
 	const args33: [number, number, number, number] = [
 		F32.fromBigInt(pastTie),
@@ -13676,7 +13676,7 @@ function conversions(): undefined {
 		}
 	]);
 	print(v18);
-	const pastDoubleTie: bigint = U128.Add.add(U128.Add.add(U128.shl(1n, 100, panicSite26), U128.shl(1n, 47, panicSite27), panicSite26), 1n, panicSite26);
+	const pastDoubleTie: bigint = U128.add(U128.add(U128.shl(1n, 100, panicSite26), U128.shl(1n, 47, panicSite27), panicSite26), 1n, panicSite26);
 	let v19!: Arguments;
 	const args37: [number, number, number, number] = [
 		F64.fromBigInt(pastDoubleTie),
@@ -13760,13 +13760,7 @@ function values(): undefined {
 	let patternValue: [number | bigint, number | bigint] = [Mem.functionAddressNumber(function_), Mem.functionAddressNumber(function_)] satisfies [number | bigint, number | bigint];
 	true && (firstAddress = patternValue[0], true) && (secondAddress = patternValue[1], true);
 	let v!: Arguments;
-	const args: [[boolean, boolean], [boolean, boolean, boolean]] = [[Cmp.ne({
-		...Usize.PartialEq,
-		isEq: true
-	}, firstAddress, 0), {
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(firstAddress, secondAddress)] satisfies [boolean, boolean], [
+	const args: [[boolean, boolean], [boolean, boolean, boolean]] = [[firstAddress !== 0, firstAddress === secondAddress] satisfies [boolean, boolean], [
 		Mem.functionAddress(function_) === Mem.functionAddress(same),
 		Mem.functionAddress(function_) !== Mem.functionAddress(same),
 		Mem.functionAddress(function_) === Mem.functionAddress(same)
@@ -13972,7 +13966,7 @@ function values(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number, number] = [F32.Add.add(.10000000149011612, .20000000298023224), F32.Mul.mul(F32.Add.add(.10000000149011612, .20000000298023224), 10)] satisfies [number, number];
+	const args9: [number, number] = [Math.fround(.10000000149011612 + .20000000298023224), Math.fround(Math.fround(.10000000149011612 + .20000000298023224) * 10)] satisfies [number, number];
 	const args10: Argument[] = [Fmt.arg(args9[0], F32.Debug.fmt), Fmt.arg(args9[1], F32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -14128,7 +14122,7 @@ function values(): undefined {
 	let v9!: Arguments;
 	const args17: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
 		Usize.checkedAdd(below, 1),
-		Usize.checkedSub(below, Usize.Add.add(below, 1, panicSite30)),
+		Usize.checkedSub(below, Usize.add(below, 1, panicSite30)),
 		below
 	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
 	const args18: Argument[] = [
@@ -14180,14 +14174,8 @@ function values(): undefined {
 	let v10!: Arguments;
 	const args19: [number | bigint, boolean, boolean] = [
 		Usize.wrappingAdd(18446744073709551615n, 2),
-		{
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.wrappingSub(0, 1), 18446744073709551615n),
-		{
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.saturatingAdd(18446744073709551615n, 5), 18446744073709551615n)
+		Usize.wrappingSub(0, 1) === 18446744073709551615n,
+		Usize.saturatingAdd(18446744073709551615n, 5) === 18446744073709551615n
 	] satisfies [number | bigint, boolean, boolean];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Usize.Display.fmt),
@@ -14239,7 +14227,7 @@ function values(): undefined {
 	let v11!: Arguments;
 	const args21: [number, number | bigint, number | bigint] = [
 		Usize.countOnes(shifted),
-		Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(3), U8.Clone), {
+		Usize.mul(IntegerCrossing.wideHybrid(Vec.len(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(3), U8.Clone), {
 			size: 1,
 			align: 1,
 			copy: true,
@@ -14356,7 +14344,7 @@ function pointerSized(): undefined {
 	}
 	let v2!: Arguments;
 	const args3: [number | bigint, Result<bigint, TryFromIntError>, number | bigint] = [
-		Usize.Add.add(safe, 17, panicSite36),
+		Usize.add(safe, 17, panicSite36),
 		U64.tryCast(parsed, "usize"),
 		parsed
 	] satisfies [number | bigint, Result<bigint, TryFromIntError>, number | bigint];
@@ -14406,7 +14394,7 @@ function pointerSized(): undefined {
 		}
 	]);
 	print(v2);
-	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite37), Usize.Add.add(safe, 2, panicSite38))) {
+	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite37), Usize.add(safe, 2, panicSite38))) {
 		const value: number | bigint = item2;
 		let v3!: Arguments;
 		const args5: [number | bigint] = [value] satisfies [number | bigint];
@@ -14431,8 +14419,8 @@ function pointerSized(): undefined {
 	}, (value2: RustString) => {
 		text2 = value2;
 	});
-	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.Add.add(safe, 1, panicSite39)), panicSite40);
-	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.Add.add(safe, 1, panicSite41), Usize);
+	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.add(safe, 1, panicSite39)), panicSite40);
+	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.add(safe, 1, panicSite41), Usize);
 	let v4!: Arguments;
 	const args7: [number | bigint, number | bigint, RustString] = [
 		Atomic.fetchAdd(atomic, 2, AtomicOrdering.Relaxed),
@@ -14496,7 +14484,7 @@ export function main(): undefined {
 }
 export function panicCaseIndexPastNumber(): undefined {
 	let v!: Arguments;
-	const args: [number] = [indexed([7] satisfies number[], Usize.Add.add(Usize.shl(1, 53, panicSite42), 1, panicSite42))] satisfies [number];
+	const args: [number] = [indexed([7] satisfies number[], Usize.add(Usize.shl(1, 53, panicSite42), 1, panicSite42))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14518,7 +14506,7 @@ export function panicCaseI8Add(): undefined {
 	let patternValue: [number, number] = edges<number>([127, 1] satisfies number[], I8.Clone, I8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.Add.add(left, right, panicSite43)] satisfies [number];
+	const args: [number] = [I8.add(left, right, panicSite43)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14540,7 +14528,7 @@ export function panicCaseU8Add(): undefined {
 	let patternValue: [number, number] = edges<number>([255, 1] satisfies number[], U8.Clone, U8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [U8.Add.add(left, right, panicSite44)] satisfies [number];
+	const args: [number] = [U8.add(left, right, panicSite44)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14558,7 +14546,7 @@ export function panicCaseU8Add(): undefined {
 }
 export function panicCaseI32Add(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.Add.add(2147483647, 1, panicSite45)] satisfies [number];
+	const args: [number] = [I32.add(2147483647, 1, panicSite45)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14660,7 +14648,7 @@ export function panicCaseI32Mul(): undefined {
 	let patternValue: [number, number] = edges<number>([2147483647, 2] satisfies number[], I32.Clone, I32.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I32.Mul.mul(left, right, panicSite50)] satisfies [number];
+	const args: [number] = [I32.mul(left, right, panicSite50)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14678,7 +14666,7 @@ export function panicCaseI32Mul(): undefined {
 }
 export function panicCaseU8Mul(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U8.Mul.mul(200, 2, panicSite51)] satisfies [number];
+	const args: [number] = [U8.mul(200, 2, panicSite51)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

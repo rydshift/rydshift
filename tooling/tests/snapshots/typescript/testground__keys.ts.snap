@@ -46,10 +46,7 @@ export function eq(self: Suit, other: Suit): boolean {
 	const enum_: Suit = self;
 	const s: number | bigint = enum_ === "Clubs" ? 0 : 1;
 	const enum_2: Suit = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Clubs" ? 0 : 1);
+	return s === (enum_2 === "Clubs" ? 0 : 1);
 }
 export function partialCmp(self: Suit, other: Suit): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -89,10 +86,7 @@ export function cmp2(self: Card, other: Card): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function eq2(self: Card, other: Card): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.rank, other.rank) && eq(self.suit, other.suit);
+	return self.rank === other.rank && eq(self.suit, other.suit);
 }
 export function partialCmp2(self: Card, other: Card): Option<OrderingType> {
 	return some(cmp2(self, other));

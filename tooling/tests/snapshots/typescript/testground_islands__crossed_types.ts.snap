@@ -2,10 +2,11 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I32, I128, Isize, U8, U16, U32, U64, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, I128, U8, U16, U32, U64, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
 import { Circle, impl0 as impl0_2, grown, radius } from "./crossed_types/shapes.ts";
 import { island } from "./testground_islands.island.ts";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 type Direction = "North" | "East" | "South" | "West";
 export function clone(self: Direction): Direction {
 	return self;
@@ -39,10 +40,7 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_: Direction = self;
 	const s: number | bigint = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
 	const enum_2: Direction = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
 type Shape = {
 	readonly tag: "Empty";
@@ -123,10 +121,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : enum_.tag === "Rectangle" ? 2 : 3;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rectangle" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rectangle" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -882,13 +877,7 @@ export function fmt6(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq3(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 type Label = {
 	text: string;
@@ -900,7 +889,7 @@ export function clone4(self: Label): Label {
 	return {
 		text: Str.Clone.clone(self.text),
 		at: impl13.clone(self.at),
-		tags: Vec.Clone(Str.Clone, void 0, Location.std().collections.vecCloneElement).clone(self.tags),
+		tags: Vec.Clone(Str.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
 		weight: Option.Clone(F64.Clone).clone(self.weight)
 	} satisfies Label;
 }

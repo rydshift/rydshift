@@ -7,10 +7,10 @@ import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/numbers/src/held_checked.rs", 6, 5);
 const panicSite1 = Location.at("tooling/testground/numbers/src/held_checked.rs", 10, 5);
 function add(left: number, right: number): number {
-	return U8.Add.add(left, right, panicSite0);
+	return U8.add(left, right, panicSite0);
 }
 function multiply(left: number, right: number): number {
-	return U64Number.Mul.mul(left, right, panicSite1);
+	return U64Number.mul(left, right, panicSite1);
 }
 export function main(): undefined {
 	let v!: Arguments;

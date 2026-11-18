@@ -650,7 +650,7 @@ function made(): undefined {
 	let calls: number = 0;
 	const once: number[] = Iter.collectVec(Iter.onceWith((): number => {
 		calls = U32.add(calls, 1, panicSite1);
-		return U32.Mul.mul(calls, 10, panicSite2);
+		return U32.mul(calls, 10, panicSite2);
 	}), void 0, {
 		size: 4,
 		align: 4,

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, LocalKey, Island, Vec, Mem, Cmp, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, AccessError, Ordering, Discriminant, UnsafeCell, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, LocalKey, Island, Vec, Mem, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, AccessError, Ordering, Discriminant, UnsafeCell, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 import { SHARED, bump as bump2 } from "./cells/other.ts";
 import { drop } from "./kit.ts";
@@ -157,7 +157,7 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite2);
 				tmp = t;
-				v = Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t.v)), limit);
+				v = IntegerCrossing.wideHybrid(Vec.len(t.v)) < limit;
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -206,7 +206,7 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 				try {
 					const t3: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite4);
 					tmp3 = t3;
-					Vec.push(t3.v, I32.Mul.mul(next, 2, panicSite5));
+					Vec.push(t3.v, I32.mul(next, 2, panicSite5));
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
@@ -320,10 +320,7 @@ function firstEven(values: RefCell<number[]>): Option<number> {
 			const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite9);
 			tmp = t;
 			let patternValue: Option<number> = Iter.find(Vec.iter(t.v), (value: number): boolean => {
-				return {
-					...I32.PartialEq,
-					isEq: true
-				}.eq(I32.rem(value, 2, panicSite10), 0);
+				return I32.rem(value, 2, panicSite10) === 0;
 			});
 			if (true && patternValue !== null && (found = patternValue, true)) {
 				return some(found);
@@ -850,7 +847,7 @@ function guards(): undefined {
 	let v6!: Arguments;
 	const args11: [number, number, number] = [
 		RefCell.replaceWithRef(number_, (value: Ref<number>): number => {
-			return I32.Add.add(value.v, 4, panicSite25);
+			return I32.add(value.v, 4, panicSite25);
 		}, panicSite26),
 		RefCell.intoInner(number_),
 		replaced
@@ -2034,7 +2031,7 @@ function locks(): undefined {
 			}
 		}
 		const value5: number = v10;
-		const value6: Mutex<number> = Mutex.new(I32.Add.add(value5, 10, panicSite51));
+		const value6: Mutex<number> = Mutex.new(I32.add(value5, 10, panicSite51));
 		Mem.replaceObject(lock, value6);
 	}
 	let tmp8!: MutexGuard<number> | undefined;
@@ -2647,7 +2644,7 @@ function threadLocals(): undefined {
 	}]);
 	print(v2);
 	LocalKey.update(TALLY(), (value: number): number => {
-		return U32.Mul.mul(value, 3, panicSite64);
+		return U32.mul(value, 3, panicSite64);
 	});
 	let v3!: Arguments;
 	const args5: [number, number, number] = [
@@ -2702,11 +2699,11 @@ function threadLocals(): undefined {
 	]);
 	print(v3);
 	const tried: Result<number, AccessError> = LocalKey.tryWith(TALLY(), (tally: Cell<number>): number => {
-		return U32.Add.add(Cell.get(tally), 1, panicSite65);
+		return U32.add(Cell.get(tally), 1, panicSite65);
 	});
 	const doubled: number = LocalKey.with(TALLY(), (tally2: Cell<number>): number => {
-		Cell.set(tally2, U32.Add.add(Cell.get(tally2), 4, panicSite66));
-		return U32.Mul.mul(Cell.get(tally2), 2, panicSite67);
+		Cell.set(tally2, U32.add(Cell.get(tally2), 4, panicSite66));
+		return U32.mul(Cell.get(tally2), 2, panicSite67);
 	});
 	LocalKey.setCell(PRESET(), 3);
 	let v4!: Arguments;
@@ -2765,8 +2762,8 @@ function threadLocals(): undefined {
 		const s: LocalKey<Cell<number>> = DEPTH();
 		const tally4: Cell<number> = tally3;
 		return LocalKey.with(s, (depth: Cell<number>): number => {
-			Cell.set(depth, U32.Add.add(Cell.get(depth), 1, panicSite68));
-			return U32.Add.add(Cell.get(tally4), Cell.get(depth), panicSite69);
+			Cell.set(depth, U32.add(Cell.get(depth), 1, panicSite68));
+			return U32.add(Cell.get(tally4), Cell.get(depth), panicSite69);
 		});
 	});
 	let v5!: Arguments;

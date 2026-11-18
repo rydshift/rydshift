@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I64, U32, RustString, Fmt, Cmp, Location } from "@rydshift/mirror";
+import { I64, U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded, area as area2 } from "./shapes/round.ts";
@@ -18,7 +18,7 @@ export type Meter = {
 };
 export const Meter = {
 	level: function(self: Meter): Level {
-		if (Cmp.gt(I64.PartialOrd, self.reading, 10n)) {
+		if (self.reading > 10n) {
 			return ({
 				tag: "High",
 				0: I64.sub(self.reading, 10n, panicSite0)
@@ -90,7 +90,7 @@ export const Meter = {
 		return v;
 	},
 	scaled: function(self: Meter): bigint {
-		return I64.Add.add(bounded(I64.Mul.mul(self.reading, FACTOR(), panicSite1)), I64.cast(self.calls, "u32"), panicSite2);
+		return I64.add(bounded(I64.mul(self.reading, FACTOR(), panicSite1)), I64.cast(self.calls, "u32"), panicSite2);
 	},
 	read: function(self: Meter): bigint {
 		self.calls = U32.add(self.calls, 1, panicSite3);
@@ -101,7 +101,7 @@ export function fmt(self: Meter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Meter", ["reading", "calls"], [self.reading, self.calls], [I64.Debug, U32.Debug]);
 }
 export function area(width: number, height: number): number {
-	return U32.Mul.mul(width, height, panicSite4);
+	return U32.mul(width, height, panicSite4);
 }
 var UNITCell: {
 	v: number;

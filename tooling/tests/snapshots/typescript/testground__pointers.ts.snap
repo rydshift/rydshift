@@ -9,16 +9,21 @@ import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/pointers.rs", 33, 40);
 const panicSite1 = Location.at("tooling/testground/src/pointers.rs", 50, 39);
 const panicSite2 = Location.at("tooling/testground/src/pointers.rs", 51, 44);
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite3 = Location.at("tooling/testground/src/pointers.rs", 119, 12);
 const panicSite4 = Location.at("tooling/testground/src/pointers.rs", 119, 5);
 const panicSite5 = Location.at("tooling/testground/src/pointers.rs", 120, 25);
 const panicSite6 = Location.at("tooling/testground/src/pointers.rs", 159, 5);
 const panicSite7 = Location.at("tooling/testground/src/pointers.rs", 160, 16);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite8 = Location.at("tooling/testground/src/pointers.rs", 181, 9);
 const panicSite9 = Location.at("tooling/testground/src/pointers.rs", 200, 5);
 const panicSite10 = Location.at("tooling/testground/src/pointers.rs", 217, 9);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const stdSite3 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite11 = Location.at("tooling/testground/src/pointers.rs", 247, 14);
 const panicSite12 = Location.at("tooling/testground/src/pointers.rs", 253, 18);
+const stdSite4 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite13 = Location.at("tooling/testground/src/pointers.rs", 358, 9);
 const panicSite14 = Location.at("tooling/testground/src/pointers.rs", 366, 28);
 const panicSite15 = Location.at("tooling/testground/src/pointers.rs", 465, 24);
@@ -150,13 +155,13 @@ const Expression = { eval_: function(self: Expression): number {
 	let right!: Expression;
 	if (!matched && true && self.tag === "Add" && (left = self[0], true) && (right = self[1], true)) {
 		matched = true;
-		return I32.Add.add(Expression.eval_(left), Expression.eval_(right), panicSite1);
+		return I32.add(Expression.eval_(left), Expression.eval_(right), panicSite1);
 	}
 	let left2!: Expression;
 	let right2!: Expression;
 	if (!matched && true && self.tag === "Multiply" && (left2 = self[0], true) && (right2 = self[1], true)) {
 		matched = true;
-		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2), panicSite2);
+		return I32.mul(Expression.eval_(left2), Expression.eval_(right2), panicSite2);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
@@ -190,10 +195,10 @@ export function clone(self: Tree): Tree {
 	return {
 		value: I32.Clone.clone(self.value),
 		left: Option.Clone({ clone: (value: Tree) => {
-			return impl4.clone(value, Location.std().library.boxCloneValue);
+			return impl4.clone(value, Location.stdAt(stdSite0));
 		} }).clone(self.left),
 		right: Option.Clone({ clone: (value: Tree) => {
-			return impl4.clone(value, Location.std().library.boxCloneValue);
+			return impl4.clone(value, Location.stdAt(stdSite0));
 		} }).clone(self.right)
 	} satisfies Tree;
 }
@@ -213,10 +218,7 @@ export function fmt3(self: Tree, f: Formatter): Result<undefined, FmtError> {
 	]);
 }
 export function eq(self: Tree, other: Tree): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.value, other.value) && {
+	return self.value === other.value && {
 		...Option.PartialEq({
 			...{
 				...impl7,
@@ -254,7 +256,7 @@ function insert(tree: Option<Tree>, value: number): Option<Tree> {
 		let right!: Option<Tree>;
 		const patternValue = node;
 		true && (here = patternValue.value, true) && (left = patternValue.left, true) && (right = patternValue.right, true);
-		const c: boolean = Cmp.lt(I32.PartialOrd, value, here);
+		const c: boolean = value < here;
 		let v3!: [Option<Tree>, Option<Tree>];
 		if (c) {
 			v3 = [insert(left, value), right] satisfies [Option<Tree>, Option<Tree>];
@@ -641,7 +643,7 @@ function boxes(): undefined {
 		}),
 		isEq: false
 	}.eq(Option.Clone({ clone: (value: Tree) => {
-		return impl4.clone(value, Location.std().library.boxCloneValue);
+		return impl4.clone(value, Location.stdAt(stdSite0));
 	} }).clone(tree), tree), ordered] satisfies [boolean, number[]];
 	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -684,7 +686,7 @@ function boxes(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let cloned: number[] = { clone: (value: number[]) => {
-		return Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(value, Location.std().library.boxCloneValue);
+		return Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1)).clone(value, Location.stdAt(stdSite0));
 	} }.clone(original);
 	Vec.push(cloned, 3);
 	let v5!: Arguments;
@@ -853,7 +855,7 @@ function boxes(): undefined {
 	const boxed: RustString = RustString.from("hello");
 	let v8!: Arguments;
 	const args15: [number, number | bigint, boolean, number] = [
-		I32.Add.add(nested, 1, panicSite8),
+		I32.add(nested, 1, panicSite8),
 		IntegerCrossing.wideHybrid(RustString.len(boxed)),
 		Str.startsWith(boxed.text, "h"),
 		nested
@@ -1178,16 +1180,16 @@ function leaked(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([calls2]);
+			const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite2)).clone([calls2]);
 			return make(made[0]);
 		});
 	};
 	const counting: Ref<{
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]> = cell(make(calls));
-	counting.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	counting.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 	let v5!: Arguments;
-	const args9: [number] = [counting.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut)] satisfies [number];
+	const args9: [number] = [counting.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3))] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["leaked ", "\n"], args10, [{
 		arg: 0,
@@ -1221,8 +1223,8 @@ function leaked(): undefined {
 function calledTwice(function_: Ref<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>): number {
-	function_.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
-	return function_.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	function_.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
+	return function_.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 }
 function counted(): undefined {
 	loop: for (const item of Range.new<number>(0, 2)) {
@@ -1740,13 +1742,7 @@ export function fmt4(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq2(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 export function fmt5(self: Point, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -1994,7 +1990,7 @@ function cows(): undefined {
 	const s: Cow<RustString[] | SliceMut<RustString>, RustString[]> = borrowed;
 	const variant3: Cow<RustString[] | SliceMut<RustString>, RustString[]> = {
 		tag: "Owned",
-		0: Vec.Clone(RustString.Clone, void 0, Location.std().collections.vecCloneElement).clone(listed)
+		0: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite1)).clone(listed)
 	};
 	const args: [RustString, RustString, boolean] = [
 		s2,
@@ -2004,7 +2000,7 @@ function cows(): undefined {
 				...Vec.PartialEq({
 					...RustString.PartialEq,
 					isEq: true
-				}, Location.std().slices.sliceNeElement),
+				}, Location.stdAt(stdSite4)),
 				isEq: true
 			}, {
 				toOwned: (value: RustString[] | SliceMut<RustString>) => {
@@ -2179,7 +2175,7 @@ function cows(): undefined {
 	}).x = 10;
 	let v3!: Arguments;
 	const args5: [number, string, Point, Cow<Point, Point>, Cow<Point, Point>, Point] = [
-		I32.Add.add(Cow.deref(cow, {
+		I32.add(Cow.deref(cow, {
 			toOwned: (value: Point) => {
 				return impl9.clone(value);
 			},
@@ -3489,10 +3485,7 @@ export function panicCaseBoxedValueWhileUnwinding(): undefined {
 		let unwound = false;
 		try {
 			const boxed: number = 3;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(boxed, 3)) {
+			if (boxed === 3) {
 				let v!: Arguments;
 				const args: [number] = [boxed] satisfies [number];
 				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];

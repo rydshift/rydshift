@@ -561,16 +561,13 @@ function iterators(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [boolean] = [{
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
+	const args: [boolean] = [IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	})[0], IntegerCrossing.wideHybrid(Vec.len(rest)))] satisfies [boolean];
+	})[0] === IntegerCrossing.wideHybrid(Vec.len(rest))] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -600,10 +597,7 @@ function iterators(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
-	const args3: [boolean] = [{
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(IntegerCrossing.wideHybrid(Vec.len(restOs)), IntegerCrossing.wideHybrid(Vec.len(rest)))] satisfies [boolean];
+	const args3: [boolean] = [IntegerCrossing.wideHybrid(Vec.len(restOs)) === IntegerCrossing.wideHybrid(Vec.len(rest))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,

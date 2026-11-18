@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, F64, Bool, Str, RustString, Fmt, print, Cmp } from "@rydshift/mirror";
+import { U32, F64, Bool, Str, RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 type Account = {
 	userName: RustString;
@@ -41,7 +41,7 @@ const Account = {
 		return v;
 	},
 	isPremium: function(self: Account): boolean {
-		return Cmp.gt(F64.PartialOrd, self.accountBalance, 100);
+		return self.accountBalance > 100;
 	}
 };
 function accounts(): undefined {
@@ -248,7 +248,7 @@ function accounts(): undefined {
 	let patternValue: [number, number] = [99.99, .08] satisfies [number, number];
 	true && (basePrice = patternValue[0], true) && (taxRate = patternValue[1], true);
 	let v8!: Arguments;
-	const args7: [number, number] = [F64.Mul.mul(taxRate, 100), F64.Mul.mul(basePrice, F64.Add.add(1, taxRate))] satisfies [number, number];
+	const args7: [number, number] = [taxRate * 100, basePrice * (1 + taxRate)] satisfies [number, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"Tax ",

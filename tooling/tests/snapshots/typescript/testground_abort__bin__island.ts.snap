@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./island.std-locations.ts";
-import { U8, U32, Str, Fmt, print, Process, Cmp, panicArguments, unwinding, abortOnPanic, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Str, Fmt, print, Process, panicArguments, unwinding, abortOnPanic, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
 const panicSite0 = Location.at("src/bin/island.rs", 18, 5);
@@ -44,7 +44,7 @@ function checked(value: number): number {
 	{
 		let unwound = false;
 		try {
-			if (!Cmp.lt(U32.PartialOrd, value, 10)) {
+			if (!(value < 10)) {
 				let v!: Arguments;
 				const args: [number] = [value] satisfies [number];
 				const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];

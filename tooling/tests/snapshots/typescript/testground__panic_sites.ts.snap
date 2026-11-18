@@ -19,6 +19,7 @@ const panicSite11 = Location.at("tooling/testground/src/panic_sites.rs", 118, 5)
 const panicSite12 = Location.at("tooling/testground/src/panic_sites.rs", 123, 22);
 const panicSite13 = Location.at("tooling/testground/src/panic_sites.rs", 128, 5);
 const panicSite14 = Location.at("tooling/testground/src/panic_sites.rs", 134, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite15 = Location.at("tooling/testground/src/panic_sites.rs", 164, 5);
 const panicSite16 = Location.at("tooling/testground/src/panic_sites.rs", 164, 21);
 const panicSite17 = Location.at("tooling/testground/src/panic_sites.rs", 172, 31);
@@ -26,6 +27,7 @@ const panicSite18 = Location.at("tooling/testground/src/panic_sites.rs", 174, 43
 const panicSite19 = Location.at("tooling/testground/src/panic_sites.rs", 175, 9);
 const panicSite20 = Location.at("tooling/testground/src/panic_sites.rs", 186, 35);
 const panicSite21 = Location.at("tooling/testground/src/panic_sites.rs", 190, 31);
+const stdSite1 = Location.librarySite("library/core/src/future/future.rs", 133, 9);
 const panicSite22 = Location.at("tooling/testground/src/panic_sites.rs", 200, 31);
 const panicSite23 = Location.at("tooling/testground/src/panic_sites.rs", 204, 25);
 const panicSite24 = Location.at("tooling/testground/src/panic_sites.rs", 206, 35);
@@ -37,6 +39,8 @@ const panicSite29 = Location.at("tooling/testground/src/panic_sites.rs", 288, 29
 const panicSite30 = Location.at("tooling/testground/src/panic_sites.rs", 312, 17);
 const panicSite31 = Location.at("tooling/testground/src/panic_sites.rs", 332, 11);
 const panicSite32 = Location.at("tooling/testground/src/panic_sites.rs", 336, 11);
+const stdSite2 = Location.librarySite("library/core/src/convert/mod.rs", 806, 9);
+const stdSite3 = Location.librarySite("library/core/src/convert/mod.rs", 822, 12);
 const panicSite33 = Location.at("tooling/testground/src/panic_sites.rs", 356, 11);
 const panicSite34 = Location.at("tooling/testground/src/panic_sites.rs", 360, 11);
 const panicSite35 = Location.at("tooling/testground/src/panic_sites.rs", 376, 49);
@@ -46,6 +50,7 @@ const panicSite38 = Location.at("tooling/testground/src/panic_sites.rs", 398, 27
 const panicSite39 = Location.at("tooling/testground/src/panic_sites.rs", 402, 67);
 const panicSite40 = Location.at("tooling/testground/src/panic_sites.rs", 406, 66);
 const panicSite41 = Location.at("tooling/testground/src/panic_sites.rs", 411, 52);
+const stdSite4 = Location.librarySite("library/alloc/src/boxed/iter.rs", 57, 17);
 const panicSite42 = Location.at("tooling/testground/src/panic_sites.rs", 430, 47);
 const panicSite43 = Location.at("tooling/testground/src/panic_sites.rs", 111, 5);
 const panicSite44 = Location.at("tooling/testground/src/panic_sites.rs", 217, 5);
@@ -166,7 +171,7 @@ export function panicCaseMethodCallSpreadOverLines(): undefined {
 		2,
 		3
 	] satisfies number[])), (value2: number): boolean => {
-		return Cmp.gt(U8.PartialOrd, value2, 5);
+		return value2 > 5;
 	}), "method call spread over lines", panicSite3);
 	return;
 }
@@ -271,7 +276,7 @@ export function panicCaseTrackCallerClosure(): undefined {
 	}["call"] = (caller0: Location, traitCaller: Location): never => {
 		panicArguments(Fmt.compose(["tracked closure"], [], []), caller0);
 	};
-	tracked(panicSite14, Location.std().library.fnCall);
+	tracked(panicSite14, Location.stdAt(stdSite0));
 	return;
 }
 function trackedAsync(caller0: Location): Future<undefined> {
@@ -377,7 +382,7 @@ export function panicCaseTrackCallerAsyncThroughPin(): undefined {
 	let context: Context = Context.fromWaker(Waker.noop());
 	const _polled: Poll<undefined> = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
 		return Future.Future.poll(value, deref(right), at);
-	} }.poll(future, context, Location.std().library.futurePinPoll);
+	} }.poll(future, context, Location.stdAt(stdSite1));
 	return;
 }
 export function panicCaseTrackCallerAsyncResumed(): undefined {
@@ -635,7 +640,7 @@ export function panicCaseTrackCallerIntoThroughFrom(): undefined {
 }
 export function panicCaseTrackCallerTryIntoThroughTryFrom(): undefined {
 	const _made: Result<TrackedTryFrom, undefined> = tryIntoThroughBound<TrackedTryFrom, number, undefined>(1, { tryInto: (value: number) => {
-		return impl7.tryFrom(value, Location.std().library.tryIntoTryFrom);
+		return impl7.tryFrom(value, Location.stdAt(stdSite2));
 	} });
 	return;
 }
@@ -643,7 +648,7 @@ export function panicCaseTrackCallerTryFromThroughInto(): undefined {
 	const _made: Result<TrackedFrom, never> = { tryFrom: (value: number) => {
 		return ok({ into: (value: number, at?: Location) => {
 			return impl6.from(value, at);
-		} }.into(value, Location.std().library.tryFromInto));
+		} }.into(value, Location.stdAt(stdSite3)));
 	} }.tryFrom(1);
 	return;
 }
@@ -821,7 +826,7 @@ export function panicCaseRepeatCountCopied(): undefined {
 	return;
 }
 export function panicCaseRepeatLastBoxed(): undefined {
-	const _last: Option<number> = Iter.last(Iter.repeat(1, U8.Clone), void 0, Location.std().iterators.boxLastSource);
+	const _last: Option<number> = Iter.last(Iter.repeat(1, U8.Clone), void 0, Location.stdAt(stdSite4));
 	return;
 }
 export function panicCaseHookInfoLocation(): undefined {

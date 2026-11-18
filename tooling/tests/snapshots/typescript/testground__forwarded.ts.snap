@@ -7,6 +7,7 @@ import type { Arguments, Argument, ErasedIteratorRecord, Ref, SliceMut, RandomSt
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/forwarded.rs", 45, 27);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("tooling/testground/src/forwarded.rs", 62, 9);
 const panicSite2 = Location.at("tooling/testground/src/forwarded.rs", 68, 34);
 const panicSite3 = Location.at("tooling/testground/src/forwarded.rs", 116, 47);
@@ -130,7 +131,7 @@ export function fold<
 									return f;
 								}, (value2: F) => {
 									f = value2;
-								}))(accumulated, value, panicSite0, Location.std().library.fnMutCallMut);
+								}))(accumulated, value, panicSite0, Location.stdAt(stdSite0));
 								live2 = true;
 								if (was) {
 									if (drop0 !== void 0) {
@@ -331,7 +332,7 @@ function folded<I>(iterator: I, dictionary1: {
 				let unwound = false;
 				try {
 					s = (sum: number, item: number): number => {
-						return U32.Add.add(U32.Mul.mul(sum, 10, panicSite2), item, panicSite2);
+						return U32.add(U32.mul(sum, 10, panicSite2), item, panicSite2);
 					};
 					live2 = false;
 				} catch (thrown) {
@@ -476,10 +477,7 @@ function bounded<I>(iterator: I, dictionary1: {
 			const iterator2: I = iterator;
 			loop: for (const item of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord(dictionary1))) {
 				const item2: number = item;
-				if ({
-					...U32.PartialEq,
-					isEq: true
-				}.eq(item2, 2)) {
+				if (item2 === 2) {
 					break loop;
 				}
 			}
@@ -702,7 +700,7 @@ function boxes(): undefined {
 		},
 		...impl1
 	})), 0, (sum: number, value: number): number => {
-		return U32.Add.add(sum, value, panicSite3);
+		return U32.add(sum, value, panicSite3);
 	})] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -932,7 +930,7 @@ function boxes(): undefined {
 				readonly [Dyn.COPY_KEY]?: string;
 			}> = {
 				data: Iter.map(Range.new<number>(1, 4), (value3: number): number => {
-					return U32.Mul.mul(value3, 10, panicSite5);
+					return U32.mul(value3, 10, panicSite5);
 				}),
 				layout: {
 					size: 8,
@@ -1439,7 +1437,7 @@ function loops(): undefined {
 		readonly [Dyn.COPY_KEY]?: string;
 	}> = {
 		data: Iter.map(Vec.intoIter<number>([6, 7] satisfies number[], void 0, "positional"), (value4: number): number => {
-			return I32.Add.add(value4, 1, panicSite10);
+			return I32.add(value4, 1, panicSite10);
 		}),
 		layout: {
 			size: 24,
@@ -1584,10 +1582,7 @@ function loops(): undefined {
 				}
 			})))) {
 				const item8: number = item7;
-				if ({
-					...U32.PartialEq,
-					isEq: true
-				}.eq(item8, 1)) {
+				if (item8 === 1) {
 					break loop6;
 				}
 			}

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, RefRecord, Discriminant, HashMap, BTreeMap, Location, RandomState } from "@rydshift/mirror";
+import { I32, Isize, U8, U64, U128, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, RefRecord, Discriminant, HashMap, BTreeMap, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_records.rs", 19, 15);
 const panicSite1 = Location.at("tooling/testground/src/programs_records.rs", 185, 33);
@@ -22,13 +22,10 @@ export function default_(): Cents {
 	return { 0: U64.Default.default() } satisfies Cents;
 }
 export function eq(self: Cents, other: Cents): boolean {
-	return {
-		...U64.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function add(self: Cents, other: Cents): Cents {
-	return { 0: U64.Add.add(self[0], other[0], panicSite0) } satisfies Cents;
+	return { 0: U64.add(self[0], other[0], panicSite0) } satisfies Cents;
 }
 type Tier = "Free" | "Premium" | "Business" | "Admin";
 export function clone2(self: Tier): Tier {
@@ -116,7 +113,7 @@ const Account = {
 				0: RustString.from(email)
 			} satisfies AppError) as AppError);
 		}
-		if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(name)), 3)) {
+		if (IntegerCrossing.wideHybrid(Str.len(name)) < 3) {
 			return err(({
 				tag: "Io",
 				code: 3,
@@ -189,7 +186,7 @@ const Account = {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const multiplier: number = v;
-		return I32.cast(F64.Mul.mul(base, multiplier), "f64");
+		return I32.cast(base * multiplier, "f64");
 	},
 	update: function(self: Account, name: Option<RustString>, phone: Option<RustString>): undefined {
 		let name2!: RustString;
@@ -444,10 +441,7 @@ export function eq2(self: AppError, other: AppError): boolean {
 	const enum_: AppError = self;
 	const s: number | bigint = enum_.tag === "NotFound" ? 0 : enum_.tag === "Invalid" ? 1 : 2;
 	const enum_2: AppError = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "NotFound" ? 0 : enum_2.tag === "Invalid" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "NotFound" ? 0 : enum_2.tag === "Invalid" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: RustString;
 	let __arg10!: RustString;

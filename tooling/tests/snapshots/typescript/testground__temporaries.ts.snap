@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, ref, deref, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, HashMap, Iter, Location, Future, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, ref, deref, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, HashMap, Iter, Location, Future, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, SliceMut, Context, Poll } from "@rydshift/mirror";
 import { Loud, drop as drop_2, made } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/temporaries.rs", 31, 14);
@@ -179,7 +179,7 @@ function borrowsInConditions(items: RefCell<number[]>, cache: RefCell<HashMap<Ru
 			try {
 				const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite2);
 				tmp3 = t3;
-				v2 = Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t3.v)), 3);
+				v2 = IntegerCrossing.wideHybrid(Vec.len(t3.v)) < 3;
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -204,7 +204,7 @@ function borrowsInConditions(items: RefCell<number[]>, cache: RefCell<HashMap<Ru
 				try {
 					const t4: BorrowRef<number[]> = RefCell.borrow(items, panicSite3);
 					tmp4 = t4;
-					v3 = I32.Add.add(Option.unwrapOr(Option.copied(Vec.last(t4.v)), 0), 1, panicSite4);
+					v3 = I32.add(Option.unwrapOr(Option.copied(Vec.last(t4.v)), 0), 1, panicSite4);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -535,7 +535,7 @@ function cached(cache: RefCell<HashMap<RustString, number, RandomState>>, key: s
 				debugHex: null
 			}]);
 			v2 = RustString.format(v3);
-			HashMap.insert(s, v2, I32.Add.add(found, 1, panicSite13));
+			HashMap.insert(s, v2, I32.add(found, 1, panicSite13));
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -686,7 +686,7 @@ function early(flag: boolean): number | bigint {
 					try {
 						const t3: Loud = made("returned");
 						tmp3 = t3;
-						return Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(t3))), IntegerCrossing.wideHybrid(Str.len(guard[0])), panicSite16);
+						return Usize.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(t3))), IntegerCrossing.wideHybrid(Str.len(guard[0])), panicSite16);
 					} catch (thrown3) {
 						unwound3 = true;
 						unwinding(thrown3, () => {
@@ -758,7 +758,7 @@ function looped(): undefined {
 					try {
 						const t: Loud = made("looped");
 						tmp = t;
-						v = Loud.longer(t, Usize.Add.add(round, 4, panicSite17));
+						v = Loud.longer(t, Usize.add(round, 4, panicSite17));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -778,10 +778,7 @@ function looped(): undefined {
 				if (v) {
 					continue loop;
 				}
-				if ({
-					...Usize.PartialEq,
-					isEq: true
-				}.eq(round, 2)) {
+				if (round === 2) {
 					let v2!: Arguments;
 					const args: [string] = [each[0]] satisfies [string];
 					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -982,7 +979,7 @@ function conditions(limit: number | bigint): undefined {
 			try {
 				const t3: Loud = made("while");
 				tmp3 = t3;
-				v4 = Loud.longer(t3, Usize.Add.add(limit, rounds, panicSite18));
+				v4 = Loud.longer(t3, Usize.add(limit, rounds, panicSite18));
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -1113,7 +1110,7 @@ function statements(): undefined {
 					const s = IntegerCrossing.wideHybrid(Str.len(Loud.name(t2)));
 					const t3: Loud = made("inner");
 					tmp3 = t3;
-					v = Usize.Add.add(s, IntegerCrossing.wideHybrid(Str.len(Loud.name(t3))), panicSite20);
+					v = Usize.add(s, IntegerCrossing.wideHybrid(Str.len(Loud.name(t3))), panicSite20);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2305,7 +2302,7 @@ export function panicCaseLaterOperand(): undefined {
 					let v!: Arguments;
 					const t: Loud = made("panics");
 					tmp = t;
-					const args: [number | bigint] = [Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(t))), boom(), panicSite24), IntegerCrossing.wideHybrid(Str.len(held[0])), panicSite24)] satisfies [number | bigint];
+					const args: [number | bigint] = [Usize.add(Usize.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(t))), boom(), panicSite24), IntegerCrossing.wideHybrid(Str.len(held[0])), panicSite24)] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,

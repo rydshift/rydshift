@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, RangeFrom, ref, RefRecord, deref, RefCell, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Mem, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, RangeFrom, ref, RefRecord, deref, RefCell, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromCharError, Formatter, OrderingType, FmtError, Peekable, Poll, ArrayIter, MapIter } from "@rydshift/mirror";
 import { impl30, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -133,7 +133,7 @@ function sources(): undefined {
 	let count: number = 0;
 	const generated: number[] = Iter.collectVec(Iter.fromFn((): Option<number> => {
 		count = I32.add(count, 1, panicSite1);
-		return Cmp.lt(I32.PartialOrd, count, 4) ? some(I32.Mul.mul(count, count, panicSite2)) : null;
+		return count < 4 ? some(I32.mul(count, count, panicSite2)) : null;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -267,7 +267,7 @@ function sources(): undefined {
 	loop: while (true) {
 		let value2!: number;
 		let patternValue: Option<number> = Iter.nextIf(peekable, (value3: number): boolean => {
-			return Cmp.lt(I32.PartialOrd, value3, 5);
+			return value3 < 5;
 		});
 		if (true && patternValue !== null && (value2 = patternValue, true)) {
 			Vec.push(small, value2);
@@ -339,7 +339,7 @@ function sources(): undefined {
 		3,
 		4
 	] satisfies number[]), (value4: number): Result<undefined, number> => {
-		if (Cmp.lt(I32.PartialOrd, value4, 3)) {
+		if (value4 < 3) {
 			return ok(void 0);
 		} else {
 			return err(value4);
@@ -879,10 +879,7 @@ export function eq(self: Keyed, other: Keyed): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Keyed, other: Keyed): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -1699,7 +1696,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 		if (!matched2) {
 			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const args: [number] = [I32.Add.add(s, v3, panicSite8)] satisfies [number];
+		const args: [number] = [I32.add(s, v3, panicSite8)] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["", "\n"], args2, [{
 			arg: 0,
@@ -1798,10 +1795,7 @@ const closureOf$[crate]_34502 = (stop3: number): {
 		let value!: number;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && (value = patternValue[1], true);
-		return Option.boolThen(Cmp.ne({
-			...U8.PartialEq,
-			isEq: true
-		}, value, stop4), (): [number, Tick] => {
+		return Option.boolThen(value !== stop4, (): [number, Tick] => {
 			return [key, { 0: value } satisfies Tick] satisfies [number, Tick];
 		});
 	});

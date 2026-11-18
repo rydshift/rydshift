@@ -7,6 +7,7 @@ import type { DynBound, Arguments, Argument, Ref, Formatter, Poll, SortLayout, A
 import { drop as drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/owned_generics.rs", 170, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite1 = Location.at("tooling/testground/src/owned_generics.rs", 234, 9);
 const panicSite2 = Location.at("tooling/testground/src/owned_generics.rs", 271, 16);
 const panicSite3 = Location.at("tooling/testground/src/owned_generics.rs", 279, 53);
@@ -1040,7 +1041,7 @@ function applyOnce<
 					{
 						let unwound = false;
 						try {
-							once(value, panicSite0, Location.std().library.fnOnceCallOnce);
+							once(value, panicSite0, Location.stdAt(stdSite0));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -1472,10 +1473,7 @@ export function next(self: Countdown): Option<Loud> {
 	}
 	const value: number = unwrapSome<number>(try_);
 	self[0] = value;
-	const c: boolean = {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 0);
+	const c: boolean = self[0] === 0;
 	let v3!: string;
 	if (c) {
 		v3 = "last";
@@ -2401,7 +2399,7 @@ export function main(): undefined {
 											{
 												let unwound14 = false;
 												try {
-													once(panicSite5, Location.std().library.fnOnceCallOnce);
+													once(panicSite5, Location.stdAt(stdSite0));
 												} catch (thrown14) {
 													unwound14 = true;
 													unwinding(thrown14, () => {

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, Cmp, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Range, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/kit.rs", 77, 13);
 const panicSite1 = Location.at("tooling/testground/src/kit.rs", 132, 13);
@@ -57,7 +57,7 @@ export const Loud = {
 			debugHex: null
 		}]);
 		print(v);
-		return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(self[0])), than);
+		return IntegerCrossing.wideHybrid(Str.len(self[0])) > than;
 	}
 };
 export function clone(self: Loud): Loud {
@@ -166,10 +166,7 @@ export function cmp2(self: Brittle, other: Brittle): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function eq2(self: Brittle, other: Brittle): boolean {
-	return {
-		...Bool.PartialEq,
-		isEq: true
-	}.eq(self.panics, other.panics) && {
+	return self.panics === other.panics && {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -263,10 +260,7 @@ export function cmp3(self: Cloned, other: Cloned): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
 export function eq3(self: Cloned, other: Cloned): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp3(self: Cloned, other: Cloned): Option<OrderingType> {
 	return some(cmp3(self, other));
@@ -279,10 +273,7 @@ export function clone3(self: Cloned): Cloned {
 	const s: number = self[0];
 	let v!: number;
 	v = PANIC_ON().v;
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(s, v)) {
+	if (s === v) {
 		let v2!: Arguments;
 		const args: [number] = [self[0]] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -314,7 +305,7 @@ export function clone3(self: Cloned): Cloned {
 		debugHex: null
 	}]);
 	print(v3);
-	return { 0: U32.Add.add(self[0], 100, panicSite2) } satisfies Cloned;
+	return { 0: U32.add(self[0], 100, panicSite2) } satisfies Cloned;
 }
 export function drop_3(self: Cloned): undefined {
 	let v!: Arguments;
@@ -350,10 +341,7 @@ export function cmp4(self: Tick, other: Tick): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
 export function eq4(self: Tick, other: Tick): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp4(self: Tick, other: Tick): Option<OrderingType> {
 	return some(cmp4(self, other));

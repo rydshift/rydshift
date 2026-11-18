@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Cmp, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, SliceMut, Cursor, IoChain } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/read_buffers.rs", 23, 73);
 const panicSite1 = Location.at("tooling/testground/src/read_buffers.rs", 38, 64);
@@ -724,7 +724,7 @@ function toEnd(): Result<undefined, IoError> {
 	let v!: Arguments;
 	const args: [Cow<string, RustString>, boolean, number | bigint] = [
 		RustString.fromUtf8Lossy(read2),
-		Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.capacity(read2)), count),
+		IntegerCrossing.wideHybrid(Vec.capacity(read2)) >= count,
 		count
 	] satisfies [Cow<string, RustString>, boolean, number | bigint];
 	const args2: Argument[] = [

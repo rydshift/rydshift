@@ -28,10 +28,7 @@ export function cmp(self: Meters, other: Meters): OrderingType {
 	return I32.Ord.cmp(self[0], other[0]);
 }
 export function eq(self: Meters, other: Meters): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Meters, other: Meters): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -40,10 +37,10 @@ export function deref(self: Meters): number {
 	return self[0];
 }
 export function add(self: Meters, other: Meters): Meters {
-	return { 0: I32.Add.add(self[0], other[0], panicSite0) } satisfies Meters;
+	return { 0: I32.add(self[0], other[0], panicSite0) } satisfies Meters;
 }
 export function mul(self: Meters, factor: number): Meters {
-	return { 0: I32.Mul.mul(self[0], factor, panicSite1) } satisfies Meters;
+	return { 0: I32.mul(self[0], factor, panicSite1) } satisfies Meters;
 }
 export function fmt2(self: Meters, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -283,16 +280,7 @@ export function cmp2(self: Version, other: Version): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function eq2(self: Version, other: Version): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.major, other.major) && {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.minor, other.minor) && {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.patch, other.patch);
+	return self.major === other.major && self.minor === other.minor && self.patch === other.patch;
 }
 export function partialCmp2(self: Version, other: Version): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -332,10 +320,7 @@ export function eq3(self: Stability, other: Stability): boolean {
 	const enum_: Stability = self;
 	const s: number | bigint = enum_ === "Experimental" ? 0 : enum_ === "Stable" ? 1 : 2;
 	const enum_2: Stability = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
+	return s === (enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
 }
 export function partialCmp3(self: Stability, other: Stability): Option<OrderingType> {
 	return some(cmp3(self, other));
@@ -361,10 +346,7 @@ export function hash3<__H>(self: UserKey, state: Hasher, drop0?: (value: Hasher)
 	return U32.Hash.hash(self.id, state);
 }
 export function eq4(self: UserKey, other: UserKey): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.id, other.id) && {
+	return self.id === other.id && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.tenant, other.tenant);
@@ -859,7 +841,7 @@ export function main(): undefined {
 	string_.v = RustString.pushStr(string_.v, " copy");
 	let v7!: Arguments;
 	const args13: [number, Settings, Point, Point, Label, Label] = [
-		I32.Add.add(point.y, copied.y, panicSite2),
+		I32.add(point.y, copied.y, panicSite2),
 		settings,
 		point,
 		copied,

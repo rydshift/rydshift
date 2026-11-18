@@ -11,6 +11,7 @@ const panicSite1 = Location.at("tooling/testground/src/bound_witnesses.rs", 77, 
 const panicSite2 = Location.at("tooling/testground/src/bound_witnesses.rs", 98, 5);
 const panicSite3 = Location.at("tooling/testground/src/bound_witnesses.rs", 111, 17);
 const panicSite4 = Location.at("tooling/testground/src/bound_witnesses.rs", 111, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite5 = Location.at("tooling/testground/src/bound_witnesses.rs", 118, 9);
 const panicSite6 = Location.at("tooling/testground/src/bound_witnesses.rs", 147, 17);
 const panicSite7 = Location.at("tooling/testground/src/bound_witnesses.rs", 147, 33);
@@ -287,10 +288,7 @@ export function fmt(self: Cube, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Cube", [self[0]], [I32.Debug]);
 }
 export function eq(self: Cube, other: Cube): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function name(self: Cube): RustString {
 	return RustString.from("cube");
@@ -299,7 +297,7 @@ export function size(self: Cube): number {
 	return self[0];
 }
 export function volume(self: Cube): number {
-	return I32.Mul.mul(I32.Mul.mul(self[0], self[0], panicSite0), self[0], panicSite0);
+	return I32.mul(I32.mul(self[0], self[0], panicSite0), self[0], panicSite0);
 }
 function duplicate<T>(value4: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
@@ -575,7 +573,7 @@ function withShape<
 					{
 						let unwound = false;
 						try {
-							v = once(t, panicSite4, Location.std().library.fnOnceCallOnce);
+							v = once(t, panicSite4, Location.stdAt(stdSite0));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -635,7 +633,7 @@ function withShape<
 	}
 }
 export function shape(self: number): number {
-	return U16.Mul.mul(U16.cast(self, "u8"), 2, panicSite5);
+	return U16.mul(U16.cast(self, "u8"), 2, panicSite5);
 }
 export function described(self: number): RustString {
 	let v!: RustString;
@@ -671,7 +669,7 @@ export function shape2<
 }, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, Option<Associated0>] {
 	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:16804:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
@@ -1738,7 +1736,7 @@ export function joined<
 								{
 									let unwound = false;
 									try {
-										if (Cmp.gt(Usize.PartialOrd, index, 0)) {
+										if (index > 0) {
 											const string_: Ref<RustString> = ref(() => {
 												return text;
 											}, (value4: RustString) => {
@@ -1974,7 +1972,7 @@ export function scaled<Self>(self: Self, N: number, dictionary1: DynBound<Self, 
 	"scaled"(arg0: Self, N: number): number;
 	"padded"(arg0: Self, N: number | bigint): number[];
 }>, drop0?: (value: Self) => void): number {
-	return U32.Mul.mul(dictionary1.value(self), N, panicSite15);
+	return U32.mul(dictionary1.value(self), N, panicSite15);
 }
 type Plain = {
 	0: number;
@@ -1986,16 +1984,13 @@ export function assertFieldsAreEq(self: Increment): undefined {
 	return;
 }
 export function eq2(self: Increment, other: Increment): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.amount, other.amount);
+	return self.amount === other.amount;
 }
 type Increased = {
 	0: number;
 };
 export function value(self: Increased, BY: Increment): number {
-	return U32.Add.add(self[0], BY.amount, panicSite16);
+	return U32.add(self[0], BY.amount, panicSite16);
 }
 export function padded(self: Increased, BY: Increment, N: number | bigint): number[] {
 	const repeat: number = value(self, BY);
@@ -2019,12 +2014,12 @@ export function value3(self: Offset): number {
 	return self[0];
 }
 export function scaled2(self: Offset, N: number): number {
-	return U32.Add.add(U32.Mul.mul(self[0], N, panicSite17), 1, panicSite17);
+	return U32.add(U32.mul(self[0], N, panicSite17), 1, panicSite17);
 }
 export function padded3(self: Offset, N: number | bigint): number[] {
 	const self2: Offset = self;
 	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number => {
-		return U32.Add.add(self2[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite18);
+		return U32.add(self2[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite18);
 	}, (call) => {
 		return (argument) => {
 			return call(IntegerCrossing.wideHybrid(argument));
@@ -2055,7 +2050,7 @@ export function stepped<Self>(self: Self, STEP: number, TIMES: number, dictionar
 	"start"(arg0: Self): number;
 	"stepped"(arg0: Self, TIMES: number): number;
 }>, drop0?: (value: Self) => void): number {
-	return U32.Add.add(dictionary1.start(self), U32.Mul.mul(STEP, TIMES, panicSite19), panicSite20);
+	return U32.add(dictionary1.start(self), U32.mul(STEP, TIMES, panicSite19), panicSite20);
 }
 export function start(self: Plain): number {
 	return self[0];
@@ -3751,7 +3746,7 @@ export const impl28 = {
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:16804:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
@@ -3780,7 +3775,7 @@ export const impl28 = {
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:16804:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
@@ -3809,7 +3804,7 @@ export const impl28 = {
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:16804:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
@@ -3838,7 +3833,7 @@ Island.registerMaker("values:[crate]:295", function<
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:16804:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.std().library.fnOnceCallOnce);
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;

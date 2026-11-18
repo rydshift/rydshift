@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, Peekable, ArrayIter, UncountedIter, TextIter, SpliceIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -79,7 +79,7 @@ function consumers(): undefined {
 	] satisfies number[];
 	let v!: Arguments;
 	const args: [number] = [Iter.fold(Vec.iter(values), 0, (sum: number, value: number): number => {
-		return I32.add(I32.Mul.mul(sum, 2, panicSite0), value, panicSite0);
+		return I32.add(I32.mul(sum, 2, panicSite0), value, panicSite0);
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["fold ", "\n"], args2, [{
@@ -95,7 +95,7 @@ function consumers(): undefined {
 	}]);
 	print(v);
 	const checked: Option<number> = Iter.tryFoldOption(Vec.iter(values), 0, (sum2: number, value2: number): Option<number> => {
-		return U8.checkedAdd(sum2, U8.Mul.mul(U8.cast(value2, "i32"), 20, panicSite1));
+		return U8.checkedAdd(sum2, U8.mul(U8.cast(value2, "i32"), 20, panicSite1));
 	});
 	let v2!: Arguments;
 	const args3: [Option<number>, Option<number>] = [Iter.reduce(Iter.copied(Vec.iter(values)), (left: number, right: number): number => {
@@ -130,17 +130,11 @@ function consumers(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Option<number | bigint>, Option<number | bigint>] = [Option.map(Iter.position(Vec.iter(values), (value4: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value4, 1);
+		return value4 === 1;
 	}), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}), Option.map(Iter.rposition(Vec.iter(values), (value5: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value5, 1);
+		return value5 === 1;
 	}), (crossed2) => {
 		return IntegerCrossing.wideHybrid(crossed2);
 	})] satisfies [Option<number | bigint>, Option<number | bigint>];
@@ -173,7 +167,7 @@ function consumers(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [Option<number>] = [Iter.findMap(Vec.iter(values), (value6: number): Option<number> => {
-		return Option.boolThen(Cmp.gt(I32.PartialOrd, value6, 4), (): number => {
+		return Option.boolThen(value6 > 4, (): number => {
 			return I32.mul(value6, 10, panicSite2);
 		});
 	})] satisfies [Option<number>];
@@ -227,10 +221,10 @@ function consumers(): undefined {
 	const args11: [Option<number>, Option<number>, number | bigint] = [
 		Iter.last(Vec.iter(values), void 0, panicSite6),
 		Iter.nth(Iter.filter(Vec.iter(values), (value8: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value8, 1);
+			return value8 > 1;
 		}), IntegerCrossing.narrowHybrid(3)),
 		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(values), (value9: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value9, 2);
+			return value9 > 2;
 		}), void 0, panicSite7))
 	] satisfies [Option<number>, Option<number>, number | bigint];
 	const args12: Argument[] = [
@@ -290,7 +284,7 @@ function consumers(): undefined {
 	}) satisfies number[];
 	const all: boolean = Iter.all(Vec.iter(values), (value10: number): boolean => {
 		Vec.push(visited, value10);
-		return Cmp.lt(I32.PartialOrd, value10, 5);
+		return value10 < 5;
 	});
 	let v7!: Arguments;
 	const args13: [number, boolean, number[]] = [
@@ -347,10 +341,7 @@ function consumers(): undefined {
 	let even!: number[];
 	let odd!: number[];
 	const patternValue = Iter.partition(Vec.iter(values), (value11: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value11, 2, panicSite8), 0);
+		return I32.rem(value11, 2, panicSite8) === 0;
 	}, void 0, {
 		size: 4,
 		align: 4,
@@ -364,7 +355,7 @@ function consumers(): undefined {
 	let left3!: number[];
 	let right3!: string[];
 	const patternValue2 = Iter.unzip(Iter.map(Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), (value12: number): [number, string] => {
-		return [value12, Char.fromU8(U8.Add.add(97, U8.cast(value12, "i32"), panicSite9))] satisfies [number, string];
+		return [value12, Char.fromU8(U8.add(97, U8.cast(value12, "i32"), panicSite9))] satisfies [number, string];
 	}), {
 		size: 4,
 		align: 4,
@@ -458,7 +449,7 @@ function consumers(): undefined {
 	const running: number[] = Iter.collectVec(Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value13: number): Option<number> => {
 		const target: Ref<number> = total;
 		target.v = I32.add(target.v, value13);
-		return Cmp.lt(I32.PartialOrd, total.v, 20) ? some(total.v) : null;
+		return total.v < 20 ? some(total.v) : null;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -469,7 +460,7 @@ function consumers(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const taken: number[] = Iter.collectVec(Iter.takeWhile(Vec.iter(values), (value14: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value14, 5);
+		return value14 < 5;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -486,7 +477,7 @@ function consumers(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const skipped: number[] = Iter.collectVec(Iter.skipWhile(Vec.iter(values), (value15: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value15, 5);
+		return value15 < 5;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -645,7 +636,7 @@ function consumers(): undefined {
 				const s: Peekable<number> = peeking;
 				const value17: number = value16;
 				let patternValue4: Option<number> = Iter.nextIf(s, (next3: number): boolean => {
-					return Cmp.gt(I32.PartialOrd, next3, value17);
+					return next3 > value17;
 				});
 				if (true && patternValue4 !== null && (next2 = patternValue4, true)) {
 					Vec.push(group, next2);
@@ -1534,7 +1525,7 @@ function hints(): undefined {
 		}
 	});
 	show("filter", Iter.filter(Vec.iter(values), (value4: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value4, 2);
+		return value4 > 2;
 	}), {
 		next: (iterator: FilterIter<number>) => {
 			return Iter.next(iterator);
@@ -1579,7 +1570,7 @@ function hints(): undefined {
 			});
 		}
 	});
-	show("take past", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite17))), {
+	show("take past", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite17))), {
 		next: (iterator: TakeIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -1621,7 +1612,7 @@ function hints(): undefined {
 			});
 		}
 	});
-	show("skip past", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite18))), {
+	show("skip past", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite18))), {
 		next: (iterator: SkipIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -1724,7 +1715,7 @@ function hints(): undefined {
 		}
 	});
 	show("take while", Iter.takeWhile(Vec.iter(values), (value6: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value6, 4);
+		return value6 < 4;
 	}), {
 		next: (iterator: TakeWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -1740,7 +1731,7 @@ function hints(): undefined {
 		}
 	});
 	show("skip while", Iter.skipWhile(Vec.iter(values), (value7: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value7, 4);
+		return value7 < 4;
 	}), {
 		next: (iterator: SkipWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -1985,7 +1976,7 @@ function hints(): undefined {
 		}
 	});
 	let taken: TakeWhileIter<number> = Iter.takeWhile(Vec.iter(values), (value11: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value11, 2);
+		return value11 < 2;
 	});
 	Iter.next(taken);
 	Iter.next(taken);
@@ -2025,14 +2016,11 @@ export function next(self: Hinted): Option<number> {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.left, 0)) {
+	if (self.left === 0) {
 		return null;
 	}
 	self.left = I32.sub(self.left, 1, panicSite19);
-	return some(I32.Mul.mul(self.left, 10, panicSite20));
+	return some(I32.mul(self.left, 10, panicSite20));
 }
 export function sizeHint(self: Hinted): [number | bigint, Option<number | bigint>] {
 	let v!: Arguments;
@@ -2700,7 +2688,7 @@ function splices(): undefined {
 													}), Iter.filter(Iter.map(Vec.iter(source), (value: number): number => {
 														return I32.mul(value, 2, panicSite21);
 													}), (value2: number): boolean => {
-														return Cmp.gt(I32.PartialOrd, value2, 10);
+														return value2 > 10;
 													}));
 													tmp4 = t4;
 												} catch (thrown6) {
@@ -2909,7 +2897,7 @@ export function panicCaseSpliceReplacement(): undefined {
 						return IntegerCrossing.narrowHybrid(crossed);
 					}), Iter.fromFn((): Option<Tick> => {
 						made = U8.add(made, 1, panicSite22);
-						if (!Cmp.lt(U8.PartialOrd, made, 13)) {
+						if (!(made < 13)) {
 							let v!: Arguments;
 							const args: [number] = [made] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];

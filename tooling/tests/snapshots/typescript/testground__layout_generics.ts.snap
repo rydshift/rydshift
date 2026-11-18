@@ -13,7 +13,11 @@ const panicSite5 = Location.at("tooling/testground/src/layout_generics.rs", 49, 
 const panicSite6 = Location.at("tooling/testground/src/layout_generics.rs", 60, 14);
 const panicSite7 = Location.at("tooling/testground/src/layout_generics.rs", 69, 13);
 const panicSite8 = Location.at("tooling/testground/src/layout_generics.rs", 78, 28);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite9 = Location.at("tooling/testground/src/layout_generics.rs", 148, 27);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const stdSite3 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite10 = Location.at("tooling/testground/src/layout_generics.rs", 179, 34);
 const panicSite11 = Location.at("tooling/testground/src/layout_generics.rs", 194, 35);
 const panicSite12 = Location.at("tooling/testground/src/layout_generics.rs", 205, 12);
@@ -1530,7 +1534,7 @@ function tables(): undefined {
 	}), U16.Hash, {
 		...U16.PartialEq,
 		isEq: true
-	}, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U8.Debug), {
+	}, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0)), Vec.Debug(U8.Debug), {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1721,9 +1725,9 @@ function tables(): undefined {
 		...Vec.PartialEq({
 			...U8.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite1)),
 		isEq: true
-	}, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), Vec.Clone(U8.Clone), Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U8.Debug), {
+	}, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), Vec.Clone(U8.Clone), Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0)), Vec.Debug(U8.Debug), {
 		size: 3,
 		align: 1,
 		copy: true,
@@ -1760,10 +1764,7 @@ export function assertFieldsAreEq(self: Logged): undefined {
 	return;
 }
 export function eq(self: Logged, other: Logged): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Logged, other: Logged): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -1872,7 +1873,7 @@ export function ranked<
 			}]);
 			print(v);
 			let pairs: [K, number][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(dictionary1.values(self), void 0, "positional"), (value: number): [K, number] => {
-				return [key(value, panicSite9, Location.std().library.fnCall), value] satisfies [K, number];
+				return [key(value, panicSite9, Location.stdAt(stdSite2)), value] satisfies [K, number];
 			}), void 0, Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
@@ -1914,13 +1915,13 @@ type Plain = {
 	0: number[];
 };
 export function values(self: Plain): number[] {
-	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite3)).clone(self[0]);
 }
 type Overriding = {
 	0: number[];
 };
 export function values2(self: Overriding): number[] {
-	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite3)).clone(self[0]);
 }
 export function ranked2<
 	K,
@@ -1950,7 +1951,7 @@ export function ranked2<
 		let unwound = false;
 		try {
 			let flipped: [number, K][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(values2(self), void 0, "positional"), (value: number): [number, K] => {
-				return [value, key(value, panicSite10, Location.std().library.fnCall)] satisfies [number, K];
+				return [value, key(value, panicSite10, Location.stdAt(stdSite2))] satisfies [number, K];
 			}), void 0, Layouts.tuple([{
 				size: 4,
 				align: 4,
@@ -2171,7 +2172,7 @@ function ranks(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const plain: Plain = { 0: Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(values3) } satisfies Plain;
+	const plain: Plain = { 0: Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite3)).clone(values3) } satisfies Plain;
 	let v!: Arguments;
 	const args: [[Logged, number][]] = [ranked<Plain, Logged, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;

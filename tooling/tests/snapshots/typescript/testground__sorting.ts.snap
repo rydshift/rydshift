@@ -29,6 +29,7 @@ const panicSite19 = Location.at("tooling/testground/src/sorting.rs", 309, 13);
 const panicSite20 = Location.at("tooling/testground/src/sorting.rs", 315, 9);
 const panicSite21 = Location.at("tooling/testground/src/sorting.rs", 316, 9);
 const panicSite22 = Location.at("tooling/testground/src/sorting.rs", 316, 22);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite23 = Location.at("tooling/testground/src/sorting.rs", 321, 33);
 const panicSite24 = Location.at("tooling/testground/src/sorting.rs", 350, 40);
 const panicSite25 = Location.at("tooling/testground/src/sorting.rs", 365, 36);
@@ -123,10 +124,7 @@ export function assertFieldsAreEq(self: Compared): undefined {
 	return;
 }
 export function eq(self: Compared, other: Compared): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Compared, other: Compared): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -161,7 +159,7 @@ export function lt(self: Compared, other: Compared): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.lt(U32.PartialOrd, self[0], other[0]);
+	return self[0] < other[0];
 }
 export function le(self: Compared, other: Compared): boolean {
 	let v!: Arguments;
@@ -193,7 +191,7 @@ export function le(self: Compared, other: Compared): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.le(U32.PartialOrd, self[0], other[0]);
+	return self[0] <= other[0];
 }
 export function cmp(self: Compared, other: Compared): OrderingType {
 	let v!: Arguments;
@@ -237,10 +235,7 @@ export function cmp2(self: Key, other: Key): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
 export function eq2(self: Key, other: Key): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp2(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -348,7 +343,7 @@ function compared(count: number, modulus: number): Compared[] {
 }
 function pairs(): [number, string][] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): [number, string] => {
-		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
+		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
 	}), void 0, {
 		size: 8,
 		align: 4,
@@ -974,10 +969,7 @@ function orders(): undefined {
 	}]);
 	print(v11);
 	const checked: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): Compared => {
-		const c: boolean = {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(index, 3);
+		const c: boolean = index === 3;
 		let v14!: number;
 		if (c) {
 			v14 = 0;
@@ -1788,7 +1780,7 @@ function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
 	readonly isEq?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sortUnstable(values, dictionary2, layout0);
-	if (Cmp.gt(U32.PartialOrd, depth, 0)) {
+	if (depth > 0) {
 		const middle: number | bigint = Usize.div(IntegerCrossing.wideHybrid(Vec.len(values)), 2, panicSite14);
 		halves<T>(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(middle)), panicSite15), U32.sub(depth, 1, panicSite16), dictionary1, dictionary2, {
 			...dictionary3,
@@ -2034,7 +2026,7 @@ function generic(): undefined {
 		...Vec.PartialEq({
 			...U64.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: true
 	}, {
 		size: 104,
@@ -2831,10 +2823,7 @@ export function panicCaseStableComparison(): undefined {
 			let calls: number = 0;
 			Vec.sortBy(values, (left: Tick, right: Tick): OrderingType => {
 				calls = I32.add(calls, 1, panicSite26);
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(calls, 70)) {
+				if (calls === 70) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -2893,10 +2882,7 @@ export function panicCaseUnstableComparison(): undefined {
 			let calls: number = 0;
 			Vec.sortUnstableBy(values, (left: Tick, right: Tick): OrderingType => {
 				calls = I32.add(calls, 1, panicSite28);
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(calls, 90)) {
+				if (calls === 90) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -3007,10 +2993,7 @@ export function panicCaseCachedKey(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByCachedKey(values, (value: number): Key => {
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value, 9)) {
+		if (value === 9) {
 			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite30);
 		}
 		return { 0: value } satisfies Key;

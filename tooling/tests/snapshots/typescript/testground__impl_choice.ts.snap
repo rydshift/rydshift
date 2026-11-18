@@ -7,6 +7,7 @@ import type { DynBound, Option, Result, Arguments, Argument, Ref, OrderingType, 
 const panicSite0 = Location.at("tooling/testground/src/impl_choice.rs", 107, 5);
 const panicSite1 = Location.at("tooling/testground/src/impl_choice.rs", 115, 17);
 const panicSite2 = Location.at("tooling/testground/src/impl_choice.rs", 119, 10);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite3 = Location.at("tooling/testground/src/impl_choice.rs", 155, 20);
 const panicSite4 = Location.at("tooling/testground/src/impl_choice.rs", 157, 12);
 const panicSite5 = Location.at("tooling/testground/src/impl_choice.rs", 168, 9);
@@ -179,7 +180,7 @@ export function fmt2(self: Triangle, formatter: Formatter): Result<undefined, Fm
 	return Formatter.writeFmt(s, v);
 }
 export function area(self: Square): number {
-	return F64.Mul.mul(self[0], self[0]);
+	return self[0] * self[0];
 }
 var SIDESCell: {
 	v: number;
@@ -191,7 +192,7 @@ export function SIDES(): number {
 	return SIDESCell.v;
 }
 export function area2(self: Triangle): number {
-	return F64.Mul.mul(self[0], self[1]) / 2;
+	return self[0] * self[1] / 2;
 }
 export function describe2(self: Triangle): RustString {
 	let v!: RustString;
@@ -312,10 +313,7 @@ export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [F64.Debug]);
 }
 export function eq(self: Meters, other: Meters): boolean {
-	return {
-		...F64.PartialEq,
-		isEq: false
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
@@ -327,8 +325,8 @@ type Feet = {
 	0: number;
 };
 export function eq2(self: Meters, other: Feet): boolean {
-	const difference: number = self[0] - F64.Mul.mul(other[0], .3048);
-	return Cmp.lt(F64.PartialOrd, difference, .001) && Cmp.gt(F64.PartialOrd, difference, -.001);
+	const difference: number = self[0] - other[0] * .3048;
+	return difference < .001 && difference > -.001;
 }
 function convert<
 	T,
@@ -370,7 +368,7 @@ export function fmt5(self: Counted, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Counted", [self[0]], [U32.Debug]);
 }
 export function clone(self: Counted): Counted {
-	return { 0: U32.Add.add(self[0], 1, panicSite1) } satisfies Counted;
+	return { 0: U32.add(self[0], 1, panicSite1) } satisfies Counted;
 }
 export type Holder<T> = {
 	first: Counted;
@@ -389,7 +387,7 @@ export function clone2<T>(self: Holder<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s2 = Vec.Clone(impl13, void 0, Location.std().collections.vecCloneElement).clone(self.rest);
+			s2 = Vec.Clone(impl13, void 0, Location.stdAt(stdSite0)).clone(self.rest);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -515,7 +513,7 @@ export function doubled<Self>(self: Self, dictionary1: DynBound<Self, {
 	"weight"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
 }>, drop0?: (value: Self) => void): number {
-	return I32.Mul.mul(dictionary1.weight(self), 2, panicSite5);
+	return I32.mul(dictionary1.weight(self), 2, panicSite5);
 }
 type Parcel = {
 	0: number;
@@ -555,13 +553,13 @@ export function doubled2<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Mul.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite6);
+	return I32.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite6);
 }
 export function weight4<T>(self: T, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Add.add(dictionary1.weight(self), 1, panicSite7);
+	return I32.add(dictionary1.weight(self), 1, panicSite7);
 }
 export function weight5<
 	First,
@@ -573,7 +571,7 @@ export function weight5<
 	"weight"(arg0: Second): number;
 	"doubled"(arg0: Second): number;
 }, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
-	return I32.Add.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite8);
+	return I32.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite8);
 }
 function weigh<T>(value: T, dictionary1: {
 	"weight"(arg0: T): number;
@@ -634,7 +632,7 @@ type Celsius = {
 	0: number;
 };
 export function render(self: Celsius): number {
-	return I32.Add.add(I32.div(I32.Mul.mul(self[0], 9, panicSite9), 5, panicSite9), 32, panicSite9);
+	return I32.add(I32.div(I32.mul(self[0], 9, panicSite9), 5, panicSite9), 32, panicSite9);
 }
 export function render2(self: Celsius): RustString {
 	let v!: RustString;
@@ -707,13 +705,10 @@ export function default_(): Token {
 	return { id: I32.Default.default() } satisfies Token;
 }
 export function eq3(self: Token, other: Token): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.id, other.id);
+	return self.id === other.id;
 }
 export function make(seed: number): Token {
-	return { id: I32.Mul.mul(seed, 10, panicSite10) } satisfies Token;
+	return { id: I32.mul(seed, 10, panicSite10) } satisfies Token;
 }
 var LIMITCell: {
 	v: number;

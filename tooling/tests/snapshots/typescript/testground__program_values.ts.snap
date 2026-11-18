@@ -2,14 +2,16 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, Dyn, Closure, format, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, Closure, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher, SortLayout } from "@rydshift/mirror";
 import { heldInEntries, heldInGuards, drop, callOnce as callOnce2, call as call2 } from "./program_values/guards.ts";
 import { heldInRangesAndReaders, heldInWriters } from "./program_values/io.ts";
 import type { Loud } from "./program_values/guards.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values.rs", 50, 14);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/program_values.rs", 50, 5);
 const panicSite2 = Location.at("tooling/testground/src/program_values.rs", 54, 17);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite3 = Location.at("tooling/testground/src/program_values.rs", 55, 5);
 const panicSite4 = Location.at("tooling/testground/src/program_values.rs", 71, 42);
 const panicSite5 = Location.at("tooling/testground/src/program_values.rs", 75, 31);
@@ -29,6 +31,7 @@ const panicSite18 = Location.at("tooling/testground/src/program_values.rs", 176,
 const panicSite19 = Location.at("tooling/testground/src/program_values.rs", 180, 11);
 const panicSite20 = Location.at("tooling/testground/src/program_values.rs", 181, 36);
 const panicSite21 = Location.at("tooling/testground/src/program_values.rs", 185, 5);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite22 = Location.at("tooling/testground/src/program_values.rs", 240, 19);
 const panicSite23 = Location.at("tooling/testground/src/program_values.rs", 252, 37);
 const panicSite24 = Location.at("tooling/testground/src/program_values.rs", 300, 5);
@@ -174,13 +177,7 @@ export function fmt(self: Adder, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Adder", ["step", "calls"], [self.step, self.calls], [U32.Debug, U32.Debug]);
 }
 export function eq(self: Adder, other: Adder): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.step, other.step) && {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.calls, other.calls);
+	return self.step === other.step && self.calls === other.calls;
 }
 export function assertFieldsAreEq(self: Adder): undefined {
 	return;
@@ -223,7 +220,7 @@ function appliedTwice<F extends {
 	{
 		let unwound = false;
 		try {
-			return function_(function_(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			return function_(function_(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -251,12 +248,12 @@ function appliedCounting<F extends {
 				return function_;
 			}, (value2: F) => {
 				function_ = value2;
-			}))(value, panicSite2, Location.std().library.fnMutCallMut);
+			}))(value, panicSite2, Location.stdAt(stdSite1));
 			return deref(ref(() => {
 				return function_;
 			}, (value3: F) => {
 				function_ = value3;
-			}))(first, panicSite3, Location.std().library.fnMutCallMut);
+			}))(first, panicSite3, Location.stdAt(stdSite1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -380,7 +377,7 @@ function appliedEach<F extends {
 		let unwound = false;
 		try {
 			return Iter.fold(Vec.iter(steps), value, (sum: number, step: F): number => {
-				return step(sum, panicSite4, Location.std().library.fnCall);
+				return step(sum, panicSite4, Location.stdAt(stdSite0));
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -417,7 +414,7 @@ function appliedMaybe<F extends {
 						{
 							let unwound = false;
 							try {
-								return step2(value, panicSite5, Location.std().library.fnCall);
+								return step2(value, panicSite5, Location.stdAt(stdSite0));
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -491,8 +488,8 @@ function appliedPaired<F extends {
 							{
 								let unwound = false;
 								try {
-									return Iter.fold(Vec.iter(both), boxed(step(value, panicSite6, Location.std().library.fnCall), panicSite7, Location.std().library.fnCall), (sum: number, step2: F): number => {
-										return step2(sum, panicSite8, Location.std().library.fnCall);
+									return Iter.fold(Vec.iter(both), boxed(step(value, panicSite6, Location.stdAt(stdSite0)), panicSite7, Location.stdAt(stdSite0)), (sum: number, step2: F): number => {
+										return step2(sum, panicSite8, Location.stdAt(stdSite0));
 									});
 								} catch (thrown) {
 									unwound = true;
@@ -562,7 +559,7 @@ function appliedPaired<F extends {
 function appliedBorrowed<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
-	return step(step(value, panicSite9, Location.std().library.fnCall), panicSite10, Location.std().library.fnCall);
+	return step(step(value, panicSite9, Location.stdAt(stdSite0)), panicSite10, Location.stdAt(stdSite0));
 }
 export function handedInside(): undefined {
 	const steps: Adder[] = Vec.made([{
@@ -976,7 +973,7 @@ function appliedHeld<F extends {
 	{
 		let unwound = false;
 		try {
-			const s: number = holder.step(value, panicSite11, Location.std().library.fnCall);
+			const s: number = holder.step(value, panicSite11, Location.stdAt(stdSite0));
 			live = false;
 			return [s, holder] satisfies [number, Holder<F>];
 		} catch (thrown) {
@@ -999,7 +996,7 @@ function appliedHeld<F extends {
 function appliedLent<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(holder: Holder<F>, value: number, drop0?: (value: F) => void): number {
-	return holder.step(holder.step(value, panicSite12, Location.std().library.fnCall), panicSite13, Location.std().library.fnCall);
+	return holder.step(holder.step(value, panicSite12, Location.stdAt(stdSite0)), panicSite13, Location.stdAt(stdSite0));
 }
 function appliedEither<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -1008,13 +1005,13 @@ function appliedEither<F extends {
 	let step!: F;
 	if (!matched && true && either.tag === "First" && (step = either[0], true)) {
 		matched = true;
-		return step(1, panicSite14, Location.std().library.fnCall);
+		return step(1, panicSite14, Location.stdAt(stdSite0));
 	}
 	let value!: number;
 	let step2!: F;
 	if (!matched && true && either.tag === "Second" && (value = either[0], true) && (step2 = either[1], true)) {
 		matched = true;
-		return step2(value, panicSite15, Location.std().library.fnCall);
+		return step2(value, panicSite15, Location.stdAt(stdSite0));
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -1022,7 +1019,7 @@ function appliedBorrowedEach<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(steps: F[], value: number, drop0?: (value: F) => void): number {
 	return Iter.fold(Vec.iter(steps), value, (sum: number, step: F): number => {
-		return step(sum, panicSite16, Location.std().library.fnCall);
+		return step(sum, panicSite16, Location.stdAt(stdSite0));
 	});
 }
 function reordered<F extends {
@@ -1035,7 +1032,7 @@ function reordered<F extends {
 		let unwound3 = false;
 		try {
 			const applied: number = Iter.fold(Vec.iter(steps), 0, (sum: number, step: F): number => {
-				return step(sum, panicSite17, Location.std().library.fnCall);
+				return step(sum, panicSite17, Location.stdAt(stdSite0));
 			});
 			const s2: number = applied;
 			live = false;
@@ -1051,7 +1048,7 @@ function reordered<F extends {
 						{
 							let unwound = false;
 							try {
-								return step2(0, panicSite18, Location.std().library.fnCall);
+								return step2(0, panicSite18, Location.stdAt(stdSite0));
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -1109,7 +1106,7 @@ function appliedSlice<F extends {
 }["call"]>(steps: F[] | SliceMut<F>, drop0?: (value: F) => void): number {
 	Vec.swap(steps, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite19);
 	return Option.mapOr(Vec.first(steps), 0, (step: F): number => {
-		return step(0, panicSite20, Location.std().library.fnCall);
+		return step(0, panicSite20, Location.stdAt(stdSite0));
 	});
 }
 function appliedOnce<F extends {
@@ -1125,7 +1122,7 @@ function appliedOnce<F extends {
 			{
 				let unwound = false;
 				try {
-					v = once(5, panicSite21, Location.std().library.fnOnceCallOnce);
+					v = once(5, panicSite21, Location.stdAt(stdSite2));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1681,7 +1678,7 @@ export type Labels = {
 function appliedChain<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(chain: Chain<F>, value: number, drop0?: (value: F) => void): number {
-	const applied: number = chain.step(value, panicSite22, Location.std().library.fnCall);
+	const applied: number = chain.step(value, panicSite22, Location.stdAt(stdSite0));
 	let patternValue: Option<Chain<F>> = chain.rest;
 	let matched: boolean = false;
 	let rest!: Chain<F>;
@@ -1723,13 +1720,13 @@ function chainGivenBack<F extends {
 }
 function labelled<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(labels: Labels, step: F, drop0?: (value: F) => void): string {
+}["call"]>(labels: Labels, step: F, drop0?: (value: F) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
-			const args: [number] = [step(0, panicSite23, Location.std().library.fnCall)] satisfies [number];
+			const args: [number] = [step(0, panicSite23, Location.stdAt(stdSite0))] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -1742,24 +1739,24 @@ function labelled<F extends {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
-			let written: string = v;
+			v = RustString.format(v2);
+			let written: RustString = v;
 			let next: Option<Labels> = some(labels);
 			loop: while (true) {
 				let label!: Labels;
 				if (true && next !== null && (label = next, true)) {
-					const string_: Ref<string> = ref(() => {
+					const string_: Ref<RustString> = ref(() => {
 						return written;
-					}, (value: string) => {
+					}, (value: RustString) => {
 						written = value;
 					});
-					string_.v = Str.push(string_.v, " ");
-					const string_2: Ref<string> = ref(() => {
+					string_.v = RustString.push(string_.v, " ");
+					const string_2: Ref<RustString> = ref(() => {
 						return written;
-					}, (value2: string) => {
+					}, (value2: RustString) => {
 						written = value2;
 					});
-					string_2.v = Str.pushStr(string_2.v, label.label);
+					string_2.v = RustString.pushStr(string_2.v, label.label);
 					next = Option.asDeref(label.rest);
 				} else {
 					break loop;
@@ -2016,8 +2013,8 @@ export function heldInChains(): undefined {
 	const callable7 = Closure.callable((argument0: number) => {
 		return call(held8, [argument0]);
 	}, held8);
-	const args5: [string] = [(((labelled as unknown) as (handed0: unknown, handed1: unknown) => unknown)(labels, callable7) as unknown) as string] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [(((labelled as unknown) as (handed0: unknown, handed1: unknown) => unknown)(labels, callable7) as unknown) as RustString] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -2068,7 +2065,7 @@ function appliedShared<F extends {
 	{
 		let unwound = false;
 		try {
-			return shared.value(value, panicSite24, Location.std().library.fnCall);
+			return shared.value(value, panicSite24, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2085,7 +2082,7 @@ function appliedShared<F extends {
 function appliedAtomically<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(shared: Rc<F>, value: number, drop0?: (value: F) => void): number {
-	return shared.value(value, panicSite25, Location.std().library.fnCall);
+	return shared.value(value, panicSite25, Location.stdAt(stdSite0));
 }
 function appliedInCell<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -2096,7 +2093,7 @@ function appliedInCell<F extends {
 		try {
 			const t: BorrowRef<F> = RefCell.borrow(cell2, panicSite26);
 			tmp = t;
-			return t.v(value, panicSite27, Location.std().library.fnCall);
+			return t.v(value, panicSite27, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2134,7 +2131,7 @@ function appliedLocked<F extends {
 					try {
 						matched = true;
 						moved = true;
-						return step.v(value, panicSite28, Location.std().library.fnCall);
+						return step.v(value, panicSite28, Location.stdAt(stdSite0));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -2190,7 +2187,7 @@ function appliedQueue<F extends {
 		let unwound = false;
 		try {
 			const s: number = Iter.fold(VecDeque.iter(steps), value, (total: number, step: F): number => {
-				return step(total, panicSite29, Location.std().library.fnCall);
+				return step(total, panicSite29, Location.stdAt(stdSite0));
 			});
 			live = false;
 			return [s, steps] satisfies [number, VecDeque<F>];
@@ -2215,7 +2212,7 @@ function appliedList<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(steps: LinkedList<F>, value: number, drop0?: (value: F) => void): number {
 	return Iter.fold(LinkedList.iter(steps), value, (total: number, step: F): number => {
-		return step(total, panicSite30, Location.std().library.fnCall);
+		return step(total, panicSite30, Location.stdAt(stdSite0));
 	});
 }
 function appliedNamed<F extends {
@@ -2227,7 +2224,7 @@ function appliedNamed<F extends {
 		...Str.PartialEq,
 		isEq: true
 	}, RandomState.BuildHasher), (step: F): number => {
-		return step(value, panicSite31, Location.std().library.fnCall);
+		return step(value, panicSite31, Location.stdAt(stdSite0));
 	});
 }
 function appliedInOrder<F extends {
@@ -2238,7 +2235,7 @@ function appliedInOrder<F extends {
 		let unwound = false;
 		try {
 			const s: number = Iter.fold(BTreeMap.values(steps), value, (total: number, step: F): number => {
-				return step(total, panicSite32, Location.std().library.fnCall);
+				return step(total, panicSite32, Location.stdAt(stdSite0));
 			});
 			live = false;
 			return [s, steps] satisfies [number, BTreeMap<number, F>];
@@ -2279,7 +2276,7 @@ function appliedResult<F extends {
 						{
 							let unwound = false;
 							try {
-								return step2(value, panicSite33, Location.std().library.fnCall);
+								return step2(value, panicSite33, Location.stdAt(stdSite0));
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -2374,7 +2371,7 @@ function appliedWithClone<F extends {
 	{
 		let unwound = false;
 		try {
-			const s: number = U32.saturatingAdd(copy(value, panicSite35, Location.std().library.fnCall), step(value, panicSite36, Location.std().library.fnCall));
+			const s: number = U32.saturatingAdd(copy(value, panicSite35, Location.stdAt(stdSite0)), step(value, panicSite36, Location.stdAt(stdSite0)));
 			live = false;
 			return [s, copy] satisfies [number, F];
 		} catch (thrown) {
@@ -2404,8 +2401,8 @@ function shown<F extends {
 	"fmt"(value: F, formatter: Formatter): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: F) => void): string {
-	let v!: string;
+}, drop0?: (value: F) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [F] = [step] satisfies [F];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
@@ -2420,7 +2417,7 @@ function shown<F extends {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 function unique<F extends {
@@ -2470,7 +2467,7 @@ function appliedOrdered<F extends {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: F) => void): number[] {
 	return Iter.collectVec(Iter.map(BTreeSet.iter(steps), (step: F): number => {
-		return step(value, panicSite37, Location.std().library.fnCall);
+		return step(value, panicSite37, Location.stdAt(stdSite0));
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -2496,7 +2493,7 @@ function largest<F extends {
 		let unwound = false;
 		try {
 			return Option.map(BinaryHeap.peek(steps), (step: F): number => {
-				return step(0, panicSite38, Location.std().library.fnCall);
+				return step(0, panicSite38, Location.stdAt(stdSite0));
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -2549,7 +2546,7 @@ function reversed<F extends {
 function appliedUnwrapped<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
-	return step(value, panicSite39, Location.std().library.fnCall);
+	return step(value, panicSite39, Location.stdAt(stdSite0));
 }
 export function heldInStdContainers(): undefined {
 	const adder: {
@@ -3363,14 +3360,14 @@ export function heldInStdContainers(): undefined {
 					const callable16 = Closure.callable((argument0: number) => {
 						return call(held29, [argument0]);
 					}, held29);
-					const args27: [string] = [(((shown as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable16, Closure.heldRecord(impl1, (value2: unknown) => {
+					const args27: [RustString] = [(((shown as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable16, Closure.heldRecord(impl1, (value2: unknown) => {
 						const held30: Adder = value2 as Adder;
 						const callable17 = Closure.callable((argument0: number) => {
 							return call(held30, [argument0]);
 						}, held30);
 						return callable17;
-					}, []) as never) as unknown) as string] satisfies [string];
-					const args28: Argument[] = [Fmt.arg(args27[0], Str.Display.fmt)] satisfies Argument[];
+					}, []) as never) as unknown) as RustString] satisfies [RustString];
+					const args28: Argument[] = [Fmt.arg(args27[0], RustString.Display.fmt)] satisfies Argument[];
 					v14 = Fmt.compose(["", "\n"], args28, [{
 						arg: 0,
 						fill: " ",

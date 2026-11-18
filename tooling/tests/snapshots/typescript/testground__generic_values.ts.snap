@@ -18,6 +18,7 @@ const panicSite9 = Location.at("tooling/testground/src/generic_values.rs", 100, 
 const panicSite10 = Location.at("tooling/testground/src/generic_values.rs", 104, 32);
 const panicSite11 = Location.at("tooling/testground/src/generic_values.rs", 112, 28);
 const panicSite12 = Location.at("tooling/testground/src/generic_values.rs", 120, 23);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite13 = Location.at("tooling/testground/src/generic_values.rs", 259, 22);
 const panicSite14 = Location.at("tooling/testground/src/generic_values.rs", 264, 11);
 const panicSite15 = Location.at("tooling/testground/src/generic_values.rs", 272, 34);
@@ -918,7 +919,7 @@ function literalLocals(): undefined {
 	const args11: [number, Option<number>, Option<[number, string]>, Option<[number, string]>] = [
 		Option.unwrapOr(absent, 5),
 		Option.map(absent, (value: number): number => {
-			return I32.Add.add(value, 1, panicSite11);
+			return I32.add(value, 1, panicSite11);
 		}),
 		Option.zip(absent, some("x")),
 		Option.zip(some(1), word)
@@ -1848,7 +1849,7 @@ function options(): undefined {
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		})), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)),
+		})), Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))),
 		clonedOut<Option<number>>(some(null), Option.Clone(I32.Clone)),
 		count<Option<number>>(some(null)),
 		count<number>(null)
@@ -1924,10 +1925,7 @@ export function fmt(self: Crab, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Crab", ["legs"], [self.legs], [U8.Debug]);
 }
 export function eq(self: Crab, other: Crab): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.legs, other.legs);
+	return self.legs === other.legs;
 }
 export function fmt2(self: Crab, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -2312,7 +2310,7 @@ export function NOTHING<T>(drop0?: (value: T) => void): Option<T> {
 export function DOUBLE_WIDTH<T>(dictionary1: {
 	readonly BITS: () => number;
 }, drop0?: (value: T) => void): number {
-	return U32.Mul.mul(dictionary1.BITS(), 2, panicSite17);
+	return U32.mul(dictionary1.BITS(), 2, panicSite17);
 }
 export function EMPTY<T>(layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	return Vec.made(Vec.new(), layout0) satisfies T[];
@@ -2330,7 +2328,7 @@ export function PAIRED<T>(N: number | bigint, dictionary1: {
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }): [Option<T>, number | bigint] {
-	return [null, Usize.Mul.mul(N, 2, panicSite18)] satisfies [Option<T>, number | bigint];
+	return [null, Usize.mul(N, 2, panicSite18)] satisfies [Option<T>, number | bigint];
 }
 var BITSCell: {
 	v: number;
@@ -2421,7 +2419,7 @@ export function doubled<Self>(self: Self, N: number | bigint, dictionary1: DynBo
 	"size"(arg0: Self, caller0?: Location): number | bigint;
 	"doubled"(arg0: Self, caller0?: Location): number | bigint;
 }>, drop0?: (value: Self) => void): number | bigint {
-	return Usize.Mul.mul(dictionary1.size(self, panicSite21), 2, panicSite22);
+	return Usize.mul(dictionary1.size(self, panicSite21), 2, panicSite22);
 }
 export function scale<Self>(self: Self, value: number, FACTOR: number, dictionary1: {
 	"fmt"(value: Self, formatter: Formatter): unknown;
@@ -2442,7 +2440,7 @@ export function scale<Self>(self: Self, value: number, FACTOR: number, dictionar
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }>, drop0?: (value: Self) => void): number {
-	return U32.Mul.mul(value, FACTOR, panicSite23);
+	return U32.mul(value, FACTOR, panicSite23);
 }
 type Small = {};
 export function fmt3(self: Small, f: Formatter): Result<undefined, FmtError> {
@@ -2455,7 +2453,7 @@ export function fmt4(self: Large, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Large", [self[0]], [U8.Debug]);
 }
 export function size2(self: Large): number | bigint {
-	return Usize.Add.add(16, Usize.cast(self[0], "u8"), panicSite24);
+	return Usize.add(16, Usize.cast(self[0], "u8"), panicSite24);
 }
 function sizedFour<T>(value: T, dictionary1: {
 	"size"(arg0: T, caller0?: Location): number | bigint;
@@ -2543,7 +2541,7 @@ function items(): undefined {
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), Vec.Debug(I32.Debug), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)),
+		}), Vec.Debug(I32.Debug), Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))),
 		total<ArrayIter<number>>(Vec.intoIter<number>(Vec.made([
 			1,
 			2,

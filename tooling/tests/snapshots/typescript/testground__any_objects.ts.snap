@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter, FilterIter } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -79,9 +79,9 @@ type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): Option<number> {
-	return Option.boolThen(Cmp.gt(U32.PartialOrd, self[0], 0), (): number => {
+	return Option.boolThen(self[0] > 0, (): number => {
 		self[0] = U32.sub(self[0], 1, panicSite0);
-		return U32.Add.add(self[0], 1, panicSite1);
+		return U32.add(self[0], 1, panicSite1);
 	});
 }
 type Bounds = {
@@ -89,13 +89,13 @@ type Bounds = {
 	high: number;
 };
 export function next2(self: Bounds): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.low, self.high), (): number => {
+	return Option.boolThen(self.low < self.high, (): number => {
 		self.low = U32.add(self.low, 1, panicSite2);
 		return U32.sub(self.low, 1, panicSite3);
 	});
 }
 export function nextBack(self: Bounds): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.low, self.high), (): number => {
+	return Option.boolThen(self.low < self.high, (): number => {
 		self.high = U32.sub(self.high, 1, panicSite4);
 		return self.high;
 	});
@@ -420,10 +420,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 		};
 		v5 = {
 			data: Iter.filter(Range.new<number>(0, 6), (value2: number): boolean => {
-				return {
-					...U32.PartialEq,
-					isEq: true
-				}.eq(U32.rem(value2, 2, panicSite5), 0);
+				return U32.rem(value2, 2, panicSite5) === 0;
 			}),
 			layout: {
 				size: 8,

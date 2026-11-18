@@ -3,10 +3,11 @@ source: tooling/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, Closure, print, Io, BufReader, BufWriter, LineWriter, Island, Vec, ok, unwinding, continued, continueUnwinding, Result, RangeInclusive, Range, RangeFrom, deref, Discriminant, RangeTo, RangeToInclusive, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { IoError, ReadCursor, Option, Arguments, Argument, Ref, SliceMut, IoWriteRecord, IoReadRecord, BufReadRecord, Cursor, IoTake, IoChain, SortLayout } from "@rydshift/mirror";
+import type { IoError, ReadCursor, Option, Arguments, Argument, Ref, SliceMut, RustString, IoWriteRecord, IoReadRecord, BufReadRecord, Cursor, IoTake, IoChain, SortLayout } from "@rydshift/mirror";
 import { call as call3 } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/io.rs", 43, 17);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/program_values/io.rs", 43, 5);
 const panicSite2 = Location.at("tooling/testground/src/program_values/io.rs", 47, 19);
 const panicSite3 = Location.at("tooling/testground/src/program_values/io.rs", 47, 5);
@@ -157,7 +158,7 @@ function appliedRange<F extends {
 	{
 		let unwound = false;
 		try {
-			return steps.end(steps.start(1, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			return steps.end(steps.start(1, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -174,7 +175,7 @@ function appliedRange<F extends {
 function appliedEnds<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(steps: RangeInclusive<F>, drop0?: (value: F) => void): number {
-	return RangeInclusive.end(steps)(RangeInclusive.start(steps)(1, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
+	return RangeInclusive.end(steps)(RangeInclusive.start(steps)(1, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 }
 function appliedOpen<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -188,7 +189,7 @@ function appliedOpen<F extends {
 					{
 						let unwound = false;
 						try {
-							return through.end(to.end(from.start(1, panicSite4, Location.std().library.fnCall), panicSite5, Location.std().library.fnCall), panicSite6, Location.std().library.fnCall);
+							return through.end(to.end(from.start(1, panicSite4, Location.stdAt(stdSite0)), panicSite5, Location.stdAt(stdSite0)), panicSite6, Location.stdAt(stdSite0));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -282,7 +283,7 @@ function cursorGivenBack<F extends {
 function appliedCursor<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(cursor: Cursor<F>, drop0?: (value: F) => void): number {
-	return Io.cursorGetRef(cursor)(Result.unwrapOr(U32.tryCast(Io.cursorPosition(cursor), "u64"), 4294967295), panicSite7, Location.std().library.fnCall);
+	return Io.cursorGetRef(cursor)(Result.unwrapOr(U32.tryCast(Io.cursorPosition(cursor), "u64"), 4294967295), panicSite7, Location.stdAt(stdSite0));
 }
 function appliedReaders<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -295,7 +296,7 @@ function appliedReaders<F extends {
 			let patternValue: [F, F] = Io.chainGetRef(chained);
 			true && (first = patternValue[0], true) && (second = patternValue[1], true);
 			const limit: number = Result.unwrapOr(U32.tryCast(Io.takeLimit(taken), "u64"), 4294967295);
-			return BufReader.getRef(buffered2)(second(first(Io.takeGetRef(taken)(limit, panicSite8, Location.std().library.fnCall), panicSite9, Location.std().library.fnCall), panicSite10, Location.std().library.fnCall), panicSite11, Location.std().library.fnCall);
+			return BufReader.getRef(buffered2)(second(first(Io.takeGetRef(taken)(limit, panicSite8, Location.stdAt(stdSite0)), panicSite9, Location.stdAt(stdSite0)), panicSite10, Location.stdAt(stdSite0)), panicSite11, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -863,7 +864,7 @@ function appliedWriter<F extends {
 }["call"]>(writer: BufWriter<F>, dictionary2: IoWriteRecord<F | Ref<F>, number | bigint>, drop0?: (value: F) => void): number {
 	const wrote: boolean = Result.isOk(BufWriter.Write.writeAll(writer, [104, 105]));
 	const flushed: boolean = Result.isOk(BufWriter.Write.flush(writer));
-	return BufWriter.getRef(writer)(U32.cast(wrote && flushed, "bool"), panicSite12, Location.std().library.fnCall);
+	return BufWriter.getRef(writer)(U32.cast(wrote && flushed, "bool"), panicSite12, Location.stdAt(stdSite0));
 }
 function writtenLine<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -884,7 +885,7 @@ function writtenLine<F extends {
 						101,
 						10
 					]));
-					return LineWriter.getRef(writer2)(U32.cast(wrote, "bool"), panicSite13, Location.std().library.fnCall);
+					return LineWriter.getRef(writer2)(U32.cast(wrote, "bool"), panicSite13, Location.stdAt(stdSite0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -960,7 +961,7 @@ function countedBytes<F extends {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:6562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:170221:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: Result<number, IoError>): Option<number> => {
 							return Result.ok(argument0_);
 						};
@@ -1004,26 +1005,26 @@ function countedBytes<F extends {
 }
 function countedLines<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
+}["call"]>(lines: Iter<Result<RustString, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
-			const held: Iter<Result<string, IoError>> = lines;
+			const held: Iter<Result<RustString, IoError>> = lines;
 			let s!: {
-				"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+				"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 			}["call"];
 			let live2 = true;
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:6572:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-						return (argument0_: Result<string, IoError>): Option<string> => {
+					s = (Island.instanceValue("[crate]:170231:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: Result<RustString, IoError>): Option<RustString> => {
 							return Result.ok(argument0_);
 						};
 					}) as unknown) as {
-						"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+						"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 					}["call"];
 					live2 = false;
 				} catch (thrown) {
@@ -1076,7 +1077,7 @@ function countedPieces<F extends {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:6582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:170241:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: Result<number[], IoError>): Option<number[]> => {
 							return Result.ok(argument0_);
 						};
@@ -1362,7 +1363,7 @@ export function heldInWriters(): undefined {
 								debugHex: null
 							}]);
 							print(v5);
-							const lines: Iter<Result<string, IoError>> = Io.lines({
+							const lines: Iter<Result<RustString, IoError>> = Io.lines({
 								step: 5,
 								held: Vec.made(Vec.toVec([
 									97,
@@ -1378,9 +1379,9 @@ export function heldInWriters(): undefined {
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								})
-							} satisfies Pipe, impl6, Io.heldReach, Io.PLAIN_TEXT);
+							} satisfies Pipe, impl6, Io.heldReach, Io.TEXT_OBJECTS);
 							let v6!: Arguments;
-							const held12: Iter<Result<string, IoError>> = lines;
+							const held12: Iter<Result<RustString, IoError>> = lines;
 							const args11: [number | bigint] = [(((countedLines as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held12, Closure.heldRecord(impl6, (value5: unknown) => {
 								const held13: Pipe = value5 as Pipe;
 								const callable8 = Closure.callable((argument0: number) => {
@@ -1527,7 +1528,7 @@ export const impl0 = {
 	readToEnd: (reader: Spring, buf: number[]) => {
 		return Io.defaultReadToEnd(impl0, reader, buf);
 	},
-	readToString: (reader: Spring, buf: Ref<string>) => {
+	readToString: (reader: Spring, buf: Ref<RustString>) => {
 		return Io.defaultReadToString(impl0, reader, buf);
 	},
 	isReadVectored: (reader: Spring) => {
@@ -1573,7 +1574,7 @@ export const impl5 = {
 	readToEnd: (reader: Pipe, buf: number[]) => {
 		return Io.defaultReadToEnd(impl5, reader, buf);
 	},
-	readToString: (reader: Pipe, buf: Ref<string>) => {
+	readToString: (reader: Pipe, buf: Ref<RustString>) => {
 		return Io.defaultReadToString(impl5, reader, buf);
 	},
 	isReadVectored: (reader: Pipe) => {
@@ -1593,14 +1594,14 @@ export const impl6 = {
 	skipUntil: (reader: Pipe, byte: number) => {
 		return Io.defaultSkipUntil(impl6, reader, byte);
 	},
-	readLine: (reader: Pipe, buf: Ref<string>) => {
+	readLine: (reader: Pipe, buf: Ref<RustString>) => {
 		return Io.defaultReadLine(impl6, reader, buf);
 	}
 };
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:6562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:170221:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number, IoError>): Option<number> => {
 			return Result.ok(argument0_);
 		};
@@ -1628,10 +1629,10 @@ export const impl6 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:222", function<F extends {
+Island.registerMaker("values:[crate]:4065", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:6562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:170221:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number, IoError>): Option<number> => {
 			return Result.ok(argument0_);
 		};
@@ -1641,13 +1642,13 @@ Island.registerMaker("values:[crate]:222", function<F extends {
 } as never);
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:6572:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: Result<string, IoError>): Option<string> => {
+}["call"]>(lines: Iter<Result<RustString, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:170231:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<RustString, IoError>): Option<RustString> => {
 			return Result.ok(argument0_);
 		};
 	}) as unknown) as {
-		"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+		"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 	}["call"]];
 })(void 0 as never, Closure.heldRecord(impl6, (value: unknown) => {
 	const held: Pipe = value as Pipe;
@@ -1670,21 +1671,21 @@ Island.registerMaker("values:[crate]:222", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:223", function<F extends {
+Island.registerMaker("values:[crate]:4066", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:6572:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: Result<string, IoError>): Option<string> => {
+}["call"]>(lines: Iter<Result<RustString, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:170231:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<RustString, IoError>): Option<RustString> => {
 			return Result.ok(argument0_);
 		};
 	}) as unknown) as {
-		"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+		"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 	}["call"]];
 } as never);
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:6582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:170241:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number[], IoError>): Option<number[]> => {
 			return Result.ok(argument0_);
 		};
@@ -1712,10 +1713,10 @@ Island.registerMaker("values:[crate]:223", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:224", function<F extends {
+Island.registerMaker("values:[crate]:4067", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:6582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:170241:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number[], IoError>): Option<number[]> => {
 			return Result.ok(argument0_);
 		};

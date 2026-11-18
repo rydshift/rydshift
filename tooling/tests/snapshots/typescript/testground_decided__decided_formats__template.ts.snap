@@ -31,7 +31,7 @@ type Counted = {
 	1: string;
 };
 export function fmt3(self: Counted, formatter: Formatter): Result<undefined, FmtError> {
-	Cell.set(self[0], U32.Add.add(Cell.get(self[0]), 1, panicSite0));
+	Cell.set(self[0], U32.add(Cell.get(self[0]), 1, panicSite0));
 	const s: Formatter = formatter;
 	let v!: Arguments;
 	const args: [string, number] = [self[1], Cell.get(self[0])] satisfies [string, number];
@@ -75,7 +75,7 @@ export function run(): undefined {
 	const name: string = "Ada";
 	const count: bigint = 18446744073709551615n;
 	const small: number = -128;
-	const ratio: number = F64.Add.add(.1, .2);
+	const ratio: number = .1 + .2;
 	let accented!: string;
 	let flag!: boolean;
 	let tiny!: number;

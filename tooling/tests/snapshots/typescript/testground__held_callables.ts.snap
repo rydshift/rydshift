@@ -5,9 +5,11 @@ import "./testground.std-locations.ts";
 import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, cell, RefRecord, deref, Rc, FmtError, Discriminant, HashMap, BTreeMap, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, RcValue, SliceMut, WriteRecord, RandomState, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_callables.rs", 23, 41);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/held_callables.rs", 29, 5);
 const panicSite2 = Location.at("tooling/testground/src/held_callables.rs", 33, 39);
 const panicSite3 = Location.at("tooling/testground/src/held_callables.rs", 37, 41);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite4 = Location.at("tooling/testground/src/held_callables.rs", 47, 28);
 const panicSite5 = Location.at("tooling/testground/src/held_callables.rs", 56, 13);
 const panicSite6 = Location.at("tooling/testground/src/held_callables.rs", 145, 13);
@@ -115,7 +117,7 @@ function each<F extends {
 		let unwound = false;
 		try {
 			return [Iter.sum(Iter.map(Vec.iter(functions), (function_: F): number => {
-				return function_(panicSite0, Location.std().library.fnCall);
+				return function_(panicSite0, Location.stdAt(stdSite0));
 			}), U8), IntegerCrossing.wideHybrid(Vec.capacity(functions))] satisfies [number, number | bigint];
 		} catch (thrown) {
 			unwound = true;
@@ -136,7 +138,7 @@ function boxed<F extends {
 	{
 		let unwound = false;
 		try {
-			return function_(panicSite1, Location.std().library.fnCall);
+			return function_(panicSite1, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -161,7 +163,7 @@ function keyed<F extends {
 		let unwound = false;
 		try {
 			return Iter.sum(Iter.map(HashMap.values(functions), (function_: F): number => {
-				return function_(panicSite2, Location.std().library.fnCall);
+				return function_(panicSite2, Location.stdAt(stdSite0));
 			}), U8);
 		} catch (thrown) {
 			unwound = true;
@@ -183,7 +185,7 @@ function queued<F extends {
 		let unwound = false;
 		try {
 			return Iter.sum(Iter.map(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
-				return deref(function_)(panicSite3, Location.std().library.fnMutCallMut);
+				return deref(function_)(panicSite3, Location.stdAt(stdSite1));
 			}), U8);
 		} catch (thrown) {
 			unwound = true;
@@ -250,7 +252,7 @@ function closureContainers(): undefined {
 			}["call"][] = functions;
 			const owned2: number = owned[0];
 			Vec.push(s, (): number => {
-				return U8.Add.add(owned2, 1, panicSite4);
+				return U8.add(owned2, 1, panicSite4);
 			});
 			let v!: Arguments;
 			const args: [[number, number | bigint]] = [each<{
@@ -1274,10 +1276,7 @@ type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): Option<number> {
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		return null;
 	} else {
 		self[0] = U8.sub(self[0], 1, panicSite6);
@@ -1289,7 +1288,7 @@ export function sizeHint(self: Countdown): [number | bigint, Option<number | big
 }
 export function nextBack(self: Countdown): Option<number> {
 	return Option.map(next(self), (value: number): number => {
-		return U8.Add.add(value, 100, panicSite7);
+		return U8.add(value, 100, panicSite7);
 	});
 }
 function back<
@@ -1430,7 +1429,7 @@ function boxedFuture(value: number): Dyn<{
 	} };
 	v = {
 		data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
-			return U8.Add.add(value2, 1, panicSite9);
+			return U8.add(value2, 1, panicSite9);
 		}),
 		layout: {
 			size: 2,

@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, unwrapSome, panicArguments, panicLiteral, Option, Result, Tuple, ref, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, Option, Result, Tuple, ref, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite0 = Location.at("tooling/testground/src/matching.rs", 51, 25);
 const panicSite1 = Location.at("tooling/testground/src/matching.rs", 83, 34);
 const panicSite2 = Location.at("tooling/testground/src/matching.rs", 84, 42);
@@ -14,6 +15,7 @@ const panicSite6 = Location.at("tooling/testground/src/matching.rs", 225, 5);
 const panicSite7 = Location.at("tooling/testground/src/matching.rs", 243, 71);
 const panicSite8 = Location.at("tooling/testground/src/matching.rs", 252, 49);
 const panicSite9 = Location.at("tooling/testground/src/matching.rs", 263, 37);
+const stdSite1 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const panicSite10 = Location.at("tooling/testground/src/matching.rs", 432, 13);
 const panicSite11 = Location.at("tooling/testground/src/matching.rs", 453, 9);
 const panicSite12 = Location.at("tooling/testground/src/matching.rs", 459, 75);
@@ -102,10 +104,7 @@ export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : enum_.tag === "Rect" ? 2 : 3;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rect" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rect" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -210,10 +209,10 @@ export function clone2(self: Expr): Expr {
 		return ({
 			tag: "Add",
 			0: { clone: (value: Expr) => {
-				return impl4.clone(value, Location.std().library.boxCloneValue);
+				return impl4.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self0_2),
 			1: { clone: (value: Expr) => {
-				return impl4.clone(value, Location.std().library.boxCloneValue);
+				return impl4.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self1)
 		} satisfies Expr) as Expr;
 	}
@@ -224,10 +223,10 @@ export function clone2(self: Expr): Expr {
 		return ({
 			tag: "Mul",
 			0: { clone: (value: Expr) => {
-				return impl4.clone(value, Location.std().library.boxCloneValue);
+				return impl4.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self0_3),
 			1: { clone: (value: Expr) => {
-				return impl4.clone(value, Location.std().library.boxCloneValue);
+				return impl4.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self1_2)
 		} satisfies Expr) as Expr;
 	}
@@ -237,7 +236,7 @@ export function clone2(self: Expr): Expr {
 		return ({
 			tag: "Neg",
 			0: { clone: (value: Expr) => {
-				return impl4.clone(value, Location.std().library.boxCloneValue);
+				return impl4.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self0_4)
 		} satisfies Expr) as Expr;
 	}
@@ -273,10 +272,7 @@ export function eq2(self: Expr, other: Expr): boolean {
 	const enum_: Expr = self;
 	const s: number | bigint = enum_.tag === "Number" ? 0 : enum_.tag === "Add" ? 1 : enum_.tag === "Mul" ? 2 : 3;
 	const enum_2: Expr = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -393,10 +389,7 @@ function number_(value: number): string {
 	}
 	let even!: number;
 	if (!matched && true && (even = value, true) && true && 6 <= value && value <= 9) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(even, 2, panicSite0), 0)) {
+		if (I32.rem(even, 2, panicSite0) === 0) {
 			matched = true;
 			return "even digit";
 		}
@@ -411,7 +404,7 @@ function number_(value: number): string {
 	}
 	let large!: number;
 	if (!matched && (large = value, true)) {
-		if (Cmp.gt(I32.PartialOrd, large, 100)) {
+		if (large > 100) {
 			matched = true;
 			return "large";
 		}
@@ -469,7 +462,7 @@ function word(text: string): string {
 	}
 	let other2!: string;
 	if (!matched && (other2 = text, true)) {
-		if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(other2)), 5)) {
+		if (IntegerCrossing.wideHybrid(Str.len(other2)) > 5) {
 			matched = true;
 			return "long";
 		}
@@ -489,7 +482,7 @@ function area(shape: Shape): number {
 	let radius!: number;
 	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
 		matched = true;
-		return I32.Mul.mul(I32.mul(radius, radius, panicSite1), 3, panicSite1);
+		return I32.mul(I32.mul(radius, radius, panicSite1), 3, panicSite1);
 	}
 	let width!: number;
 	let height!: number;
@@ -591,7 +584,7 @@ function paired(value: [Option<number>, Shape]): number {
 	let radius!: number;
 	if (!matched && true && true && value[0] !== null && (number_2 = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
 		matched = true;
-		return I32.Add.add(number_2, radius, panicSite3);
+		return I32.add(number_2, radius, panicSite3);
 	}
 	if (!matched && true && true && value[0] === null && true && value[1].tag === "Empty") {
 		matched = true;
@@ -601,7 +594,7 @@ function paired(value: [Option<number>, Shape]): number {
 	let height!: number;
 	if (!matched && true && true && true && value[1].tag === "Rect" && (width = value[1].width, true) && (height = value[1].height, true)) {
 		matched = true;
-		return I32.Mul.mul(width, height, panicSite4);
+		return I32.mul(width, height, panicSite4);
 	}
 	let number_3!: number;
 	if (!matched && true && true && value[0] !== null && (number_3 = unwrapSome<number>(value[0]), true) && (false || true && value[1].tag === "Empty" || true && value[1].tag === "Named" && true)) {
@@ -624,14 +617,14 @@ function firstLarge(values: [number, number, number]): number {
 	let matched: boolean = false;
 	let first!: number;
 	if (!matched && true && (first = values[0], true) && true && true) {
-		if (Cmp.gt(I32.PartialOrd, first, 10)) {
+		if (first > 10) {
 			matched = true;
 			return first;
 		}
 	}
 	let second!: number;
 	if (!matched && true && true && (second = values[1], true) && true) {
-		if (Cmp.gt(I32.PartialOrd, second, 10)) {
+		if (second > 10) {
 			matched = true;
 			return second;
 		}
@@ -641,7 +634,7 @@ function firstLarge(values: [number, number, number]): number {
 	let third!: number;
 	if (!matched && true && (first2 = values[0], true) && (second2 = values[1], true) && (third = values[2], true)) {
 		matched = true;
-		return I32.Add.add(I32.Add.add(first2, second2, panicSite5), third, panicSite5);
+		return I32.add(I32.add(first2, second2, panicSite5), third, panicSite5);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -938,7 +931,7 @@ function mail(user: User): RustString {
 		}]);
 		v = RustString.format(v2);
 		return v;
-	} else if (Cmp.ge(U8.PartialOrd, user.age, 18)) {
+	} else if (user.age >= 18) {
 		let v3!: RustString;
 		let v4!: Arguments;
 		const args3: [RustString] = [user.name] satisfies [RustString];
@@ -1056,7 +1049,7 @@ function complex(data: Option<[RustString, Point, Result<number, RustString>]>):
 }
 function chained(value: Option<Result<number, string>>): string {
 	let number_2!: number;
-	if (true && value !== null && true && value.ok && (number_2 = value.value, true) && Cmp.gt(I32.PartialOrd, number_2, 0)) {
+	if (true && value !== null && true && value.ok && (number_2 = value.value, true) && number_2 > 0) {
 		return "positive";
 	} else if (true && value !== null && true && value.ok && true) {
 		return "non-positive";
@@ -1073,7 +1066,7 @@ function ordered(left: Option<number>, right: Option<number>): RustString {
 	let first!: number;
 	if (!matched && true && left !== null && (first = left, true)) {
 		let second!: number;
-		if (true && right !== null && (second = right, true) && Cmp.lt(I32.PartialOrd, first, second)) {
+		if (true && right !== null && (second = right, true) && first < second) {
 			matched = true;
 			let v!: RustString;
 			let v2!: Arguments;
@@ -1246,7 +1239,7 @@ function slice(values: number[] | SliceMut<number>): RustString {
 function firstPositive(values: number[] | SliceMut<number>): Result<number, RustString> {
 	let value!: number;
 	let patternValue: Option<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value3, 0);
+		return value3 > 0;
 	});
 	if (!(true && patternValue !== null && (value = patternValue, true))) {
 		return err(RustString.from("no positive value"));
@@ -1258,7 +1251,7 @@ function summed(parameter: [number, number]): number {
 	let right!: number;
 	const patternValue = parameter;
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
-	return I32.Add.add(left, right, panicSite6);
+	return I32.add(left, right, panicSite6);
 }
 function refs(value: Option<RustString>): [number | bigint, RustString] {
 	let v!: number | bigint;
@@ -1306,7 +1299,7 @@ function simplify(expression: Expr): Expr {
 			matched2 = true;
 			return ({
 				tag: "Number",
-				0: I32.Add.add(left2, right2, panicSite7)
+				0: I32.add(left2, right2, panicSite7)
 			} satisfies Expr) as Expr;
 		}
 		let left3!: Expr;
@@ -1602,7 +1595,7 @@ export function main(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.std().slices.arrayCloneElement).clone(shapes), kind)] satisfies [RustString[]];
+	const args9: [RustString[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(shapes), kind)] satisfies [RustString[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1649,7 +1642,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.std().slices.arrayCloneElement).clone(shapes), (shape: Shape): number => {
+	const args13: [number[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(shapes), (shape: Shape): number => {
 		return paired([some(2), shape] satisfies [Option<number>, Shape]);
 	})] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -2331,10 +2324,7 @@ export function main(): undefined {
 		let matched2: boolean = false;
 		let value2!: number;
 		if (!matched2 && true && candidate !== null && true && candidate.ok && (value2 = candidate.value, true)) {
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(value2, 2, panicSite12), 0)) {
+			if (I32.rem(value2, 2, panicSite12) === 0) {
 				matched2 = true;
 				return true;
 			}

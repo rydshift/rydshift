@@ -287,7 +287,7 @@ function extend(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [boolean] = [Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(RustString.capacity(text)), IntegerCrossing.wideHybrid(RustString.len(text)))] satisfies [boolean];
+	const args3: [boolean] = [IntegerCrossing.wideHybrid(RustString.capacity(text)) >= IntegerCrossing.wideHybrid(RustString.len(text))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -3426,7 +3426,7 @@ export function panicCaseInsideACharacter(): undefined {
 }
 export function panicCasePastTheEnd(): undefined {
 	const text: string = "abc";
-	const end: number | bigint = Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(text)), 1, panicSite25);
+	const end: number | bigint = Usize.add(IntegerCrossing.wideHybrid(Str.len(text)), 1, panicSite25);
 	let v!: Arguments;
 	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(RangeTo.new(end)), panicSite26)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];

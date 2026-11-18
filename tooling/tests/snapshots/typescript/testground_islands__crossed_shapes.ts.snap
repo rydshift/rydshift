@@ -512,7 +512,7 @@ function doubled(text: string): Result<number, string> {
 	if (!try_.ok) {
 		return err(try_.error);
 	}
-	return ok(I32.Mul.mul(try_.value, 2, panicSite0));
+	return ok(I32.mul(try_.value, 2, panicSite0));
 }
 function tuples(): undefined {
 	let v!: Arguments;

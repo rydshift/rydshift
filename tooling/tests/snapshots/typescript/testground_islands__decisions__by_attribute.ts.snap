@@ -11,7 +11,7 @@ export type Meters = {
 	0: number;
 };
 export const Meters = { doubled: function(self: Meters): Meters {
-	return { 0: U16.Mul.mul(self[0], 2, panicSite0) } satisfies Meters;
+	return { 0: U16.mul(self[0], 2, panicSite0) } satisfies Meters;
 } };
 export function clone(self: Meters): Meters {
 	const copy: Meters = self;
@@ -21,7 +21,7 @@ export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U16.Debug]);
 }
 export function add(self: Meters, other: Meters): Meters {
-	return { 0: U16.Add.add(self[0], other[0], panicSite1) } satisfies Meters;
+	return { 0: U16.add(self[0], other[0], panicSite1) } satisfies Meters;
 }
 export function total(parts: Meters[] | SliceMut<Meters>): Meters {
 	return Iter.fold(Iter.copied(Vec.iter(parts), (value: Meters): Meters => {

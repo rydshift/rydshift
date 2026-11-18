@@ -12,6 +12,12 @@ const panicSite4 = Location.at("tooling/testground/src/nonzero_operators.rs", 57
 const panicSite5 = Location.at("tooling/testground/src/nonzero_operators.rs", 64, 11);
 const panicSite6 = Location.at("tooling/testground/src/nonzero_operators.rs", 65, 11);
 const panicSite7 = Location.at("tooling/testground/src/nonzero_operators.rs", 69, 5);
+const stdSite0 = Location.librarySite("library/core/src/num/nonzero.rs", 2785, 1);
+const stdSite1 = Location.librarySite("library/core/src/num/nonzero.rs", 2809, 1);
+const stdSite2 = Location.librarySite("library/core/src/num/nonzero.rs", 2761, 1);
+const stdSite3 = Location.librarySite("library/core/src/num/nonzero.rs", 2848, 1);
+const stdSite4 = Location.librarySite("library/core/src/num/nonzero.rs", 2797, 1);
+const stdSite5 = Location.librarySite("library/core/src/num/nonzero.rs", 2773, 1);
 type Holder = {
 	value: number;
 };
@@ -415,7 +421,7 @@ function referred(): undefined {
 		return value === 0 ? null : value;
 	})(-5), -2147483648);
 	let v!: Arguments;
-	const args: [number] = [I32.neg(signed, Location.std().library.nonZeroNegI32Overflow)] satisfies [number];
+	const args: [number] = [I32.neg(signed, Location.stdAt(stdSite0))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["negated through a reference ", "\n"], args2, [{
 		arg: 0,
@@ -433,7 +439,7 @@ function referred(): undefined {
 		return value === 0n ? null : value;
 	})(170141183460469231731687303715884105727n), -170141183460469231731687303715884105728n);
 	let v2!: Arguments;
-	const args3: [bigint] = [I128.neg(wide, Location.std().library.nonZeroNegI128Overflow)] satisfies [bigint];
+	const args3: [bigint] = [I128.neg(wide, Location.stdAt(stdSite1))] satisfies [bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I128.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["negated wide through a reference ", "\n"], args4, [{
 		arg: 0,
@@ -478,7 +484,7 @@ function generic(): undefined {
 	})(-7), -128);
 	let v!: Arguments;
 	const args: [number] = [negated<number>(small, { neg: (value: number) => {
-		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+		return I8.Neg.neg(value, Location.stdAt(stdSite2));
 	} })] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["negated generically ", "\n"], args2, [{
@@ -495,9 +501,9 @@ function generic(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number] = [negated<number>(negated<number>(small, { neg: (value: number) => {
-		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+		return I8.Neg.neg(value, Location.stdAt(stdSite2));
 	} }), { neg: (value: number) => {
-		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+		return I8.Neg.neg(value, Location.stdAt(stdSite2));
 	} })] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["negated generically back ", "\n"], args4, [{
@@ -514,7 +520,7 @@ function generic(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number] = [negatedThrough<number>(small, { neg: (value: number) => {
-		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+		return I8.Neg.neg(value, Location.stdAt(stdSite2));
 	} })] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["negated generically through a reference ", "\n"], args6, [{
@@ -534,7 +540,7 @@ function generic(): undefined {
 	})(3), -9223372036854775808n);
 	let v4!: Arguments;
 	const args7: [number | bigint] = [negated<number | bigint>(size, { neg: (value: number | bigint) => {
-		return Isize.Neg.neg(value, Location.std().library.nonZeroNegIsizeOverflow);
+		return Isize.Neg.neg(value, Location.stdAt(stdSite3));
 	} })] satisfies [number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(Isize.Display).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["negated isize generically ", "\n"], args8, [{
@@ -783,7 +789,7 @@ function operators(): undefined {
 export function panicCaseNegOfMinThroughReference(): undefined {
 	const lowest: number = -2147483648;
 	let v!: Arguments;
-	const args: [number] = [I32.neg(lowest, Location.std().library.nonZeroNegI32Overflow)] satisfies [number];
+	const args: [number] = [I32.neg(lowest, Location.stdAt(stdSite0))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -802,7 +808,7 @@ export function panicCaseNegOfMinThroughReference(): undefined {
 export function panicCaseNegOfMinGenerically(): undefined {
 	let v!: Arguments;
 	const args: [bigint] = [negated<bigint>(-9223372036854775808n, { neg: (value: bigint) => {
-		return I64.Neg.neg(value, Location.std().library.nonZeroNegI64Overflow);
+		return I64.Neg.neg(value, Location.stdAt(stdSite4));
 	} })] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -823,7 +829,7 @@ export function panicCaseNegOfMinGenericallyThroughReference(): undefined {
 	const lowest: number = -32768;
 	let v!: Arguments;
 	const args: [number] = [negatedThrough<number>(lowest, { neg: (value: number) => {
-		return I16.Neg.neg(value, Location.std().library.nonZeroNegI16Overflow);
+		return I16.Neg.neg(value, Location.stdAt(stdSite5));
 	} })] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I16.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{

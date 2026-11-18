@@ -218,10 +218,7 @@ function split(): undefined {
 	const isZero: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"] = (value: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value, 0);
+		return value === 0;
 	};
 	let v!: Arguments;
 	const args: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.split(values, isZero), void 0, {
@@ -500,10 +497,7 @@ function split(): undefined {
 	print(v10);
 	const slice2: number[] = changed;
 	loop2: for (const item2 of Vec.rsplitnMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(2), (value3: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value3, 0);
+		return value3 === 0;
 	})) {
 		const piece2: number[] | SliceMut<number> = item2;
 		let first!: Ref<number>;
@@ -529,10 +523,7 @@ function split(): undefined {
 	print(v11);
 	const slice3: number[] = changed;
 	loop3: for (const item3 of Vec.splitInclusiveMut(Vec.sliceMut(slice3, 0, Vec.len(slice3)), (value4: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value4, 0);
+		return value4 === 0;
 	})) {
 		const piece3: number[] | SliceMut<number> = item3;
 		Vec.reverse(piece3);

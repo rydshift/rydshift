@@ -2175,7 +2175,7 @@ type Table = {
 export function get(self: Table, key: number): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
-	const args: [number] = [U32.Add.add(key, self.offset, panicSite3)] satisfies [number];
+	const args: [number] = [U32.add(key, self.offset, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["row ", ""], args2, [{
 		arg: 0,
@@ -2275,7 +2275,7 @@ function through<C>(value: C, dictionary1: DynBound<C, {
 	"name"(arg0: C): RustString;
 	"pair"(arg0: C): [bigint, bigint];
 }>, drop0?: (value: C) => void): bigint {
-	return U64.Add.add(dictionary1.convert(value), 1n, panicSite4);
+	return U64.add(dictionary1.convert(value), 1n, panicSite4);
 }
 function lookup<
 	K,
@@ -6838,7 +6838,7 @@ function iterators(): undefined {
 						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(stepped);
 					v3 = Iter.collectVec(Iter.map(Iter.byRef(Iter.fromRecordHybrid(dyn2.data, dyn2.vtable.Iterator)), (value: number): number => {
-						return U8.Mul.mul(value, 10, panicSite21);
+						return U8.mul(value, 10, panicSite21);
 					}), void 0, {
 						size: 1,
 						align: 1,
@@ -9657,10 +9657,7 @@ const closureOf$[crate]_88084 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
 	return Island.closureMade("[crate]:88084", [], (value2: number): boolean => {
-		return {
-			...U8.PartialEq,
-			isEq: true
-		}.eq(U8.rem(value2, 2, panicSite23), 1);
+		return U8.rem(value2, 2, panicSite23) === 1;
 	});
 };
 Island.registerClosure("[crate]:88084", Island.of<[]>({

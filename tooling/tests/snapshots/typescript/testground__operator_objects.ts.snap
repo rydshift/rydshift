@@ -19,25 +19,19 @@ export function fmt(self: Score, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Score", [self[0]], [U32.Debug]);
 }
 export function eq(self: Score, other: Score): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Score, other: Score): Option<OrderingType> {
 	return U32.PartialOrd.partialCmp(self[0], other[0]);
 }
 export function eq2(self: Score, other: number): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other);
+	return self[0] === other;
 }
 export function partialCmp2(self: Score, other: number): Option<OrderingType> {
 	return U32.PartialOrd.partialCmp(self[0], other);
 }
 export function addAssign(self: Score, other: number): undefined {
-	const value: number = U32.Mul.mul(other, 2, panicSite0);
+	const value: number = U32.mul(other, 2, panicSite0);
 	self[0] = U32.add(self[0], value, panicSite1);
 	return;
 }

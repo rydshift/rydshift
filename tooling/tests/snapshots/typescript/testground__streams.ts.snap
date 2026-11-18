@@ -4,6 +4,7 @@ source: tooling/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, eprint, Io, Island, Vec, ok, err, Result, Tuple, Unit, ref, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { IoError, Arguments, Argument, Ref, SliceMut, Remade } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function output(): Result<undefined, IoError> {
 	let out: undefined = void 0;
 	const try_: Result<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
@@ -377,7 +378,7 @@ function input(): Result<undefined, IoError> {
 		}, (): Remade<{
 			"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): [number | bigint, number | bigint];
 		}["call"]> => {
-			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 			return make();
 		});
 	};

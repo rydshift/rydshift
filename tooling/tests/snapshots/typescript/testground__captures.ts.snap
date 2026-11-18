@@ -2,13 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Str, RustString, Fmt, Closure, print, Island, Vec, Cmp, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter, Layouts, Location, Future, RandomState, Browser } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Str, RustString, Fmt, Closure, print, Island, Vec, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter, Layouts, Location, Future, RandomState, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, Context, Poll, SortLayout, Remade } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/captures.rs", 39, 48);
 const panicSite1 = Location.at("tooling/testground/src/captures.rs", 41, 63);
 const panicSite2 = Location.at("tooling/testground/src/captures.rs", 44, 33);
 const panicSite3 = Location.at("tooling/testground/src/captures.rs", 52, 9);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite4 = Location.at("tooling/testground/src/captures.rs", 56, 9);
 const panicSite5 = Location.at("tooling/testground/src/captures.rs", 60, 5);
 const panicSite6 = Location.at("tooling/testground/src/captures.rs", 65, 9);
@@ -20,8 +21,12 @@ const panicSite11 = Location.at("tooling/testground/src/captures.rs", 100, 9);
 const panicSite12 = Location.at("tooling/testground/src/captures.rs", 106, 13);
 const panicSite13 = Location.at("tooling/testground/src/captures.rs", 110, 9);
 const panicSite14 = Location.at("tooling/testground/src/captures.rs", 124, 9);
+const stdSite1 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite15 = Location.at("tooling/testground/src/captures.rs", 135, 5);
+const stdSite3 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite16 = Location.at("tooling/testground/src/captures.rs", 139, 5);
+const stdSite4 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite17 = Location.at("tooling/testground/src/captures.rs", 149, 5);
 const panicSite18 = Location.at("tooling/testground/src/captures.rs", 153, 59);
 const panicSite19 = Location.at("tooling/testground/src/captures.rs", 154, 65);
@@ -146,7 +151,7 @@ function typed(): undefined {
 	const add: {
 		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (left: number, right: number): number => {
-		return I32.Add.add(left, right, panicSite0);
+		return I32.add(left, right, panicSite0);
 	};
 	const numbers: number[] = [
 		1,
@@ -167,10 +172,7 @@ function typed(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const evens: number[] = Iter.collectVec(Iter.filter(Vec.iter(numbers), (number_2: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(number_2, 2, panicSite2), 0);
+		return I32.rem(number_2, 2, panicSite2) === 0;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -251,7 +253,7 @@ function copies(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count2]);
 			return make(made[0]);
 		});
 	};
@@ -267,7 +269,7 @@ function copies(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count3]);
+			const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count3]);
 			return make2(made2[0]);
 		});
 	};
@@ -431,7 +433,7 @@ function copies(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): Point;
 		}["call"]> => {
-			const made3: [Point] = Tuple.Clone<[Point]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([point2]);
+			const made3: [Point] = Tuple.Clone<[Point]>([impl1], [void 0], Location.stdAt(stdSite0)).clone([point2]);
 			return make3(made3[0]);
 		});
 	};
@@ -450,7 +452,7 @@ function copies(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point3]);
+			const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point3]);
 			return make4(made4[0]);
 		});
 	};
@@ -550,7 +552,7 @@ function copies(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made5: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([named2]);
+			const made5: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite0)).clone([named2]);
 			return make5(made5[0]);
 		});
 	};
@@ -655,7 +657,7 @@ function nested(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point2]);
 			return make(made[0]);
 		});
 	};
@@ -740,7 +742,7 @@ function nested(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): number;
 				}["call"]> => {
-					const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([counter4]);
+					const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([counter4]);
 					return make2(made2[0]);
 				});
 			};
@@ -769,7 +771,7 @@ function nested(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): [number, number, number];
 		}["call"]> => {
-			const made3: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([counter3]);
+			const made3: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([counter3]);
 			return make3(made3[0]);
 		});
 	};
@@ -861,7 +863,7 @@ function nested(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): number;
 				}["call"]> => {
-					const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point4]);
+					const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point4]);
 					return make4(made4[0]);
 				});
 			};
@@ -890,7 +892,7 @@ function nested(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): [number, number, number];
 		}["call"]> => {
-			const made5: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point3]);
+			const made5: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point3]);
 			return make5(made5[0]);
 		});
 	};
@@ -996,8 +998,8 @@ function nested(): undefined {
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
 			const made6: [Point] = Tuple.Clone<[Point]>([{ clone: (value: Point) => {
-				return impl1.clone(value, Location.std().library.boxCloneValue);
-			} }], [void 0], Location.std().library.closureCloneCapture).clone([boxed2]);
+				return impl1.clone(value, Location.stdAt(stdSite1));
+			} }], [void 0], Location.stdAt(stdSite0)).clone([boxed2]);
 			return make6(made6[0]);
 		});
 	};
@@ -1090,12 +1092,12 @@ function tupleName(held: [Loud, RustString]): [string, number | bigint] {
 function callTwice(callback: Ref<{
 	"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"]>): number | bigint {
-	return Usize.Add.add(callback.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut), callback.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut), panicSite15);
+	return Usize.add(callback.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2)), callback.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2)), panicSite15);
 }
 function callShared(callback: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]): number {
-	return I32.Add.add(callback(1, Location.std().library.fnCall, Location.std().library.fnCall), callback(2, Location.std().library.fnCall, Location.std().library.fnCall), panicSite16);
+	return I32.add(callback(1, Location.stdAt(stdSite3), Location.stdAt(stdSite3)), callback(2, Location.stdAt(stdSite3), Location.stdAt(stdSite3)), panicSite16);
 }
 function consume(callback: {
 	"call"(caller0?: Location, traitCaller?: Location): string;
@@ -1112,7 +1114,7 @@ function consume(callback: {
 			{
 				let unwound = false;
 				try {
-					v = once(Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
+					v = once(Location.stdAt(stdSite4), Location.stdAt(stdSite4));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1146,13 +1148,13 @@ function consume(callback: {
 	}
 }
 function doubled(value: number): number {
-	return I32.Mul.mul(value, 2, panicSite17);
+	return I32.mul(value, 2, panicSite17);
 }
 function owningDrops(): undefined {
 	const counted: Rc<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]> = Rc.new((value: number): number => {
-		return I32.Add.add(value, 1, panicSite18);
+		return I32.add(value, 1, panicSite18);
 	});
 	{
 		let unwound29 = false;
@@ -1160,13 +1162,13 @@ function owningDrops(): undefined {
 			const pinned: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = (value2: number): number => {
-				return I32.Add.add(value2, 2, panicSite19);
+				return I32.add(value2, 2, panicSite19);
 			};
 			{
 				let unwound28 = false;
 				try {
 					let v!: Arguments;
-					const args: [number, number] = [counted.value(4, Location.std().library.fnCall, Location.std().library.fnCall), pinned(1, Location.std().library.fnCall, Location.std().library.fnCall)] satisfies [number, number];
+					const args: [number, number] = [counted.value(4, Location.stdAt(stdSite3), Location.stdAt(stdSite3)), pinned(1, Location.stdAt(stdSite3), Location.stdAt(stdSite3))] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose([
 						"",
@@ -1216,7 +1218,7 @@ function owningDrops(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: Location, traitCaller?: Location): number;
 								}["call"]> => {
-									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture2]);
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
 								});
 							};
@@ -1269,7 +1271,7 @@ function owningDrops(): undefined {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((): number | bigint => {
 									count2 = Usize.add(count2, 1, panicSite20);
-									return Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(held2))), count2, panicSite21);
+									return Usize.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(held2))), count2, panicSite21);
 								}, (): void => {
 									if (owned2) {
 										dropGlue0(held2);
@@ -1277,7 +1279,7 @@ function owningDrops(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 								}["call"]> => {
-									const made2: [number | bigint, Loud] = Tuple.Clone<[number | bigint, Loud]>([Usize.Clone, impl0_2], [void 0, dropGlue0], Location.std().library.closureCloneCapture).clone([count2, held2]);
+									const made2: [number | bigint, Loud] = Tuple.Clone<[number | bigint, Loud]>([Usize.Clone, impl0_2], [void 0, dropGlue0], Location.stdAt(stdSite0)).clone([count2, held2]);
 									return make2(made2[0], made2[1]);
 								});
 							};
@@ -1358,7 +1360,7 @@ function owningDrops(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 								}["call"]> => {
-									const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture4]);
+									const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
 									return make3(made3[0]);
 								});
 							};
@@ -1405,7 +1407,7 @@ function owningDrops(): undefined {
 										{
 											let unwound6 = false;
 											try {
-												v5 = once(Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
+												v5 = once(Location.stdAt(stdSite4), Location.stdAt(stdSite4));
 											} catch (thrown6) {
 												unwound6 = true;
 												unwinding(thrown6, () => {
@@ -1520,7 +1522,7 @@ function owningDrops(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: Location, traitCaller?: Location): string;
 								}["call"]> => {
-									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held4]);
+									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held4]);
 									return make4(made4[0]);
 								});
 							};
@@ -1558,7 +1560,7 @@ function owningDrops(): undefined {
 											}["call"]> => {
 												let owned5 = true;
 												return Closure.remade(Closure.owning((value4: number): number => {
-													return I32.Mul.mul(value4, Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Str.len(Loud.name(held6))), "usize"), 0), panicSite22);
+													return I32.mul(value4, Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Str.len(Loud.name(held6))), "usize"), 0), panicSite22);
 												}, (): void => {
 													if (owned5) {
 														dropGlue0(held6);
@@ -1566,7 +1568,7 @@ function owningDrops(): undefined {
 												}), (): Remade<{
 													"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 												}["call"]> => {
-													const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held6]);
+													const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held6]);
 													return make5(made5[0]);
 												});
 											};
@@ -1666,7 +1668,7 @@ function owningDrops(): undefined {
 														}), (): Remade<{
 															"call"(caller0?: Location, traitCaller?: Location): undefined;
 														}["call"]> => {
-															const made6: [Loud, Loud] = Tuple.Clone<[Loud, Loud]>([impl0_2, impl0_2], [dropGlue0, dropGlue0], Location.std().library.closureCloneCapture).clone([kept2, moved2]);
+															const made6: [Loud, Loud] = Tuple.Clone<[Loud, Loud]>([impl0_2, impl0_2], [dropGlue0, dropGlue0], Location.stdAt(stdSite0)).clone([kept2, moved2]);
 															return make6(made6[0], made6[1]);
 														});
 													};
@@ -1746,7 +1748,7 @@ function owningDrops(): undefined {
 																				}), (): Remade<{
 																					"call"(caller0?: Location, traitCaller?: Location): number;
 																				}["call"]> => {
-																					const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held8]);
+																					const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held8]);
 																					return make7(made7[0]);
 																				});
 																			};
@@ -1783,7 +1785,7 @@ function owningDrops(): undefined {
 																			{
 																				let unwound14 = false;
 																				try {
-																					v13 = once3(Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
+																					v13 = once3(Location.stdAt(stdSite4), Location.stdAt(stdSite4));
 																				} catch (thrown14) {
 																					unwound14 = true;
 																					unwinding(thrown14, () => {
@@ -1873,7 +1875,7 @@ function owningDrops(): undefined {
 																									}), (): Remade<{
 																										"call"(caller0?: Location, traitCaller?: Location): RustString;
 																									}["call"]> => {
-																										const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held10]);
+																										const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held10]);
 																										return make8(made8[0]);
 																									});
 																								};
@@ -1899,7 +1901,7 @@ function owningDrops(): undefined {
 																					const args19: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(callbacks), (callback2: {
 																						"call"(caller0?: Location, traitCaller?: Location): RustString;
 																					}["call"]): RustString => {
-																						return callback2(Location.std().library.fnCall, Location.std().library.fnCall);
+																						return callback2(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 																					}), void 0, {
 																						size: 24,
 																						align: 8,
@@ -1973,7 +1975,7 @@ function owningDrops(): undefined {
 																								}), (): Remade<{
 																									"call"(caller0?: Location, traitCaller?: Location): [string, number | bigint];
 																								}["call"]> => {
-																									const made9: [[Loud, RustString]] = Tuple.Clone<[[Loud, RustString]]>([Tuple.Clone<[Loud, RustString]>([impl0_2, RustString.Clone], [dropGlue0, void 0])], [dropGlue2], Location.std().library.closureCloneCapture).clone([held13]);
+																									const made9: [[Loud, RustString]] = Tuple.Clone<[[Loud, RustString]]>([Tuple.Clone<[Loud, RustString]>([impl0_2, RustString.Clone], [dropGlue0, void 0])], [dropGlue2], Location.stdAt(stdSite0)).clone([held13]);
 																									return make9(made9[0]);
 																								});
 																							};
@@ -2271,7 +2273,7 @@ const Bus = {
 			const listener: Ref<{
 				"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]> = item;
-			listener.v(event, Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+			listener.v(event, Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 		}
 		return;
 	}
@@ -2367,7 +2369,7 @@ function listeners(): undefined {
 										}), (): Remade<{
 											"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
 										}["call"]> => {
-											const made: [Rc<RefCell<RustString[]>>] = Tuple.Clone<[Rc<RefCell<RustString[]>>]>([Rc.Clone<RefCell<RustString[]>>()], [dropGlue4], Location.std().library.closureCloneCapture).clone([listenerLog2]);
+											const made: [Rc<RefCell<RustString[]>>] = Tuple.Clone<[Rc<RefCell<RustString[]>>]>([Rc.Clone<RefCell<RustString[]>>()], [dropGlue4], Location.stdAt(stdSite0)).clone([listenerLog2]);
 											return make(made[0]);
 										});
 									};
@@ -2404,7 +2406,7 @@ function listeners(): undefined {
 											}["call"]> => {
 												let owned2 = true;
 												return Closure.remade(Closure.owning((event2: Event): undefined => {
-													return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), event2.amount, panicSite24));
+													return Cell.set(listenerTotal2.value, I32.add(Cell.get(listenerTotal2.value), event2.amount, panicSite24));
 												}, (): void => {
 													if (owned2) {
 														dropGlue5(listenerTotal2);
@@ -2412,7 +2414,7 @@ function listeners(): undefined {
 												}), (): Remade<{
 													"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
 												}["call"]> => {
-													const made2: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue5], Location.std().library.closureCloneCapture).clone([listenerTotal2]);
+													const made2: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue5], Location.stdAt(stdSite0)).clone([listenerTotal2]);
 													return make2(made2[0]);
 												});
 											};
@@ -2486,7 +2488,7 @@ function listeners(): undefined {
 														}), (): Remade<{
 															"call"(arg0: Event, caller0?: Location, traitCaller?: Location): undefined;
 														}["call"]> => {
-															const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([tag2]);
+															const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([tag2]);
 															return make3(made3[0]);
 														});
 													};
@@ -2719,7 +2721,7 @@ function boxedScale(scale: number): {
 	}["call"];
 	const scale2: number = scale;
 	v = (value: number): number => {
-		return I32.Mul.mul(value, scale2, panicSite28);
+		return I32.mul(value, scale2, panicSite28);
 	};
 	return v;
 }
@@ -2765,7 +2767,7 @@ function compose<
 								let unwound = false;
 								try {
 									live3 = false;
-									return outer3(inner3(value, panicSite29, Location.std().library.fnCall), panicSite30, Location.std().library.fnCall);
+									return outer3(inner3(value, panicSite29, Location.stdAt(stdSite3)), panicSite30, Location.stdAt(stdSite3));
 								} catch (thrown) {
 									unwound = true;
 									unwinding(thrown, () => {
@@ -2932,11 +2934,11 @@ const Memoizer = {
 			"call"(caller0?: Location, traitCaller?: Location): bigint;
 		}["call"]> => {
 			return Closure.remade((): bigint => {
-				return self2(argument, panicSite31, Location.std().library.fnCall);
+				return self2(argument, panicSite31, Location.stdAt(stdSite3));
 			}, (): Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): bigint;
 			}["call"]> => {
-				const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+				const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 				return make();
 			});
 		};
@@ -2944,10 +2946,10 @@ const Memoizer = {
 	}
 };
 function factorial(number_: bigint): bigint {
-	if (Cmp.lt(U64.PartialOrd, number_, 2n)) {
+	if (number_ < 2n) {
 		return 1n;
 	} else {
-		return U64.Mul.mul(number_, factorial(U64.sub(number_, 1n, panicSite32)), panicSite33);
+		return U64.mul(number_, factorial(U64.sub(number_, 1n, panicSite32)), panicSite33);
 	}
 }
 function callPointer(function_: {
@@ -2958,13 +2960,10 @@ function callPointer(function_: {
 function foldDown(number_: bigint, combine: {
 	"call"(arg0: bigint, arg1: bigint, caller0?: Location, traitCaller?: Location): bigint;
 }["call"]): bigint {
-	if ({
-		...U64.PartialEq,
-		isEq: true
-	}.eq(number_, 0n)) {
+	if (number_ === 0n) {
 		return 0n;
 	} else {
-		return combine(number_, foldDown(U64.sub(number_, 1n, panicSite34), combine), Location.std().library.fnCall, Location.std().library.fnCall);
+		return combine(number_, foldDown(U64.sub(number_, 1n, panicSite34), combine), Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 	}
 }
 function returned(): undefined {
@@ -3014,7 +3013,7 @@ function returned(): undefined {
 			}["call"], {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"]>(s, Closure.owning((value2: number): number => {
-				return timesFour2(plusThree2(value2, panicSite35, Location.std().library.fnCall), Location.std().library.fnCall, Location.std().library.fnCall);
+				return timesFour2(plusThree2(value2, panicSite35, Location.stdAt(stdSite3)), Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 			}, (): void => {
 				if (owned) {
 					Closure.drop(timesFour2);
@@ -3084,23 +3083,23 @@ function returned(): undefined {
 					}["call"]> = counter(10, 3);
 					let v3!: Arguments;
 					const args3: [RustString, number, number, number, RustString] = [
-						pipeline(5, panicSite36, Location.std().library.fnCall),
-						addOffset(12)(30, panicSite37, Location.std().library.fnCall),
+						pipeline(5, panicSite36, Location.stdAt(stdSite3)),
+						addOffset(12)(30, panicSite37, Location.stdAt(stdSite3)),
 						ref(() => {
 							return next;
 						}, (value3: Remade<{
 							"call"(caller0?: Location, traitCaller?: Location): number;
 						}["call"]>) => {
 							next = value3;
-						}).v(panicSite38, Location.std().library.fnMutCallMut),
+						}).v(panicSite38, Location.stdAt(stdSite2)),
 						ref(() => {
 							return next;
 						}, (value4: Remade<{
 							"call"(caller0?: Location, traitCaller?: Location): number;
 						}["call"]>) => {
 							next = value4;
-						}).v(panicSite39, Location.std().library.fnMutCallMut),
-						prefixed(RustString.from("hello "))(RustString.from("world"), panicSite40, Location.std().library.fnOnceCallOnce)
+						}).v(panicSite39, Location.stdAt(stdSite2)),
+						prefixed(RustString.from("hello "))(RustString.from("world"), panicSite40, Location.stdAt(stdSite4))
 					] satisfies [RustString, number, number, number, RustString];
 					const args4: Argument[] = [
 						Fmt.arg(args3[0], RustString.Display.fmt),
@@ -3211,7 +3210,7 @@ function returned(): undefined {
 									const t: Option<{
 										"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 									}["call"]> = HashMap.insert(calculator, "add", (left: number, right: number): number => {
-										return F64.Add.add(left, right);
+										return left + right;
 									}, { value: (value: {
 										"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 									}["call"]): void => {
@@ -3281,7 +3280,7 @@ function returned(): undefined {
 								}, RandomState.BuildHasher), (operation: {
 									"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 								}["call"]): number => {
-									return operation(9, 4, Location.std().library.fnCall, Location.std().library.fnCall);
+									return operation(9, 4, Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 								}), name] satisfies [Option<number>, string];
 								const args6: Argument[] = [Fmt.arg(args5[1], Str.Display.fmt), Fmt.arg(args5[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
 								v4 = Fmt.compose([
@@ -3370,8 +3369,8 @@ function returned(): undefined {
 							}["call"]> = Memoizer.make<{
 								"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): bigint;
 							}["call"]>((number_: bigint): bigint => {
-								Cell.set(calls, I32.Add.add(Cell.get(calls), 1, panicSite43));
-								return U64.Mul.mul(number_, number_, panicSite44);
+								Cell.set(calls, I32.add(Cell.get(calls), 1, panicSite43));
+								return U64.mul(number_, number_, panicSite44);
 							});
 							let v6!: Arguments;
 							const args9: [bigint, bigint, bigint, number] = [
@@ -3447,7 +3446,7 @@ function returned(): undefined {
 							print(v6);
 							let v7!: Arguments;
 							const args11: [bigint, bigint] = [callPointer(factorial, 6n), foldDown(5n, (value7: bigint, rest: bigint): bigint => {
-								return U64.Add.add(value7, rest, panicSite45);
+								return U64.add(value7, rest, panicSite45);
 							})] satisfies [bigint, bigint];
 							const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt), Fmt.arg(args11[1], U64.Display.fmt)] satisfies Argument[];
 							v7 = Fmt.compose([
@@ -3561,7 +3560,7 @@ function returned(): undefined {
 											"call"(arg0: string, arg1: string, caller0?: Location, traitCaller?: Location): OrderingType;
 										}["call"] = comparator;
 										Vec.sortBy(s4, (left5: string, right5: string): OrderingType => {
-											return comparator2(left5, right5, Location.std().library.fnCall, Location.std().library.fnCall);
+											return comparator2(left5, right5, Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 										}, {
 											size: 16,
 											align: 8,
@@ -3766,7 +3765,7 @@ export function panicCaseClosureBody(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number | bigint => {
-					if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(Loud.name(held2))), 2)) {
+					if (IntegerCrossing.wideHybrid(Str.len(Loud.name(held2))) > 2) {
 						panicArguments(Fmt.compose(["the closure panicked"], [], []), panicSite50);
 					}
 					return 0;
@@ -3777,7 +3776,7 @@ export function panicCaseClosureBody(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held2]);
 					return make(made[0]);
 				});
 			};
@@ -3870,7 +3869,7 @@ export function panicCaseMissingOperation(): undefined {
 				isEq: true
 			}, RandomState.BuildHasher), "operation must exist", panicSite51);
 			let v!: Arguments;
-			const args: [number] = [operation(2, 8, Location.std().library.fnCall, Location.std().library.fnCall)] satisfies [number];
+			const args: [number] = [operation(2, 8, Location.stdAt(stdSite3), Location.stdAt(stdSite3))] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -3951,7 +3950,7 @@ Island.registerValue("[crate]:569", factorial);
 				let unwound = false;
 				try {
 					live = false;
-					return outer3(inner3(value, panicSite29, Location.std().library.fnCall), panicSite30, Location.std().library.fnCall);
+					return outer3(inner3(value, panicSite29, Location.stdAt(stdSite3)), panicSite30, Location.stdAt(stdSite3));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -4099,7 +4098,7 @@ Island.registerMaker("[crate]:25870", function<
 				let unwound = false;
 				try {
 					live = false;
-					return outer3(inner3(value, panicSite29, Location.std().library.fnCall), panicSite30, Location.std().library.fnCall);
+					return outer3(inner3(value, panicSite29, Location.stdAt(stdSite3)), panicSite30, Location.stdAt(stdSite3));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -4146,7 +4145,7 @@ const closureOf$[crate]_25830 = (offset2: number): {
 }["call"] => {
 	const offset3: number = offset2;
 	return Island.closureMade("[crate]:25830", [offset2], (value: number): number => {
-		return I32.Add.add(value, offset3, panicSite26);
+		return I32.add(value, offset3, panicSite26);
 	});
 };
 Island.registerClosure("[crate]:25830", Island.of<[number]>({
@@ -4170,7 +4169,7 @@ const closureOf$[crate]_25844 = (value2: number, step2: number): Remade<{
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number, number] = Tuple.Clone<[number, number]>([I32.Clone, I32.Clone], [void 0, void 0], Location.std().library.closureCloneCapture).clone([value3, step3]);
+			const made: [number, number] = Tuple.Clone<[number, number]>([I32.Clone, I32.Clone], [void 0, void 0], Location.stdAt(stdSite0)).clone([value3, step3]);
 			return closureOf$[crate]_25844(made[0], made[1]);
 		});
 	};
@@ -4196,7 +4195,7 @@ const closureOf$[crate]_25883 = (prefix2: RustString): Remade<{
 		}, (): Remade<{
 			"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 		}["call"]> => {
-			const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([prefix3]);
+			const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite0)).clone([prefix3]);
 			return closureOf$[crate]_25883(made[0]);
 		});
 	};

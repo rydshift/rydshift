@@ -8,6 +8,7 @@ const panicSite0 = Location.at("tooling/testground/src/copies.rs", 24, 15);
 const panicSite1 = Location.at("tooling/testground/src/copies.rs", 39, 22);
 const panicSite2 = Location.at("tooling/testground/src/copies.rs", 39, 31);
 const panicSite3 = Location.at("tooling/testground/src/copies.rs", 47, 15);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const panicSite4 = Location.at("tooling/testground/src/copies.rs", 54, 10);
 const panicSite5 = Location.at("tooling/testground/src/copies.rs", 93, 11);
 const panicSite6 = Location.at("tooling/testground/src/copies.rs", 101, 12);
@@ -26,6 +27,7 @@ const panicSite18 = Location.at("tooling/testground/src/copies.rs", 257, 11);
 const panicSite19 = Location.at("tooling/testground/src/copies.rs", 278, 17);
 const panicSite20 = Location.at("tooling/testground/src/copies.rs", 279, 5);
 const panicSite21 = Location.at("tooling/testground/src/copies.rs", 281, 5);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite22 = Location.at("tooling/testground/src/copies.rs", 306, 17);
 const panicSite23 = Location.at("tooling/testground/src/copies.rs", 306, 20);
 const panicSite24 = Location.at("tooling/testground/src/copies.rs", 307, 17);
@@ -47,16 +49,13 @@ export function fmt(self: Count, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Count", [self[0]], [I32.Debug]);
 }
 export function eq(self: Count, other: Count): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Count): undefined {
 	return;
 }
 export function bump(self: Count): Count {
-	return { 0: I32.Add.add(self[0], 1, panicSite0) } satisfies Count;
+	return { 0: I32.add(self[0], 1, panicSite0) } satisfies Count;
 }
 export function code(self: Count): number {
 	return self[0];
@@ -83,7 +82,7 @@ export function clone2<T>(self: Tally<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s = I32.Add.add(self[1], 100, panicSite2);
+			s = I32.add(self[1], 100, panicSite2);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -112,7 +111,7 @@ export function clone2<T>(self: Tally<T>, dictionary1: {
 }
 export function bump2(self: Tally<number>): Tally<number> {
 	return {
-		0: I32.Add.add(self[0], 1, panicSite3),
+		0: I32.add(self[0], 1, panicSite3),
 		1: self[1]
 	} satisfies Tally<number>;
 }
@@ -131,7 +130,7 @@ export function clone3<T>(self: Wrapper<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(self[1]);
+			s = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(self[1]);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -191,7 +190,7 @@ export function clone4<T>(self: Slot<T>, dictionary1: {
 		{
 			let unwound = false;
 			try {
-				s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(__self1);
+				s = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(__self1);
 				live = false;
 			} catch (thrown) {
 				unwound = true;
@@ -838,10 +837,7 @@ function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: {
 			isEq: true
 		}),
 		isEq: true
-	}.eq(left, right) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(dictionary1.code(left[0]), dictionary1.code(right[0]));
+	}.eq(left, right) && dictionary1.code(left[0]) === dictionary1.code(right[0]);
 }
 function byValue<T>(value: T, count: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
@@ -1760,7 +1756,7 @@ function concrete(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), RandomState.Clone).clone(originalMap);
+	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1)), RandomState.Clone).clone(originalMap);
 	let values!: number[];
 	let patternValue2: Option<number[]> = HashMap.getBorrowed(clonedMap, "a", { borrow: (value: RustString) => {
 		return value.text;
@@ -1900,7 +1896,7 @@ function concrete(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(nestedOriginal);
+	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1)), void 0, Location.stdAt(stdSite1)).clone(nestedOriginal);
 	Vec.indexMut(Vec.index(nestedClone, 0, panicSite22), 1, panicSite23).v = 9;
 	Vec.push(Vec.index(nestedClone, 1, panicSite24), 4);
 	let v8!: Arguments;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Cmp, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
+import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Alignment, ArrayIter, FlatMapIter, Location } from "@rydshift/mirror";
 type Flags = {};
 export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
@@ -176,7 +176,7 @@ type Number_ = {
 };
 export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
 	const digits: RustString = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
-	return Formatter.padIntegral(formatter, Cmp.ge(I64.PartialOrd, self[0], 0n), "0x", digits.text);
+	return Formatter.padIntegral(formatter, self[0] >= 0n, "0x", digits.text);
 }
 type Pair = "Left" | "Right";
 export function clone(self: Pair): Pair {
@@ -270,7 +270,7 @@ function floats(): undefined {
 		0,
 		-0,
 		1,
-		F64.Add.add(.1, .2),
+		.1 + .2,
 		0x38d7ea4c68000,
 		0x2386f26fc10000,
 		1e21,

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, InspectIter, FuseIter } from "@rydshift/mirror";
 import { drop_4, ticks } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -114,10 +114,7 @@ function adapters(): undefined {
 		{
 			let unwound = false;
 			try {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(item2[0], 9)) {
+				if (item2[0] === 9) {
 					let v!: Arguments;
 					const args: [number] = [item2[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -169,10 +166,7 @@ function adapters(): undefined {
 		{
 			let unwound2 = false;
 			try {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(item4[0], 12)) {
+				if (item4[0] === 12) {
 					let v3!: Arguments;
 					const args5: [number] = [item4[0]] satisfies [number];
 					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
@@ -220,10 +214,7 @@ function adapters(): undefined {
 	}
 	print(Fmt.compose(["after mapped until\n"], [], []));
 	loop3: for (const item5 of Iter.filterMap(Range.new<number>(20, 26), (value: number): Option<Tick> => {
-		const operand: boolean = {
-			...U8.PartialEq,
-			isEq: true
-		}.eq(U8.rem(value, 2, panicSite0), 0);
+		const operand: boolean = U8.rem(value, 2, panicSite0) === 0;
 		const operand2: Tick = { 0: value } satisfies Tick;
 		const unused: boolean = !operand;
 		let v5!: Option<Tick>;
@@ -253,10 +244,7 @@ function adapters(): undefined {
 		{
 			let unwound4 = false;
 			try {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(item6[0], 9)) {
+				if (item6[0] === 9) {
 					let v6!: Arguments;
 					const args9: [number] = [item6[0]] satisfies [number];
 					const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
@@ -463,10 +451,7 @@ function adapters(): undefined {
 						{
 							let unwound8 = false;
 							try {
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(item10[0], 71)) {
+								if (item10[0] === 71) {
 									let v10!: Arguments;
 									const args17: [number] = [item10[0]] satisfies [number];
 									const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
@@ -551,13 +536,13 @@ function adapters(): undefined {
 					Iter.drop(peeked2);
 					const iterator3: FlatMapIter<number, Tick[], Tick> = Iter.flatMap<number, Tick[], Tick>(Range.new<number>(0, 3), (value2: number): Tick[] => {
 						const s2: unknown = Vec.new() satisfies unknown;
-						const held: Tick = { 0: U8.Add.add(90, value2, panicSite1) } satisfies Tick;
+						const held: Tick = { 0: U8.add(90, value2, panicSite1) } satisfies Tick;
 						let s!: Tick;
 						let live3 = true;
 						{
 							let unwound10 = false;
 							try {
-								s = { 0: U8.Add.add(100, value2, panicSite2) } satisfies Tick;
+								s = { 0: U8.add(100, value2, panicSite2) } satisfies Tick;
 								live3 = false;
 							} catch (thrown10) {
 								unwound10 = true;
@@ -593,10 +578,7 @@ function adapters(): undefined {
 								{
 									let unwound11 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item12[0], 91)) {
+										if (item12[0] === 91) {
 											let v13!: Arguments;
 											const args23: [number] = [item12[0]] satisfies [number];
 											const args24: Argument[] = [Fmt.arg(args23[0], U8.Display.fmt)] satisfies Argument[];
@@ -664,10 +646,7 @@ function adapters(): undefined {
 								{
 									let unwound13 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item14[0], 120)) {
+										if (item14[0] === 120) {
 											let v15!: Arguments;
 											const args27: [number] = [item14[0]] satisfies [number];
 											const args28: Argument[] = [Fmt.arg(args27[0], U8.Display.fmt)] satisfies Argument[];
@@ -850,10 +829,7 @@ function adapters(): undefined {
 								{
 									let unwound18 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item18[0], 140)) {
+										if (item18[0] === 140) {
 											let v18!: Arguments;
 											const args33: [number] = [item18[0]] satisfies [number];
 											const args34: Argument[] = [Fmt.arg(args33[0], U8.Display.fmt)] satisfies Argument[];
@@ -921,10 +897,7 @@ function adapters(): undefined {
 								{
 									let unwound20 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item20[0], 152)) {
+										if (item20[0] === 152) {
 											let v20!: Arguments;
 											const args37: [number] = [item20[0]] satisfies [number];
 											const args38: Argument[] = [Fmt.arg(args37[0], U8.Display.fmt)] satisfies Argument[];
@@ -1016,10 +989,7 @@ function adapters(): undefined {
 								{
 									let unwound23 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item22[0], 164)) {
+										if (item22[0] === 164) {
 											let v22!: Arguments;
 											const args41: [number] = [item22[0]] satisfies [number];
 											const args42: Argument[] = [Fmt.arg(args41[0], U8.Display.fmt)] satisfies Argument[];
@@ -1080,7 +1050,7 @@ function adapters(): undefined {
 					print(Fmt.compose(["after stepped\n"], [], []));
 					loop12: for (const item23 of Iter.scanRef<number, number, Tick>(Range.new<number>(170, 175), 0, (count: Ref<number>, value3: number): Option<Tick> => {
 						count.v = U8.add(count.v, 1, panicSite3);
-						return Option.boolThen(Cmp.lt(U8.PartialOrd, count.v, 3), (): Tick => {
+						return Option.boolThen(count.v < 3, (): Tick => {
 							return { 0: value3 } satisfies Tick;
 						});
 					})) {
@@ -1088,10 +1058,7 @@ function adapters(): undefined {
 						{
 							let unwound25 = false;
 							try {
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(item24[0], 0)) {
+								if (item24[0] === 0) {
 									let v24!: Arguments;
 									const args45: [number] = [item24[0]] satisfies [number];
 									const args46: Argument[] = [Fmt.arg(args45[0], U8.Display.fmt)] satisfies Argument[];
@@ -1190,10 +1157,7 @@ function adapters(): undefined {
 								{
 									let unwound27 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item26[0], 181)) {
+										if (item26[0] === 181) {
 											let v27!: Arguments;
 											const args51: [number] = [item26[0]] satisfies [number];
 											const args52: Argument[] = [Fmt.arg(args51[0], U8.Display.fmt)] satisfies Argument[];
@@ -1261,7 +1225,7 @@ function adapters(): undefined {
 						let unwound29 = false;
 						try {
 							s7 = (tick3: Tick): boolean => {
-								return Cmp.lt(U8.PartialOrd, tick3[0], 192);
+								return tick3[0] < 192;
 							};
 							live7 = false;
 						} catch (thrown29) {
@@ -1289,10 +1253,7 @@ function adapters(): undefined {
 								{
 									let unwound30 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item28[0], 0)) {
+										if (item28[0] === 0) {
 											let v29!: Arguments;
 											const args55: [number] = [item28[0]] satisfies [number];
 											const args56: Argument[] = [Fmt.arg(args55[0], U8.Display.fmt)] satisfies Argument[];
@@ -1360,7 +1321,7 @@ function adapters(): undefined {
 						let unwound32 = false;
 						try {
 							s8 = (tick4: Tick): boolean => {
-								return Cmp.lt(U8.PartialOrd, tick4[0], 202);
+								return tick4[0] < 202;
 							};
 							live8 = false;
 						} catch (thrown32) {
@@ -1388,10 +1349,7 @@ function adapters(): undefined {
 								{
 									let unwound33 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item30[0], 203)) {
+										if (item30[0] === 203) {
 											let v31!: Arguments;
 											const args59: [number] = [item30[0]] satisfies [number];
 											const args60: Argument[] = [Fmt.arg(args59[0], U8.Display.fmt)] satisfies Argument[];
@@ -1463,7 +1421,7 @@ function adapters(): undefined {
 								{
 									let unwound36 = false;
 									try {
-										const s9: boolean = Cmp.lt(U8.PartialOrd, tick5[0], 212);
+										const s9: boolean = tick5[0] < 212;
 										live9 = false;
 										const operand3: boolean = s9;
 										const operand4: Tick = tick5;
@@ -1533,10 +1491,7 @@ function adapters(): undefined {
 								{
 									let unwound38 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item32[0], 0)) {
+										if (item32[0] === 0) {
 											let v34!: Arguments;
 											const args63: [number] = [item32[0]] satisfies [number];
 											const args64: Argument[] = [Fmt.arg(args63[0], U8.Display.fmt)] satisfies Argument[];
@@ -1605,10 +1560,7 @@ function adapters(): undefined {
 								{
 									let unwound40 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item34[0], 221)) {
+										if (item34[0] === 221) {
 											let v36!: Arguments;
 											const args67: [number] = [item34[0]] satisfies [number];
 											const args68: Argument[] = [Fmt.arg(args67[0], U8.Display.fmt)] satisfies Argument[];
@@ -1680,10 +1632,7 @@ function adapters(): undefined {
 										{
 											let unwound41 = false;
 											try {
-												if ({
-													...U8.PartialEq,
-													isEq: true
-												}.eq(item36[0], 0)) {
+												if (item36[0] === 0) {
 													let v39!: Arguments;
 													const args73: [number] = [item36[0]] satisfies [number];
 													const args74: Argument[] = [Fmt.arg(args73[0], U8.Display.fmt)] satisfies Argument[];
@@ -1757,10 +1706,7 @@ function adapters(): undefined {
 												{
 													let unwound43 = false;
 													try {
-														if ({
-															...U8.PartialEq,
-															isEq: true
-														}.eq(item38[0], 232)) {
+														if (item38[0] === 232) {
 															let v41!: Arguments;
 															const args77: [number] = [item38[0]] satisfies [number];
 															const args78: Argument[] = [Fmt.arg(args77[0], U8.Display.fmt)] satisfies Argument[];
@@ -1916,10 +1862,7 @@ function collections(): undefined {
 				{
 					let unwound = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(item2[0], 241)) {
+						if (item2[0] === 241) {
 							let v!: Arguments;
 							const args: [number] = [item2[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2021,10 +1964,7 @@ function collections(): undefined {
 								{
 									let unwound3 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(key2, 245)) {
+										if (key2 === 245) {
 											let v3!: Arguments;
 											const args5: [number] = [tick[0]] satisfies [number];
 											const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
@@ -2279,10 +2219,7 @@ function collections(): undefined {
 								{
 									let unwound9 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item8[0], 0)) {
+										if (item8[0] === 0) {
 											let v7!: Arguments;
 											const args13: [number] = [item8[0]] satisfies [number];
 											const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
@@ -2389,10 +2326,7 @@ function consumers(): undefined {
 		let unwound = false;
 		try {
 			s = (item: Tick): boolean => {
-				return {
-					...U8.PartialEq,
-					isEq: true
-				}.eq(U8.rem(item[0], 2, panicSite4), 0);
+				return U8.rem(item[0], 2, panicSite4) === 0;
 			};
 			live = false;
 		} catch (thrown) {
@@ -2685,10 +2619,7 @@ function consumers(): undefined {
 									const t2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(50, 55)), dropGlue0);
 									tmp2 = t2;
 									const held6: Option<Tick> = Iter.find(t2, (item4: Tick): boolean => {
-										return {
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item4[0], 52);
+										return item4[0] === 52;
 									}, dropGlue0);
 									let s7!: {
 										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
@@ -2849,10 +2780,7 @@ function consumers(): undefined {
 							}]);
 							print(v6);
 							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_111611), (item8: Tick): boolean => {
-								return Cmp.ne({
-									...U8.PartialEq,
-									isEq: true
-								}, item8[0], 1);
+								return item8[0] !== 1;
 							}, dropGlue0), dropGlue0, {
 								size: 1,
 								align: 1,
@@ -2895,7 +2823,7 @@ function consumers(): undefined {
 												{
 													let unwound15 = false;
 													try {
-														return { 0: U8.Add.add(item9[0], 100, panicSite8) } satisfies Tick;
+														return { 0: U8.add(item9[0], 100, panicSite8) } satisfies Tick;
 													} catch (thrown15) {
 														unwound15 = true;
 														unwinding(thrown15, () => {
@@ -3003,7 +2931,7 @@ function consumers(): undefined {
 																let unwound18 = false;
 																try {
 																	s12 = (item11: Tick): boolean => {
-																		return Cmp.lt(U8.PartialOrd, item11[0], 92);
+																		return item11[0] < 92;
 																	};
 																	live18 = false;
 																} catch (thrown18) {
@@ -3449,10 +3377,7 @@ export function panicCaseMapClosure(): undefined {
 				{
 					let unwound = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tick[0], 2)) {
+						if (tick[0] === 2) {
 							let v!: Arguments;
 							const args: [number] = [tick[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -3628,10 +3553,7 @@ export function panicCaseFilterClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): boolean => {
-				let b: boolean = Cmp.ne({
-					...U8.PartialEq,
-					isEq: true
-				}, tick[0], 12);
+				let b: boolean = tick[0] !== 12;
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [tick[0]] satisfies [number];
@@ -3677,10 +3599,7 @@ export function panicCaseFilterClosure(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(item2[0], 0)) {
+						if (item2[0] === 0) {
 							let v2!: Arguments;
 							const args3: [number] = [item2[0]] satisfies [number];
 							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -3751,10 +3670,7 @@ export function panicCaseTakeWhileClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): boolean => {
-				let b: boolean = Cmp.ne({
-					...U8.PartialEq,
-					isEq: true
-				}, tick[0], 21);
+				let b: boolean = tick[0] !== 21;
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [tick[0]] satisfies [number];
@@ -3800,10 +3716,7 @@ export function panicCaseTakeWhileClosure(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(item2[0], 0)) {
+						if (item2[0] === 0) {
 							let v2!: Arguments;
 							const args3: [number] = [item2[0]] satisfies [number];
 							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -3874,10 +3787,7 @@ export function panicCaseSkipWhileClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): boolean => {
-				let b: boolean = Cmp.ne({
-					...U8.PartialEq,
-					isEq: true
-				}, tick[0], 31);
+				let b: boolean = tick[0] !== 31;
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [tick[0]] satisfies [number];
@@ -3923,10 +3833,7 @@ export function panicCaseSkipWhileClosure(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(item2[0], 0)) {
+						if (item2[0] === 0) {
 							let v2!: Arguments;
 							const args3: [number] = [item2[0]] satisfies [number];
 							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -3997,10 +3904,7 @@ export function panicCaseInspectClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): undefined => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(tick[0], 41)) {
+				if (tick[0] === 41) {
 					let v!: Arguments;
 					const args: [number] = [tick[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -4044,10 +3948,7 @@ export function panicCaseInspectClosure(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(item2[0], 0)) {
+						if (item2[0] === 0) {
 							let v2!: Arguments;
 							const args3: [number] = [item2[0]] satisfies [number];
 							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -4117,10 +4018,7 @@ export function panicCaseFindClosure(): undefined {
 			const t: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(50, 54)), dropGlue0);
 			tmp = t;
 			v2 = Iter.find(t, (tick: Tick): boolean => {
-				let b: boolean = {
-					...U8.PartialEq,
-					isEq: true
-				}.eq(tick[0], 51);
+				let b: boolean = tick[0] === 51;
 				let v!: Arguments;
 				if (b) {
 					const args: [number] = [tick[0]] satisfies [number];
@@ -4202,10 +4100,7 @@ export function panicCaseForEachClosure(): undefined {
 				{
 					let unwound = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tick[0], 61)) {
+						if (tick[0] === 61) {
 							let v!: Arguments;
 							const args: [number] = [tick[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -4268,10 +4163,7 @@ export function panicCaseFoldClosure(): undefined {
 				{
 					let unwound = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tick[0], 71)) {
+						if (tick[0] === 71) {
 							let v!: Arguments;
 							const args: [number] = [tick[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -4288,7 +4180,7 @@ export function panicCaseFoldClosure(): undefined {
 							}]);
 							panicArguments(v, panicSite18);
 						}
-						return U8.Add.add(total, tick[0], panicSite19);
+						return U8.add(total, tick[0], panicSite19);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -4347,10 +4239,7 @@ export function panicCaseMaxByClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (left: Tick, right: Tick): OrderingType => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(right[0], 82)) {
+				if (right[0] === 82) {
 					let v!: Arguments;
 					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -4443,10 +4332,7 @@ export function panicCaseMaxByKeyClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): number => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(tick[0], 92)) {
+				if (tick[0] === 92) {
 					let v!: Arguments;
 					const args: [number] = [tick[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -4525,10 +4411,7 @@ export function panicCasePartitionClosure(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): boolean => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(tick[0], 103)) {
+				if (tick[0] === 103) {
 					let v!: Arguments;
 					const args: [number] = [tick[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -4545,10 +4428,7 @@ export function panicCasePartitionClosure(): undefined {
 					}]);
 					panicArguments(v, panicSite22);
 				}
-				return {
-					...U8.PartialEq,
-					isEq: true
-				}.eq(U8.rem(tick[0], 2, panicSite23), 0);
+				return U8.rem(tick[0], 2, panicSite23) === 0;
 			};
 			live = false;
 		} catch (thrown) {
@@ -4657,10 +4537,7 @@ export function panicCaseNextIfClosure(): undefined {
 		let unwound3 = false;
 		try {
 			const first: Option<Tick> = Iter.nextIf(values, (tick: Tick): boolean => {
-				return {
-					...U8.PartialEq,
-					isEq: true
-				}.eq(tick[0], 110);
+				return tick[0] === 110;
 			});
 			let live = true;
 			{
@@ -4684,10 +4561,7 @@ export function panicCaseNextIfClosure(): undefined {
 					live = false;
 					dropGlue9(first);
 					const second: Option<Tick> = Iter.nextIf(values, (tick2: Tick): boolean => {
-						let b: boolean = {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tick2[0], 111);
+						let b: boolean = tick2[0] === 111;
 						let v2!: Arguments;
 						if (b) {
 							const args3: [number] = [tick2[0]] satisfies [number];

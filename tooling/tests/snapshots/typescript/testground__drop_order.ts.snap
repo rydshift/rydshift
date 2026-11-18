@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Never, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Never, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, VecDeque, Poll } from "@rydshift/mirror";
 import { drop as drop_2, Brittle, drop_2 as drop_2_2, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -336,7 +336,7 @@ function maybe(value: number): [Option<Tick>, Tick] {
 	{
 		let unwound = false;
 		try {
-			s = { 0: U8.Add.add(value, 1, panicSite1) } satisfies Tick;
+			s = { 0: U8.add(value, 1, panicSite1) } satisfies Tick;
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -759,15 +759,12 @@ function labelled(): undefined {
 			try {
 				loop: for (const item of Range.new<number>(0, 3)) {
 					const index: number = item;
-					const _each: Tick = { 0: U8.Add.add(10, index, panicSite2) } satisfies Tick;
+					const _each: Tick = { 0: U8.add(10, index, panicSite2) } satisfies Tick;
 					{
 						let unwound = false;
 						try {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(index, 1)) {
-								v = U8.Mul.mul(index, 100, panicSite3);
+							if (index === 1) {
+								v = U8.mul(index, 100, panicSite3);
 								break block;
 							}
 						} catch (thrown) {
@@ -831,28 +828,22 @@ function labelled(): undefined {
 	print(v2);
 	let count: number = 0;
 	loop2: while (true) {
-		const _searched: Tick = { 0: U8.Add.add(20, count, panicSite4) } satisfies Tick;
+		const _searched: Tick = { 0: U8.add(20, count, panicSite4) } satisfies Tick;
 		{
 			let unwound5 = false;
 			try {
 				count = U8.add(count, 1, panicSite5);
 				loop3: while (true) {
-					if (Cmp.lt(U8.PartialOrd, count, 5)) {
-						const _inner: Tick = { 0: U8.Add.add(30, count, panicSite6) } satisfies Tick;
+					if (count < 5) {
+						const _inner: Tick = { 0: U8.add(30, count, panicSite6) } satisfies Tick;
 						{
 							let unwound4 = false;
 							try {
 								count = U8.add(count, 1, panicSite7);
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(count, 3)) {
+								if (count === 3) {
 									continue loop2;
 								}
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(count, 5)) {
+								if (count === 5) {
 									break loop2;
 								}
 							} catch (thrown4) {
@@ -2118,10 +2109,7 @@ export function panicCaseLocal(): undefined {
 }
 export function panicCaseCollect(): undefined {
 	const _values: Tick[] = Iter.collectVec(Iter.map(Range.new<number>(14, 18), (name: number): Tick => {
-		if ({
-			...U8.PartialEq,
-			isEq: true
-		}.eq(name, 16)) {
+		if (name === 16) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2167,10 +2155,7 @@ export function panicCaseCollect(): undefined {
 }
 export function panicCaseCollectDeque(): undefined {
 	const _values: VecDeque<Tick> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Tick => {
-		if ({
-			...U8.PartialEq,
-			isEq: true
-		}.eq(name, 20)) {
+		if (name === 20) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];

@@ -5,32 +5,44 @@ import "../testground.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, ok, unwrapSome, panicArguments, unwinding, Option, Result, ref, deref, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 37, 34);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 49, 31);
 const panicSite2 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 61, 48);
 const panicSite3 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 68, 41);
 const panicSite4 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 86, 34);
 const panicSite5 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 94, 31);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite6 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 95, 28);
+const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3905, 14);
+const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3959, 15);
 const panicSite7 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 165, 11);
+const stdSite4 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3334, 46);
 const panicSite8 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 169, 11);
 const panicSite9 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 174, 26);
 const panicSite10 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 175, 23);
 const panicSite11 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 175, 30);
 const panicSite12 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 178, 9);
+const stdSite5 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3834, 14);
+const stdSite6 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3981, 14);
 const panicSite13 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 178, 16);
 const panicSite14 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 179, 9);
+const stdSite7 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4003, 23);
 const panicSite15 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 179, 16);
 const panicSite16 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 180, 9);
+const stdSite8 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4025, 14);
 const panicSite17 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 180, 16);
 const panicSite18 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 181, 9);
+const stdSite9 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4047, 23);
 const panicSite19 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 181, 16);
 const panicSite20 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 183, 34);
 const panicSite21 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 183, 41);
 const panicSite22 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 184, 26);
+const stdSite10 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3749, 14);
 const panicSite23 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 184, 33);
 const panicSite24 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 185, 23);
 const panicSite25 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 185, 30);
 const panicSite26 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 186, 30);
+const stdSite11 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4075, 14);
 const panicSite27 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 186, 37);
 const panicSite28 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 114, 5);
 const panicSite29 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 123, 5);
@@ -148,7 +160,7 @@ export function eqBy<
 													return eq2;
 												}, (value: F) => {
 													eq2 = value;
-												}))(s, first, panicSite0, Location.std().library.fnMutCallMut);
+												}))(s, first, panicSite0, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -315,7 +327,7 @@ export function partialCmpBy<
 													return partialCmp;
 												}, (value: F) => {
 													partialCmp = value;
-												}))(s, first, panicSite1, Location.std().library.fnMutCallMut);
+												}))(s, first, panicSite1, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -485,7 +497,7 @@ export function cmpBy<
 													return cmp;
 												}, (value: F) => {
 													cmp = value;
-												}))(s, first, panicSite2, Location.std().library.fnMutCallMut);
+												}))(s, first, panicSite2, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -593,7 +605,7 @@ export function isSortedBy<F extends {
 				return compare;
 			}, (value: F) => {
 				compare = value;
-			}))(1, 2, panicSite3, Location.std().library.fnMutCallMut)] satisfies [boolean];
+			}))(1, 2, panicSite3, Location.stdAt(stdSite0))] satisfies [boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["own is_sorted_by ", "\n"], args2, [{
 				arg: 0,
@@ -659,7 +671,7 @@ export function rfind<P extends {
 				return predicate;
 			}, (value: P) => {
 				predicate = value;
-			}))(self[0], panicSite4, Location.std().library.fnMutCallMut)] satisfies [boolean];
+			}))(self[0], panicSite4, Location.stdAt(stdSite0))] satisfies [boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["own rfind ", "\n"], args2, [{
 				arg: 0,
@@ -728,7 +740,7 @@ export function reachedBack<
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite5, Location.std().library.fnCall);
+					const t: I = make(panicSite5, Location.stdAt(stdSite1));
 					tmp = t;
 					const args: [Option<number>] = [Iter.nthBack(Iter.fromRecordHybrid(t, {
 						...dictionary3,
@@ -772,13 +784,13 @@ export function reachedBack<
 				let unwound2 = false;
 				try {
 					let v2!: Arguments;
-					const t2: I = make(panicSite6, Location.std().library.fnCall);
+					const t2: I = make(panicSite6, Location.stdAt(stdSite1));
 					tmp2 = t2;
 					const args3: [Option<number>] = [Iter.rfind(Iter.fromRecordHybrid(t2, {
 						...dictionary3,
 						...dictionary2
 					}), (value: number): boolean => {
-						return Cmp.gt(U32.PartialOrd, value, 1);
+						return value > 1;
 					}, dictionary3.Item_drop)] satisfies [Option<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["rfind ", "\n"], args4, [{
@@ -1191,7 +1203,7 @@ export function unequal<I>(items: I, dictionary1: {
 					}, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.std().iterators.iteratorNeEq);
+					}, Location.stdAt(stdSite3));
 				} else {
 					const own = Reflect.get(impl, "eqBy");
 					if (own !== void 0) {
@@ -1248,7 +1260,7 @@ export function unequal<I>(items: I, dictionary1: {
 									});
 								}
 							}
-						}, Location.std().iterators.iteratorEqEqBy);
+						}, Location.stdAt(stdSite2));
 					} else {
 						live = false;
 						const held: I = items;
@@ -1414,7 +1426,7 @@ export function keyed<I>(items: I, dictionary1: {
 					const key = s2;
 					own(held2, (item: never) => {
 						return [key(item), item];
-					}, Location.std().iterators.iteratorMaxByKeyMap);
+					}, Location.stdAt(stdSite4));
 					throw new TypeError("an impl's own map gave back a Map");
 				} else {
 					live = false;
@@ -1510,7 +1522,7 @@ export function reached<
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite9, Location.std().library.fnCall);
+					const t: I = make(panicSite9, Location.stdAt(stdSite1));
 					tmp = t;
 					const args: [Option<number>] = [Iter.nth(Iter.fromRecordHybrid(t, dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop)] satisfies [Option<number>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1551,7 +1563,7 @@ export function reached<
 			let provided!: boolean;
 			const own3 = Reflect.get(impl, "ne");
 			if (own3 !== void 0) {
-				const held4: I = make(panicSite10, Location.std().library.fnCall);
+				const held4: I = make(panicSite10, Location.stdAt(stdSite1));
 				let s4!: number[];
 				let live4 = true;
 				{
@@ -1612,7 +1624,7 @@ export function reached<
 			} else {
 				const own2 = Reflect.get(impl, "eq");
 				if (own2 !== void 0) {
-					const held3: I = make(panicSite10, Location.std().library.fnCall);
+					const held3: I = make(panicSite10, Location.stdAt(stdSite1));
 					let s3!: number[];
 					let live3 = true;
 					{
@@ -1669,11 +1681,11 @@ export function reached<
 					}, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.std().iterators.iteratorNeEq);
+					}, Location.stdAt(stdSite3));
 				} else {
 					const own = Reflect.get(impl, "eqBy");
 					if (own !== void 0) {
-						const held2: I = make(panicSite10, Location.std().library.fnCall);
+						const held2: I = make(panicSite10, Location.stdAt(stdSite1));
 						let s2!: number[];
 						let live2 = true;
 						{
@@ -1733,9 +1745,9 @@ export function reached<
 									});
 								}
 							}
-						}, Location.std().iterators.iteratorEqEqBy);
+						}, Location.stdAt(stdSite2));
 					} else {
-						const held: I = make(panicSite10, Location.std().library.fnCall);
+						const held: I = make(panicSite10, Location.stdAt(stdSite1));
 						let s!: number[];
 						let live = true;
 						{
@@ -1797,7 +1809,7 @@ export function reached<
 			let provided2!: boolean;
 			const own6 = Reflect.get(impl4, "lt");
 			if (own6 !== void 0) {
-				const held8: I = make(panicSite12, Location.std().library.fnCall);
+				const held8: I = make(panicSite12, Location.stdAt(stdSite1));
 				let s8!: number[];
 				let live8 = true;
 				{
@@ -1858,7 +1870,7 @@ export function reached<
 			} else {
 				const own5 = Reflect.get(impl4, "partialCmp");
 				if (own5 !== void 0) {
-					const held7: I = make(panicSite12, Location.std().library.fnCall);
+					const held7: I = make(panicSite12, Location.stdAt(stdSite1));
 					let s7!: number[];
 					let live7 = true;
 					{
@@ -1915,12 +1927,12 @@ export function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.std().iterators.iteratorLtPartialCmp);
+					}, Location.stdAt(stdSite6));
 					provided2 = ordering2 === "Less";
 				} else {
 					const own4 = Reflect.get(impl4, "partialCmpBy");
 					if (own4 !== void 0) {
-						const held6: I = make(panicSite12, Location.std().library.fnCall);
+						const held6: I = make(panicSite12, Location.stdAt(stdSite1));
 						let s6!: number[];
 						let live6 = true;
 						{
@@ -1977,10 +1989,10 @@ export function reached<
 									});
 								}
 							}
-						}, Location.std().iterators.iteratorPartialCmpPartialCmpBy);
+						}, Location.stdAt(stdSite5));
 						provided2 = ordering === "Less";
 					} else {
-						const held5: I = make(panicSite12, Location.std().library.fnCall);
+						const held5: I = make(panicSite12, Location.stdAt(stdSite1));
 						let s5!: number[];
 						let live5 = true;
 						{
@@ -2025,7 +2037,7 @@ export function reached<
 			let provided3!: boolean;
 			const own9 = Reflect.get(impl5, "le");
 			if (own9 !== void 0) {
-				const held12: I = make(panicSite14, Location.std().library.fnCall);
+				const held12: I = make(panicSite14, Location.stdAt(stdSite1));
 				let s12!: number[];
 				let live12 = true;
 				{
@@ -2086,7 +2098,7 @@ export function reached<
 			} else {
 				const own8 = Reflect.get(impl5, "partialCmp");
 				if (own8 !== void 0) {
-					const held11: I = make(panicSite14, Location.std().library.fnCall);
+					const held11: I = make(panicSite14, Location.stdAt(stdSite1));
 					let s11!: number[];
 					let live11 = true;
 					{
@@ -2143,12 +2155,12 @@ export function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.std().iterators.iteratorLePartialCmp);
+					}, Location.stdAt(stdSite7));
 					provided3 = ordering4 === "Less" || ordering4 === "Equal";
 				} else {
 					const own7 = Reflect.get(impl5, "partialCmpBy");
 					if (own7 !== void 0) {
-						const held10: I = make(panicSite14, Location.std().library.fnCall);
+						const held10: I = make(panicSite14, Location.stdAt(stdSite1));
 						let s10!: number[];
 						let live10 = true;
 						{
@@ -2205,10 +2217,10 @@ export function reached<
 									});
 								}
 							}
-						}, Location.std().iterators.iteratorPartialCmpPartialCmpBy);
+						}, Location.stdAt(stdSite5));
 						provided3 = ordering3 === "Less" || ordering3 === "Equal";
 					} else {
-						const held9: I = make(panicSite14, Location.std().library.fnCall);
+						const held9: I = make(panicSite14, Location.stdAt(stdSite1));
 						let s9!: number[];
 						let live9 = true;
 						{
@@ -2254,7 +2266,7 @@ export function reached<
 			let provided4!: boolean;
 			const own12 = Reflect.get(impl6, "gt");
 			if (own12 !== void 0) {
-				const held16: I = make(panicSite16, Location.std().library.fnCall);
+				const held16: I = make(panicSite16, Location.stdAt(stdSite1));
 				let s17!: number[];
 				let live16 = true;
 				{
@@ -2315,7 +2327,7 @@ export function reached<
 			} else {
 				const own11 = Reflect.get(impl6, "partialCmp");
 				if (own11 !== void 0) {
-					const held15: I = make(panicSite16, Location.std().library.fnCall);
+					const held15: I = make(panicSite16, Location.stdAt(stdSite1));
 					let s16!: number[];
 					let live15 = true;
 					{
@@ -2372,12 +2384,12 @@ export function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.std().iterators.iteratorGtPartialCmp);
+					}, Location.stdAt(stdSite8));
 					provided4 = ordering6 === "Greater";
 				} else {
 					const own10 = Reflect.get(impl6, "partialCmpBy");
 					if (own10 !== void 0) {
-						const held14: I = make(panicSite16, Location.std().library.fnCall);
+						const held14: I = make(panicSite16, Location.stdAt(stdSite1));
 						let s15!: number[];
 						let live14 = true;
 						{
@@ -2434,10 +2446,10 @@ export function reached<
 									});
 								}
 							}
-						}, Location.std().iterators.iteratorPartialCmpPartialCmpBy);
+						}, Location.stdAt(stdSite5));
 						provided4 = ordering5 === "Greater";
 					} else {
-						const held13: I = make(panicSite16, Location.std().library.fnCall);
+						const held13: I = make(panicSite16, Location.stdAt(stdSite1));
 						let s14!: number[];
 						let live13 = true;
 						{
@@ -2484,7 +2496,7 @@ export function reached<
 			let provided5!: boolean;
 			const own15 = Reflect.get(impl7, "ge");
 			if (own15 !== void 0) {
-				const held20: I = make(panicSite18, Location.std().library.fnCall);
+				const held20: I = make(panicSite18, Location.stdAt(stdSite1));
 				let s23!: number[];
 				let live20 = true;
 				{
@@ -2545,7 +2557,7 @@ export function reached<
 			} else {
 				const own14 = Reflect.get(impl7, "partialCmp");
 				if (own14 !== void 0) {
-					const held19: I = make(panicSite18, Location.std().library.fnCall);
+					const held19: I = make(panicSite18, Location.stdAt(stdSite1));
 					let s22!: number[];
 					let live19 = true;
 					{
@@ -2602,12 +2614,12 @@ export function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.std().iterators.iteratorGePartialCmp);
+					}, Location.stdAt(stdSite9));
 					provided5 = ordering8 === "Greater" || ordering8 === "Equal";
 				} else {
 					const own13 = Reflect.get(impl7, "partialCmpBy");
 					if (own13 !== void 0) {
-						const held18: I = make(panicSite18, Location.std().library.fnCall);
+						const held18: I = make(panicSite18, Location.stdAt(stdSite1));
 						let s21!: number[];
 						let live18 = true;
 						{
@@ -2664,10 +2676,10 @@ export function reached<
 									});
 								}
 							}
-						}, Location.std().iterators.iteratorPartialCmpPartialCmpBy);
+						}, Location.stdAt(stdSite5));
 						provided5 = ordering7 === "Greater" || ordering7 === "Equal";
 					} else {
-						const held17: I = make(panicSite18, Location.std().library.fnCall);
+						const held17: I = make(panicSite18, Location.stdAt(stdSite1));
 						let s20!: number[];
 						let live17 = true;
 						{
@@ -2777,7 +2789,7 @@ export function reached<
 			let provided6!: Option<OrderingType>;
 			const own17 = Reflect.get(impl8, "partialCmp");
 			if (own17 !== void 0) {
-				const held23: I = make(panicSite20, Location.std().library.fnCall);
+				const held23: I = make(panicSite20, Location.stdAt(stdSite1));
 				let s29!: number[];
 				let live23 = true;
 				{
@@ -2838,7 +2850,7 @@ export function reached<
 			} else {
 				const own16 = Reflect.get(impl8, "partialCmpBy");
 				if (own16 !== void 0) {
-					const held22: I = make(panicSite20, Location.std().library.fnCall);
+					const held22: I = make(panicSite20, Location.stdAt(stdSite1));
 					let s28!: number[];
 					let live22 = true;
 					{
@@ -2895,9 +2907,9 @@ export function reached<
 								});
 							}
 						}
-					}, Location.std().iterators.iteratorPartialCmpPartialCmpBy);
+					}, Location.stdAt(stdSite5));
 				} else {
-					const held21: I = make(panicSite20, Location.std().library.fnCall);
+					const held21: I = make(panicSite20, Location.stdAt(stdSite1));
 					let s27!: number[];
 					let live21 = true;
 					{
@@ -2955,7 +2967,7 @@ export function reached<
 			let provided7!: OrderingType;
 			const own19 = Reflect.get(impl9, "cmp");
 			if (own19 !== void 0) {
-				const held26: I = make(panicSite22, Location.std().library.fnCall);
+				const held26: I = make(panicSite22, Location.stdAt(stdSite1));
 				let s32!: number[];
 				let live26 = true;
 				{
@@ -3016,7 +3028,7 @@ export function reached<
 			} else {
 				const own18 = Reflect.get(impl9, "cmpBy");
 				if (own18 !== void 0) {
-					const held25: I = make(panicSite22, Location.std().library.fnCall);
+					const held25: I = make(panicSite22, Location.stdAt(stdSite1));
 					let s31!: number[];
 					let live25 = true;
 					{
@@ -3073,9 +3085,9 @@ export function reached<
 								});
 							}
 						}
-					}, Location.std().iterators.iteratorCmpCmpBy);
+					}, Location.stdAt(stdSite10));
 				} else {
-					const held24: I = make(panicSite22, Location.std().library.fnCall);
+					const held24: I = make(panicSite22, Location.stdAt(stdSite1));
 					let s30!: number[];
 					let live24 = true;
 					{
@@ -3133,7 +3145,7 @@ export function reached<
 			let provided8!: boolean;
 			const own21 = Reflect.get(impl10, "eq");
 			if (own21 !== void 0) {
-				const held29: I = make(panicSite24, Location.std().library.fnCall);
+				const held29: I = make(panicSite24, Location.stdAt(stdSite1));
 				let s35!: number[];
 				let live29 = true;
 				{
@@ -3194,7 +3206,7 @@ export function reached<
 			} else {
 				const own20 = Reflect.get(impl10, "eqBy");
 				if (own20 !== void 0) {
-					const held28: I = make(panicSite24, Location.std().library.fnCall);
+					const held28: I = make(panicSite24, Location.stdAt(stdSite1));
 					let s34!: number[];
 					let live28 = true;
 					{
@@ -3254,9 +3266,9 @@ export function reached<
 								});
 							}
 						}
-					}, Location.std().iterators.iteratorEqEqBy);
+					}, Location.stdAt(stdSite2));
 				} else {
-					const held27: I = make(panicSite24, Location.std().library.fnCall);
+					const held27: I = make(panicSite24, Location.stdAt(stdSite1));
 					let s33!: number[];
 					let live27 = true;
 					{
@@ -3317,7 +3329,7 @@ export function reached<
 			let provided9!: boolean;
 			const own23 = Reflect.get(impl11, "isSorted");
 			if (own23 !== void 0) {
-				provided9 = own23(make(panicSite26, Location.std().library.fnCall), U32.PartialOrd, {
+				provided9 = own23(make(panicSite26, Location.stdAt(stdSite1)), U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
 				}, panicSite27);
@@ -3325,11 +3337,11 @@ export function reached<
 				const own22 = Reflect.get(impl11, "isSortedBy");
 				if (own22 !== void 0) {
 					const compared9 = U32.PartialOrd;
-					provided9 = own22(make(panicSite26, Location.std().library.fnCall), (left: never, right: never) => {
+					provided9 = own22(make(panicSite26, Location.stdAt(stdSite1)), (left: never, right: never) => {
 						return Cmp.le(compared9, deref(left), deref(right));
-					}, Location.std().iterators.iteratorIsSortedIsSortedBy);
+					}, Location.stdAt(stdSite11));
 				} else {
-					provided9 = Iter.isSorted(Iter.fromRecordHybrid(make(panicSite26, Location.std().library.fnCall), dictionary2, drop0), U32.PartialOrd, dictionary2.Item_drop);
+					provided9 = Iter.isSorted(Iter.fromRecordHybrid(make(panicSite26, Location.stdAt(stdSite1)), dictionary2, drop0), U32.PartialOrd, dictionary2.Item_drop);
 				}
 			}
 			const args13: [boolean] = [provided9] satisfies [boolean];

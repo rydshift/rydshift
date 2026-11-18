@@ -9,7 +9,9 @@ const panicSite1 = Location.at("tooling/testground/src/bound_impls.rs", 18, 12);
 const panicSite2 = Location.at("tooling/testground/src/bound_impls.rs", 22, 5);
 const panicSite3 = Location.at("tooling/testground/src/bound_impls.rs", 26, 47);
 const panicSite4 = Location.at("tooling/testground/src/bound_impls.rs", 60, 56);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite5 = Location.at("tooling/testground/src/bound_impls.rs", 62, 48);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite6 = Location.at("tooling/testground/src/bound_impls.rs", 64, 42);
 const panicSite7 = Location.at("tooling/testground/src/bound_impls.rs", 83, 9);
 const panicSite8 = Location.at("tooling/testground/src/bound_impls.rs", 88, 17);
@@ -757,7 +759,7 @@ function boundConversions(): undefined {
 								});
 							} });
 							const cloned: RustString[] = made<RustString[] | SliceMut<RustString>, RustString[]>(Vec.indexRange([RustString.from("x")] satisfies RustString[], RangeFull.new(), panicSite4), { from: (value: RustString[] | SliceMut<RustString>) => {
-								return Vec.made(Vec.toVec(value, RustString.Clone, void 0, Location.std().collections.vecCloneElement), {
+								return Vec.made(Vec.toVec(value, RustString.Clone, void 0, Location.stdAt(stdSite0)), {
 									size: 24,
 									align: 8,
 									niche: {
@@ -785,7 +787,7 @@ function boundConversions(): undefined {
 								return value;
 							} });
 							const sharedSlice: Rc<number[]> = made<number[] | SliceMut<number>, Rc<number[]>>(Vec.indexRange([6, 7] satisfies number[], RangeFull.new(), panicSite5), { from: (value: number[] | SliceMut<number>) => {
-								return Rc.new(Vec.toVec(value, U8.Clone, void 0, Location.std().collections.clonedIteratorElement));
+								return Rc.new(Vec.toVec(value, U8.Clone, void 0, Location.stdAt(stdSite1)));
 							} }, void 0, dropGlue2);
 							{
 								let unwound6 = false;
@@ -1581,10 +1583,7 @@ function gatheredWrappers(): undefined {
 					const cowSlice: Cow<number[] | SliceMut<number>, number[]> = {
 						tag: "Owned",
 						0: Iter.collectVec(Iter.filter(Range.new<number>(5, 9), (value: number): boolean => {
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(U8.rem(value, 2, panicSite12), 1);
+							return U8.rem(value, 2, panicSite12) === 1;
 						}), void 0, {
 							size: 1,
 							align: 1,

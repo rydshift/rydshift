@@ -48,10 +48,7 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_: Direction = self;
 	const s: number | bigint = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
 	const enum_2: Direction = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
 type Ship = {
 	heading: Direction;
@@ -580,13 +577,7 @@ export function clone2(self: Point): Point {
 	} satisfies Point;
 }
 export function eq2(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 export type Light = {
 	readonly tag: "Red";
@@ -626,10 +617,7 @@ export function eq3(self: Light, other: Light): boolean {
 	const enum_: Light = self;
 	const s: number | bigint = enum_.tag === "Red" ? 0 : enum_.tag === "Green" ? 1 : 2;
 	const enum_2: Light = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Red" ? 0 : enum_2.tag === "Green" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Red" ? 0 : enum_2.tag === "Green" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -1225,10 +1213,7 @@ export function eq4(self: Slot, other: Slot): boolean {
 	const enum_: Slot = self;
 	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Holding" ? 1 : 2;
 	const enum_2: Slot = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Holding" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Empty" ? 0 : enum_2.tag === "Holding" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: Option<Point>;
 	let __arg10!: Option<Point>;
@@ -1683,10 +1668,7 @@ export function eq5(self: Level, other: Level): boolean {
 	const enum_: Level = self;
 	const s: number | bigint = enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3;
 	const enum_2: Level = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
+	return s === (enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
 }
 export function partialCmp(self: Level, other: Level): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -2645,10 +2627,7 @@ export function eq6(self: Event, other: Event): boolean {
 	const enum_: Event = self;
 	const s: number | bigint = enum_.tag === "Click" ? 0 : enum_.tag === "Key" ? 1 : 2;
 	const enum_2: Event = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Click" ? 0 : enum_2.tag === "Key" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Click" ? 0 : enum_2.tag === "Key" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __self1!: number;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, Cmp, panicArguments, unwinding, Range, ref, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, panicArguments, unwinding, Range, ref, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/places_written.rs", 11, 5);
 const panicSite1 = Location.at("tooling/testground/src/places_written.rs", 16, 11);
@@ -12,6 +12,7 @@ const panicSite4 = Location.at("tooling/testground/src/places_written.rs", 18, 5
 const panicSite5 = Location.at("tooling/testground/src/places_written.rs", 22, 5);
 const panicSite6 = Location.at("tooling/testground/src/places_written.rs", 23, 5);
 const panicSite7 = Location.at("tooling/testground/src/places_written.rs", 26, 30);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite8 = Location.at("tooling/testground/src/places_written.rs", 31, 9);
 const panicSite9 = Location.at("tooling/testground/src/places_written.rs", 31, 23);
 const panicSite10 = Location.at("tooling/testground/src/places_written.rs", 32, 9);
@@ -37,6 +38,7 @@ const panicSite29 = Location.at("tooling/testground/src/places_written.rs", 114,
 const panicSite30 = Location.at("tooling/testground/src/places_written.rs", 124, 5);
 const panicSite31 = Location.at("tooling/testground/src/places_written.rs", 154, 9);
 const panicSite32 = Location.at("tooling/testground/src/places_written.rs", 167, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite33 = Location.at("tooling/testground/src/places_written.rs", 175, 5);
 const panicSite34 = Location.at("tooling/testground/src/places_written.rs", 179, 5);
 const panicSite35 = Location.at("tooling/testground/src/places_written.rs", 193, 5);
@@ -178,7 +180,7 @@ function indexed(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -367,7 +369,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -454,7 +456,7 @@ function swapValues(left: Ref<number>, right: Ref<number>): undefined {
 }
 function addThenPanic(value: Ref<number>, by: number): undefined {
 	value.v = I32.add(value.v, by, panicSite24);
-	if (Cmp.gt(I32.PartialOrd, by, 10)) {
+	if (by > 10) {
 		let v!: Arguments;
 		const args: [number] = [by] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -475,10 +477,7 @@ function addThenPanic(value: Ref<number>, by: number): undefined {
 	return;
 }
 function countDown(value: Ref<number>, steps: number): undefined {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(steps, 0)) {
+	if (steps === 0) {
 		return;
 	}
 	value.v = I32.sub(value.v, 1, panicSite27);
@@ -613,13 +612,13 @@ function changeSlice(values: number[] | SliceMut<number>): undefined {
 function callClosure(callback: Ref<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>): number {
-	return callback.v(6, Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	return callback.v(6, Location.stdAt(stdSite1), Location.stdAt(stdSite1));
 }
 function plusOne(value: number): number {
-	return I32.Add.add(value, 1, panicSite33);
+	return I32.add(value, 1, panicSite33);
 }
 function plusTwo(value: number): number {
-	return I32.Add.add(value, 2, panicSite34);
+	return I32.add(value, 2, panicSite34);
 }
 function changeFunction(function_: Ref<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -1066,7 +1065,7 @@ function inout(): undefined {
 		oldElement,
 		Vec.index(holder.values, 0, panicSite48),
 		takenBox,
-		I32.Add.add(I32.Add.add(I32.Add.add(oldParameter, placeParameter, panicSite49), parameterResults[0], panicSite49), parameterResults[1], panicSite49)
+		I32.add(I32.add(I32.add(oldParameter, placeParameter, panicSite49), parameterResults[0], panicSite49), parameterResults[1], panicSite49)
 	] satisfies [number, number, number, number, number, number];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], I32.Display.fmt),

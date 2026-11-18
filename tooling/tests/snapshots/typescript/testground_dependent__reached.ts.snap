@@ -16,6 +16,7 @@ import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.t
 import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
 import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 const panicSite0 = Location.at("tooling/testground/dependent/src/reached.rs", 98, 18);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/dependent/src/reached.rs", 190, 35);
 const panicSite2 = Location.at("tooling/testground/dependent/src/reached.rs", 202, 22);
 const panicSite3 = Location.at("tooling/testground/dependent/src/reached.rs", 258, 50);
@@ -192,10 +193,7 @@ export function assertFieldsAreEq(self: Shown): undefined {
 	return;
 }
 export function eq(self: Shown, other: Shown): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Shown, other: Shown): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -632,7 +630,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 										{
 											let unwound2 = false;
 											try {
-												s2 = callback2(Location.std().library.fnCall, Location.std().library.fnCall);
+												s2 = callback2(Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 												live4 = false;
 											} catch (thrown2) {
 												unwound2 = true;
@@ -2621,7 +2619,7 @@ function layouts(): undefined {
 								}["call"];
 								const patternValue = parameter;
 								true && (key = patternValue[0], true) && (callback = patternValue[1], true);
-								return [key, callback(Location.std().library.fnCall, Location.std().library.fnCall)] satisfies [number, number];
+								return [key, callback(Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number, number];
 							}), void 0, {
 								size: 8,
 								align: 4,

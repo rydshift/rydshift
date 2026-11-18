@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, ok, panicLiteral, Result, Unit, Range, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
+import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, ok, panicLiteral, Result, Unit, Range, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/floats.rs", 211, 46);
 const panicSite1 = Location.at("tooling/testground/src/floats.rs", 211, 58);
@@ -183,7 +183,7 @@ function bits(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [boolean, number] = [Cmp.gt(F64.PartialOrd, F64.nextUp(1), 1), F32.nextUp(-0)] satisfies [boolean, number];
+	const args15: [boolean, number] = [F64.nextUp(1) > 1, F32.nextUp(-0)] satisfies [boolean, number];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], F32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -2525,9 +2525,9 @@ function single(): undefined {
 	true && (tenth = patternValue[0], true) && (fifth = patternValue[1], true) && (third = patternValue[2], true) && (big = patternValue[3], true);
 	let v!: Arguments;
 	const args: [number, number, number] = [
-		F32.Add.add(tenth, fifth),
-		F32.Mul.mul(tenth, 3),
-		F32.Mul.mul(third, 3)
+		Math.fround(tenth + fifth),
+		Math.fround(tenth * 3),
+		Math.fround(third * 3)
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], F32.Display.fmt),
@@ -2577,9 +2577,9 @@ function single(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number, number, number] = [
-		F32.Add.add(big, 1),
-		F32.Add.add(big, 2),
-		Math.fround(F32.Add.add(big, 1) - big)
+		Math.fround(big + 1),
+		Math.fround(big + 2),
+		Math.fround(Math.fround(big + 1) - big)
 	] satisfies [number, number, number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], F32.Display.fmt),
@@ -2635,10 +2635,7 @@ function single(): undefined {
 	let v3!: Arguments;
 	const args5: [number, boolean, number] = [
 		total,
-		{
-			...F32.PartialEq,
-			isEq: false
-		}.eq(total, 1),
+		total === 1,
 		total
 	] satisfies [number, boolean, number];
 	const args6: Argument[] = [
@@ -2689,9 +2686,9 @@ function single(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number, number, number] = [
-		F32.Mul.mul(Vec.index(numbers, 4, panicSite4), 2),
-		F32.Add.add(Vec.index(numbers, 4, panicSite5), Math.fround(Vec.index(numbers, 4, panicSite6) / 2)),
-		F32.Mul.mul(-Vec.index(numbers, 4, panicSite7), 2)
+		Math.fround(Vec.index(numbers, 4, panicSite4) * 2),
+		Math.fround(Vec.index(numbers, 4, panicSite5) + Math.fround(Vec.index(numbers, 4, panicSite6) / 2)),
+		Math.fround(-Vec.index(numbers, 4, panicSite7) * 2)
 	] satisfies [number, number, number];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], F32.Display.fmt),
@@ -2792,7 +2789,7 @@ function single(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number, number] = [F32.Add.add(1, Vec.index(numbers, 6, panicSite11)), F32.Add.add(1, Math.fround(Vec.index(numbers, 6, panicSite12) / 2))] satisfies [number, number];
+	const args11: [number, number] = [Math.fround(1 + Vec.index(numbers, 6, panicSite11)), Math.fround(1 + Math.fround(Vec.index(numbers, 6, panicSite12) / 2))] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], F32.Display.fmt), Fmt.arg(args11[1], F32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -2850,7 +2847,7 @@ function single(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number, number] = [F32.mulAdd(tenth, 3, fifth), F32.Add.add(F32.Mul.mul(tenth, 3), fifth)] satisfies [number, number];
+	const args15: [number, number] = [F32.mulAdd(tenth, 3, fifth), Math.fround(Math.fround(tenth * 3) + fifth)] satisfies [number, number];
 	const args16: Argument[] = [Fmt.arg(args15[0], F32.Debug.fmt), Fmt.arg(args15[1], F32.Debug.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -3153,7 +3150,7 @@ function single(): undefined {
 	let v16!: Arguments;
 	const args31: [number, number, number] = [
 		F32.toBits(third),
-		F32.toBits(F32.Add.add(tenth, fifth)),
+		F32.toBits(Math.fround(tenth + fifth)),
 		F32.fromBits(1051372203)
 	] satisfies [number, number, number];
 	const args32: Argument[] = [
@@ -3284,7 +3281,7 @@ function single(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [number, number] = [U32.cast(F32.Add.add(16777216, 1), "f32"), U8.cast(-1.5, "f32")] satisfies [number, number];
+	const args37: [number, number] = [U32.cast(Math.fround(16777216 + 1), "f32"), U8.cast(-1.5, "f32")] satisfies [number, number];
 	const args38: Argument[] = [Fmt.arg(args37[0], U32.Debug.fmt), Fmt.arg(args37[1], U8.Debug.fmt)] satisfies Argument[];
 	v19 = Fmt.compose([
 		"",

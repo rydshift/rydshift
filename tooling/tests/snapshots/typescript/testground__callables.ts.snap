@@ -5,6 +5,7 @@ import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Island, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, ref, RefRecord, deref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Reverse, Iter, Layouts, Location, Future, Waker, Context, Poll, Cow, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, SortLayout, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/callables.rs", 34, 23);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/callables.rs", 34, 18);
 const panicSite2 = Location.at("tooling/testground/src/callables.rs", 38, 25);
 const panicSite3 = Location.at("tooling/testground/src/callables.rs", 38, 18);
@@ -23,6 +24,7 @@ const panicSite15 = Location.at("tooling/testground/src/callables.rs", 79, 9);
 const panicSite16 = Location.at("tooling/testground/src/callables.rs", 80, 9);
 const panicSite17 = Location.at("tooling/testground/src/callables.rs", 82, 41);
 const panicSite18 = Location.at("tooling/testground/src/callables.rs", 88, 13);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite19 = Location.at("tooling/testground/src/callables.rs", 95, 28);
 const panicSite20 = Location.at("tooling/testground/src/callables.rs", 98, 26);
 const panicSite21 = Location.at("tooling/testground/src/callables.rs", 98, 45);
@@ -46,6 +48,7 @@ const panicSite38 = Location.at("tooling/testground/src/callables.rs", 224, 14);
 const panicSite39 = Location.at("tooling/testground/src/callables.rs", 225, 15);
 const panicSite40 = Location.at("tooling/testground/src/callables.rs", 230, 19);
 const panicSite41 = Location.at("tooling/testground/src/callables.rs", 234, 27);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite42 = Location.at("tooling/testground/src/callables.rs", 235, 25);
 const panicSite43 = Location.at("tooling/testground/src/callables.rs", 237, 39);
 const panicSite44 = Location.at("tooling/testground/src/callables.rs", 255, 9);
@@ -337,7 +340,7 @@ function twice<F extends {
 				const step3: F = step2;
 				let owned = true;
 				return Island.closureMade("[crate]:21652:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
-					return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+					return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 				}, (): void => {
 					if (owned) {
 						if (drop0 !== void 0) {
@@ -396,7 +399,7 @@ function compose<
 						let owned = true;
 						let owned2 = true;
 						return Island.closureMade("[crate]:21667:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
-							return second3(first3(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
+							return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 						}, (): void => {
 							if (owned) {
 								if (drop1 !== void 0) {
@@ -529,7 +532,7 @@ function sumAll<F extends {
 			{
 				let unwound = false;
 				try {
-					return I32.Add.add(first(start, panicSite4, Location.std().library.fnCall), second(start, panicSite5, Location.std().library.fnCall), panicSite4);
+					return I32.add(first(start, panicSite4, Location.stdAt(stdSite0)), second(start, panicSite5, Location.stdAt(stdSite0)), panicSite4);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -651,7 +654,7 @@ function maybeCall<F extends {
 					try {
 						matched = true;
 						moved = true;
-						return step2(value, panicSite6, Location.std().library.fnCall);
+						return step2(value, panicSite6, Location.stdAt(stdSite0));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -707,7 +710,7 @@ function maybeCall<F extends {
 function callRef<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
-	return step(value, panicSite7, Location.std().library.fnCall);
+	return step(value, panicSite7, Location.stdAt(stdSite0));
 }
 function callBoth<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -715,7 +718,7 @@ function callBoth<F extends {
 	{
 		let unwound = false;
 		try {
-			return I32.Add.add(step(1, panicSite8, Location.std().library.fnCall), step(2, panicSite9, Location.std().library.fnCall), panicSite8);
+			return I32.add(step(1, panicSite8, Location.stdAt(stdSite0)), step(2, panicSite9, Location.stdAt(stdSite0)), panicSite8);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -743,9 +746,9 @@ function crossings(): undefined {
 	}["call"], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>((value: number): number => {
-		return I32.Add.add(value, offset2, panicSite10);
+		return I32.add(value, offset2, panicSite10);
 	}, (value2: number): number => {
-		return I32.Mul.mul(value2, 3, panicSite11);
+		return I32.mul(value2, 3, panicSite11);
 	}, {
 		size: 4,
 		align: 4,
@@ -768,7 +771,7 @@ function crossings(): undefined {
 		twice<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]>((value3: number): number => {
-			return I32.Add.add(value3, 1, panicSite12);
+			return I32.add(value3, 1, panicSite12);
 		}, {
 			size: 0,
 			align: 1,
@@ -777,13 +780,13 @@ function crossings(): undefined {
 			name: "testground::callables::crossings::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		})(3, panicSite13, Location.std().library.fnCall),
+		})(3, panicSite13, Location.stdAt(stdSite0)),
 		twice<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]>(twice<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]>((value4: number): number => {
-			return I32.Mul.mul(value4, 2, panicSite14);
+			return I32.mul(value4, 2, panicSite14);
 		}, {
 			size: 0,
 			align: 1,
@@ -800,8 +803,8 @@ function crossings(): undefined {
 			name: "testground::callables::twice<testground::callables::crossings::{{closure}}>::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		})(1, panicSite15, Location.std().library.fnCall),
-		composed(2, panicSite16, Location.std().library.fnCall)
+		})(1, panicSite15, Location.stdAt(stdSite0)),
+		composed(2, panicSite16, Location.stdAt(stdSite0))
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I32.Display.fmt),
@@ -857,7 +860,7 @@ function crossings(): undefined {
 	}["call"]> = hold<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>((value5: number): number => {
-		return I32.Mul.mul(value5, 2, panicSite17);
+		return I32.mul(value5, 2, panicSite17);
 	});
 	if (true && patternValue !== null && (doubled = patternValue, true)) {
 		let v2!: Arguments;
@@ -890,7 +893,7 @@ function crossings(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite1)).clone([count2]);
 			return make(made[0]);
 		});
 	};
@@ -971,7 +974,7 @@ function crossings(): undefined {
 	const add: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (value8: number): number => {
-		return I32.Add.add(value8, base2, panicSite19);
+		return I32.add(value8, base2, panicSite19);
 	};
 	let v4!: Arguments;
 	const s: number = sumAll<{
@@ -1205,7 +1208,7 @@ function copies(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite1)).clone([count2]);
 			return make(made[0]);
 		});
 	};
@@ -2546,7 +2549,7 @@ function cells(): undefined {
 													const callback: Rc<RefCell<{
 														"call"(caller0?: Location, traitCaller?: Location): number;
 													}["call"]>> = Rc.new(RefCell.new((): number => {
-														Cell.set(count, I32.Add.add(Cell.get(count), 1, panicSite40));
+														Cell.set(count, I32.add(Cell.get(count), 1, panicSite40));
 														return Cell.get(count);
 													}));
 													{
@@ -2571,7 +2574,7 @@ function cells(): undefined {
 																				"call"(caller0?: Location, traitCaller?: Location): number;
 																			}["call"]> = RefCell.borrowMut(callback.value, panicSite41);
 																			tmp10 = t10;
-																			v3 = t10.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+																			v3 = t10.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 																		} catch (thrown10) {
 																			unwound10 = true;
 																			unwinding(thrown10, () => {
@@ -2600,7 +2603,7 @@ function cells(): undefined {
 																				"call"(caller0?: Location, traitCaller?: Location): number;
 																			}["call"]> = RefCell.borrowMut(again.value, panicSite42);
 																			tmp11 = t11;
-																			v4 = t11.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+																			v4 = t11.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 																		} catch (thrown11) {
 																			unwound11 = true;
 																			unwinding(thrown11, () => {
@@ -2673,7 +2676,7 @@ function cells(): undefined {
 																	const called: Rc<{
 																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																	}["call"]> = Rc.new((value: number): number => {
-																		return I32.Add.add(value, 1, panicSite43);
+																		return I32.add(value, 1, panicSite43);
 																	});
 																	let live3 = true;
 																	{
@@ -2712,7 +2715,7 @@ function cells(): undefined {
 																										{
 																											let unwound12 = false;
 																											try {
-																												return call.value(6, Location.std().library.fnCall, Location.std().library.fnCall);
+																												return call.value(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 																											} catch (thrown12) {
 																												unwound12 = true;
 																												unwinding(thrown12, () => {
@@ -2950,10 +2953,7 @@ type Countdown = {
 	0: number;
 };
 export function poll(self: Countdown, context: Context): Poll<string> {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		const variant: Poll<string> = {
 			tag: "Ready",
 			0: "lift off"
@@ -3765,7 +3765,7 @@ function cowSteps<F extends {
 					return value;
 				} }
 			})), start, (value: number, step: F): number => {
-				return step(value, panicSite47, Location.std().library.fnCall);
+				return step(value, panicSite47, Location.stdAt(stdSite0));
 			});
 			if (owned) {
 				return I32.saturatingNeg(folded);
@@ -3984,7 +3984,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 		const step3: F = step2;
 		let owned = true;
 		return Island.closureMade("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
-			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
 				if (drop0 !== void 0) {
@@ -4025,7 +4025,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 		const step3: F = step2;
 		let owned = true;
 		return Island.closureMade("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
-			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
 				if (drop0 !== void 0) {
@@ -4066,7 +4066,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 		const step3: F = step2;
 		let owned = true;
 		return Island.closureMade("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
-			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
 				if (drop0 !== void 0) {
@@ -4107,7 +4107,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 		const step3: F = step2;
 		let owned = true;
 		return Island.closureMade("[crate]:21652:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
-			return step3(step3(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
 				if (drop0 !== void 0) {
@@ -4134,7 +4134,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 		let owned = true;
 		let owned2 = true;
 		return Island.closureMade("[crate]:21667:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
-			return second3(first3(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
+			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
 				if (drop1 !== void 0) {
@@ -4202,7 +4202,7 @@ Island.registerMaker("[crate]:21667", function<
 		let owned = true;
 		let owned2 = true;
 		return Island.closureMade("[crate]:21667:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
-			return second3(first3(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
+			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
 				if (drop1 !== void 0) {
@@ -4221,12 +4221,12 @@ Island.registerMaker("[crate]:21667", function<
 const pointed$[crate]_21931: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value9: number): number => {
-	return I32.Add.add(value9, 1, panicSite20);
+	return I32.add(value9, 1, panicSite20);
 };
 Island.registerValue("[crate]:21931", pointed$[crate]_21931);
 const pointed$[crate]_21938: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value10: number): number => {
-	return I32.Add.add(value10, 2, panicSite21);
+	return I32.add(value10, 2, panicSite21);
 };
 Island.registerValue("[crate]:21938", pointed$[crate]_21938);

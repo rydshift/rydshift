@@ -5,5 +5,5 @@ import "../../testground_islands.std-locations.ts";
 import { I32, Location } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 221, 13);
 export function multiply(left: number, right: number): number {
-	return I32.Mul.mul(left, right, panicSite0);
+	return I32.mul(left, right, panicSite0);
 }

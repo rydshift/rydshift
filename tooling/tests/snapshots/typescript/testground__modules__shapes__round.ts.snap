@@ -19,7 +19,7 @@ export function bounded(value: bigint): bigint {
 	return I64.clamp(value, -100n, 100n);
 }
 export function area(radius: number): number {
-	return U32.Mul.mul(U32.Mul.mul(3, radius, panicSite0), radius, panicSite0);
+	return U32.mul(U32.mul(3, radius, panicSite0), radius, panicSite0);
 }
 export function describe(): RustString {
 	let v!: RustString;

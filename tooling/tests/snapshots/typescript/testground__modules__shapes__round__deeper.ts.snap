@@ -7,5 +7,5 @@ import { area, UNIT } from "../../shapes.ts";
 import { area as area2 } from "../round.ts";
 const panicSite0 = Location.at("tooling/testground/src/modules.rs", 68, 17);
 export function reach(): number {
-	return U32.Add.add(U32.Add.add(UNIT(), area(1, 1), panicSite0), area2(1), panicSite0);
+	return U32.add(U32.add(UNIT(), area(1, 1), panicSite0), area2(1), panicSite0);
 }

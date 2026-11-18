@@ -2,13 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { Isize, U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Cmp, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_machines.rs", 27, 9);
 const panicSite1 = Location.at("tooling/testground/src/programs_machines.rs", 78, 22);
 const panicSite2 = Location.at("tooling/testground/src/programs_machines.rs", 126, 78);
 const panicSite3 = Location.at("tooling/testground/src/programs_machines.rs", 131, 25);
 const panicSite4 = Location.at("tooling/testground/src/programs_machines.rs", 150, 14);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite5 = Location.at("tooling/testground/src/programs_machines.rs", 194, 43);
 const panicSite6 = Location.at("tooling/testground/src/programs_machines.rs", 194, 59);
 function dropGlue1(value: Dyn<{
@@ -179,10 +180,7 @@ export function eq(self: Light, other: Light): boolean {
 	const enum_: Light = self;
 	const s: number | bigint = enum_ === "Red" ? 0 : enum_ === "Green" ? 1 : enum_ === "Yellow" ? 2 : 3;
 	const enum_2: Light = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
+	return s === (enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
 }
 type Signal = "Timer" | "Emergency" | "Reset";
 export function clone2(self: Signal): Signal {
@@ -575,10 +573,7 @@ export function eq2(self: Vending, other: Vending): boolean {
 	const enum_: Vending = self;
 	const s: number | bigint = enum_.tag === "Idle" ? 0 : enum_.tag === "Credit" ? 1 : enum_.tag === "Dispensing" ? 2 : 3;
 	const enum_2: Vending = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Idle" ? 0 : enum_2.tag === "Credit" ? 1 : enum_2.tag === "Dispensing" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Idle" ? 0 : enum_2.tag === "Credit" ? 1 : enum_2.tag === "Dispensing" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -712,7 +707,7 @@ function vend(state: Vending, press: Press, observers: Dyn<{
 	let item!: RustString;
 	let price!: number;
 	if (!matched && true && true && patternValue[0].tag === "Credit" && (credit2 = patternValue[0][0], true) && true && patternValue[1].tag === "Select" && (item = patternValue[1].item, true) && (price = patternValue[1].price, true)) {
-		if (Cmp.ge(U32.PartialOrd, credit2, price)) {
+		if (credit2 >= price) {
 			matched = true;
 			v = [({
 				tag: "Dispensing",
@@ -1052,7 +1047,7 @@ function machines(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
-							}, Rc<RefCell<unknown>>>(Rc.Clone<RefCell<unknown>>()), dropGlue0, Location.std().collections.vecCloneElement).clone(observers);
+							}, Rc<RefCell<unknown>>>(Rc.Clone<RefCell<unknown>>()), dropGlue0, Location.stdAt(stdSite0)).clone(observers);
 							const base: Traffic = impl15.default();
 							let traffic: Traffic = {
 								observers: field,

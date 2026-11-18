@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Bool, Str, Fmt, print, Process, Island, Vec, Cmp, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Process, Island, Vec, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/flow.rs", 20, 12);
 const panicSite1 = Location.at("tooling/testground/src/flow.rs", 23, 9);
@@ -41,10 +41,7 @@ const panicSite33 = Location.at("tooling/testground/src/flow.rs", 278, 9);
 function find(values: number[] | SliceMut<number>, target: number): number {
 	loop: for (const item of values) {
 		const value: number = item;
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value, target)) {
+		if (value === target) {
 			return value;
 		}
 	}
@@ -53,8 +50,8 @@ function find(values: number[] | SliceMut<number>, target: number): number {
 function squareOver(limit: number): number {
 	let current: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, current, limit)) {
-			if (Cmp.gt(I32.PartialOrd, I32.Mul.mul(current, current, panicSite0), 20)) {
+		if (current < limit) {
+			if (I32.mul(current, current, panicSite0) > 20) {
 				return current;
 			}
 			current = I32.add(current, 1, panicSite1);
@@ -69,8 +66,8 @@ function fromLoop(value: number): number {
 		if (false) {
 			continue loop;
 		}
-		if (Cmp.ge(I32.PartialOrd, value, 0)) {
-			return I32.Add.add(value, 1, panicSite2);
+		if (value >= 0) {
+			return I32.add(value, 1, panicSite2);
 		}
 		return -1;
 	}
@@ -112,15 +109,12 @@ function loops(limit: number): [number[], number[], number[], number] {
 	}) satisfies number[];
 	let current: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, current, limit)) {
+		if (current < limit) {
 			current = I32.add(current, 1, panicSite3);
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(current, 2, panicSite4), 0)) {
+			if (I32.rem(current, 2, panicSite4) === 0) {
 				continue loop;
 			}
-			if (Cmp.gt(I32.PartialOrd, current, 7)) {
+			if (current > 7) {
 				break loop;
 			}
 			Vec.push(whiles, current);
@@ -139,10 +133,10 @@ function loops(limit: number): [number[], number[], number[], number] {
 	}) satisfies number[];
 	loop2: for (const item of Range.new<number>(0, limit)) {
 		const current2: number = item;
-		if (Cmp.lt(I32.PartialOrd, current2, 2)) {
+		if (current2 < 2) {
 			continue loop2;
 		}
-		if (Cmp.gt(I32.PartialOrd, current2, 5)) {
+		if (current2 > 5) {
 			break loop2;
 		}
 		Vec.push(fors, current2);
@@ -160,13 +154,10 @@ function loops(limit: number): [number[], number[], number[], number] {
 	let v!: number;
 	loop3: while (true) {
 		current3 = I32.add(current3, 1, panicSite5);
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(current3, 3, panicSite6), 0)) {
+		if (I32.rem(current3, 3, panicSite6) === 0) {
 			continue loop3;
 		}
-		if (Cmp.ge(I32.PartialOrd, current3, limit)) {
+		if (current3 >= limit) {
 			v = current3;
 			break loop3;
 		}
@@ -195,19 +186,13 @@ function labeled(stop2: number): [[number, number][], [number, number][], [numbe
 		const row: number = item;
 		loop2: for (const item2 of Range.new<number>(0, 4)) {
 			const column: number = item2;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column, 1)) {
+			if (column === 1) {
 				continue loop2;
 			}
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column, 3)) {
+			if (column === 3) {
 				continue loop;
 			}
-			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite7), stop2)) {
+			if (I32.add(row, column, panicSite7) >= stop2) {
 				break loop;
 			}
 			Vec.push(fors, [row, column] satisfies [number, number]);
@@ -224,11 +209,11 @@ function labeled(stop2: number): [[number, number][], [number, number][], [numbe
 	}) satisfies [number, number][];
 	let row2: number = 0;
 	loop3: while (true) {
-		if (Cmp.lt(I32.PartialOrd, row2, 4)) {
+		if (row2 < 4) {
 			let column2: number = 0;
 			loop4: while (true) {
-				if (Cmp.lt(I32.PartialOrd, column2, 4)) {
-					if (Cmp.ge(I32.PartialOrd, I32.Add.add(row2, column2, panicSite8), stop2)) {
+				if (column2 < 4) {
+					if (I32.add(row2, column2, panicSite8) >= stop2) {
 						break loop3;
 					}
 					Vec.push(whiles, [row2, column2] satisfies [number, number]);
@@ -255,15 +240,12 @@ function labeled(stop2: number): [[number, number][], [number, number][], [numbe
 	loop5: while (true) {
 		let column3: number = 0;
 		loop6: while (true) {
-			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row3, column3, panicSite11), stop2)) {
+			if (I32.add(row3, column3, panicSite11) >= stop2) {
 				break loop5;
 			}
 			Vec.push(loops2, [row3, column3] satisfies [number, number]);
 			column3 = I32.add(column3, 1, panicSite12);
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column3, 3)) {
+			if (column3 === 3) {
 				break loop6;
 			}
 		}
@@ -282,10 +264,7 @@ function labeled(stop2: number): [[number, number][], [number, number][], [numbe
 		const row4: number = item3;
 		loop8: for (const item4 of Range.new<number>(0, 3)) {
 			const column4: number = item4;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column4, 1)) {
+			if (column4 === 1) {
 				continue loop7;
 			}
 			Vec.push(continued2, [row4, column4] satisfies [number, number]);
@@ -302,15 +281,15 @@ function labeledValue(limit: number): number {
 	loop: while (true) {
 		loop2: for (const item of Range.new<number>(0, 10)) {
 			const value: number = item;
-			if (Cmp.ge(I32.PartialOrd, value, limit)) {
-				return I32.Mul.mul(value, 2, panicSite14);
+			if (value >= limit) {
+				return I32.mul(value, 2, panicSite14);
 				break loop;
 			}
 		}
 	}
 }
 function consume(value: number): number {
-	return I32.Add.add(value, 3, panicSite15);
+	return I32.add(value, 3, panicSite15);
 }
 function expressions(condition: boolean, value: number): [number, number, number] {
 	const c: boolean = condition;
@@ -320,11 +299,11 @@ function expressions(condition: boolean, value: number): [number, number, number
 	} else {
 		v3 = 2;
 	}
-	const conditional: number = I32.Add.add(v3, 1, panicSite16);
+	const conditional: number = I32.add(v3, 1, panicSite16);
 	let v4!: number;
-	const doubled: number = I32.Mul.mul(value, 2, panicSite17);
-	if (Cmp.gt(I32.PartialOrd, doubled, 5)) {
-		v4 = I32.Add.add(doubled, 1, panicSite18);
+	const doubled: number = I32.mul(value, 2, panicSite17);
+	if (doubled > 5) {
+		v4 = I32.add(doubled, 1, panicSite18);
 	} else {
 		v4 = I32.sub(doubled, 1, panicSite19);
 	}
@@ -351,10 +330,10 @@ function expressions(condition: boolean, value: number): [number, number, number
 }
 function closureReturn(values: number[] | SliceMut<number>): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
-		if (Cmp.lt(I32.PartialOrd, value, 0)) {
+		if (value < 0) {
 			return 0;
 		}
-		return I32.Mul.mul(value, 2, panicSite20);
+		return I32.mul(value, 2, panicSite20);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -376,18 +355,15 @@ function sideEffects(left: number, right: number): number[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: while (true) {
-		let b: boolean = Cmp.lt(I32.PartialOrd, left, 8) && Cmp.gt(I32.PartialOrd, right, 0);
+		let b: boolean = left < 8 && right > 0;
 		let v!: boolean;
 		if (b) {
 			left = I32.add(left, 1, panicSite21);
-			v = {
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(left, 2, panicSite22), 0) || Cmp.gt(I32.PartialOrd, right, 2);
+			v = I32.rem(left, 2, panicSite22) === 0 || right > 2;
 			b = v;
 		}
 		if (b) {
-			Vec.push(values, I32.Add.add(left, right, panicSite23));
+			Vec.push(values, I32.add(left, right, panicSite23));
 			right = I32.sub(right, 1, panicSite24);
 		} else {
 			break loop;
@@ -413,17 +389,17 @@ function operandOrder(): [number, number[]] {
 	let v!: number;
 	Vec.push(log, 2);
 	v = 2;
-	const total: number = I32.Add.add(s, v, panicSite25);
+	const total: number = I32.add(s, v, panicSite25);
 	return [total, log] satisfies [number, number[]];
 }
 function shadowing(value: number): [number, number] {
 	const original: number = value;
-	const value2: number = I32.Add.add(value, 1, panicSite26);
+	const value2: number = I32.add(value, 1, panicSite26);
 	let v!: number;
-	const value3: number = I32.Mul.mul(value2, 2, panicSite27);
-	v = I32.Add.add(value3, 1, panicSite28);
+	const value3: number = I32.mul(value2, 2, panicSite27);
+	v = I32.add(value3, 1, panicSite28);
 	const inner: number = v;
-	return [I32.Add.add(original, value2, panicSite29), inner] satisfies [number, number];
+	return [I32.add(original, value2, panicSite29), inner] satisfies [number, number];
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -689,8 +665,8 @@ export function main(): undefined {
 	let v8!: Arguments;
 	let v9!: number;
 	const increment: number = 3;
-	v9 = I32.Add.add(increment, 1, panicSite30);
-	const s: number = I32.Mul.mul(5, v9, panicSite31);
+	v9 = I32.add(increment, 1, panicSite30);
+	const s: number = I32.mul(5, v9, panicSite31);
 	let v10!: number;
 	let patternValue3: number = 2;
 	let matched: boolean = false;
@@ -706,7 +682,7 @@ export function main(): undefined {
 		v10 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const s2: number = s;
-	const s3: number = I32.Add.add(2, v10, panicSite32);
+	const s3: number = I32.add(2, v10, panicSite32);
 	const c: boolean = true;
 	let v13!: number;
 	if (c) {
@@ -717,7 +693,7 @@ export function main(): undefined {
 	const args15: [number, number, number] = [
 		s2,
 		s3,
-		I32.Mul.mul(2, v13, panicSite33)
+		I32.mul(2, v13, panicSite33)
 	] satisfies [number, number, number];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], I32.Display.fmt),
@@ -772,18 +748,9 @@ export function main(): undefined {
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
-		Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, direct, 0),
-		Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, indirect, 0),
-		{
-			...U32.PartialEq,
-			isEq: true
-		}.eq(direct, indirect)
+		direct !== 0,
+		indirect !== 0,
+		direct === indirect
 	] satisfies [boolean, boolean, boolean];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Bool.Display.fmt),

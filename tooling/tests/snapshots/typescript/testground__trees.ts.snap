@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, Ordering, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, Ordering, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, ArrayIter, Remade } from "@rydshift/mirror";
 import { impl1 as impl1_2, impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, drop as drop_3, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -10,8 +10,10 @@ const panicSite0 = Location.at("tooling/testground/src/trees.rs", 27, 20);
 const panicSite1 = Location.at("tooling/testground/src/trees.rs", 54, 21);
 const panicSite2 = Location.at("tooling/testground/src/trees.rs", 57, 13);
 const panicSite3 = Location.at("tooling/testground/src/trees.rs", 88, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite4 = Location.at("tooling/testground/src/trees.rs", 94, 22);
 const panicSite5 = Location.at("tooling/testground/src/trees.rs", 113, 55);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite6 = Location.at("tooling/testground/src/trees.rs", 114, 18);
 const panicSite7 = Location.at("tooling/testground/src/trees.rs", 134, 46);
 const panicSite8 = Location.at("tooling/testground/src/trees.rs", 138, 31);
@@ -165,7 +167,7 @@ function setComparisons(count: number): undefined {
 	return;
 }
 function panicAfter(after: number): undefined {
-	const value: number = U32.Add.add(COMPARISONS().v, after, panicSite0);
+	const value: number = U32.add(COMPARISONS().v, after, panicSite0);
 	PANIC_AT().v = value;
 	return;
 }
@@ -186,15 +188,12 @@ export function partialCmp(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Key, other: Key): OrderingType {
-	const count: number = U32.Add.add(comparisons(), 1, panicSite1);
+	const count: number = U32.add(comparisons(), 1, panicSite1);
 	setComparisons(count);
 	const s: number = count;
 	let v!: number;
 	v = PANIC_AT().v;
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(s, v)) {
+	if (s === v) {
 		let v2!: Arguments;
 		const args: [number] = [count] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -214,7 +213,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 	return U32.Ord.cmp(self.key, other.key);
 }
 export function drop(self: Key): undefined {
-	if (Cmp.ge(U32.PartialOrd, self.id, 1e3)) {
+	if (self.id >= 1e3) {
 		let v!: Arguments;
 		const args: [number, number] = [self.key, self.id] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -254,7 +253,7 @@ export function fmt2(self: Value, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Value", [self[0]], [U32.Debug]);
 }
 export function drop_2(self: Value): undefined {
-	if (Cmp.ge(U32.PartialOrd, self[0], 1e3)) {
+	if (self[0] >= 1e3) {
 		let v!: Arguments;
 		const args: [number] = [self[0]] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -292,7 +291,7 @@ function counted<Parameter0 extends {
 			{
 				let unwound = false;
 				try {
-					once(panicSite3, Location.std().library.fnOnceCallOnce);
+					once(panicSite3, Location.stdAt(stdSite0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -472,7 +471,7 @@ function compared(): undefined {
 						}, (): Remade<{
 							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+							const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 							return make();
 						});
 					};
@@ -494,7 +493,7 @@ function compared(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+					const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make2();
 				});
 			};
@@ -649,7 +648,7 @@ function compared(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made3: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+					const made3: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make3();
 				});
 			};
@@ -762,10 +761,7 @@ function compared(): undefined {
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("retain", (): undefined => {
 				return BTreeMap.retainValue(map, (key3: Key, _: Value): boolean => {
-					return Cmp.ne({
-						...U32.PartialEq,
-						isEq: true
-					}, U32.rem(key3.key, 3, panicSite7), 0);
+					return U32.rem(key3.key, 3, panicSite7) !== 0;
 				}, {
 					key: dropGlue0,
 					value: dropGlue1
@@ -1266,7 +1262,7 @@ function compared(): undefined {
 						let unwound25 = false;
 						try {
 							const other: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(60), void 0, "positional"), (value6: number): Key => {
-								return key(U32.Add.add(value6, 5, panicSite9), value6);
+								return key(U32.add(value6, 5, panicSite9), value6);
 							}), impl4, impl3, {
 								...impl1,
 								isEq: true
@@ -1394,7 +1390,7 @@ function compared(): undefined {
 										}, (): Remade<{
 											"call"(caller0?: Location, traitCaller?: Location): undefined;
 										}["call"]> => {
-											const made4: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+											const made4: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 											return make4();
 										});
 									};
@@ -2526,13 +2522,13 @@ export function panicCaseAppendComparison(): undefined {
 				950,
 				999
 			] satisfies number[], void 0, "positional"), (value: number): [Key, Value] => {
-				const held: Key = key(value, U32.Add.add(1e3, value, panicSite16));
+				const held: Key = key(value, U32.add(1e3, value, panicSite16));
 				let s!: Value;
 				let live = true;
 				{
 					let unwound = false;
 					try {
-						s = { 0: U32.Add.add(1e3, value, panicSite17) } satisfies Value;
+						s = { 0: U32.add(1e3, value, panicSite17) } satisfies Value;
 						live = false;
 					} catch (thrown) {
 						unwound = true;

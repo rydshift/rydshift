@@ -27,5 +27,5 @@ function hidden(): number {
 	}.align, "usize");
 }
 export function shown(): number {
-	return U32.Mul.mul(hidden(), 10, panicSite0);
+	return U32.mul(hidden(), 10, panicSite0);
 }

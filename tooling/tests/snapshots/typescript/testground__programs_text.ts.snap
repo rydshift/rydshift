@@ -354,7 +354,7 @@ function lineSummary(text: string): [number | bigint, RustString, number | bigin
 		const trimmed2: string = trimmed;
 		return Option.boolThen(s, (): [number | bigint, RustString, number | bigint] => {
 			return [
-				Usize.Add.add(index, 1, panicSite8),
+				Usize.add(index, 1, panicSite8),
 				RustString.from(trimmed2),
 				IntegerCrossing.wideHybrid(Iter.count(Str.splitWhitespace(trimmed2), void 0, panicSite9))
 			] satisfies [number | bigint, RustString, number | bigint];
@@ -654,8 +654,8 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 						isEq: true
 					}),
 					isEq: true
-				}, Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1, panicSite18)))) {
-					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1, panicSite19));
+				}, Vec.last(lineNumbers), some(Usize.add(lineNumber, 1, panicSite18)))) {
+					Vec.push(lineNumbers, Usize.add(lineNumber, 1, panicSite19));
 				}
 			}
 		}
@@ -714,7 +714,7 @@ function wrapWords(text: string, width: number | bigint): RustString[] {
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
 		const separator: number | bigint = Usize.cast(!RustString.isEmpty(current), "bool");
-		if (!RustString.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(Iter.count(Str.chars(current.text), void 0, panicSite20)), separator, panicSite21), IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite22)), panicSite21), width)) {
+		if (!RustString.isEmpty(current) && Usize.add(Usize.add(IntegerCrossing.wideHybrid(Iter.count(Str.chars(current.text), void 0, panicSite20)), separator, panicSite21), IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite22)), panicSite21) > width) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
 			}, (value: RustString) => {
@@ -1121,7 +1121,7 @@ function statistics(): undefined {
 		let lines!: (number | bigint)[];
 		const patternValue2 = parameter;
 		true && true && (lines = patternValue2[1], true);
-		return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(lines)), 1);
+		return IntegerCrossing.wideHybrid(Vec.len(lines)) > 1;
 	}), void 0, {
 		size: 48,
 		align: 8,

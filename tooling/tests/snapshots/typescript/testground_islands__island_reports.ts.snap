@@ -584,7 +584,7 @@ function ofValues(count: number): number {
 		total: 3n,
 		flag: true
 	} satisfies Record;
-	const sizes: number | bigint = Usize.Add.add(Usize.Add.add(Layouts.unsizedSize({
+	const sizes: number | bigint = Usize.add(Usize.add(Layouts.unsizedSize({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -615,7 +615,7 @@ function ofValues(count: number): number {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, panicSite1);
-	const alignments: number | bigint = Usize.Add.add(Usize.Add.add({
+	const alignments: number | bigint = Usize.add(Usize.add({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -646,7 +646,7 @@ function ofValues(count: number): number {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align, panicSite2);
-	return U32.cast(Usize.Add.add(Usize.Mul.mul(sizes, 100, panicSite3), alignments, panicSite4), "usize");
+	return U32.cast(Usize.add(Usize.mul(sizes, 100, panicSite3), alignments, panicSite4), "usize");
 }
 function asALayout(elements: number): number {
 	const one: RustLayout = Layouts.queriedLayout({
@@ -675,7 +675,7 @@ function asALayout(elements: number): number {
 	}, IntegerCrossing.narrowHybrid(Usize.cast(elements, "u8"))), 0, (layout: RustLayout): number | bigint => {
 		return layout.size;
 	});
-	return U32.cast(Usize.Add.add(Usize.Add.add(Usize.Mul.mul(one.size, 1e4, panicSite5), Usize.Mul.mul(one.align, 1e3, panicSite6), panicSite5), several, panicSite7), "usize");
+	return U32.cast(Usize.add(Usize.add(Usize.mul(one.size, 1e4, panicSite5), Usize.mul(one.align, 1e3, panicSite6), panicSite5), several, panicSite7), "usize");
 }
 function held(): number {
 	const reordered: Reordered = {
@@ -729,8 +729,8 @@ function held(): number {
 		area = area + v;
 	}
 	const record: Record = nested.record;
-	const fields: bigint = U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.Add.add(U64.cast(reordered.first, "u8"), reordered.second, panicSite8), U64.cast(reordered.third, "u16"), panicSite8), U64.cast(nested.lead, "u16"), panicSite8), U64.cast(record.tag, "u8"), panicSite8), U64.cast(record.count, "u32"), panicSite8), record.total, panicSite8), U64.cast(record.flag, "bool"), panicSite8);
-	return U32.Add.add(U32.Mul.mul(U32.cast(fields, "u64"), U32.cast({
+	const fields: bigint = U64.add(U64.add(U64.add(U64.add(U64.add(U64.add(U64.add(U64.cast(reordered.first, "u8"), reordered.second, panicSite8), U64.cast(reordered.third, "u16"), panicSite8), U64.cast(nested.lead, "u16"), panicSite8), U64.cast(record.tag, "u8"), panicSite8), U64.cast(record.count, "u32"), panicSite8), record.total, panicSite8), U64.cast(record.flag, "bool"), panicSite8);
+	return U32.add(U32.mul(U32.cast(fields, "u64"), U32.cast({
 		size: 1,
 		align: 1,
 		copy: true,

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, Cmp, some, panicArguments, unwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, SliceMut, Entry, BTreeEntry, Hasher, ArrayIter, MapIter, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, drop_4, ticks } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -11,6 +11,7 @@ const panicSite1 = Location.at("tooling/testground/src/lent_closures.rs", 66, 68
 const panicSite2 = Location.at("tooling/testground/src/lent_closures.rs", 70, 36);
 const panicSite3 = Location.at("tooling/testground/src/lent_closures.rs", 86, 13);
 const panicSite4 = Location.at("tooling/testground/src/lent_closures.rs", 88, 9);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite5 = Location.at("tooling/testground/src/lent_closures.rs", 96, 13);
 const panicSite6 = Location.at("tooling/testground/src/lent_closures.rs", 98, 9);
 const panicSite7 = Location.at("tooling/testground/src/lent_closures.rs", 106, 13);
@@ -91,10 +92,7 @@ type Key = {
 	0: number;
 };
 export function eq(self: Key, other: Key): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
@@ -128,10 +126,7 @@ type Tagged = {
 	1: number;
 };
 export function eq2(self: Tagged, other: Tagged): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -484,10 +479,7 @@ export function panicCaseVecRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): boolean => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(tick[0], 3)) {
+							if (tick[0] === 3) {
 								let v2!: Arguments;
 								const args: [number] = [tick[0]] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -504,10 +496,7 @@ export function panicCaseVecRetain(): undefined {
 								}]);
 								panicArguments(v2, panicSite3);
 							}
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(U8.rem(tick[0], 2, panicSite4), 0);
+							return U8.rem(tick[0], 2, panicSite4) === 0;
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -515,7 +504,7 @@ export function panicCaseVecRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -590,10 +579,7 @@ export function panicCaseVecRetainMut(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): boolean => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(tick[0], 13)) {
+							if (tick[0] === 13) {
 								let v2!: Arguments;
 								const args: [number] = [tick[0]] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -610,10 +596,7 @@ export function panicCaseVecRetainMut(): undefined {
 								}]);
 								panicArguments(v2, panicSite5);
 							}
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(U8.rem(tick[0], 2, panicSite6), 0);
+							return U8.rem(tick[0], 2, panicSite6) === 0;
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -621,7 +604,7 @@ export function panicCaseVecRetainMut(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -818,13 +801,7 @@ export function panicCaseVecDedupBy(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((later: Tick, earlier: Tick): boolean => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(later[0], 21) && {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(earlier[0], 21)) {
+							if (later[0] === 21 && earlier[0] === 21) {
 								let v2!: Arguments;
 								const args: [number, number] = [later[0], earlier[0]] satisfies [number, number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -855,10 +832,7 @@ export function panicCaseVecDedupBy(): undefined {
 								}]);
 								panicArguments(v2, panicSite7);
 							}
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(later[0], earlier[0]);
+							return later[0] === earlier[0];
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -866,7 +840,7 @@ export function panicCaseVecDedupBy(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -941,10 +915,7 @@ export function panicCaseVecDedupByKey(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): Key => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(tick[0], 26)) {
+							if (tick[0] === 26) {
 								let v2!: Arguments;
 								const args: [number] = [tick[0]] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -969,7 +940,7 @@ export function panicCaseVecDedupByKey(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1058,10 +1029,7 @@ export function panicCaseVecResizeWith(): undefined {
 						let owned = true;
 						return Closure.remade(Closure.owning((): Tick => {
 							made2 = U8.saturatingAdd(made2, 1);
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(made2, 2)) {
+							if (made2 === 2) {
 								panicArguments(Fmt.compose(["resize maker"], [], []), panicSite10);
 							}
 							return { 0: 105 } satisfies Tick;
@@ -1072,7 +1040,7 @@ export function panicCaseVecResizeWith(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: Location, traitCaller?: Location): Tick;
 						}["call"]> => {
-							const made3: [Loud, number] = Tuple.Clone<[Loud, number]>([impl0_2, U8.Clone], [dropGlue7, void 0], Location.std().library.closureCloneCapture).clone([capture2, made2]);
+							const made3: [Loud, number] = Tuple.Clone<[Loud, number]>([impl0_2, U8.Clone], [dropGlue7, void 0], Location.stdAt(stdSite0)).clone([capture2, made2]);
 							return make(made3[0], made3[1]);
 						});
 					};
@@ -1155,10 +1123,7 @@ export function panicCaseDequeRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): boolean => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(tick[0], 33)) {
+							if (tick[0] === 33) {
 								let v2!: Arguments;
 								const args: [number] = [tick[0]] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1175,10 +1140,7 @@ export function panicCaseDequeRetain(): undefined {
 								}]);
 								panicArguments(v2, panicSite11);
 							}
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(U8.rem(tick[0], 2, panicSite12), 0);
+							return U8.rem(tick[0], 2, panicSite12) === 0;
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -1186,7 +1148,7 @@ export function panicCaseDequeRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1274,10 +1236,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((key2: number, _value: Tick): boolean => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(key2, 43)) {
+							if (key2 === 43) {
 								let v2!: Arguments;
 								const args: [number] = [key2] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -1294,10 +1253,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 								}]);
 								panicArguments(v2, panicSite13);
 							}
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(U8.rem(key2, 2, panicSite14), 0);
+							return U8.rem(key2, 2, panicSite14) === 0;
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -1305,7 +1261,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1391,10 +1347,7 @@ export function panicCaseHashMapRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((key: number, _value: Tick): boolean => {
-							let b: boolean = Cmp.ne({
-								...U8.PartialEq,
-								isEq: true
-							}, key, 50);
+							let b: boolean = key !== 50;
 							let v2!: Arguments;
 							if (!b) {
 								const args: [number] = [key] satisfies [number];
@@ -1420,7 +1373,7 @@ export function panicCaseHashMapRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1511,10 +1464,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tagged2: Tagged): boolean => {
-							if ({
-								...U8.PartialEq,
-								isEq: true
-							}.eq(tagged2[0], 63)) {
+							if (tagged2[0] === 63) {
 								let v2!: Arguments;
 								const args: [number] = [tagged2[0]] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1531,10 +1481,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 								}]);
 								panicArguments(v2, panicSite16);
 							}
-							return {
-								...U8.PartialEq,
-								isEq: true
-							}.eq(U8.rem(tagged2[0], 2, panicSite17), 0);
+							return U8.rem(tagged2[0], 2, panicSite17) === 0;
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -1542,7 +1489,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1635,10 +1582,7 @@ export function panicCaseHashSetRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tagged2: Tagged): boolean => {
-							let b: boolean = Cmp.ne({
-								...U8.PartialEq,
-								isEq: true
-							}, tagged2[0], 67);
+							let b: boolean = tagged2[0] !== 67;
 							let v2!: Arguments;
 							if (!b) {
 								const args: [number] = [tagged2[0]] satisfies [number];
@@ -1664,7 +1608,7 @@ export function panicCaseHashSetRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1752,10 +1696,7 @@ export function panicCaseHeapRetain(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tagged2: Tagged): boolean => {
-							let b: boolean = Cmp.ne({
-								...U8.PartialEq,
-								isEq: true
-							}, tagged2[0], 72);
+							let b: boolean = tagged2[0] !== 72;
 							let v2!: Arguments;
 							if (!b) {
 								const args: [number] = [tagged2[0]] satisfies [number];
@@ -1781,7 +1722,7 @@ export function panicCaseHeapRetain(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1875,7 +1816,7 @@ export function panicCaseHashEntry(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: Location, traitCaller?: Location): Tick;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1972,7 +1913,7 @@ export function panicCaseBtreeEntry(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -2037,10 +1978,7 @@ export function panicCaseMinBy(): undefined {
 		let unwound = false;
 		try {
 			s = (left: Tick, right: Tick): OrderingType => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(right[0], 72)) {
+				if (right[0] === 72) {
 					let v!: Arguments;
 					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -2133,10 +2071,7 @@ export function panicCaseMinByKey(): undefined {
 		let unwound = false;
 		try {
 			s = (tick: Tick): Key => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(tick[0], 82)) {
+				if (tick[0] === 82) {
 					let v!: Arguments;
 					const args: [number] = [tick[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];

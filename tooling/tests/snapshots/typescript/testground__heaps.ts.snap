@@ -99,10 +99,7 @@ export function drop(self: Ranked): undefined {
 	return;
 }
 export function eq(self: Ranked, other: Ranked): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -137,7 +134,7 @@ export function le(self: Ranked, other: Ranked): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.le(U32.PartialOrd, self[0], other[0]);
+	return self[0] <= other[0];
 }
 export function cmp(self: Ranked, other: Ranked): OrderingType {
 	let v!: Arguments;
@@ -173,13 +170,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 	const self2: Ranked = self;
 	const other2: Ranked = other;
 	if (Option.isSomeAnd(s, (rank: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(rank, self2[0]) || {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(rank, other2[0]);
+		return rank === self2[0] || rank === other2[0];
 	})) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
@@ -200,10 +191,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 	let left!: number;
 	let patternValue: Option<number> = LocalKey.get(BUDGET());
 	if (true && patternValue !== null && (left = patternValue, true)) {
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(left, 0)) {
+		if (left === 0) {
 			panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite1);
 		}
 		LocalKey.setCell(BUDGET(), some(U32.sub(left, 1, panicSite2)));
@@ -218,10 +206,7 @@ export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Tagged", [self[0], self[1]], [U32.Debug, Char.Debug]);
 }
 export function eq2(self: Tagged, other: Tagged): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -233,7 +218,7 @@ function tagged(): Tagged[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 12), (index: number): Tagged => {
 		return {
 			0: U32.rem(index, 3, panicSite3),
-			1: Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite4))
+			1: Char.fromU8(U8.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite4))
 		} satisfies Tagged;
 	}), void 0, {
 		size: 8,
@@ -595,10 +580,7 @@ function order(): undefined {
 		4
 	] satisfies number[]);
 	BinaryHeap.retain(collected, (value: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(value, 2, panicSite5), 0);
+		return U32.rem(value, 2, panicSite5) === 0;
 	});
 	let other: BinaryHeap<number> = BinaryHeap.from(Vec.made([
 		11,

@@ -19,6 +19,7 @@ const panicSite11 = Location.at("tooling/testground/src/vector_capacities.rs", 5
 const panicSite12 = Location.at("tooling/testground/src/vector_capacities.rs", 57, 24);
 const panicSite13 = Location.at("tooling/testground/src/vector_capacities.rs", 59, 35);
 const panicSite14 = Location.at("tooling/testground/src/vector_capacities.rs", 63, 29);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite15 = Location.at("tooling/testground/src/vector_capacities.rs", 67, 38);
 const panicSite16 = Location.at("tooling/testground/src/vector_capacities.rs", 73, 46);
 const panicSite17 = Location.at("tooling/testground/src/vector_capacities.rs", 74, 65);
@@ -31,6 +32,8 @@ const panicSite23 = Location.at("tooling/testground/src/vector_capacities.rs", 1
 const panicSite24 = Location.at("tooling/testground/src/vector_capacities.rs", 169, 39);
 const panicSite25 = Location.at("tooling/testground/src/vector_capacities.rs", 189, 65);
 const panicSite26 = Location.at("tooling/testground/src/vector_capacities.rs", 212, 26);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+const stdSite2 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 function dropGlue0<T>(value: VecDeque<T>, drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -176,10 +179,7 @@ function pushed<T>(value: T, count: number | bigint, dictionary1: {
 					loop: for (const item of Range.new<number | bigint>(0, count)) {
 						const index: number | bigint = item;
 						Vec.push(vector, dictionary4.clone(value, panicSite0));
-						if ({
-							...Usize.PartialEq,
-							isEq: true
-						}.eq(Usize.rem(index, 2, panicSite1), 0)) {
+						if (Usize.rem(index, 2, panicSite1) === 0) {
 							VecDeque.pushBack(deque, dictionary4.clone(value, panicSite2));
 						} else {
 							VecDeque.pushFront(deque, dictionary4.clone(value, panicSite3));
@@ -408,7 +408,7 @@ function changed<T>(value: T, dictionary1: {
 										let unwound2 = false;
 										try {
 											const s2: (number | bigint)[] = caps;
-											const t: T[] = Vec.Clone(dictionary1, drop0, Location.std().collections.vecCloneElement).clone(vector);
+											const t: T[] = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(vector);
 											tmp = t;
 											Vec.push(s2, IntegerCrossing.wideHybrid(Vec.capacity(t)));
 										} catch (thrown2) {
@@ -871,10 +871,7 @@ function inPlace(): (number | bigint)[] {
 	});
 	Vec.extend(values, Range.new<bigint>(0n, 6n));
 	const kept: bigint[] = Iter.collectVec(Iter.filter(Vec.intoIter<bigint>(values, void 0, "positional"), (value: bigint): boolean => {
-		return {
-			...U64.PartialEq,
-			isEq: true
-		}.eq(U64.rem(value, 2n, panicSite22), 0n);
+		return U64.rem(value, 2n, panicSite22) === 0n;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -1007,10 +1004,7 @@ function dequeRoom(): (number | bigint)[] {
 	VecDeque.extend(deque, Range.new<number>(0, 5));
 	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
 	VecDeque.extend(deque, Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(value, 2, panicSite23), 0);
+		return U32.rem(value, 2, panicSite23) === 0;
 	}));
 	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
 	let other: VecDeque<number> = VecDeque.withCapacity(30, {
@@ -1104,10 +1098,7 @@ function heapRoom(): (number | bigint)[] {
 	}));
 	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
 	BinaryHeap.extend(heap, Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(value, 2, panicSite24), 0);
+		return U32.rem(value, 2, panicSite24) === 0;
 	}));
 	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
 	let other: BinaryHeap<number> = BinaryHeap.withCapacity(30, U32.PartialOrd, {
@@ -1143,7 +1134,7 @@ function converted(): (number | bigint)[] {
 		1,
 		5
 	] satisfies number[]);
-	const fromVector: VecDeque<number> = VecDeque.from(Vec.Clone(U16.Clone, void 0, Location.std().collections.vecCloneElement).clone(vector), {
+	const fromVector: VecDeque<number> = VecDeque.from(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1152,7 +1143,7 @@ function converted(): (number | bigint)[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let advanced: ArrayIter<number> = Vec.intoIter<number>(Vec.Clone(U16.Clone, void 0, Location.std().collections.vecCloneElement).clone(vector), void 0, "positional");
+	let advanced: ArrayIter<number> = Vec.intoIter<number>(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), void 0, "positional");
 	Iter.next(advanced);
 	const collectedVector: VecDeque<number> = Iter.collectVecDeque(advanced, {
 		size: 2,
@@ -1182,10 +1173,7 @@ function converted(): (number | bigint)[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const collectedFilter: VecDeque<number> = Iter.collectVecDeque(Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
-		return {
-			...U16.PartialEq,
-			isEq: true
-		}.eq(U16.rem(value, 3, panicSite25), 0);
+		return U16.rem(value, 3, panicSite25) === 0;
 	}), {
 		size: 2,
 		align: 2,
@@ -1205,7 +1193,7 @@ function converted(): (number | bigint)[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.extend(roomy, [5, 6] satisfies number[]);
-	const heap: BinaryHeap<number> = BinaryHeap.from(Vec.Clone(U16.Clone, void 0, Location.std().collections.vecCloneElement).clone(vector), U16.PartialOrd, {
+	const heap: BinaryHeap<number> = BinaryHeap.from(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), U16.PartialOrd, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1293,7 +1281,7 @@ function converted(): (number | bigint)[] {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}))),
 		IntegerCrossing.wideHybrid(Vec.capacity(Iter.collectVec(Iter.map(BinaryHeap.intoIter(heap), (value2: number): number => {
-			return U16.Add.add(value2, 1, panicSite26);
+			return U16.add(value2, 1, panicSite26);
 		}), void 0, {
 			size: 2,
 			align: 2,
@@ -1359,9 +1347,9 @@ export function main(): undefined {
 			...Vec.PartialEq({
 				...U8.PartialEq,
 				isEq: true
-			}, Location.std().slices.sliceNeElement),
+			}, Location.stdAt(stdSite1)),
 			isEq: true
-		}, Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), {
+		}, Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite2)), {
 			size: 2e3,
 			align: 1,
 			copy: true,
@@ -1483,7 +1471,7 @@ export function main(): undefined {
 		s3,
 		reserved<number[]>(Array.from({ length: 600 }, () => {
 			return repeat2;
-		}), Vec.Clone(U16.Clone, void 0, Location.std().slices.arrayCloneElement), {
+		}), Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite2)), {
 			size: 1200,
 			align: 2,
 			copy: true,

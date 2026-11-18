@@ -2,9 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I16, I32, I128, Isize, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I16, I32, I128, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 import { value } from "./items/inner.ts";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("tooling/testground/src/items.rs", 74, 1);
 const panicSite1 = Location.at("tooling/testground/src/items.rs", 75, 1);
 const panicSite2 = Location.at("tooling/testground/src/items.rs", 98, 5);
@@ -48,13 +49,7 @@ export function clone(self: ItemsPoint): ItemsPoint {
 	} satisfies ItemsPoint;
 }
 export function eq(self: ItemsPoint, other: ItemsPoint): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 type Frame = {
 	origin: ItemsPoint;
@@ -120,7 +115,7 @@ export function fmt3(self: Profile, f: Formatter): Result<undefined, FmtError> {
 export function clone3(self: Profile): Profile {
 	return {
 		name: RustString.Clone.clone(self.name),
-		tags: Vec.Clone(RustString.Clone, void 0, Location.std().collections.vecCloneElement).clone(self.tags),
+		tags: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
 		frame: impl8.clone(self.frame),
 		level: U8.Clone.clone(self.level)
 	} satisfies Profile;
@@ -220,7 +215,7 @@ type Meters = {
 	0: number;
 };
 const Meters = { doubled: function(self: Meters): number {
-	return I32.Mul.mul(self[0], 2, panicSite0);
+	return I32.mul(self[0], 2, panicSite0);
 } };
 export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
@@ -229,7 +224,7 @@ type Seconds = {
 	0: number;
 };
 const Seconds = { doubled: function(self: Seconds): number {
-	return I32.Mul.mul(self[0], 2, panicSite1);
+	return I32.mul(self[0], 2, panicSite1);
 } };
 export function fmt5(self: Seconds, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Seconds", [self[0]], [I32.Debug]);
@@ -253,10 +248,7 @@ export function fmt6(self: Meters, formatter: Formatter): Result<undefined, FmtE
 	return Formatter.writeFmt(s, v);
 }
 export function eq2(self: Meters, other: Meters): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(I32.rem(self[0], 10, panicSite0), I32.rem(other[0], 10, panicSite0));
+	return I32.rem(self[0], 10, panicSite0) === I32.rem(other[0], 10, panicSite0);
 }
 export function fmt7(self: Seconds, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -277,10 +269,7 @@ export function fmt7(self: Seconds, formatter: Formatter): Result<undefined, Fmt
 	return Formatter.writeFmt(s, v);
 }
 export function eq3(self: Seconds, other: Seconds): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(I32.rem(self[0], 10, panicSite1), I32.rem(other[0], 10, panicSite1));
+	return I32.rem(self[0], 10, panicSite1) === I32.rem(other[0], 10, panicSite1);
 }
 type Palette = {};
 var BASECell: {
@@ -611,7 +600,7 @@ function structUpdate(): undefined {
 	const args15: [RustString, RustString, number] = [
 		second.name,
 		third.name,
-		U8.Add.add(second.level, third.level, panicSite6)
+		U8.add(second.level, third.level, panicSite6)
 	] satisfies [RustString, RustString, number];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], RustString.Display.fmt),
@@ -1084,7 +1073,7 @@ function macroImpls(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, Meters] = [I32.Add.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds), panicSite14), near] satisfies [number, Meters];
+	const args5: [number, Meters] = [I32.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds), panicSite14), near] satisfies [number, Meters];
 	const args6: Argument[] = [Fmt.arg(args5[1], impl12.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"debug = ",
@@ -1440,7 +1429,7 @@ function SQUARE(): number {
 	if (SQUARECell === void 0) {
 		let v!: number;
 		const side: number = 7;
-		v = I32.Mul.mul(side, side, panicSite17);
+		v = I32.mul(side, side, panicSite17);
 		SQUARECell = { v };
 	}
 	return SQUARECell.v;
@@ -1785,10 +1774,7 @@ export function eq4(self: Mode, other: Mode): boolean {
 	const enum_: Mode = self;
 	const s: number | bigint = enum_.tag === "Fast" ? 0 : 1;
 	const enum_2: Mode = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Fast" ? 0 : 1);
+	let b: boolean = s === (enum_2.tag === "Fast" ? 0 : 1);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -1846,13 +1832,7 @@ export type Limits = {
 	high: number;
 };
 export function eq5(self: Limits, other: Limits): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.low, other.low) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.high, other.high);
+	return self.low === other.low && self.high === other.high;
 }
 export function assertFieldsAreEq2(self: Limits): undefined {
 	return;
@@ -1929,10 +1909,7 @@ export type Named = {
 	level: number;
 };
 export function eq6(self: Named, other: Named): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.level, other.level) && {
+	return self.level === other.level && {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1977,7 +1954,7 @@ function named(NAMED: Named): RustString {
 	return v;
 }
 function summed(BYTES: number[] | SliceMut<number>): number | bigint {
-	return Usize.Add.add(Iter.sum(Iter.map(Vec.iter(BYTES), (byte2: number): number | bigint => {
+	return Usize.add(Iter.sum(Iter.map(Vec.iter(BYTES), (byte2: number): number | bigint => {
 		return Usize.cast(byte2, "u8");
 	}), Usize), IntegerCrossing.wideHybrid(Vec.len(BYTES)), panicSite24);
 }
@@ -2206,7 +2183,7 @@ function constValuesSection(): undefined {
 }
 type Scaled = {};
 const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
-	return I32.Mul.mul(value, I32.cast(FACTOR, "i8"), panicSite25);
+	return I32.mul(value, I32.cast(FACTOR, "i8"), panicSite25);
 } };
 function byte(N: number): number {
 	return N;
@@ -2234,7 +2211,7 @@ function text(TEXT: string): string {
 	return TEXT;
 }
 function forwarded(N: number): number {
-	return U16.Add.add(U16.cast(byte(N), "u8"), 1, panicSite26);
+	return U16.add(U16.cast(byte(N), "u8"), 1, panicSite26);
 }
 function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
 	return [
@@ -2505,7 +2482,7 @@ function hintsSection(): undefined {
 }
 function indexingSection(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U32.Add.add(value(), 1, panicSite27)] satisfies [number];
+	const args: [number] = [U32.add(value(), 1, panicSite27)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["index ", "\n"], args2, [{
 		arg: 0,

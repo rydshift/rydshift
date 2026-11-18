@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Cmp, some, unwrapSome, unwinding, Option, Result, Tuple, RangeInclusive, Range, ref, RefRecord, deref, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Reverse, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Closure, print, Island, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, RangeInclusive, Range, ref, RefRecord, deref, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Reverse, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Peekable, SortLayout, ArrayIter, MapIter, FilterMapIter, FlatMapIter, CycleIter } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("tooling/testground/src/programs_pipelines.rs", 88, 13);
 const panicSite1 = Location.at("tooling/testground/src/programs_pipelines.rs", 89, 13);
 const panicSite2 = Location.at("tooling/testground/src/programs_pipelines.rs", 104, 9);
@@ -42,7 +43,7 @@ type Reading = {
 export function clone(self: Reading): Reading {
 	return {
 		station: RefRecord.cloneShared<string>().clone(self.station),
-		values: Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self.values)
+		values: Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(self.values)
 	} satisfies Reading;
 }
 export function fmt(self: Reading, f: Formatter): Result<undefined, FmtError> {
@@ -263,13 +264,10 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 		value = patternValue, true;
 		VecDeque.pushBack(window, value);
 		sum = I32.add(sum, value, panicSite2);
-		if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(VecDeque.len(window)), width)) {
+		if (IntegerCrossing.wideHybrid(VecDeque.len(window)) > width) {
 			sum = I32.sub(sum, Option.unwrapOr(VecDeque.popFront(window), 0), panicSite3);
 		}
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(IntegerCrossing.wideHybrid(VecDeque.len(window)), width)) {
+		if (IntegerCrossing.wideHybrid(VecDeque.len(window)) === width) {
 			Vec.push(sums, sum);
 		}
 	}
@@ -332,7 +330,7 @@ function runQueue(): string[] {
 		let patternValue: Option<[string, number]> = VecDeque.popFront(queue);
 		if (true && patternValue !== null && true && (name = patternValue[0], true) && (priority = patternValue[1], true)) {
 			Vec.push(done, name);
-			if (Cmp.gt(U8.PartialOrd, priority, 2)) {
+			if (priority > 2) {
 				VecDeque.pushFront(queue, ["audit", 1] satisfies [string, number]);
 			}
 		} else {
@@ -421,12 +419,12 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 		if (true && patternValue3 !== null && true && true && true && (value2 = patternValue3[0][0], true) && (list2 = patternValue3[0][1], true) && (index = patternValue3[0][2], true)) {
 			Vec.push(merged, value2);
 			let next3!: number;
-			let patternValue4: Option<number> = Vec.get(Vec.index(lists, IntegerCrossing.narrowHybrid(list2), panicSite5), IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite6)));
+			let patternValue4: Option<number> = Vec.get(Vec.index(lists, IntegerCrossing.narrowHybrid(list2), panicSite5), IntegerCrossing.narrowHybrid(Usize.add(index, 1, panicSite6)));
 			if (true && patternValue4 !== null && (next3 = patternValue4, true)) {
 				BinaryHeap.push(heap, Reverse.new([
 					next3,
 					list2,
-					Usize.Add.add(index, 1, panicSite7)
+					Usize.add(index, 1, panicSite7)
 				] satisfies [number, number | bigint, number | bigint]));
 			}
 		} else {
@@ -456,9 +454,9 @@ function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, 
 		let columnDelta!: number;
 		const patternValue = item2;
 		true && (rowDelta = patternValue[0], true) && (columnDelta = patternValue[1], true);
-		const nextRow: number = I32.Add.add(I32.cast(row, "usize"), rowDelta, panicSite8);
-		const nextColumn: number = I32.Add.add(I32.cast(column, "usize"), columnDelta, panicSite9);
-		let b: boolean = Cmp.ge(I32.PartialOrd, nextRow, 0) && Cmp.ge(I32.PartialOrd, nextColumn, 0);
+		const nextRow: number = I32.add(I32.cast(row, "usize"), rowDelta, panicSite8);
+		const nextColumn: number = I32.add(I32.cast(column, "usize"), columnDelta, panicSite9);
+		let b: boolean = nextRow >= 0 && nextColumn >= 0;
 		let line!: number[];
 		if (b) {
 			let patternValue2: Option<number[]> = Vec.get(grid, IntegerCrossing.narrowHybrid(Usize.cast(nextRow, "i32")));
@@ -1601,7 +1599,7 @@ function stations(): undefined {
 		let color!: string;
 		const patternValue2 = parameter2;
 		true && (index = patternValue2[0], true) && (color = patternValue2[1], true);
-		return [color, Usize.Add.add(index, 1, panicSite14)] satisfies [string, number | bigint];
+		return [color, Usize.add(index, 1, panicSite14)] satisfies [string, number | bigint];
 	}), Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -1696,10 +1694,7 @@ function sequences(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.retain(numbers, (value: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value, 2, panicSite15), 0);
+		return I32.rem(value, 2, panicSite15) === 0;
 	});
 	Vec.sortUnstableBy(numbers, (left: number, right: number): OrderingType => {
 		return I32.Ord.cmp(right, left);
@@ -1952,7 +1947,7 @@ function sequences(): undefined {
 	let small!: number[];
 	let large!: number[];
 	const patternValue2 = Iter.partition(Vec.intoIter<number>(values, void 0, "positional"), (value3: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value3, 3);
+		return value3 < 3;
 	}, void 0, {
 		size: 4,
 		align: 4,
@@ -2030,7 +2025,7 @@ function sequences(): undefined {
 	const args9: [bigint[], bigint[]] = [Iter.collectVec(Iter.take(Iter.skipWhile(Iter.fromRecordHybrid(fib(), { next: (iterator: Fib) => {
 		return next(iterator);
 	} }), (value4: bigint): boolean => {
-		return Cmp.lt(U64.PartialOrd, value4, 20n);
+		return value4 < 20n;
 	}), IntegerCrossing.narrowHybrid(6)), void 0, {
 		size: 8,
 		align: 8,
@@ -2206,14 +2201,11 @@ function sequences(): undefined {
 	print(v10);
 	let v11!: Arguments;
 	const args21: [number[]] = [Iter.collectVec(Iter.takeWhile(Iter.map(Iter.filter(Range.new<number>(0, 20), (value6: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value6, 2, panicSite24), 0);
+		return I32.rem(value6, 2, panicSite24) === 0;
 	}), (value7: number): number => {
-		return I32.Mul.mul(value7, value7, panicSite25);
+		return I32.mul(value7, value7, panicSite25);
 	}), (value8: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value8, 200);
+		return value8 < 200;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -2240,7 +2232,7 @@ function sequences(): undefined {
 		const s: RangeInclusive<number> = RangeInclusive.new<number>(1, 4, I32);
 		const page2: number = page;
 		return Iter.collectVec(Iter.map(s, (row: number): number => {
-			return I32.Add.add(I32.Mul.mul(page2, 10, panicSite26), row, panicSite26);
+			return I32.add(I32.mul(page2, 10, panicSite26), row, panicSite26);
 		}), void 0, {
 			size: 4,
 			align: 4,
@@ -2267,10 +2259,7 @@ function sequences(): undefined {
 	});
 	let v12!: Arguments;
 	const args23: [number[], number[][]] = [Iter.collectVec(Iter.filter(Iter.copied(Iter.flatten<number[], number>(Vec.iter(pages), "keeps")), (value10: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value10, 2, panicSite27), 0);
+		return I32.rem(value10, 2, panicSite27) === 0;
 	}), void 0, {
 		size: 4,
 		align: 4,

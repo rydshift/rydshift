@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, ToLowercase, ToUppercase, Vec, Cmp, some, unwrapSome, unwinding, Option, Result, RangeInclusive, Range, ref, deref as mirrorDeref, Rc, RefCell, BorrowRefMut, ParseIntError, TryFromIntError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, DefaultHasher, RandomState } from "@rydshift/mirror";
+import { I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, ToLowercase, ToUppercase, Vec, some, unwrapSome, unwinding, Option, Result, RangeInclusive, Range, ref, deref as mirrorDeref, Rc, RefCell, BorrowRefMut, ParseIntError, TryFromIntError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/std_bounds_extra.rs", 54, 33);
 const panicSite1 = Location.at("tooling/testground/src/std_bounds_extra.rs", 75, 11);
@@ -28,6 +28,7 @@ const panicSite20 = Location.at("tooling/testground/src/std_bounds_extra.rs", 29
 const panicSite21 = Location.at("tooling/testground/src/std_bounds_extra.rs", 297, 14);
 const panicSite22 = Location.at("tooling/testground/src/std_bounds_extra.rs", 305, 6);
 const panicSite23 = Location.at("tooling/testground/src/std_bounds_extra.rs", 306, 31);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		if (drop0 !== void 0) {
@@ -1790,7 +1791,7 @@ function conversions(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString[]] = [duplicated<RustString[]>([RustString.from("left"), RustString.from("right")] satisfies RustString[], Vec.Clone(RustString.Clone, void 0, Location.std().slices.arrayCloneElement))] satisfies [RustString[]];
+	const args7: [RustString[]] = [duplicated<RustString[]>([RustString.from("left"), RustString.from("right")] satisfies RustString[], Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)))] satisfies [RustString[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -2181,7 +2182,7 @@ function conversions(): undefined {
 	let small!: Tally;
 	let large!: Tally;
 	const patternValue = Iter.partitionInto<[Tally, Tally], number>(RangeInclusive.new<number>(1, 5, U8), (value2: number): boolean => {
-		return Cmp.lt(U8.PartialOrd, value2, 3);
+		return value2 < 3;
 	}, [impl4.default(), impl4.default()], [impl6, impl6], void 0, void 0, void 0);
 	true && (small = patternValue[0], true) && (large = patternValue[1], true);
 	let numbers!: Tally;

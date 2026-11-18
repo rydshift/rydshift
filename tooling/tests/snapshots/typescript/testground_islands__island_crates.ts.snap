@@ -10,6 +10,7 @@ import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-[cr
 import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/island_crates.rs", 112, 10);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: IslandValue): void {
 	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:0", value);
 }
@@ -466,7 +467,7 @@ function kernels(): undefined {
 		}, (): Remade<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): MapIter<number, [number, number]>;
 		}["call"]> => {
-			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 			return make();
 		});
 	};
@@ -582,7 +583,7 @@ function kernels(): undefined {
 	}]);
 	print(v4);
 	const wide: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value7: number): number => {
-		return F64.Mul.mul(value7, 1.75);
+		return value7 * 1.75;
 	}), void 0, {
 		size: 8,
 		align: 8,

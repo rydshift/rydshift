@@ -132,7 +132,7 @@ export function larger(left: Cell, right: Cell): Cell {
 			{
 				let unwound = false;
 				try {
-					if (Cmp.ge(I64.PartialOrd, Cell.get(left), Cell.get(right))) {
+					if (Cell.get(left) >= Cell.get(right)) {
 						live = false;
 						return left;
 					} else {
@@ -238,10 +238,7 @@ export function parse(label: string, text: string): Result<Cell, string> {
 	return Result.mapErr(held, s2);
 }
 export function holding(label: string, value: bigint): Option<Cell> {
-	const s: boolean = Cmp.ne({
-		...I64.PartialEq,
-		isEq: true
-	}, value, 0n);
+	const s: boolean = value !== 0n;
 	const label2: string = label;
 	return Option.boolThen(s, (): Cell => {
 		return Cell.make(label2, value);
@@ -425,7 +422,7 @@ function handles(): undefined {
 					debugHex: null
 				}]);
 				v2 = format(v3);
-				return Cell.make(v2, I64.Mul.mul(index, 11n, panicSite0));
+				return Cell.make(v2, I64.mul(index, 11n, panicSite0));
 			}), dropGlue0, {
 				size: 32,
 				align: 8,
@@ -749,7 +746,7 @@ function handles(): undefined {
 														let unwound12 = false;
 														try {
 															let v11!: Arguments;
-															const args19: [bigint] = [I64.Add.add(Cell.get(pair.left), Cell.get(pair.right), panicSite2)] satisfies [bigint];
+															const args19: [bigint] = [I64.add(Cell.get(pair.left), Cell.get(pair.right), panicSite2)] satisfies [bigint];
 															const args20: Argument[] = [Fmt.arg(args19[0], I64.Display.fmt)] satisfies Argument[];
 															v11 = Fmt.compose(["pair holds ", "\n"], args20, [{
 																arg: 0,
@@ -1440,7 +1437,7 @@ export function sides(): number {
 	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:355"));
 }
 export function area2(self: Circle): number {
-	return F64.Mul.mul(F64.Mul.mul(self.radius, self.radius), 3);
+	return self.radius * self.radius * 3;
 }
 export function name2(self: Circle): string {
 	const call = Island.begin();

@@ -23,6 +23,7 @@ const panicSite13 = Location.at("tooling/testground/src/places.rs", 227, 9);
 const panicSite14 = Location.at("tooling/testground/src/places.rs", 235, 10);
 const panicSite15 = Location.at("tooling/testground/src/places.rs", 236, 10);
 const panicSite16 = Location.at("tooling/testground/src/places.rs", 242, 19);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite17 = Location.at("tooling/testground/src/places.rs", 246, 25);
 function dropGlue0(value: Rc<RustString>): void {
 	Rc.drop(value);
@@ -58,10 +59,7 @@ export function default_(): Record {
 	} satisfies Record;
 }
 export function eq(self: Record, other: Record): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.score, other.score) && {
+	return self.score === other.score && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.name, other.name);
@@ -1575,11 +1573,11 @@ function values(): undefined {
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]> => {
 		return Closure.remade((): number => {
-			return I32.Mul.mul(referenced, 2, panicSite16);
+			return I32.mul(referenced, 2, panicSite16);
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 			return make();
 		});
 	};
@@ -1593,7 +1591,7 @@ function values(): undefined {
 	const moved: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (): number => {
-		return I32.Add.add(copied2, 1, panicSite17);
+		return I32.add(copied2, 1, panicSite17);
 	};
 	referenced = 8;
 	let v9!: Arguments;

@@ -15,7 +15,9 @@ const panicSite6 = Location.at("tooling/testground/src/std_bounds_tour.rs", 263,
 const panicSite7 = Location.at("tooling/testground/src/std_bounds_tour.rs", 275, 9);
 const panicSite8 = Location.at("tooling/testground/src/std_bounds_tour.rs", 338, 37);
 const panicSite9 = Location.at("tooling/testground/src/std_bounds_tour.rs", 354, 22);
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite10 = Location.at("tooling/testground/src/std_bounds_tour.rs", 365, 5);
+const stdSite1 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const panicSite11 = Location.at("tooling/testground/src/std_bounds_tour.rs", 370, 5);
 function dropGlue0(value: Rc<RustString>): void {
 	Rc.drop(value);
@@ -649,10 +651,7 @@ export function default_(): DefaultBomb {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(index, 2)) {
+	if (index === 2) {
 		Unwind.panicAny("default failed", "[identity]", {
 			literal: "[identity]",
 			formatted: "[identity]"
@@ -689,10 +688,7 @@ export function fmt2(self: RangeEnd, f: Formatter): Result<undefined, FmtError> 
 	return Fmt.debugTupleFieldsFinish(f, "RangeEnd", [self[0]], [I32.Debug]);
 }
 export function eq(self: RangeEnd, other: RangeEnd): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: RangeEnd, other: RangeEnd): Option<OrderingType> {
 	return I32.PartialOrd.partialCmp(self[0], other[0]);
@@ -708,25 +704,16 @@ export function fmt3(self: RangeItem, f: Formatter): Result<undefined, FmtError>
 	return Fmt.debugTupleFieldsFinish(f, "RangeItem", [self[0]], [I16.Debug]);
 }
 export function eq2(self: RangeItem, other: RangeItem): boolean {
-	return {
-		...I16.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function eq3(self: RangeEnd, other: RangeItem): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], I32.cast(other[0], "i16"));
+	return self[0] === I32.cast(other[0], "i16");
 }
 export function partialCmp2(self: RangeEnd, other: RangeItem): Option<OrderingType> {
 	return I32.PartialOrd.partialCmp(self[0], I32.cast(other[0], "i16"));
 }
 export function eq4(self: RangeItem, other: RangeEnd): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(I32.cast(self[0], "i16"), other[0]);
+	return I32.cast(self[0], "i16") === other[0];
 }
 export function partialCmp3(self: RangeItem, other: RangeEnd): Option<OrderingType> {
 	return I32.PartialOrd.partialCmp(I32.cast(self[0], "i16"), other[0]);
@@ -1204,7 +1191,7 @@ function markersAndDefaults(): undefined {
 function borrows(): undefined {
 	const held: RustString = RustString.from("de");
 	let v!: Arguments;
-	const args: [number | bigint, number | bigint] = [Usize.Add.add(Usize.Add.add(length<string>("abc", { asRef: (value: string) => {
+	const args: [number | bigint, number | bigint] = [Usize.add(Usize.add(length<string>("abc", { asRef: (value: string) => {
 		return value;
 	} }), length<RustString>(RustString.from("de"), { asRef: (value: RustString) => {
 		return value.text;
@@ -1307,7 +1294,7 @@ function borrows(): undefined {
 	const boxed: number[] = [10, 20] satisfies number[];
 	let v3!: Arguments;
 	const args5: [number, boolean, boolean] = [
-		I32.Add.add(I32.Add.add(total<number[]>(Vec.made([
+		I32.add(I32.add(total<number[]>(Vec.made([
 			1,
 			2,
 			3
@@ -2174,7 +2161,7 @@ function owners(): undefined {
 	print(v2);
 	const pinnedBox: number = 4;
 	traits<number>(pinnedBox, 6, { clone: (value: number) => {
-		return I32.Clone.clone(value, Location.std().library.boxCloneValue);
+		return I32.Clone.clone(value, Location.stdAt(stdSite0));
 	} }, Pin.Debug(I32.Debug), Pin.Ord({ deref: (value: number) => {
 		return value;
 	} }, I32.Ord), Pin.PartialOrd({ deref: (value: number) => {
@@ -2223,7 +2210,7 @@ function owners(): undefined {
 	let cloned: Tally = impl0.clone(original);
 	cloned.count = 10;
 	const tallies: Tally[] = [{ count: 3 } satisfies Tally] satisfies Tally[];
-	let gathered: Tally[] = Vec.Clone(impl0, void 0, Location.std().slices.arrayCloneElement).clone(tallies);
+	let gathered: Tally[] = Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(tallies);
 	Vec.indexMut(gathered, IntegerCrossing.narrowHybrid(0), panicSite11).v.count = 4;
 	let v4!: Arguments;
 	const args7: [Tally, Tally, Tally, Tally[], Tally[]] = [

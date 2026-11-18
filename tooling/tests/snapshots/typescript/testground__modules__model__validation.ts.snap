@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../../testground.std-locations.ts";
-import { I32, Cmp, panicLiteral, Location } from "@rydshift/mirror";
+import { I32, panicLiteral, Location } from "@rydshift/mirror";
 import type { Reading } from "../model.ts";
 const panicSite0 = Location.at("tooling/testground/src/modules.rs", 151, 25);
 var LIMITCell: {
@@ -29,7 +29,7 @@ export function valid(reading: Reading): boolean {
 	if (!matched) {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	return v || Cmp.le(I32.PartialOrd, I32.abs(reading.value), LIMIT());
+	return v || I32.abs(reading.value) <= LIMIT();
 }
 export function normalized(value: number): number {
 	return I32.clamp(value, I32.neg(LIMIT(), panicSite0), LIMIT());

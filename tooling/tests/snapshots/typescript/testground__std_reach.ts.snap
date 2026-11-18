@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, ref, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, Duration, ParseIntError, Never, TryFromIntError, CharTryFromError, Discriminant, VecDeque, BinaryHeap, PeekMut, Reverse, ExitCode, Iter, Location, Poll, Cow } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, ref, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, Duration, ParseIntError, Never, TryFromIntError, CharTryFromError, Discriminant, VecDeque, BinaryHeap, PeekMut, Reverse, ExitCode, Iter, Location, Poll, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/std_reach.rs", 32, 5);
 const panicSite1 = Location.at("tooling/testground/src/std_reach.rs", 63, 5);
@@ -66,7 +66,7 @@ export function deref(self: Name): string {
 	return self[0].text;
 }
 function doubled(value: number): number {
-	return U32.Mul.mul(value, 2, panicSite0);
+	return U32.mul(value, 2, panicSite0);
 }
 function durationTotal(durations: Option<Duration>[]): Option<Duration> {
 	return Duration.sumSome(Vec.intoIter<Option<Duration>>(durations));
@@ -1354,10 +1354,7 @@ function sums(): undefined {
 	let taken: number = 0;
 	const counted: Option<number> = Iter.sumOptions(Iter.map(Range.new<number>(1, 10), (value4: number): Option<number> => {
 		taken = I32.add(taken, 1, panicSite7);
-		return Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, value4, 3) ? some(value4) : null;
+		return value4 !== 3 ? some(value4) : null;
 	}), U32);
 	let v2!: Arguments;
 	const args3: [Result<number, ParseIntError>, Result<number, RustString>, Option<number>, number] = [

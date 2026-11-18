@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Island, Vec, Cmp, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
+import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Island, Vec, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
 import type { ErrorKind, IoError, FsMetadata, FsDirEntry, Arguments, Argument, SeekFrom } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/files.rs", 15, 31);
 const panicSite1 = Location.at("tooling/testground/src/files.rs", 16, 29);
@@ -82,6 +82,7 @@ const panicSite74 = Location.at("tooling/testground/src/files.rs", 287, 43);
 const panicSite75 = Location.at("tooling/testground/src/files.rs", 297, 51);
 const panicSite76 = Location.at("tooling/testground/src/files.rs", 299, 36);
 const panicSite77 = Location.at("tooling/testground/src/files.rs", 303, 10);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite78 = Location.at("tooling/testground/src/files.rs", 312, 50);
 const panicSite79 = Location.at("tooling/testground/src/files.rs", 333, 31);
 function dropGlue0(value: FsFile): void {
@@ -1462,7 +1463,7 @@ function directories(base2: number[]): undefined {
 		const args7: [Cow<string, RustString>, boolean, boolean, RustString] = [
 			OsStr.toStringLossyHeld(Fs.dirEntryFileName(entry2)),
 			Fs.fileTypeIsDir(kind),
-			Cmp.gt(U64.PartialOrd, Fs.metadataLen(Result.unwrap(Fs.dirEntryMetadata(entry2), Io.Debug, panicSite62)), 0n) || Fs.fileTypeIsDir(kind),
+			Fs.metadataLen(Result.unwrap(Fs.dirEntryMetadata(entry2), Io.Debug, panicSite62)) > 0n || Fs.fileTypeIsDir(kind),
 			shown(base2, Fs.dirEntryPath(entry2))
 		] satisfies [Cow<string, RustString>, boolean, boolean, RustString];
 		const args8: Argument[] = [
@@ -2069,6 +2070,6 @@ export function main(): undefined {
 const pointed$[crate]_60616: {
 	"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
-	return Result.unwrap(argument0_, Io.Debug, Location.std().library.fnMutCallMut);
+	return Result.unwrap(argument0_, Io.Debug, Location.stdAt(stdSite0));
 };
 Island.registerValue("[crate]:60616", pointed$[crate]_60616);

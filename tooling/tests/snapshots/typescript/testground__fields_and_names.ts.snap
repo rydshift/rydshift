@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range as MirrorRange, deref, Ordering, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range as MirrorRange, deref, Ordering, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./fields_and_names/helpers.ts";
 const panicSite0 = Location.at("tooling/testground/src/fields_and_names.rs", 21, 32);
@@ -687,7 +687,7 @@ export function next3(self: Countdown): Option<number> {
 	}
 	const value: number = unwrapSome<number>(try_);
 	self[0] = value;
-	return Cmp.gt(U8.PartialOrd, current, 0) ? some(current) : null;
+	return current > 0 ? some(current) : null;
 }
 type Slot<
 	I,
@@ -1848,13 +1848,7 @@ export function clone2(self: Range): Range {
 	} satisfies Range;
 }
 export function eq(self: Range, other: Range): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.low, other.low) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.high, other.high);
+	return self.low === other.low && self.high === other.high;
 }
 function format(value: number): RustString {
 	let v!: RustString;
@@ -1890,7 +1884,7 @@ function runtimeNamesAsLocals(input: string): Result<number, RustString> {
 		return err(try_.error);
 	}
 	const parsed: number = try_.value;
-	const total: number = I32.Add.add(I32.Add.add(parsed, panic, panicSite5), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite5);
+	const total: number = I32.add(I32.add(parsed, panic, panicSite5), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite5);
 	return ok(total);
 }
 function firstUse(): number {
@@ -1899,13 +1893,13 @@ function firstUse(): number {
 function localBesideAnImport(): number {
 	const helper2: number = 100;
 	const scale: number = 2;
-	return I32.Add.add(I32.Add.add(helper2, helper(), panicSite6), scale2(scale), panicSite6);
+	return I32.add(I32.add(helper2, helper(), panicSite6), scale2(scale), panicSite6);
 }
 function compilerShapedNames(): number {
 	const dictionary0_: number = 1;
 	const argument: number = 2;
-	const argument_2: number = I32.Add.add(argument, 3, panicSite7);
-	const argument_3: number = I32.Mul.mul(argument_2, 2, panicSite8);
+	const argument_2: number = I32.add(argument, 3, panicSite7);
+	const argument_3: number = I32.mul(argument_2, 2, panicSite8);
 	const ordering: number = 4;
 	const matched: number = 5;
 	const value: number = Iter.sum(Iter.map(Vec.iter([
@@ -1924,7 +1918,7 @@ function compilerShapedNames(): number {
 	}
 	if (!matched2 && (false || true && patternValue === Ordering.Equal || true && patternValue === Ordering.Greater)) {
 		matched2 = true;
-		return I32.Add.add(value, ordering, panicSite10);
+		return I32.add(value, ordering, panicSite10);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -1955,7 +1949,7 @@ function repeated(value: number, N_: number | bigint): [number[], number | bigin
 	const repeat: number = value;
 	return [Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
 		return repeat;
-	}), Usize.Mul.mul(N_, 2, panicSite11)] satisfies [number[], number | bigint];
+	}), Usize.mul(N_, 2, panicSite11)] satisfies [number[], number | bigint];
 }
 function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
 	readonly clone: (value: Parameter0, at?: Location) => Parameter0;
@@ -1970,16 +1964,13 @@ function labels(): number {
 		const row: number = item;
 		loop2: for (const item2 of MirrorRange.new<number>(0, 4)) {
 			const column: number = item2;
-			if (Cmp.gt(I32.PartialOrd, column, row)) {
+			if (column > row) {
 				continue loop;
 			}
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(row, 3)) {
+			if (row === 3) {
 				break loop;
 			}
-			total = I32.add(total, I32.Add.add(I32.Mul.mul(row, 10, panicSite12), column, panicSite12), panicSite13);
+			total = I32.add(total, I32.add(I32.mul(row, 10, panicSite12), column, panicSite12), panicSite13);
 		}
 	}
 	return total;

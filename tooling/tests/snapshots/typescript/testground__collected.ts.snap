@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, unwinding, Option, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, unwrapSome, panicArguments, unwinding, Option, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter } from "@rydshift/mirror";
 import { drop as drop_2, drop_4, ticks } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -320,10 +320,7 @@ export function fromIter5<
 				try {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const item2: number | bigint = item;
-						if ({
-							...Usize.PartialEq,
-							isEq: true
-						}.eq(item2, 0)) {
+						if (item2 === 0) {
 							panicArguments(Fmt.compose(["a zero"], [], []), panicSite0);
 						}
 						total = Usize.add(total, item2, panicSite1);
@@ -943,7 +940,7 @@ function firstOver(values: Tick[], limit: number): Option<number> {
 						{
 							let unwound = false;
 							try {
-								if (Cmp.gt(U8.PartialOrd, value[0], limit)) {
+								if (value[0] > limit) {
 									return some(value[0]);
 								}
 								let v!: Arguments;
@@ -1039,10 +1036,7 @@ function keepOdd(values: Tick[]): Tick[] {
 								{
 									let unwound = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(U8.rem(value[0], 2, panicSite3), 1)) {
+										if (U8.rem(value[0], 2, panicSite3) === 1) {
 											const s: Tick[] = kept;
 											live3 = false;
 											Vec.push(s, value);
@@ -1313,10 +1307,7 @@ function loops(): undefined {
 						{
 							let unwound6 = false;
 							try {
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(value3[0], 61)) {
+								if (value3[0] === 61) {
 									break loop3;
 								}
 							} catch (thrown6) {
@@ -1371,10 +1362,7 @@ function loops(): undefined {
 													{
 														let unwound7 = false;
 														try {
-															if ({
-																...U8.PartialEq,
-																isEq: true
-															}.eq(inner[0], 81)) {
+															if (inner[0] === 81) {
 																continue loop4;
 															}
 															let v6!: Arguments;
@@ -1589,10 +1577,7 @@ export function panicCaseLoopBody(): undefined {
 				{
 					let unwound = false;
 					try {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(value[0], 91)) {
+						if (value[0] === 91) {
 							let v!: Arguments;
 							const args: [number] = [value[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];

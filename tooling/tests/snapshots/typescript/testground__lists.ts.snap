@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, Cmp, unwinding, Option, Tuple, RefRecord, Ordering, Discriminant, LinkedList, Iter, IterDebug, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, unwinding, Option, Tuple, RefRecord, Ordering, Discriminant, LinkedList, Iter, IterDebug, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/lists.rs", 40, 9);
 const panicSite1 = Location.at("tooling/testground/src/lists.rs", 55, 9);
@@ -429,10 +429,7 @@ function methods(): undefined {
 	}]);
 	print(v9);
 	LinkedList.retainMut(list, (value3: Ref<number>): boolean => {
-		return Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, value3.v, 10);
+		return value3.v !== 10;
 	});
 	let v10!: Arguments;
 	const args19: [LinkedList<number>] = [list] satisfies [LinkedList<number>];
@@ -715,10 +712,7 @@ function compared(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [boolean] = [{
-		...U64.PartialEq,
-		isEq: true
-	}.eq(hashed<LinkedList<number>>(first, LinkedList.Hash(I32.Hash)), hashed<LinkedList<number>>(LinkedList.Clone(I32.Clone).clone(first), LinkedList.Hash(I32.Hash)))] satisfies [boolean];
+	const args3: [boolean] = [hashed<LinkedList<number>>(first, LinkedList.Hash(I32.Hash)) === hashed<LinkedList<number>>(LinkedList.Clone(I32.Clone).clone(first), LinkedList.Hash(I32.Hash))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,

@@ -8,6 +8,7 @@ import { impl0 as impl0_2, drop as drop_3, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/owned_containers.rs", 33, 9);
 const panicSite1 = Location.at("tooling/testground/src/owned_containers.rs", 68, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite2 = Location.at("tooling/testground/src/owned_containers.rs", 83, 13);
 const panicSite3 = Location.at("tooling/testground/src/owned_containers.rs", 93, 13);
 const panicSite4 = Location.at("tooling/testground/src/owned_containers.rs", 120, 14);
@@ -15,6 +16,7 @@ const panicSite5 = Location.at("tooling/testground/src/owned_containers.rs", 148
 const panicSite6 = Location.at("tooling/testground/src/owned_containers.rs", 151, 21);
 const panicSite7 = Location.at("tooling/testground/src/owned_containers.rs", 159, 25);
 const panicSite8 = Location.at("tooling/testground/src/owned_containers.rs", 166, 20);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite9 = Location.at("tooling/testground/src/owned_containers.rs", 202, 9);
 const panicSite10 = Location.at("tooling/testground/src/owned_containers.rs", 210, 5);
 const panicSite11 = Location.at("tooling/testground/src/owned_containers.rs", 216, 5);
@@ -196,7 +198,7 @@ type Square = {
 	0: number;
 };
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0], panicSite0);
+	return U32.mul(self[0], self[0], panicSite0);
 }
 export function name(self: Square): string {
 	return "square";
@@ -400,7 +402,7 @@ const Holder = {
 				{
 					let unwound = false;
 					try {
-						once(panicSite1, Location.std().library.fnOnceCallOnce);
+						once(panicSite1, Location.stdAt(stdSite0));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -485,7 +487,7 @@ export function drop_2<Call extends {
 				{
 					let unwound = false;
 					try {
-						once(panicSite2, Location.std().library.fnOnceCallOnce);
+						once(panicSite2, Location.stdAt(stdSite0));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -1489,7 +1491,7 @@ function objects(): undefined {
 				let unwound6 = false;
 				try {
 					let v!: Arguments;
-					const args: [number] = [U32.Add.add(describe(first), describe(second), panicSite8)] satisfies [number];
+					const args: [number] = [U32.add(describe(first), describe(second), panicSite8)] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,
@@ -1886,7 +1888,7 @@ function callables(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([normal2]);
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([normal2]);
 					return make(made2[0]);
 				});
 			};
@@ -1920,7 +1922,7 @@ function callables(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: Location, traitCaller?: Location): undefined;
 						}["call"]> => {
-							const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([ignored2]);
+							const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([ignored2]);
 							return make2(made3[0]);
 						});
 					};
@@ -1954,7 +1956,7 @@ function callables(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: Location, traitCaller?: Location): undefined;
 								}["call"]> => {
-									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([dropped2]);
+									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([dropped2]);
 									return make3(made4[0]);
 								});
 							};
@@ -2057,7 +2059,7 @@ export function panicCaseCallableRun(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([loud2]);
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([loud2]);
 					return make(made2[0]);
 				});
 			};
@@ -2110,7 +2112,7 @@ export function panicCaseCallableHolder(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([loud2]);
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([loud2]);
 					return make(made2[0]);
 				});
 			};
@@ -2175,7 +2177,7 @@ export function panicCaseCallableDestructor(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([loud2]);
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([loud2]);
 					return make(made2[0]);
 				});
 			};

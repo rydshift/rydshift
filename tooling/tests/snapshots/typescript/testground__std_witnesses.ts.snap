@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, panicLiteral, unwinding, Option, Tuple, RangeFrom, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, PeekMut, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, panicLiteral, unwinding, Option, Tuple, RangeFrom, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, PeekMut, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, AtomicOrderingType, SortLayout, ArrayIter, UncountedIter } from "@rydshift/mirror";
 import { impl30, impl32, impl35, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -346,7 +346,7 @@ function read<T>(lent2: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return I32.Mul.mul(dictionary1.deref(lent2), 10, panicSite3);
+			return I32.mul(dictionary1.deref(lent2), 10, panicSite3);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2266,10 +2266,7 @@ function witnesses(): undefined {
 											}]);
 											print(v17);
 											let v18!: Arguments;
-											const args35: [boolean] = [{
-												...U64.PartialEq,
-												isEq: true
-											}.eq(hashed<AtomicOrderingType>(AtomicOrdering.Acquire, AtomicOrdering.Hash), hashed<AtomicOrderingType>(AtomicOrdering.Acquire, AtomicOrdering.Hash))] satisfies [boolean];
+											const args35: [boolean] = [hashed<AtomicOrderingType>(AtomicOrdering.Acquire, AtomicOrdering.Hash) === hashed<AtomicOrderingType>(AtomicOrdering.Acquire, AtomicOrdering.Hash)] satisfies [boolean];
 											const args36: Argument[] = [Fmt.arg(args35[0], Bool.Display.fmt)] satisfies Argument[];
 											v18 = Fmt.compose(["ordering ", "\n"], args36, [{
 												arg: 0,
@@ -2477,10 +2474,7 @@ export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Line" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Dot" ? 0 : enum_2.tag === "Line" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -2943,10 +2937,7 @@ function lent(): undefined {
 	let again: DefaultHasher = DefaultHasher.new();
 	U8.Hash.hash(3, again);
 	let v6!: Arguments;
-	const args11: [boolean] = [{
-		...U64.PartialEq,
-		isEq: true
-	}.eq(Hasher.finish(hasher), Hasher.finish(again))] satisfies [boolean];
+	const args11: [boolean] = [Hasher.finish(hasher) === Hasher.finish(again)] satisfies [boolean];
 	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,

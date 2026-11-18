@@ -6,6 +6,7 @@ import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island
 import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, HashDrain, Remade } from "@rydshift/mirror";
 import { reset, panicAfter, hashed, impl17, impl19, drop_3, counted, tagged, drop_4, measured } from "./hash_tables.ts";
 import type { Counted, Value } from "./hash_tables.ts";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite0 = Location.at("tooling/testground/src/table_growth.rs", 36, 18);
 const panicSite1 = Location.at("tooling/testground/src/table_growth.rs", 66, 40);
 const panicSite2 = Location.at("tooling/testground/src/table_growth.rs", 79, 32);
@@ -70,10 +71,7 @@ export function assertFieldsAreEq(self: Tiny): undefined {
 	return;
 }
 export function eq(self: Tiny, other: Tiny): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function hash<H>(self: Tiny, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	hashed();
@@ -211,7 +209,7 @@ function growth(): undefined {
 						}, (): Remade<{
 							"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]> => {
-							const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+							const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 							return make();
 						});
 					};
@@ -233,7 +231,7 @@ function growth(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+					const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 					return make2();
 				});
 			};

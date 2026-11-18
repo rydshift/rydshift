@@ -6,9 +6,11 @@ import { I32, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, 
 import type { Arguments, Argument, Ref, Poll, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop, PANIC_ON, impl28, drop_3 } from "./kit.ts";
 import type { Loud, Cloned } from "./kit.ts";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite0 = Location.at("tooling/testground/src/closure_ownership.rs", 27, 32);
 const panicSite1 = Location.at("tooling/testground/src/closure_ownership.rs", 58, 5);
 const panicSite2 = Location.at("tooling/testground/src/closure_ownership.rs", 62, 17);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite3 = Location.at("tooling/testground/src/closure_ownership.rs", 63, 25);
 const panicSite4 = Location.at("tooling/testground/src/closure_ownership.rs", 64, 13);
 const panicSite5 = Location.at("tooling/testground/src/closure_ownership.rs", 64, 21);
@@ -135,7 +137,7 @@ function parts(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): Loud;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([handed2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([handed2]);
 					return make(made[0]);
 				});
 			};
@@ -174,7 +176,7 @@ function parts(): undefined {
 							}
 							const t: Loud = v2;
 							tmp = t;
-							const args: [number | bigint] = [Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(t[0])), IntegerCrossing.wideHybrid(Str.len(handed.second[0])), panicSite0)] satisfies [number | bigint];
+							const args: [number | bigint] = [Usize.add(IntegerCrossing.wideHybrid(Str.len(t[0])), IntegerCrossing.wideHybrid(Str.len(handed.second[0])), panicSite0)] satisfies [number | bigint];
 							const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 							v = Fmt.compose(["handed back ", "\n"], args2, [{
 								arg: 0,
@@ -224,7 +226,7 @@ function parts(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 								}["call"]> => {
-									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([kept2]);
+									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([kept2]);
 									return make2(made2[0]);
 								});
 							};
@@ -307,7 +309,7 @@ function parts(): undefined {
 												}), (): Remade<{
 													"call"(caller0?: Location, traitCaller?: Location): undefined;
 												}["call"]> => {
-													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([consumed2]);
+													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([consumed2]);
 													return make3(made3[0]);
 												});
 											};
@@ -373,7 +375,7 @@ function parts(): undefined {
 																}), (): Remade<{
 																	"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 																}["call"]> => {
-																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([early2]);
+																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([early2]);
 																	return make4(made4[0]);
 																});
 															};
@@ -442,7 +444,7 @@ function parts(): undefined {
 																				}), (): Remade<{
 																					"call"(caller0?: Location, traitCaller?: Location): string;
 																				}["call"]> => {
-																					const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([both2]);
+																					const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([both2]);
 																					return make5(made5[0]);
 																				});
 																			};
@@ -467,7 +469,7 @@ function parts(): undefined {
 																						}), (): Remade<{
 																							"call"(caller0?: Location, traitCaller?: Location): string;
 																						}["call"]> => {
-																							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([both3]);
+																							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([both3]);
 																							return make6(made6[0]);
 																						});
 																					};
@@ -707,7 +709,7 @@ function parts(): undefined {
 	}
 }
 function total(values: [Cloned, Cloned, Cloned]): number {
-	return U32.Add.add(U32.Add.add(values[0][0], values[1][0], panicSite1), values[2][0], panicSite1);
+	return U32.add(U32.add(values[0][0], values[1][0], panicSite1), values[2][0], panicSite1);
 }
 function twice<F extends {
 	"call"(caller0?: Location, traitCaller?: Location): number;
@@ -723,7 +725,7 @@ function twice<F extends {
 				return call;
 			}, (value: F) => {
 				call = value;
-			}))(panicSite2, Location.std().library.fnMutCallMut);
+			}))(panicSite2, Location.stdAt(stdSite1));
 			let copy: F = dictionary2.clone(call, panicSite3);
 			{
 				let unwound = false;
@@ -734,12 +736,12 @@ function twice<F extends {
 							return call;
 						}, (value2: F) => {
 							call = value2;
-						}))(panicSite4, Location.std().library.fnMutCallMut),
+						}))(panicSite4, Location.stdAt(stdSite1)),
 						deref(ref(() => {
 							return copy;
 						}, (value3: F) => {
 							copy = value3;
-						}))(panicSite5, Location.std().library.fnMutCallMut)
+						}))(panicSite5, Location.stdAt(stdSite1))
 					] satisfies [number, number, number];
 				} catch (thrown) {
 					unwound = true;
@@ -823,7 +825,7 @@ function clones(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): RustString;
 		}["call"]> => {
-			const made: [number, RustString] = Tuple.Clone<[number, RustString]>([U32.Clone, RustString.Clone], [void 0, void 0], Location.std().library.closureCloneCapture).clone([count2, tag2]);
+			const made: [number, RustString] = Tuple.Clone<[number, RustString]>([U32.Clone, RustString.Clone], [void 0, void 0], Location.stdAt(stdSite0)).clone([count2, tag2]);
 			return make(made[0], made[1]);
 		});
 	};
@@ -938,7 +940,7 @@ function clones(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count3]);
+			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count3]);
 			return make2(made2[0]);
 		});
 	};
@@ -1003,7 +1005,7 @@ function clones(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): RustString;
 		}["call"]> => {
-			const made3: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([label2]);
+			const made3: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite0)).clone([label2]);
 			return make3(made3[0]);
 		});
 	};
@@ -1063,7 +1065,7 @@ function clones(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): number;
 				}["call"]> => {
-					const made4: [Cloned] = Tuple.Clone<[Cloned]>([impl28], [dropGlue2], Location.std().library.closureCloneCapture).clone([owned2]);
+					const made4: [Cloned] = Tuple.Clone<[Cloned]>([impl28], [dropGlue2], Location.stdAt(stdSite0)).clone([owned2]);
 					return make4(made4[0]);
 				});
 			};
@@ -1244,7 +1246,7 @@ function clones(): undefined {
 												dropGlue2,
 												dropGlue2,
 												dropGlue2
-											])], [dropGlue3], Location.std().library.closureCloneCapture).clone([values2]);
+											])], [dropGlue3], Location.stdAt(stdSite0)).clone([values2]);
 											return make5(made5[0]);
 										});
 									};
@@ -1295,7 +1297,7 @@ function clones(): undefined {
 													const reads: {
 														"call"(caller0?: Location, traitCaller?: Location): number;
 													}["call"] = (): number => {
-														return I32.Add.add(shared, 1, panicSite9);
+														return I32.add(shared, 1, panicSite9);
 													};
 													let v12!: Arguments;
 													const args15: [number, number] = [reads(), duplicate<{
@@ -2119,7 +2121,7 @@ export function panicCasePartUnwinds(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([unwound2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([unwound2]);
 					return make(made[0]);
 				});
 			};
@@ -2247,7 +2249,7 @@ export function panicCaseClonePanics(): undefined {
 						second2,
 						third2
 					] satisfies [Cloned, Cloned, Cloned];
-					return U32.Add.add(U32.Add.add(all[0][0], all[1][0], panicSite14), all[2][0], panicSite14);
+					return U32.add(U32.add(all[0][0], all[1][0], panicSite14), all[2][0], panicSite14);
 				}, (): void => {
 					if (owned) {
 						dropGlue2(first2);
@@ -2269,7 +2271,7 @@ export function panicCaseClonePanics(): undefined {
 						dropGlue2,
 						dropGlue2,
 						dropGlue2
-					], Location.std().library.closureCloneCapture).clone([
+					], Location.stdAt(stdSite0)).clone([
 						first2,
 						second2,
 						third2
@@ -2466,7 +2468,7 @@ export function panicCaseTupleClonePanics(): undefined {
 						dropGlue2,
 						dropGlue2,
 						dropGlue2
-					])], [dropGlue3], Location.std().library.closureCloneCapture).clone([values2]);
+					])], [dropGlue3], Location.stdAt(stdSite0)).clone([values2]);
 					return make(made[0]);
 				});
 			};

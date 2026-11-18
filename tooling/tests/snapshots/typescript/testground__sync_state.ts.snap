@@ -6,7 +6,9 @@ import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, Atomi
 import type { Arguments, Argument, Ref, Formatter, FmtError, AtomicType, AtomicOrderingType, Remade } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_5 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/sync_state.rs", 39, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/sync_state.rs", 46, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite2 = Location.at("tooling/testground/src/sync_state.rs", 50, 5);
 const panicSite3 = Location.at("tooling/testground/src/sync_state.rs", 54, 5);
 const panicSite4 = Location.at("tooling/testground/src/sync_state.rs", 61, 9);
@@ -16,6 +18,7 @@ const panicSite7 = Location.at("tooling/testground/src/sync_state.rs", 89, 48);
 const panicSite8 = Location.at("tooling/testground/src/sync_state.rs", 90, 56);
 const panicSite9 = Location.at("tooling/testground/src/sync_state.rs", 101, 54);
 const panicSite10 = Location.at("tooling/testground/src/sync_state.rs", 121, 9);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite11 = Location.at("tooling/testground/src/sync_state.rs", 177, 80);
 const panicSite12 = Location.at("tooling/testground/src/sync_state.rs", 178, 70);
 const panicSite13 = Location.at("tooling/testground/src/sync_state.rs", 230, 35);
@@ -142,7 +145,7 @@ function callDeref<
 } & {
 	readonly Target_drop?: ((value: Callable) => void) | undefined;
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
-	return dictionary2.deref(wrapped)(input, panicSite0, Location.std().library.fnCall);
+	return dictionary2.deref(wrapped)(input, panicSite0, Location.stdAt(stdSite0));
 }
 function callDerefMut<
 	Wrapped,
@@ -156,13 +159,13 @@ function callDerefMut<
 } & {
 	readonly Target_drop?: ((value: Callable) => void) | undefined;
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
-	return deref(dictionary2.derefMut(wrapped))(input, panicSite1, Location.std().library.fnMutCallMut);
+	return deref(dictionary2.derefMut(wrapped))(input, panicSite1, Location.stdAt(stdSite1));
 }
 function plusFour(input: number): number {
-	return U8.Add.add(input, 4, panicSite2);
+	return U8.add(input, 4, panicSite2);
 }
 function plusFive(input: number): number {
-	return U8.Add.add(input, 5, panicSite3);
+	return U8.add(input, 5, panicSite3);
 }
 function unwindSafety(): undefined {
 	let place: number = 1;
@@ -452,12 +455,12 @@ function unwindSafety(): undefined {
 			const closure: AssertUnwindSafe<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"]> = AssertUnwindSafe.new((input: number): number => {
-				return U8.Add.add(input, 2, panicSite7);
+				return U8.add(input, 2, panicSite7);
 			});
 			let closureMut: AssertUnwindSafe<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"]> = AssertUnwindSafe.new((input2: number): number => {
-				return U8.Add.add(input2, 3, panicSite8);
+				return U8.add(input2, 3, panicSite8);
 			});
 			const function_: AssertUnwindSafe<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -581,7 +584,7 @@ function unwindSafety(): undefined {
 			const closureField: AssertUnwindSafe<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"]> = AssertUnwindSafe.new((input3: number): number => {
-				return U8.Add.add(input3, 6, panicSite9);
+				return U8.add(input3, 6, panicSite9);
 			});
 			const readClosure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -760,7 +763,7 @@ function unwindSafety(): undefined {
 								debugHex: null
 							}]);
 							print(v10);
-							return U8.Add.add(input4, 7, panicSite10);
+							return U8.add(input4, 7, panicSite10);
 						}, (): void => {
 							if (owned) {
 								dropGlue0(marker2);
@@ -768,7 +771,7 @@ function unwindSafety(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([marker2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([marker2]);
 							return make(made[0]);
 						});
 					};
@@ -1263,10 +1266,10 @@ function atomics(): undefined {
 	let v6!: Arguments;
 	const args11: [Result<number, number>, number, Result<number, number>] = [
 		Atomic.fetchUpdate(updated, AtomicOrdering.SeqCst, AtomicOrdering.Acquire, (value: number): Option<number> => {
-			return some(I16.Add.add(value, 2, panicSite11));
+			return some(I16.add(value, 2, panicSite11));
 		}),
 		Atomic.update(updated, AtomicOrdering.Relaxed, AtomicOrdering.Relaxed, (value2: number): number => {
-			return I16.Mul.mul(value2, 2, panicSite12);
+			return I16.mul(value2, 2, panicSite12);
 		}),
 		Atomic.tryUpdate(updated, AtomicOrdering.Release, AtomicOrdering.Relaxed, (_: number): Option<number> => {
 			return null;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, ToLowercase, Vec, Cmp, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, ToLowercase, Vec, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Peekable, SortLayout, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
 import { impl28, drop_3 } from "./kit.ts";
 import type { Cloned } from "./kit.ts";
@@ -12,11 +12,13 @@ const panicSite2 = Location.at("tooling/testground/src/cloned_iterators.rs", 40,
 const panicSite3 = Location.at("tooling/testground/src/cloned_iterators.rs", 48, 13);
 const panicSite4 = Location.at("tooling/testground/src/cloned_iterators.rs", 56, 13);
 const panicSite5 = Location.at("tooling/testground/src/cloned_iterators.rs", 57, 13);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite6 = Location.at("tooling/testground/src/cloned_iterators.rs", 91, 10);
 const panicSite7 = Location.at("tooling/testground/src/cloned_iterators.rs", 115, 22);
 const panicSite8 = Location.at("tooling/testground/src/cloned_iterators.rs", 116, 25);
 const panicSite9 = Location.at("tooling/testground/src/cloned_iterators.rs", 123, 48);
 const panicSite10 = Location.at("tooling/testground/src/cloned_iterators.rs", 127, 56);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite11 = Location.at("tooling/testground/src/cloned_iterators.rs", 166, 89);
 const panicSite12 = Location.at("tooling/testground/src/cloned_iterators.rs", 185, 38);
 const panicSite13 = Location.at("tooling/testground/src/cloned_iterators.rs", 199, 33);
@@ -302,11 +304,11 @@ function cycles(): undefined {
 	}["call"]> => {
 		return Closure.remade((value2: number): number => {
 			count2 = I32.add(count2, 1, panicSite4);
-			return I32.Add.add(I32.Mul.mul(value2, 10, panicSite5), count2, panicSite5);
+			return I32.add(I32.mul(value2, 10, panicSite5), count2, panicSite5);
 		}, (): Remade<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count2]);
 			return make(made[0]);
 		});
 	};
@@ -817,10 +819,7 @@ function adapters(): undefined {
 	let filtered: FilterIter<number | bigint> = Iter.filter(Iter.map(Vec.iter(values), (value: number | bigint): number | bigint => {
 		return Usize.mul(value, 3, panicSite7);
 	}), (value2: number | bigint): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(value2, 2, panicSite8), 0);
+		return Usize.rem(value2, 2, panicSite8) === 0;
 	});
 	Iter.next(filtered);
 	let v!: Arguments;
@@ -875,7 +874,7 @@ function adapters(): undefined {
 		let value3!: number | bigint;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (value3 = patternValue[1], true);
-		return Usize.add(Usize.Mul.mul(index, 100, panicSite9), value3, panicSite9);
+		return Usize.add(Usize.mul(index, 100, panicSite9), value3, panicSite9);
 	}), {
 		next: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
 			return Iter.next(iterator);
@@ -1099,7 +1098,7 @@ function adapters(): undefined {
 				});
 			});
 		}
-	}, Iter.cloneFlatten<number[], number>(Iter.cloneVecArray<number[]>(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), Iter.cloneVecArray<number>(I32.Clone)), {
+	}, Iter.cloneFlatten<number[], number>(Iter.cloneVecArray<number[]>(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1))), Iter.cloneVecArray<number>(I32.Clone)), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1210,9 +1209,9 @@ function adapters(): undefined {
 	}]);
 	print(v8);
 	let taken: SkipWhileIter<number | bigint> = Iter.skipWhile(Iter.takeWhile(Iter.copied(Vec.iter(values)), (value7: number | bigint): boolean => {
-		return Cmp.lt(Usize.PartialOrd, value7, 5);
+		return value7 < 5;
 	}), (value8: number | bigint): boolean => {
-		return Cmp.lt(Usize.PartialOrd, value8, 2);
+		return value8 < 2;
 	});
 	Iter.next(taken);
 	let v9!: Arguments;
@@ -1313,7 +1312,7 @@ function adapters(): undefined {
 	}]);
 	print(v11);
 	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): Option<number> => {
-		return Cmp.lt(I32.PartialOrd, value11, 50) ? some(I32.mul(value11, 3, panicSite11)) : null;
+		return value11 < 50 ? some(I32.mul(value11, 3, panicSite11)) : null;
 	});
 	Iter.next(successors);
 	let repeated: RepeatNIter<number> = Iter.repeatN(7, IntegerCrossing.narrowHybrid(3), I32.Clone);
@@ -2499,7 +2498,7 @@ function ends(): undefined {
 						let unwound2 = false;
 						try {
 							s2 = (item: Cloned): Option<Cloned> => {
-								return some({ 0: U32.Add.add(item[0], 1, panicSite17) } satisfies Cloned);
+								return some({ 0: U32.add(item[0], 1, panicSite17) } satisfies Cloned);
 							};
 							live4 = false;
 						} catch (thrown2) {

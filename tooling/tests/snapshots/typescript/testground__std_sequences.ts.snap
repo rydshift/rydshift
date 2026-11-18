@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, Cmp, some, ok, err, panicArguments, unwinding, Option, Result, ref, RefRecord, Never, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, ref, RefRecord, Never, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter, RepeatIter, RepeatNIter, MapIter } from "@rydshift/mirror";
 import { Brittle, impl10, impl12, impl13, impl15, impl16, impl18, impl19, drop_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_sequences.rs", 16, 9);
@@ -2485,10 +2485,7 @@ const closureOf$[crate]_207370 = (stopAt2: number | bigint): {
 		let name!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		const s: boolean = Cmp.ne({
-			...Usize.PartialEq,
-			isEq: true
-		}, index, stopAt3);
+		const s: boolean = index !== stopAt3;
 		const name2: string = name;
 		return Option.boolThen(s, (): Brittle => {
 			return quiet(name2);
@@ -2512,10 +2509,7 @@ const closureOf$[crate]_207395 = (stopAt2: number | bigint): {
 		let name!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(index, stopAt3)) {
+		if (index === stopAt3) {
 			return err(quiet("stopping error"));
 		} else {
 			return ok(quiet(name));
@@ -2539,10 +2533,7 @@ const closureOf$[crate]_207424 = (stopAt2: number | bigint): {
 		let name!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		const s: boolean = Cmp.ne({
-			...Usize.PartialEq,
-			isEq: true
-		}, index, stopAt3);
+		const s: boolean = index !== stopAt3;
 		const name2: string = name;
 		return Option.boolThen(s, (): [number | bigint, Brittle] => {
 			return [index, quiet(name2)] satisfies [number | bigint, Brittle];

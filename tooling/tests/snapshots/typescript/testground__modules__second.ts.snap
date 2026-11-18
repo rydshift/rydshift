@@ -11,7 +11,7 @@ var OFFSETCell: {
 } | undefined;
 export function OFFSET(): number {
 	if (OFFSETCell === void 0) {
-		OFFSETCell = { v: U32.Add.add(BASE(), 1, panicSite0) };
+		OFFSETCell = { v: U32.add(BASE(), 1, panicSite0) };
 	}
 	return OFFSETCell.v;
 }

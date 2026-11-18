@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, ErasedIteratorRecord, ControlFlow, Ref, Formatter, SliceMut, FmtError, SortLayout, ArrayIter, MapIter, ZipIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/iteration.rs", 62, 14);
 const panicSite1 = Location.at("tooling/testground/src/iteration.rs", 66, 11);
@@ -18,6 +18,7 @@ const panicSite10 = Location.at("tooling/testground/src/iteration.rs", 220, 15);
 const panicSite11 = Location.at("tooling/testground/src/iteration.rs", 221, 15);
 const panicSite12 = Location.at("tooling/testground/src/iteration.rs", 224, 32);
 const panicSite13 = Location.at("tooling/testground/src/iteration.rs", 270, 27);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite14 = Location.at("tooling/testground/src/iteration.rs", 288, 60);
 function dropGlue0<Item>(value: Item[], drop0?: (value: Item) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -577,7 +578,7 @@ function zipped<
 function total(values: number[]): number {
 	let iterator: ArrayIter<number> = Vec.iter<number>(values);
 	const first: number = Option.unwrapOr(Option.copied(Iter.next(iterator)), 0);
-	return I32.Add.add(first, Iter.sum(iterator, I32), panicSite2);
+	return I32.add(first, Iter.sum(iterator, I32), panicSite2);
 }
 function bump(values: number[]): undefined {
 	loop: for (const item of Vec.iterMut<number>(values)) {
@@ -614,10 +615,7 @@ function protocol(): undefined {
 		return next(iterator);
 	} }))) {
 		const value: number = item2;
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value, 3)) {
+		if (value === 3) {
 			break loop2;
 		}
 	}
@@ -639,7 +637,7 @@ function protocol(): undefined {
 	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} }), (value2: number): number => {
-		return U32.Mul.mul(value2, 2, panicSite4);
+		return U32.mul(value2, 2, panicSite4);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -693,10 +691,7 @@ function protocol(): undefined {
 			return tryFold(iterator, initial, folder);
 		}
 	}), (value3: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value3, 2);
+		return value3 === 2;
 	}), next2(any_)] satisfies [boolean, Option<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -738,10 +733,7 @@ function protocol(): undefined {
 			return tryFold(iterator, initial, folder);
 		}
 	}), (value4: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value4, 2);
+		return value4 === 2;
 	}), next2(found)] satisfies [Option<number>, Option<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args9[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
@@ -2720,14 +2712,14 @@ type Ends = {
 	back: number;
 };
 export function next3(self: Ends): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.front, self.back), (): number => {
+	return Option.boolThen(self.front < self.back, (): number => {
 		const value: number = U32.saturatingAdd(self.front, 1);
 		self.front = value;
 		return self.front;
 	});
 }
 export function nextBack(self: Ends): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.front, self.back), (): number => {
+	return Option.boolThen(self.front < self.back, (): number => {
 		const back: number = self.back;
 		const value: number = U32.saturatingSub(self.back, 1);
 		self.back = value;
@@ -2765,7 +2757,7 @@ export function rfold<
 										return f;
 									}, (value2: F) => {
 										f = value2;
-									}))(accumulated, value, panicSite13, Location.std().library.fnMutCallMut);
+									}))(accumulated, value, panicSite13, Location.stdAt(stdSite0));
 									live2 = true;
 									if (was) {
 										if (drop0 !== void 0) {
@@ -2911,7 +2903,7 @@ function fromTheBack(): undefined {
 		front: 0,
 		back: 4
 	} satisfies Ends, 0, (total2: number, value: number): number => {
-		return U32.Add.add(U32.Mul.mul(total2, 10, panicSite14), value, panicSite14);
+		return U32.add(U32.mul(total2, 10, panicSite14), value, panicSite14);
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -2968,10 +2960,7 @@ function fromTheBack(): undefined {
 		} },
 		...impl4
 	}), (value2: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value2, 3);
+		return value2 === 3;
 	}), nextBack(ends)] satisfies [Option<number>, Option<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([

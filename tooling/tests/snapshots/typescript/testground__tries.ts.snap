@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I32, U8, U16, U32, U128, Usize, IntegerCrossing, Bool, Char, Str, Fmt, Formatter, format, print, Island, Vec, Cmp, some, ok, err, Tries, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, deref, ParseIntError, Ordering, Location, Poll } from "@rydshift/mirror";
+import { I8, I32, U8, U16, U32, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, Tries, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, deref, ParseIntError, Ordering, Location, Poll } from "@rydshift/mirror";
 import type { Arguments, Argument, TryRecord, FromResidualRecord, ResidualRecord, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/tries.rs", 28, 9);
 const panicSite1 = Location.at("tooling/testground/src/tries.rs", 37, 8);
@@ -58,7 +58,7 @@ type Number_ = {
 	0: number;
 };
 const Number_ = { doubled: function(self: Number_): number {
-	return I32.Mul.mul(self[0], 2, panicSite0);
+	return I32.mul(self[0], 2, panicSite0);
 } };
 function makeNumber(source: string): Result<Number_, ParseIntError> {
 	const try_: Result<number, ParseIntError> = I32.fromStr(source);
@@ -72,10 +72,10 @@ function plusOne(source: string): Result<number, ParseIntError> {
 	if (!try_.ok) {
 		return err(try_.error);
 	}
-	return ok(I32.Add.add(Number_.doubled(try_.value), 1, panicSite1));
+	return ok(I32.add(Number_.doubled(try_.value), 1, panicSite1));
 }
 function check(value: number): Result<undefined, string> {
-	if (Cmp.ge(I32.PartialOrd, value, 0)) {
+	if (value >= 0) {
 		return ok(void 0);
 	} else {
 		return err("negative");
@@ -87,7 +87,7 @@ function statement(value: number): Result<number, string> {
 		return err(try_.error);
 	}
 	try_.value;
-	return ok(I32.Add.add(value, 10, panicSite2));
+	return ok(I32.add(value, 10, panicSite2));
 }
 function half(value: Option<number>): Option<number> {
 	const try_: Option<number> = value;
@@ -96,12 +96,12 @@ function half(value: Option<number>): Option<number> {
 	}
 	return some(I32.div(unwrapSome<number>(try_), 2, panicSite3));
 }
-function trimmed(value: Option<string>): Option<number | bigint> {
-	const try_: Option<string> = value;
+function trimmed(value: Option<RustString>): Option<number | bigint> {
+	const try_: Option<RustString> = value;
 	if (try_ === null) {
 		return null;
 	}
-	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<string>(try_)))));
+	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<RustString>(try_).text))));
 }
 function continued(value: Option<undefined>): Option<string> {
 	const try_: Option<undefined> = value;
@@ -141,7 +141,7 @@ function converted(source: string): Result<number, Failure> {
 		return err(impl1.from(try_.error));
 	}
 	const value: number = try_.value;
-	if (Cmp.lt(I32.PartialOrd, value, 0)) {
+	if (value < 0) {
 		return err(("Negative" satisfies Failure) as Failure);
 	} else {
 		return ok(value);
@@ -156,9 +156,9 @@ function widened(value: Result<number, number>): Result<number, number> {
 	}
 	return ok(U16.cast(try_.value, "u8"));
 }
-function twoMapped(left: string, right: string): Result<number, string> {
-	const try_: Result<number, string> = Result.mapErr(I32.fromStr(left), (error: ParseIntError): string => {
-		let v!: string;
+function twoMapped(left: string, right: string): Result<number, RustString> {
+	const try_: Result<number, RustString> = Result.mapErr(I32.fromStr(left), (error: ParseIntError): RustString => {
+		let v!: RustString;
 		let v2!: Arguments;
 		const args: [ParseIntError] = [error] satisfies [ParseIntError];
 		const args2: Argument[] = [Fmt.arg(args[0], ParseIntError.Display.fmt)] satisfies Argument[];
@@ -173,15 +173,15 @@ function twoMapped(left: string, right: string): Result<number, string> {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	});
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const first: number = try_.value;
-	const try_2: Result<number, string> = Result.mapErr(I32.fromStr(right), (error2: ParseIntError): string => {
-		let v3!: string;
+	const try_2: Result<number, RustString> = Result.mapErr(I32.fromStr(right), (error2: ParseIntError): RustString => {
+		let v3!: RustString;
 		let v4!: Arguments;
 		const args3: [ParseIntError] = [error2] satisfies [ParseIntError];
 		const args4: Argument[] = [Fmt.arg(args3[0], ParseIntError.Display.fmt)] satisfies Argument[];
@@ -196,14 +196,14 @@ function twoMapped(left: string, right: string): Result<number, string> {
 			precision: null,
 			debugHex: null
 		}]);
-		v3 = format(v4);
+		v3 = RustString.format(v4);
 		return v3;
 	});
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
 	const second: number = try_2.value;
-	return ok(I32.Add.add(first, second, panicSite6));
+	return ok(I32.add(first, second, panicSite6));
 }
 function nested(source: string): Result<number, ParseIntError> {
 	let v!: number;
@@ -212,8 +212,8 @@ function nested(source: string): Result<number, ParseIntError> {
 		return err(try_.error);
 	}
 	const parsed: number = try_.value;
-	v = I32.Add.add(parsed, 1, panicSite7);
-	return ok(I32.Mul.mul(3, v, panicSite8));
+	v = I32.add(parsed, 1, panicSite7);
+	return ok(I32.mul(3, v, panicSite8));
 }
 type Outcome<T> = {
 	0: Result<T, number>;
@@ -350,14 +350,14 @@ function addOne(value: Outcome<number>): Outcome<number> {
 	if (!matched) {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	return fromOutput<number>(I32.Add.add(v, 1, panicSite9));
+	return fromOutput<number>(I32.add(v, 1, panicSite9));
 }
 function increment(value: Result<number, number>): Result<number, number> {
 	const try_: Result<number, number> = { ...value };
 	if (!try_.ok) {
 		return err(try_.error);
 	}
-	return ok(U8.Add.add(try_.value, 1, panicSite10));
+	return ok(U8.add(try_.value, 1, panicSite10));
 }
 type Code = {
 	0: number;
@@ -376,27 +376,27 @@ function readyValue(polled: Poll<Result<number, number>>): Poll<Result<number, C
 	}
 	const value: Poll<number> = Poll.resultOutput(try_);
 	return Poll.map(value, (value2: number): Result<number, Code> => {
-		return ok(U16.Mul.mul(U16.cast(value2, "u8"), 10, panicSite11));
+		return ok(U16.mul(U16.cast(value2, "u8"), 10, panicSite11));
 	});
 }
-function streamed(polled: Poll<Option<Result<number, string>>>): Poll<Option<Result<number | bigint, string>>> {
-	const try_: Poll<Option<Result<number, string>>> = polled;
-	const failure: Option<string> = Poll.optionResultError(try_);
+function streamed(polled: Poll<Option<Result<number, RustString>>>): Poll<Option<Result<number | bigint, RustString>>> {
+	const try_: Poll<Option<Result<number, RustString>>> = polled;
+	const failure: Option<RustString> = Poll.optionResultError(try_);
 	if (failure !== null) {
-		return Poll.readySomeErr(unwrapSome<string>(failure));
+		return Poll.readySomeErr(unwrapSome<RustString>(failure));
 	}
 	const value: Poll<Option<number>> = Poll.optionResultOutput(try_);
-	return Poll.map(value, (item: Option<number>): Option<Result<number | bigint, string>> => {
-		return Option.map(item, (byte: number): Result<number | bigint, string> => {
-			return ok(Usize.Add.add(Usize.cast(byte, "u8"), 1, panicSite12));
+	return Poll.map(value, (item: Option<number>): Option<Result<number | bigint, RustString>> => {
+		return Option.map(item, (byte: number): Result<number | bigint, RustString> => {
+			return ok(Usize.add(Usize.cast(byte, "u8"), 1, panicSite12));
 		});
 	});
 }
-function inResult(polled: Poll<Result<number, string>>): Result<boolean, string> {
-	const try_: Poll<Result<number, string>> = polled;
-	const failure: Option<string> = Poll.resultError(try_);
+function inResult(polled: Poll<Result<number, RustString>>): Result<boolean, RustString> {
+	const try_: Poll<Result<number, RustString>> = polled;
+	const failure: Option<RustString> = Poll.resultError(try_);
 	if (failure !== null) {
-		return err(unwrapSome<string>(failure));
+		return err(unwrapSome<RustString>(failure));
 	}
 	return ok(deref(Poll.resultOutput(try_)).tag === "Ready");
 }
@@ -407,18 +407,18 @@ function resultInPoll(value: Result<number, number>): Poll<Result<number, Code>>
 	}
 	const variant: Poll<Result<number, Code>> = {
 		tag: "Ready",
-		0: ok(U8.Add.add(try_.value, 1, panicSite13))
+		0: ok(U8.add(try_.value, 1, panicSite13))
 	};
 	return variant;
 }
-function resultInStream(value: Result<number, string>): Poll<Option<Result<number, string>>> {
-	const try_: Result<number, string> = value;
+function resultInStream(value: Result<number, RustString>): Poll<Option<Result<number, RustString>>> {
+	const try_: Result<number, RustString> = value;
 	if (!try_.ok) {
 		return Poll.readySomeErr(try_.error);
 	}
-	const variant: Poll<Option<Result<number, string>>> = {
+	const variant: Poll<Option<Result<number, RustString>>> = {
 		tag: "Ready",
-		0: some(ok(U8.Mul.mul(try_.value, 2, panicSite14)))
+		0: some(ok(U8.mul(try_.value, 2, panicSite14)))
 	};
 	return variant;
 }
@@ -429,10 +429,10 @@ function polls(): undefined {
 		0: 3
 	};
 	const s: Poll<number> = Poll.map(variant, (value: number): number => {
-		return I32.Mul.mul(value, 2, panicSite15);
+		return I32.mul(value, 2, panicSite15);
 	});
 	const s2: Poll<number> = Poll.map({ tag: "Pending" }, (value2: number): number => {
-		return U8.Mul.mul(value2, 2, panicSite16);
+		return U8.mul(value2, 2, panicSite16);
 	});
 	const variant2: Poll<[number, string]> = {
 		tag: "Ready",
@@ -572,24 +572,24 @@ function polls(): undefined {
 		}
 	]);
 	print(v2);
-	const variant8: Poll<Result<number, string>> = {
+	const variant8: Poll<Result<number, RustString>> = {
 		tag: "Ready",
 		0: ok(4)
 	};
-	const s8: Poll<Result<number, string>> = variant8;
-	const variant9: Poll<Result<number, string>> = {
+	const s8: Poll<Result<number, RustString>> = variant8;
+	const variant9: Poll<Result<number, RustString>> = {
 		tag: "Ready",
-		0: err("bad")
+		0: err(RustString.from("bad"))
 	};
-	loop: for (const item of [s8, variant9] satisfies Poll<Result<number, string>>[]) {
-		const polled: Poll<Result<number, string>> = item;
+	loop: for (const item of [s8, variant9] satisfies Poll<Result<number, RustString>>[]) {
+		const polled: Poll<Result<number, RustString>> = item;
 		let v3!: Arguments;
-		const args5: [Poll<Result<number, string>>, Poll<Result<number, number | bigint>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, Str.Clone)).clone(polled), (value3: number): number => {
-			return U8.Add.add(value3, 1, panicSite17);
-		}), Poll.mapErr(polled, (error: string): number | bigint => {
-			return IntegerCrossing.wideHybrid(Str.len(error));
-		})] satisfies [Poll<Result<number, string>>, Poll<Result<number, number | bigint>>];
-		const args6: Argument[] = [Fmt.arg(args5[0], Poll.Debug(Result.Debug(U8.Debug, Str.Debug)).fmt), Fmt.arg(args5[1], Poll.Debug(Result.Debug(U8.Debug, Usize.Debug)).fmt)] satisfies Argument[];
+		const args5: [Poll<Result<number, RustString>>, Poll<Result<number, number | bigint>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, RustString.Clone)).clone(polled), (value3: number): number => {
+			return U8.add(value3, 1, panicSite17);
+		}), Poll.mapErr(polled, (error: RustString): number | bigint => {
+			return IntegerCrossing.wideHybrid(RustString.len(error));
+		})] satisfies [Poll<Result<number, RustString>>, Poll<Result<number, number | bigint>>];
+		const args6: Argument[] = [Fmt.arg(args5[0], Poll.Debug(Result.Debug(U8.Debug, RustString.Debug)).fmt), Fmt.arg(args5[1], Poll.Debug(Result.Debug(U8.Debug, Usize.Debug)).fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"",
 			" ",
@@ -617,23 +617,23 @@ function polls(): undefined {
 		}]);
 		print(v3);
 	}
-	const variant10: Poll<Option<Result<number, string>>> = {
+	const variant10: Poll<Option<Result<number, RustString>>> = {
 		tag: "Ready",
 		0: some(ok(7))
 	};
-	const item2: Poll<Option<Result<number, string>>> = variant10;
-	const variant11: Poll<Option<Result<number, string>>> = {
+	const item2: Poll<Option<Result<number, RustString>>> = variant10;
+	const variant11: Poll<Option<Result<number, RustString>>> = {
 		tag: "Ready",
 		0: null
 	};
-	const ended: Poll<Option<Result<number, string>>> = variant11;
+	const ended: Poll<Option<Result<number, RustString>>> = variant11;
 	let v4!: Arguments;
-	const args7: [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, number | bigint>>>] = [Poll.mapOkOption(item2, (value4: number): number => {
-		return U32.Mul.mul(U32.cast(value4, "u8"), 3, panicSite18);
-	}), Poll.mapErrOption(ended, (error2: string): number | bigint => {
-		return IntegerCrossing.wideHybrid(Str.len(error2));
-	})] satisfies [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, number | bigint>>>];
-	const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(Option.Debug(Result.Debug(U32.Debug, Str.Debug))).fmt), Fmt.arg(args7[1], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Usize.Debug))).fmt)] satisfies Argument[];
+	const args7: [Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, number | bigint>>>] = [Poll.mapOkOption(item2, (value4: number): number => {
+		return U32.mul(U32.cast(value4, "u8"), 3, panicSite18);
+	}), Poll.mapErrOption(ended, (error2: RustString): number | bigint => {
+		return IntegerCrossing.wideHybrid(RustString.len(error2));
+	})] satisfies [Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, number | bigint>>>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(Option.Debug(Result.Debug(U32.Debug, RustString.Debug))).fmt), Fmt.arg(args7[1], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Usize.Debug))).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
 		" ",
@@ -689,28 +689,28 @@ function polls(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const variant14: Poll<Option<Result<number, string>>> = {
+	const variant14: Poll<Option<Result<number, RustString>>> = {
 		tag: "Ready",
 		0: some(ok(1))
 	};
-	const s10: Poll<Option<Result<number, string>>> = variant14;
-	const variant15: Poll<Option<Result<number, string>>> = {
+	const s10: Poll<Option<Result<number, RustString>>> = variant14;
+	const variant15: Poll<Option<Result<number, RustString>>> = {
 		tag: "Ready",
-		0: some(err("no"))
+		0: some(err(RustString.from("no")))
 	};
-	const s11: Poll<Option<Result<number, string>>> = s10;
-	const s12: Poll<Option<Result<number, string>>> = variant15;
-	const variant16: Poll<Option<Result<number, string>>> = {
+	const s11: Poll<Option<Result<number, RustString>>> = s10;
+	const s12: Poll<Option<Result<number, RustString>>> = variant15;
+	const variant16: Poll<Option<Result<number, RustString>>> = {
 		tag: "Ready",
 		0: null
 	};
-	const args11: [Poll<Option<Result<number | bigint, string>>>[]] = [Vec.map([
+	const args11: [Poll<Option<Result<number | bigint, RustString>>>[]] = [Vec.map([
 		s11,
 		s12,
 		variant16,
 		{ tag: "Pending" }
-	] satisfies Poll<Option<Result<number, string>>>[], streamed)] satisfies [Poll<Option<Result<number | bigint, string>>>[]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, Str.Debug)))).fmt)] satisfies Argument[];
+	] satisfies Poll<Option<Result<number, RustString>>>[], streamed)] satisfies [Poll<Option<Result<number | bigint, RustString>>>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, RustString.Debug)))).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -724,21 +724,21 @@ function polls(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const variant17: Poll<Result<number, string>> = {
+	const variant17: Poll<Result<number, RustString>> = {
 		tag: "Ready",
 		0: ok(1)
 	};
-	const s13: Poll<Result<number, string>> = variant17;
-	const variant18: Poll<Result<number, string>> = {
+	const s13: Poll<Result<number, RustString>> = variant17;
+	const variant18: Poll<Result<number, RustString>> = {
 		tag: "Ready",
-		0: err("x")
+		0: err(RustString.from("x"))
 	};
-	const args13: [Result<boolean, string>[]] = [Vec.map([
+	const args13: [Result<boolean, RustString>[]] = [Vec.map([
 		s13,
 		variant18,
 		{ tag: "Pending" }
-	] satisfies Poll<Result<number, string>>[], inResult)] satisfies [Result<boolean, string>[]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Result.Debug(Bool.Debug, Str.Debug)).fmt)] satisfies Argument[];
+	] satisfies Poll<Result<number, RustString>>[], inResult)] satisfies [Result<boolean, RustString>[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Result.Debug(Bool.Debug, RustString.Debug)).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -775,17 +775,17 @@ function polls(): undefined {
 		print(v8);
 	}
 	let v9!: Arguments;
-	const args17: [Poll<Result<number, Code>>, Poll<Result<number, Code>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>] = [
+	const args17: [Poll<Result<number, Code>>, Poll<Result<number, Code>>, Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, RustString>>>] = [
 		resultInPoll(ok(1)),
 		resultInPoll(err(2)),
 		resultInStream(ok(3)),
-		resultInStream(err("stop"))
-	] satisfies [Poll<Result<number, Code>>, Poll<Result<number, Code>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>];
+		resultInStream(err(RustString.from("stop")))
+	] satisfies [Poll<Result<number, Code>>, Poll<Result<number, Code>>, Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, RustString>>>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Poll.Debug(Result.Debug(U8.Debug, impl5)).fmt),
 		Fmt.arg(args17[1], Poll.Debug(Result.Debug(U8.Debug, impl5)).fmt),
-		Fmt.arg(args17[2], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Str.Debug))).fmt),
-		Fmt.arg(args17[3], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Str.Debug))).fmt)
+		Fmt.arg(args17[2], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, RustString.Debug))).fmt),
+		Fmt.arg(args17[3], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, RustString.Debug))).fmt)
 	] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -871,7 +871,7 @@ export function main(): undefined {
 			some(0),
 			some(9)
 		] satisfies Option<number>[], half),
-		Vec.map([some(" hi "), null] satisfies Option<string>[], trimmed),
+		Vec.map([some(RustString.from(" hi ")), null] satisfies Option<RustString>[], trimmed),
 		Vec.map([some(void 0), null] satisfies Option<undefined>[], continued)
 	] satisfies [Result<number, string>[], Option<number>[], Option<number | bigint>[], Option<string>[]];
 	const args4: Argument[] = [
@@ -1102,18 +1102,18 @@ export function main(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number, string>[], Result<number, ParseIntError>[]] = [Vec.map([
+	const args11: [Result<number, RustString>[], Result<number, ParseIntError>[]] = [Vec.map([
 		["2", "3"] satisfies [string, string],
 		["x", "3"] satisfies [string, string],
 		["2", "x"] satisfies [string, string]
-	] satisfies [string, string][], (parameter: [string, string]): Result<number, string> => {
+	] satisfies [string, string][], (parameter: [string, string]): Result<number, RustString> => {
 		let left!: string;
 		let right!: string;
 		const patternValue = parameter;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
 		return twoMapped(left, right);
-	}), Vec.map(["2", "x"] satisfies string[], nested)] satisfies [Result<number, string>[], Result<number, ParseIntError>[]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Result.Debug(I32.Debug, Str.Debug)).fmt), Fmt.arg(args11[1], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
+	}), Vec.map(["2", "x"] satisfies string[], nested)] satisfies [Result<number, RustString>[], Result<number, ParseIntError>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Result.Debug(I32.Debug, RustString.Debug)).fmt), Fmt.arg(args11[1], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
 		" ",
@@ -1216,7 +1216,7 @@ export function main(): undefined {
 		"+5",
 		"2147483648",
 		"-2147483649"
-	] satisfies string[], pointed$[crate]_1293)] satisfies [Result<number, ParseIntError>[]];
+	] satisfies string[], pointed$[crate]_228149)] satisfies [Result<number, ParseIntError>[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -1234,7 +1234,7 @@ export function main(): undefined {
 	const args17: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<bigint, ParseIntError>] = [
 		I8.fromStr("128"),
 		U8.fromStr("-1"),
-		U128.fromStr(Fmt.display(340282366920938463463374607431768211455n, U128.Display.fmt))
+		U128.fromStr(RustString.toString(340282366920938463463374607431768211455n, U128.Display).text)
 	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<bigint, ParseIntError>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt),
@@ -1318,9 +1318,9 @@ export const impl5 = { fmt: (arg0: Code, arg1: Formatter) => {
 export const impl6 = { from: (arg0: number, _at?: Location) => {
 	return from2(arg0);
 } };
-const pointed$[crate]_1293: {
+const pointed$[crate]_228149: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, ParseIntError>;
 }["call"] = (argument0_: string): Result<number, ParseIntError> => {
 	return I32.fromStr(argument0_);
 };
-Island.registerValue("[crate]:1293", pointed$[crate]_1293);
+Island.registerValue("[crate]:228149", pointed$[crate]_228149);

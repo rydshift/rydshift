@@ -2,12 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, unwrapSome, panicArguments, unwinding, Option, Unit, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, ArrayIter, MapIter } from "@rydshift/mirror";
 import { drop_4 as drop_4_2 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/default_consumers.rs", 25, 9);
 const panicSite1 = Location.at("tooling/testground/src/default_consumers.rs", 85, 27);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite2 = Location.at("tooling/testground/src/default_consumers.rs", 104, 13);
 const panicSite3 = Location.at("tooling/testground/src/default_consumers.rs", 120, 9);
 const panicSite4 = Location.at("tooling/testground/src/default_consumers.rs", 132, 11);
@@ -15,6 +16,7 @@ const panicSite5 = Location.at("tooling/testground/src/default_consumers.rs", 13
 const panicSite6 = Location.at("tooling/testground/src/default_consumers.rs", 146, 23);
 const panicSite7 = Location.at("tooling/testground/src/default_consumers.rs", 150, 23);
 const panicSite8 = Location.at("tooling/testground/src/default_consumers.rs", 155, 22);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite9 = Location.at("tooling/testground/src/default_consumers.rs", 155, 29);
 const panicSite10 = Location.at("tooling/testground/src/default_consumers.rs", 156, 25);
 const panicSite11 = Location.at("tooling/testground/src/default_consumers.rs", 156, 32);
@@ -94,10 +96,7 @@ function numbers(end: number): Numbers {
 	} satisfies Numbers;
 }
 export function next(self: Numbers): Option<Tick> {
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.given, self.end)) {
+	if (self.given === self.end) {
 		return null;
 	}
 	self.given = U8.add(self.given, 1, panicSite0);
@@ -244,7 +243,7 @@ export function fold<
 												return folder;
 											}, (value: Folder) => {
 												folder = value;
-											}))(accumulated, item, panicSite1, Location.std().library.fnMutCallMut);
+											}))(accumulated, item, panicSite1, Location.stdAt(stdSite0));
 											live2 = true;
 											if (was) {
 												if (drop0 !== void 0) {
@@ -363,10 +362,7 @@ export function drop_4(self: Fragile): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 2)) {
+	if (self[0] === 2) {
 		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite2);
 	}
 }
@@ -374,10 +370,7 @@ type Fragiles = {
 	given: number;
 };
 export function next4(self: Fragiles): Option<Fragile> {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.given, 4)) {
+	if (self.given === 4) {
 		return null;
 	}
 	self.given = U32.add(self.given, 1, panicSite3);
@@ -726,7 +719,7 @@ function folded<
 			let provided!: MapIter<undefined, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
-				const held3: Items = make(panicSite8, Location.std().library.fnCall);
+				const held3: Items = make(panicSite8, Location.stdAt(stdSite1));
 				let s2!: {
 					"call"(arg0: undefined, caller0?: Location, traitCaller?: Location): number;
 				}["call"];
@@ -761,7 +754,7 @@ function folded<
 				}
 				provided = own(held3, s2, panicSite9);
 			} else {
-				const held2: Items = make(panicSite8, Location.std().library.fnCall);
+				const held2: Items = make(panicSite8, Location.stdAt(stdSite1));
 				let s!: {
 					"call"(arg0: undefined, caller0?: Location, traitCaller?: Location): number;
 				}["call"];
@@ -801,7 +794,7 @@ function folded<
 			let provided2!: undefined;
 			const own2 = Reflect.get(impl10, "collect");
 			if (own2 !== void 0) {
-				provided2 = own2(make(panicSite10, Location.std().library.fnCall), { fromIter: <
+				provided2 = own2(make(panicSite10, Location.stdAt(stdSite1)), { fromIter: <
 					Taken,
 					Made
 				>(iterator: Taken, takenRecord: {
@@ -817,10 +810,10 @@ function folded<
 					return Iter.collectUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				} }, panicSite11);
 			} else {
-				provided2 = Iter.collectUnit(Iter.fromRecordHybrid(make(panicSite10, Location.std().library.fnCall), dictionary2, drop0));
+				provided2 = Iter.collectUnit(Iter.fromRecordHybrid(make(panicSite10, Location.stdAt(stdSite1)), dictionary2, drop0));
 			}
 			const collected: undefined = provided2;
-			const held4: Items = make(panicSite12, Location.std().library.fnCall);
+			const held4: Items = make(panicSite12, Location.stdAt(stdSite1));
 			let s3!: {
 				"call"(arg0: undefined, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"];
@@ -860,12 +853,12 @@ function folded<
 			let provided3!: Option<undefined>;
 			const own3 = Reflect.get(impl11, "max");
 			if (own3 !== void 0) {
-				provided3 = own3(make(panicSite13, Location.std().library.fnCall), Unit.Ord, Unit.PartialOrd, {
+				provided3 = own3(make(panicSite13, Location.stdAt(stdSite1)), Unit.Ord, Unit.PartialOrd, {
 					...Unit.PartialEq,
 					isEq: true
 				}, panicSite14);
 			} else {
-				provided3 = Iter.max(Iter.fromRecordHybrid(make(panicSite13, Location.std().library.fnCall), dictionary2, drop0), Unit.Ord, Unit.PartialOrd, dictionary2.Item_drop);
+				provided3 = Iter.max(Iter.fromRecordHybrid(make(panicSite13, Location.stdAt(stdSite1)), dictionary2, drop0), Unit.Ord, Unit.PartialOrd, dictionary2.Item_drop);
 			}
 			const args: [Option<undefined>, number, undefined] = [
 				provided3,
@@ -970,7 +963,7 @@ function ticked<
 			let provided!: MapIter<Tick, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
-				const held3: Items = make(panicSite15, Location.std().library.fnCall);
+				const held3: Items = make(panicSite15, Location.stdAt(stdSite1));
 				let s2!: {
 					"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
 				}["call"];
@@ -1019,7 +1012,7 @@ function ticked<
 				}
 				provided = own(held3, s2, panicSite16);
 			} else {
-				const held2: Items = make(panicSite15, Location.std().library.fnCall);
+				const held2: Items = make(panicSite15, Location.stdAt(stdSite1));
 				let s!: {
 					"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
 				}["call"];
@@ -1073,7 +1066,7 @@ function ticked<
 			let provided2!: Tick[];
 			const own2 = Reflect.get(impl10, "collect");
 			if (own2 !== void 0) {
-				provided2 = own2(make(panicSite17, Location.std().library.fnCall), { fromIter: <
+				provided2 = own2(make(panicSite17, Location.stdAt(stdSite1)), { fromIter: <
 					Taken,
 					Made
 				>(iterator: Taken, takenRecord: {
@@ -1097,7 +1090,7 @@ function ticked<
 					});
 				} }, panicSite18, dropGlue4);
 			} else {
-				provided2 = Iter.collectVec(Iter.fromRecordHybrid(make(panicSite17, Location.std().library.fnCall), dictionary2, drop0), dictionary2.Item_drop, {
+				provided2 = Iter.collectVec(Iter.fromRecordHybrid(make(panicSite17, Location.stdAt(stdSite1)), dictionary2, drop0), dictionary2.Item_drop, {
 					size: 1,
 					align: 1,
 					copy: false,
@@ -1179,10 +1172,7 @@ type Countdown = {
 	0: number;
 };
 export function next5(self: Countdown): Option<number> {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		return null;
 	}
 	self[0] = U32.sub(self[0], 1, panicSite19);
@@ -1302,7 +1292,7 @@ export function findMap<
 				return mapper;
 			}, (value: F) => {
 				mapper = value;
-			}))(100, panicSite20, Location.std().library.fnMutCallMut);
+			}))(100, panicSite20, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1331,7 +1321,7 @@ export function forEach<F extends {
 				return visitor;
 			}, (value: F) => {
 				visitor = value;
-			}))(7, panicSite21, Location.std().library.fnMutCallMut);
+			}))(7, panicSite21, Location.stdAt(stdSite0));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -1361,7 +1351,7 @@ export function reduce<F extends {
 				return reducer;
 			}, (value: F) => {
 				reducer = value;
-			}))(2, 3, panicSite22, Location.std().library.fnMutCallMut));
+			}))(2, 3, panicSite22, Location.stdAt(stdSite0)));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1439,10 +1429,10 @@ function consumed<
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite23, Location.std().library.fnCall);
+					const t: I = make(panicSite23, Location.stdAt(stdSite1));
 					tmp = t;
 					const args: [boolean] = [Iter.any(Iter.fromRecordHybrid(t, dictionary2), (item: number): boolean => {
-						return Cmp.gt(U32.PartialOrd, item, 100);
+						return item > 100;
 					})] satisfies [boolean];
 					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["any ", "\n"], args2, [{
@@ -1482,10 +1472,10 @@ function consumed<
 				let unwound2 = false;
 				try {
 					let v2!: Arguments;
-					const t2: I = make(panicSite24, Location.std().library.fnCall);
+					const t2: I = make(panicSite24, Location.stdAt(stdSite1));
 					tmp2 = t2;
 					const args3: [boolean] = [Iter.all(Iter.fromRecordHybrid(t2, dictionary2), (item2: number): boolean => {
-						return Cmp.lt(U32.PartialOrd, item2, 100);
+						return item2 < 100;
 					})] satisfies [boolean];
 					const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["all ", "\n"], args4, [{
@@ -1525,13 +1515,10 @@ function consumed<
 				let unwound3 = false;
 				try {
 					let v3!: Arguments;
-					const t3: I = make(panicSite25, Location.std().library.fnCall);
+					const t3: I = make(panicSite25, Location.stdAt(stdSite1));
 					tmp3 = t3;
 					const args5: [Option<number>] = [Iter.find(Iter.fromRecordHybrid(t3, dictionary2), (item3: number): boolean => {
-						return {
-							...U32.PartialEq,
-							isEq: true
-						}.eq(item3, 1);
+						return item3 === 1;
 					}, dictionary2.Item_drop)] satisfies [Option<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v3 = Fmt.compose(["find ", "\n"], args6, [{
@@ -1571,13 +1558,10 @@ function consumed<
 				let unwound4 = false;
 				try {
 					let v4!: Arguments;
-					const t4: I = make(panicSite26, Location.std().library.fnCall);
+					const t4: I = make(panicSite26, Location.stdAt(stdSite1));
 					tmp4 = t4;
 					const args7: [Option<number | bigint>] = [Option.map(Iter.position(Iter.fromRecordHybrid(t4, dictionary2), (item4: number): boolean => {
-						return {
-							...U32.PartialEq,
-							isEq: true
-						}.eq(item4, 1);
+						return item4 === 1;
 					}), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
 					})] satisfies [Option<number | bigint>];
@@ -1619,7 +1603,7 @@ function consumed<
 				let unwound5 = false;
 				try {
 					let v5!: Arguments;
-					const t5: I = make(panicSite27, Location.std().library.fnCall);
+					const t5: I = make(panicSite27, Location.stdAt(stdSite1));
 					tmp5 = t5;
 					const args9: [Option<number>] = [Iter.findMap(Iter.fromRecordHybrid(t5, dictionary2), (item5: number): Option<number> => {
 						return U32.checkedSub(item5, 1);
@@ -1657,7 +1641,7 @@ function consumed<
 					}
 				}
 			}
-			const held2: I = make(panicSite28, Location.std().library.fnCall);
+			const held2: I = make(panicSite28, Location.stdAt(stdSite1));
 			let s!: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"];
@@ -1706,7 +1690,7 @@ function consumed<
 			}
 			Iter.forEach(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
 			let v7!: Arguments;
-			const held3: I = make(panicSite29, Location.std().library.fnCall);
+			const held3: I = make(panicSite29, Location.stdAt(stdSite1));
 			let s2!: {
 				"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"];
@@ -1715,7 +1699,7 @@ function consumed<
 				let unwound7 = false;
 				try {
 					s2 = (left: number, right: number): number => {
-						return U32.Mul.mul(left, right, panicSite30);
+						return U32.mul(left, right, panicSite30);
 					};
 					live2 = false;
 				} catch (thrown7) {
@@ -1753,7 +1737,7 @@ function consumed<
 			}]);
 			print(v7);
 			let v8!: Arguments;
-			const held4: I = make(panicSite31, Location.std().library.fnCall);
+			const held4: I = make(panicSite31, Location.stdAt(stdSite1));
 			let s3!: {
 				"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
 			}["call"];
@@ -1822,7 +1806,7 @@ function ownConsumers(): undefined {
 	const args: [boolean] = [any_<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"]>({ 0: 3 } satisfies Countdown, (item: number): boolean => {
-		return Cmp.gt(U32.PartialOrd, item, 100);
+		return item > 100;
 	})] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["direct any ", "\n"], args2, [{

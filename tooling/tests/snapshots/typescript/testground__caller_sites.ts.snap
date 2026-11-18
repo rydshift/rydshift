@@ -5,8 +5,11 @@ import "./testground.std-locations.ts";
 import { I32, U8, IntegerCrossing, Str, RustString, Fmt, Closure, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, Tuple, ref, RefRecord, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, ArrayIter, FromFnIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, TakeWhileIter, SkipWhileIter, MapWhileIter, ScanIter, InspectIter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/caller_sites.rs", 20, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/caller_sites.rs", 24, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite2 = Location.at("tooling/testground/src/caller_sites.rs", 28, 5);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite3 = Location.at("tooling/testground/src/caller_sites.rs", 65, 5);
 const panicSite4 = Location.at("tooling/testground/src/caller_sites.rs", 78, 5);
 const panicSite5 = Location.at("tooling/testground/src/caller_sites.rs", 91, 5);
@@ -24,6 +27,10 @@ const panicSite16 = Location.at("tooling/testground/src/caller_sites.rs", 115, 5
 const panicSite17 = Location.at("tooling/testground/src/caller_sites.rs", 116, 23);
 const panicSite18 = Location.at("tooling/testground/src/caller_sites.rs", 116, 32);
 const panicSite19 = Location.at("tooling/testground/src/caller_sites.rs", 116, 42);
+const stdSite3 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
+const stdSite4 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite5 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+const stdSite6 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite20 = Location.at("tooling/testground/src/caller_sites.rs", 244, 18);
 const panicSite21 = Location.at("tooling/testground/src/caller_sites.rs", 244, 27);
 const panicSite22 = Location.at("tooling/testground/src/caller_sites.rs", 245, 19);
@@ -71,7 +78,7 @@ function throughFn<F extends {
 	{
 		let unwound = false;
 		try {
-			return function_(1, panicSite0, Location.std().library.fnCall);
+			return function_(1, panicSite0, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -99,7 +106,7 @@ function throughFnMut<F extends {
 				return function_;
 			}, (value: F) => {
 				function_ = value;
-			}))(2, panicSite1, Location.std().library.fnMutCallMut);
+			}))(2, panicSite1, Location.stdAt(stdSite1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -130,7 +137,7 @@ function throughFnOnce<F extends {
 			{
 				let unwound = false;
 				try {
-					v = once(3, panicSite2, Location.std().library.fnOnceCallOnce);
+					v = once(3, panicSite2, Location.stdAt(stdSite2));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -226,7 +233,7 @@ function tallied<F extends {
 	{
 		let unwound = false;
 		try {
-			return function_({} satisfies Counter, 9, panicSite3, Location.std().library.fnCall);
+			return function_({} satisfies Counter, 9, panicSite3, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -271,7 +278,7 @@ function values(): undefined {
 	{
 		let unwound6 = false;
 		try {
-			boxed(4, Location.std().library.fnCall, Location.std().library.fnCall);
+			boxed(4, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 			const once: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = pointed$[crate]_23538;
@@ -287,7 +294,7 @@ function values(): undefined {
 					{
 						let unwound = false;
 						try {
-							v = once2(5, Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
+							v = once2(5, Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -303,7 +310,7 @@ function values(): undefined {
 					const borrowed: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = pointed$[crate]_23545;
-					borrowed(6, Location.std().library.fnCall, Location.std().library.fnCall);
+					borrowed(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 					let again: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = pointed$[crate]_23555;
@@ -319,8 +326,8 @@ function values(): undefined {
 					}["call"]) => {
 						borrow = value;
 					});
-					changed.v(7, Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
-					answered()(8, panicSite5, Location.std().library.fnCall);
+					changed.v(7, Location.stdAt(stdSite1), Location.stdAt(stdSite1));
+					answered()(8, panicSite5, Location.stdAt(stdSite0));
 					let borrow2: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = returned(true);
@@ -330,7 +337,7 @@ function values(): undefined {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"]) => {
 						borrow2 = value2;
-					}).v(10, panicSite6, Location.std().library.fnMutCallMut);
+					}).v(10, panicSite6, Location.stdAt(stdSite1));
 					let borrow3: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = returned(false);
@@ -340,7 +347,7 @@ function values(): undefined {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"]) => {
 						borrow3 = value3;
-					}).v(11, panicSite7, Location.std().library.fnMutCallMut);
+					}).v(11, panicSite7, Location.stdAt(stdSite1));
 					const pointer: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = (argument0: number): number => {
@@ -401,14 +408,14 @@ function values(): undefined {
 					{
 						let unwound4 = false;
 						try {
-							boxed2(15, Location.std().library.fnCall, Location.std().library.fnCall);
-							answeredClosure()(16, panicSite11, Location.std().library.fnCall);
+							boxed2(15, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+							answeredClosure()(16, panicSite11, Location.stdAt(stdSite0));
 							const holder: Holder<{
 								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 							}["call"]> = { held: closure } satisfies Holder<{
 								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 							}["call"]>;
-							holder.held(17, panicSite12, Location.std().library.fnCall);
+							holder.held(17, panicSite12, Location.stdAt(stdSite0));
 							let function_!: {
 								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 							}["call"];
@@ -421,7 +428,7 @@ function values(): undefined {
 								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 							}["call"]>;
 							true && patternValue.tag === "Function" && (function_ = patternValue[0], true);
-							function_(18, panicSite13, Location.std().library.fnCall);
+							function_(18, panicSite13, Location.stdAt(stdSite0));
 							const cells: RefCell<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCell<number>[];
 							let tmp!: BorrowRefMut<number> | undefined;
 							{
@@ -671,11 +678,11 @@ export function next(self: Values): Option<Tracked> {
 }
 function forwarded(): undefined {
 	const _boxed: Tracked = { clone: (value: Tracked) => {
-		return impl1.clone(value, Location.std().library.boxCloneValue);
+		return impl1.clone(value, Location.stdAt(stdSite3));
 	} }.clone({ 0: "box" } satisfies Tracked);
 	const _ok: Option<OrderingType> = Result.PartialOrd(impl4, impl4).partialCmp(ok({ 0: "result ok" } satisfies Tracked), ok({ 0: "result ok" } satisfies Tracked));
 	const _error: Option<OrderingType> = Result.PartialOrd(impl4, impl4).partialCmp(err({ 0: "result err" } satisfies Tracked), err({ 0: "result err" } satisfies Tracked));
-	const _vector: Tracked[] = Vec.Clone(impl1, void 0, Location.std().collections.vecCloneElement).clone(Vec.made([{ 0: "vec clone" } satisfies Tracked] satisfies Tracked[], {
+	const _vector: Tracked[] = Vec.Clone(impl1, void 0, Location.stdAt(stdSite4)).clone(Vec.made([{ 0: "vec clone" } satisfies Tracked] satisfies Tracked[], {
 		size: 16,
 		align: 8,
 		niche: {
@@ -705,12 +712,12 @@ function forwarded(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const _slice: Tracked[] = Vec.Clone(impl1, void 0, Location.std().collections.vecCloneElement).clone(boxedSlice);
+	const _slice: Tracked[] = Vec.Clone(impl1, void 0, Location.stdAt(stdSite4)).clone(boxedSlice);
 	const _equal: boolean = {
 		...Vec.PartialEq({
 			...impl2,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite5)),
 		isEq: true
 	}.eq(Vec.made([{ 0: "slice eq" } satisfies Tracked] satisfies Tracked[], {
 		size: 16,
@@ -781,7 +788,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Tracked;
 		}["call"]> => {
-			const made: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture2]);
+			const made: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture2]);
 			return make(made[0]);
 		});
 	};
@@ -805,7 +812,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"]> => {
-			const made2: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture4]);
+			const made2: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture4]);
 			return make2(made2[0]);
 		});
 	};
@@ -829,7 +836,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made3: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture6]);
+			const made3: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture6]);
 			return make3(made3[0]);
 		});
 	};
@@ -853,7 +860,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"]> => {
-			const made4: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture8]);
+			const made4: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture8]);
 			return make4(made4[0]);
 		});
 	};
@@ -877,7 +884,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"]> => {
-			const made5: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture10]);
+			const made5: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture10]);
 			return make5(made5[0]);
 		});
 	};
@@ -901,7 +908,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made6: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture12]);
+			const made6: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture12]);
 			return make6(made6[0]);
 		});
 	};
@@ -926,7 +933,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, arg1: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made7: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture14]);
+			const made7: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture14]);
 			return make7(made7[0]);
 		});
 	};
@@ -950,7 +957,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made8: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture16]);
+			const made8: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture16]);
 			return make8(made8[0]);
 		});
 	};
@@ -974,7 +981,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made9: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture18]);
+			const made9: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture18]);
 			return make9(made9[0]);
 		});
 	};
@@ -995,7 +1002,7 @@ function forwarded(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made10: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.std().library.closureCloneCapture).clone([capture20]);
+			const made10: [Tracked] = Tuple.Clone<[Tracked]>([impl1], [void 0], Location.stdAt(stdSite6)).clone([capture20]);
 			return make10(made10[0]);
 		});
 	};
@@ -1050,10 +1057,7 @@ export function panicCaseTrackCallerMap(): undefined {
 	const tracked2: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (value: number, caller0: Location, traitCaller: Location): number => {
-		if ({
-			...U8.PartialEq,
-			isEq: true
-		}.eq(value, 1)) {
+		if (value === 1) {
 			panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
 		}
 		return value;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Rc, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Rc, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
 import { impl33, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -16,6 +16,7 @@ const panicSite6 = Location.at("tooling/testground/src/collections_tour.rs", 105
 const panicSite7 = Location.at("tooling/testground/src/collections_tour.rs", 106, 18);
 const panicSite8 = Location.at("tooling/testground/src/collections_tour.rs", 107, 18);
 const panicSite9 = Location.at("tooling/testground/src/collections_tour.rs", 123, 38);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite10 = Location.at("tooling/testground/src/collections_tour.rs", 140, 18);
 const panicSite11 = Location.at("tooling/testground/src/collections_tour.rs", 145, 22);
 const panicSite12 = Location.at("tooling/testground/src/collections_tour.rs", 146, 9);
@@ -110,13 +111,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function eq(self: Key, other: Key): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.group, other.group) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.item, other.item);
+	return self.group === other.group && self.item === other.item;
 }
 export function partialCmp(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -249,7 +244,7 @@ function vectors(): undefined {
 		isEq: true
 	});
 	Vec.retain(values, (value: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value, 2);
+		return value > 2;
 	});
 	let more: number[] = Vec.made([
 		5,
@@ -955,7 +950,7 @@ function vectors(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1124,7 +1119,7 @@ function vectors(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.wideHybrid(Vec.len(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(sliceSource)))] satisfies [number[], number | bigint];
+	}), IntegerCrossing.wideHybrid(Vec.len(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(sliceSource)))] satisfies [number[], number | bigint];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args23[1], Usize.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"",

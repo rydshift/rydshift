@@ -15,6 +15,7 @@ const panicSite7 = Location.at("tooling/testground/src/options.rs", 194, 33);
 const panicSite8 = Location.at("tooling/testground/src/options.rs", 194, 5);
 const panicSite9 = Location.at("tooling/testground/src/options.rs", 199, 9);
 const panicSite10 = Location.at("tooling/testground/src/options.rs", 218, 18);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite11 = Location.at("tooling/testground/src/options.rs", 246, 9);
 const panicSite12 = Location.at("tooling/testground/src/options.rs", 272, 38);
 const panicSite13 = Location.at("tooling/testground/src/options.rs", 283, 27);
@@ -192,7 +193,7 @@ function graded(result: Result<Result<number, RustString>, RustString>): RustStr
 	let matched2: boolean = false;
 	let number_!: number;
 	if (!matched2 && true && result.ok && true && result.value.ok && (number_ = result.value.value, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_, 100)) {
+		if (number_ > 100) {
 			matched2 = true;
 			return RustString.from("large");
 		}
@@ -366,7 +367,7 @@ function takeLike(held: Ref<Option<number>>): Option<number> {
 function allPositive(values: number[]): Result<number, RustString> {
 	loop: for (const item of values) {
 		const value: number = item;
-		if (Cmp.lt(I32.PartialOrd, value, 0)) {
+		if (value < 0) {
 			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number] = [value] satisfies [number];
@@ -754,22 +755,22 @@ function numbers(): undefined {
 	let v!: Arguments;
 	const args: [Option<number>, Option<number>, Option<number>, Option<number>] = [
 		Option.map(some2, (value: number): number => {
-			return I32.Mul.mul(value, 3, panicSite1);
+			return I32.mul(value, 3, panicSite1);
 		}),
 		Option.andThen(some2, (value2: number): Option<number> => {
-			if (Cmp.gt(I32.PartialOrd, value2, 1)) {
-				return some(I32.Mul.mul(value2, 10, panicSite2));
+			if (value2 > 1) {
+				return some(I32.mul(value2, 10, panicSite2));
 			} else {
 				return null;
 			}
 		}),
 		Option.orElse(none, (): Option<number> => {
 			return Option.map(some2, (value3: number): number => {
-				return I32.Add.add(value3, 7, panicSite3);
+				return I32.add(value3, 7, panicSite3);
 			});
 		}),
 		Option.filter(some2, (value4: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value4, 5);
+			return value4 > 5;
 		})
 	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
 	const args2: Argument[] = [
@@ -839,7 +840,7 @@ function numbers(): undefined {
 		}, panicSite4),
 		Option.unwrapOr(none, 0),
 		Option.mapOr(some2, 0, (value5: number): number => {
-			return I32.Mul.mul(value5, 3, panicSite5);
+			return I32.mul(value5, 3, panicSite5);
 		})
 	] satisfies [number, number, number, number];
 	const args4: Argument[] = [
@@ -906,7 +907,7 @@ function numbers(): undefined {
 		Option.mapOrElse(none, (): number => {
 			return -1;
 		}, (value6: number): number => {
-			return I32.Mul.mul(value6, 3, panicSite6);
+			return I32.mul(value6, 3, panicSite6);
 		}),
 		Option.okOr(some2, "missing"),
 		Option.okOrElse(none, (): RustString => {
@@ -1045,7 +1046,7 @@ function numbers(): undefined {
 		Option.flatten(some(null)),
 		Option.flatten(null),
 		Option.isSomeAnd(some2, (value7: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value7, 1);
+			return value7 > 1;
 		})
 	] satisfies [Option<number>, Option<number>, Option<number>, boolean];
 	const args10: Argument[] = [
@@ -1179,7 +1180,7 @@ function numbers(): undefined {
 	}, (value8: Option<number>) => {
 		slot = value8;
 	}), (): number => {
-		return I32.Mul.mul(Option.unwrapOr(some2, 0), 2, panicSite7);
+		return I32.mul(Option.unwrapOr(some2, 0), 2, panicSite7);
 	}, true);
 	place.v = I32.add(place.v, 1, panicSite8);
 	const before: Option<number> = slot;
@@ -1331,10 +1332,7 @@ function owned(): undefined {
 				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_150375);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustString): boolean => {
-				return {
-					...Usize.PartialEq,
-					isEq: true
-				}.eq(IntegerCrossing.wideHybrid(RustString.len(text3)), 4);
+				return IntegerCrossing.wideHybrid(RustString.len(text3)) === 4;
 			}),
 			Option.unwrapOrElse(Option.Clone(RustString.Clone).clone(value), (): RustString => {
 				return RustString.from("fallback");
@@ -1428,14 +1426,14 @@ function owned(): undefined {
 		const value2: Option<number[]> = item2;
 		let v2!: Arguments;
 		const args3: [Option<number | bigint>, Option<number>, Option<number[]>, number[]] = [
-			Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value2), (items: number[]): number | bigint => {
+			Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), (items: number[]): number | bigint => {
 				return IntegerCrossing.wideHybrid(Vec.len(items));
 			}),
-			Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value2), (items2: number[]): Option<number> => {
+			Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), (items2: number[]): Option<number> => {
 				return Option.copied(Vec.first(items2));
 			}),
 			Option.asRef(value2),
-			Option.unwrapOr(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value2), [])
+			Option.unwrapOr(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), [])
 		] satisfies [Option<number | bigint>, Option<number>, Option<number[]>, number[]];
 		const args4: Argument[] = [
 			Fmt.arg(args3[0], Option.Debug(Usize.Debug).fmt),
@@ -1793,7 +1791,7 @@ function results(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [Result<number, RustString>, Result<number, RustString>] = [Result.andThen(Result.Clone(I32.Clone, RustString.Clone).clone(good), (value: number): Result<number, RustString> => {
-		return parse(RustString.toString(I32.Mul.mul(value, 2, panicSite12), I32.Display).text);
+		return parse(RustString.toString(I32.mul(value, 2, panicSite12), I32.Display).text);
 	}), Result.orElse(Result.Clone(I32.Clone, RustString.Clone).clone(bad), (_: RustString): Result<number, RustString> => {
 		return parse("0");
 	})] satisfies [Result<number, RustString>, Result<number, RustString>];
@@ -1897,7 +1895,7 @@ function results(): undefined {
 	] satisfies Result<number, string>[]) {
 		const value2: Result<number, string> = item;
 		const piped: Result<number, RustString> = Result.andThen(Result.mapErr(Result.map(value2, (number_: number): number => {
-			return I32.Add.add(number_, 1, panicSite13);
+			return I32.add(number_, 1, panicSite13);
 		}), (error: string): RustString => {
 			let v4!: RustString;
 			let v5!: Arguments;
@@ -1917,8 +1915,8 @@ function results(): undefined {
 			v4 = RustString.format(v5);
 			return v4;
 		}), (number_2: number): Result<number, RustString> => {
-			if (Cmp.gt(I32.PartialOrd, number_2, 0)) {
-				return ok(I32.Mul.mul(number_2, 2, panicSite14));
+			if (number_2 > 0) {
+				return ok(I32.mul(number_2, 2, panicSite14));
 			} else {
 				return err(RustString.from("nonpositive"));
 			}

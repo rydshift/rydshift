@@ -13,6 +13,7 @@ const panicSite5 = Location.at("tooling/testground/src/generic_values/basics.rs"
 const panicSite6 = Location.at("tooling/testground/src/generic_values/basics.rs", 72, 5);
 const panicSite7 = Location.at("tooling/testground/src/generic_values/basics.rs", 76, 5);
 const panicSite8 = Location.at("tooling/testground/src/generic_values/basics.rs", 80, 8);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite9 = Location.at("tooling/testground/src/generic_values/basics.rs", 137, 23);
 const panicSite10 = Location.at("tooling/testground/src/generic_values/basics.rs", 138, 23);
 const panicSite11 = Location.at("tooling/testground/src/generic_values/basics.rs", 139, 12);
@@ -48,10 +49,7 @@ export function clone(self: Scalar): Scalar {
 	return { 0: copy[0] } satisfies Scalar;
 }
 export function eq(self: Scalar, other: Scalar): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Scalar, other: Scalar): Option<OrderingType> {
 	return I32.PartialOrd.partialCmp(self[0], other[0]);
@@ -83,10 +81,10 @@ export function addAssign(self: Scalar, other: Scalar): undefined {
 	return;
 }
 export function add(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Add.add(self[0], other[0], panicSite2) } satisfies Scalar;
+	return { 0: I32.add(self[0], other[0], panicSite2) } satisfies Scalar;
 }
 export function mul(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Mul.mul(self[0], other[0], panicSite3) } satisfies Scalar;
+	return { 0: I32.mul(self[0], other[0], panicSite3) } satisfies Scalar;
 }
 export function fmt2(self: Scalar, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -119,10 +117,10 @@ export function fmt3(self: Destination, f: Formatter): Result<undefined, FmtErro
 	return Fmt.debugTupleFieldsFinish(f, "Destination", [self[0]], [I32.Debug]);
 }
 export function from(source: SourceA): Destination {
-	return { 0: I32.Add.add(source[0], 10, panicSite4) } satisfies Destination;
+	return { 0: I32.add(source[0], 10, panicSite4) } satisfies Destination;
 }
 export function from2(source: SourceB): Destination {
-	return { 0: I32.Add.add(source[0], 20, panicSite5) } satisfies Destination;
+	return { 0: I32.add(source[0], 20, panicSite5) } satisfies Destination;
 }
 function genericAdd<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
@@ -425,7 +423,7 @@ function factoryData<T>(value2: T, dictionary1: {
 function callFunction(function_: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"], value2: number): number {
-	return function_(value2, Location.std().library.fnCall, Location.std().library.fnCall);
+	return function_(value2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
 function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
@@ -584,10 +582,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function eq2(self: Ranked, other: Ranked): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.rank, other.rank) && {
+	return self.rank === other.rank && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.name, other.name);
@@ -627,10 +622,7 @@ export function eq3(self: Priority, other: Priority): boolean {
 	const enum_: Priority = self;
 	const s: number | bigint = enum_ === "Low" ? 0 : enum_ === "Medium" ? 1 : 2;
 	const enum_2: Priority = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Low" ? 0 : enum_2 === "Medium" ? 1 : 2);
+	return s === (enum_2 === "Low" ? 0 : enum_2 === "Medium" ? 1 : 2);
 }
 export function partialCmp3(self: Priority, other: Priority): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -1138,7 +1130,7 @@ export function moreBasics(): undefined {
 				}
 			}
 			let v6!: Arguments;
-			const args11: [number, number] = [makeAdder(-2)(3, panicSite14, Location.std().library.fnCall), makeAdder(10)(3, panicSite15, Location.std().library.fnCall)] satisfies [number, number];
+			const args11: [number, number] = [makeAdder(-2)(3, panicSite14, Location.stdAt(stdSite0)), makeAdder(10)(3, panicSite15, Location.stdAt(stdSite0))] satisfies [number, number];
 			const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
 			v6 = Fmt.compose([
 				"",
@@ -1590,7 +1582,7 @@ export function basics(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = (value2: number): number => {
-				return I32.Add.add(I32.Mul.mul(value2, 2, panicSite18), offset, panicSite18);
+				return I32.add(I32.mul(value2, 2, panicSite18), offset, panicSite18);
 			};
 			const made: Scalar = construct<Scalar>(11, impl16);
 			let v6!: Arguments;
@@ -1784,7 +1776,7 @@ const closureOf$[crate]_79740 = (amount2: number): {
 }["call"] => {
 	const amount3: number = amount2;
 	return Island.closureMade("[crate]:79740", [amount2], (value2: number): number => {
-		return I32.Add.add(value2, amount3, panicSite12);
+		return I32.add(value2, amount3, panicSite12);
 	});
 };
 Island.registerClosure("[crate]:79740", Island.of<[number]>({

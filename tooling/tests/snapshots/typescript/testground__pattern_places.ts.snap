@@ -257,10 +257,7 @@ function drain(stack: [number, number][]): number {
 		}, (value4: number) => {
 			return unwrapSome<Ref<[number, number]>>(patternValue2).v[1] = value4;
 		}), true)) {
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(remaining.v, 0)) {
+			if (remaining.v === 0) {
 				Vec.pop(stack);
 				continue loop;
 			}
@@ -278,7 +275,7 @@ function sharedRest(held: Option<number[]>): number {
 	let rest!: number[];
 	let rest2!: number[];
 	if (true && held !== null && true && held.length >= 2 && (first = Vec.index(held, 0), true) && (last = Vec.index(held, held.length - 1), true) && (rest2 = Vec.slice(held, 1, held.length - 1), true) && true && (rest = rest2, true) && true) {
-		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite15), 10, panicSite15), panicSite16), I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(1), panicSite17), 100, panicSite17), panicSite16), I32.mul(last, 1e3, panicSite18), panicSite16);
+		return I32.add(I32.add(I32.add(first, I32.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite15), 10, panicSite15), panicSite16), I32.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(1), panicSite17), 100, panicSite17), panicSite16), I32.mul(last, 1e3, panicSite18), panicSite16);
 	} else {
 		return -1;
 	}
@@ -334,7 +331,7 @@ function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigi
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
 	if (true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
-		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), IntegerCrossing.wideHybrid(Vec.len(rest)), panicSite23);
+		return Usize.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), IntegerCrossing.wideHybrid(Vec.len(rest)), panicSite23);
 	} else {
 		return 0;
 	}
@@ -406,10 +403,7 @@ function arrays(held: number[]): number {
 	}, (value4: number) => {
 		return Vec.setIndex(held, 0, value4);
 	}), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest2, true) && true) {
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(IntegerCrossing.wideHybrid(Vec.len(tail)), 4)) {
+		if (IntegerCrossing.wideHybrid(Vec.len(tail)) === 4) {
 			matched = true;
 			const slice3: number[] = tail;
 			Vec.sort(Vec.sliceMut(slice3, 0, Vec.len(slice3)), I32.PartialOrd, {
@@ -423,7 +417,7 @@ function arrays(held: number[]): number {
 			});
 			const slice4: number[] = tail;
 			Vec.reverse(Vec.sliceMut(slice4, 0, Vec.len(slice4)));
-			return I32.Add.add(head.v, Vec.index(tail, IntegerCrossing.narrowHybrid(0), panicSite29), panicSite30);
+			return I32.add(head.v, Vec.index(tail, IntegerCrossing.narrowHybrid(0), panicSite29), panicSite30);
 		}
 	}
 	if (!matched && true && held.length >= 0) {
@@ -2012,7 +2006,7 @@ function bytes(value: number[]): number {
 	let derefed4!: number[] | SliceMut<number>;
 	if (!matched && (false || true && (derefed = value, derefed3 = derefed, true) && true && derefed3.length >= 3 && Vec.index(derefed3, 0) === 0 && (first = Vec.index(derefed3, 1), true) && (second = Vec.index(derefed3, 2), true) || true && (derefed2 = value, derefed4 = derefed2, true) && true && derefed4.length >= 3 && (first = Vec.index(derefed4, derefed4.length - 3), true) && (second = Vec.index(derefed4, derefed4.length - 2), true) && Vec.index(derefed4, derefed4.length - 1) === 0)) {
 		matched = true;
-		return U16.Add.add(U16.Mul.mul(U16.cast(first, "u8"), 10, panicSite42), U16.cast(second, "u8"), panicSite42);
+		return U16.add(U16.mul(U16.cast(first, "u8"), 10, panicSite42), U16.cast(second, "u8"), panicSite42);
 	}
 	let derefed5!: number[];
 	let first2!: number;
@@ -2062,7 +2056,7 @@ function shared(value: Rc<[number, RustString]>): number | bigint {
 			let derefed4!: [number, RustString];
 			if (!matched && true && (derefed3 = value, derefed4 = derefed3.value, true) && true && (count = derefed4[0], true) && (text = derefed4[1], true)) {
 				matched = true;
-				return Usize.Add.add(Usize.cast(count, "u8"), IntegerCrossing.wideHybrid(RustString.len(text)), panicSite43);
+				return Usize.add(Usize.cast(count, "u8"), IntegerCrossing.wideHybrid(RustString.len(text)), panicSite43);
 			}
 			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown) {

@@ -2,11 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, I128, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref as mirrorDeref, asRef, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Never, Discriminant, HashMap, HashSet, VecDeque, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, I64, I128, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref as mirrorDeref, asRef, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Never, Discriminant, HashMap, HashSet, VecDeque, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, FilterIter } from "@rydshift/mirror";
 import { add, isEven } from "./programs_generics/math_utils.ts";
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite0 = Location.at("tooling/testground/src/programs_generics.rs", 98, 50);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("tooling/testground/src/programs_generics.rs", 83, 10);
+const stdSite3 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite2 = Location.at("tooling/testground/src/programs_generics.rs", 164, 9);
 const panicSite3 = Location.at("tooling/testground/src/programs_generics.rs", 178, 14);
 const panicSite4 = Location.at("tooling/testground/src/programs_generics.rs", 178, 5);
@@ -238,9 +242,9 @@ export function clone<T>(self: Matrix<T>, ROWS: number | bigint, COLUMNS: number
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Matrix<T> {
-	return { 0: Vec.Clone(Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement), (value: T[]): void => {
+	return { 0: Vec.Clone(Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)), (value: T[]): void => {
 		dropGlue0(value, drop0);
-	}, Location.std().slices.arrayCloneElement).clone(self[0]) } satisfies Matrix<T>;
+	}, Location.stdAt(stdSite0)).clone(self[0]) } satisfies Matrix<T>;
 }
 export function fmt<T>(self: Matrix<T>, f: Formatter, ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
 	"fmt"(value: T, formatter: Formatter): unknown;
@@ -254,7 +258,7 @@ export function eq<T>(self: Matrix<T>, other: Matrix<T>, ROWS: number | bigint, 
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
-	return Vec.PartialEq(Vec.PartialEq(dictionary1, Location.std().slices.sliceNeElement), Location.std().slices.sliceNeElement).eq(self[0], other[0]);
+	return Vec.PartialEq(Vec.PartialEq(dictionary1, Location.stdAt(stdSite1)), Location.stdAt(stdSite1)).eq(self[0], other[0]);
 }
 export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], ROWS: number | bigint, COLUMNS: number | bigint, caller0: Location, drop0?: (value: T) => void): T {
 	let row!: number | bigint;
@@ -406,7 +410,7 @@ const Expr = {
 							live = false;
 							return ({
 								tag: "Number",
-								0: mirrorDeref(function_)(number_, panicSite0, Location.std().library.fnMutCallMut)
+								0: mirrorDeref(function_)(number_, panicSite0, Location.stdAt(stdSite2))
 							} satisfies Expr<U>) as Expr<U>;
 						} catch (thrown) {
 							unwound = true;
@@ -628,7 +632,7 @@ export function clone2<T>(self: Expr<T>, dictionary1: {
 	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
 		matched = true;
 		const held: Expr<T> = { clone: (value: Expr<T>) => {
-			return impl9<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+			return impl9<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite3));
 		} }.clone(__self0_2);
 		let s!: Expr<T>;
 		let live = true;
@@ -636,7 +640,7 @@ export function clone2<T>(self: Expr<T>, dictionary1: {
 			let unwound = false;
 			try {
 				s = { clone: (value: Expr<T>) => {
-					return impl9<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+					return impl9<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite3));
 				} }.clone(__self1);
 				live = false;
 			} catch (thrown) {
@@ -667,7 +671,7 @@ export function clone2<T>(self: Expr<T>, dictionary1: {
 		return ({
 			tag: "Neg",
 			0: { clone: (value: Expr<T>) => {
-				return impl9<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+				return impl9<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite3));
 			} }.clone(__self0_3)
 		} satisfies Expr<T>) as Expr<T>;
 	}
@@ -870,13 +874,13 @@ function accumulate<T>(values: T[] | SliceMut<T>, dictionary1: {
 	return IntegerCrossing.wideHybrid(Vec.len(values));
 }
 function triangle(number_: number | bigint): number | bigint {
-	return Usize.div(Usize.Mul.mul(number_, Usize.Add.add(number_, 1, panicSite3), panicSite4), 2, panicSite4);
+	return Usize.div(Usize.mul(number_, Usize.add(number_, 1, panicSite3), panicSite4), 2, panicSite4);
 }
 function unsafeAnswer(): number {
 	return ANSWER();
 }
 function longest(first: string, second: string): string {
-	if (Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(first)), IntegerCrossing.wideHybrid(Str.len(second)))) {
+	if (IntegerCrossing.wideHybrid(Str.len(first)) >= IntegerCrossing.wideHybrid(Str.len(second))) {
 		return first;
 	} else {
 		return second;
@@ -982,7 +986,7 @@ function asyncAdd(left: number, right: number): Future<number> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 		const left3: number = left2;
 		const right3: number = right2;
-		return I32.Add.add(left3, right3, panicSite9);
+		return I32.add(left3, right3, panicSite9);
 	});
 }
 function asyncChain(values: number[]): Future<number> {
@@ -1157,7 +1161,7 @@ function generics(): undefined {
 	] satisfies [bigint, bigint, bigint, bigint];
 	let v!: Arguments;
 	const args: [bigint, number, number, string, string, [bigint, bigint, bigint, bigint]] = [
-		I64.Add.add(1000000000000n, 2000000000000n, panicSite13),
+		I64.add(1000000000000n, 2000000000000n, panicSite13),
 		ANSWER(),
 		PLANCK(),
 		EMOJI(),
@@ -1355,7 +1359,7 @@ function generics(): undefined {
 		try {
 			let v3!: Arguments;
 			const s2: number | bigint = IntegerCrossing.wideHybrid(RustString.len(deref<RustString>(boxed)));
-			const s3: number = F64.sqrt(F64.Add.add(F64.Mul.mul(point[0], point[0]), F64.Mul.mul(point[1], point[1])));
+			const s3: number = F64.sqrt(point[0] * point[0] + point[1] * point[1]);
 			const t: Rc<number> = Rc.new(3);
 			tmp = t;
 			const s: number = t.value;
@@ -1364,7 +1368,7 @@ function generics(): undefined {
 			const args5: [number | bigint, number, number] = [
 				s2,
 				s3,
-				I32.Add.add(s, t2.value, panicSite17)
+				I32.add(s, t2.value, panicSite17)
 			] satisfies [number | bigint, number, number];
 			const args6: Argument[] = [
 				Fmt.arg(args5[0], Usize.Display.fmt),
@@ -1476,7 +1480,7 @@ function generics(): undefined {
 	const args7: [Expr<number>, Expr<number>] = [Expr.map<number, number, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>(impl9<number>(I32.Clone).clone(expression), (number_: number): number => {
-		return F64.Mul.mul(number_, 1.5);
+		return number_ * 1.5;
 	}), ({
 		tag: "Var",
 		0: RustString.from("x")
@@ -1720,7 +1724,7 @@ function generics(): undefined {
 	let matched: boolean = false;
 	let number_2!: number;
 	if (!matched && true && patternValue !== null && (number_2 = patternValue, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_2, 10)) {
+		if (number_2 > 10) {
 			matched = true;
 			let v11!: RustString;
 			let v12!: Arguments;
@@ -1779,7 +1783,7 @@ function generics(): undefined {
 	let matched2: boolean = false;
 	let number_4!: number;
 	if (!matched2 && true && patternValue2 !== null && (number_4 = patternValue2, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_4, 10)) {
+		if (number_4 > 10) {
 			matched2 = true;
 			let v16!: RustString;
 			let v17!: Arguments;
@@ -1839,7 +1843,7 @@ function generics(): undefined {
 	let matched3: boolean = false;
 	let number_6!: number;
 	if (!matched3 && true && patternValue3 !== null && (number_6 = patternValue3, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_6, 10)) {
+		if (number_6 > 10) {
 			matched3 = true;
 			let v21!: RustString;
 			let v22!: Arguments;
@@ -2578,10 +2582,7 @@ const closureOf$[crate]_173173 = (): {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
 	return Island.closureMade("[crate]:173173", [], (value: RustString): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5), 0);
+		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5) === 0;
 	});
 };
 Island.registerClosure("[crate]:173173", Island.of<[]>({
@@ -2594,10 +2595,7 @@ const closureOf$[crate]_173193 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
 	return Island.closureMade("[crate]:173193", [], (value: number): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6), 0);
+		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6) === 0;
 	});
 };
 Island.registerClosure("[crate]:173193", Island.of<[]>({

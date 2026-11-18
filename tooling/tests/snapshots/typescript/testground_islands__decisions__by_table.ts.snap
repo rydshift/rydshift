@@ -7,7 +7,7 @@ import type { Arguments, Argument } from "@rydshift/mirror";
 import { multiply } from "./by_table/inner.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 216, 9);
 export function add(left: number, right: number): number {
-	return U8.Add.add(left, right, panicSite0);
+	return U8.add(left, right, panicSite0);
 }
 export function run(): undefined {
 	let v!: Arguments;

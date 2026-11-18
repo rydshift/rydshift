@@ -6,8 +6,12 @@ import { I8, I16, I32, I64, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/number_methods.rs", 18, 5);
 const panicSite1 = Location.at("tooling/testground/src/number_methods.rs", 22, 5);
+const stdSite0 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
+const stdSite1 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
 const panicSite2 = Location.at("tooling/testground/src/number_methods.rs", 77, 5);
 const panicSite3 = Location.at("tooling/testground/src/number_methods.rs", 79, 5);
+const stdSite2 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
+const stdSite3 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
 const panicSite4 = Location.at("tooling/testground/src/number_methods.rs", 285, 11);
 const panicSite5 = Location.at("tooling/testground/src/number_methods.rs", 286, 11);
 const panicSite6 = Location.at("tooling/testground/src/number_methods.rs", 297, 18);
@@ -211,9 +215,9 @@ function wrapping(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number, number] = [{ div: (left: number, right: number) => {
-		return U8.wrappingDiv(left, right, Location.std().library.wrappingDiv);
+		return U8.wrappingDiv(left, right, Location.stdAt(stdSite0));
 	} }.div(big, small), { rem: (left: number, right: number) => {
-		return U8.wrappingRem(left, right, Location.std().library.wrappingRem);
+		return U8.wrappingRem(left, right, Location.stdAt(stdSite1));
 	} }.rem(big, 7)] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -244,7 +248,7 @@ function wrapping(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number] = [{ div: (left: number, right: number) => {
-		return I8.wrappingDiv(left, right, Location.std().library.wrappingDiv);
+		return I8.wrappingDiv(left, right, Location.stdAt(stdSite0));
 	} }.div(-128, -1)] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["min div ", "\n"], args6, [{
@@ -261,7 +265,7 @@ function wrapping(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number] = [{ rem: (left: number, right: number) => {
-		return I8.wrappingRem(left, right, Location.std().library.wrappingRem);
+		return I8.wrappingRem(left, right, Location.stdAt(stdSite1));
 	} }.rem(-128, -1)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["min rem ", "\n"], args8, [{
@@ -511,14 +515,14 @@ function wrapping(): undefined {
 		counted = value4;
 	}), 3);
 	({ divAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.wrappingDiv(left.v, right, Location.std().library.wrappingDiv);
+		left.v = U8.wrappingDiv(left.v, right, Location.stdAt(stdSite0));
 	} }).divAssign(ref(() => {
 		return counted;
 	}, (value5: number) => {
 		counted = value5;
 	}), 2);
 	({ remAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.wrappingRem(left.v, right, Location.std().library.wrappingRem);
+		left.v = U8.wrappingRem(left.v, right, Location.stdAt(stdSite1));
 	} }).remAssign(ref(() => {
 		return counted;
 	}, (value6: number) => {
@@ -700,9 +704,9 @@ function saturating(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number, number] = [{ div: (left: number, right: number) => {
-		return I8.saturatingDiv(left, right, Location.std().library.saturatingDiv);
+		return I8.saturatingDiv(left, right, Location.stdAt(stdSite2));
 	} }.div(-128, -1), { rem: (left: number, right: number) => {
-		return I8.rem(left, right, Location.std().library.saturatingRem);
+		return I8.rem(left, right, Location.stdAt(stdSite3));
 	} }.rem(big, 7)] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I8.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -893,14 +897,14 @@ function saturating(): undefined {
 		level = value3;
 	}), 2);
 	({ divAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.saturatingDiv(left.v, right, Location.std().library.saturatingDiv);
+		left.v = U8.saturatingDiv(left.v, right, Location.stdAt(stdSite2));
 	} }).divAssign(ref(() => {
 		return level;
 	}, (value4: number) => {
 		level = value4;
 	}), 3);
 	({ remAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.rem(left.v, right, Location.std().library.saturatingRem);
+		left.v = U8.rem(left.v, right, Location.stdAt(stdSite3));
 	} }).remAssign(ref(() => {
 		return level;
 	}, (value5: number) => {
@@ -1982,7 +1986,7 @@ export function panicCaseWrappingDividesByZero(): undefined {
 	const zero: number = 0;
 	let v!: Arguments;
 	const args: [number] = [{ div: (left: number, right: number) => {
-		return U32.wrappingDiv(left, right, Location.std().library.wrappingDiv);
+		return U32.wrappingDiv(left, right, Location.stdAt(stdSite0));
 	} }.div(1, zero)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
@@ -2002,7 +2006,7 @@ export function panicCaseWrappingDividesByZero(): undefined {
 export function panicCaseWrappingRemainderByZero(): undefined {
 	let value: bigint = 9n;
 	({ remAssign: (left: Ref<bigint>, right: bigint): undefined => {
-		left.v = I64.wrappingRem(left.v, right, Location.std().library.wrappingRem);
+		left.v = I64.wrappingRem(left.v, right, Location.stdAt(stdSite1));
 	} }).remAssign(ref(() => {
 		return value;
 	}, (value2: bigint) => {
@@ -2029,7 +2033,7 @@ export function panicCaseSaturatingDividesByZero(): undefined {
 	const zero: number = 0;
 	let v!: Arguments;
 	const args: [number] = [{ div: (left: number, right: number) => {
-		return U8.saturatingDiv(left, right, Location.std().library.saturatingDiv);
+		return U8.saturatingDiv(left, right, Location.stdAt(stdSite2));
 	} }.div(1, zero)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
@@ -2050,7 +2054,7 @@ export function panicCaseSaturatingRemainderOverflows(): undefined {
 	const minusOne: number = -1;
 	let v!: Arguments;
 	const args: [number] = [{ rem: (left: number, right: number) => {
-		return I8.rem(left, right, Location.std().library.saturatingRem);
+		return I8.rem(left, right, Location.stdAt(stdSite3));
 	} }.rem(-128, minusOne)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I8.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{

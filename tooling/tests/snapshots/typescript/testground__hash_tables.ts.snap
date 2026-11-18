@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Cmp, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/hash_tables.rs", 28, 20);
@@ -14,6 +14,7 @@ const panicSite5 = Location.at("tooling/testground/src/hash_tables.rs", 201, 27)
 const panicSite6 = Location.at("tooling/testground/src/hash_tables.rs", 259, 20);
 const panicSite7 = Location.at("tooling/testground/src/hash_tables.rs", 260, 12);
 const panicSite8 = Location.at("tooling/testground/src/hash_tables.rs", 269, 25);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite9 = Location.at("tooling/testground/src/hash_tables.rs", 281, 72);
 const panicSite10 = Location.at("tooling/testground/src/hash_tables.rs", 299, 31);
 const panicSite11 = Location.at("tooling/testground/src/hash_tables.rs", 319, 34);
@@ -26,6 +27,7 @@ const panicSite17 = Location.at("tooling/testground/src/hash_tables.rs", 383, 29
 const panicSite18 = Location.at("tooling/testground/src/hash_tables.rs", 386, 28);
 const panicSite19 = Location.at("tooling/testground/src/hash_tables.rs", 388, 12);
 const panicSite20 = Location.at("tooling/testground/src/hash_tables.rs", 403, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite21 = Location.at("tooling/testground/src/hash_tables.rs", 404, 36);
 const panicSite22 = Location.at("tooling/testground/src/hash_tables.rs", 437, 31);
 function dropGlue0(value: Counted): void {
@@ -130,17 +132,14 @@ export function reset(): undefined {
 	return;
 }
 export function panicAfter(after: number): undefined {
-	const value: number = U32.Add.add(HASHES().v, after, panicSite0);
+	const value: number = U32.add(HASHES().v, after, panicSite0);
 	PANIC_AT().v = value;
 	return;
 }
 export function hashed(): undefined {
 	HASHES().v = U32.add(HASHES().v, 1, panicSite1);
 	const count: number = HASHES().v;
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(count, PANIC_AT().v)) {
+	if (count === PANIC_AT().v) {
 		let v!: Arguments;
 		const args: [number] = [count] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -287,10 +286,7 @@ export function fmt2(self: Counted, f: Formatter): Result<undefined, FmtError> {
 }
 export function eq(self: Counted, other: Counted): boolean {
 	COMPARISONS().v = U32.add(COMPARISONS().v, 1, panicSite4);
-	return {
-		...U64.PartialEq,
-		isEq: true
-	}.eq(self.at, other.at);
+	return self.at === other.at;
 }
 export function hash<H>(self: Counted, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	hashed();
@@ -298,7 +294,7 @@ export function hash<H>(self: Counted, state: Hasher, drop0?: (value: Hasher) =>
 	return;
 }
 export function drop_3(self: Counted): undefined {
-	if (Cmp.ge(U32.PartialOrd, self.id, 1e3)) {
+	if (self.id >= 1e3) {
 		let v!: Arguments;
 		const args: [bigint, number] = [self.at, self.id] satisfies [bigint, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -350,7 +346,7 @@ export function fmt3(self: Value, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Value", [self[0]], [U32.Debug]);
 }
 export function drop_4(self: Value): undefined {
-	if (Cmp.ge(U32.PartialOrd, self[0], 1e3)) {
+	if (self[0] >= 1e3) {
 		let v!: Arguments;
 		const args: [number] = [self[0]] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -390,7 +386,7 @@ function fingerprint<S>(map: HashMap<number, number, S>, drop0?: (value: S) => v
 		let value!: number;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && (value = patternValue[1], true);
-		return U64.wrappingAdd(U64.wrappingMul(acc, 31n), U64.Add.add(U64.Mul.mul(U64.cast(key, "u32"), 7n, panicSite5), U64.cast(value, "u32"), panicSite5));
+		return U64.wrappingAdd(U64.wrappingMul(acc, 31n), U64.add(U64.mul(U64.cast(key, "u32"), 7n, panicSite5), U64.cast(value, "u32"), panicSite5));
 	});
 }
 function returned<H>(hasher: Hasher, drop0?: (value: Hasher) => void): Hasher {
@@ -844,11 +840,8 @@ function sipped(): undefined {
 	print(v);
 	loop: for (const item of Range.new<number>(0, 20)) {
 		const key: number = item;
-		HashMap.insert(map, U32.Mul.mul(key, 3, panicSite6), "x");
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(key, 4, panicSite7), 0)) {
+		HashMap.insert(map, U32.mul(key, 3, panicSite6), "x");
+		if (U32.rem(key, 4, panicSite7) === 0) {
 			let v2!: Arguments;
 			const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashMap.capacity(map)), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 				size: 4,
@@ -950,10 +943,7 @@ function sipped(): undefined {
 	}
 	HashMap.insert(map, 100, "y");
 	HashMap.retain(map, (key3: number, _: Ref<string>): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(key3, 2, panicSite8), 0);
+		return U32.rem(key3, 2, panicSite8) === 0;
 	});
 	let v5!: Arguments;
 	const args9: [number[], number | bigint] = [order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
@@ -1087,7 +1077,7 @@ function sipped(): undefined {
 		...Vec.PartialEq({
 			...U32.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: true
 	}.eq(order<number, string, BuildHasherDefault>(copy, U32.Clone, U32.Clone, {
 		size: 4,
@@ -1134,7 +1124,7 @@ function sipped(): undefined {
 	}]);
 	print(v7);
 	const gathered2: HashMap<number, number, BuildHasherDefault> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 12), (key4: number): [number, number] => {
-		return [key4, U32.Mul.mul(key4, key4, panicSite9)] satisfies [number, number];
+		return [key4, U32.mul(key4, key4, panicSite9)] satisfies [number, number];
 	}), U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
@@ -1348,7 +1338,7 @@ function tombstoned(id: number): HashMap<Counted, number, BuildHasherDefault> {
 			loop: for (const item of Range.new<bigint>(0n, 28n)) {
 				const at: bigint = item;
 				const s: HashMap<Counted, number, BuildHasherDefault> = map;
-				const held: Counted = tagged(at, U32.Add.add(id, U32.cast(at, "u64"), panicSite10));
+				const held: Counted = tagged(at, U32.add(id, U32.cast(at, "u64"), panicSite10));
 				let s2!: number;
 				let live2 = true;
 				{
@@ -1591,7 +1581,7 @@ function placed(): undefined {
 				try {
 					loop2: for (const item2 of Range.new<bigint>(0n, 12n)) {
 						const step: bigint = item2;
-						HashMap.insert(colliding, counted(U64.Mul.mul(step, 64n, panicSite11)), void 0, { key: dropGlue0 });
+						HashMap.insert(colliding, counted(U64.mul(step, 64n, panicSite11)), void 0, { key: dropGlue0 });
 					}
 					let v4!: Arguments;
 					const args7: [[number, number], bigint[]] = [counts(), Iter.collectVec(Iter.map(HashMap.keys(colliding), (key2: Counted): bigint => {
@@ -1638,7 +1628,7 @@ function placed(): undefined {
 						try {
 							let v5!: Arguments;
 							const s: HashMap<Counted, undefined, BuildHasherDefault> = colliding;
-							const t: Counted = counted(U64.Mul.mul(11n, 64n, panicSite12));
+							const t: Counted = counted(U64.mul(11n, 64n, panicSite12));
 							tmp = t;
 							const args9: [boolean, [number, number]] = [HashMap.containsKeyBorrowed(s, t, { borrow: (value: Counted) => {
 								return value;
@@ -1913,7 +1903,7 @@ function placed(): undefined {
 										2n
 									] satisfies bigint[]) {
 										const at2: bigint = item3;
-										HashMap.insert(announced, tagged(at2, U32.Add.add(2e3, U32.cast(at2, "u64"), panicSite13)), void 0, { key: dropGlue0 });
+										HashMap.insert(announced, tagged(at2, U32.add(2e3, U32.cast(at2, "u64"), panicSite13)), void 0, { key: dropGlue0 });
 									}
 									let v8!: Arguments;
 									const args15: [bigint[]] = [Iter.collectVec(Iter.map(HashMap.keys(announced), (key3: Counted): bigint => {
@@ -2018,7 +2008,7 @@ function placed(): undefined {
 												9n
 											] satisfies bigint[]) {
 												const at3: bigint = item5;
-												HashMap.insert(looped, tagged(at3, U32.Add.add(4e3, U32.cast(at3, "u64"), panicSite14)), void 0, { key: dropGlue0 });
+												HashMap.insert(looped, tagged(at3, U32.add(4e3, U32.cast(at3, "u64"), panicSite14)), void 0, { key: dropGlue0 });
 											}
 											live2 = false;
 											const items: [Counted, undefined][] = Array.from(looped);
@@ -2040,10 +2030,7 @@ function placed(): undefined {
 																{
 																	let unwound5 = false;
 																	try {
-																		if ({
-																			...U64.PartialEq,
-																			isEq: true
-																		}.eq(key4.at, 5n)) {
+																		if (key4.at === 5n) {
 																			break loop6;
 																		}
 																	} catch (thrown5) {
@@ -2167,7 +2154,7 @@ function made<S>(dictionary1: BuildHasher<S> & {
 	readonly default: () => S;
 }, drop0?: (value: S) => void): HashMap<number, number, S> {
 	return Iter.collectHashMap(Iter.map(Range.new<number>(0, 9), (key: number): [number, number] => {
-		return [U32.Mul.mul(key, 11, panicSite15), key] satisfies [number, number];
+		return [U32.mul(key, 11, panicSite15), key] satisfies [number, number];
 	}), U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
@@ -2263,7 +2250,7 @@ function longRun(): undefined {
 			}, BuildHasherDefault.BuildHasher(() => {
 				return DefaultHasher.Default.default();
 			}));
-			HashMap.removeBorrowed(placing, U32.Mul.mul(key, 16, panicSite17), { borrow: (value: number) => {
+			HashMap.removeBorrowed(placing, U32.mul(key, 16, panicSite17), { borrow: (value: number) => {
 				return value;
 			} }, U32.Hash, {
 				...U32.PartialEq,
@@ -2273,12 +2260,9 @@ function longRun(): undefined {
 			}));
 		} else {
 			HashMap.insert(map, key, step);
-			HashMap.insert(placing, U32.Mul.mul(key, 16, panicSite18), step);
+			HashMap.insert(placing, U32.mul(key, 16, panicSite18), step);
 		}
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(step, 500, panicSite19), 499)) {
+		if (U32.rem(step, 500, panicSite19) === 499) {
 			let v!: Arguments;
 			const args: [number | bigint, number | bigint, bigint, number | bigint, bigint] = [
 				IntegerCrossing.wideHybrid(HashMap.len(map)),
@@ -2376,7 +2360,7 @@ export function measured<Parameter0 extends {
 			{
 				let unwound = false;
 				try {
-					once(panicSite20, Location.std().library.fnOnceCallOnce);
+					once(panicSite20, Location.stdAt(stdSite1));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2623,7 +2607,7 @@ export function panicCaseResize(): undefined {
 				3n
 			] satisfies bigint[]) {
 				const at: bigint = item;
-				HashMap.insert(map, tagged(at, U32.Add.add(1e3, U32.cast(at, "u64"), panicSite22)), 0, { key: dropGlue0 });
+				HashMap.insert(map, tagged(at, U32.add(1e3, U32.cast(at, "u64"), panicSite22)), 0, { key: dropGlue0 });
 			}
 			panicAfter(2);
 			HashMap.reserve(map, 10, { key: dropGlue0 });
@@ -2686,10 +2670,7 @@ export function panicCaseClear(): undefined {
 					try {
 						const s: HashMap<number, Brittle, BuildHasherDefault> = map;
 						const s2: number = key;
-						const c: boolean = {
-							...U32.PartialEq,
-							isEq: true
-						}.eq(key, 4);
+						const c: boolean = key === 4;
 						let v3!: Brittle;
 						if (c) {
 							v3 = Brittle.panicking(name);

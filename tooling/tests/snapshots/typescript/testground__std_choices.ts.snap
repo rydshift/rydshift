@@ -7,6 +7,7 @@ import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType,
 import { impl0 as impl0_2, drop, Brittle, impl10, clone2, drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_choices.rs", 51, 13);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite1 = Location.at("tooling/testground/src/std_choices.rs", 167, 15);
 const panicSite2 = Location.at("tooling/testground/src/std_choices.rs", 168, 51);
 const panicSite3 = Location.at("tooling/testground/src/std_choices.rs", 171, 15);
@@ -56,10 +57,7 @@ function panicking(name: string, rank: number): Ranked {
 	} satisfies Ranked;
 }
 export function eq(self: Ranked, other: Ranked): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.rank, other.rank);
+	return self.rank === other.rank;
 }
 export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -94,13 +92,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.rank, 99) || {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(other.rank, 99)) {
+	if (self.rank === 99 || other.rank === 99) {
 		let v2!: Arguments;
 		const args3: [string, string] = [self.held.name, other.held.name] satisfies [string, string];
 		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
@@ -784,7 +776,7 @@ function choices(): undefined {
 										}), (): Remade<{
 											"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
 										}["call"]> => {
-											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 											return make(made[0]);
 										});
 									};
@@ -920,7 +912,7 @@ function choices(): undefined {
 												}), (): Remade<{
 													"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
 												}["call"]> => {
-													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture4]);
+													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 													return make2(made2[0]);
 												});
 											};
@@ -1056,7 +1048,7 @@ function choices(): undefined {
 														}), (): Remade<{
 															"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
 														}["call"]> => {
-															const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture6]);
+															const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
 															return make3(made3[0]);
 														});
 													};
@@ -1192,7 +1184,7 @@ function choices(): undefined {
 																}), (): Remade<{
 																	"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
 																}["call"]> => {
-																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture8]);
+																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
 																	return make4(made4[0]);
 																});
 															};
@@ -1307,10 +1299,7 @@ function choices(): undefined {
 														let unwound37 = false;
 														try {
 															s31 = (value4: Ranked): Ranked => {
-																const c: boolean = {
-																	...U8.PartialEq,
-																	isEq: true
-																}.eq(value4.rank, 1);
+																const c: boolean = value4.rank === 1;
 																let v22!: string;
 																if (c) {
 																	v22 = "key one";
@@ -1479,7 +1468,7 @@ function replacements(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -1610,7 +1599,7 @@ function replacements(): undefined {
 								}), (): Remade<{
 									"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
 								}["call"]> => {
-									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture4]);
+									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 									return make2(made2[0]);
 								});
 							};
@@ -2196,7 +2185,7 @@ export function panicCaseMaxByClosure(): undefined {
 								}), (): Remade<{
 									"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
 								}["call"]> => {
-									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
 								});
 							};
@@ -2324,10 +2313,7 @@ export function panicCaseMinByKeyKey(): undefined {
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: Ranked): number => {
-									if ({
-										...U8.PartialEq,
-										isEq: true
-									}.eq(value.rank, 2)) {
+									if (value.rank === 2) {
 										panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite5);
 									}
 									return value.rank;
@@ -2338,7 +2324,7 @@ export function panicCaseMinByKeyKey(): undefined {
 								}), (): Remade<{
 									"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
 								}["call"]> => {
-									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
 								});
 							};
@@ -2474,7 +2460,7 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 								}), (): Remade<{
 									"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
 								}["call"]> => {
-									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
 								});
 							};
@@ -2615,7 +2601,7 @@ export function panicCaseReplaceWithClosure(): undefined {
 				}), (): Remade<{
 					"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
 				});
 			};
@@ -2693,7 +2679,7 @@ export function panicCaseRefMutMapClosure(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
 						});
 					};

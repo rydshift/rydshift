@@ -2,9 +2,11 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { Isize, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeFrom, RefRecord, deref, Cell, TypeId, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { Isize, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeFrom, RefRecord, deref, Cell, TypeId, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, RustLayout, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/layouts.rs", 95, 24);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite1 = Location.at("tooling/testground/src/layouts.rs", 174, 10);
 const panicSite2 = Location.at("tooling/testground/src/layouts.rs", 174, 33);
 const panicSite3 = Location.at("tooling/testground/src/layouts.rs", 174, 44);
@@ -853,10 +855,7 @@ export function assertFieldsAreEq(self: Logged): undefined {
 	return;
 }
 export function eq(self: Logged, other: Logged): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Logged, other: Logged): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -900,7 +899,7 @@ type Wide = {
 export function clone2(self: Wide): Wide {
 	return {
 		0: U64.Clone.clone(self[0]),
-		1: Vec.Clone(U64.Clone, void 0, Location.std().slices.arrayCloneElement).clone(self[1])
+		1: Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)).clone(self[1])
 	} satisfies Wide;
 }
 export function fmt2(self: Wide, f: Formatter): Result<undefined, FmtError> {
@@ -910,14 +909,11 @@ export function assertFieldsAreEq2(self: Wide): undefined {
 	return;
 }
 export function eq2(self: Wide, other: Wide): boolean {
-	return {
-		...U64.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]) && {
+	return self[0] === other[0] && {
 		...Vec.PartialEq({
 			...U64.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite1)),
 		isEq: true
 	}.eq(self[1], other[1]);
 }
@@ -970,10 +966,7 @@ export function fmt3(self: Counted, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Counted", [self[0], self[1]], [U32.Debug, Cell.Debug(U32.Debug)]);
 }
 export function eq3(self: Counted, other: Counted): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp3(self: Counted, other: Counted): Option<OrderingType> {
 	return some(cmp3(self, other));
@@ -1066,10 +1059,7 @@ export function eq4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
-	return {
-		...Bool.PartialEq,
-		isEq: true
-	}.eq(self.tag, other.tag) && dictionary1.eq(self.value, other.value, panicSite2);
+	return self.tag === other.tag && dictionary1.eq(self.value, other.value, panicSite2);
 }
 export function partialCmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
@@ -1274,10 +1264,7 @@ export function eq5<
 	const enum_: Either<L, R> = self;
 	const s: number | bigint = enum_.tag === "Left" ? 0 : 1;
 	const enum_2: Either<L, R> = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Left" ? 0 : 1);
+	let b: boolean = s === (enum_2.tag === "Left" ? 0 : 1);
 	let v!: boolean;
 	let __self0!: L;
 	let __arg10!: L;
@@ -1515,17 +1502,11 @@ function built<
 						let key2!: K;
 						const patternValue = parameter;
 						true && (index = patternValue[0], true) && (key2 = patternValue[1], true);
-						const s2: boolean = Cmp.ne({
-							...Usize.PartialEq,
-							isEq: true
-						}, Usize.rem(index, 4, panicSite8), 0);
+						const s2: boolean = Usize.rem(index, 4, panicSite8) !== 0;
 						const key3: K = key2;
 						return Option.boolThen(s2, (): Tagged<K> => {
 							return {
-								tag: {
-									...Usize.PartialEq,
-									isEq: true
-								}.eq(Usize.rem(index, 3, panicSite9), 0),
+								tag: Usize.rem(index, 3, panicSite9) === 0,
 								value: dictionary5.clone(key3, panicSite10)
 							} satisfies Tagged<K>;
 						});
@@ -1618,10 +1599,7 @@ function built<
 								let value!: V;
 								const patternValue2 = parameter2;
 								true && (index2 = patternValue2[0], true) && true && (key4 = patternValue2[1][0], true) && (value = patternValue2[1][1], true);
-								if ({
-									...Usize.PartialEq,
-									isEq: true
-								}.eq(Usize.rem(index2, 2, panicSite11), 0)) {
+								if (Usize.rem(index2, 2, panicSite11) === 0) {
 									return ({
 										tag: "Left",
 										0: dictionary5.clone(key4, panicSite12)
@@ -2530,7 +2508,7 @@ export function main(): undefined {
 		...Vec.PartialEq({
 			...U8.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite1)),
 		isEq: true
 	}, {
 		size: 18014398509481984n,
@@ -2713,10 +2691,7 @@ export function main(): undefined {
 	arrangeWith<Logged, number>(values, keys<number, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>((value5: number): number => {
-		return U16.cast({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(value5, 3, panicSite24), 0), "bool");
+		return U16.cast(U32.rem(value5, 3, panicSite24) === 0, "bool");
 	}, {
 		size: 2,
 		align: 2,
@@ -2872,9 +2847,9 @@ export function main(): undefined {
 		...Vec.PartialEq({
 			...U32.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite1)),
 		isEq: true
-	}, Vec.Clone(U32.Clone), Vec.Clone(U32.Clone, void 0, Location.std().slices.arrayCloneElement), Vec.Debug(U32.Debug), {
+	}, Vec.Clone(U32.Clone), Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite0)), Vec.Debug(U32.Debug), {
 		size: 8,
 		align: 4,
 		copy: true,

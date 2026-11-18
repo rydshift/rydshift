@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Never, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Never, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_5, made, drop_4 as drop_4_2 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -536,7 +536,7 @@ function temporaryForms(flag: boolean): undefined {
 													try {
 														const t9: Loud = made("guard temporary");
 														tmp9 = t9;
-														v12 = Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(t9[0])), 2);
+														v12 = IntegerCrossing.wideHybrid(Str.len(t9[0])) > 2;
 													} catch (thrown3) {
 														unwound3 = true;
 														unwinding(thrown3, () => {

@@ -7,6 +7,7 @@ import type { Result, Arguments, Argument, PoisonError, Entry, RandomState } fro
 import { call as call2 } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/guards.rs", 18, 66);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/program_values/guards.rs", 37, 10);
 const panicSite2 = Location.at("tooling/testground/src/program_values/guards.rs", 41, 5);
 const panicSite3 = Location.at("tooling/testground/src/program_values/guards.rs", 45, 5);
@@ -27,7 +28,7 @@ function appliedEntry<F extends {
 	let occupied!: Entry<number, F>;
 	if (!matched && true && HashMap.isOccupied(entry) && (occupied = entry, true)) {
 		matched = true;
-		return HashMap.occupiedGet(occupied)(1, panicSite0, Location.std().library.fnCall);
+		return HashMap.occupiedGet(occupied)(1, panicSite0, Location.stdAt(stdSite0));
 	}
 	if (!matched && true && !HashMap.isOccupied(entry) && true) {
 		matched = true;
@@ -213,7 +214,7 @@ function appliedBorrow<F extends {
 	{
 		let unwound = false;
 		try {
-			return step.v(1, panicSite2, Location.std().library.fnCall);
+			return step.v(1, panicSite2, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -233,7 +234,7 @@ function appliedLock<F extends {
 	{
 		let unwound = false;
 		try {
-			return guard.v(2, panicSite3, Location.std().library.fnCall);
+			return guard.v(2, panicSite3, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {

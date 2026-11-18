@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, unwinding, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/iterator_states.rs", 40, 49);
 const panicSite1 = Location.at("tooling/testground/src/iterator_states.rs", 47, 34);
@@ -309,7 +309,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value2: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value2, 1);
+		return value2 > 1;
 	}), 1, {
 		next: (iterator: FilterIter<number>) => {
 			return Iter.next(iterator);
@@ -332,10 +332,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value3: number): Option<number> => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value3, 2, panicSite1), 0) ? some(value3) : null;
+		return I32.rem(value3, 2, panicSite1) === 0 ? some(value3) : null;
 	}), 1, {
 		next: (iterator: FilterMapIter<number, number>) => {
 			return Iter.next(iterator);
@@ -494,7 +491,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value5: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value5, 2);
+		return value5 < 2;
 	}), 2, {
 		next: (iterator: TakeWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -517,7 +514,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value6: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value6, 2);
+		return value6 < 2;
 	}), 1, {
 		next: (iterator: SkipWhileIter<number>) => {
 			return Iter.next(iterator);

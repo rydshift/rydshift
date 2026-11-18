@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./unwinds.std-locations.ts";
-import { I32, Fmt, print, Process, Cmp, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import { I32, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { drop } from "../kit.ts";
 import type { Loud } from "../kit.ts";
@@ -15,7 +15,7 @@ function check(value: number): number {
 	{
 		let unwound = false;
 		try {
-			if (Cmp.gt(I32.PartialOrd, value, 5)) {
+			if (value > 5) {
 				let v!: Arguments;
 				const args: [number] = [value] satisfies [number];
 				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];

@@ -320,7 +320,7 @@ function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => v
 	}
 	const left: number | bigint = walk<T>(Option.asDeref(node2.left), values, drop0);
 	Vec.push(values, node2.value);
-	return Usize.Add.add(1, Usize.max(left, walk<T>(Option.asDeref(node2.right), values, drop0)), panicSite2);
+	return Usize.add(1, Usize.max(left, walk<T>(Option.asDeref(node2.right), values, drop0)), panicSite2);
 }
 function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void): Option<T> {
 	if (Option.isSomeAnd(Option.asRef(link.v), (node: TreeNode<T>): boolean => {
@@ -1751,10 +1751,7 @@ export function eq(self: Token, other: Token): boolean {
 	const enum_: Token = self;
 	const s: number | bigint = enum_.tag === "Number" ? 0 : enum_.tag === "Name" ? 1 : enum_.tag === "Plus" ? 2 : enum_.tag === "Minus" ? 3 : enum_.tag === "Star" ? 4 : enum_.tag === "Slash" ? 5 : enum_.tag === "Open" ? 6 : 7;
 	const enum_2: Token = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Name" ? 1 : enum_2.tag === "Plus" ? 2 : enum_2.tag === "Minus" ? 3 : enum_2.tag === "Star" ? 4 : enum_2.tag === "Slash" ? 5 : enum_2.tag === "Open" ? 6 : 7);
+	let b: boolean = s === (enum_2.tag === "Number" ? 0 : enum_2.tag === "Name" ? 1 : enum_2.tag === "Plus" ? 2 : enum_2.tag === "Minus" ? 3 : enum_2.tag === "Star" ? 4 : enum_2.tag === "Slash" ? 5 : enum_2.tag === "Open" ? 6 : 7);
 	let v!: boolean;
 	let __self0!: bigint;
 	let __arg10!: bigint;
@@ -1849,10 +1846,7 @@ export function eq2(self: ParseError, other: ParseError): boolean {
 	const enum_: ParseError = self;
 	const s: number | bigint = enum_.tag === "Character" ? 0 : enum_.tag === "End" ? 1 : enum_.tag === "Unexpected" ? 2 : enum_.tag === "Trailing" ? 3 : enum_.tag === "DivisionByZero" ? 4 : 5;
 	const enum_2: ParseError = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Character" ? 0 : enum_2.tag === "End" ? 1 : enum_2.tag === "Unexpected" ? 2 : enum_2.tag === "Trailing" ? 3 : enum_2.tag === "DivisionByZero" ? 4 : 5);
+	let b: boolean = s === (enum_2.tag === "Character" ? 0 : enum_2.tag === "End" ? 1 : enum_2.tag === "Unexpected" ? 2 : enum_2.tag === "Trailing" ? 3 : enum_2.tag === "DivisionByZero" ? 4 : 5);
 	let v!: boolean;
 	let __self0!: string;
 	let __self1!: number | bigint;
@@ -2424,7 +2418,7 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		let matched2: boolean = false;
 		if (!matched2 && true && operator.tag === "Plus") {
 			matched2 = true;
-			return ok(I64.Add.add(left2, right2, panicSite19));
+			return ok(I64.add(left2, right2, panicSite19));
 		}
 		if (!matched2 && true && operator.tag === "Minus") {
 			matched2 = true;
@@ -2432,13 +2426,10 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		}
 		if (!matched2 && true && operator.tag === "Star") {
 			matched2 = true;
-			return ok(I64.Mul.mul(left2, right2, panicSite21));
+			return ok(I64.mul(left2, right2, panicSite21));
 		}
 		if (!matched2 && true && operator.tag === "Slash") {
-			if ({
-				...I64.PartialEq,
-				isEq: true
-			}.eq(right2, 0n)) {
+			if (right2 === 0n) {
 				matched2 = true;
 				return err(({ tag: "DivisionByZero" } satisfies ParseError) as ParseError);
 			}

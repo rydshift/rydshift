@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, Option, Result, RangeInclusive, Range, RangeFrom, ref, RangeFull, Discriminant, VecDeque, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, RangeInclusive, Range, RangeFrom, ref, RangeFull, Discriminant, VecDeque, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, ArrayIter, SpliceIter } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -65,13 +65,7 @@ export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 type SearchKey = {
 	0: number;
@@ -83,10 +77,7 @@ export function cmp(self: SearchKey, other: SearchKey): OrderingType {
 	return I32.Ord.cmp(self[0], other[0]);
 }
 export function eq2(self: SearchKey, other: SearchKey): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: SearchKey, other: SearchKey): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -175,7 +166,7 @@ function shape(values2: number[] | SliceMut<number>): RustString {
 	let first2!: number;
 	let last!: number;
 	if (!matched && true && values2.length >= 2 && (first2 = Vec.index(values2, 0), true) && (last = Vec.index(values2, values2.length - 1), true)) {
-		if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(values2)), 4)) {
+		if (IntegerCrossing.wideHybrid(Vec.len(values2)) > 4) {
 			matched = true;
 			let v5!: RustString;
 			let v6!: Arguments;
@@ -251,7 +242,7 @@ function shape(values2: number[] | SliceMut<number>): RustString {
 }
 function doubled(N: number | bigint): (number | bigint)[] {
 	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number | bigint => {
-		return Usize.Mul.mul(index, 2, panicSite0);
+		return Usize.mul(index, 2, panicSite0);
 	}, (call) => {
 		return (argument) => {
 			return call(IntegerCrossing.wideHybrid(argument));
@@ -312,7 +303,7 @@ function arrays(): undefined {
 	}) satisfies number[];
 	const point: number | bigint = IntegerCrossing.wideHybrid(Vec.partitionPoint(values3, (value: number): boolean => {
 		Vec.push(compared, value);
-		return Cmp.lt(I32.PartialOrd, value, 4);
+		return value < 4;
 	}));
 	let v2!: Arguments;
 	const repeat: number = 0;
@@ -433,7 +424,7 @@ function arrays(): undefined {
 	}]);
 	print(v5);
 	const squares: (number | bigint)[] = Vec.fromFn(5, Closure.crossed((index: number | bigint): number | bigint => {
-		return Usize.Mul.mul(index, index, panicSite3);
+		return Usize.mul(index, index, panicSite3);
 	}, (call) => {
 		return (argument) => {
 			return call(IntegerCrossing.wideHybrid(argument));
@@ -694,16 +685,10 @@ function vectors(): undefined {
 	}
 	Vec.retainMutObjects(points, (point2: Point): boolean => {
 		point2.y = I32.add(point2.y, 1, panicSite6);
-		return Cmp.ne({
-			...I32.PartialEq,
-			isEq: true
-		}, point2.y, 5);
+		return point2.y !== 5;
 	});
 	Vec.dedupByObjects(points, (left: Point, right: Point): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(left.x, right.x);
+		return left.x === right.x;
 	});
 	let v!: Arguments;
 	const args: [Point[]] = [points] satisfies [Point[]];
@@ -1477,10 +1462,7 @@ export function main(): undefined {
 }
 export function panicCaseFromFnDropsMade(): undefined {
 	const _ticks: Tick[] = Vec.fromFn(4, Closure.crossed((index: number | bigint): Tick => {
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(index, 2)) {
+		if (index === 2) {
 			panicArguments(Fmt.compose(["the third"], [], []), panicSite15);
 		}
 		return { 0: Result.unwrapOr(U8.tryCast(index, "usize"), 0) } satisfies Tick;

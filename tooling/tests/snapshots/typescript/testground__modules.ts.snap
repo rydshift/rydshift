@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, Cmp, panicLiteral, Tuple, Location } from "@rydshift/mirror";
+import { I32, I64, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { area as area3 } from "./modules/elsewhere.ts";
 import { describe as describe2 } from "./modules/first.ts";
@@ -37,19 +37,19 @@ type Generator = {
 	value: number;
 };
 function console(value: number): number {
-	return U32.Add.add(value, 1, panicSite0);
+	return U32.add(value, 1, panicSite0);
 }
 function require(name: string): number | bigint {
 	return IntegerCrossing.wideHybrid(Str.len(name));
 }
 function new_(value: number): number {
-	return I32.Mul.mul(value, 2, panicSite1);
+	return I32.mul(value, 2, panicSite1);
 }
 function reserved(): undefined {
 	const eval_: number = 2;
 	const arguments_: number = 3;
 	const undefined_: number = 5;
-	const window: Generator = { value: U32.Add.add(eval_, arguments_, panicSite2) } satisfies Generator;
+	const window: Generator = { value: U32.add(eval_, arguments_, panicSite2) } satisfies Generator;
 	const process: number = console(undefined_);
 	const module: number | bigint = require("module");
 	const this_: number = 3;
@@ -79,15 +79,9 @@ function reserved(): undefined {
 	let v!: Arguments;
 	const args: [number, boolean, boolean, number] = [
 		I32.neg(I32.pow(x, 2), panicSite3),
-		!(flag && other) || Cmp.gt(I32.PartialOrd, number_, 0),
-		{
-			...Bool.PartialEq,
-			isEq: true
-		}.eq({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(number_, 1), flag),
-		F64.Mul.mul(F64.Add.add(number_, .5), 2)
+		!(flag && other) || number_ > 0,
+		number_ === 1 === flag,
+		(number_ + .5) * 2
 	] satisfies [number, boolean, boolean, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I32.Display.fmt),
@@ -161,7 +155,7 @@ function reserved(): undefined {
 			yield_,
 			await_
 		] satisfies [number, number, number, number, number, number, number, number],
-		I32.Add.add(_x, 1, panicSite4),
+		I32.add(_x, 1, panicSite4),
 		new_(4),
 		eval_,
 		arguments_,
@@ -668,7 +662,7 @@ export function main(): undefined {
 		map<number, number, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]>(21, (value: number): number => {
-			return I32.Mul.mul(value, 2, panicSite5);
+			return I32.mul(value, 2, panicSite5);
 		})
 	] satisfies [Reading, Label, string, number];
 	const args14: Argument[] = [

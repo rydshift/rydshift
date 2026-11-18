@@ -38,6 +38,7 @@ const panicSite30 = Location.at("tooling/testground/src/generic_ops.rs", 272, 9)
 const panicSite31 = Location.at("tooling/testground/src/generic_ops.rs", 282, 9);
 const panicSite32 = Location.at("tooling/testground/src/generic_ops.rs", 329, 23);
 const panicSite33 = Location.at("tooling/testground/src/generic_ops.rs", 344, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite34 = Location.at("tooling/testground/src/generic_ops.rs", 345, 5);
 const panicSite35 = Location.at("tooling/testground/src/generic_ops.rs", 376, 9);
 const panicSite36 = Location.at("tooling/testground/src/generic_ops.rs", 401, 5);
@@ -60,18 +61,12 @@ export function fmt(self: Vector, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Vector", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Vector, other: Vector): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 export function add(self: Vector, other: Vector): Vector {
 	return {
-		x: I32.Add.add(self.x, other.x, panicSite0),
-		y: I32.Add.add(self.y, other.y, panicSite1)
+		x: I32.add(self.x, other.x, panicSite0),
+		y: I32.add(self.y, other.y, panicSite1)
 	} satisfies Vector;
 }
 export function sub(self: Vector, other: Vector): Vector {
@@ -82,8 +77,8 @@ export function sub(self: Vector, other: Vector): Vector {
 }
 export function mul(self: Vector, scale: number): Vector {
 	return {
-		x: I32.Mul.mul(self.x, scale, panicSite4),
-		y: I32.Mul.mul(self.y, scale, panicSite5)
+		x: I32.mul(self.x, scale, panicSite4),
+		y: I32.mul(self.y, scale, panicSite5)
 	} satisfies Vector;
 }
 export function div(self: Vector, scale: number): Vector {
@@ -130,10 +125,7 @@ export function fmt2(self: Flags, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Flags", [self[0]], [U8.Debug]);
 }
 export function eq2(self: Flags, other: Flags): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function bitand(self: Flags, other: Flags): Flags {
 	return { 0: U8.bitAnd(self[0], other[0]) } satisfies Flags;
@@ -1045,10 +1037,7 @@ export function default_(): Counter {
 	} satisfies Counter;
 }
 export function eq3(self: Counter, other: Counter): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.count, other.count) && {
+	return self.count === other.count && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.label, other.label);
@@ -1286,12 +1275,12 @@ function twice<
 				return change2;
 			}, (value3: Parameter1) => {
 				change2 = value3;
-			}))(value2, panicSite33, Location.std().library.fnMutCallMut);
+			}))(value2, panicSite33, Location.stdAt(stdSite0));
 			deref(ref(() => {
 				return change2;
 			}, (value4: Parameter1) => {
 				change2 = value4;
-			}))(value2, panicSite34, Location.std().library.fnMutCallMut);
+			}))(value2, panicSite34, Location.stdAt(stdSite0));
 			return;
 		} catch (thrown) {
 			unwound = true;

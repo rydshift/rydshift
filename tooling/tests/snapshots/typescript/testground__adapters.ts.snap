@@ -59,7 +59,7 @@ export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["current", "end"], [self.current, self.end], [I32.Debug, I32.Debug]);
 }
 export function next(self: Counter): Option<number> {
-	return Option.boolThen(Cmp.lt(I32.PartialOrd, self.current, self.end), (): number => {
+	return Option.boolThen(self.current < self.end, (): number => {
 		self.current = I32.add(self.current, 1, panicSite0);
 		return I32.sub(self.current, 1, panicSite1);
 	});
@@ -78,10 +78,7 @@ export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
 export function eq(self: Key, other: Key): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Key, other: Key): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -116,7 +113,7 @@ export function lt(self: Key, other: Key): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.lt(I32.PartialOrd, self[0], other[0]);
+	return self[0] < other[0];
 }
 export function cmp(self: Key, other: Key): OrderingType {
 	let v!: Arguments;
@@ -199,7 +196,7 @@ function everyAdapter(): undefined {
 	const inspected: number[] = Iter.collectVec(Iter.take(Iter.map(Iter.inspect(Range.new<number>(0, 5), (value: number): undefined => {
 		return Vec.push(log, value);
 	}), (value2: number): number => {
-		return I32.Mul.mul(value2, 2, panicSite2);
+		return I32.mul(value2, 2, panicSite2);
 	}), IntegerCrossing.narrowHybrid(3)), void 0, {
 		size: 4,
 		align: 4,
@@ -240,10 +237,7 @@ function everyAdapter(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number[], number[]] = [Iter.collectVec(Iter.filter(Range.new<number>(0, 8), (value3: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value3, 2, panicSite3), 0);
+		return I32.rem(value3, 2, panicSite3) === 0;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -258,10 +252,7 @@ function everyAdapter(): undefined {
 		3,
 		4
 	] satisfies number[], void 0, "positional"), (value4: number): Option<number> => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value4, 2, panicSite4), 0) ? some(I32.Mul.mul(value4, 10, panicSite5)) : null;
+		return I32.rem(value4, 2, panicSite4) === 0 ? some(I32.mul(value4, 10, panicSite5)) : null;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -415,7 +406,7 @@ function everyAdapter(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Iter.collectVec(Iter.takeWhile(Range.new<number>(0, 8), (value5: number): boolean => {
-			return Cmp.lt(I32.PartialOrd, value5, 4);
+			return value5 < 4;
 		}), void 0, {
 			size: 4,
 			align: 4,
@@ -426,7 +417,7 @@ function everyAdapter(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Iter.collectVec(Iter.skipWhile(Range.new<number>(0, 8), (value6: number): boolean => {
-			return Cmp.lt(I32.PartialOrd, value6, 4);
+			return value6 < 4;
 		}), void 0, {
 			size: 4,
 			align: 4,
@@ -514,7 +505,7 @@ function everyAdapter(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [Option<number>, number[]] = [Iter.next(peekable), Iter.collectVec(Iter.flatMap<number, number[], number>(Range.new<number>(1, 4), (value7: number): number[] => {
-		return [value7, I32.Mul.mul(value7, 10, panicSite6)] satisfies number[];
+		return [value7, I32.mul(value7, 10, panicSite6)] satisfies number[];
 	}, "keeps", void 0, {
 		kind: "fixed",
 		size: 2
@@ -621,7 +612,7 @@ function everyAdapter(): undefined {
 	let v8!: Arguments;
 	const args15: [number, number, number, number | bigint] = [
 		Iter.fold(Range.new<number>(1, 5), 0, (total: number, value9: number): number => {
-			return I32.Add.add(total, value9, panicSite8);
+			return I32.add(total, value9, panicSite8);
 		}),
 		Iter.sum(Range.new<number>(1, 5), I32),
 		Iter.product(Range.new<number>(1, 5), I32),
@@ -764,21 +755,15 @@ function everyAdapter(): undefined {
 			return I32.Ord.cmp(left, right);
 		}),
 		Option.map(Iter.position(Range.new<number>(5, 10), (value10: number): boolean => {
-			return {
-				...I32.PartialEq,
-				isEq: true
-			}.eq(value10, 8);
+			return value10 === 8;
 		}), (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		}),
 		Iter.any(Range.new<number>(0, 5), (value11: number): boolean => {
-			return {
-				...I32.PartialEq,
-				isEq: true
-			}.eq(value11, 3);
+			return value11 === 3;
 		}),
 		Iter.all(Range.new<number>(1, 5), (value12: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value12, 0);
+			return value12 > 0;
 		})
 	] satisfies [Option<number>, Option<number | bigint>, boolean, boolean];
 	const args20: Argument[] = [
@@ -843,7 +828,7 @@ function everyAdapter(): undefined {
 	let v11!: Arguments;
 	const args21: [Option<number>, Option<number>, Option<number>] = [
 		Iter.find(Range.new<number>(0, 10), (value13: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, I32.mul(value13, value13, panicSite10), 20);
+			return I32.mul(value13, value13, panicSite10) > 20;
 		}),
 		Iter.last(Range.new<number>(0, 4), void 0, panicSite11),
 		Iter.nth(Range.new<number>(10, 20), IntegerCrossing.narrowHybrid(3))
@@ -1132,7 +1117,7 @@ function everyAdapter(): undefined {
 	} satisfies Counter, { next: (iterator: Counter) => {
 		return next(iterator);
 	} }), (value15: number): number => {
-		return I32.Mul.mul(value15, value15, panicSite12);
+		return I32.mul(value15, value15, panicSite12);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -1147,10 +1132,7 @@ function everyAdapter(): undefined {
 	} satisfies Counter, { next: (iterator: Counter) => {
 		return next(iterator);
 	} }), (value16: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value16, 3, panicSite13), 0);
+		return I32.rem(value16, 3, panicSite13) === 0;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -1444,10 +1426,7 @@ function reads(): undefined {
 	let range: RangeInclusive<number> = RangeInclusive.new<number>(0, 5, I32);
 	let v5!: Arguments;
 	const args9: [Option<number>, RangeInclusive<number>] = [Iter.find(Iter.byRef(range), (value3: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value3, 5);
+		return value3 === 5;
 	}), range] satisfies [Option<number>, RangeInclusive<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[1], RangeInclusive.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
@@ -1733,10 +1712,7 @@ function reads(): undefined {
 	print(v10);
 	let v11!: Arguments;
 	const args21: [Option<number>] = [Iter.nextIf(peek, (value5: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value5, 1);
+		return value5 === 1;
 	})] satisfies [Option<number>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
@@ -1776,7 +1752,7 @@ function reads(): undefined {
 		let value6!: number;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (value6 = patternValue[1], true);
-		return I32.Mul.mul(I32.cast(index, "usize"), value6, panicSite18);
+		return I32.mul(I32.cast(index, "usize"), value6, panicSite18);
 	}), I32)] satisfies [number];
 	const args26: Argument[] = [Fmt.arg(args25[0], I32.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
@@ -1793,7 +1769,7 @@ function reads(): undefined {
 	print(v13);
 	let v14!: Arguments;
 	const args27: [bigint] = [Iter.fold(Range.new<bigint>(1n, 6n), 0n, (total: bigint, value7: bigint): bigint => {
-		return U64.Add.add(U64.Mul.mul(total, 10n, panicSite19), value7, panicSite19);
+		return U64.add(U64.mul(total, 10n, panicSite19), value7, panicSite19);
 	})] satisfies [bigint];
 	const args28: Argument[] = [Fmt.arg(args27[0], U64.Debug.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["", "\n"], args28, [{
@@ -1809,11 +1785,11 @@ function reads(): undefined {
 	}]);
 	print(v14);
 	let squares: MapIter<bigint, bigint> = Iter.map(Range.new<bigint>(1n, 100n), (value8: bigint): bigint => {
-		return U64.Mul.mul(value8, value8, panicSite20);
+		return U64.mul(value8, value8, panicSite20);
 	});
 	let v15!: Arguments;
 	const args29: [Option<number | bigint>, Option<bigint>] = [Option.map(Iter.position(squares, (value9: bigint): boolean => {
-		return Cmp.gt(U64.PartialOrd, value9, 50n);
+		return value9 > 50n;
 	}), (crossed9) => {
 		return IntegerCrossing.wideHybrid(crossed9);
 	}), Iter.next(squares)] satisfies [Option<number | bigint>, Option<bigint>];
@@ -2514,10 +2490,7 @@ function consumers(): undefined {
 						{
 							let unwound18 = false;
 							try {
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(item3[0], 122)) {
+								if (item3[0] === 122) {
 									return null;
 								} else {
 									live16 = false;
@@ -2597,10 +2570,7 @@ function consumers(): undefined {
 								{
 									let unwound20 = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(item4[0], 131)) {
+										if (item4[0] === 131) {
 											let v9!: RustString;
 											let v10!: Arguments;
 											const args17: [number] = [item4[0]] satisfies [number];
@@ -2955,7 +2925,7 @@ const closureOf$[crate]_8643 = (threshold2: number): {
 }["call"] => {
 	const threshold3: number = threshold2;
 	return Island.closureMade("[crate]:8643", [threshold2], (value: number): boolean => {
-		return Cmp.gt(U32.PartialOrd, value, threshold3);
+		return value > threshold3;
 	});
 };
 Island.registerClosure("[crate]:8643", Island.of<[number]>({

@@ -2,13 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I64, Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { DynBound, ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_shop.rs", 25, 69);
 const panicSite1 = Location.at("tooling/testground/src/programs_shop.rs", 79, 28);
 const panicSite2 = Location.at("tooling/testground/src/programs_shop.rs", 128, 9);
 const panicSite3 = Location.at("tooling/testground/src/programs_shop.rs", 184, 9);
 const panicSite4 = Location.at("tooling/testground/src/programs_shop.rs", 185, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite5 = Location.at("tooling/testground/src/programs_shop.rs", 358, 21);
 const panicSite6 = Location.at("tooling/testground/src/programs_shop.rs", 367, 13);
 const panicSite7 = Location.at("tooling/testground/src/programs_shop.rs", 368, 30);
@@ -271,10 +272,7 @@ type Ledger = {
 };
 const Ledger = { record: function(self: Ledger, entry: Entry): Result<undefined, BankError> {
 	const cents: bigint = Entry.signed(entry);
-	if ({
-		...I64.PartialEq,
-		isEq: true
-	}.eq(cents, 0n)) {
+	if (cents === 0n) {
 		return err(({
 			tag: "InvalidAmount",
 			0: cents
@@ -285,7 +283,7 @@ const Ledger = { record: function(self: Ledger, entry: Entry): Result<undefined,
 		return err(try_.error);
 	}
 	const balance: bigint = try_.value;
-	if (Cmp.lt(I64.PartialOrd, balance, 0n)) {
+	if (balance < 0n) {
 		return err(({
 			tag: "InsufficientFunds",
 			available: self.balance,
@@ -420,7 +418,7 @@ const Checking = { purchase: function(self: Checking, cents: bigint, merchant: s
 	}
 	try_.value;
 	self.withdrawals = Usize.add(self.withdrawals, 1, panicSite2);
-	if (Cmp.gt(Usize.PartialOrd, self.withdrawals, self.free)) {
+	if (self.withdrawals > self.free) {
 		const try_2: Result<undefined, BankError> = Ledger.record(self.ledger, ({
 			tag: "Fee",
 			cents: 75n
@@ -501,7 +499,7 @@ function ledger3(owner: string, cents: bigint): Ledger {
 	} satisfies Ledger;
 }
 function money(cents: bigint): RustString {
-	const c: boolean = Cmp.lt(I64.PartialOrd, cents, 0n);
+	const c: boolean = cents < 0n;
 	let v3!: string;
 	if (c) {
 		v3 = "-";
@@ -644,7 +642,7 @@ function bank(): Result<undefined, BankError> {
 		ledger: ledger3("Blair", 100000n),
 		rate: .048
 	} satisfies Savings;
-	const interest: bigint = I64.cast(F64.round(F64.Mul.mul(F64.fromBigInt(savings.ledger.balance), savings.rate) / 12), "f64");
+	const interest: bigint = I64.cast(F64.round(F64.fromBigInt(savings.ledger.balance) * savings.rate / 12), "f64");
 	const try_4: Result<undefined, BankError> = Ledger.record(savings.ledger, ({
 		tag: "Interest",
 		cents: interest,
@@ -878,7 +876,7 @@ function bank(): Result<undefined, BankError> {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
 				}> = deref(account);
-				return Cmp.gt(I64.PartialOrd, dyn.vtable.ledger(dyn.data).balance, 0n);
+				return dyn.vtable.ledger(dyn.data).balance > 0n;
 			}] satisfies [string, {
 				"call"(arg0: Dyn<{
 					"ledger"(arg0: unknown): Ledger;
@@ -967,7 +965,7 @@ function bank(): Result<undefined, BankError> {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
 						}> = deref(account2);
-						return Cmp.ge(I64.PartialOrd, dyn2.vtable.ledger(dyn2.data).balance, 50000n);
+						return dyn2.vtable.ledger(dyn2.data).balance >= 50000n;
 					}] satisfies [string, {
 						"call"(arg0: Dyn<{
 							"ledger"(arg0: unknown): Ledger;
@@ -1163,7 +1161,7 @@ function bank(): Result<undefined, BankError> {
 							}["call"];
 							const patternValue = parameter;
 							true && (name = patternValue[0], true) && (check = patternValue[1], true);
-							return [name, check(account4, Location.std().library.fnCall, Location.std().library.fnCall)] satisfies [string, boolean];
+							return [name, check(account4, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [string, boolean];
 						}), void 0, {
 							size: 24,
 							align: 8,
@@ -1387,7 +1385,7 @@ function bank(): Result<undefined, BankError> {
 						}> = deref(account5);
 						return dyn5.vtable.ledger(dyn5.data).balance;
 					}), (balance: bigint): boolean => {
-						return Cmp.gt(I64.PartialOrd, balance, 0n);
+						return balance > 0n;
 					}), I64))] satisfies [RustString];
 					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
@@ -1774,7 +1772,7 @@ const Inventory = {
 				return err(try_.error);
 			}
 			const product: Product = try_.value;
-			if (Cmp.lt(U32.PartialOrd, product.quantity, quantity)) {
+			if (product.quantity < quantity) {
 				return err(({
 					tag: "Insufficient",
 					sku: RustString.Clone.clone(sku),
@@ -1784,7 +1782,7 @@ const Inventory = {
 			}
 		}
 		let receipt: Receipt = {
-			number_: U32.Add.add(1001, Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Vec.len(self.orders)), "usize"), 0), panicSite5),
+			number_: U32.add(1001, Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Vec.len(self.orders)), "usize"), 0), panicSite5),
 			lines: Vec.made(Vec.new(), {
 				size: 40,
 				align: 8,
@@ -1824,12 +1822,12 @@ const Inventory = {
 			}
 			const product2: Product = try_2.value;
 			product2.quantity = U32.sub(product2.quantity, quantity2, panicSite6);
-			const value: bigint = U64.Mul.mul(product2.price, U64.cast(quantity2, "u32"), panicSite7);
+			const value: bigint = U64.mul(product2.price, U64.cast(quantity2, "u32"), panicSite7);
 			receipt.total = U64.add(receipt.total, value, panicSite8);
 			Vec.push(receipt.lines, [
 				RustString.Clone.clone(sku3),
 				quantity2,
-				U64.Mul.mul(product2.price, U64.cast(quantity2, "u32"), panicSite9)
+				U64.mul(product2.price, U64.cast(quantity2, "u32"), panicSite9)
 			] satisfies [RustString, number, bigint]);
 			const place2: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.sold, sku3), U32.Default);
 			place2.v = U32.add(place2.v, quantity2, panicSite10);

@@ -173,10 +173,7 @@ export function main(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [boolean, bigint] = [{
-		...U64.PartialEq,
-		isEq: true
-	}.eq(hashed(value), hashed(9007199254740992)), hashed(value)] satisfies [boolean, bigint];
+	const args5: [boolean, bigint] = [hashed(value) === hashed(9007199254740992), hashed(value)] satisfies [boolean, bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], U64.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -351,7 +348,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const ordered: BTreeMap<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Range.new<number | bigint>(0, 4), (step: number | bigint): [number | bigint, number | bigint] => {
-		return [Usize.Mul.mul(value, step, panicSite6), step] satisfies [number | bigint, number | bigint];
+		return [Usize.mul(value, step, panicSite6), step] satisfies [number | bigint, number | bigint];
 	}), Usize.Ord, {
 		...Usize.PartialEq,
 		isEq: true
@@ -437,7 +434,7 @@ export function main(): undefined {
 		Iter.max(Vec.iter(values), Usize.Ord, RefRecord.sharedPartialOrd(Usize.PartialOrd)),
 		Number(value),
 		Result.mapOr(U64.tryCast(value, "usize"), 0n, (wide: bigint): bigint => {
-			return U64.Add.add(wide, 1n, panicSite7);
+			return U64.add(wide, 1n, panicSite7);
 		}),
 		U32.tryCast(value, "usize")
 	] satisfies [number | bigint, Option<number | bigint>, number, bigint, Result<number, TryFromIntError>];

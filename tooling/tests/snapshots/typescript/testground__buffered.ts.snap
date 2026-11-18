@@ -95,7 +95,7 @@ type Chunked = {
 export function read(self: Chunked, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
 	self.reads = Usize.add(self.reads, 1, panicSite0);
 	const count: number | bigint = Usize.min(Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), 3), Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self.data)), self.position, panicSite1));
-	Vec.copyFromSlice(Vec.indexMutRange(buffer, IntegerCrossing.narrowRangeHybrid(RangeTo.new(count)), panicSite2), Vec.indexRange(self.data, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(self.position, Usize.Add.add(self.position, count, panicSite3))), panicSite4), panicSite5);
+	Vec.copyFromSlice(Vec.indexMutRange(buffer, IntegerCrossing.narrowRangeHybrid(RangeTo.new(count)), panicSite2), Vec.indexRange(self.data, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(self.position, Usize.add(self.position, count, panicSite3))), panicSite4), panicSite5);
 	self.position = Usize.add(self.position, count, panicSite6);
 	return ok(count);
 }
@@ -1107,10 +1107,7 @@ export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Failing", ["accepted"], [self.accepted], [Usize.Debug]);
 }
 export function write2(self: Failing, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
-	if ({
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(self.accepted, 0)) {
+	if (self.accepted === 0) {
 		return err(Io.newError("Other", { from: (value: string) => {
 			return Dyn.textError(value);
 		} }.from("full")));

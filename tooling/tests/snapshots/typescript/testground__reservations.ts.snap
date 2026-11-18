@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, TryReserveError, Vec, Cmp, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, TryReserveError, Vec, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/reservations.rs", 21, 53);
 const panicSite1 = Location.at("tooling/testground/src/reservations.rs", 25, 56);
@@ -110,7 +110,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v!: Arguments;
-	const args: [boolean] = [Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.capacity(values)), 13)] satisfies [boolean];
+	const args: [boolean] = [IntegerCrossing.wideHybrid(Vec.capacity(values)) >= 13] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

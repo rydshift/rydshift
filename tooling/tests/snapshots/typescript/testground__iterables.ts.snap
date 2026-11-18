@@ -137,7 +137,7 @@ function looped<
 				try {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
-						total = U32.add(total, U32.Mul.mul(value, 10, panicSite0), panicSite1);
+						total = U32.add(total, U32.mul(value, 10, panicSite0), panicSite1);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -226,7 +226,7 @@ function gathered<
 					let unwound2 = false;
 					try {
 						s2 = (value2: number): number => {
-							return U32.Add.add(value2, 1, panicSite2);
+							return U32.add(value2, 1, panicSite2);
 						};
 						live3 = false;
 					} catch (thrown2) {
@@ -261,7 +261,7 @@ function gathered<
 					let unwound = false;
 					try {
 						s = (value: number): number => {
-							return U32.Add.add(value, 1, panicSite2);
+							return U32.add(value, 1, panicSite2);
 						};
 						live2 = false;
 					} catch (thrown) {

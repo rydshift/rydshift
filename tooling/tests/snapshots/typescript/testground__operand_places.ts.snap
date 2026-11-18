@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, Mem, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/operand_places.rs", 19, 5);
 const panicSite1 = Location.at("tooling/testground/src/operand_places.rs", 24, 5);
@@ -27,6 +27,7 @@ const panicSite19 = Location.at("tooling/testground/src/operand_places.rs", 138,
 const panicSite20 = Location.at("tooling/testground/src/operand_places.rs", 143, 13);
 const panicSite21 = Location.at("tooling/testground/src/operand_places.rs", 151, 5);
 const panicSite22 = Location.at("tooling/testground/src/operand_places.rs", 153, 5);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite23 = Location.at("tooling/testground/src/operand_places.rs", 156, 9);
 const panicSite24 = Location.at("tooling/testground/src/operand_places.rs", 156, 31);
 const panicSite25 = Location.at("tooling/testground/src/operand_places.rs", 170, 17);
@@ -88,7 +89,7 @@ function pair(left: number, right: number): number {
 		debugHex: null
 	}]);
 	print(v);
-	return I32.Add.add(I32.Mul.mul(left, 10, panicSite0), right, panicSite0);
+	return I32.add(I32.mul(left, 10, panicSite0), right, panicSite0);
 }
 function lengths(before: number | bigint, after: number | bigint): number | bigint {
 	let v!: Arguments;
@@ -313,7 +314,7 @@ function operands(): undefined {
 	let v10!: number;
 	step2 = 100;
 	v10 = step2;
-	const sum: number = I32.Add.add(s5, v10, panicSite6);
+	const sum: number = I32.add(s5, v10, panicSite6);
 	let v11!: Arguments;
 	const args11: [number, number] = [sum, step2] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
@@ -474,7 +475,7 @@ type Pair = {
 	second: number;
 };
 function sum3(first: number, second: number, third: number): number {
-	return U32.Add.add(U32.Add.add(first, second, panicSite11), third, panicSite11);
+	return U32.add(U32.add(first, second, panicSite11), third, panicSite11);
 }
 function operandPlaces(): undefined {
 	const log: Log = { 0: RefCell.new(Vec.made(Vec.new(), {
@@ -590,7 +591,7 @@ function operandPlaces(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const total: number = I32.Add.add(Log.note<number>(log, "left", 1), I32.Mul.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3), panicSite15), panicSite16);
+	const total: number = I32.add(Log.note<number>(log, "left", 1), I32.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3), panicSite15), panicSite16);
 	let v4!: Arguments;
 	const args7: [RustString, number] = [Log.take(log), total] satisfies [RustString, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
@@ -775,7 +776,7 @@ function operandPlaces(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const compared: boolean = Cmp.lt(I32.PartialOrd, Log.note<number>(log, "lhs", 2), Log.note<number>(log, "rhs", 3)) && Log.note<boolean>(log, "and", true);
+	const compared: boolean = Log.note<number>(log, "lhs", 2) < Log.note<number>(log, "rhs", 3) && Log.note<boolean>(log, "and", true);
 	let v9!: Arguments;
 	const args17: [RustString, boolean] = [Log.take(log), compared] satisfies [RustString, boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
@@ -879,7 +880,7 @@ function operandPlaces(): undefined {
 	return;
 }
 function step(log: Cell<number>, name: string, value: number | bigint): number | bigint {
-	Cell.set(log, U32.Add.add(U32.Mul.mul(Cell.get(log), 10, panicSite20), U32.cast(value, "usize"), panicSite20));
+	Cell.set(log, U32.add(U32.mul(Cell.get(log), 10, panicSite20), U32.cast(value, "usize"), panicSite20));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -974,7 +975,7 @@ function assignments(): undefined {
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(Usize.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1471,7 +1472,7 @@ function bindings(): undefined {
 	}, (value10: number) => {
 		return owned = some(value10);
 	}), true)) {
-		if (Cmp.gt(I32.PartialOrd, value9.v, 5)) {
+		if (value9.v > 5) {
 			matched = true;
 			value9.v = I32.sub(value9.v, 5, panicSite38);
 		}

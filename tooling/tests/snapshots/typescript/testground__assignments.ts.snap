@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -220,10 +220,7 @@ export function drop(self: Fragile): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -357,7 +354,7 @@ function overwriteFragile(slot: Fragile, value: Fragile): undefined {
 	}
 }
 function refused(value: number): Tick {
-	if (Cmp.gt(U8.PartialOrd, value, 200)) {
+	if (value > 200) {
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -536,7 +533,7 @@ function replaced(array: Tick[]): number {
 					}
 				}
 			}
-			return U8.Add.add(Vec.index(array, IntegerCrossing.narrowHybrid(0), panicSite4)[0], Vec.index(array, IntegerCrossing.narrowHybrid(1), panicSite5)[0], panicSite4);
+			return U8.add(Vec.index(array, IntegerCrossing.narrowHybrid(0), panicSite4)[0], Vec.index(array, IntegerCrossing.narrowHybrid(1), panicSite5)[0], panicSite4);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {

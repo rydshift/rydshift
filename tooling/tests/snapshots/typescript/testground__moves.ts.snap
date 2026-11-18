@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, Cmp, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Never, Location, Future } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Never, Location, Future } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
 import { drop, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -289,7 +289,7 @@ function chosen(value: number): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.gt(U32.PartialOrd, value, 1);
+	return value > 1;
 }
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
@@ -760,10 +760,7 @@ function loops(): undefined {
 		{
 			let unwound = false;
 			try {
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(round, 1)) {
+				if (round === 1) {
 					live = false;
 					consume(value);
 					continue loop;
@@ -808,10 +805,7 @@ function loops(): undefined {
 			let round2: number = 0;
 			loop2: while (true) {
 				round2 = I32.add(round2, 1, panicSite2);
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(round2, 2)) {
+				if (round2 === 2) {
 					live2 = false;
 					consume(value2);
 					break loop2;

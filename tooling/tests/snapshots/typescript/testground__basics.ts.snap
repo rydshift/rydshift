@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/basics.rs", 81, 9);
 const panicSite1 = Location.at("tooling/testground/src/basics.rs", 91, 26);
@@ -87,7 +87,7 @@ const Account = {
 		return v;
 	},
 	validate: function(self: Account): Result<undefined, RustString> {
-		if (Cmp.ge(F64.PartialOrd, self.balance, 0)) {
+		if (self.balance >= 0) {
 			return ok(void 0);
 		} else {
 			return err(RustString.from("balance cannot be negative"));
@@ -164,7 +164,7 @@ const Account = {
 	points: function(self: Account, purchase: number): number {
 		const base: number = U32.cast(purchase / 10, "f64");
 		if (self.active) {
-			return U32.Mul.mul(base, 2, panicSite1);
+			return U32.mul(base, 2, panicSite1);
 		} else {
 			return base;
 		}
@@ -189,7 +189,7 @@ const Account = {
 		}
 		if (!matched && true) {
 			matched = true;
-			const value: number = F64.Add.add(F64.Mul.mul(F64.Add.add(previous, input) / 2, .9), F64.Mul.mul(self.operations, .01));
+			const value: number = (previous + input) / 2 * .9 + self.operations * .01;
 			self.balance = value;
 		}
 		if (!matched) {
@@ -210,12 +210,12 @@ const Account = {
 			let value!: number;
 			const patternValue = item2;
 			true && (index = patternValue[0], true) && (value = patternValue[1], true);
-			if (Cmp.lt(Usize.PartialOrd, index, IntegerCrossing.wideHybrid(Vec.len(weights)))) {
+			if (index < IntegerCrossing.wideHybrid(Vec.len(weights))) {
 				total = total + value * Vec.index(weights, IntegerCrossing.narrowHybrid(index), panicSite3);
 				weightTotal = weightTotal + Vec.index(weights, IntegerCrossing.narrowHybrid(index), panicSite4);
 			}
 		}
-		return F64.Add.add(total, F64.Mul.mul(self.balance, 2)) / F64.Add.add(weightTotal, 2);
+		return (total + self.balance * 2) / (weightTotal + 2);
 	}
 };
 function accounts(): undefined {
@@ -517,45 +517,42 @@ function compound(counter: number, increment: number): [number, number, number] 
 	counter = I32.mul(counter, 3, panicSite7);
 	lives = I32.div(lives, 2, panicSite8);
 	total = I32.rem(total, 100, panicSite9);
-	total = I32.add(total, I32.Add.add(I32.Mul.mul(bonus, 2, panicSite10), increment, panicSite10), panicSite11);
+	total = I32.add(total, I32.add(I32.mul(bonus, 2, panicSite10), increment, panicSite10), panicSite11);
 	rate = rate * (counter / 10);
 	return [
 		total,
-		I32.sub(bonus, I32.Mul.mul(I32.Add.add(lives, 1, panicSite12), 2, panicSite12), panicSite13),
+		I32.sub(bonus, I32.mul(I32.add(lives, 1, panicSite12), 2, panicSite12), panicSite13),
 		rate
 	] satisfies [number, number, number];
 }
 function calculated(base: number, power: number, rate: number): number {
-	const step: number = F64.Mul.mul(power, 2);
-	let result: number = F64.Mul.mul(F64.Add.add(base, step), rate);
-	result = result + F64.Mul.mul(F64.sqrt(power), base) / 3;
-	result = result - F64.Add.add(F64.powi(rate, 2), step) / 2;
+	const step: number = power * 2;
+	let result: number = (base + step) * rate;
+	result = result + F64.sqrt(power) * base / 3;
+	result = result - (F64.powi(rate, 2) + step) / 2;
 	const whole: number = I32.cast(result, "f64");
 	const fraction: number = result - whole;
-	return F64.Add.add(F64.Add.add(result, F64.Mul.mul(whole, .1)), F64.Mul.mul(fraction, 2));
+	return result + whole * .1 + fraction * 2;
 }
 function divide(dividend: number, divisor: number): number {
-	if (Cmp.ne({
-		...F64.PartialEq,
-		isEq: false
-	}, divisor, 0)) {
+	if (divisor !== 0) {
 		return dividend / divisor;
 	} else {
 		return 0;
 	}
 }
 function factorial(number_: number): number {
-	if (Cmp.le(U32.PartialOrd, number_, 1)) {
+	if (number_ <= 1) {
 		return 1;
 	} else {
-		return U32.Mul.mul(number_, factorial(U32.sub(number_, 1, panicSite14)), panicSite15);
+		return U32.mul(number_, factorial(U32.sub(number_, 1, panicSite14)), panicSite15);
 	}
 }
 function sumOfRange(start: number, end: number): number {
 	let total: number = 0;
 	let current: number = start;
 	loop: while (true) {
-		if (Cmp.le(I32.PartialOrd, current, end)) {
+		if (current <= end) {
 			total = I32.add(total, current, panicSite16);
 			current = I32.add(current, 1, panicSite17);
 		} else {
@@ -565,12 +562,12 @@ function sumOfRange(start: number, end: number): number {
 	return total;
 }
 function casts(integer: number, float: number): RustString {
-	const calculation: number = F64.Mul.mul(F64.Add.add(integer, float), 2);
-	const mixed2: number = I32.Add.add(integer, I32.cast(float, "f64"), panicSite18) / 3;
+	const calculation: number = (integer + float) * 2;
+	const mixed2: number = I32.add(integer, I32.cast(float, "f64"), panicSite18) / 3;
 	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number, number, number] = [
-		F64.Mul.mul(mixed2 / calculation, 100),
+		mixed2 / calculation * 100,
 		integer,
 		calculation
 	] satisfies [number, number, number];
@@ -687,8 +684,8 @@ function arithmetic(): undefined {
 	const args3: [number, number, number, number] = [
 		divide(10, 2),
 		divide(10, 0),
-		F64.Mul.mul(1e3, F64.powf(1.05, 2)) - 1e3,
-		F64.sqrt(F64.Add.add(F64.powi(3 - 0, 2), F64.powi(4, 2)))
+		1e3 * F64.powf(1.05, 2) - 1e3,
+		F64.sqrt(F64.powi(3 - 0, 2) + F64.powi(4, 2))
 	] satisfies [number, number, number, number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], F64.Display.fmt),
@@ -756,10 +753,7 @@ function arithmetic(): undefined {
 			0,
 			7
 		] satisfies number[], (number_: number): boolean => {
-			return {
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(number_, 2, panicSite19), 0);
+			return I32.rem(number_, 2, panicSite19) === 0;
 		}),
 		Vec.map([
 			0,
@@ -767,7 +761,7 @@ function arithmetic(): undefined {
 			5,
 			10
 		] satisfies number[], factorial),
-		I32.Add.add(sumOfRange(1, 5), sumOfRange(5, 1), panicSite20)
+		I32.add(sumOfRange(1, 5), sumOfRange(5, 1), panicSite20)
 	] satisfies [boolean[], number[], number];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Vec.Debug(Bool.Debug).fmt),
@@ -822,13 +816,13 @@ function arithmetic(): undefined {
 			0,
 			5
 		] satisfies number[], (value: number): number => {
-			if (Cmp.lt(F64.PartialOrd, value, 0)) {
+			if (value < 0) {
 				return -value;
 			} else {
 				return value;
 			}
 		}),
-		F64.Mul.mul(100 - 32, 5) / 9,
+		(100 - 32) * 5 / 9,
 		RustString.pushStr(casts(-4, 2.5), casts(42, 3.4).text)
 	] satisfies [number[], number, RustString];
 	const args8: Argument[] = [
@@ -888,12 +882,12 @@ function arithmetic(): undefined {
 		let number_2!: number;
 		const patternValue = parameter;
 		number_2 = patternValue, true;
-		return Cmp.gt(I32.PartialOrd, number_2, 0);
+		return number_2 > 0;
 	}), (parameter2: number): number => {
 		let number_3!: number;
 		const patternValue2 = parameter2;
 		number_3 = patternValue2, true;
-		return I32.Mul.mul(number_3, 2, panicSite21);
+		return I32.mul(number_3, 2, panicSite21);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -921,9 +915,9 @@ function arithmetic(): undefined {
 	return;
 }
 function shadowing(parameter: number, option: Option<number>): [number, number, number, number, number] {
-	const parameter2: number = I32.Add.add(I32.Mul.mul(parameter, 2, panicSite22), 1, panicSite22);
+	const parameter2: number = I32.add(I32.mul(parameter, 2, panicSite22), 1, panicSite22);
 	const text: string = "5";
-	const text2: number = I32.Add.add(Result.unwrapOr(I32.fromStr(text), 0), 5, panicSite23);
+	const text2: number = I32.add(Result.unwrapOr(I32.fromStr(text), 0), 5, panicSite23);
 	const captured: number = 5;
 	const read: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
@@ -938,21 +932,21 @@ function shadowing(parameter: number, option: Option<number>): [number, number, 
 		3
 	] satisfies number[]) {
 		const value: number = item;
-		const value2: number = I32.Mul.mul(value, 10, panicSite24);
+		const value2: number = I32.mul(value, 10, panicSite24);
 		sum = I32.add(sum, value2, panicSite25);
 	}
 	const first: number = 1;
 	const second: number = 2;
-	const first2: number = I32.Add.add(first, second, panicSite26);
-	const second2: number = I32.Add.add(first2, second, panicSite27);
-	const first3: number = I32.Add.add(first2, second2, panicSite28);
+	const first2: number = I32.add(first, second, panicSite26);
+	const second2: number = I32.add(first2, second, panicSite27);
+	const first3: number = I32.add(first2, second2, panicSite28);
 	const fallback: number = 100;
 	let v!: number;
 	let matched: boolean = false;
 	let fallback2!: number;
 	if (!matched && true && option !== null && (fallback2 = option, true)) {
 		matched = true;
-		v = I32.Add.add(fallback2, 1, panicSite29);
+		v = I32.add(fallback2, 1, panicSite29);
 	}
 	if (!matched && true && option === null) {
 		matched = true;
@@ -965,8 +959,8 @@ function shadowing(parameter: number, option: Option<number>): [number, number, 
 	return [
 		parameter2,
 		text2,
-		I32.Add.add(read(), captured2, panicSite30),
-		I32.Add.add(I32.Add.add(sum, first3, panicSite31), second2, panicSite31),
+		I32.add(read(), captured2, panicSite30),
+		I32.add(I32.add(sum, first3, panicSite31), second2, panicSite31),
 		matched2
 	] satisfies [number, number, number, number, number];
 }
@@ -985,7 +979,7 @@ function nestedTuple(parameter: [[number, number], [number, number]]): number {
 	let fourth!: number;
 	const patternValue = parameter;
 	true && true && (first = patternValue[0][0], true) && (second = patternValue[0][1], true) && true && (third = patternValue[1][0], true) && (fourth = patternValue[1][1], true);
-	return I32.Add.add(I32.Add.add(I32.Add.add(first, second, panicSite32), third, panicSite32), fourth, panicSite32);
+	return I32.add(I32.add(I32.add(first, second, panicSite32), third, panicSite32), fourth, panicSite32);
 }
 function area(parameter: Rectangle): number {
 	let left!: number;
@@ -994,7 +988,7 @@ function area(parameter: Rectangle): number {
 	let bottom!: number;
 	const patternValue = parameter;
 	true && true && (left = patternValue.topLeft.x, true) && (top = patternValue.topLeft.y, true) && true && (right = patternValue.bottomRight.x, true) && (bottom = patternValue.bottomRight.y, true);
-	return I32.Mul.mul(I32.sub(right, left, panicSite33), I32.sub(bottom, top, panicSite34), panicSite33);
+	return I32.mul(I32.sub(right, left, panicSite33), I32.sub(bottom, top, panicSite34), panicSite33);
 }
 function mixed(name: RustString, parameter: [string, Point, number[]], parameter2: number[]): RustString {
 	let label!: string;
@@ -1011,7 +1005,7 @@ function mixed(name: RustString, parameter: [string, Point, number[]], parameter
 	let v2!: Arguments;
 	const args: [number | bigint, number, RustString, string, number] = [
 		IntegerCrossing.wideHybrid(Vec.len(values)),
-		I32.Add.add(I32.Add.add(first, second, panicSite35), third, panicSite35),
+		I32.add(I32.add(first, second, panicSite35), third, panicSite35),
 		name,
 		label,
 		x
@@ -1099,7 +1093,7 @@ function referenced(parameter: Point, parameter2: Point): number {
 	let height!: number;
 	const patternValue2 = parameter2;
 	true && (width = patternValue2.x, true) && (height = patternValue2.y, true);
-	return I32.Add.add(I32.Add.add(x, y, panicSite36), I32.Mul.mul(width, height, panicSite37), panicSite36);
+	return I32.add(I32.add(x, y, panicSite36), I32.mul(width, height, panicSite37), panicSite36);
 }
 function converted<T>(parameter: Point, dictionary1: {
 	readonly from: (value: number, at?: Location) => T;
@@ -1108,7 +1102,7 @@ function converted<T>(parameter: Point, dictionary1: {
 	let y!: number;
 	const patternValue = parameter;
 	true && (x = patternValue.x, true) && (y = patternValue.y, true);
-	return dictionary1.from(I32.Add.add(x, y, panicSite38), panicSite39);
+	return dictionary1.from(I32.add(x, y, panicSite38), panicSite39);
 }
 function destructured(): undefined {
 	const rectangle: Rectangle = {
@@ -1209,7 +1203,7 @@ function destructured(): undefined {
 		let y!: number;
 		const patternValue = parameter;
 		true && (x = patternValue[0], true) && (y = patternValue[1], true);
-		return I32.Add.add(x, y, panicSite40);
+		return I32.add(x, y, panicSite40);
 	}), I32);
 	let v2!: Arguments;
 	const args3: [number, bigint, number] = [
@@ -1277,14 +1271,14 @@ function destructured(): undefined {
 	return;
 }
 function checked(first: number, second: number): number {
-	if (!Cmp.gt(I32.PartialOrd, first, 0)) {
+	if (!(first > 0)) {
 		panicLiteral("assertion failed: first > 0", panicSite41);
 	}
-	if (!Cmp.lt(I32.PartialOrd, first, second)) {
+	if (!(first < second)) {
 		panicArguments(Fmt.compose(["first should be less than second"], [], []), panicSite42);
 	}
 	let v!: number;
-	let patternValue: number = I32.Mul.mul(first, 2, panicSite43);
+	let patternValue: number = I32.mul(first, 2, panicSite43);
 	let matched: boolean = false;
 	let tmp!: number;
 	if (!matched && (tmp = patternValue, true)) {

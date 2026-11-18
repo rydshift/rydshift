@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Mem, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRefMut, Discriminant, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Mem, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRefMut, Discriminant, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SortLayout } from "@rydshift/mirror";
 import { Loud, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/futures.rs", 29, 9);
@@ -42,6 +42,7 @@ const panicSite33 = Location.at("tooling/testground/src/futures.rs", 297, 15);
 const panicSite34 = Location.at("tooling/testground/src/futures.rs", 308, 5);
 const panicSite35 = Location.at("tooling/testground/src/futures.rs", 318, 9);
 const panicSite36 = Location.at("tooling/testground/src/futures.rs", 320, 9);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite37 = Location.at("tooling/testground/src/futures.rs", 326, 5);
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -188,10 +189,7 @@ type Later = {
 };
 export function poll(self: Later, context: Context): Poll<number> {
 	self.polls = U8.add(self.polls, 1, panicSite0);
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.remaining, 0)) {
+	if (self.remaining === 0) {
 		const variant: Poll<number> = {
 			tag: "Ready",
 			0: self.polls
@@ -321,7 +319,7 @@ function add(left: number, right: number): Future<number> {
 		{
 			let unwound = false;
 			try {
-				return U32.Add.add(left3, right3, panicSite3);
+				return U32.add(left3, right3, panicSite3);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -347,10 +345,7 @@ function sumTo(limit: number): Future<number> {
 				let total: number = 0;
 				let index: number = 0;
 				loop: while (true) {
-					if ({
-						...U32.PartialEq,
-						isEq: true
-					}.eq(index, limit3)) {
+					if (index === limit3) {
 						break loop;
 					}
 					let v!: number;
@@ -1381,7 +1376,7 @@ function doubled(value: number): Future<number> {
 		if (!matched2) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		return I32.Mul.mul(value3, 2, panicSite13);
+		return I32.mul(value3, 2, panicSite13);
 	});
 }
 function pipeline(value: number): Future<RustString> {
@@ -1435,7 +1430,7 @@ function pipeline(value: number): Future<RustString> {
 		let v2!: RustString;
 		let v3!: Arguments;
 		let v4!: number;
-		let patternValue3: Future<number> = doubled(I32.Add.add(first, 1, panicSite15));
+		let patternValue3: Future<number> = doubled(I32.add(first, 1, panicSite15));
 		let matched4: boolean = false;
 		let __awaitee3!: Future<number>;
 		if (!matched4 && (__awaitee3 = patternValue3, true)) {
@@ -1831,7 +1826,7 @@ function runAll<T>(futures: Dyn<{
 						if (!Vec.isEmpty(futures)) {
 							let index: number | bigint = 0;
 							loop2: while (true) {
-								if (Cmp.lt(Usize.PartialOrd, index, IntegerCrossing.wideHybrid(Vec.len(futures)))) {
+								if (index < IntegerCrossing.wideHybrid(Vec.len(futures))) {
 									const dyn: Dyn<{
 										"poll"(value: unknown, right: Context): Poll<T>;
 									} & {
@@ -3966,7 +3961,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 				}
 				const polls: number = v;
 				const limit: number = Result.unwrapOr(U8.fromStr("1"), 0);
-				if (!Cmp.le(U8.PartialOrd, polls, limit)) {
+				if (!(polls <= limit)) {
 					let v2!: Arguments;
 					const args: [number] = [polls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -4188,7 +4183,7 @@ export function panicCaseAsyncAssertion(): undefined {
 			...Vec.PartialEq({
 				...RustString.PartialEqStr,
 				isEq: true
-			}, Location.std().slices.sliceNeElement),
+			}, Location.stdAt(stdSite0)),
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
