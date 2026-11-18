@@ -309,7 +309,10 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::TryFrom
             | StdTrait::TryInto
             | StdTrait::FromIterator
-            | StdTrait::Error,
+            | StdTrait::Error
+            | StdTrait::Try
+            | StdTrait::FromResidual
+            | StdTrait::Residual,
         ) => true,
         TraitId::Std(
             StdTrait::Eq
@@ -331,9 +334,6 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::FusedIterator
             | StdTrait::TrustedLen
             | StdTrait::Drop
-            | StdTrait::Try
-            | StdTrait::FromResidual
-            | StdTrait::Residual
             | StdTrait::Fn
             | StdTrait::FnMut
             | StdTrait::FnOnce

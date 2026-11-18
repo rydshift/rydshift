@@ -33,6 +33,7 @@ mod shared;
 mod slice_index;
 mod standard;
 mod termination;
+mod tries;
 mod values;
 mod views;
 mod writers;

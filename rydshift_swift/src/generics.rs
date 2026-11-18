@@ -27,7 +27,7 @@ use rydshift_ir::types::Type;
 use self::callables::callable;
 use crate::SwiftCodegen;
 use crate::drops::glues::{drop_glue_generic, drop_glue_name};
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{Reading, Runtime, Tries};
 use crate::swift::{Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
 use crate::witnesses::associated::{bound_member, supertrait_bounds};
@@ -115,7 +115,7 @@ impl SwiftCodegen<'_> {
     /// is written, and not by a marker, a trait a closure meets, or one that stands for a
     /// protocol Swift's own types conform to, which bounds Swift's generic code as itself.
     pub(crate) fn witnessed(&self, bound: &TraitRef) -> bool {
-        bound.mentions_parameters()
+        (bound.mentions_parameters() || self.witnessing_declared.get())
             && runtime_bound(bound.trait_id)
             && self.direct_protocol(bound.trait_id).is_none()
     }
@@ -246,6 +246,9 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::RangeBounds) => Runtime::RangeBoundsWitness,
             TraitId::Std(StdTrait::Error) => Runtime::ErrorWitness,
             TraitId::Std(StdTrait::Any) => Runtime::AnyWitness,
+            TraitId::Std(StdTrait::Try) => Runtime::Tries(Tries::TryWitness),
+            TraitId::Std(StdTrait::FromResidual) => Runtime::Tries(Tries::FromResidualWitness),
+            TraitId::Std(StdTrait::Residual) => Runtime::Tries(Tries::ResidualWitness),
             // A marker, an operator of the language, or a trait whose impls a closure or a
             // value's own type meets, of which no witness is handed.
             TraitId::Std(
@@ -259,9 +262,6 @@ impl SwiftCodegen<'_> {
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Drop
-                | StdTrait::Try
-                | StdTrait::FromResidual
-                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce

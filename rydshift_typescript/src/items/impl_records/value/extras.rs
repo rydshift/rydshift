@@ -48,6 +48,42 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
 
+        // A `Try` is made of its residual by its `FromResidual` of it, which `Try` requires, and a
+        // `Residual` holds the record of the `Try` of what its family goes on with.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Try) {
+            let from_residual = implementation
+                .trait_bounds
+                .iter()
+                .flatten()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::FromResidual));
+            let Some(from_residual) = from_residual else {
+                self.error(
+                    span,
+                    "rydshift: an impl of `Try` without the proof of its `FromResidual`",
+                );
+                return None;
+            };
+            let record = self.trait_record(from_residual, span)?;
+            properties.push((
+                "fromResidual".to_string(),
+                self.js.member(record, "fromResidual"),
+            ));
+        }
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Residual) {
+            let tried = implementation
+                .associated_types
+                .iter()
+                .flat_map(|associated| &associated.proofs)
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Try));
+            let Some(tried) = tried else {
+                self.error(
+                    span,
+                    "rydshift: an impl of `Residual` without the proof of its `TryType`'s `Try`",
+                );
+                return None;
+            };
+            properties.push(("tryType_0".to_string(), self.trait_record(tried, span)?));
+        }
         for constant in &implementation.associated_constants {
             let symbol = self.krate.symbols.get(constant.symbol)?;
             properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));

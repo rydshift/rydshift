@@ -198,7 +198,12 @@ and `Try::from_output` as `proceed`; the runtime's short-circuiting defaults and
 `try_fold`, `try_rfold` or `try_for_each` whose closure gives a `ControlFlow` is the `Result` form
 of it, as a `ControlFlow` is held as a `Result`, `Continue` first; so are `try_find` and
 `try_reduce` (`iter/try-consumers.ts`), and the driver makes `try_collect` the `collect` of an
-`Option` or a `Result` through `&mut self`, as the standard library's is. A record of `Debug` of an iterator is likewise a function of
+`Option` or a `Result` through `&mut self`, as the standard library's is. Generic code bounded by
+`Try`, `FromResidual` or `Residual` is handed their records (`result/try-records.ts`): `fromOutput`,
+`branch` (the `ControlFlow` held as a `Result`) and `fromResidual`, and a `Residual`'s the record of
+the `Try` its family goes on with. In a short-circuiting fold an impl writes its own of (`try_fold`,
+`try_for_each`, `try_find`, `try_reduce`, `try_rfold`), `?` on the fold's result,
+`Try::from_output`, `branch` and `from_residual` are the runtime's `ControlFlow` instead. A record of `Debug` of an iterator is likewise a function of
 `IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
 items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator

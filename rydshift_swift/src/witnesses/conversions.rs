@@ -47,6 +47,9 @@ pub(super) enum Library {
     SliceIndex,
     Error,
     Any,
+    Try,
+    FromResidual,
+    Residual,
 }
 
 impl Library {
@@ -80,6 +83,9 @@ impl Library {
             (StdTrait::SliceIndex, Library::SliceIndex),
             (StdTrait::Error, Library::Error),
             (StdTrait::Any, Library::Any),
+            (StdTrait::Try, Library::Try),
+            (StdTrait::FromResidual, Library::FromResidual),
+            (StdTrait::Residual, Library::Residual),
         ]
         .into_iter()
         .find(|(known, _)| *known == std_trait)
@@ -106,6 +112,8 @@ impl Library {
                 Some(("A", Lending::Value))
             }
             Library::RangeBounds => Some(("Bounded", Lending::Value)),
+            Library::FromResidual => Some(("Residual", Lending::Value)),
+            Library::Residual => Some(("Output", Lending::Value)),
             Library::SliceIndex => Some(("Container", Lending::Value)),
             Library::FromStr
             | Library::ToString
@@ -116,7 +124,8 @@ impl Library {
             | Library::DoubleEndedIterator
             | Library::ExactSizeIterator
             | Library::Error
-            | Library::Any => None,
+            | Library::Any
+            | Library::Try => None,
         }
     }
 }
@@ -182,6 +191,9 @@ impl SwiftCodegen<'_> {
             Library::Any => {
                 self.error(span, "rydshift: an `Any` proof without its type's identity");
                 None
+            }
+            Library::Try | Library::FromResidual | Library::Residual => {
+                self.try_witness(library, proof, span)
             }
         }
     }

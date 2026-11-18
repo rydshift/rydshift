@@ -271,6 +271,7 @@ impl Runtime {
             Runtime::CharFromByte => "CharFromByte",
             Runtime::Conversion(conversion) => conversion.as_str(),
             Runtime::Reading(reading) => reading.as_str(),
+            Runtime::Tries(tries) => tries.as_str(),
             Runtime::VecFromDeque => "VecFromDeque",
             Runtime::VecFromHeap => "VecFromHeap",
             Runtime::IoErrorFromKind => "IoErrorFromKind",

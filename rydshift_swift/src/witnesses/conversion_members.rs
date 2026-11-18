@@ -125,7 +125,23 @@ impl SwiftCodegen<'_> {
             | Library::Product
             | Library::Extend
             | Library::Error
-            | Library::Any => Vec::new(),
+            | Library::Any
+            | Library::FromResidual => Vec::new(),
+            Library::Try => {
+                let mut made = alias("Output", &associated(StdAssociatedType::Output)?.ty)?;
+                made.extend(alias(
+                    "Residual",
+                    &associated(StdAssociatedType::Residual)?.ty,
+                )?);
+                made.push(self.try_from_residual_member(implementation, place)?);
+                made
+            }
+            Library::Residual => {
+                let made = associated(StdAssociatedType::TryType)?;
+                let mut members = alias("TryType", &made.ty)?;
+                members.push(self.try_type_bound(made, place)?);
+                members
+            }
             Library::FromStr | Library::TryFrom | Library::TryInto => {
                 let given = if library == Library::FromStr {
                     StdAssociatedType::Err

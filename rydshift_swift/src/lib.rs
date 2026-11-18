@@ -161,6 +161,10 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) renamed: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
     /// The result parameter and accumulated type of an `Iterator::try_fold` override.
     pub(crate) try_fold: RefCell<Option<(rydshift_ir::generics::GenericParamId, Type)>>,
+    /// Whether every bound is handed a witness, where one written of the trait's parameters is
+    /// written at an impl's types that name none: the requirement an impl's own of a provided
+    /// method of an iterator trait meets, which generic code calls with a witness of each.
+    pub(crate) witnessing_declared: std::cell::Cell<bool>,
     /// The bounds of the item being generated, by the index its witness is named by, which a
     /// projection of one of them reads its witness's associated type through.
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
@@ -240,6 +244,7 @@ impl<'ir> SwiftCodegen<'ir> {
             erased: RefCell::new(Vec::new()),
             renamed: RefCell::new(Vec::new()),
             try_fold: RefCell::new(None),
+            witnessing_declared: std::cell::Cell::new(false),
             bounds: RefCell::new(Vec::new()),
             dropping: RefCell::new(Vec::new()),
             projected: RefCell::new(Vec::new()),

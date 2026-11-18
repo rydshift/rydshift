@@ -60,8 +60,9 @@ export type {
 
 export { copySome, Option, Some, some, unwrapSome } from "./option/index.ts";
 export type { Option as OptionType } from "./option/index.ts";
-export { err, ok, Result } from "./result/index.ts";
+export { err, ok, Result, Tries } from "./result/index.ts";
 export type { Result as ResultType } from "./result/index.ts";
+export type { FromResidualRecord, ResidualRecord, TryRecord } from "./result/index.ts";
 export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { Ordering as OrderingType } from "./cmp/index.ts";
 export { IoError } from "./io/index.ts";

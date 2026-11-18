@@ -155,6 +155,14 @@ impl SwiftCodegen<'_> {
                     TraitId::Std(StdTrait::Index),
                     AssociatedTypeId::Std(StdAssociatedType::Output),
                 )
+                | (
+                    TraitId::Std(StdTrait::Try),
+                    AssociatedTypeId::Std(StdAssociatedType::Output | StdAssociatedType::Residual),
+                )
+                | (
+                    TraitId::Std(StdTrait::Residual),
+                    AssociatedTypeId::Std(StdAssociatedType::TryType),
+                )
                 | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
                 (
                     TraitId::Std(StdTrait::BuildHasher),

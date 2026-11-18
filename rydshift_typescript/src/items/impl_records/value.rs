@@ -8,6 +8,7 @@ use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::tried::standard_projections;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
@@ -263,8 +264,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 if self.bound_dictionary(0, bound).is_none() {
                     continue;
                 }
+                // What the standard library's impls of `Try` give is written as its type.
                 let selected_bound = bound.map_types(|ty| {
-                    ty.with_parameters(&|parameter| {
+                    standard_projections(&ty.with_parameters(&|parameter| {
                         let position = function
                             .generics
                             .params
@@ -274,7 +276,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             .params
                             .get(position)
                             .map(|declared| Type::Parameter(declared.id.clone()))
-                    })
+                    }))
                 });
                 let Some(record) = self.method_bound_record(
                     member_generics,
@@ -293,7 +295,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         };
                         // `Self`'s associated types are what the impl gives them.
                         substituted.map_types(|ty| {
-                            ty.replaced(&|part| {
+                            standard_projections(&ty.replaced(&|part| {
                                 let Type::Projection {
                                     trait_ref: projected,
                                     associated,
@@ -309,7 +311,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                     .iter()
                                     .find(|value| value.id == *associated)
                                     .map(|value| value.ty.clone())
-                            })
+                            }))
                         })
                     },
                     span,

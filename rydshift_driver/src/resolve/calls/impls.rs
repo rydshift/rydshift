@@ -397,11 +397,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             // Their bounds are markers, and the closures they take are called as they are.
             StdItem::Sync(_) | StdItem::Atomic(_) => Vec::new(),
             StdItem::Unwind(function) => self.unwind_impls(function, generic_args, span),
+            // In a short-circuiting fold an impl writes its own of they are of the runtime's flow;
+            // elsewhere of the impl of `Try`, or of `FromResidual` of the residual, they select.
             StdItem::OptionResult(
-                OptionResultFunction::TryFromOutput
+                function @ (OptionResultFunction::TryFromOutput
                 | OptionResultFunction::TryBranch
-                | OptionResultFunction::TryFromResidual
-                | OptionResultFunction::BoolThenSome
+                | OptionResultFunction::TryFromResidual),
+            ) => {
+                let mut types = generic_args.types();
+                match types.next() {
+                    Some(_) if self.resolver.resolving_short_circuiting_fold() => Vec::new(),
+                    Some(tried) if function == OptionResultFunction::TryFromResidual => {
+                        let residual: Vec<_> = types.collect();
+                        vec![self.prove(StdTrait::FromResidual, tried, &residual, span)]
+                    }
+                    Some(tried) => vec![self.prove(StdTrait::Try, tried, &[], span)],
+                    None => Vec::new(),
+                }
+            }
+            StdItem::OptionResult(
+                OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen
                 | OptionResultFunction::OptionUnwrap
                 | OptionResultFunction::OptionExpect

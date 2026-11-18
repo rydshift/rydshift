@@ -20,6 +20,7 @@
     stmt_expr_attributes,
     binary_heap_peek_mut_refresh,
     try_trait_v2,
+    try_trait_v2_residual,
     try_find,
     iterator_try_reduce,
     iterator_try_collect,

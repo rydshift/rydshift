@@ -17,6 +17,7 @@ mod references;
 pub(crate) mod slice_index;
 mod standard;
 mod termination;
+mod tries;
 mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -105,6 +106,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     TraitId::Std(StdTrait::ToOwned) => {
                         *associated == AssociatedTypeId::Std(StdAssociatedType::Owned)
+                            && bound_index == 0
+                    }
+                    // What a residual's family goes on with is a `Try`, whose record it keeps.
+                    TraitId::Std(StdTrait::Residual) => {
+                        *associated == AssociatedTypeId::Std(StdAssociatedType::TryType)
                             && bound_index == 0
                     }
                     TraitId::Std(_) => false,
@@ -321,6 +327,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.iterable_record(bound, span);
             }
             TraitId::Std(StdTrait::Error) => return self.error_record(bound, span),
+            TraitId::Std(StdTrait::Try | StdTrait::FromResidual | StdTrait::Residual) => {
+                return self.try_record(bound, span);
+            }
             TraitId::Std(StdTrait::View(view)) => return self.view_record(bound, view, span),
             TraitId::Std(trait_id @ (StdTrait::Deref | StdTrait::DerefMut)) => {
                 return self.deref_record(bound, trait_id, span);
@@ -376,9 +385,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
                 | StdTrait::Drop
-                | StdTrait::Try
-                | StdTrait::FromResidual
-                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce

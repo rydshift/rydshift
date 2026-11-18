@@ -184,6 +184,20 @@ impl<'ir> SwiftCodegen<'ir> {
                 Vec::new(),
             ));
         }
+        // What a residual's family goes on with is a `Try` by the impl the `Residual` witness
+        // names.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Try)
+            && let Type::Projection {
+                trait_ref: made,
+                associated: AssociatedTypeId::Std(StdAssociatedType::TryType),
+            } = &trait_ref.self_ty
+            && made.trait_id == TraitId::Std(StdTrait::Residual)
+        {
+            return Some(self.bound_projected_witness(made)?.member(
+                &associated_bound_member(StdAssociatedType::TryType.as_str(), 0),
+                Vec::new(),
+            ));
+        }
         if let Type::Projection {
             trait_ref: inner,
             associated,

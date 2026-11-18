@@ -10,9 +10,10 @@ use super::host::HostType;
 use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
-mod queries;
 pub mod folded;
+mod queries;
 mod replace;
+pub mod tried;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IntType {

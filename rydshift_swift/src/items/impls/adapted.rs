@@ -215,7 +215,12 @@ impl<'ir> SwiftCodegen<'ir> {
             reachable: true,
             host: None,
         };
-        let requirement = self.requirement(&method, &standard)?;
+        // Each bound the trait declares is of its `Self` or of the method's parameters, which
+        // generic code hands a witness of, though the impl's types may name no parameter.
+        let outer = self.witnessing_declared.replace(true);
+        let requirement = self.requirement(&method, &standard);
+        self.witnessing_declared.set(outer);
+        let requirement = requirement?;
         let met = Met {
             requirement,
             shim: None,

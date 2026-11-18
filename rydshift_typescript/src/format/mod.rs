@@ -445,17 +445,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 | OptionResultFunction::TryBranch
                 | OptionResultFunction::TryFromResidual),
             ) => {
-                let made = if function == OptionResultFunction::TryFromOutput {
-                    RuntimeValue::Proceed
+                let (made, recorded) = if function == OptionResultFunction::TryFromOutput {
+                    (RuntimeValue::Proceed, "fromOutput")
                 } else if function == OptionResultFunction::TryFromResidual {
-                    RuntimeValue::Stop
+                    (RuntimeValue::Stop, "fromResidual")
                 } else {
-                    RuntimeValue::Branched
+                    (RuntimeValue::Branched, "branch")
+                };
+                // Elsewhere the same of the impl of `Try`, or of `FromResidual`, the proof
+                // selects.
+                let record = match impls.first() {
+                    Some(proof) => match self.trait_record(proof, span) {
+                        Some(record) => Some(record),
+                        None => return self.rejected(span, "rydshift: a `Try` without its record"),
+                    },
+                    None => None,
                 };
                 match values.next() {
-                    Some(value) if values.next().is_none() => {
-                        self.js.call(self.runtime(made), [value])
-                    }
+                    Some(value) if values.next().is_none() => match record {
+                        Some(record) => self.js.call(self.js.member(record, recorded), [value]),
+                        None => self.js.call(self.runtime(made), [value]),
+                    },
                     Some(_) | None => self.rejected(
                         span,
                         "rydshift: an operation of a fold's flow without one value",

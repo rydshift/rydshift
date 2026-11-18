@@ -4,7 +4,7 @@
 
 use std::cmp::Ordering;
 use std::num::NonZero;
-use std::ops::ControlFlow;
+use std::ops::{ControlFlow, FromResidual, Residual, Try};
 
 /// Counts down from its start, writing its own of the methods that take what the call hands.
 pub struct Countdown(pub u32);
@@ -195,6 +195,118 @@ impl Iterator for Mapped {
     }
 }
 
+/// Writes its own `try_fold`, `try_find` and `try_reduce`, which take `?` of what their closure
+/// gives and make their result of what goes on.
+pub struct Stepped(pub u32);
+
+impl Iterator for Stepped {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        let left = self.0.checked_sub(1)?;
+        self.0 = left;
+        Some(left)
+    }
+
+    fn try_fold<B, F, R>(&mut self, init: B, mut f: F) -> R
+    where
+        F: FnMut(B, u32) -> R,
+        R: Try<Output = B>,
+    {
+        println!("own try_fold");
+        let mut accumulated = init;
+        while let Some(item) = self.next() {
+            accumulated = f(accumulated, item)?;
+        }
+        R::from_output(accumulated)
+    }
+
+    fn try_find<R>(
+        &mut self,
+        mut f: impl FnMut(&u32) -> R,
+    ) -> <<R as Try>::Residual as Residual<Option<u32>>>::TryType
+    where
+        R: Try<Output = bool, Residual: Residual<Option<u32>>>,
+    {
+        println!("own try_find");
+        while let Some(item) = self.next() {
+            if f(&item)? {
+                return Try::from_output(Some(item));
+            }
+        }
+        Try::from_output(None)
+    }
+
+    fn try_reduce<R>(
+        &mut self,
+        mut f: impl FnMut(u32, u32) -> R,
+    ) -> <<R as Try>::Residual as Residual<Option<u32>>>::TryType
+    where
+        R: Try<Output = u32, Residual: Residual<Option<u32>>>,
+    {
+        println!("own try_reduce");
+        let Some(mut accumulated) = self.next() else {
+            return Try::from_output(None);
+        };
+        while let Some(item) = self.next() {
+            accumulated = f(accumulated, item)?;
+        }
+        Try::from_output(Some(accumulated))
+    }
+}
+
+fn folded<I: Iterator<Item = u32>>(mut items: I) -> Option<u32> {
+    items.try_fold(0_u32, |sum, value| sum.checked_add(value))
+}
+
+/// A value doubled through what it is a `Try` of: `?` takes it apart, and `from_output` makes it
+/// again.
+fn doubled<R: Try<Output = u32>>(value: R) -> R {
+    let output = value?;
+    R::from_output(output * 2)
+}
+
+/// A `Try` of the program's own, whose residual is its own too.
+#[derive(Debug)]
+pub enum Outcome {
+    Done(u32),
+    Failed(&'static str),
+}
+
+pub struct Failure(&'static str);
+
+impl Residual<u32> for Failure {
+    type TryType = Outcome;
+}
+
+impl FromResidual<Failure> for Outcome {
+    fn from_residual(residual: Failure) -> Self {
+        Outcome::Failed(residual.0)
+    }
+}
+
+impl Try for Outcome {
+    type Output = u32;
+    type Residual = Failure;
+
+    fn from_output(output: u32) -> Self {
+        Outcome::Done(output)
+    }
+
+    fn branch(self) -> ControlFlow<Failure, u32> {
+        match self {
+            Outcome::Done(value) => ControlFlow::Continue(value),
+            Outcome::Failed(reason) => ControlFlow::Break(Failure(reason)),
+        }
+    }
+}
+
+fn outcomes(first: Outcome) -> Outcome {
+    let taken = first?;
+    let twice = doubled(Outcome::Done(taken))?;
+    Outcome::Done(taken + twice)
+}
+
 /// A trait of the program's whose method bounds `Self::Item`, which an impl at a known item need
 /// not, and whose bound names `Iterator`'s `Item` through it.
 pub trait Largest: Iterator {
@@ -330,6 +442,15 @@ pub fn main() {
     from_the_back(|| [1_u32, 2, 3].into_iter());
     short_circuits(|| [1_u32, 2, 3].into_iter());
     short_circuits(|| Countdown(4));
+    short_circuits(|| Stepped(4));
+    println!("{:?} {:?}", folded(Stepped(4)), folded([u32::MAX, 1].into_iter()));
+    println!(
+        "{:?} {:?} {:?}",
+        doubled(Some(2_u32)),
+        doubled(None::<u32>),
+        doubled::<Result<u32, String>>(Err("no".to_owned()))
+    );
+    println!("{:?} {:?}", outcomes(Outcome::Done(3)), outcomes(Outcome::Failed("none")));
     println!("{:?}", largest_of(Countdown(6)));
     // A sum or a product called as the trait's own, of the standard library's impl.
     println!(

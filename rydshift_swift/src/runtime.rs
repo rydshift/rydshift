@@ -6,9 +6,11 @@ pub(crate) mod island;
 mod names;
 pub(crate) mod owning;
 mod reading;
+mod tries;
 
 pub(crate) use conversion::Conversion;
 pub(crate) use reading::Reading;
+pub(crate) use tries::Tries;
 
 use crate::swift::{Thrown, Throws, Type};
 
@@ -335,6 +337,7 @@ pub(crate) enum Runtime {
     CharFromByte,
     Conversion(Conversion),
     Reading(Reading),
+    Tries(Tries),
     VecFromDeque,
     VecFromHeap,
     IoErrorFromKind,

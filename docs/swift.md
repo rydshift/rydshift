@@ -465,9 +465,16 @@ as the default reaches it (`ne` through `eq` and `eq_by`, `lt` and its kin throu
 and `partial_cmp_by`, `cmp` through `cmp_by`, `is_sorted` through `is_sorted_by`, and the keyed
 ones through `map`), whose comparison or closure a helper of the runtime's makes
 (`iter/ProvidedDefaults.swift`); else the standard library's (`calls/provided/`). The default of
-each requirement is never reached. An impl's own of a method whose declaration names `Residual`
-(`try_collect`, `try_reduce`, `try_find`) is a need Swift does not express
-(`Need::ProvidedOverride`).
+each requirement is never reached. An impl's own `try_find` and `try_reduce` are short-circuiting
+folds the runtime's holders carry, as `try_fold` is, their result `Residual::TryType` the flow of
+the same stop. An impl's own `try_collect` is a need Swift does not express
+(`Need::ProvidedOverride`): its requirement goes on as `<<Item as Try>::Residual as
+Residual<B>>::TryType`, which a witness of a concrete item cannot meet without generic associated
+types. Generic code bounded by `Try`, `FromResidual` or `Residual` is handed their witnesses
+(`result/TryWitnesses.swift`), the standard library's impls of `Option`, `Result`, `ControlFlow`
+and a `Poll` of a result among them, and `Try::from_output`, `branch` and
+`FromResidual::from_residual` call them; in a short-circuiting fold an impl writes its own of they
+are the runtime's flow, and so is `?` on the fold's result.
 A `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of
 another iterator handed to generic code is witnessed by `Box.Iterator` or `MutRef.Iterator`,

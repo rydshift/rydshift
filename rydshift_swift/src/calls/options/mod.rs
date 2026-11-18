@@ -36,23 +36,34 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let mut values = self.operands(arguments.iter(), out)?;
-        // Of the flow a short-circuiting fold an impl writes its own of steps with: what goes on,
-        // what stops, and the `ControlFlow` of either.
-        let flowing = if function == OptionResultFunction::TryFromOutput {
-            Some("proceed")
+        // Of the flow a short-circuiting fold an impl writes its own of steps with, what goes on,
+        // what stops, and the `ControlFlow` of either; elsewhere the same of the impl of `Try`,
+        // or of `FromResidual`, the call's proof selects.
+        let operation = if function == OptionResultFunction::TryFromOutput {
+            Some(("proceed", "fromOutput"))
         } else if function == OptionResultFunction::TryFromResidual {
-            Some("stop")
+            Some(("stop", "fromResidual"))
         } else if function == OptionResultFunction::TryBranch {
-            Some("branched")
+            Some(("branched", "branch"))
         } else {
             None
         };
-        if let Some(flowing) = flowing {
+        if let Some((flowing, witnessed)) = operation {
             let (Some(value), true) = (values.pop(), values.is_empty()) else {
-                self.module
-                    .error(span, "rydshift: an operation of a fold's flow without one value");
+                self.module.error(
+                    span,
+                    "rydshift: an operation of a fold's flow without one value",
+                );
                 return None;
             };
+            if let Some(proof) = call.proofs.first() {
+                return Some(
+                    SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
+                        .member(witnessed)
+                        .call(vec![value])
+                        .tried(),
+                );
+            }
             return Some(if function == OptionResultFunction::TryBranch {
                 value.member(flowing)
             } else {
@@ -119,8 +130,10 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::TryFromOutput
             | OptionResultFunction::TryBranch
             | OptionResultFunction::TryFromResidual => {
-                self.module
-                    .error(span, "rydshift: an operation of a fold's flow without one value");
+                self.module.error(
+                    span,
+                    "rydshift: an operation of a fold's flow without one value",
+                );
                 return None;
             }
             OptionResultFunction::BoolThenSome => method("thenSome", rest, Panics::Never),
