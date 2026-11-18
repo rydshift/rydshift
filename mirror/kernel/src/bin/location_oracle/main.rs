@@ -8,6 +8,7 @@
     fmt_helpers_for_derive,
     fn_traits,
     iter_advance_by,
+    iter_order_by,
     linked_list_remove,
     os_str_slice,
     os_str_split_at,

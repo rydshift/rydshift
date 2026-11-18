@@ -3,6 +3,8 @@
 
 use crate::std_item::StdTrait;
 
+mod reached;
+
 /// A provided method of `Iterator`, `DoubleEndedIterator` or `ExactSizeIterator`.
 #[derive(
     serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
@@ -456,5 +458,16 @@ mod tests {
         }
         assert_eq!(ProvidedMethod::of(StdTrait::Iterator, "next"), None);
         assert_eq!(ProvidedMethod::of(StdTrait::Iterator, "rfold"), None);
+    }
+
+    #[test]
+    fn a_reached_site_is_where_the_default_calls_a_method_it_names() {
+        for method in ProvidedMethod::ALL {
+            for reached in ProvidedMethod::ALL {
+                if method.reached_at(reached).is_some() {
+                    assert!(method.calls().contains(&reached), "{method:?} {reached:?}");
+                }
+            }
+        }
     }
 }

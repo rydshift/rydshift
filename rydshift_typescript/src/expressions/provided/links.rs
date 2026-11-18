@@ -58,12 +58,12 @@ impl<'a> TsCodegen<'_, 'a> {
         own: &str,
         site: Site<'_>,
         mapped: Mapped,
+        at: JsExpression<'a>,
     ) -> JsExpression<'a> {
         let Site {
             provided,
-            call,
             arguments,
-            span,
+            ..
         } = site;
         let js = &self.js;
         let operands: Vec<&Expression> = arguments.iter().collect();
@@ -103,10 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
             closure_ty.and_then(|ty| self.drop_function(ty)),
         ];
         let mut called = vec![receiver, handed];
-        called.push(
-            self.handed_caller(call.site, span)
-                .unwrap_or_else(|| js.undefined()),
-        );
+        called.push(at);
         called.extend(self.trailing_optional(glue));
         js.call(js.ident(own), called)
     }
@@ -121,10 +118,10 @@ impl<'a> TsCodegen<'_, 'a> {
         site: Site<'_>,
         link: &ProvidedLink,
         comparison: Comparison,
+        at: JsExpression<'a>,
     ) -> JsExpression<'a> {
         let Site {
             provided,
-            call,
             arguments,
             span,
         } = site;
@@ -153,10 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                 }),
         );
-        values.push(
-            self.handed_caller(call.site, span)
-                .unwrap_or_else(|| js.undefined()),
-        );
+        values.push(at);
         // The method's first own type parameter is the call's; the comparison it takes after it
         // holds nothing to drop.
         let mut glue = Vec::new();

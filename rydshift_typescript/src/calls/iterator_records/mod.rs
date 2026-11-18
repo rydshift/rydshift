@@ -7,7 +7,8 @@ use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::IteratorsSite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
@@ -186,6 +187,17 @@ impl<'a> TsCodegen<'_, 'a> {
                             optional: false,
                         });
                         arguments.push(self.js.ident(index));
+                        // `nth`'s default calls `advance_by` in the standard library, where one
+                        // that tracks its caller reports, after the layouts it needs.
+                        if overridden == IteratorOverride::AdvanceBy && function.caller.tracks() {
+                            arguments.extend(
+                                (0..self.needed_layouts(function.symbol).len())
+                                    .map(|_| self.js.undefined()),
+                            );
+                            arguments.push(self.std_location(StdPanicSite::Iterators(
+                                IteratorsSite::IteratorNthAdvanceBy,
+                            )));
+                        }
                     }
                     IteratorOverride::Fold => {
                         let handed = self.fold_codec_arguments(function, factory_record.is_some());

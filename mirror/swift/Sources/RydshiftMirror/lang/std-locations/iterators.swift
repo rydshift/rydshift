@@ -77,6 +77,20 @@ public struct IteratorsLocations: Sendable {
     public let peekableNextIfEq: Location
     public let iteratorCountAdd: Location
     public let iteratorPositionAdd: Location
+    public let iteratorNthAdvanceBy: Location
+    public let iteratorNthBackAdvanceBackBy: Location
+    public let iteratorNeEq: Location
+    public let iteratorEqEqBy: Location
+    public let iteratorLtPartialCmp: Location
+    public let iteratorLePartialCmp: Location
+    public let iteratorGtPartialCmp: Location
+    public let iteratorGePartialCmp: Location
+    public let iteratorPartialCmpPartialCmpBy: Location
+    public let iteratorCmpCmpBy: Location
+    public let iteratorIsSortedIsSortedBy: Location
+    public let iteratorMaxByKeyMap: Location
+    public let iteratorMinByKeyMap: Location
+    public let iteratorIsSortedByKeyMap: Location
     public let peekableCountAdd: Location
     public let chainCountAdd: Location
     public let flattenCountIteratorAdd: Location
@@ -181,6 +195,20 @@ public struct IteratorsLocations: Sendable {
         peekableNextIfEq: Location,
         iteratorCountAdd: Location,
         iteratorPositionAdd: Location,
+        iteratorNthAdvanceBy: Location,
+        iteratorNthBackAdvanceBackBy: Location,
+        iteratorNeEq: Location,
+        iteratorEqEqBy: Location,
+        iteratorLtPartialCmp: Location,
+        iteratorLePartialCmp: Location,
+        iteratorGtPartialCmp: Location,
+        iteratorGePartialCmp: Location,
+        iteratorPartialCmpPartialCmpBy: Location,
+        iteratorCmpCmpBy: Location,
+        iteratorIsSortedIsSortedBy: Location,
+        iteratorMaxByKeyMap: Location,
+        iteratorMinByKeyMap: Location,
+        iteratorIsSortedByKeyMap: Location,
         peekableCountAdd: Location,
         chainCountAdd: Location,
         flattenCountIteratorAdd: Location,
@@ -284,6 +312,20 @@ public struct IteratorsLocations: Sendable {
         self.peekableNextIfEq = peekableNextIfEq
         self.iteratorCountAdd = iteratorCountAdd
         self.iteratorPositionAdd = iteratorPositionAdd
+        self.iteratorNthAdvanceBy = iteratorNthAdvanceBy
+        self.iteratorNthBackAdvanceBackBy = iteratorNthBackAdvanceBackBy
+        self.iteratorNeEq = iteratorNeEq
+        self.iteratorEqEqBy = iteratorEqEqBy
+        self.iteratorLtPartialCmp = iteratorLtPartialCmp
+        self.iteratorLePartialCmp = iteratorLePartialCmp
+        self.iteratorGtPartialCmp = iteratorGtPartialCmp
+        self.iteratorGePartialCmp = iteratorGePartialCmp
+        self.iteratorPartialCmpPartialCmpBy = iteratorPartialCmpPartialCmpBy
+        self.iteratorCmpCmpBy = iteratorCmpCmpBy
+        self.iteratorIsSortedIsSortedBy = iteratorIsSortedIsSortedBy
+        self.iteratorMaxByKeyMap = iteratorMaxByKeyMap
+        self.iteratorMinByKeyMap = iteratorMinByKeyMap
+        self.iteratorIsSortedByKeyMap = iteratorIsSortedByKeyMap
         self.peekableCountAdd = peekableCountAdd
         self.chainCountAdd = chainCountAdd
         self.flattenCountIteratorAdd = flattenCountIteratorAdd

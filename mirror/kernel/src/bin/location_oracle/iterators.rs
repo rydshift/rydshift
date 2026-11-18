@@ -8,8 +8,9 @@ use super::record_caught;
 mod tracked;
 
 use tracked::{
-    CountedIterator, TrackedCallable, TrackedClone, TrackedComparison, TrackedIterator,
-    TrackedPredicate, UNITS, arithmetic_enumerate, tracked_iterator,
+    CountedIterator, TrackedAdvance, TrackedCallable, TrackedClone, TrackedComparison,
+    TrackedIterator, TrackedPredicate, TrackedReached, TrackedReachedBy, UNITS,
+    arithmetic_enumerate, tracked_iterator,
 };
 
 /// The sites that overflow only once more than `usize::MAX` items are counted, which no
@@ -38,7 +39,12 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "cycleAdvanceByClone", "clonedItemClone", "clonedOptionClone", "clonedFoldClone",
         "clonedRfoldClone", "clonedTryFoldClone", "repeatNextClone", "repeatNNextClone",
         "iteratorEqItem", "iteratorPartialCmpItem", "peekableNextIfEq", "iteratorCountAdd",
-        "iteratorPositionAdd", "peekableCountAdd", "chainCountAdd",
+        "iteratorPositionAdd", "iteratorNthAdvanceBy",
+        "iteratorNthBackAdvanceBackBy",
+        "iteratorNeEq", "iteratorEqEqBy", "iteratorLtPartialCmp", "iteratorLePartialCmp",
+        "iteratorGtPartialCmp", "iteratorGePartialCmp", "iteratorPartialCmpPartialCmpBy",
+        "iteratorCmpCmpBy", "iteratorIsSortedIsSortedBy", "iteratorMaxByKeyMap",
+        "iteratorMinByKeyMap", "iteratorIsSortedByKeyMap", "peekableCountAdd", "chainCountAdd",
         "flattenCountIteratorAdd", "enumerateNextAdd", "enumerateNthPositionAdd",
         "enumerateNthCountAdd", "enumerateAdvanceByAdd", "enumerateFoldAdd",
         "enumerateTryFoldAdd", "iteratorIsSortedCompare", "zipCloneB", "scanCloneState",
@@ -243,6 +249,17 @@ fn record_comparison_sites() -> io::Result<()> {
         let _borrow = left.borrow_mut();
         let _item = iterator.next_if_eq(&TrackedComparison(Rc::new(RefCell::new(0))));
     })?;
+    // The defaults of `nth` and `nth_back` reach an impl's own `advance_by` and `advance_back_by`.
+    record_caught("iteratorNthAdvanceBy", || {
+        let cell = Rc::new(RefCell::new(0));
+        let _borrow = cell.borrow_mut();
+        let _item = TrackedAdvance(Rc::clone(&cell)).nth(1);
+    })?;
+    record_caught("iteratorNthBackAdvanceBackBy", || {
+        let cell = Rc::new(RefCell::new(0));
+        let _borrow = cell.borrow_mut();
+        let _item = TrackedAdvance(Rc::clone(&cell)).nth_back(1);
+    })?;
     record_caught("iteratorIsSortedCompare", || {
         let left = Rc::new(RefCell::new(0));
         let values = [
@@ -298,7 +315,65 @@ fn record_count_sites() -> io::Result<()> {
     Ok(())
 }
 
+/// Where a default calls an impl's own method it reaches, which reports there where it tracks
+/// its caller: each with the cell it reads borrowed.
+fn record_reached_sites() -> io::Result<()> {
+    fn reached(name: &str, call: impl FnOnce(TrackedReached)) -> io::Result<()> {
+        record_caught(name, || {
+            let cell = Rc::new(RefCell::new(0));
+            let _borrow = cell.borrow_mut();
+            call(TrackedReached(Rc::clone(&cell)));
+        })
+    }
+    fn reached_by(name: &str, call: impl FnOnce(TrackedReachedBy)) -> io::Result<()> {
+        record_caught(name, || {
+            let cell = Rc::new(RefCell::new(0));
+            let _borrow = cell.borrow_mut();
+            call(TrackedReachedBy(Rc::clone(&cell)));
+        })
+    }
+    let none = std::iter::empty::<u32>;
+    reached("iteratorNeEq", |items| {
+        let _answer = items.ne(none());
+    })?;
+    reached("iteratorLtPartialCmp", |items| {
+        let _answer = items.lt(none());
+    })?;
+    reached("iteratorLePartialCmp", |items| {
+        let _answer = items.le(none());
+    })?;
+    reached("iteratorGtPartialCmp", |items| {
+        let _answer = items.gt(none());
+    })?;
+    reached("iteratorGePartialCmp", |items| {
+        let _answer = items.ge(none());
+    })?;
+    reached("iteratorCmpCmpBy", |items| {
+        let _answer = items.cmp(none());
+    })?;
+    reached("iteratorIsSortedIsSortedBy", |items| {
+        let _answer = items.is_sorted();
+    })?;
+    reached("iteratorMaxByKeyMap", |items| {
+        let _answer = items.max_by_key(|value| *value);
+    })?;
+    reached("iteratorMinByKeyMap", |items| {
+        let _answer = items.min_by_key(|value| *value);
+    })?;
+    reached("iteratorIsSortedByKeyMap", |items| {
+        let _answer = items.is_sorted_by_key(|value| value);
+    })?;
+    reached_by("iteratorEqEqBy", |items| {
+        let _answer = items.eq(none());
+    })?;
+    reached_by("iteratorPartialCmpPartialCmpBy", |items| {
+        let _answer = items.partial_cmp(none());
+    })?;
+    Ok(())
+}
+
 pub(super) fn record_cases() -> io::Result<()> {
+    record_reached_sites()?;
     record_clone_sites()?;
     record_cycle_sites()?;
     record_cloned_sites()?;

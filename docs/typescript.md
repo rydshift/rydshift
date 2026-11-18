@@ -157,7 +157,9 @@ where the bound's record has it, its record following the trait's declaration of
 (`ProvidedCall`), and where the impl writes none of it, its own of what the default reaches, as
 the default reaches it, `ne` its `eq` or `eq_by`, `lt` and its kin their `partial_cmp` or
 `partial_cmp_by`, `cmp` its `cmp_by`, `is_sorted` its `is_sorted_by`, and the `_by_key` methods its
-`map` (`expressions/provided/`).
+`map` (`expressions/provided/`), handed the location in the standard library where the default
+calls it (`ProvidedMethod::reached_at`), which one that tracks its caller reports, as an own
+`advance_by` that tracks its caller is where `nth`'s default calls it.
 Range constructors explicitly name their element type, so a hybrid pointer-sized endpoint does
 not narrow the range expression to the representation of one endpoint.
 Array and vector `IntoIterator` calls likewise name their Rust element type, including an empty

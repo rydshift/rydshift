@@ -10,7 +10,7 @@ use rydshift_ir::call::{Call, ProofSource, ProvidedCall};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::provided::ProvidedMethod;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use self::fallbacks::{FALLBACKS, RUNTIME_CARRIED, Through};
@@ -22,7 +22,6 @@ use crate::calls::records::members::runtime_dictionary;
 #[derive(Clone, Copy)]
 struct Site<'s> {
     provided: &'s ProvidedCall,
-    call: &'s Call,
     arguments: &'s [Expression],
     span: SpanId,
 }
@@ -49,7 +48,6 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let site = Site {
             provided,
-            call,
             arguments,
             span,
         };
@@ -74,7 +72,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .find(|(method, _)| *method == provided.method)
             .map_or(&[][..], |(_, fallbacks)| *fallbacks);
-        for reached in fallbacks.iter().rev() {
+        for (position, reached) in fallbacks.iter().enumerate().rev() {
             let Some(link) = provided
                 .links
                 .iter()
@@ -82,16 +80,31 @@ impl<'a> TsCodegen<'_, 'a> {
             else {
                 continue;
             };
+            // The default that calls it, in the standard library, is where it reports.
+            let calling = match position
+                .checked_sub(1)
+                .and_then(|before| fallbacks.get(before))
+            {
+                Some(before) => before.method,
+                None => provided.method,
+            };
+            let Some(reached_at) = calling.reached_at(reached.method) else {
+                return Some(self.rejected(
+                    span,
+                    "rydshift: a provided method reached where the standard library calls it nowhere",
+                ));
+            };
+            let at = || self.std_location(StdPanicSite::Iterators(reached_at));
             otherwise = self.own_branch(
                 &record,
                 reached.method,
                 |member| {
                     let called = match reached.through {
-                        Through::Same => self.own_provided_call(member, site),
+                        Through::Same => self.own_provided_call(member, site, at()),
                         Through::Comparing(comparison) => {
-                            self.comparing_call(member, site, link, comparison)
+                            self.comparing_call(member, site, link, comparison, at())
                         }
-                        Through::Mapping(mapped) => self.mapping_call(member, site, mapped),
+                        Through::Mapping(mapped) => self.mapping_call(member, site, mapped, at()),
                     };
                     self.answered(called, reached.answer)
                 },
@@ -102,7 +115,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let own = self.own_branch(
             &record,
             provided.method,
-            |member| Some(self.own_provided_call(member, site)),
+            |member| {
+                let at = self
+                    .handed_caller(call.site, span)
+                    .unwrap_or_else(|| self.js.undefined());
+                Some(self.own_provided_call(member, site, at))
+            },
             &assigned,
             otherwise,
         );
@@ -150,12 +168,16 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The call of the impl's own `own`, handed what the trait declares the method to take: the
     /// receiver and the arguments as generic code holds them, the method's own const arguments,
-    /// the record of each bound it declares, the location, and the glue of its own type
+    /// the record of each bound it declares, the location `at`, and the glue of its own type
     /// parameters.
-    fn own_provided_call(&self, own: &str, site: Site<'_>) -> JsExpression<'a> {
+    fn own_provided_call(
+        &self,
+        own: &str,
+        site: Site<'_>,
+        at: JsExpression<'a>,
+    ) -> JsExpression<'a> {
         let Site {
             provided,
-            call,
             arguments,
             span,
         } = site;
@@ -175,10 +197,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
                 .filter_map(|proof| self.trait_record(proof, span)),
         );
-        values.push(
-            self.handed_caller(call.site, span)
-                .unwrap_or_else(|| self.js.undefined()),
-        );
+        values.push(at);
         // The trait's own `Self` comes first, then the method's own type arguments.
         values.extend(self.own_glue_arguments(
             &Generics::default(),

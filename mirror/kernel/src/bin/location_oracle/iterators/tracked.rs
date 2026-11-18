@@ -152,6 +152,129 @@ impl PartialOrd for TrackedComparison {
     }
 }
 
+/// An iterator whose own `advance_by` and `advance_back_by` track their caller and read the cell,
+/// which the defaults of `nth` and `nth_back` call.
+pub(super) struct TrackedAdvance(pub(super) Rc<RefCell<u8>>);
+
+impl Iterator for TrackedAdvance {
+    type Item = ();
+
+    fn next(&mut self) -> Option<()> {
+        None
+    }
+
+    #[track_caller]
+    fn advance_by(&mut self, _: usize) -> Result<(), std::num::NonZero<usize>> {
+        let _borrow = self.0.borrow_mut();
+        Ok(())
+    }
+}
+
+impl DoubleEndedIterator for TrackedAdvance {
+    fn next_back(&mut self) -> Option<()> {
+        None
+    }
+
+    #[track_caller]
+    fn advance_back_by(&mut self, _: usize) -> Result<(), std::num::NonZero<usize>> {
+        let _borrow = self.0.borrow_mut();
+        Ok(())
+    }
+}
+
+/// An iterator whose own methods other defaults reach first track their caller and read the
+/// cell: `eq` of `ne`, `partial_cmp` of `lt` and its kin, `cmp_by` of `cmp`, `is_sorted_by` of
+/// `is_sorted`, and `map` of the keyed ones.
+pub(super) struct TrackedReached(pub(super) Rc<RefCell<u8>>);
+
+impl Iterator for TrackedReached {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        None
+    }
+
+    #[track_caller]
+    fn eq<I>(self, _: I) -> bool
+    where
+        I: IntoIterator,
+        u32: PartialEq<I::Item>,
+    {
+        let _borrow = self.0.borrow_mut();
+        false
+    }
+
+    #[track_caller]
+    fn partial_cmp<I>(self, _: I) -> Option<std::cmp::Ordering>
+    where
+        I: IntoIterator,
+        u32: PartialOrd<I::Item>,
+    {
+        let _borrow = self.0.borrow_mut();
+        None
+    }
+
+    #[track_caller]
+    fn cmp_by<I, F>(self, _: I, _: F) -> std::cmp::Ordering
+    where
+        I: IntoIterator,
+        F: FnMut(u32, I::Item) -> std::cmp::Ordering,
+    {
+        let _borrow = self.0.borrow_mut();
+        std::cmp::Ordering::Equal
+    }
+
+    #[track_caller]
+    fn is_sorted_by<F>(self, _: F) -> bool
+    where
+        F: FnMut(&u32, &u32) -> bool,
+    {
+        let _borrow = self.0.borrow_mut();
+        false
+    }
+
+    #[track_caller]
+    fn map<B, F>(self, _: F) -> std::iter::Map<Self, F>
+    where
+        F: FnMut(u32) -> B,
+    {
+        let _borrow = self.0.borrow_mut();
+        std::process::abort()
+    }
+}
+
+/// An iterator whose own `eq_by` and `partial_cmp_by`, which the defaults of `eq` and
+/// `partial_cmp` reach, track their caller and read the cell.
+pub(super) struct TrackedReachedBy(pub(super) Rc<RefCell<u8>>);
+
+impl Iterator for TrackedReachedBy {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        None
+    }
+
+    #[track_caller]
+    fn eq_by<I, F>(self, _: I, _: F) -> bool
+    where
+        I: IntoIterator,
+        F: FnMut(u32, I::Item) -> bool,
+    {
+        let _borrow = self.0.borrow_mut();
+        false
+    }
+
+    #[track_caller]
+    fn partial_cmp_by<I, F>(self, _: I, _: F) -> Option<std::cmp::Ordering>
+    where
+        I: IntoIterator,
+        F: FnMut(u32, I::Item) -> Option<std::cmp::Ordering>,
+    {
+        let _borrow = self.0.borrow_mut();
+        None
+    }
+}
+
 pub(super) struct ArithmeticIterator(pub(super) bool);
 
 impl Iterator for ArithmeticIterator {

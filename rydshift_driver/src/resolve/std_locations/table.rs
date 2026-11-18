@@ -729,6 +729,66 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Collections(CollectionsSite::VecDedupByKeyEq) => {
             (File::Library("library/alloc/src/vec/mod.rs"), 2560, 30)
         }
+        StdPanicSite::Iterators(IteratorsSite::IteratorNeEq) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3959,
+            15,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorLtPartialCmp) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3981,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorLePartialCmp) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            4003,
+            23,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorGtPartialCmp) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            4025,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorGePartialCmp) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            4047,
+            23,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorCmpCmpBy) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3749,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorIsSortedIsSortedBy) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            4075,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorMaxByKeyMap) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3334,
+            46,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorMinByKeyMap) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3401,
+            46,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorIsSortedByKeyMap) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            4152,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorEqEqBy) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3905,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorPartialCmpPartialCmpBy) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            3834,
+            14,
+        ),
         StdPanicSite::Iterators(IteratorsSite::MapClosureCall) => {
             (File::Library("library/core/src/ops/function.rs"), 310, 21)
         }
@@ -917,6 +977,16 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Iterators(IteratorsSite::PeekableNextIfEq) => {
             (File::Library("library/core/src/cell.rs"), 1482, 15)
         }
+        StdPanicSite::Iterators(IteratorsSite::IteratorNthAdvanceBy) => (
+            File::Library("library/core/src/iter/traits/iterator.rs"),
+            403,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorNthBackAdvanceBackBy) => (
+            File::Library("library/core/src/iter/traits/double_ended.rs"),
+            284,
+            14,
+        ),
         StdPanicSite::Iterators(IteratorsSite::IteratorIsSortedCompare) => {
             (File::Library("library/core/src/cell.rs"), 1496, 14)
         }
