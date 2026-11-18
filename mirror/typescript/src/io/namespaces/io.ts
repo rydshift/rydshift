@@ -24,10 +24,10 @@ export {
 	Repeat, RepeatRead, repeat, setPosition as cursorSetPosition, Sink, sink, SliceBufRead, SliceRead,
 } from "../read/readers.ts";
 export {
-	Bytes, bytes, Chain, chain, chainBufRead, heldReach, placedReach, chainGetMut, chainGetRef, chainRead, Lines, lines, readToString,
-	Split, split, Take, take, takeBufRead, takeGetMutRef, takeGetRef, takeLimit, takePosition, takeRead, takeSeek,
-	takeSetLimit,
+	Chain, chain, chainBufRead, heldReach, placedReach, chainGetMut, chainGetRef, chainRead, Take, take, takeBufRead,
+	takeGetMutRef, takeGetRef, takeLimit, takePosition, takeRead, takeSeek, takeSetLimit,
 } from "../read/adapters.ts";
+export { Bytes, bytes, Lines, lines, readToString, Split, split } from "../read/iterators.ts";
 export {
 	BUF_WRITER_COPY, copy, copyDeque, copyFromBufReader, copySlice, copyToBufWriter, copyToVec, UNBUFFERED_COPY, VEC_COPY,
 } from "../read/copy.ts";

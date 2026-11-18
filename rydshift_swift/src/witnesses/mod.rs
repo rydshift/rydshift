@@ -41,11 +41,10 @@ mod writers;
 use rydshift_ir::call::{
     ConstArgument, EqCapability, Proof, ProofSource, TraitId, TrustedCapability,
 };
-use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::Type;
 
 use conversions::Library;
 
@@ -138,7 +137,7 @@ impl SwiftCodegen<'_> {
                 TraitId::Std(StdTrait::Fmt(FmtTrait::Debug) | StdTrait::Clone | StdTrait::Copy)
             )
         {
-            return self.witness_type(&viewed_bytes(proof.trait_ref.trait_id), span);
+            return self.witness_type(&views::viewed_bytes(proof.trait_ref.trait_id), span);
         }
         // Text and paths are the runtime's vector of their bytes, whose witnesses are its own, as
         // the environment's errors' and the file system's types' are.
@@ -474,29 +473,4 @@ impl SwiftCodegen<'_> {
             ),
         }
     }
-}
-
-/// The standard library's proof of `trait_id` for `&[u8]`, standing on its proofs for `[u8]` and
-/// `u8`: what a buffer of vectored io's is, as the slice of bytes it views.
-fn viewed_bytes(trait_id: TraitId) -> Proof {
-    let byte = Type::Int(IntType::U8);
-    let proved = |self_ty: Type, nested: Vec<Proof>| {
-        Proof::standard(
-            TraitRef {
-                trait_id,
-                self_ty,
-                arguments: Vec::new(),
-            },
-            nested,
-        )
-    };
-    let element = proved(byte.clone(), Vec::new());
-    let slice = proved(Type::Slice(Box::new(byte.clone())), vec![element]);
-    proved(
-        Type::Reference {
-            mutable: false,
-            pointee: Box::new(Type::Slice(Box::new(byte))),
-        },
-        vec![slice],
-    )
 }

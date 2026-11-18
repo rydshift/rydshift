@@ -1,6 +1,7 @@
 // The codecs of a reader's iterators in a worker's message (`bytes`, `lines`, `split`): the reader
 // they hold, by its codec, made again reading through its record as the call that made them read.
-import { Bytes, Lines, type Reach, Split } from "../../io/read/adapters.ts";
+import type { Reach } from "../../io/read/adapters.ts";
+import { Bytes, Lines, Split } from "../../io/read/iterators.ts";
 import type { BufReadRecord, IoReadRecord, TextHolding } from "../../io/read/defaults.ts";
 import type { ReaderHint } from "../../io/read/hints.ts";
 import type { IoError } from "../../io/error.ts";

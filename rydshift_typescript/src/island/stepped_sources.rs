@@ -19,6 +19,8 @@ use super::super::runtime::island_iterators::IslandIterator;
 use super::stepped_parts::Reading;
 use super::wire::Crossing;
 
+mod items;
+
 /// The type at `index` among those an iterator of `kind` holds, after what names it.
 fn held(kind: StdIterator, arguments: &[Type], index: usize) -> Option<&Type> {
     arguments.get(
@@ -151,18 +153,6 @@ impl<'a> TsCodegen<'_, 'a> {
             IslandIterator::SliceWindows,
             vec![self.crossing_wire(element, crossing, span)],
         ))
-    }
-
-    /// The `Items` of iterators yielding `item` that may be the iterator `source`.
-    fn source_items(
-        &self,
-        item: &Type,
-        source: Option<&Type>,
-        proofs: &[Proof],
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let sources: Vec<&Type> = source.into_iter().collect();
-        self.stepped_items(item, &sources, proofs, span)
     }
 
     /// The adapter of a standard iterator of `kind` whose type's arguments are `arguments`.
@@ -478,24 +468,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Lender::BTreeMapRangeMut
                 | Lender::LinkedListMut,
             ) => Some(self.uncrossed(span, crossing, "an iterator of a place")),
-        }
-    }
-
-    /// The `Items` of the source of an adapter that names what its source yields, `named`.
-    fn source_items_named(
-        &self,
-        named: Option<&Type>,
-        source: Option<&Type>,
-        proofs: &[Proof],
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        match named {
-            Some(item) => self.source_items(item, source, proofs, span),
-            None => self.uncrossed(
-                span,
-                Crossing::Message(proofs),
-                "an adapter without what its source yields",
-            ),
         }
     }
 }

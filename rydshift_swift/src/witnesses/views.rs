@@ -4,6 +4,7 @@
 //! impls that forward to what it refers to are that value's.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -453,4 +454,29 @@ impl SwiftCodegen<'_> {
         };
         Some(runtime_type(runtime, arguments).member(name, Vec::new()))
     }
+}
+
+/// The standard library's proof of `trait_id` for `&[u8]`, standing on its proofs for `[u8]` and
+/// `u8`: what a buffer of vectored io's is, as the slice of bytes it views.
+pub(super) fn viewed_bytes(trait_id: TraitId) -> Proof {
+    let byte = Type::Int(IntType::U8);
+    let proved = |self_ty: Type, nested: Vec<Proof>| {
+        Proof::standard(
+            TraitRef {
+                trait_id,
+                self_ty,
+                arguments: Vec::new(),
+            },
+            nested,
+        )
+    };
+    let element = proved(byte.clone(), Vec::new());
+    let slice = proved(Type::Slice(Box::new(byte.clone())), vec![element]);
+    proved(
+        Type::Reference {
+            mutable: false,
+            pointee: Box::new(Type::Slice(Box::new(byte))),
+        },
+        vec![slice],
+    )
 }

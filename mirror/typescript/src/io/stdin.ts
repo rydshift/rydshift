@@ -11,7 +11,8 @@ import type { Debug } from "../lang/traits.ts";
 import { type BufReader, bufReaderBufRead, bufReaderRead, DEFAULT_BUF_SIZE, withCapacityBufReader } from "./buffered/reader.ts";
 import { madeCount } from "./count.ts";
 import { fromKind, type IoError } from "./error.ts";
-import { heldReach, lines as linesOf, type Lines } from "./read/adapters.ts";
+import { heldReach } from "./read/adapters.ts";
+import { lines as linesOf, type Lines } from "./read/iterators.ts";
 import { type BufReadRecord, type IoReadRecord, readDefaults, type TextBuffer, type TextHolding } from "./read/defaults.ts";
 import type { RustString } from "../string/rust-string.ts";
 

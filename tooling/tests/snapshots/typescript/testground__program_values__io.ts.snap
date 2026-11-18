@@ -1,0 +1,1725 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Fmt, Closure, print, Io, BufReader, BufWriter, LineWriter, Island, Vec, ok, unwinding, continued, continueUnwinding, Result, RangeInclusive, Range, RangeFrom, deref, Discriminant, RangeTo, RangeToInclusive, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { IoError, ReadCursor, Option, Arguments, Argument, Ref, SliceMut, IoWriteRecord, IoReadRecord, BufReadRecord, Cursor, IoTake, IoChain, SortLayout } from "@rydshift/mirror";
+import { call as call3 } from "../program_values.ts";
+import type { Adder } from "../program_values.ts";
+const panicSite0 = Location.at("tooling/testground/src/program_values/io.rs", 43, 17);
+const panicSite1 = Location.at("tooling/testground/src/program_values/io.rs", 43, 5);
+const panicSite2 = Location.at("tooling/testground/src/program_values/io.rs", 47, 19);
+const panicSite3 = Location.at("tooling/testground/src/program_values/io.rs", 47, 5);
+const panicSite4 = Location.at("tooling/testground/src/program_values/io.rs", 55, 28);
+const panicSite5 = Location.at("tooling/testground/src/program_values/io.rs", 55, 19);
+const panicSite6 = Location.at("tooling/testground/src/program_values/io.rs", 55, 5);
+const panicSite7 = Location.at("tooling/testground/src/program_values/io.rs", 65, 5);
+const panicSite8 = Location.at("tooling/testground/src/program_values/io.rs", 75, 39);
+const panicSite9 = Location.at("tooling/testground/src/program_values/io.rs", 75, 33);
+const panicSite10 = Location.at("tooling/testground/src/program_values/io.rs", 75, 26);
+const panicSite11 = Location.at("tooling/testground/src/program_values/io.rs", 75, 5);
+const panicSite12 = Location.at("tooling/testground/src/program_values/io.rs", 183, 5);
+const panicSite13 = Location.at("tooling/testground/src/program_values/io.rs", 190, 5);
+const panicSite14 = Location.at("tooling/testground/src/program_values/io.rs", 198, 34);
+const panicSite15 = Location.at("tooling/testground/src/program_values/io.rs", 206, 34);
+const panicSite16 = Location.at("tooling/testground/src/program_values/io.rs", 210, 35);
+function dropGlue0<F>(value: Range<F>, drop0?: (value: F) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value.start);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (drop0 !== void 0) {
+			drop0(value.end);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<F>(value: RangeToInclusive<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.end);
+	}
+}
+function dropGlue2<F>(value: RangeTo<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.end);
+	}
+}
+function dropGlue3<F>(value: RangeFrom<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.start);
+	}
+}
+function dropGlue4<F>(value: Cursor<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.inner);
+	}
+}
+function dropGlue5<F>(value: IoTake<F>, drop0?: (value: F) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.inner);
+	}
+}
+function dropGlue6<F>(value: LineWriter<F>, drop0?: (value: F) => void): void {
+	LineWriter.flushOnDrop(value);
+	if (drop0 !== void 0) {
+		drop0(value.inner.inner);
+	}
+}
+function dropGlue7(value: BufWriter<Pipe>): void {
+	BufWriter.flushOnDrop(value);
+}
+function dropGlue8(value: LineWriter<Pipe>): void {
+	LineWriter.flushOnDrop(value);
+}
+type Spring = {
+	step: number;
+};
+export function read(self: Spring, _buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	return ok(0);
+}
+export function callOnce(self: Spring, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+export function callMut(self: Spring, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+export function call(self: Spring, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+function ranged<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(start: F, end: F, drop0?: (value: F) => void): Range<F> {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: F = start;
+					live2 = false;
+					return Range.bounds<F>(s, end);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(end);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(end);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(start);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(start);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedRange<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: Range<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return steps.end(steps.start(1, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(steps, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(steps, drop0);
+			}
+		}
+	}
+}
+function appliedEnds<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: RangeInclusive<F>, drop0?: (value: F) => void): number {
+	return RangeInclusive.end(steps)(RangeInclusive.start(steps)(1, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
+}
+function appliedOpen<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(from: RangeFrom<F>, to: RangeTo<F>, through: RangeToInclusive<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					{
+						let unwound = false;
+						try {
+							return through.end(to.end(from.start(1, panicSite4, Location.std().library.fnCall), panicSite5, Location.std().library.fnCall), panicSite6, Location.std().library.fnCall);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue1(through, drop0);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue1(through, drop0);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue2(to, drop0);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue2(to, drop0);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue3(from, drop0);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue3(from, drop0);
+			}
+		}
+	}
+}
+function cursorGivenBack<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): Cursor<F> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let cursor: Cursor<F> = Io.cursorNew(step);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					Io.cursorSetPosition(cursor, 2n);
+					live2 = false;
+					return cursor;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue4(cursor, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue4(cursor, drop0);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function appliedCursor<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cursor: Cursor<F>, drop0?: (value: F) => void): number {
+	return Io.cursorGetRef(cursor)(Result.unwrapOr(U32.tryCast(Io.cursorPosition(cursor), "u64"), 4294967295), panicSite7, Location.std().library.fnCall);
+}
+function appliedReaders<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(taken: IoTake<F>, chained: IoChain<F, F>, buffered2: BufReader<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			let first!: F;
+			let second!: F;
+			let patternValue: [F, F] = Io.chainGetRef(chained);
+			true && (first = patternValue[0], true) && (second = patternValue[1], true);
+			const limit: number = Result.unwrapOr(U32.tryCast(Io.takeLimit(taken), "u64"), 4294967295);
+			return BufReader.getRef(buffered2)(second(first(Io.takeGetRef(taken)(limit, panicSite8, Location.std().library.fnCall), panicSite9, Location.std().library.fnCall), panicSite10, Location.std().library.fnCall), panicSite11, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue5(taken, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue5(taken, drop0);
+			}
+		}
+	}
+}
+export function heldInRangesAndReaders(): undefined {
+	const held: Adder = {
+		step: 1,
+		calls: 0
+	} satisfies Adder;
+	const callable = Closure.callable((argument0: number) => {
+		return call3(held, [argument0]);
+	}, held);
+	const held2: Adder = {
+		step: 2,
+		calls: 0
+	} satisfies Adder;
+	const callable2 = Closure.callable((argument0: number) => {
+		return call3(held2, [argument0]);
+	}, held2);
+	const held3: Range<Adder> = (((ranged as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, callable2) as unknown) as Range<Adder>;
+	Closure.mapRangeEnds(held3, (element) => {
+		return Closure.heldBy(element) as Adder;
+	});
+	const steps: Range<Adder> = held3;
+	let v!: Arguments;
+	const args: [number, number] = [call3(steps.start, [10] satisfies [number]), steps.end.step] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"given back range ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const held4: Range<Adder> = Range.bounds<Adder>({
+		step: 3,
+		calls: 0
+	} satisfies Adder, {
+		step: 4,
+		calls: 0
+	} satisfies Adder);
+	Closure.mapRangeEnds(held4, (element2: Adder) => {
+		const held5: Adder = element2;
+		const callable3 = Closure.callable((argument0: number) => {
+			return call3(held5, [argument0]);
+		}, held5);
+		return callable3;
+	});
+	let given!: number;
+	{
+		let unwound = false;
+		try {
+			given = (((appliedRange as unknown) as (handed0: unknown) => unknown)(held4) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Closure.mapRangeEnds(held4, (element3) => {
+					return Closure.heldBy(element3) as Adder;
+				});
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Closure.mapRangeEnds(held4, (element3) => {
+					return Closure.heldBy(element3) as Adder;
+				});
+			}
+		}
+	}
+	const args3: [number] = [given] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["range ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const inclusive: RangeInclusive<Adder> = RangeInclusive.bounds<Adder>({
+		step: 5,
+		calls: 0
+	} satisfies Adder, {
+		step: 6,
+		calls: 0
+	} satisfies Adder);
+	let v3!: Arguments;
+	const held6: RangeInclusive<Adder> = inclusive;
+	Closure.mapRangeEnds(held6, (element4: Adder) => {
+		const held7: Adder = element4;
+		const callable4 = Closure.callable((argument0: number) => {
+			return call3(held7, [argument0]);
+		}, held7);
+		return callable4;
+	});
+	let given2!: number;
+	{
+		let unwound2 = false;
+		try {
+			given2 = (((appliedEnds as unknown) as (handed0: unknown) => unknown)(held6) as unknown) as number;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.mapRangeEnds(held6, (element5) => {
+					return Closure.heldBy(element5) as Adder;
+				});
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.mapRangeEnds(held6, (element5) => {
+					return Closure.heldBy(element5) as Adder;
+				});
+			}
+		}
+	}
+	const args5: [number, number] = [given2, RangeInclusive.end(inclusive).step] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"inclusive ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const held8: RangeFrom<Adder> = RangeFrom.bounds<Adder>({
+		step: 7,
+		calls: 0
+	} satisfies Adder);
+	Closure.mapRangeEnds(held8, (element6: Adder) => {
+		const held9: Adder = element6;
+		const callable5 = Closure.callable((argument0: number) => {
+			return call3(held9, [argument0]);
+		}, held9);
+		return callable5;
+	});
+	const held10: RangeTo<Adder> = RangeTo.new({
+		step: 8,
+		calls: 0
+	} satisfies Adder);
+	Closure.mapRangeEnds(held10, (element8: Adder) => {
+		const held11: Adder = element8;
+		const callable6 = Closure.callable((argument0: number) => {
+			return call3(held11, [argument0]);
+		}, held11);
+		return callable6;
+	});
+	const held12: RangeToInclusive<Adder> = RangeToInclusive.new({
+		step: 9,
+		calls: 0
+	} satisfies Adder);
+	Closure.mapRangeEnds(held12, (element10: Adder) => {
+		const held13: Adder = element10;
+		const callable7 = Closure.callable((argument0: number) => {
+			return call3(held13, [argument0]);
+		}, held13);
+		return callable7;
+	});
+	let given3!: number;
+	{
+		let unwound3 = false;
+		try {
+			given3 = (((appliedOpen as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held8, held10, held12) as unknown) as number;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				let failure!: unknown;
+				try {
+					Closure.mapRangeEnds(held8, (element7) => {
+						return Closure.heldBy(element7) as Adder;
+					});
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					Closure.mapRangeEnds(held10, (element9) => {
+						return Closure.heldBy(element9) as Adder;
+					});
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					Closure.mapRangeEnds(held12, (element11) => {
+						return Closure.heldBy(element11) as Adder;
+					});
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				let failure!: unknown;
+				try {
+					Closure.mapRangeEnds(held8, (element7) => {
+						return Closure.heldBy(element7) as Adder;
+					});
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					Closure.mapRangeEnds(held10, (element9) => {
+						return Closure.heldBy(element9) as Adder;
+					});
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					Closure.mapRangeEnds(held12, (element11) => {
+						return Closure.heldBy(element11) as Adder;
+					});
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	const args7: [number] = [given3] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["open ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const held14: Adder = {
+		step: 10,
+		calls: 0
+	} satisfies Adder;
+	const callable8 = Closure.callable((argument0: number) => {
+		return call3(held14, [argument0]);
+	}, held14);
+	const held15: Cursor<Adder> = (((cursorGivenBack as unknown) as (handed0: unknown) => unknown)(callable8) as unknown) as Cursor<Adder>;
+	Closure.mapInner(held15, (element12) => {
+		return Closure.heldBy(element12) as Adder;
+	});
+	const cursor: Cursor<Adder> = held15;
+	let v5!: Arguments;
+	const held16: Cursor<Adder> = cursor;
+	Closure.mapInner(held16, (element13: Adder) => {
+		const held17: Adder = element13;
+		const callable9 = Closure.callable((argument0: number) => {
+			return call3(held17, [argument0]);
+		}, held17);
+		return callable9;
+	});
+	let given4!: number;
+	{
+		let unwound4 = false;
+		try {
+			given4 = (((appliedCursor as unknown) as (handed0: unknown) => unknown)(held16) as unknown) as number;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.mapInner(held16, (element14) => {
+					return Closure.heldBy(element14) as Adder;
+				});
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.mapInner(held16, (element14) => {
+					return Closure.heldBy(element14) as Adder;
+				});
+			}
+		}
+	}
+	const args9: [number, number] = [given4, Io.cursorGetRef(cursor).step] satisfies [number, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"cursor ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const chained: IoChain<Spring, Spring> = Io.chain({ step: 1 } satisfies Spring, { step: 2 } satisfies Spring);
+	const buffered2: BufReader<Spring> = BufReader.new({ step: 3 } satisfies Spring);
+	let v6!: Arguments;
+	const held18: IoTake<Spring> = Io.take({ step: 4 } satisfies Spring, 5n);
+	Closure.mapInner(held18, (element15: Spring) => {
+		const held19: Spring = element15;
+		const callable10 = Closure.callable((argument0: number) => {
+			return call(held19, [argument0]);
+		}, held19);
+		return callable10;
+	});
+	const held20: IoChain<Spring, Spring> = chained;
+	Closure.mapChainFirst(held20, (element17: Spring) => {
+		const held21: Spring = element17;
+		const callable11 = Closure.callable((argument0: number) => {
+			return call(held21, [argument0]);
+		}, held21);
+		return callable11;
+	});
+	Closure.mapChainSecond(held20, (element19: Spring) => {
+		const held22: Spring = element19;
+		const callable12 = Closure.callable((argument0: number) => {
+			return call(held22, [argument0]);
+		}, held22);
+		return callable12;
+	});
+	const held23: BufReader<Spring> = buffered2;
+	Closure.mapInner(held23, (element21: Spring) => {
+		const held24: Spring = element21;
+		const callable13 = Closure.callable((argument0: number) => {
+			return call(held24, [argument0]);
+		}, held24);
+		return callable13;
+	});
+	let given5!: number;
+	{
+		let unwound5 = false;
+		try {
+			given5 = (((appliedReaders as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held18, held20, held23) as unknown) as number;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				let failure2!: unknown;
+				try {
+					Closure.mapInner(held18, (element16) => {
+						return Closure.heldBy(element16) as Spring;
+					});
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				try {
+					Closure.mapChainFirst(held20, (element18) => {
+						return Closure.heldBy(element18) as Spring;
+					});
+				} catch (error5) {
+					failure2 = continued(failure2, error5);
+				}
+				try {
+					Closure.mapChainSecond(held20, (element20) => {
+						return Closure.heldBy(element20) as Spring;
+					});
+				} catch (error6) {
+					failure2 = continued(failure2, error6);
+				}
+				try {
+					Closure.mapInner(held23, (element22) => {
+						return Closure.heldBy(element22) as Spring;
+					});
+				} catch (error7) {
+					failure2 = continued(failure2, error7);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				let failure2!: unknown;
+				try {
+					Closure.mapInner(held18, (element16) => {
+						return Closure.heldBy(element16) as Spring;
+					});
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				try {
+					Closure.mapChainFirst(held20, (element18) => {
+						return Closure.heldBy(element18) as Spring;
+					});
+				} catch (error5) {
+					failure2 = continued(failure2, error5);
+				}
+				try {
+					Closure.mapChainSecond(held20, (element20) => {
+						return Closure.heldBy(element20) as Spring;
+					});
+				} catch (error6) {
+					failure2 = continued(failure2, error6);
+				}
+				try {
+					Closure.mapInner(held23, (element22) => {
+						return Closure.heldBy(element22) as Spring;
+					});
+				} catch (error7) {
+					failure2 = continued(failure2, error7);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			}
+		}
+	}
+	const args11: [number] = [given5] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["readers ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number, number] = [Io.chainGetRef(chained)[0].step, BufReader.getRef(buffered2).step] satisfies [number, number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"still readers ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+type Pipe = {
+	step: number;
+	held: number[];
+};
+export function write(self: Pipe, bytes: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	Vec.extendFromSlice(self.held, bytes, U8.Clone);
+	return ok(IntegerCrossing.wideHybrid(Vec.len(bytes)));
+}
+export function flush(self: Pipe): Result<undefined, IoError> {
+	return ok(void 0);
+}
+export function read2(self: Pipe, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	const count: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), IntegerCrossing.wideHybrid(Vec.len(self.held)));
+	loop: for (const item of Iter.zip(Vec.iterMut(buffer), Vec.drain(self.held, IntegerCrossing.range(RangeTo.new(count), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	})))) {
+		const item2: [Ref<number>, number] = item;
+		let slot!: Ref<number>;
+		let byte!: number;
+		const patternValue = item2;
+		true && (slot = patternValue[0], true) && (byte = patternValue[1], true);
+		slot.v = byte;
+	}
+	return ok(count);
+}
+export function fillBuf(self: Pipe): Result<number[] | SliceMut<number>, IoError> {
+	return ok(self.held);
+}
+export function consume(self: Pipe, amount: number | bigint): undefined {
+	const count: number | bigint = Usize.min(amount, IntegerCrossing.wideHybrid(Vec.len(self.held)));
+	Vec.drain(self.held, IntegerCrossing.range(RangeTo.new(count), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}));
+	return;
+}
+export function callOnce2(self: Pipe, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+export function callMut2(self: Pipe, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+export function call2(self: Pipe, arguments_: [number]): number {
+	return U32.saturatingAdd(arguments_[0], self.step);
+}
+function appliedWriter<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(writer: BufWriter<F>, dictionary2: IoWriteRecord<F | Ref<F>, number | bigint>, drop0?: (value: F) => void): number {
+	const wrote: boolean = Result.isOk(BufWriter.Write.writeAll(writer, [104, 105]));
+	const flushed: boolean = Result.isOk(BufWriter.Write.flush(writer));
+	return BufWriter.getRef(writer)(U32.cast(wrote && flushed, "bool"), panicSite12, Location.std().library.fnCall);
+}
+function writtenLine<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(writer: LineWriter<F>, dictionary2: IoWriteRecord<F | Ref<F>, number | bigint>, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let writer2: LineWriter<F> = writer;
+			{
+				let unwound = false;
+				try {
+					const wrote: boolean = Result.isOk(LineWriter.Write.writeAll(writer2, [
+						108,
+						105,
+						110,
+						101,
+						10
+					]));
+					return LineWriter.getRef(writer2)(U32.cast(wrote, "bool"), panicSite13, Location.std().library.fnCall);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue6(writer2, drop0);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue6(writer2, drop0);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue6(writer, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue6(writer, drop0);
+				}
+			}
+		}
+	}
+}
+function buffered<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(sink: F, dictionary2: IoWriteRecord<F | Ref<F>, number | bigint>, drop0?: (value: F) => void): BufWriter<F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return BufWriter.new(sink, dictionary2, Io.placedReach);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(sink);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(sink);
+					}
+				}
+			}
+		}
+	}
+}
+function countedBytes<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: Iter<Result<number, IoError>> = bytes;
+			let s!: {
+				"call"(arg0: Result<number, IoError>, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (Island.instanceValue("[crate]:6562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: Result<number, IoError>): Option<number> => {
+							return Result.ok(argument0_);
+						};
+					}) as unknown) as {
+						"call"(arg0: Result<number, IoError>, caller0?: Location, traitCaller?: Location): Option<number>;
+					}["call"];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(held, s), void 0, panicSite14));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(bytes);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(bytes);
+				}
+			}
+		}
+	}
+}
+function countedLines<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: Iter<Result<string, IoError>> = lines;
+			let s!: {
+				"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (Island.instanceValue("[crate]:6572:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: Result<string, IoError>): Option<string> => {
+							return Result.ok(argument0_);
+						};
+					}) as unknown) as {
+						"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+					}["call"];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(held, s), void 0, panicSite15));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(lines);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(lines);
+				}
+			}
+		}
+	}
+}
+function countedPieces<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: Iter<Result<number[], IoError>> = pieces;
+			let s!: {
+				"call"(arg0: Result<number[], IoError>, caller0?: Location, traitCaller?: Location): Option<number[]>;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (Island.instanceValue("[crate]:6582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: Result<number[], IoError>): Option<number[]> => {
+							return Result.ok(argument0_);
+						};
+					}) as unknown) as {
+						"call"(arg0: Result<number[], IoError>, caller0?: Location, traitCaller?: Location): Option<number[]>;
+					}["call"];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(held, s), void 0, panicSite16));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(pieces);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(pieces);
+				}
+			}
+		}
+	}
+}
+export function heldInWriters(): undefined {
+	let writer: BufWriter<Pipe> = BufWriter.new({
+		step: 1,
+		held: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[]
+	} satisfies Pipe, impl4, Io.heldReach);
+	{
+		let unwound5 = false;
+		try {
+			let v!: Arguments;
+			const held: BufWriter<Pipe> = writer;
+			Closure.mapWriter(held, (element: Pipe) => {
+				const held2: Pipe = element;
+				const callable = Closure.callable((argument0: number) => {
+					return call2(held2, [argument0]);
+				}, held2);
+				return callable;
+			});
+			let given!: number;
+			{
+				let unwound = false;
+				try {
+					given = (((appliedWriter as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held, Closure.heldRecord(impl4, (value: unknown) => {
+						const held3: Pipe = value as Pipe;
+						const callable2 = Closure.callable((argument0: number) => {
+							return call2(held3, [argument0]);
+						}, held3);
+						return callable2;
+					}, []) as never) as unknown) as number;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.mapWriter(held, (element2) => {
+							return Closure.heldBy(element2) as Pipe;
+						});
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.mapWriter(held, (element2) => {
+							return Closure.heldBy(element2) as Pipe;
+						});
+					}
+				}
+			}
+			const args: [number] = [given] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["writer ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const args3: [number[]] = [BufWriter.getRef(writer).held] satisfies [number[]];
+			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["written ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			const lined: LineWriter<Pipe> = LineWriter.new({
+				step: 2,
+				held: Vec.made(Vec.new(), {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}) satisfies number[]
+			} satisfies Pipe, impl4, Io.heldReach);
+			let live = true;
+			{
+				let unwound4 = false;
+				try {
+					let v3!: Arguments;
+					live = false;
+					const held4: LineWriter<Pipe> = lined;
+					Closure.mapLineWriter(held4, (element3: Pipe) => {
+						const held5: Pipe = element3;
+						const callable3 = Closure.callable((argument0: number) => {
+							return call2(held5, [argument0]);
+						}, held5);
+						return callable3;
+					});
+					let given2!: number;
+					{
+						let unwound2 = false;
+						try {
+							given2 = (((writtenLine as unknown) as (handed0: unknown, handed1: unknown) => unknown)(held4, Closure.heldRecord(impl4, (value2: unknown) => {
+								const held6: Pipe = value2 as Pipe;
+								const callable4 = Closure.callable((argument0: number) => {
+									return call2(held6, [argument0]);
+								}, held6);
+								return callable4;
+							}, []) as never) as unknown) as number;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								Closure.mapLineWriter(held4, (element4) => {
+									return Closure.heldBy(element4) as Pipe;
+								});
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								Closure.mapLineWriter(held4, (element4) => {
+									return Closure.heldBy(element4) as Pipe;
+								});
+							}
+						}
+					}
+					const args5: [number] = [given2] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["line ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const held7: Pipe = {
+						step: 3,
+						held: Vec.made(Vec.new(), {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}) satisfies number[]
+					} satisfies Pipe;
+					const callable5 = Closure.callable((argument0: number) => {
+						return call2(held7, [argument0]);
+					}, held7);
+					const held9: BufWriter<Pipe> = (((buffered as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable5, Closure.heldRecord(impl4, (value3: unknown) => {
+						const held8: Pipe = value3 as Pipe;
+						const callable6 = Closure.callable((argument0: number) => {
+							return call2(held8, [argument0]);
+						}, held8);
+						return callable6;
+					}, []) as never) as unknown) as BufWriter<Pipe>;
+					Closure.mapWriter(held9, (element5) => {
+						return Closure.heldBy(element5) as Pipe;
+					});
+					const given3: BufWriter<Pipe> = held9;
+					{
+						let unwound3 = false;
+						try {
+							let v4!: Arguments;
+							const args7: [number] = [BufWriter.getRef(given3).step] satisfies [number];
+							const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["given back ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							const bytes: Iter<Result<number, IoError>> = Io.bytes({
+								step: 4,
+								held: Vec.made(Vec.toVec([
+									97,
+									98,
+									99
+								], U8.Clone), {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								})
+							} satisfies Pipe, impl5, Io.heldReach);
+							let v5!: Arguments;
+							const held10: Iter<Result<number, IoError>> = bytes;
+							const args9: [number | bigint] = [(((countedBytes as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held10, Closure.heldRecord(impl5, (value4: unknown) => {
+								const held11: Pipe = value4 as Pipe;
+								const callable7 = Closure.callable((argument0: number) => {
+									return call2(held11, [argument0]);
+								}, held11);
+								return callable7;
+							}, []) as never, {
+								size: 32,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "testground::program_values::io::Pipe",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) as unknown) as number | bigint] satisfies [number | bigint];
+							const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["bytes ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							const lines: Iter<Result<string, IoError>> = Io.lines({
+								step: 5,
+								held: Vec.made(Vec.toVec([
+									97,
+									10,
+									98,
+									10
+								], U8.Clone), {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								})
+							} satisfies Pipe, impl6, Io.heldReach, Io.PLAIN_TEXT);
+							let v6!: Arguments;
+							const held12: Iter<Result<string, IoError>> = lines;
+							const args11: [number | bigint] = [(((countedLines as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held12, Closure.heldRecord(impl6, (value5: unknown) => {
+								const held13: Pipe = value5 as Pipe;
+								const callable8 = Closure.callable((argument0: number) => {
+									return call2(held13, [argument0]);
+								}, held13);
+								return callable8;
+							}, []) as never, {
+								size: 32,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "testground::program_values::io::Pipe",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) as unknown) as number | bigint] satisfies [number | bigint];
+							const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["lines ", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							const pieces: Iter<Result<number[], IoError>> = Io.split({
+								step: 6,
+								held: Vec.made(Vec.toVec([
+									97,
+									44,
+									98,
+									44,
+									99
+								], U8.Clone), {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								})
+							} satisfies Pipe, impl6, Io.heldReach, 44);
+							let v7!: Arguments;
+							const held14: Iter<Result<number[], IoError>> = pieces;
+							const args13: [number | bigint] = [(((countedPieces as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held14, Closure.heldRecord(impl6, (value6: unknown) => {
+								const held15: Pipe = value6 as Pipe;
+								const callable9 = Closure.callable((argument0: number) => {
+									return call2(held15, [argument0]);
+								}, held15);
+								return callable9;
+							}, []) as never, {
+								size: 32,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "testground::program_values::io::Pipe",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) as unknown) as number | bigint] satisfies [number | bigint];
+							const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+							v7 = Fmt.compose(["pieces ", "\n"], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v7);
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								dropGlue7(given3);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								dropGlue7(given3);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live) {
+							dropGlue8(lined);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live) {
+							dropGlue8(lined);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue7(writer);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue7(writer);
+			}
+		}
+	}
+}
+export const impl0 = {
+	read: (arg0: Spring | Ref<Spring>, arg1: number[] | SliceMut<number>) => {
+		return read(deref(arg0), arg1);
+	},
+	readBuf: (reader: Spring, buf: number[] | SliceMut<number>, cursor: ReadCursor) => {
+		return Io.defaultReadBuf(impl0, reader, buf, cursor);
+	},
+	readExact: (reader: Spring, buf: number[] | SliceMut<number>) => {
+		return Io.defaultReadExact(impl0, reader, buf);
+	},
+	readVectored: (reader: Spring, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultReadVectored(impl0, reader, buffers);
+	},
+	readToEnd: (reader: Spring, buf: number[]) => {
+		return Io.defaultReadToEnd(impl0, reader, buf);
+	},
+	readToString: (reader: Spring, buf: Ref<string>) => {
+		return Io.defaultReadToString(impl0, reader, buf);
+	},
+	isReadVectored: (reader: Spring) => {
+		return false;
+	}
+};
+export const impl4 = {
+	write: (arg0: Pipe | Ref<Pipe>, arg1: number[] | SliceMut<number>) => {
+		return write(deref(arg0), arg1);
+	},
+	flush: (arg0: Pipe | Ref<Pipe>) => {
+		return flush(deref(arg0));
+	},
+	writeAll: (writer: Pipe, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl4, writer, bytes);
+	},
+	writeFmt: (writer: Pipe, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl4, writer, argumentsValue);
+	},
+	writeVectored: (writer: Pipe, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl4, writer, buffers);
+	},
+	writeAllVectored: (writer: Pipe, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl4, writer, buffers);
+	},
+	isWriteVectored: (writer: Pipe) => {
+		return false;
+	}
+};
+export const impl5 = {
+	read: (arg0: Pipe | Ref<Pipe>, arg1: number[] | SliceMut<number>) => {
+		return read2(deref(arg0), arg1);
+	},
+	readBuf: (reader: Pipe, buf: number[] | SliceMut<number>, cursor: ReadCursor) => {
+		return Io.defaultReadBuf(impl5, reader, buf, cursor);
+	},
+	readExact: (reader: Pipe, buf: number[] | SliceMut<number>) => {
+		return Io.defaultReadExact(impl5, reader, buf);
+	},
+	readVectored: (reader: Pipe, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultReadVectored(impl5, reader, buffers);
+	},
+	readToEnd: (reader: Pipe, buf: number[]) => {
+		return Io.defaultReadToEnd(impl5, reader, buf);
+	},
+	readToString: (reader: Pipe, buf: Ref<string>) => {
+		return Io.defaultReadToString(impl5, reader, buf);
+	},
+	isReadVectored: (reader: Pipe) => {
+		return false;
+	}
+};
+export const impl6 = {
+	fillBuf: (arg0: Pipe | Ref<Pipe>) => {
+		return fillBuf(deref(arg0));
+	},
+	consume: (arg0: Pipe | Ref<Pipe>, arg1: number | bigint) => {
+		return consume(deref(arg0), arg1);
+	},
+	readUntil: (reader: Pipe, byte: number, buf: number[]) => {
+		return Io.defaultReadUntil(impl6, reader, byte, buf);
+	},
+	skipUntil: (reader: Pipe, byte: number) => {
+		return Io.defaultSkipUntil(impl6, reader, byte);
+	},
+	readLine: (reader: Pipe, buf: Ref<string>) => {
+		return Io.defaultReadLine(impl6, reader, buf);
+	}
+};
+(function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:6562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<number, IoError>): Option<number> => {
+			return Result.ok(argument0_);
+		};
+	}) as unknown) as {
+		"call"(arg0: Result<number, IoError>, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"]];
+})(void 0 as never, Closure.heldRecord(impl5, (value: unknown) => {
+	const held: Pipe = value as Pipe;
+	const callable = Closure.callable((argument0: number) => {
+		return call2(held, [argument0]);
+	}, held);
+	return callable;
+}, []) as never, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::program_values::io::Pipe",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:222", function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:6562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<number, IoError>): Option<number> => {
+			return Result.ok(argument0_);
+		};
+	}) as unknown) as {
+		"call"(arg0: Result<number, IoError>, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"]];
+} as never);
+(function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:6572:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<string, IoError>): Option<string> => {
+			return Result.ok(argument0_);
+		};
+	}) as unknown) as {
+		"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+	}["call"]];
+})(void 0 as never, Closure.heldRecord(impl6, (value: unknown) => {
+	const held: Pipe = value as Pipe;
+	const callable = Closure.callable((argument0: number) => {
+		return call2(held, [argument0]);
+	}, held);
+	return callable;
+}, []) as never, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::program_values::io::Pipe",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:223", function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:6572:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<string, IoError>): Option<string> => {
+			return Result.ok(argument0_);
+		};
+	}) as unknown) as {
+		"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+	}["call"]];
+} as never);
+(function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:6582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<number[], IoError>): Option<number[]> => {
+			return Result.ok(argument0_);
+		};
+	}) as unknown) as {
+		"call"(arg0: Result<number[], IoError>, caller0?: Location, traitCaller?: Location): Option<number[]>;
+	}["call"]];
+})(void 0 as never, Closure.heldRecord(impl6, (value: unknown) => {
+	const held: Pipe = value as Pipe;
+	const callable = Closure.callable((argument0: number) => {
+		return call2(held, [argument0]);
+	}, held);
+	return callable;
+}, []) as never, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "testground::program_values::io::Pipe",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:224", function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:6582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<number[], IoError>): Option<number[]> => {
+			return Result.ok(argument0_);
+		};
+	}) as unknown) as {
+		"call"(arg0: Result<number[], IoError>, caller0?: Location, traitCaller?: Location): Option<number[]>;
+	}["call"]];
+} as never);

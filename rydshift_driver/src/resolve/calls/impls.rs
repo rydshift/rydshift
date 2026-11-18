@@ -1,9 +1,8 @@
 //! Trait implementations selected by standard-library calls.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TypeVisitableExt};
-use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::generics::TraitRef;
+use rustc_middle::ty::GenericArgsRef;
+use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::any::AnyFunction;
 use rydshift_ir::std_item::char::CharFunction;
@@ -20,8 +19,6 @@ use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::types::Type;
-use rydshift_ir::types::tried::{Family, family};
 
 use super::super::body::BodyResolver;
 use super::site::CallSite;
@@ -406,48 +403,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 function @ (OptionResultFunction::TryFromOutput
                 | OptionResultFunction::TryBranch
                 | OptionResultFunction::TryFromResidual),
-            ) => {
-                let mut types = generic_args.types();
-                let Some(tried) = types.next() else {
-                    return Vec::new();
-                };
-                if self.resolver.resolving_short_circuiting_fold() {
-                    return Vec::new();
-                }
-                let residual: Vec<_> = types.collect();
-                let (trait_id, arguments) = if function == OptionResultFunction::TryFromResidual {
-                    (StdTrait::FromResidual, &residual[..])
-                } else {
-                    (StdTrait::Try, &[][..])
-                };
-                // A type the item's own bounds hide the standard library's impls for, which the
-                // standard library's family it is of says, is proved by those impls.
-                let resolved = self.ty(tried, span);
-                let resolved_arguments: Vec<Type> = arguments
-                    .iter()
-                    .map(|argument| self.ty(*argument, span))
-                    .collect();
-                // A result made of another's error converts it, by a `From` rustc proves.
-                let converted = if let Some(Family::Result(_, error)) = family(&resolved)
-                    && let Some(Some(Family::Result(_, source))) =
-                        resolved_arguments.first().map(family)
-                {
-                    error != source
-                } else {
-                    false
-                };
-                if family(&resolved).is_some() && !converted && tried.has_aliases() {
-                    return vec![Proof::standard(
-                        TraitRef {
-                            trait_id: TraitId::Std(trait_id),
-                            self_ty: resolved,
-                            arguments: resolved_arguments,
-                        },
-                        Vec::new(),
-                    )];
-                }
-                vec![self.prove(trait_id, tried, arguments, span)]
-            }
+            ) => self.tried_impls(function, generic_args, span),
             StdItem::OptionResult(
                 OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen

@@ -10,7 +10,8 @@ import type { Clone, Debug, Default, PartialEq } from "../lang/traits.ts";
 import { DebugBool } from "../bool/bool.ts";
 import { I64, U8, U64 } from "../num/integer/index.ts";
 import type { RustString } from "../string/rust-string.ts";
-import { type Bytes, type Chain, type Lines, type Split, type Take } from "./read/adapters.ts";
+import { type Chain, type Take } from "./read/adapters.ts";
+import { type Bytes, type Lines, type Split } from "./read/iterators.ts";
 import type { SeekFrom } from "./read/defaults.ts";
 import { Cursor, Empty, type Repeat, Sink } from "./read/readers.ts";
 
