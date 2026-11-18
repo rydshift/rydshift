@@ -24,6 +24,17 @@ public protocol IteratorWitness: IteratorProvidedWitness {
         _ iterator: MutRef<Value>, _ initial: Accumulated,
         _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop>
+    /// `fold` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    static func fold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>,
+        at location: Location
+    ) throws(Panic) -> Accumulated
+    /// `try_fold` where the standard library calls it, the same.
+    static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>, at location: Location
+    ) throws(Panic) -> Flow<Accumulated, Stop>
     static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) throws(Panic)
     static func tryForEach<Stop>(
         _ iterator: MutRef<Value>, _ visitor: (Item) throws(Panic) -> Flow<Void, Stop>
@@ -66,7 +77,25 @@ extension IteratorWitness {
     public static func tryForEach<Stop>(
         _ iterator: MutRef<Value>, _ visitor: (Item) throws(Panic) -> Flow<Void, Stop>
     ) throws(Panic) -> Flow<Void, Stop> {
-        try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Stop> in try visitor(item) }
+        try tryFold(
+            iterator, (), { (_: Void, item: Item) throws(Panic) -> Flow<Void, Stop> in try visitor(item) },
+            at: StdLocations.current.iterators.iteratorTryForEachTryFold)
+    }
+
+    /// An impl whose own `fold` tracks no caller is handed no location.
+    public static func fold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>,
+        at location: Location
+    ) throws(Panic) -> Accumulated {
+        try fold(iterator, initial, folder)
+    }
+
+    /// An impl whose own `try_fold` tracks no caller is handed no location.
+    public static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>, at location: Location
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try tryFold(iterator, initial, folder)
     }
 
     public static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint {
@@ -93,18 +122,21 @@ public protocol IteratorImplWitness: IteratorWitness {
 
 extension IteratorImplWitness {
     /// `advance_by`, then `next`: the impl's own `advance_by` where it writes one, and otherwise
-    /// each item it passes over dropped as it is taken.
+    /// Rust's, which steps past them by `try_fold`, each item dropped as it is passed over.
     public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item? {
         if owns(.advanceBy) {
             let advanced = try advanceBy(iterator, index, StdLocations.current.iterators.iteratorNthAdvanceBy)
             guard case .ok = advanced else { return nil }
             return try next(iterator)
         }
-        var skipped: Swift.UInt = 0
-        while skipped < index {
-            guard let item = try next(iterator) else { return nil }
-            try _dropItem(item)
-            skipped += 1
+        // Rust's `advance_by` steps past them by `try_fold`.
+        if index > 0 {
+            let flow = try tryFold(iterator, index, {
+                (left: Swift.UInt, item: Item) throws(Panic) -> Flow<Swift.UInt, Void> in
+                try _dropItem(item)
+                return left == 1 ? .stop(()) : .proceed(left - 1)
+            }, at: StdLocations.current.iterators.iteratorAdvanceByTryFold)
+            guard case .stop = flow else { return nil }
         }
         return try next(iterator)
     }
@@ -116,7 +148,7 @@ extension IteratorImplWitness {
                 counted, 1, at: StdLocations.current.iterators.iteratorCountAdd) }) {
                 () throws(Panic) in try _dropItem(item)
             }
-        }, drop: nil))
+        }, drop: nil), at: StdLocations.current.iterators.iteratorCountFold)
     }
 
     /// `fold(None, |_, x| Some(x))`: each item it holds dropped once it takes the next. Where that
@@ -126,7 +158,7 @@ extension IteratorImplWitness {
         try fold(iterator, nil, Owning({ (previous: Item?, item: Item) throws(Panic) in
             if let previous { try _dropItem(previous) }
             return item
-        }, drop: nil))
+        }, drop: nil), at: StdLocations.current.iterators.iteratorLastFold)
     }
 
     public static func fold<Accumulated>(
@@ -154,7 +186,7 @@ extension IteratorImplWitness {
     public static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) throws(Panic) {
         _ = try fold(iterator, (), Owning({ (_: Void, item: Item) throws(Panic) in
             try visitor.call(item)
-        }, drop: nil))
+        }, drop: nil), at: StdLocations.current.iterators.iteratorForEachFold)
     }
 
     /// Rust's default `fold`, which owns `iterator`: dropped once `next` gives nothing, and as
@@ -254,6 +286,21 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryFold(place, initial, folder)
+    }
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryFold(place, initial, folder, at: location)
+    }
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        try withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
+            try Witness.fold(iterator, initial, Owning(escaped, drop: nil), at: location)
+        }
     }
     override func forEachImpl(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
         try withoutActuallyEscaping(visitor) {

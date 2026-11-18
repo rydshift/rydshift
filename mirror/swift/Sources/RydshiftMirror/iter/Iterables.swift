@@ -288,6 +288,24 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         try Witness.tryFold(place, initial, folder)
     }
 
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        taken = true
+        return try withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
+            try Witness.fold(iterator, initial, Owning(escaped, drop: nil), at: location)
+        }
+    }
+
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryFold(place, initial, folder, at: location)
+    }
+
     override func forEachImpl(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
         taken = true
         try withoutActuallyEscaping(visitor) {

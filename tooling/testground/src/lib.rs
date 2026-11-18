@@ -127,6 +127,7 @@ pub mod objects;
 pub mod operand_places;
 pub mod operator_objects;
 pub mod options;
+pub mod own_folds;
 pub mod owned_containers;
 pub mod owned_generics;
 pub mod panic_sites;

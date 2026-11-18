@@ -147,6 +147,32 @@ extension Iter {
         if let exchange { return try exchange.tryRfold(initial, folder) }
         return try tryRfoldImpl(initial, folder)
     }
+
+    /// `fold` where the standard library calls it.
+    public func fold<Accumulated>(
+        _ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        if let exchange { return try exchange.fold(initial, at: location, folder) }
+        return try foldImpl(initial, at: location, folder)
+    }
+
+    /// `try_fold` where the standard library calls it.
+    public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        if let exchange { return try exchange.tryFold(initial, at: location, folder) }
+        return try tryFoldImpl(initial, at: location, folder)
+    }
+
+    /// `try_rfold` where the standard library calls it.
+    public func tryRfold<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        if let exchange { return try exchange.tryRfold(initial, at: location, folder) }
+        return try tryRfoldImpl(initial, at: location, folder)
+    }
 }
 
 /// The old contents of an iterator whose stable object now holds another iterator.

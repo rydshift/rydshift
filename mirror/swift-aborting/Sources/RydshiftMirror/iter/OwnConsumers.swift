@@ -25,7 +25,7 @@ extension IteratorImplWitness {
     public static func tryFind<Stop>(
         _ iterator: MutRef<Value>, _ predicate: (Item) -> Flow<Swift.Bool, Stop>
     ) -> Flow<Item?, Stop> {
-        let flow = tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Flow<Item, Stop>> in
+        let flow = tryFold(iterator, (), { (_: Void, item: Item) -> Flow<Void, Flow<Item, Stop>> in
             switch guarding(item, { () in predicate(item) }) {
             case .proceed(true):
                 return .stop(.proceed(item))
@@ -36,7 +36,7 @@ extension IteratorImplWitness {
                 _dropItem(item)
                 return .stop(.stop(stop))
             }
-        }
+        }, at: StdLocations.current.iterators.iteratorTryFindTryFold)
         switch flow {
         case .proceed: return .proceed(nil)
         case .stop(.proceed(let item)): return .proceed(item)
@@ -49,7 +49,7 @@ extension IteratorImplWitness {
         _ iterator: MutRef<Value>, _ reducer: (Item, Item) -> Flow<Item, Stop>
     ) -> Flow<Item?, Stop> {
         guard let first = next(iterator) else { return .proceed(nil) }
-        switch tryFold(iterator, first, reducer) {
+        switch tryFold(iterator, first, reducer, at: StdLocations.current.iterators.iteratorTryReduceTryFold) {
         case .proceed(let reduced): return .proceed(reduced)
         case .stop(let stop): return .stop(stop)
         }
@@ -58,47 +58,47 @@ extension IteratorImplWitness {
     public static func any(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool)
         -> Swift.Bool
     {
-        stoppedAt(tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Void> in
+        stoppedAt(tryFold(iterator, (), { (_: Void, item: Item) -> Flow<Void, Void> in
             predicate(item) ? .stop(()) : .proceed(())
-        }) != nil
+        }, at: StdLocations.current.iterators.iteratorAnyTryFold)) != nil
     }
 
     public static func all(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool)
         -> Swift.Bool
     {
-        stoppedAt(tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Void> in
+        stoppedAt(tryFold(iterator, (), { (_: Void, item: Item) -> Flow<Void, Void> in
             predicate(item) ? .proceed(()) : .stop(())
-        }) == nil
+        }, at: StdLocations.current.iterators.iteratorAllTryFold)) == nil
     }
 
     /// `find`: each item the predicate rejects dropped, and the one it judges as it panics.
     public static func find(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool)-> Item?
     {
-        stoppedAt(tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Item> in
+        stoppedAt(tryFold(iterator, (), { (_: Void, item: Item) -> Flow<Void, Item> in
             if guarding(item, { () in predicate(item) }) { return .stop(item) }
             _dropItem(item)
             return .proceed(())
-        })
+        }, at: StdLocations.current.iterators.iteratorFindTryFold))
     }
 
     public static func position(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool)-> Swift.UInt?
     {
-        let flow = tryFold(iterator, 0) {
+        let flow = tryFold(iterator, 0, {
             (index: Swift.UInt, item: Item) -> Flow<Swift.UInt, Swift.UInt> in
             predicate(item)
                 ? .stop(index)
                 : .proceed(Integer<Swift.UInt>.add(index, 1, at: StdLocations.current.iterators.iteratorPositionAdd))
-        }
+        }, at: StdLocations.current.iterators.iteratorPositionTryFold)
         guard case .stop(let index) = flow else { return nil }
         return index
     }
 
     public static func findMap<Mapped>(_ iterator: MutRef<Value>, _ mapper: (Item) -> Mapped?)-> Mapped?
     {
-        stoppedAt(tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Mapped> in
+        stoppedAt(tryFold(iterator, (), { (_: Void, item: Item) -> Flow<Void, Mapped> in
             guard let mapped = mapper(item) else { return .proceed(()) }
             return .stop(mapped)
-        })
+        }, at: StdLocations.current.iterators.iteratorFindMapTryFold))
     }
 
     /// `next`, then `fold` of the rest from it, which owns `iterator`: dropped where `next` gives
@@ -118,7 +118,7 @@ extension IteratorImplWitness {
         }
         return withoutActuallyEscaping(reducer) {
             (escaped: @escaping (Item, Item) -> Item) -> Item in
-            fold(held, first, Owning(escaped, drop: nil))
+            fold(held, first, Owning(escaped, drop: nil), at: StdLocations.current.iterators.iteratorReduceFold)
         }
     }
 

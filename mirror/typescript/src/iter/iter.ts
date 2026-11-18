@@ -25,8 +25,15 @@ import {
 	FLATTEN_LAST_INNER,
 	FUSE_COUNT_SOURCE,
 	FUSE_LAST_SOURCE,
+	ITERATOR_ADVANCE_BACK_BY_TRY_RFOLD,
+	ITERATOR_ADVANCE_BY_TRY_FOLD,
+	ITERATOR_COUNT_FOLD,
+	ITERATOR_LAST_FOLD,
 	ITERATOR_NTH_ADVANCE_BY,
 	ITERATOR_NTH_BACK_ADVANCE_BACK_BY,
+	ITERATOR_TRY_FIND_TRY_FOLD,
+	ITERATOR_TRY_FOR_EACH_TRY_FOLD,
+	ITERATOR_TRY_REDUCE_TRY_FOLD,
 	MAP_CLOSURE_CALL,
 	PEEKABLE_COUNT_PEEKED,
 	PEEKABLE_COUNT_SOURCE,
@@ -84,9 +91,10 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   /**
    * An iterator whose impl writes its own `fold`, which Rust's other defaults run through, hands
    * it; a call from the program hands the codecs the impl needs of what its type parameters
-   * build, and one of the runtime's own hands none.
+   * build, and one of the runtime's own hands none. `at` is where the standard library calls it,
+   * which one that tracks its caller reports, as is each `at` below.
    */
-  fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A;
+  fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A;
   /** A double-ended iterator whose impl writes its own `rfold`, which Rust's `rev` folds run through, hands it. */
   rfold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A;
   /** One whose impl writes its own `try_rfold`, which Rust's short-circuiting folds from the back use. */
@@ -94,6 +102,7 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
     iterator: I,
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+    at?: Location,
   ) => ControlFlow<B, A>) | undefined;
   /** An iterator whose impl writes its own `try_fold`, which Rust's short-circuiting defaults use. */
   readonly tryFold?: (<A, B>(
@@ -101,6 +110,7 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
     codecs?: FoldCodecs,
+    at?: Location,
   ) => ControlFlow<B, A>) | undefined;
   /** One whose impl writes its own `try_for_each`, which Rust calls wherever the call is made. */
   readonly tryForEach?: (<B>(
@@ -153,7 +163,7 @@ type ErasedCall<Args extends unknown[], Output> = {
 }["call"];
 
 type ErasedFold<T> = {
-  call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A;
+  call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A;
 }["call"];
 
 type ErasedRfold<T> = {
@@ -165,6 +175,7 @@ type ErasedTryRfold<T> = {
     iterator: unknown,
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+    at?: Location,
   ): ControlFlow<B, A>;
 }["call"];
 
@@ -186,6 +197,7 @@ type ErasedTryFold<T> = {
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
     codecs?: FoldCodecs,
+    at?: Location,
   ): ControlFlow<B, A>;
 }["call"];
 
@@ -438,21 +450,23 @@ export abstract class Iter<T> implements Iterable<T> {
    * caller reports.
    */
   advanceBy(count: number, dropItem?: (value: T) => void, _at?: Location): number {
-    for (let taken = 0; taken < count; taken += 1) {
-      const value = this.next();
-      if (!isPresent(value)) return count - taken;
-      this.release(unwrapSome(value), dropItem);
-    }
-    return 0;
+    // Rust's steps past them by `try_fold`, which an impl's own answers.
+    if (count === 0) return 0;
+    const flow = this.tryFold<number, undefined>(count, (left, value) => {
+      this.release(value, dropItem);
+      return left === 1 ? stop(undefined) : proceed(left - 1);
+    }, undefined, stdAt(ITERATOR_ADVANCE_BY_TRY_FOLD));
+    return flow.tag === "Break" ? 0 : flow[0];
   }
 
   advanceBackBy(count: number, dropItem?: (value: T) => void, _at?: Location): number {
-    for (let taken = 0; taken < count; taken += 1) {
-      const value = pullBack(this);
-      if (!isPresent(value)) return count - taken;
-      this.release(unwrapSome(value), dropItem);
-    }
-    return 0;
+    // Rust's steps back past them by `try_rfold`, which an impl's own answers.
+    if (count === 0) return 0;
+    const flow = this.tryRfold<number, undefined>(count, (left, value) => {
+      this.release(value, dropItem);
+      return left === 1 ? stop(undefined) : proceed(left - 1);
+    }, stdAt(ITERATOR_ADVANCE_BACK_BY_TRY_RFOLD));
+    return flow.tag === "Break" ? 0 : flow[0];
   }
 
   /** The item `index` places on, each one before it dropped with `dropItem` or as the source would. */
@@ -510,7 +524,7 @@ export abstract class Iter<T> implements Iterable<T> {
     return this.fold(0, (counted, value) => {
       this.release(value, dropItem);
       return counted + 1;
-    });
+    }, undefined, stdAt(ITERATOR_COUNT_FOLD));
   }
 
   /** `last`; `at` is where it is called, which an infinite iterator panics at. */
@@ -520,11 +534,14 @@ export abstract class Iter<T> implements Iterable<T> {
       if (held) this.release(unwrapSome(previous), dropItem);
       held = true;
       return some(value);
-    });
+    }, undefined, stdAt(ITERATOR_LAST_FOLD));
   }
 
-  /** Rust's `fold` over `next`; the codecs a call hands are an impl's own `fold`'s alone. */
-  fold<A>(initial: A, folder: (accumulated: A, value: T) => A, _codecs?: FoldCodecs): A {
+  /**
+   * Rust's `fold` over `next`; the codecs a call hands, and where the standard library calls it,
+   * are an impl's own `fold`'s alone.
+   */
+  fold<A>(initial: A, folder: (accumulated: A, value: T) => A, _codecs?: FoldCodecs, _at?: Location): A {
     let accumulated = initial;
     while (true) {
       const value = owning(this, () => this.next());
@@ -552,7 +569,7 @@ export abstract class Iter<T> implements Iterable<T> {
 
   /** Rust's default `try_for_each`: `try_fold` of nothing, which an impl's own `try_fold` answers. */
   tryForEach<B>(visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined> {
-    return this.tryFold<undefined, B>(undefined, (_unit, value) => visitor(value));
+    return this.tryFold<undefined, B>(undefined, (_unit, value) => visitor(value), undefined, stdAt(ITERATOR_TRY_FOR_EACH_TRY_FOLD));
   }
 
   /**
@@ -565,7 +582,7 @@ export abstract class Iter<T> implements Iterable<T> {
       if (judged.tag === "Continue" && judged[0]) return stop(proceed(value));
       this.release(value, dropItem);
       return judged.tag === "Continue" ? proceed(undefined) : stop(stop(judged[0]));
-    });
+    }, undefined, stdAt(ITERATOR_TRY_FIND_TRY_FOLD));
     if (flow.tag === "Continue") return proceed(null);
     const found = flow[0];
     return found.tag === "Continue" ? proceed(some(found[0])) : stop(found[0]);
@@ -575,11 +592,16 @@ export abstract class Iter<T> implements Iterable<T> {
   tryReduce<B>(reducer: (accumulated: T, value: T) => ControlFlow<B, T>): ControlFlow<B, Option<T>> {
     const first = this.next();
     if (!isPresent(first)) return proceed(null);
-    const flow = this.tryFold<T, B>(unwrapSome(first), reducer);
+    const flow = this.tryFold<T, B>(unwrapSome(first), reducer, undefined, stdAt(ITERATOR_TRY_REDUCE_TRY_FOLD));
     return flow.tag === "Continue" ? proceed(some(flow[0])) : stop(flow[0]);
   }
 
-  tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, _codecs?: FoldCodecs): ControlFlow<B, A> {
+  tryFold<A, B>(
+    initial: A,
+    folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+    _codecs?: FoldCodecs,
+    _at?: Location,
+  ): ControlFlow<B, A> {
     let accumulated = initial;
     while (true) {
       const value = this.next();
@@ -590,7 +612,7 @@ export abstract class Iter<T> implements Iterable<T> {
     }
   }
 
-  tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+  tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, _at?: Location): ControlFlow<B, A> {
     let accumulated = initial;
     while (true) {
       const value = pullBack(this);
@@ -1022,18 +1044,18 @@ export class RecordIter<I, T> extends Iter<T> {
     return this.iterator instanceof Iter ? this.iterator.last(dropItem, at) : super.last(dropItem);
   }
   /** The iterator's own `fold`, which takes it, or Rust's; `codecs` are what a call of the program's hands it. */
-  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A {
-    return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder, codecs);
+  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A {
+    return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder, codecs, at);
   }
   /** The iterator's own `rfold`, which takes it, or Rust's. */
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     return this.record.rfold === undefined ? super.rfold(initial, folder) : this.record.rfold(this.iterator, initial, folder);
   }
   /** The iterator's own `try_rfold`, or Rust's default. */
-  override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+  override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> {
     return this.record.tryRfold === undefined
       ? super.tryRfold(initial, folder)
-      : this.record.tryRfold(this.iterator, initial, folder);
+      : this.record.tryRfold(this.iterator, initial, folder, at);
   }
   /** The iterator's own `try_for_each`, or Rust's default. */
   override tryForEach<B>(visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined> {
@@ -1058,10 +1080,11 @@ export class RecordIter<I, T> extends Iter<T> {
     initial: A,
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
     codecs?: FoldCodecs,
+    at?: Location,
   ): ControlFlow<B, A> {
     return this.record.tryFold === undefined
       ? super.tryFold(initial, folder)
-      : this.record.tryFold(this.iterator, initial, folder, codecs);
+      : this.record.tryFold(this.iterator, initial, folder, codecs, at);
   }
   /** The iterator's own `nth`, or Rust's. */
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {

@@ -128,13 +128,18 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
     last: (object) => stepped(object).last(dropItem),
     nth: (object, index) => stepped(object).nth(narrow(index), dropItem),
     // The value's own `fold`, `rfold` and `try_fold`, as its vtable reaches them, or Rust's.
-    fold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
-      stepped(object).fold(initial, folder, codecs),
+    fold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A =>
+      stepped(object).fold(initial, folder, codecs, at),
     rfold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A): A => stepped(object).rfold(initial, folder),
-    tryRfold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
-      stepped(object).tryRfold(initial, folder),
-    tryFold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
-      stepped(object).tryFold(initial, folder, codecs),
+    tryRfold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> =>
+      stepped(object).tryRfold(initial, folder, at),
+    tryFold: <A, B>(
+      object: O,
+      initial: A,
+      folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+      codecs?: FoldCodecs,
+      at?: Location,
+    ): ControlFlow<B, A> => stepped(object).tryFold(initial, folder, codecs, at),
     Item_drop: dropItem,
   };
 }
@@ -160,8 +165,8 @@ export function borrowedRecord<I, T, P extends number | bigint>(
     ...(fold === undefined
       ? {}
       : {
-        fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
-          fold(guard.v, initial, folder, codecs),
+        fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A =>
+          fold(guard.v, initial, folder, codecs, at),
       }),
     ...(rfold === undefined
       ? {}
@@ -170,12 +175,17 @@ export function borrowedRecord<I, T, P extends number | bigint>(
       }),
     tryFold: tryFold === undefined
       ? undefined
-      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
-        tryFold(guard.v, initial, folder, codecs),
+      : <A, B>(
+        guard: BorrowGuard<I>,
+        initial: A,
+        folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+        codecs?: FoldCodecs,
+        at?: Location,
+      ): ControlFlow<B, A> => tryFold(guard.v, initial, folder, codecs, at),
     tryRfold: tryRfold === undefined
       ? undefined
-      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
-        tryRfold(guard.v, initial, folder),
+      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> =>
+        tryRfold(guard.v, initial, folder, at),
     Item_drop: record.Item_drop,
   };
 }
@@ -230,7 +240,10 @@ export function fromRecordHybrid<I, T>(
     tryRfold: record.tryRfold,
     ...(own === undefined
       ? {}
-      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A => own(target, initial, folder, codecs) }),
+      : {
+        fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A =>
+          own(target, initial, folder, codecs, at),
+      }),
     ...(ownBack === undefined
       ? {}
       : { rfold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => ownBack(target, initial, folder) }),
@@ -306,7 +319,10 @@ export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T
     tryRfold: record.tryRfold,
     ...(own === undefined
       ? {}
-      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A => own(target, initial, folder, codecs) }),
+      : {
+        fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A =>
+          own(target, initial, folder, codecs, at),
+      }),
     ...(ownBack === undefined
       ? {}
       : { rfold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => ownBack(target, initial, folder) }),

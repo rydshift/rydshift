@@ -35,6 +35,21 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
     ) -> Flow<Accumulated, Stop> {
         Witness.tryFold(place, initial, folder)
     }
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) -> Accumulated
+    ) -> Accumulated {
+        folded(Witness.tryFold(place, initial, {
+            (accumulated: Accumulated, item: Witness.Item) -> Flow<Accumulated, Never> in
+            .proceed(folder(accumulated, item))
+        }, at: location))
+    }
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.tryFold(place, initial, folder, at: location)
+    }
     override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) -> Flow<Void, Stop>)-> Flow<Void, Stop>?
     {
         reachesOwn ? Witness.tryForEach(place, visitor) : nil
@@ -93,6 +108,12 @@ public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
     ) -> Flow<Accumulated, Stop> {
         Witness.tryRfold(place, initial, folder)
     }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.tryRfold(place, initial, folder, at: location)
+    }
 }
 
 /// An exact-size iterator behind `&mut`.
@@ -126,6 +147,12 @@ where Back.Value == Exact.Value, Back.Bound0 == Exact.Bound0 {
         _ folder: (Accumulated, Back.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Back.tryRfold(place, initial, folder)
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Back.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Back.tryRfold(place, initial, folder, at: location)
     }
     override func lenImpl() -> Swift.UInt { Exact.len(place.value) }
 }

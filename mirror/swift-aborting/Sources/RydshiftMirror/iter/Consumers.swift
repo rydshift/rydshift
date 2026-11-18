@@ -40,7 +40,7 @@ extension Iter {
     }
 
     public func rfind(_ predicate: (Item) -> Swift.Bool) -> Item? {
-        stopped(tryRfold(()) { (_: Void, item: Item) -> Flow<Void, Item> in
+        stopped(tryRfold((), at: StdLocations.current.iterators.iteratorRfindTryRfold) { (_: Void, item: Item) -> Flow<Void, Item> in
             kept(item, predicate) ? .stop(item) : .proceed(())
         })
     }
@@ -65,7 +65,8 @@ extension Iter {
 
     /// As Rust's: counted down from the length, from the back.
     public func rposition(_ predicate: (Item) -> Swift.Bool) -> Swift.UInt? {
-        let flow = tryRfold(len()) { (index: Swift.UInt, item: Item) -> Flow<Swift.UInt, Swift.UInt> in
+        let flow = tryRfold(len(), at: StdLocations.current.iterators.iteratorRpositionTryRfold) {
+            (index: Swift.UInt, item: Item) -> Flow<Swift.UInt, Swift.UInt> in
             let position = index - 1
             return predicate(item) ? .stop(position) : .proceed(position)
         }
@@ -217,7 +218,8 @@ extension Iter {
         let accepted = Vec<Item>(growth: growth)
         let rejected = Vec<Item>(growth: growth)
         do {
-            forEach { (item: Item) in
+            // Rust's `partition` folds, whatever `for_each` the impl writes.
+            fold((), at: StdLocations.current.iterators.iteratorPartitionFold) { (_: Void, item: Item) in
                 let side = guarding(item, { () in predicate(item) }) ? accepted : rejected
                 guarding(item) { () in side.growOne() }
                 side.elements.append(item)

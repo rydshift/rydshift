@@ -501,6 +501,7 @@ pub mod track_caller_boxed;
 pub mod track_caller_closures;
 pub mod track_caller_map;
 pub mod track_caller_values;
+pub mod tracked_folds;
 pub mod trait_callable_parameter;
 pub mod trait_combined_layouts;
 pub mod trait_default_parameter_drop;

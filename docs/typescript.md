@@ -151,7 +151,9 @@ An impl of the program's that writes its own of a provided method of `Iterator`,
 `DoubleEndedIterator` or `ExactSizeIterator` is called wherever Rust calls it. The runtime's
 iterators reach an impl's own `size_hint`, `count`, `last`, `nth`, `advance_by`, the folds, `len`
 and the consumers of one closure through the record they step it by, their defaults running
-through those of the others as Rust's do. Any other, called through a bound, is the impl's own
+through those of the others as Rust's do, each handing the fold it reaches where the standard
+library calls it (`count`'s `fold`, `advance_by`'s `try_fold`, `rfind`'s `try_rfold`), which an
+own fold that tracks its caller reports. Any other, called through a bound, is the impl's own
 where the bound's record has it, its record following the trait's declaration of the method
 (`Function::declared`): the call hands it what the trait declares the method to take
 (`ProvidedCall`), and where the impl writes none of it, its own of what the default reaches, as

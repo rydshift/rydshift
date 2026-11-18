@@ -106,6 +106,24 @@ public final class SteppedBackExact<
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try base.tryRfold(initial, folder)
     }
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        try base.fold(initial, at: location, folder)
+    }
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try base.tryFold(initial, at: location, folder)
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try base.tryRfold(initial, at: location, folder)
+    }
     override func forEachImpl(
         _ visitor: (Back.Bound0.Item) throws(Panic) -> Void
     ) throws(Panic) {

@@ -242,6 +242,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 {
                     members.extend(located_overload(&adapter));
                 }
+                // The adapter of a tracked method meets the requirement that takes no location
+                // too, with the definition, as the method itself does.
+                if function.caller.tracks() {
+                    members.extend(self.caller_members(
+                        &adapter,
+                        RequirementCaller::Own,
+                        function.caller,
+                    )?);
+                }
                 members.push(adapter);
             }
             members.push(declared);

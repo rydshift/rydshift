@@ -16,12 +16,29 @@ public protocol DoubleEndedIteratorWitness: DoubleEndedProvidedWitness {
         _ iterator: MutRef<Value>, _ initial: Accumulated,
         _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop>
+    /// `try_rfold` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    static func tryRfold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>, at location: Location
+    ) -> Flow<Accumulated, Stop>
+}
+
+extension DoubleEndedIteratorWitness {
+    /// An impl whose own `try_rfold` tracks no caller is handed no location.
+    public static func tryRfold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>, at location: Location
+    ) -> Flow<Accumulated, Stop> {
+        tryRfold(iterator, initial, folder)
+    }
 }
 
 /// Rust's defaults of an impl of the program's, whose impl of `Iterator` drops its items.
 extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
     /// `advance_back_by`, then `next_back`: the impl's own `advance_back_by` where it writes one,
-    /// and otherwise each item it passes over dropped as it is taken.
+    /// and otherwise Rust's, which steps back past them by `try_rfold`, each item dropped as it is
+    /// passed over.
     public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Bound0.Item? {
         if owns(.advanceBackBy) {
             let advanced = advanceBackBy(
@@ -29,11 +46,13 @@ extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
             guard case .ok = advanced else { return nil }
             return nextBack(iterator)
         }
-        var skipped: Swift.UInt = 0
-        while skipped < index {
-            guard let item = nextBack(iterator) else { return nil }
-            Bound0._dropItem(item)
-            skipped += 1
+        if index > 0 {
+            let flow = tryRfold(iterator, index, {
+                (left: Swift.UInt, item: Bound0.Item) -> Flow<Swift.UInt, Void> in
+                Bound0._dropItem(item)
+                return left == 1 ? .stop(()) : .proceed(left - 1)
+            }, at: StdLocations.current.iterators.iteratorAdvanceBackByTryRfold)
+            guard case .stop = flow else { return nil }
         }
         return nextBack(iterator)
     }
@@ -223,6 +242,31 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.tryRfold(place, initial, folder)
+    }
+
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
+    ) -> Accumulated {
+        taken = true
+        return withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Bound0.Item) -> Accumulated) -> Accumulated in
+            Witness.Bound0.fold(iterator, initial, Owning(escaped, drop: nil), at: location)
+        }
+    }
+
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.Bound0.tryFold(place, initial, folder, at: location)
+    }
+
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.tryRfold(place, initial, folder, at: location)
     }
 
     override func forEachImpl(_ visitor: (Witness.Bound0.Item) -> Void) {

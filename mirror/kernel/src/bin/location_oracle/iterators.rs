@@ -5,6 +5,7 @@ use std::rc::Rc;
 
 use super::record_caught;
 
+mod folds;
 mod tracked;
 
 use tracked::{
@@ -44,7 +45,12 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "iteratorNeEq", "iteratorEqEqBy", "iteratorLtPartialCmp", "iteratorLePartialCmp",
         "iteratorGtPartialCmp", "iteratorGePartialCmp", "iteratorPartialCmpPartialCmpBy",
         "iteratorCmpCmpBy", "iteratorIsSortedIsSortedBy", "iteratorMaxByKeyMap",
-        "iteratorMinByKeyMap", "iteratorIsSortedByKeyMap", "peekableCountAdd", "chainCountAdd",
+        "iteratorMinByKeyMap", "iteratorIsSortedByKeyMap",
+        "iteratorCountFold", "iteratorLastFold", "iteratorForEachFold", "iteratorPartitionFold",
+        "iteratorReduceFold", "iteratorAdvanceByTryFold", "iteratorTryForEachTryFold", "iteratorTryReduceTryFold",
+        "iteratorAllTryFold", "iteratorAnyTryFold", "iteratorFindTryFold", "iteratorFindMapTryFold",
+        "iteratorTryFindTryFold", "iteratorPositionTryFold", "iteratorAdvanceBackByTryRfold", "iteratorRfindTryRfold", "iteratorRpositionTryRfold",
+        "peekableCountAdd", "chainCountAdd",
         "flattenCountIteratorAdd", "enumerateNextAdd", "enumerateNthPositionAdd",
         "enumerateNthCountAdd", "enumerateAdvanceByAdd", "enumerateFoldAdd",
         "enumerateTryFoldAdd", "iteratorIsSortedCompare", "zipCloneB", "scanCloneState",
@@ -374,6 +380,7 @@ fn record_reached_sites() -> io::Result<()> {
 
 pub(super) fn record_cases() -> io::Result<()> {
     record_reached_sites()?;
+    folds::record_fold_sites()?;
     record_clone_sites()?;
     record_cycle_sites()?;
     record_cloned_sites()?;

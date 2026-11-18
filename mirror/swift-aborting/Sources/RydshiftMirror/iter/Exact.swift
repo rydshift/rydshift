@@ -94,6 +94,24 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
         Witness.Bound0.tryFold(place, initial, folder)
     }
 
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
+    ) -> Accumulated {
+        taken = true
+        return withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Bound0.Item) -> Accumulated) -> Accumulated in
+            Witness.Bound0.fold(iterator, initial, Owning(escaped, drop: nil), at: location)
+        }
+    }
+
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.Bound0.tryFold(place, initial, folder, at: location)
+    }
+
     override func forEachImpl(_ visitor: (Witness.Bound0.Item) -> Void) {
         taken = true
         withoutActuallyEscaping(visitor) {

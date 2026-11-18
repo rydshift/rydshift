@@ -290,6 +290,28 @@ public class Iter<Item> {
         return .proceed(accumulated)
     }
 
+    // Each fold where the standard library calls it, which only an impl's own that tracks its
+    // caller reports: an iterator of the program's hands it to its witness.
+    func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) -> Accumulated
+    ) -> Accumulated {
+        foldImpl(initial, folder)
+    }
+
+    func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        tryFoldImpl(initial, folder)
+    }
+
+    func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        tryRfoldImpl(initial, folder)
+    }
+
     // An impl's own of each provided consumer, which a holder of an iterator of the program's
     // answers from its witness (`OwnConsumers.swift`); no other iterator has one.
     func ownTryForEachImpl<Stop>(_ visitor: (Item) -> Flow<Void, Stop>) -> Flow<Void, Stop>? {

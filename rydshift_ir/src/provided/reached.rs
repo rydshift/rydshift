@@ -49,17 +49,59 @@ impl ProvidedMethod {
             ProvidedMethod::IsSortedByKey => {
                 (ProvidedMethod::Map, IteratorsSite::IteratorIsSortedByKeyMap)
             }
+            ProvidedMethod::Count => (ProvidedMethod::Fold, IteratorsSite::IteratorCountFold),
+            ProvidedMethod::Last => (ProvidedMethod::Fold, IteratorsSite::IteratorLastFold),
+            ProvidedMethod::ForEach => (ProvidedMethod::Fold, IteratorsSite::IteratorForEachFold),
+            ProvidedMethod::Partition => {
+                (ProvidedMethod::Fold, IteratorsSite::IteratorPartitionFold)
+            }
+            ProvidedMethod::Reduce => (ProvidedMethod::Fold, IteratorsSite::IteratorReduceFold),
+            ProvidedMethod::AdvanceBy => (
+                ProvidedMethod::TryFold,
+                IteratorsSite::IteratorAdvanceByTryFold,
+            ),
+            ProvidedMethod::TryForEach => (
+                ProvidedMethod::TryFold,
+                IteratorsSite::IteratorTryForEachTryFold,
+            ),
+            ProvidedMethod::TryReduce => (
+                ProvidedMethod::TryFold,
+                IteratorsSite::IteratorTryReduceTryFold,
+            ),
+            ProvidedMethod::All => (ProvidedMethod::TryFold, IteratorsSite::IteratorAllTryFold),
+            ProvidedMethod::Any => (ProvidedMethod::TryFold, IteratorsSite::IteratorAnyTryFold),
+            ProvidedMethod::Find => (ProvidedMethod::TryFold, IteratorsSite::IteratorFindTryFold),
+            ProvidedMethod::FindMap => (
+                ProvidedMethod::TryFold,
+                IteratorsSite::IteratorFindMapTryFold,
+            ),
+            ProvidedMethod::TryFind => (
+                ProvidedMethod::TryFold,
+                IteratorsSite::IteratorTryFindTryFold,
+            ),
+            ProvidedMethod::Position => (
+                ProvidedMethod::TryFold,
+                IteratorsSite::IteratorPositionTryFold,
+            ),
+            ProvidedMethod::AdvanceBackBy => (
+                ProvidedMethod::TryRfold,
+                IteratorsSite::IteratorAdvanceBackByTryRfold,
+            ),
+            ProvidedMethod::Rfind => (
+                ProvidedMethod::TryRfold,
+                IteratorsSite::IteratorRfindTryRfold,
+            ),
+            ProvidedMethod::Rposition => (
+                ProvidedMethod::TryRfold,
+                IteratorsSite::IteratorRpositionTryRfold,
+            ),
             ProvidedMethod::SizeHint
-            | ProvidedMethod::Count
-            | ProvidedMethod::Last
-            | ProvidedMethod::AdvanceBy
             | ProvidedMethod::StepBy
             | ProvidedMethod::Chain
             | ProvidedMethod::Zip
             | ProvidedMethod::Intersperse
             | ProvidedMethod::IntersperseWith
             | ProvidedMethod::Map
-            | ProvidedMethod::ForEach
             | ProvidedMethod::Filter
             | ProvidedMethod::FilterMap
             | ProvidedMethod::Enumerate
@@ -78,21 +120,10 @@ impl ProvidedMethod {
             | ProvidedMethod::Collect
             | ProvidedMethod::TryCollect
             | ProvidedMethod::CollectInto
-            | ProvidedMethod::Partition
             | ProvidedMethod::PartitionInPlace
             | ProvidedMethod::IsPartitioned
             | ProvidedMethod::TryFold
-            | ProvidedMethod::TryForEach
             | ProvidedMethod::Fold
-            | ProvidedMethod::Reduce
-            | ProvidedMethod::TryReduce
-            | ProvidedMethod::All
-            | ProvidedMethod::Any
-            | ProvidedMethod::Find
-            | ProvidedMethod::FindMap
-            | ProvidedMethod::TryFind
-            | ProvidedMethod::Position
-            | ProvidedMethod::Rposition
             | ProvidedMethod::Max
             | ProvidedMethod::Min
             | ProvidedMethod::MaxBy
@@ -109,10 +140,8 @@ impl ProvidedMethod {
             | ProvidedMethod::PartialCmpBy
             | ProvidedMethod::EqBy
             | ProvidedMethod::IsSortedBy
-            | ProvidedMethod::AdvanceBackBy
             | ProvidedMethod::TryRfold
             | ProvidedMethod::Rfold
-            | ProvidedMethod::Rfind
             | ProvidedMethod::Len
             | ProvidedMethod::IsEmpty => return None,
         };

@@ -2,6 +2,19 @@
 // it, over the methods an iterator may override (`fold`, `try_fold`, `count`, `last`, `nth`).
 
 import type { Location } from "../lang/location.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	ITERATOR_ALL_TRY_FOLD,
+	ITERATOR_ANY_TRY_FOLD,
+	ITERATOR_FIND_MAP_TRY_FOLD,
+	ITERATOR_FIND_TRY_FOLD,
+	ITERATOR_FOR_EACH_FOLD,
+	ITERATOR_PARTITION_FOLD,
+	ITERATOR_POSITION_TRY_FOLD,
+	ITERATOR_REDUCE_FOLD,
+	ITERATOR_RFIND_TRY_RFOLD,
+	ITERATOR_RPOSITION_TRY_RFOLD,
+} from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { grownByOne, made, reserved } from "../vec/capacity.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
@@ -147,7 +160,7 @@ export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => 
     self.drop();
     return null;
   }
-  return some(self.fold(unwrapSome(first), reducer));
+  return some(self.fold(unwrapSome(first), reducer, undefined, stdAt(ITERATOR_REDUCE_FOLD)));
 }
 
 export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefined {
@@ -155,7 +168,7 @@ export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefine
   self.fold(undefined, (_unit, value) => {
     visitor(value);
     return undefined;
-  });
+  }, undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
   return undefined;
 }
 
@@ -163,7 +176,7 @@ export function all<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean
   const own = self.ownAll(predicate);
   if (own !== undefined) return own;
   return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
-    predicate(value) ? proceed(undefined) : stop(undefined)
+    predicate(value) ? proceed(undefined) : stop(undefined), undefined, stdAt(ITERATOR_ALL_TRY_FOLD)
   ).tag === "Continue";
 }
 
@@ -171,7 +184,7 @@ export function any<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean
   const own = self.ownAny(predicate);
   if (own !== undefined) return own;
   return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
-    predicate(value) ? stop(undefined) : proceed(undefined)
+    predicate(value) ? stop(undefined) : proceed(undefined), undefined, stdAt(ITERATOR_ANY_TRY_FOLD)
   ).tag === "Break";
 }
 
@@ -182,7 +195,7 @@ export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropIte
     if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
     self.release(value, dropItem);
     return proceed(undefined);
-  }));
+  }, undefined, stdAt(ITERATOR_FIND_TRY_FOLD)));
 }
 
 export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
@@ -192,7 +205,7 @@ export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropIt
     if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
     self.release(value, dropItem);
     return proceed(undefined);
-  }));
+  }, stdAt(ITERATOR_RFIND_TRY_RFOLD)));
 }
 
 export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Option<U> {
@@ -201,13 +214,18 @@ export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): O
   return found(self.tryFold<undefined, U>(undefined, (_unit, value) => {
     const mapped = mapper(value);
     return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
-  }));
+  }, undefined, stdAt(ITERATOR_FIND_MAP_TRY_FOLD)));
 }
 
 export function position<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
   const own = self.ownPosition(predicate);
   if (own !== undefined) return own;
-  const flow = self.tryFold<number, number>(0, (index, value) => (predicate(value) ? stop(index) : proceed(index + 1)));
+  const flow = self.tryFold<number, number>(
+    0,
+    (index, value) => (predicate(value) ? stop(index) : proceed(index + 1)),
+    undefined,
+    stdAt(ITERATOR_POSITION_TRY_FOLD),
+  );
   return flow.tag === "Break" ? some(flow[0]) : null;
 }
 
@@ -218,7 +236,7 @@ export function rposition<T>(self: Iter<T>, predicate: (value: T) => boolean): O
   const flow = self.tryRfold<number, number>(self.len(), (index, value) => {
     const at = index - 1;
     return predicate(value) ? stop(at) : proceed(at);
-  });
+  }, stdAt(ITERATOR_RPOSITION_TRY_RFOLD));
   return flow.tag === "Break" ? some(flow[0]) : null;
 }
 
@@ -276,12 +294,14 @@ export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dr
   const accepted: T[] = made([], layout, 0);
   const rejected: T[] = made([], layout, 0);
   try {
-    forEach(self, (value) => {
+    // Rust's `partition` folds, whatever `for_each` the impl writes.
+    self.fold(undefined, (_unit, value) => {
       const accepts = lend(value, (held) => self.release(held, dropItem), predicate);
       const chosen = accepts ? accepted : rejected;
       grownByOne(chosen);
       chosen.push(value);
-    });
+      return undefined;
+    }, undefined, stdAt(ITERATOR_PARTITION_FOLD));
   } catch (error) {
     unwinding(error, () => {
       for (const held of [...rejected, ...accepted]) self.release(held, dropItem);

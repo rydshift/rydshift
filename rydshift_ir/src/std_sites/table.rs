@@ -831,6 +831,91 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             3834,
             14,
         ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorCountFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            229,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorLastFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            271,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorForEachFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            901,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorPartitionFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2305,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorReduceFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2717,
+            19,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorAdvanceByTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            346,
+            32,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorTryForEachTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2566,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorTryReduceTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2795,
+            20,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorAllTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2854,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorAnyTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2909,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorFindTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2983,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorFindMapTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            3016,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorTryFindTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            3085,
+            20,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorPositionTryFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            3168,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorAdvanceBackByTryRfold) => (
+            SiteFile::Library("library/core/src/iter/traits/double_ended.rs"),
+            225,
+            32,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorRfindTryRfold) => (
+            SiteFile::Library("library/core/src/iter/traits/double_ended.rs"),
+            475,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorRpositionTryRfold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            3230,
+            14,
+        ),
         StdPanicSite::Iterators(IteratorsSite::MapClosureCall) => (
             SiteFile::Library("library/core/src/ops/function.rs"),
             310,

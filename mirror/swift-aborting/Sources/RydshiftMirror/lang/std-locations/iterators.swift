@@ -92,6 +92,23 @@ public struct IteratorsLocations: Sendable {
     public let iteratorMaxByKeyMap: Location
     public let iteratorMinByKeyMap: Location
     public let iteratorIsSortedByKeyMap: Location
+    public let iteratorCountFold: Location
+    public let iteratorLastFold: Location
+    public let iteratorForEachFold: Location
+    public let iteratorPartitionFold: Location
+    public let iteratorReduceFold: Location
+    public let iteratorAdvanceByTryFold: Location
+    public let iteratorTryForEachTryFold: Location
+    public let iteratorTryReduceTryFold: Location
+    public let iteratorAllTryFold: Location
+    public let iteratorAnyTryFold: Location
+    public let iteratorFindTryFold: Location
+    public let iteratorFindMapTryFold: Location
+    public let iteratorTryFindTryFold: Location
+    public let iteratorPositionTryFold: Location
+    public let iteratorAdvanceBackByTryRfold: Location
+    public let iteratorRfindTryRfold: Location
+    public let iteratorRpositionTryRfold: Location
     public let peekableCountAdd: Location
     public let chainCountAdd: Location
     public let flattenCountIteratorAdd: Location
@@ -210,6 +227,23 @@ public struct IteratorsLocations: Sendable {
         iteratorMaxByKeyMap: Location,
         iteratorMinByKeyMap: Location,
         iteratorIsSortedByKeyMap: Location,
+        iteratorCountFold: Location,
+        iteratorLastFold: Location,
+        iteratorForEachFold: Location,
+        iteratorPartitionFold: Location,
+        iteratorReduceFold: Location,
+        iteratorAdvanceByTryFold: Location,
+        iteratorTryForEachTryFold: Location,
+        iteratorTryReduceTryFold: Location,
+        iteratorAllTryFold: Location,
+        iteratorAnyTryFold: Location,
+        iteratorFindTryFold: Location,
+        iteratorFindMapTryFold: Location,
+        iteratorTryFindTryFold: Location,
+        iteratorPositionTryFold: Location,
+        iteratorAdvanceBackByTryRfold: Location,
+        iteratorRfindTryRfold: Location,
+        iteratorRpositionTryRfold: Location,
         peekableCountAdd: Location,
         chainCountAdd: Location,
         flattenCountIteratorAdd: Location,
@@ -327,6 +361,23 @@ public struct IteratorsLocations: Sendable {
         self.iteratorMaxByKeyMap = iteratorMaxByKeyMap
         self.iteratorMinByKeyMap = iteratorMinByKeyMap
         self.iteratorIsSortedByKeyMap = iteratorIsSortedByKeyMap
+        self.iteratorCountFold = iteratorCountFold
+        self.iteratorLastFold = iteratorLastFold
+        self.iteratorForEachFold = iteratorForEachFold
+        self.iteratorPartitionFold = iteratorPartitionFold
+        self.iteratorReduceFold = iteratorReduceFold
+        self.iteratorAdvanceByTryFold = iteratorAdvanceByTryFold
+        self.iteratorTryForEachTryFold = iteratorTryForEachTryFold
+        self.iteratorTryReduceTryFold = iteratorTryReduceTryFold
+        self.iteratorAllTryFold = iteratorAllTryFold
+        self.iteratorAnyTryFold = iteratorAnyTryFold
+        self.iteratorFindTryFold = iteratorFindTryFold
+        self.iteratorFindMapTryFold = iteratorFindMapTryFold
+        self.iteratorTryFindTryFold = iteratorTryFindTryFold
+        self.iteratorPositionTryFold = iteratorPositionTryFold
+        self.iteratorAdvanceBackByTryRfold = iteratorAdvanceBackByTryRfold
+        self.iteratorRfindTryRfold = iteratorRfindTryRfold
+        self.iteratorRpositionTryRfold = iteratorRpositionTryRfold
         self.peekableCountAdd = peekableCountAdd
         self.chainCountAdd = chainCountAdd
         self.flattenCountIteratorAdd = flattenCountIteratorAdd

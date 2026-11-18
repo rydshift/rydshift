@@ -16,22 +16,24 @@ pub(super) const FOLD_CODECS: &str = "foldCodecs";
 impl<'a> TsCodegen<'_, 'a> {
     /// What a record's `fold` or `try_fold` hands `function`, the impl's own, after the
     /// iterator, the initial value and the folder: through the impl's record, its member's
-    /// codecs as it is handed them; called itself, nothing for its bounds' records and its
-    /// layouts, which only a call of the program's would hand, then each codec it needs of what
-    /// its own type parameters build, of those the call handed or the runtime's handle.
+    /// codecs and location as it is handed them; called itself, nothing for its bounds' records
+    /// and its layouts, which only a call of the program's would hand, where the standard
+    /// library calls it if it tracks its caller, then each codec it needs of what its own type
+    /// parameters build, of those the call handed or the runtime's handle.
     pub(super) fn fold_codec_arguments(
         &self,
         function: &rydshift_ir::item::Function,
         through_record: bool,
     ) -> Vec<JsExpression<'a>> {
+        let at = || self.js.ident(&self.location_param().name);
         if through_record {
-            return vec![self.js.ident(FOLD_CODECS)];
+            return vec![self.js.ident(FOLD_CODECS), at()];
         }
         let codecs = self
             .krate
             .layouts_of(function.symbol.krate)
             .map_or(0, |layouts| layouts.codecs(function.symbol).len());
-        if codecs == 0 {
+        if codecs == 0 && !function.caller.tracks() {
             return Vec::new();
         }
         let bounds = function
@@ -46,7 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|_| self.js.undefined())
             .collect();
         if function.caller.tracks() {
-            handed.push(self.js.undefined());
+            handed.push(at());
         }
         handed.extend((0..codecs).map(|index| {
             oxc_ast::ast::Expression::new_ts_as_expression(
@@ -111,6 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ty: Some(self.js.ty_unknown()),
             optional: true,
         });
+        params.push(self.location_param());
         arguments.extend(handed);
         let call = self.js.call(callee, arguments);
         (
@@ -178,6 +181,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ty: Some(self.js.ty_unknown()),
             optional: true,
         });
+        params.push(self.location_param());
         arguments.extend(handed);
         let call = self.js.call(callee, arguments);
         (

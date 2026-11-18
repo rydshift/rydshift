@@ -34,6 +34,21 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryFold(place, initial, folder)
     }
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try Witness.tryFold(place, initial, {
+            (accumulated: Accumulated, item: Witness.Item) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        }, at: location))
+    }
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryFold(place, initial, folder, at: location)
+    }
     override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) throws(Panic) -> Flow<Void, Stop>)
         throws(Panic) -> Flow<Void, Stop>?
     {
@@ -95,6 +110,12 @@ public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryRfold(place, initial, folder)
     }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryRfold(place, initial, folder, at: location)
+    }
 }
 
 /// An exact-size iterator behind `&mut`.
@@ -128,6 +149,12 @@ where Back.Value == Exact.Value, Back.Bound0 == Exact.Bound0 {
         _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Back.tryRfold(place, initial, folder)
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Back.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Back.tryRfold(place, initial, folder, at: location)
     }
     override func lenImpl() throws(Panic) -> Swift.UInt { try Exact.len(place.value) }
 }

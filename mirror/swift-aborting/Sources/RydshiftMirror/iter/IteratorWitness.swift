@@ -25,6 +25,17 @@ public protocol IteratorWitness: IteratorProvidedWitness {
         _ iterator: MutRef<Value>, _ initial: Accumulated,
         _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop>
+    /// `fold` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    static func fold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>,
+        at location: Location
+    ) -> Accumulated
+    /// `try_fold` where the standard library calls it, the same.
+    static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>, at location: Location
+    ) -> Flow<Accumulated, Stop>
     static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>)
     static func tryForEach<Stop>(
         _ iterator: MutRef<Value>, _ visitor: (Item) -> Flow<Void, Stop>
@@ -65,7 +76,25 @@ extension IteratorWitness {
     public static func tryForEach<Stop>(
         _ iterator: MutRef<Value>, _ visitor: (Item) -> Flow<Void, Stop>
     ) -> Flow<Void, Stop> {
-        tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Stop> in visitor(item) }
+        tryFold(
+            iterator, (), { (_: Void, item: Item) -> Flow<Void, Stop> in visitor(item) },
+            at: StdLocations.current.iterators.iteratorTryForEachTryFold)
+    }
+
+    /// An impl whose own `fold` tracks no caller is handed no location.
+    public static func fold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>,
+        at location: Location
+    ) -> Accumulated {
+        fold(iterator, initial, folder)
+    }
+
+    /// An impl whose own `try_fold` tracks no caller is handed no location.
+    public static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>, at location: Location
+    ) -> Flow<Accumulated, Stop> {
+        tryFold(iterator, initial, folder)
     }
 
     public static func sizeHint(_ iterator: Value) -> SizeHint {
@@ -92,18 +121,21 @@ public protocol IteratorImplWitness: IteratorWitness {
 
 extension IteratorImplWitness {
     /// `advance_by`, then `next`: the impl's own `advance_by` where it writes one, and otherwise
-    /// each item it passes over dropped as it is taken.
+    /// Rust's, which steps past them by `try_fold`, each item dropped as it is passed over.
     public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Item? {
         if owns(.advanceBy) {
             let advanced = advanceBy(iterator, index, StdLocations.current.iterators.iteratorNthAdvanceBy)
             guard case .ok = advanced else { return nil }
             return next(iterator)
         }
-        var skipped: Swift.UInt = 0
-        while skipped < index {
-            guard let item = next(iterator) else { return nil }
-            _dropItem(item)
-            skipped += 1
+        // Rust's `advance_by` steps past them by `try_fold`.
+        if index > 0 {
+            let flow = tryFold(iterator, index, {
+                (left: Swift.UInt, item: Item) -> Flow<Swift.UInt, Void> in
+                _dropItem(item)
+                return left == 1 ? .stop(()) : .proceed(left - 1)
+            }, at: StdLocations.current.iterators.iteratorAdvanceByTryFold)
+            guard case .stop = flow else { return nil }
         }
         return next(iterator)
     }
@@ -115,7 +147,7 @@ extension IteratorImplWitness {
                 counted, 1, at: StdLocations.current.iterators.iteratorCountAdd) }) {
                 () in _dropItem(item)
             }
-        }, drop: nil))
+        }, drop: nil), at: StdLocations.current.iterators.iteratorCountFold)
     }
 
     /// `fold(None, |_, x| Some(x))`: each item it holds dropped once it takes the next. Where that
@@ -125,7 +157,7 @@ extension IteratorImplWitness {
         fold(iterator, nil, Owning({ (previous: Item?, item: Item) in
             if let previous { _dropItem(previous) }
             return item
-        }, drop: nil))
+        }, drop: nil), at: StdLocations.current.iterators.iteratorLastFold)
     }
 
     public static func fold<Accumulated>(
@@ -153,7 +185,7 @@ extension IteratorImplWitness {
     public static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) {
         fold(iterator, (), Owning({ (_: Void, item: Item) in
             visitor.call(item)
-        }, drop: nil))
+        }, drop: nil), at: StdLocations.current.iterators.iteratorForEachFold)
     }
 
     /// Rust's default `fold`, which owns `iterator`: dropped once `next` gives nothing, and as
@@ -247,6 +279,21 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.tryFold(place, initial, folder)
+    }
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Witness.tryFold(place, initial, folder, at: location)
+    }
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) -> Accumulated
+    ) -> Accumulated {
+        withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Item) -> Accumulated) -> Accumulated in
+            Witness.fold(iterator, initial, Owning(escaped, drop: nil), at: location)
+        }
     }
     override func forEachImpl(_ visitor: (Witness.Item) -> Void) {
         withoutActuallyEscaping(visitor) {
