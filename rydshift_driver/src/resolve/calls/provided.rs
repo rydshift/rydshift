@@ -34,29 +34,34 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .instantiate_identity()
                 .skip_normalization(),
         );
+        let receiver = self.selected_proof(
+            RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
+            span,
+        );
+        let arguments = MethodArguments {
+            type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+            const_arguments: self
+                .resolver
+                .own_const_arguments(def_id, generic_args, span),
+            proofs: self.provided_proofs(def_id, generic_args, span),
+            // What the method's own type parameters build, which the impl that meets it may sort
+            // by.
+            layouts: Some(self.resolver.layout_site(
+                self.owner,
+                span,
+                DemandKind::Requirement {
+                    method: def_id,
+                    arguments: generic_args,
+                },
+            )),
+        };
+        // The method's declaration names its own parameters, which only its own bounds say
+        // anything of: it is resolved as the method, not as the body that calls it.
+        let _declaration = self.resolver.enter(def_id);
         Some(Box::new(ProvidedCall {
             method,
-            receiver: self.selected_proof(
-                RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
-                span,
-            ),
-            arguments: MethodArguments {
-                type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
-                const_arguments: self
-                    .resolver
-                    .own_const_arguments(def_id, generic_args, span),
-                proofs: self.provided_proofs(def_id, generic_args, span),
-                // What the method's own type parameters build, which the impl that meets it may
-                // sort by.
-                layouts: Some(self.resolver.layout_site(
-                    self.owner,
-                    span,
-                    DemandKind::Requirement {
-                        method: def_id,
-                        arguments: generic_args,
-                    },
-                )),
-            },
+            receiver,
+            arguments,
             declared: self.resolver.generics(def_id),
             params: signature
                 .inputs()
