@@ -333,10 +333,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         // A linker that reads archives in order, as GNU's does, finds the island's functions
         // only after the libraries that call them.
         link(&mut command, None, &library_archive(out, krate));
-        command
-            .arg(&source)
-            .arg("-o")
-            .arg(build.join(ENTRIES));
+        command.arg(&source).arg("-o").arg(build.join(ENTRIES));
         if let Some(reported) = compiled(command)? {
             attribute(out, &arguments.shared, &reported, &mut report);
         }

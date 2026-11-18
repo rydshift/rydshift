@@ -5,6 +5,7 @@
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <sched.h>
 #include <stdio.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -66,6 +67,13 @@ int rydshift_is_main_thread(void) { return getpid() == gettid(); }
 
 int rydshift_strerror_r(int code, char *buffer, size_t length) {
     return __xpg_strerror_r(code, buffer, length);
+}
+
+int rydshift_affinity_count(void) {
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    if (sched_getaffinity(0, sizeof(cpu_set_t), &set) != 0) return -1;
+    return CPU_COUNT(&set);
 }
 
 #endif

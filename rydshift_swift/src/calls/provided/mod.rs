@@ -19,7 +19,7 @@ use super::functions::trait_methods::WitnessCall;
 use crate::body::Lowering;
 use crate::items::names::method_name;
 use crate::provided::CARRIED;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// Whether a call of `provided` reaches an impl's own of it by its witness's requirement: one the
 /// runtime does not carry, through a bound, whose impl only the caller knows.
@@ -148,15 +148,9 @@ impl<'ir> Lowering<'ir, '_> {
             };
             let output = linked_output(reached.method, &expression.ty);
             let called = self.own_call(&site, name, extra, Some(at), &output, &mut then)?;
-            match self.answered(called, reached.answer, &mut then) {
-                Some(value) => then.push(assigned(value)),
-                None => then.push(Statement::Expression(
-                    SwiftExpression::path("Swift", &["fatalError"]).call(vec![
-                        SwiftExpression::Literal(Literal::String(
-                            "an impl's own map gave back a Map".to_owned(),
-                        )),
-                    ]),
-                )),
+            // What never returns, the runtime's helper says so.
+            if let Some(value) = self.answered(called, reached.answer, &mut then) {
+                then.push(assigned(value));
             }
             otherwise = vec![Statement::If {
                 condition: owns(&site.witness, reached.method),
@@ -267,10 +261,7 @@ impl<'ir> Lowering<'ir, '_> {
                 operand: Box::new(called),
             }),
             Answer::Never => {
-                out.push(Statement::Assign {
-                    target: SwiftExpression::name("_"),
-                    value: called,
-                });
+                out.push(Statement::Expression(called));
                 None
             }
             Answer::OneOf(orderings) => {

@@ -57,8 +57,23 @@ pub(super) fn link(command: &mut Command, own: Option<&Path>, library: &Path) {
         .filter(|archive| archive.is_file())
         .or_else(|| Some(library).filter(|archive| archive.is_file()));
     if let Some(island) = island {
-        command.arg(island);
+        command.args(archive_arguments(island));
     }
+}
+
+/// What hands the linker the archive at `archive`. `swiftc` puts the files it is handed before
+/// the libraries, and a linker that reads archives in order, as GNU's does, finds the island's
+/// functions only in an archive after the libraries that call them: there it is named as a
+/// library, which keeps its place among them.
+fn archive_arguments(archive: &Path) -> Vec<std::ffi::OsString> {
+    if cfg!(target_os = "linux")
+        && let (Some(directory), Some(name)) = (archive.parent(), archive.file_name())
+    {
+        let mut library = std::ffi::OsString::from("-l:");
+        library.push(name);
+        return vec!["-L".into(), directory.into(), library];
+    }
+    vec![archive.into()]
 }
 
 /// Where the island of the library `krate` of the output in `out` is: beside its root file.
@@ -75,11 +90,18 @@ pub(super) fn binary_archive(out: &Path, binary: &str) -> PathBuf {
 mod tests {
     use std::process::Command;
 
-    use super::{binary_archive, library_archive, link};
+    use super::{archive_arguments, binary_archive, library_archive, link};
 
     fn linked(command: &Command) -> Vec<String> {
         command
             .get_args()
+            .map(|argument| argument.to_string_lossy().into_owned())
+            .collect()
+    }
+
+    fn strings(arguments: &[std::ffi::OsString]) -> Vec<String> {
+        arguments
+            .iter()
             .map(|argument| argument.to_string_lossy().into_owned())
             .collect()
     }
@@ -99,21 +121,12 @@ mod tests {
         assert!(made.is_ok(), "cannot write {}", library.display());
         let mut from_library = Command::new("swiftc");
         link(&mut from_library, Some(&binary), &library);
-        assert_eq!(
-            linked(&from_library).first().map(String::as_str),
-            library.to_str()
-        );
+        assert_eq!(linked(&from_library), strings(&archive_arguments(&library)));
         let written = std::fs::write(&binary, b"!<arch>\n");
         assert!(written.is_ok(), "cannot write {}", binary.display());
         let mut own = Command::new("swiftc");
         link(&mut own, Some(&binary), &library);
-        let arguments = linked(&own);
-        assert_eq!(arguments.first().map(String::as_str), binary.to_str());
-        assert!(
-            !arguments
-                .iter()
-                .any(|argument| Some(argument.as_str()) == library.to_str())
-        );
+        assert_eq!(linked(&own), strings(&archive_arguments(&binary)));
         let removed = std::fs::remove_dir_all(&out);
         assert!(removed.is_ok(), "cannot remove {}", out.display());
     }

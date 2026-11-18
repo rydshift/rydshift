@@ -59,6 +59,10 @@ int rydshift_is_main_thread(void);
 /// The XSI `strerror_r`, which Rust's libc binding calls: 0, or an error number.
 int rydshift_strerror_r(int code, char *buffer, size_t length);
 
+/// The processors `sched_getaffinity` lets the process run on, as `CPU_COUNT` counts them; -1
+/// where the call fails.
+int rydshift_affinity_count(void);
+
 #endif
 
 #endif

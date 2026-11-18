@@ -200,7 +200,13 @@ impl<'ir> Lowering<'ir, '_> {
                     && !self.module.is_owning(&instantiated) =>
             {
                 let owned = self.owning_moved_in(value, &instantiated, span, out)?;
-                if self.module.takes_locations(&instantiated) {
+                // A fold's folder is called with no locations, as the runtime calls it.
+                let located = instantiation
+                    .erased
+                    .iter()
+                    .find(|erased| erased.param == *param)
+                    .is_none_or(|erased| erased.located);
+                if !located || self.module.takes_locations(&instantiated) {
                     Some(owned)
                 } else {
                     self.located_callable(owned, &instantiated, span, out)

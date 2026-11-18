@@ -89,7 +89,7 @@ extension IteratorProvidedWitness {
         _ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ witness2: Witness2.Type,
         _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ dropKeyed: DropKeyed.Type,
         _ caller: Location
-    )
+    ) -> Never
     where
         Witness2.Value == B, Witness3.Value == B, Witness3.Other == B, Witness4.Value == B, Witness4.Other == B,
         DropB.Value == B, DropKeyed.Value == (B, Item)
@@ -107,7 +107,7 @@ extension IteratorProvidedWitness {
     public static func mapItself<K, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(
         _ param0: Value, _ param1: Owning<Item, Location, Location, K>, _ witness4: Witness4.Type,
         _ witness5: Witness5.Type, _ dropK: DropK.Type, _ caller: Location
-    )
+    ) -> Never
     where Witness4.Value == K, Witness4.Other == K, Witness5.Value == K, Witness5.Other == K, DropK.Value == K {
         _ = map(param0, param1, dropK, caller)
         fatalError("an impl's own map gave back a Map")

@@ -112,11 +112,14 @@ public enum Io {
     }
 
     /// Ends the process at once by `SIGABRT`, as Rust aborts: whatever of a line waits on
-    /// standard output is lost with the process, as Rust's line buffer is.
+    /// standard output is lost with the process, as Rust's line buffer is. The signal takes its
+    /// default action, which Swift's backtracer, where it catches it, would report.
     public static func abort() -> Never {
         #if canImport(Darwin)
+            _ = Darwin.signal(SIGABRT, SIG_DFL)
             Darwin.abort()
         #else
+            _ = Glibc.signal(SIGABRT, SIG_DFL)
             Glibc.abort()
         #endif
     }
