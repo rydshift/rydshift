@@ -262,6 +262,13 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto)
         ) {
             returned(StdAssociatedType::Error)
+        } else if bound.trait_id == TraitId::Std(StdTrait::Try) {
+            vec![
+                AssociatedTypeId::Std(StdAssociatedType::Output),
+                AssociatedTypeId::Std(StdAssociatedType::Residual),
+            ]
+        } else if bound.trait_id == TraitId::Std(StdTrait::Residual) {
+            returned(StdAssociatedType::TryType)
         } else if let Some(borrowed) = place_projection(bound) {
             // What the method borrows is named by the supertrait that declares it.
             return vec![borrowed];

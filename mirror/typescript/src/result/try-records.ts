@@ -6,6 +6,7 @@
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Poll } from "../future/future.ts";
+import type { Location } from "../lang/location.ts";
 import type { Result } from "./index.ts";
 
 /** `Try` of `S`: what it goes on with, `O`, and what stops it, `R`, of which it is made again. */
@@ -13,12 +14,13 @@ export interface TryRecord<S, O, R> {
   fromOutput(output: O): S;
   /** The `ControlFlow` of what it goes on with or stops at, held as a `Result` is. */
   branch(value: S): Result<O, R>;
-  fromResidual(residual: R): S;
+  /** Of a call that hands its location, which an impl that tracks its caller reports. */
+  fromResidual(residual: R, at?: Location): S;
 }
 
 /** `FromResidual<R>` of `S`. */
 export interface FromResidualRecord<S, R> {
-  fromResidual(residual: R): S;
+  fromResidual(residual: R, at?: Location): S;
 }
 
 /** `Residual<O>`: the `Try` of the type of its family that goes on with `O`. */
@@ -27,11 +29,12 @@ export interface ResidualRecord<O, T, R> {
 }
 
 /** What an error converts to, by the `From` the impl is bound by, or itself. */
-type Converting<E, F> = { from(value: E): F } | undefined;
+type Converting<E, F> = { from(value: E, at?: Location): F } | undefined;
 
-function converted<E, F>(conversion: Converting<E, F>, error: E): F;
-function converted<E, F>(conversion: Converting<E, F>, error: E): E | F {
-  return conversion === undefined ? error : conversion.from(error);
+/** `error` converted, where `Result`'s `from_residual` reports what it converts at `at`. */
+function converted<E, F>(conversion: Converting<E, F>, error: E, at: Location | undefined): F;
+function converted<E, F>(conversion: Converting<E, F>, error: E, at: Location | undefined): E | F {
+  return conversion === undefined ? error : conversion.from(error, at);
 }
 
 const ready = <T>(value: T): Poll<T> => ({ tag: "Ready", 0: value });
@@ -92,7 +95,7 @@ export function fromResidualOption<T>(): FromResidualRecord<Option<T>, null> {
 /** `FromResidual<Result<Infallible, E>>` of `Result<T, F>`, of `ControlFlow<F, T>` too. */
 export function fromResidualResult<T, F, E>(conversion: Converting<E, F>): FromResidualRecord<Result<T, F>, Result<never, E>> {
   return {
-    fromResidual: (residual) => failed(converted(conversion, residual.ok ? residual.value : residual.error)),
+    fromResidual: (residual, at) => failed(converted(conversion, residual.ok ? residual.value : residual.error, at)),
   };
 }
 
@@ -100,7 +103,8 @@ export function fromResidualPollResult<T, F, E>(
   conversion: Converting<E, F>,
 ): FromResidualRecord<Poll<Result<T, F>>, Result<never, E>> {
   return {
-    fromResidual: (residual) => ready(failed(converted(conversion, residual.ok ? residual.value : residual.error))),
+    fromResidual: (residual, at) =>
+      ready(failed(converted(conversion, residual.ok ? residual.value : residual.error, at))),
   };
 }
 
@@ -108,8 +112,8 @@ export function fromResidualPollOptionResult<T, F, E>(
   conversion: Converting<E, F>,
 ): FromResidualRecord<Poll<Option<Result<T, F>>>, Result<never, E>> {
   return {
-    fromResidual: (residual) =>
-      ready(some(failed(converted(conversion, residual.ok ? residual.value : residual.error)))),
+    fromResidual: (residual, at) =>
+      ready(some(failed(converted(conversion, residual.ok ? residual.value : residual.error, at)))),
   };
 }
 

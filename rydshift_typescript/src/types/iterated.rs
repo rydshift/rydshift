@@ -54,6 +54,10 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Zip => (RuntimeType::ZipIter, vec![pair(0), pair(1)]),
             StdIterator::Enumerate => match self.program.integers {
                 IntegerHolding::Number => (RuntimeType::EnumerateIter, vec![pair(1)]),
+                // What the runtime still holds is its own enumerator.
+                IntegerHolding::Exact if self.runtime_held.get() => {
+                    (RuntimeType::EnumerateIter, vec![pair(1)])
+                }
                 // Crossing its yielded `usize` out of the number-held runtime wraps the
                 // concrete enumerator in a mapping adapter.
                 IntegerHolding::Exact => (

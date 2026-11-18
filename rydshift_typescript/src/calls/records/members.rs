@@ -257,6 +257,9 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::TryInto
                     | StdTrait::FromIterator
                     | StdTrait::Termination
+                    | StdTrait::Try
+                    | StdTrait::FromResidual
+                    | StdTrait::Residual
             )
     )
 }
