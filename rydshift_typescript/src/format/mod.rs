@@ -438,14 +438,30 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Slice(function) => {
                 self.slice_call(function, impls, layouts, arguments, values, span)
             }
-            StdItem::OptionResult(OptionResultFunction::TryFromOutput) => match values.next() {
-                Some(value) if values.next().is_none() => {
-                    self.js.call(self.runtime(RuntimeValue::Proceed), [value])
+            // Of the flow a short-circuiting fold an impl writes its own of steps with: what goes
+            // on, what stops, and the `ControlFlow` of either.
+            StdItem::OptionResult(
+                function @ (OptionResultFunction::TryFromOutput
+                | OptionResultFunction::TryBranch
+                | OptionResultFunction::TryFromResidual),
+            ) => {
+                let made = if function == OptionResultFunction::TryFromOutput {
+                    RuntimeValue::Proceed
+                } else if function == OptionResultFunction::TryFromResidual {
+                    RuntimeValue::Stop
+                } else {
+                    RuntimeValue::Branched
+                };
+                match values.next() {
+                    Some(value) if values.next().is_none() => {
+                        self.js.call(self.runtime(made), [value])
+                    }
+                    Some(_) | None => self.rejected(
+                        span,
+                        "rydshift: an operation of a fold's flow without one value",
+                    ),
                 }
-                Some(_) | None => {
-                    self.rejected(span, "rydshift: `Try::from_output` without one value")
-                }
-            },
+            }
             StdItem::OptionResult(function) => {
                 self.option_result_std_call(function, impls, arguments, output, span, values)
             }

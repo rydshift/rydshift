@@ -15,6 +15,10 @@ pub enum IteratorOverride {
     TryFold,
     /// `try_for_each`, whose closure and result are short-circuiting as `try_fold`'s are.
     TryForEach,
+    /// `try_find`, the same.
+    TryFind,
+    /// `try_reduce`, the same.
+    TryReduce,
     /// A provided consumer of one closure or one index, which the runtime's calls in place of
     /// the default wherever the call is made.
     Consumer(OwnConsumer),
@@ -91,7 +95,7 @@ impl OwnConsumer {
 }
 
 impl IteratorOverride {
-    pub const ALL: [Self; 19] = [
+    pub const ALL: [Self; 21] = [
         Self::Count,
         Self::Last,
         Self::Nth,
@@ -99,6 +103,8 @@ impl IteratorOverride {
         Self::Fold,
         Self::TryFold,
         Self::TryForEach,
+        Self::TryFind,
+        Self::TryReduce,
         Self::Consumer(OwnConsumer::Any),
         Self::Consumer(OwnConsumer::All),
         Self::Consumer(OwnConsumer::Find),
@@ -118,6 +124,8 @@ impl IteratorOverride {
         match self {
             Self::TryFold => "try_fold",
             Self::TryForEach => "try_for_each",
+            Self::TryFind => "try_find",
+            Self::TryReduce => "try_reduce",
             Self::AdvanceBy => "advance_by",
             Self::Consumer(consumer) => consumer.rust_name(),
             Self::Count | Self::Last | Self::Nth | Self::Fold => self.as_str(),
@@ -133,6 +141,8 @@ impl IteratorOverride {
             Self::Fold => "fold",
             Self::TryFold => "tryFold",
             Self::TryForEach => "tryForEach",
+            Self::TryFind => "tryFind",
+            Self::TryReduce => "tryReduce",
             Self::AdvanceBy => "advanceBy",
             Self::Consumer(consumer) => consumer.as_str(),
         }

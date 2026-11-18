@@ -1,6 +1,7 @@
 //! The impl's own `fold` and `try_fold` in an `Iterator` record.
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
@@ -199,49 +200,68 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// `tryForEach<B>(iterator, visitor)` of a record: the impl's own `try_for_each`, whose
-    /// visitor and result are the runtime's `ControlFlow` of nothing.
-    pub(super) fn own_try_for_each_member(
+    /// `tryForEach`, `tryFind` or `tryReduce` of a record, `overridden`: the impl's own, whose
+    /// closure and result are the runtime's `ControlFlow`, generic at what stops it.
+    pub(super) fn own_short_circuiting_member(
         &self,
+        overridden: IteratorOverride,
         mut params: Vec<JsParam<'a>>,
         mut arguments: Vec<JsExpression<'a>>,
         callee: JsExpression<'a>,
         item: &Type,
     ) -> (String, JsExpression<'a>) {
         let stop = "Stop";
-        let flow = || {
+        let found = Type::Std(StdType::Option, vec![item.clone()]);
+        // What the closure takes and goes on with, and what the method goes on with.
+        let (taken, goes_on, gives): (Vec<&Type>, &Type, &Type) = match overridden {
+            IteratorOverride::TryFind => (vec![item], &Type::Bool, &found),
+            IteratorOverride::TryReduce => (vec![item, item], item, &found),
+            IteratorOverride::Count
+            | IteratorOverride::Last
+            | IteratorOverride::Nth
+            | IteratorOverride::AdvanceBy
+            | IteratorOverride::Fold
+            | IteratorOverride::TryFold
+            | IteratorOverride::TryForEach
+            | IteratorOverride::Consumer(_) => (vec![item], &Type::Unit, &Type::Unit),
+        };
+        let flow = |continued: &Type| {
             self.runtime_type_with_arguments(
                 RuntimeType::ControlFlow,
                 vec![
                     self.js.ty_ref(stop, Vec::new()),
-                    self.compile_type(&Type::Unit),
+                    self.compile_type(continued),
                 ],
             )
         };
-        let visitor = self.js.ty_function(
-            vec![JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.compile_type(item)),
-                optional: false,
-            }],
-            flow(),
+        let closure = self.js.ty_function(
+            taken
+                .iter()
+                .enumerate()
+                .map(|(position, taken)| JsParam {
+                    name: format!("{}{position}", RecordParameter::Value.as_str()),
+                    ty: Some(self.compile_type(taken)),
+                    optional: false,
+                })
+                .collect(),
+            flow(goes_on),
         );
         params.push(JsParam {
-            name: "visitor".to_string(),
-            ty: Some(visitor),
+            name: "closure".to_string(),
+            ty: Some(closure),
             optional: false,
         });
-        arguments.push(self.js.ident("visitor"));
+        arguments.push(self.js.ident("closure"));
         let call = self.js.call(callee, arguments);
         (
-            IteratorOverride::TryForEach.as_str().to_string(),
+            overridden.as_str().to_string(),
             self.js.constrained_arrow_expr(
                 vec![TypeParam {
                     name: stop.to_string(),
                     constraint: None,
                 }],
                 params,
-                Some(flow()),
+                Some(flow(gives)),
                 call,
             ),
         )

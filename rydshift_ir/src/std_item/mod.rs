@@ -409,6 +409,8 @@ pub enum StdTrait {
     Future,
     Try,
     FromResidual,
+    /// `Residual<O>`, whose `TryType` is the `Try` type of the same family that gives `O`.
+    Residual,
     Fn,
     FnMut,
     FnOnce,

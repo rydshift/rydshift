@@ -28,6 +28,12 @@ public protocol IteratorWitness: IteratorProvidedWitness {
     static func tryForEach<Stop>(
         _ iterator: MutRef<Value>, _ visitor: (Item) throws(Panic) -> Flow<Void, Stop>
     ) throws(Panic) -> Flow<Void, Stop>
+    static func tryFind<Stop>(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop>
+    static func tryReduce<Stop>(
+        _ iterator: MutRef<Value>, _ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop>
     // The provided consumers of one closure an impl may write its own of (`OwnConsumers.swift`).
     static func any(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)
         -> Swift.Bool
@@ -188,6 +194,16 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
         throws(Panic) -> Flow<Void, Stop>?
     {
         try Witness.tryForEach(place, visitor)
+    }
+    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Item) throws(Panic) -> Flow<Swift.Bool, Stop>)
+        throws(Panic) -> Flow<Witness.Item?, Stop>?
+    {
+        try Witness.tryFind(place, predicate)
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Flow<Witness.Item, Stop>)
+        throws(Panic) -> Flow<Witness.Item?, Stop>?
+    {
+        try Witness.tryReduce(place, reducer)
     }
     override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.any(place, predicate)

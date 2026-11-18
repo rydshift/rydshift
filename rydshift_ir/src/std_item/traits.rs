@@ -71,6 +71,7 @@ impl StdTrait {
             | Self::Future
             | Self::Try
             | Self::FromResidual
+            | Self::Residual
             | Self::Fn
             | Self::FnMut
             | Self::FnOnce
@@ -162,6 +163,7 @@ impl StdTrait {
             "core::future::future::Future" => Self::Future,
             "core::ops::try_trait::Try" => Self::Try,
             "core::ops::try_trait::FromResidual" => Self::FromResidual,
+            "core::ops::try_trait::Residual" => Self::Residual,
             "core::ops::function::Fn" => Self::Fn,
             "core::ops::function::FnMut" => Self::FnMut,
             "core::ops::function::FnOnce" => Self::FnOnce,
@@ -253,6 +255,7 @@ impl StdTrait {
             Self::AtomicPrimitive => "core::sync::atomic::AtomicPrimitive",
             Self::Try => "core::ops::try_trait::Try",
             Self::FromResidual => "core::ops::try_trait::FromResidual",
+            Self::Residual => "core::ops::try_trait::Residual",
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy

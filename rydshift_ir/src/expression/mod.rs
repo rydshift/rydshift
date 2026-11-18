@@ -184,6 +184,9 @@ pub enum TryType {
     PollResult,
     /// `Poll<Option<Result<T, E>>>`.
     PollOptionResult,
+    /// The result of a short-circuiting fold an impl writes its own of, which the runtime holds
+    /// as its flow: `?` returns what stops it as what the fold gives.
+    Flow,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

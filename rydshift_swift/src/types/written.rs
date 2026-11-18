@@ -381,6 +381,8 @@ impl SwiftCodegen<'_> {
             }
             // A projection a type's declaration or inherent impl holds is its parameter.
             Type::Projection { .. } if let Some(held) = self.held_projection(ty) => held,
+            // What stops a short-circuiting fold being written, and the flow its default makes.
+            Type::Projection { .. } if let Some(folded) = self.folded_type(ty, span) => folded?,
             // What the runtime's future gives is known where the future is.
             Type::Projection {
                 trait_ref,

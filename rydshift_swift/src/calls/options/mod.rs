@@ -36,22 +36,30 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let mut values = self.operands(arguments.iter(), out)?;
-        if function == OptionResultFunction::TryFromOutput {
-            let Some(value) = values.pop() else {
+        // Of the flow a short-circuiting fold an impl writes its own of steps with: what goes on,
+        // what stops, and the `ControlFlow` of either.
+        let flowing = if function == OptionResultFunction::TryFromOutput {
+            Some("proceed")
+        } else if function == OptionResultFunction::TryFromResidual {
+            Some("stop")
+        } else if function == OptionResultFunction::TryBranch {
+            Some("branched")
+        } else {
+            None
+        };
+        if let Some(flowing) = flowing {
+            let (Some(value), true) = (values.pop(), values.is_empty()) else {
                 self.module
-                    .error(span, "rydshift: `Try::from_output` without one value");
+                    .error(span, "rydshift: an operation of a fold's flow without one value");
                 return None;
             };
-            if !values.is_empty() {
-                self.module
-                    .error(span, "rydshift: `Try::from_output` without one value");
-                return None;
-            }
-            return Some(
+            return Some(if function == OptionResultFunction::TryBranch {
+                value.member(flowing)
+            } else {
                 SwiftExpression::TypeName(self.ty(output, span)?)
-                    .member("proceed")
-                    .call(vec![value]),
-            );
+                    .member(flowing)
+                    .call(vec![value])
+            });
         }
         let owned =
             self.owned_closures(&mut values, arguments, None, Called::ByValue, span, out)?;
@@ -108,9 +116,11 @@ impl<'ir> Lowering<'ir, '_> {
             )
         };
         let made = match function {
-            OptionResultFunction::TryFromOutput => {
+            OptionResultFunction::TryFromOutput
+            | OptionResultFunction::TryBranch
+            | OptionResultFunction::TryFromResidual => {
                 self.module
-                    .error(span, "rydshift: `Try::from_output` without one value");
+                    .error(span, "rydshift: an operation of a fold's flow without one value");
                 return None;
             }
             OptionResultFunction::BoolThenSome => method("thenSome", rest, Panics::Never),

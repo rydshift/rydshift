@@ -98,7 +98,11 @@ impl<'ir> Lowering<'ir, '_> {
             Some(proof) => Converted::Witness(self.module.witness_type(proof, span)?),
             None => Converted::Kept,
         };
-        let Some(shape) = tried_shape(&operand.ty) else {
+        // In a short-circuiting fold an impl writes its own of, what the driver hands as a flow is
+        // the fold's result, or what its default makes of it.
+        let shape =
+            tried_shape(&operand.ty).or((returns == TryType::Flow).then_some(TryType::Flow));
+        let Some(shape) = shape else {
             self.module
                 .error(span, "rydshift: `?` on a type the resolver never hands on");
             return None;
@@ -107,6 +111,30 @@ impl<'ir> Lowering<'ir, '_> {
         let tried = self.spill_typed(value, &operand.ty, span, out)?;
         // What the failure is read as where `?` returns it, and what `?` gives otherwise.
         let (failure, given) = match shape {
+            // What stops the flow stops the fold, which returns it as its own flow's stop.
+            TryType::Flow => {
+                let stop = self.fresh("stop");
+                let mut then = Vec::new();
+                self.returning_settled(
+                    SwiftExpression::Implicit("stop".to_owned())
+                        .call(vec![SwiftExpression::name(&stop)]),
+                    &mut then,
+                )?;
+                out.push(Statement::IfCase {
+                    case: "stop".to_owned(),
+                    bindings: vec![Some(stop)],
+                    value: tried.clone(),
+                    then,
+                });
+                return Some(SwiftExpression::Forced(Box::new(tried.member("proceeded"))));
+            }
+            TryType::Option if returns == TryType::Flow => {
+                self.module.error(
+                    span,
+                    "rydshift: `?` of an `Option` in a short-circuiting fold",
+                );
+                return None;
+            }
             TryType::Option => {
                 let mut then = Vec::new();
                 self.returning_settled(SwiftExpression::Literal(Literal::Nil), &mut then)?;
@@ -167,6 +195,11 @@ impl<'ir> Lowering<'ir, '_> {
                     span,
                     "rydshift: `?` returns an error from what gives an `Option`",
                 );
+                return None;
+            }
+            TryType::Flow => {
+                self.module
+                    .error(span, "rydshift: `?` of an error in a short-circuiting fold");
                 return None;
             }
         };

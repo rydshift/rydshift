@@ -5,6 +5,10 @@
 pub enum OptionResultFunction {
     /// `Try::from_output`, specialized to the `ControlFlow` the iterator witness uses.
     TryFromOutput,
+    /// `Try::branch` of the same: the `ControlFlow` of what it goes on with or stops at.
+    TryBranch,
+    /// `FromResidual::from_residual` of the same: what stops it.
+    TryFromResidual,
     BoolThenSome,
     BoolThen,
     OptionUnwrap,
@@ -72,6 +76,8 @@ impl OptionResultFunction {
     pub fn parse(path: &str) -> Option<Self> {
         Some(match path {
             "core::ops::try_trait::Try::from_output" => Self::TryFromOutput,
+            "core::ops::try_trait::Try::branch" => Self::TryBranch,
+            "core::ops::try_trait::FromResidual::from_residual" => Self::TryFromResidual,
             "core::bool::bool::then_some" => Self::BoolThenSome,
             "core::bool::bool::then" => Self::BoolThen,
             "core::option::Option::unwrap" => Self::OptionUnwrap,

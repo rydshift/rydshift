@@ -259,6 +259,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Drop
                 | StdTrait::Try
                 | StdTrait::FromResidual
+                | StdTrait::Residual
                 | StdTrait::Future
                 | StdTrait::Fn
                 | StdTrait::FnMut

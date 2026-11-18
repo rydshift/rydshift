@@ -223,7 +223,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::FromIterator => tcx.get_diagnostic_item(sym::FromIterator),
         StdTrait::Drop => lang.drop_trait(),
         StdTrait::Future => lang.future_trait(),
-        StdTrait::Try | StdTrait::FromResidual => core_trait(tcx, trait_id),
+        StdTrait::Try | StdTrait::FromResidual | StdTrait::Residual => core_trait(tcx, trait_id),
         StdTrait::Fn => lang.fn_trait(),
         StdTrait::FnMut => lang.fn_mut_trait(),
         StdTrait::FnOnce => lang.fn_once_trait(),

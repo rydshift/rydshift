@@ -32,7 +32,7 @@ fn try_type(ty: &Type) -> Option<(TryType, Option<&Type>)> {
     }
     match try_type(arguments.first()?)? {
         (TryType::Result, error) => Some((TryType::PollResult, error)),
-        (TryType::ControlFlow, _) => None,
+        (TryType::ControlFlow | TryType::Flow, _) => None,
         (TryType::Option, _) => {
             let Some(Type::Std(StdType::Option, held)) = arguments.first() else {
                 return None;
@@ -43,7 +43,8 @@ fn try_type(ty: &Type) -> Option<(TryType, Option<&Type>)> {
                     TryType::Option
                     | TryType::ControlFlow
                     | TryType::PollResult
-                    | TryType::PollOptionResult,
+                    | TryType::PollOptionResult
+                    | TryType::Flow,
                     _,
                 ) => None,
             }
@@ -63,10 +64,32 @@ impl<'a> TsCodegen<'_, 'a> {
         let value = self.compile_expr(operand);
         let name = self.spill("try", value, &operand.ty);
         let js = &self.js;
-        let Some((shape, error_type)) = try_type(&operand.ty) else {
+        // In a short-circuiting fold an impl writes its own of, what the driver hands as a flow is
+        // the fold's result, or what its default makes of it.
+        let tried =
+            try_type(&operand.ty).or((returns == TryType::Flow).then_some((TryType::Flow, None)));
+        let Some((shape, error_type)) = tried else {
             return self.rejected(span, "rydshift: `?` on a type the resolver never hands on");
         };
         match shape {
+            // What stops the flow stops the fold, which returns it as its own flow's stop.
+            TryType::Flow => {
+                let stopped = js.binary(
+                    js.member(js.ident(&name), "tag"),
+                    BinaryOperator::StrictEquality,
+                    js.string("Break"),
+                );
+                let stop = js.call(
+                    self.runtime(RuntimeValue::Stop),
+                    [js.member(js.ident(&name), "0")],
+                );
+                self.push(js.if_stmt(stopped, vec![js.ret(Some(stop))], None));
+                js.member(js.ident(&name), "0")
+            }
+            TryType::Option if returns == TryType::Flow => self.rejected(
+                span,
+                "rydshift: `?` of an `Option` in a short-circuiting fold",
+            ),
             TryType::Option => {
                 let failed = js.binary(js.ident(&name), BinaryOperator::StrictEquality, js.null());
                 self.push(js.if_stmt(failed, vec![js.ret(Some(js.null()))], None));
@@ -169,6 +192,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
                 "rydshift: `?` returns an error from what gives an `Option`",
             ),
+            TryType::Flow => {
+                self.rejected(span, "rydshift: `?` of an error in a short-circuiting fold")
+            }
         }
     }
 }

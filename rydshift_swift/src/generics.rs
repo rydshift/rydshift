@@ -261,6 +261,7 @@ impl SwiftCodegen<'_> {
                 | StdTrait::Drop
                 | StdTrait::Try
                 | StdTrait::FromResidual
+                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce

@@ -128,6 +128,16 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
     {
         try Witness.Bound0.tryForEach(place, visitor)
     }
+    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Flow<Swift.Bool, Stop>)
+        throws(Panic) -> Flow<Witness.Bound0.Item?, Stop>?
+    {
+        try Witness.Bound0.tryFind(place, predicate)
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Bound0.Item, Witness.Bound0.Item) throws(Panic) -> Flow<Witness.Bound0.Item, Stop>)
+        throws(Panic) -> Flow<Witness.Bound0.Item?, Stop>?
+    {
+        try Witness.Bound0.tryReduce(place, reducer)
+    }
     override func ownAnyImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.Bound0.any(place, predicate)
     }

@@ -209,6 +209,16 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
     {
         try Witness.tryForEach(place, visitor)
     }
+    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Item) throws(Panic) -> Flow<Swift.Bool, Stop>)
+        throws(Panic) -> Flow<Witness.Item?, Stop>?
+    {
+        try Witness.tryFind(place, predicate)
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Flow<Witness.Item, Stop>)
+        throws(Panic) -> Flow<Witness.Item?, Stop>?
+    {
+        try Witness.tryReduce(place, reducer)
+    }
     override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.any(place, predicate)
     }

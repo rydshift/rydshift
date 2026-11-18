@@ -72,8 +72,7 @@ impl<'tcx> Resolver<'tcx> {
                     .trait_ref;
                 if short_circuiting_fold
                     && !self.is_user(trait_ref.def_id)
-                    && super::paths::std_path(self.tcx, trait_ref.def_id)
-                        == "core::ops::try_trait::Try"
+                    && folded_trait(&super::paths::std_path(self.tcx, trait_ref.def_id))
                 {
                     return None;
                 }
@@ -89,7 +88,7 @@ impl<'tcx> Resolver<'tcx> {
                 let trait_def = self.tcx.trait_of_assoc(projection.def_id())?;
                 if short_circuiting_fold
                     && !self.is_user(trait_def)
-                    && super::paths::std_path(self.tcx, trait_def) == "core::ops::try_trait::Try"
+                    && folded_trait(&super::paths::std_path(self.tcx, trait_def))
                 {
                     return None;
                 }
@@ -134,7 +133,7 @@ impl<'tcx> Resolver<'tcx> {
             return false;
         };
         let folding = match name.as_str() {
-            "try_fold" | "try_for_each" => StdTrait::Iterator,
+            "try_fold" | "try_for_each" | "try_find" | "try_reduce" => StdTrait::Iterator,
             "try_rfold" => StdTrait::DoubleEndedIterator,
             _ => return false,
         };
@@ -378,4 +377,13 @@ fn trait_ref_of<'tcx>(
 /// proved where it is written and is not a record the item receives.
 fn dictionary_bound(trait_ref: RustTraitRef<'_>) -> bool {
     trait_ref.args.has_param() || trait_ref.args.has_aliases()
+}
+
+/// Whether `path` is of a trait a short-circuiting fold an impl writes its own of bounds its result
+/// by, which the runtime's flow is: `Try`, and `Residual`, of which its default makes another.
+fn folded_trait(path: &str) -> bool {
+    matches!(
+        path,
+        "core::ops::try_trait::Try" | "core::ops::try_trait::Residual"
+    )
 }

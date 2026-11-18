@@ -62,9 +62,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         })
     }
 
-    /// Which of the types `?` is made of `ty` is, and the error a `Result` in it holds.
+    /// Which of the types `?` is made of `ty` is, and the error a `Result` in it holds. In a
+    /// short-circuiting fold an impl writes its own of, a type of its parameters is the fold's
+    /// result, or what its default makes of it, both the runtime's flow.
     fn try_type(&self, ty: Ty<'tcx>) -> Option<(TryType, Option<Ty<'tcx>>)> {
         let tcx = self.resolver.tcx;
+        if matches!(ty.kind(), TyKind::Param(_) | TyKind::Alias(..))
+            && self.resolver.resolving_short_circuiting_fold()
+        {
+            return Some((TryType::Flow, None));
+        }
         let TyKind::Adt(adt, arguments) = ty.kind() else {
             return None;
         };
@@ -83,7 +90,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let polled = arguments.types().next()?;
         match self.try_type(polled)? {
             (TryType::Result, error) => Some((TryType::PollResult, error)),
-            (TryType::ControlFlow, _) => None,
+            (TryType::ControlFlow | TryType::Flow, _) => None,
             (TryType::Option, _) => {
                 let TyKind::Adt(_, held) = polled.kind() else {
                     return None;
@@ -94,7 +101,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         TryType::Option
                         | TryType::ControlFlow
                         | TryType::PollResult
-                        | TryType::PollOptionResult,
+                        | TryType::PollOptionResult
+                        | TryType::Flow,
                         _,
                     ) => None,
                 }

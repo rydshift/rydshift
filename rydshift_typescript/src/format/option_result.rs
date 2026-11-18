@@ -59,9 +59,12 @@ impl<'a> TsCodegen<'_, 'a> {
             js.bool(part.is_some_and(|held| boxed_mutable_reference(held, self.index)))
         };
         match function {
-            OptionResultFunction::TryFromOutput => {
-                self.rejected(span, "rydshift: `Try::from_output` without one value")
-            }
+            OptionResultFunction::TryFromOutput
+            | OptionResultFunction::TryBranch
+            | OptionResultFunction::TryFromResidual => self.rejected(
+                span,
+                "rydshift: an operation of a fold's flow without one value",
+            ),
             function @ (OptionResultFunction::OptionInsert
             | OptionResultFunction::OptionGetOrInsert
             | OptionResultFunction::OptionIterMut

@@ -11,6 +11,7 @@ use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
 mod queries;
+pub mod folded;
 mod replace;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -216,6 +217,8 @@ pub enum StdAssociatedType {
     Item,
     Output,
     Residual,
+    /// `Residual::TryType`.
+    TryType,
     Owned,
     Target,
 }
@@ -230,6 +233,7 @@ impl StdAssociatedType {
             "Item" => Some(Self::Item),
             "Output" => Some(Self::Output),
             "Residual" => Some(Self::Residual),
+            "TryType" => Some(Self::TryType),
             "Owned" => Some(Self::Owned),
             "Target" => Some(Self::Target),
             _ => None,
@@ -245,6 +249,7 @@ impl StdAssociatedType {
             Self::Item => "Item",
             Self::Output => "Output",
             Self::Residual => "Residual",
+            Self::TryType => "TryType",
             Self::Owned => "Owned",
             Self::Target => "Target",
         }

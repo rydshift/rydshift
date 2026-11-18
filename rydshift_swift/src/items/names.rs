@@ -107,6 +107,7 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Drop
             | StdTrait::Try
             | StdTrait::FromResidual
+            | StdTrait::Residual
             | StdTrait::Future
             | StdTrait::Fn
             | StdTrait::FnMut

@@ -6,7 +6,9 @@ use super::super::runtime::option_result::OptionResultMethod;
 
 pub(crate) fn option_result_method(function: OptionResultFunction) -> OptionResultMethod {
     match function {
-        OptionResultFunction::TryFromOutput => OptionResultMethod::IsSome,
+        OptionResultFunction::TryFromOutput
+        | OptionResultFunction::TryBranch
+        | OptionResultFunction::TryFromResidual => OptionResultMethod::IsSome,
         OptionResultFunction::BoolThenSome | OptionResultFunction::BoolThen => {
             OptionResultMethod::IsSome
         }

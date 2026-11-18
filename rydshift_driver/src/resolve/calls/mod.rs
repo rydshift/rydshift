@@ -122,9 +122,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Expression {
         // `try_collect` is `collect` through `&mut self` into what it gives, as the standard
         // library's is: the collection of the outputs, stopped at the first residual.
-        if let Some((collect, collected)) = self.collected_by_try_collect(site, def_id, generic_args)
+        // Through a bound, it reaches the impl's own where the impl writes one.
+        if let Some((collect, collected)) =
+            self.collected_by_try_collect(site, def_id, generic_args)
         {
-            return self.call_item(site, collect, collected, operands);
+            let mut made = self.call_item(site, collect, collected, operands);
+            if let ExpressionKind::Call { call, .. } = &mut made.kind {
+                call.provided = self.provided_call(def_id, generic_args, site.span);
+            }
+            return made;
         }
         let span = site.span;
         let external_path =
@@ -301,7 +307,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         } else if general == IterFunction::TryReduce {
                             (IterFunction::TryReduceOption, IterFunction::TryReduceResult)
                         } else {
-                            (IterFunction::TryForEachOption, IterFunction::TryForEachResult)
+                            (
+                                IterFunction::TryForEachOption,
+                                IterFunction::TryForEachResult,
+                            )
                         };
                         let function = match self.ty(site.output, span).peel_references() {
                             Type::Std(StdType::Option, _) => option,

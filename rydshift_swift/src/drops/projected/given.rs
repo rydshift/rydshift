@@ -65,6 +65,7 @@ impl SwiftCodegen<'_> {
                     | StdAssociatedType::Error
                     | StdAssociatedType::Hasher
                     | StdAssociatedType::Residual
+                    | StdAssociatedType::TryType
                     | StdAssociatedType::Owned => {
                         self.error(
                             span,
@@ -112,6 +113,7 @@ impl SwiftCodegen<'_> {
                             | StdAssociatedType::Error
                             | StdAssociatedType::Hasher
                             | StdAssociatedType::Residual
+                            | StdAssociatedType::TryType
                             | StdAssociatedType::Owned => None,
                         });
                 let Some(known) = known else {

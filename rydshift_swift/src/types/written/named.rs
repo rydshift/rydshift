@@ -4,6 +4,7 @@
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
+use rydshift_ir::types::folded::{Folded, folded};
 
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -83,6 +84,23 @@ impl SwiftCodegen<'_> {
                 path: vec![self.parameter_name(id)],
                 arguments: Vec::new(),
             },
+        })
+    }
+
+    /// The Swift type of `ty` where it is a projection of the result of a short-circuiting fold
+    /// being written: the result parameter, which names what stops its flow, or the flow of the
+    /// same stop that goes on with what the projection names.
+    pub(super) fn folded_type(&self, ty: &Type, span: Option<SpanId>) -> Option<Option<SwiftType>> {
+        let (result, _) = self.try_fold.borrow().clone()?;
+        let stop = || SwiftType::Named {
+            path: vec![parameter(&result)],
+            arguments: Vec::new(),
+        };
+        Some(match folded(ty, &result)? {
+            Folded::Residual => Some(stop()),
+            Folded::Flow(output) => self
+                .swift_type(output, span)
+                .map(|output| Runtime::Flow.ty(vec![output, stop()])),
         })
     }
 }

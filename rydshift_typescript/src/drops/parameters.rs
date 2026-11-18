@@ -93,6 +93,7 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Drop
             | StdTrait::Try
             | StdTrait::FromResidual
+            | StdTrait::Residual
             | StdTrait::Fn
             | StdTrait::FnMut
             | StdTrait::FnOnce

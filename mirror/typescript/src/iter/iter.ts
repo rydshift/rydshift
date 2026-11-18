@@ -72,6 +72,16 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
     iterator: I,
     visitor: (value: T) => ControlFlow<B, undefined>,
   ) => ControlFlow<B, undefined>) | undefined;
+  /** One whose impl writes its own `try_find`, the same. */
+  readonly tryFind?: (<B>(
+    iterator: I,
+    predicate: (value: T) => ControlFlow<B, boolean>,
+  ) => ControlFlow<B, Option<T>>) | undefined;
+  /** One whose impl writes its own `try_reduce`, the same. */
+  readonly tryReduce?: (<B>(
+    iterator: I,
+    reducer: (accumulated: T, value: T) => ControlFlow<B, T>,
+  ) => ControlFlow<B, Option<T>>) | undefined;
   /**
    * An iterator whose impl writes its own of a provided consumer hands it, which Rust calls in
    * place of the default wherever the call is made, generic code's among them.
@@ -127,6 +137,14 @@ type ErasedTryForEach<T> = {
   call<B>(iterator: unknown, visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined>;
 }["call"];
 
+type ErasedTryFind<T> = {
+  call<B>(iterator: unknown, predicate: (value: T) => ControlFlow<B, boolean>): ControlFlow<B, Option<T>>;
+}["call"];
+
+type ErasedTryReduce<T> = {
+  call<B>(iterator: unknown, reducer: (accumulated: T, value: T) => ControlFlow<B, T>): ControlFlow<B, Option<T>>;
+}["call"];
+
 type ErasedTryFold<T> = {
   call<A, B>(
     iterator: unknown,
@@ -148,6 +166,8 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly rfold?: ErasedRfold<T> | undefined;
   readonly tryFold?: ErasedTryFold<T> | undefined;
   readonly tryForEach?: ErasedTryForEach<T> | undefined;
+  readonly tryFind?: ErasedTryFind<T> | undefined;
+  readonly tryReduce?: ErasedTryReduce<T> | undefined;
   readonly tryRfold?: ErasedTryRfold<T> | undefined;
   readonly any?: ErasedCall<[unknown, (value: T) => boolean], boolean> | undefined;
   readonly all?: ErasedCall<[unknown, (value: T) => boolean], boolean> | undefined;
@@ -198,6 +218,14 @@ export function proceed<B, C>(value: C): ControlFlow<B, C> {
 /** What stops a `try_fold`. */
 export function stop<B, C>(value: B): ControlFlow<B, C> {
   return { tag: "Break", "0": value };
+}
+
+/**
+ * `Try::branch` of a fold's flow: the `ControlFlow` of what it goes on with or what stops it,
+ * held as a `Result` is, `Continue` first.
+ */
+export function branched<B, C>(flow: ControlFlow<B, C>): Result<C, B> {
+  return flow.tag === "Continue" ? { ok: true, value: flow[0] } : { ok: false, error: flow[0] };
 }
 
 /** What a fold that cannot stop ends with. */
@@ -484,6 +512,30 @@ export abstract class Iter<T> implements Iterable<T> {
   /** Rust's default `try_for_each`: `try_fold` of nothing, which an impl's own `try_fold` answers. */
   tryForEach<B>(visitor: (value: T) => ControlFlow<B, undefined>): ControlFlow<B, undefined> {
     return this.tryFold<undefined, B>(undefined, (_unit, value) => visitor(value));
+  }
+
+  /**
+   * Rust's default `try_find`: the first item the predicate's flow goes on with `true` for, each
+   * other dropped, and the one it judges as it panics or stops.
+   */
+  tryFind<B>(predicate: (value: T) => ControlFlow<B, boolean>, dropItem?: (value: T) => void): ControlFlow<B, Option<T>> {
+    const flow = this.tryFold<undefined, ControlFlow<B, T>>(undefined, (_unit, value) => {
+      const judged = lend(value, (held) => this.release(held, dropItem), predicate);
+      if (judged.tag === "Continue" && judged[0]) return stop(proceed(value));
+      this.release(value, dropItem);
+      return judged.tag === "Continue" ? proceed(undefined) : stop(stop(judged[0]));
+    });
+    if (flow.tag === "Continue") return proceed(null);
+    const found = flow[0];
+    return found.tag === "Continue" ? proceed(some(found[0])) : stop(found[0]);
+  }
+
+  /** Rust's default `try_reduce`: `next`, then `try_fold` of the rest from it. */
+  tryReduce<B>(reducer: (accumulated: T, value: T) => ControlFlow<B, T>): ControlFlow<B, Option<T>> {
+    const first = this.next();
+    if (!isPresent(first)) return proceed(null);
+    const flow = this.tryFold<T, B>(unwrapSome(first), reducer);
+    return flow.tag === "Continue" ? proceed(some(flow[0])) : stop(flow[0]);
   }
 
   tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, _codecs?: FoldCodecs): ControlFlow<B, A> {
@@ -947,6 +999,18 @@ export class RecordIter<I, T> extends Iter<T> {
     return this.record.tryForEach === undefined
       ? super.tryForEach(visitor)
       : this.record.tryForEach(this.iterator, visitor);
+  }
+  /** The iterator's own `try_find`, or Rust's default. */
+  override tryFind<B>(predicate: (value: T) => ControlFlow<B, boolean>, dropItem?: (value: T) => void): ControlFlow<B, Option<T>> {
+    return this.record.tryFind === undefined
+      ? super.tryFind(predicate, dropItem)
+      : this.record.tryFind(this.iterator, predicate);
+  }
+  /** The iterator's own `try_reduce`, or Rust's default. */
+  override tryReduce<B>(reducer: (accumulated: T, value: T) => ControlFlow<B, T>): ControlFlow<B, Option<T>> {
+    return this.record.tryReduce === undefined
+      ? super.tryReduce(reducer)
+      : this.record.tryReduce(this.iterator, reducer);
   }
   /** The iterator's own `try_fold`, or Rust's default. */
   override tryFold<A, B>(

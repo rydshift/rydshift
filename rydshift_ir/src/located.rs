@@ -240,6 +240,7 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::Drop
         | StdTrait::Future
         | StdTrait::Try
+        | StdTrait::Residual
         | StdTrait::FromResidual
         | StdTrait::Fn
         | StdTrait::FnMut

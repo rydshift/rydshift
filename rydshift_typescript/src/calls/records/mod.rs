@@ -378,6 +378,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Drop
                 | StdTrait::Try
                 | StdTrait::FromResidual
+                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce

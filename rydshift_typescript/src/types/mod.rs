@@ -269,6 +269,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(_) | None => js.ty_ref(&self.generic_parameter(param), Vec::new()),
                 }
             }
+            // What stops a short-circuiting fold being written, and the flow its default makes.
+            Type::Projection { .. } if let Some(folded) = self.folded_type(ty) => folded,
             // An associated type of a trait object is what the object fixes it at.
             Type::Projection {
                 trait_ref,

@@ -6,7 +6,7 @@ use rydshift_ir::std_item::StdTrait;
 
 /// The provided methods the runtime's iterators call an impl's own of themselves, through the
 /// record they step it by (`calls/iterator_records/`), wherever a call of them is made.
-pub(super) const RUNTIME_CARRIED: [ProvidedMethod; 22] = [
+pub(super) const RUNTIME_CARRIED: [ProvidedMethod; 24] = [
     ProvidedMethod::SizeHint,
     ProvidedMethod::Count,
     ProvidedMethod::Last,
@@ -14,6 +14,8 @@ pub(super) const RUNTIME_CARRIED: [ProvidedMethod; 22] = [
     ProvidedMethod::Fold,
     ProvidedMethod::TryFold,
     ProvidedMethod::TryForEach,
+    ProvidedMethod::TryFind,
+    ProvidedMethod::TryReduce,
     ProvidedMethod::ForEach,
     ProvidedMethod::Any,
     ProvidedMethod::All,

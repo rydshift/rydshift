@@ -73,6 +73,18 @@ public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
         try iterator.value.any(predicate)
     }
 
+    public static func tryFind<Stop>(
+        _ iterator: MutRef<Source>, _ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop> {
+        try iterator.value.tryFind(predicate)
+    }
+
+    public static func tryReduce<Stop>(
+        _ iterator: MutRef<Source>, _ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop> {
+        try iterator.value.tryReduce(reducer)
+    }
+
     public static func all(_ iterator: MutRef<Source>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)
         -> Swift.Bool
     {
@@ -178,6 +190,18 @@ public enum IteratingThrough<Item, Source: Iter<Item>>: IteratorWitness {
         -> Swift.Bool
     {
         try iterator.value.any(predicate)
+    }
+
+    public static func tryFind<Stop>(
+        _ iterator: MutRef<Source>, _ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop> {
+        try iterator.value.tryFind(predicate)
+    }
+
+    public static func tryReduce<Stop>(
+        _ iterator: MutRef<Source>, _ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop> {
+        try iterator.value.tryReduce(reducer)
     }
 
     public static func all(_ iterator: MutRef<Source>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)

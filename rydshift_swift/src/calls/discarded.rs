@@ -137,6 +137,8 @@ fn kept_of(function: OptionResultFunction) -> Option<Kept> {
         OptionResultFunction::ResultErr => Kept::Err,
         OptionResultFunction::ResultUnwrapOr => Kept::ResultUnwrapOr,
         OptionResultFunction::TryFromOutput
+        | OptionResultFunction::TryBranch
+        | OptionResultFunction::TryFromResidual
         | OptionResultFunction::BoolThen
         | OptionResultFunction::OptionUnwrap
         | OptionResultFunction::OptionExpect

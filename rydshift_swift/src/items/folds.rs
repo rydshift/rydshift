@@ -4,10 +4,11 @@
 //! one hands its closure as the function takes it.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::{Code, Function};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
+use rydshift_ir::types::folded::{Folded, folded};
 
 use super::Member;
 use crate::generics::callables::{Erased, ErasedAs};
@@ -31,7 +32,9 @@ pub(crate) fn overridden(trait_id: TraitId, name: &str) -> Option<Fold> {
     };
     let (folds, fold) = match name {
         "fold" => (StdTrait::Iterator, Fold::Plain),
-        "try_fold" | "try_for_each" => (StdTrait::Iterator, Fold::ShortCircuiting),
+        "try_fold" | "try_for_each" | "try_find" | "try_reduce" => {
+            (StdTrait::Iterator, Fold::ShortCircuiting)
+        }
         "for_each" => (StdTrait::Iterator, Fold::Plain),
         "any" | "all" | "find" | "position" | "find_map" | "reduce" | "max_by" | "min_by" => {
             (StdTrait::Iterator, Fold::Consumer)
@@ -72,6 +75,27 @@ pub(super) fn fitted_fold(
     fit_folders(fold, erased);
     match fold {
         Fold::Plain | Fold::Consumer => None,
+        // `try_find` and `try_reduce` give what their default makes of their closure's result:
+        // the closure's flow goes on with whether an item is found, or with the items reduced.
+        Fold::ShortCircuiting if matches!(name, "try_find" | "try_reduce") => {
+            let result = function
+                .generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Type))
+                .find(|param| erased.iter().all(|closure| closure.param != param.id))?;
+            let accumulated = if name == "try_find" {
+                Type::Bool
+            } else {
+                let Some(Folded::Flow(Type::Std(StdType::Option, items))) =
+                    folded(&function.output, &result.id)
+                else {
+                    return None;
+                };
+                items.first()?.clone()
+            };
+            Some((result.id.clone(), accumulated))
+        }
         Fold::ShortCircuiting => match (&function.output, &function.code) {
             // `try_for_each` folds nothing.
             (Type::Parameter(result), Code::Body { .. }) if name == "try_for_each" => {

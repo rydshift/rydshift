@@ -22,6 +22,41 @@ extension IteratorImplWitness {
         }
     }
 
+    /// Rust's default `try_find`: the first item the predicate's flow goes on with `true` for, each
+    /// other dropped, and the one it judges as it panics or stops.
+    public static func tryFind<Stop>(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop> {
+        let flow = try tryFold(iterator, ()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Flow<Item, Stop>> in
+            switch try guarding(item, { () throws(Panic) in try predicate(item) }) {
+            case .proceed(true):
+                return .stop(.proceed(item))
+            case .proceed(false):
+                try _dropItem(item)
+                return .proceed(())
+            case .stop(let stop):
+                try _dropItem(item)
+                return .stop(.stop(stop))
+            }
+        }
+        switch flow {
+        case .proceed: return .proceed(nil)
+        case .stop(.proceed(let item)): return .proceed(item)
+        case .stop(.stop(let stop)): return .stop(stop)
+        }
+    }
+
+    /// Rust's default `try_reduce`: `next`, then `try_fold` of the rest from it.
+    public static func tryReduce<Stop>(
+        _ iterator: MutRef<Value>, _ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>
+    ) throws(Panic) -> Flow<Item?, Stop> {
+        guard let first = try next(iterator) else { return .proceed(nil) }
+        switch try tryFold(iterator, first, reducer) {
+        case .proceed(let reduced): return .proceed(reduced)
+        case .stop(let stop): return .stop(stop)
+        }
+    }
+
     public static func any(_ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic)
         -> Swift.Bool
     {
@@ -141,6 +176,20 @@ extension Iter {
     func ownTryForEach<Stop>(_ visitor: (Item) throws(Panic) -> Flow<Void, Stop>) throws(Panic) -> Flow<Void, Stop>? {
         if let exchange { return try exchange.ownTryForEach(visitor) }
         return try ownTryForEachImpl(visitor)
+    }
+
+    func ownTryFind<Stop>(_ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>) throws(Panic)
+        -> Flow<Item?, Stop>?
+    {
+        if let exchange { return try exchange.ownTryFind(predicate) }
+        return try ownTryFindImpl(predicate)
+    }
+
+    func ownTryReduce<Stop>(_ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>) throws(Panic)
+        -> Flow<Item?, Stop>?
+    {
+        if let exchange { return try exchange.ownTryReduce(reducer) }
+        return try ownTryReduceImpl(reducer)
     }
 
     func ownAny(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {

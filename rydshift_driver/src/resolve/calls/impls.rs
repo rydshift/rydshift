@@ -399,6 +399,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Unwind(function) => self.unwind_impls(function, generic_args, span),
             StdItem::OptionResult(
                 OptionResultFunction::TryFromOutput
+                | OptionResultFunction::TryBranch
+                | OptionResultFunction::TryFromResidual
                 | OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen
                 | OptionResultFunction::OptionUnwrap

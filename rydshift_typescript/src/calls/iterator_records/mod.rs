@@ -215,8 +215,11 @@ impl<'a> TsCodegen<'_, 'a> {
                             handed,
                         ));
                     }
-                    IteratorOverride::TryForEach => {
-                        return Some(self.own_try_for_each_member(
+                    IteratorOverride::TryForEach
+                    | IteratorOverride::TryFind
+                    | IteratorOverride::TryReduce => {
+                        return Some(self.own_short_circuiting_member(
+                            overridden,
                             params,
                             arguments,
                             callee(function),

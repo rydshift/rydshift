@@ -1,12 +1,18 @@
-//! An impl's own `Iterator::try_fold`, `try_for_each` or `DoubleEndedIterator::try_rfold`, whose
-//! result the runtime's hands as a `ControlFlow`: its function and the member of its impl's
-//! record are written alike.
+//! An impl's own short-circuiting fold, `Iterator::try_fold`, `try_for_each`, `try_find` or
+//! `try_reduce`, or `DoubleEndedIterator::try_rfold`, whose result the runtime's hands as a
+//! `ControlFlow`: its function and the member of its impl's record are written alike.
 
 use std::cell::RefCell;
 
+use oxc_ast::ast::TSType;
 use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::Function;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
+use rydshift_ir::types::folded::{Folded, folded};
+
+use crate::runtime::RuntimeType;
 
 use super::super::TsCodegen;
 impl TsCodegen<'_, '_> {
@@ -15,8 +21,32 @@ impl TsCodegen<'_, '_> {
     /// hands as a `ControlFlow`.
     pub(crate) fn try_fold_override(&self, function: &Function) -> Option<(GenericParamId, Type)> {
         let name = self.krate.symbols.get(function.symbol)?.name.as_str();
-        if !matches!(name, "try_fold" | "try_rfold" | "try_for_each") {
+        if !matches!(
+            name,
+            "try_fold" | "try_rfold" | "try_for_each" | "try_find" | "try_reduce"
+        ) {
             return None;
+        }
+        // `try_find` and `try_reduce` give what their default makes of their closure's result,
+        // their first own type parameter: the closure's flow goes on with whether an item is
+        // found, or with the items reduced.
+        if matches!(name, "try_find" | "try_reduce") {
+            let result = function
+                .generics
+                .params
+                .iter()
+                .find(|param| matches!(param.kind, GenericParamKind::Type))?;
+            let accumulated = if name == "try_find" {
+                Type::Bool
+            } else {
+                let Some(Folded::Flow(Type::Std(StdType::Option, items))) =
+                    folded(&function.output, &result.id)
+                else {
+                    return None;
+                };
+                items.first()?.clone()
+            };
+            return Some((result.id.clone(), accumulated));
         }
         match &function.output {
             // `try_for_each` folds nothing.
@@ -55,6 +85,23 @@ pub(crate) struct TryFoldScope<'c> {
 impl Drop for TryFoldScope<'_> {
     fn drop(&mut self) {
         self.cell.replace(self.outer.take());
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The type of `ty` where it is a projection of the result of a short-circuiting fold being
+    /// written: the result parameter, which names what stops its flow, or the flow of the same
+    /// stop that goes on with what the projection names.
+    pub(crate) fn folded_type(&self, ty: &Type) -> Option<TSType<'a>> {
+        let (result, _) = self.try_fold.borrow().clone()?;
+        let stop = || self.js.ty_ref(&self.generic_parameter(&result), Vec::new());
+        Some(match folded(ty, &result)? {
+            Folded::Residual => stop(),
+            Folded::Flow(output) => self.runtime_type_with_arguments(
+                RuntimeType::ControlFlow,
+                vec![stop(), self.compile_type(output)],
+            ),
+        })
     }
 }
 

@@ -4,7 +4,7 @@ export * as Iter from "./namespaces/iter.ts";
 export * as IterDebug from "./namespaces/iter-debug.ts";
 export type Iter<T> = IterClass<T>;
 
-export { Peekable, proceed } from "./iter.ts";
+export { Peekable, branched, proceed, stop } from "./iter.ts";
 export type { OnceWith, RepeatWith } from "./with.ts";
 export type {
 	ControlFlow,

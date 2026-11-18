@@ -158,7 +158,7 @@ export type {
 export { F32, F64, ParseFloatError } from "./num/float/index.ts";
 export type { FloatNamespace } from "./num/float/index.ts";
 
-export { Iter, IterDebug, Peekable, proceed } from "./iter/index.ts";
+export { Iter, IterDebug, Peekable, branched, proceed, stop } from "./iter/index.ts";
 export type {
   ArrayIter,
   BoxedIter,

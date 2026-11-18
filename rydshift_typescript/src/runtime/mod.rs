@@ -92,6 +92,8 @@ runtime_names! {
         Ok => "ok",
         Err => "err",
         Proceed => "proceed",
+        Stop => "stop",
+        Branched => "branched",
         UnwrapSome => "unwrapSome",
         PanicArguments => "panicArguments",
         LiteralPayload => "LITERAL",

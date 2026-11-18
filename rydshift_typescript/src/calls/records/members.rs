@@ -102,6 +102,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Drop
                 | StdTrait::Try
                 | StdTrait::FromResidual
+                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
@@ -186,6 +187,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Drop
                 | StdTrait::Try
                 | StdTrait::FromResidual
+                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
@@ -331,6 +333,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Drop
             | StdTrait::Try
             | StdTrait::FromResidual
+            | StdTrait::Residual
             | StdTrait::Fn
             | StdTrait::FnMut
             | StdTrait::FnOnce

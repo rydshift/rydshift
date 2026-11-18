@@ -1,26 +1,57 @@
-// `try_find` and `try_reduce`, by what their closure gives: an `Option` or a `Result`, which a
-// `ControlFlow` is held as. Each stops at the first residual, which it gives back as its own.
+// `try_find` and `try_reduce`: of the runtime's flow, which an impl's own takes, and by what
+// their closure gives, an `Option` or a `Result`, which a `ControlFlow` is held as. Each stops at
+// the first residual, which it gives back as its own.
 
 extension Iter {
-    /// `try_find` whose predicate gives an `Option`: the first item it holds of, nothing at a
-    /// `None`. Each item it does not keep is dropped, and the one it judges as it panics.
-    public func tryFindOption(_ predicate: (Item) throws(Panic) -> Swift.Bool?) throws(Panic) -> Item?? {
-        let flow = try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Item?> in
+    /// `try_find` of the runtime's flow: the impl's own where it writes one, else the first item
+    /// the predicate's flow goes on with `true` for. Each item it does not keep is dropped, and
+    /// the one it judges as it panics or stops.
+    public func tryFind<Stop>(_ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>) throws(Panic)
+        -> Flow<Item?, Stop>
+    {
+        if let own = try ownTryFind(predicate) { return own }
+        let flow = try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Flow<Item, Stop>> in
             switch try guarding(item, { () throws(Panic) in try predicate(item) }) {
-            case .some(true):
-                return .stop(item)
-            case .some(false):
+            case .proceed(true):
+                return .stop(.proceed(item))
+            case .proceed(false):
                 try discard(item)
                 return .proceed(())
-            case .none:
+            case .stop(let stop):
                 try discard(item)
-                return .stop(nil)
+                return .stop(.stop(stop))
             }
         }
         switch flow {
-        case .proceed: return .some(nil)
-        case .stop(.some(let item)): return .some(.some(item))
-        case .stop(.none): return nil
+        case .proceed: return .proceed(nil)
+        case .stop(.proceed(let item)): return .proceed(item)
+        case .stop(.stop(let stop)): return .stop(stop)
+        }
+    }
+
+    /// `try_reduce` of the runtime's flow: the impl's own where it writes one, else `next`, then
+    /// `try_fold` of the rest from it.
+    public func tryReduce<Stop>(_ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>) throws(Panic)
+        -> Flow<Item?, Stop>
+    {
+        if let own = try ownTryReduce(reducer) { return own }
+        guard let first = try next() else { return .proceed(nil) }
+        switch try tryFold(first, reducer) {
+        case .proceed(let reduced): return .proceed(reduced)
+        case .stop(let stop): return .stop(stop)
+        }
+    }
+
+    /// `try_find` whose predicate gives an `Option`: the first item it holds of, nothing at a
+    /// `None`.
+    public func tryFindOption(_ predicate: (Item) throws(Panic) -> Swift.Bool?) throws(Panic) -> Item?? {
+        let flow = try tryFind { (item: Item) throws(Panic) -> Flow<Swift.Bool, Void> in
+            guard let holds = try predicate(item) else { return .stop(()) }
+            return .proceed(holds)
+        }
+        switch flow {
+        case .proceed(let found): return .some(found)
+        case .stop: return nil
         }
     }
 
@@ -28,33 +59,26 @@ extension Iter {
     public func tryFindResult<Failure>(_ predicate: (Item) throws(Panic) -> RustResult<Swift.Bool, Failure>)
         throws(Panic) -> RustResult<Item?, Failure>
     {
-        let flow = try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, RustResult<Item?, Failure>> in
-            switch try guarding(item, { () throws(Panic) in try predicate(item) }) {
-            case .ok(true):
-                return .stop(.ok(item))
-            case .ok(false):
-                try discard(item)
-                return .proceed(())
-            case .err(let failure):
-                try discard(item)
-                return .stop(.err(failure))
+        let flow = try tryFind { (item: Item) throws(Panic) -> Flow<Swift.Bool, Failure> in
+            switch try predicate(item) {
+            case .ok(let holds): return .proceed(holds)
+            case .err(let failure): return .stop(failure)
             }
         }
         switch flow {
-        case .proceed: return .ok(nil)
-        case .stop(let found): return found
+        case .proceed(let found): return .ok(found)
+        case .stop(let failure): return .err(failure)
         }
     }
 
     /// `try_reduce` whose reducer gives an `Option`: the items reduced, nothing at a `None`.
     public func tryReduceOption(_ reducer: (Item, Item) throws(Panic) -> Item?) throws(Panic) -> Item?? {
-        guard let first = try next() else { return .some(nil) }
-        let flow = try tryFold(first) { (accumulated: Item, item: Item) throws(Panic) -> Flow<Item, Void> in
+        let flow = try tryReduce { (accumulated: Item, item: Item) throws(Panic) -> Flow<Item, Void> in
             guard let reduced = try reducer(accumulated, item) else { return .stop(()) }
             return .proceed(reduced)
         }
         switch flow {
-        case .proceed(let reduced): return .some(.some(reduced))
+        case .proceed(let reduced): return .some(reduced)
         case .stop: return nil
         }
     }
@@ -63,8 +87,7 @@ extension Iter {
     public func tryReduceResult<Failure>(_ reducer: (Item, Item) throws(Panic) -> RustResult<Item, Failure>)
         throws(Panic) -> RustResult<Item?, Failure>
     {
-        guard let first = try next() else { return .ok(nil) }
-        let flow = try tryFold(first) { (accumulated: Item, item: Item) throws(Panic) -> Flow<Item, Failure> in
+        let flow = try tryReduce { (accumulated: Item, item: Item) throws(Panic) -> Flow<Item, Failure> in
             switch try reducer(accumulated, item) {
             case .ok(let reduced): return .proceed(reduced)
             case .err(let failure): return .stop(failure)

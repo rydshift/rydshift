@@ -410,7 +410,9 @@ impl OptionResultFunction {
             | Self::OptionTakeIf
             | Self::OptionUnzip
             | Self::ResultIterMut
-            | Self::ResultCloned => Drops::Nothing,
+            | Self::ResultCloned
+            | Self::TryBranch
+            | Self::TryFromResidual => Drops::Nothing,
         }
     }
 }
