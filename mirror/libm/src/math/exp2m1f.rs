@@ -5,7 +5,7 @@
  * Approximate CORE-MATH commit: 8ea8ea35c518d06b72de4cf1d528e7a2d16f104c
  */
 
-use super::support::{cold_path, CastFrom, CastInto, Float, Int};
+use super::support::{CastFrom, CastInto, Float, Int, cold_path};
 
 /// Base-2 exponential minus one (f32).
 ///

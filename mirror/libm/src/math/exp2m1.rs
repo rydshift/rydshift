@@ -6,7 +6,7 @@
  */
 
 use super::ldexp;
-use super::support::{cold_path, CastFrom, CastInto, Float, Int};
+use super::support::{CastFrom, CastInto, Float, Int, cold_path};
 
 const LN2H: f64 = hf64!("0x1.62e42fefa39efp-1");
 const LN2L: f64 = hf64!("0x1.abc9e3b39803fp-56");
@@ -68,7 +68,7 @@ fn cr_exp2m1(x: f64) -> f64 {
             let (hi, lo) = a_mul(LN2H, x);
             let lo = LN2L.fma(x, lo);
             let h2 = hi + lo; // round to 53-bit precision
-                              // scale back, hoping to avoid double rounding
+            // scale back, hoping to avoid double rounding
             let h2 = h2 * hf64!("0x1p-106");
 
             // now subtract back h2 * 2^106 from hi to get the correction term
@@ -661,8 +661,8 @@ fn exp_2(x: f64) -> (f64, f64) {
     let k = (x * hf64!("0x1p12")).roundeven();
     // since |x| <= 745 we have k <= 3051520
     let yh = (-k).fma(hf64!("0x1p-12"), x); // exact, |yh| <= 2^-13
-                                            // now x = k + yh, thus 2^x = 2^k * 2^yh, and we multiply yh by log(2)
-                                            // to use the accurate path of exp()
+    // now x = k + yh, thus 2^x = 2^k * 2^yh, and we multiply yh by log(2)
+    // to use the accurate path of exp()
     let (yh, yl) = s_mul(yh, LN2H, LN2L);
 
     // Note: k is an integer, this is just a conversion.

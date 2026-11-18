@@ -31,4 +31,9 @@ await Deno.remove(target, { recursive: true }).catch((error) => {
 });
 await Deno.mkdir(target, { recursive: true });
 for (const name of COPIED) await copy(`${source}/${name}`, `${target}/${name}`);
+// The copy stays as the toolchain wrote it, which the workspace's formatting would rewrite.
+await Deno.writeTextFile(
+  `${target}/rustfmt.toml`,
+  "# The toolchain's own libm, kept as it wrote it: `tooling/generate-libm.ts` copies it.\ndisable_all_formatting = true\n",
+);
 console.log(`copied the libm of ${sysroot} into mirror/libm`);

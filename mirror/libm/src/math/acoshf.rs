@@ -1,4 +1,4 @@
-use super::{log1pf, logf, sqrtf, Float};
+use super::{Float, log1pf, logf, sqrtf};
 
 const LN2: f32 = 0.693147180559945309417232121458176568;
 
