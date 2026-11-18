@@ -1,7 +1,7 @@
 //! Binary operators.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, UnaryOperator};
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::operator::{BinaryOp, Overflow};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
@@ -45,10 +45,11 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             other => other,
         };
-        // An integer's own operator under `integers = "unchecked"` is JavaScript's, whatever trait
-        // proves it.
-        let proof = proof.filter(|_| {
-            !(self.decided().overflow == Overflow::Unchecked && matches!(operand_ty, Type::Int(_)))
+        // A builtin operator on a primitive calls no trait method, so it is the operator itself
+        // (an integer's checked through the runtime's method) whatever impl proves it.
+        let proof = proof.filter(|proof| {
+            matches!(proof.source, ProofSource::Local(_))
+                || !matches!(operand_ty, Type::Bool | Type::Int(_) | Type::Float(_))
         });
         if matches!(operand_ty, Type::Function { .. }) && matches!(op, BinaryOp::Eq | BinaryOp::Ne)
         {
