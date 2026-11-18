@@ -1,9 +1,10 @@
 // The threads of an island compiled for threads, and what they and the spawner tell each other.
 // Each thread runs in a worker of its own, an instance of the island over the memory they all
-// share. A worker is started by the spawner, a worker that never waits: a page starts a worker
-// only while the thread that asked can go back to its event loop, and a thread that asks for
-// one is about to wait for it to run. Nothing here starts a worker, so a thread's worker,
-// which imports this, starts none of its own: `spawning.ts` starts the spawner.
+// share. A thread's worker is started by the spawner, a worker that never waits: a page starts a
+// worker only while the thread that asked can go back to its event loop, and a thread that asks
+// for one is about to wait for it to run. Where there is a process, a worker starts whatever its
+// maker does, so the program's thread starts its threads' workers itself (`spawning.ts`). Nothing
+// here starts a worker, so a thread's worker, which imports this, starts none of its own.
 
 import { abort, ProcessAbort } from "../io/io.ts";
 
@@ -26,10 +27,14 @@ export interface Shared {
 	control: Int32Array;
 }
 
-/** What the spawner is asked: to start, to start a thread, or that a thread ended or aborted. */
+/**
+ * What the spawner is asked: to start, to start a thread, to hear a thread the program's thread
+ * started, or that a thread ended or aborted.
+ */
 export type Request =
 	| { kind: "start"; shared: Shared; persistent: boolean }
 	| { kind: "spawn"; id: number; argument: bigint }
+	| { kind: "adopt"; port: MessagePort }
 	| { kind: "ended" }
 	| { kind: "aborted" };
 
@@ -56,6 +61,7 @@ export function request(data: unknown): Request {
 		if (data.kind === "spawn" && typeof data.id === "number" && typeof data.argument === "bigint") {
 			return { kind: "spawn", id: data.id, argument: data.argument };
 		}
+		if (data.kind === "adopt" && data.port instanceof MessagePort) return { kind: "adopt", port: data.port };
 		if (data.kind === "ended" || data.kind === "aborted") return { kind: data.kind };
 	}
 	throw new Error("the spawner of an island's threads was sent something it was never meant to be");

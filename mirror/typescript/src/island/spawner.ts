@@ -1,7 +1,8 @@
 // The worker that starts the workers of an island's threads. It never waits, so a worker it
-// starts runs whatever the thread that asked for it does next.
+// starts runs whatever the thread that asked for it does next. Every thread asks it for threads
+// of its own and tells it when it ends, through a port it holds.
 
-import { writeStderr } from "../io/io.ts";
+import { startThread } from "./thread-worker.ts";
 import { workerScope } from "./scope.ts";
 import { type Report, type Request, type Shared, type Start, aborted, ended, request } from "./threads.ts";
 
@@ -18,19 +19,18 @@ function relayAbort(): undefined {
 	aborted();
 }
 
+/** Hears what the thread at the other end of `port` asks. */
+function adopt(port: MessagePort): undefined {
+	port.onmessage = (event) => handle(request(event.data));
+}
+
 /** Starts the worker of the thread `id`, which runs from `argument`. */
 function spawn(id: number, argument: bigint): undefined {
 	if (running === undefined) throw new Error("the spawner of an island's threads was asked for a thread before it started");
-	const worker = new Worker(new URL("./thread.js", import.meta.url), { type: "module" });
-	worker.onerror = (event) => {
-		event.preventDefault();
-		writeStderr(`rydshift: the worker of a thread of the island failed: ${event.message}\n`);
-		relayAbort();
-	};
 	const channel = new MessageChannel();
-	channel.port1.onmessage = (event) => handle(request(event.data));
+	adopt(channel.port1);
 	const start: Start = { shared: running.shared, id, argument, port: channel.port2 };
-	worker.postMessage(start, [channel.port2]);
+	startThread(start, relayAbort);
 }
 
 function handle(asked: Request): undefined {
@@ -39,6 +39,8 @@ function handle(asked: Request): undefined {
 		tell({ kind: "ready" });
 	} else if (asked.kind === "spawn") {
 		spawn(asked.id, asked.argument);
+	} else if (asked.kind === "adopt") {
+		adopt(asked.port);
 	} else if (asked.kind === "aborted") {
 		relayAbort();
 	} else if (running !== undefined && ended(running)) {

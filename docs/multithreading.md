@@ -49,10 +49,12 @@ makes of it asks for a view large enough (`island/memory.ts`).
 ### Who starts a thread's worker
 
 A thread that spawns another is usually about to wait for it, and a page starts a worker only
-once the thread that made it goes back to its event loop. So no thread starts a worker itself:
-each asks the spawner (`island/spawner.ts`), a worker that never waits, through a port. Where
-there is a process, a worker starts whatever its maker does next, and the spawner runs only
-while a thread does, so that it keeps no process alive: the count of running threads is a word
+once the thread that made it goes back to its event loop. So no thread of an island starts a
+worker itself: each asks the spawner (`island/spawner.ts`), a worker that never waits, through
+a port. Where there is a process, a worker starts whatever its maker does next, so the
+program's thread starts the workers of the threads it spawns itself, as a worker started by a
+worker can take far longer to begin (Deno's take a second), and hands the spawner the port of
+each. The spawner runs only while a thread does, so that it keeps no process alive: the count of running threads is a word
 of shared memory, and the spawner closes itself by swapping that count from nought to closed,
 which the program's thread swaps back to start the next one. On a page the spawner starts with
 the island and runs as long as it does.

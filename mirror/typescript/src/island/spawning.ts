@@ -1,8 +1,10 @@
-// The spawner of an island's threads, as the program's thread starts it. Only the program's
-// side imports this: a thread's worker that did would be a worker that starts the spawner,
-// which starts it, which no bundler follows.
+// The spawner of an island's threads, as the program's thread starts it, and where there is a
+// process the workers of the threads the program's thread spawns. Only the program's side
+// imports this: a thread's worker that did would be a worker that starts the spawner, which
+// starts it, which no bundler follows.
 
-import { AGAIN, aborted, CLOSED, LIVE, nextId, report, type Request, type Shared } from "./threads.ts";
+import { startThread } from "./thread-worker.ts";
+import { AGAIN, aborted, CLOSED, LIVE, nextId, report, type Request, type Shared, type Start } from "./threads.ts";
 
 /** The spawner as the program's thread holds it, which starts it. */
 export class Spawner {
@@ -54,8 +56,19 @@ export function spawnFromProgram(spawner: Spawner, argument: bigint): number {
 		}
 		if (Atomics.compareExchange(spawner.shared.control, LIVE, live, live + 1) === live) break;
 	}
-	const message: Request = { kind: "spawn", id, argument };
-	spawner.worker?.postMessage(message);
+	if (spawner.persistent) {
+		const message: Request = { kind: "spawn", id, argument };
+		spawner.worker?.postMessage(message);
+		return id;
+	}
+	// A process starts a worker whatever its maker does next, so the thread's worker is started
+	// here, not by the spawner: a worker a worker starts can take far longer to begin. The spawner
+	// hears the thread, which asks it for threads of its own and tells it when it ends.
+	const channel = new MessageChannel();
+	const adopt: Request = { kind: "adopt", port: channel.port1 };
+	spawner.worker?.postMessage(adopt, [channel.port1]);
+	const start: Start = { shared: spawner.shared, id, argument, port: channel.port2 };
+	startThread(start, aborted);
 	return id;
 }
 
