@@ -1,7 +1,7 @@
 //! What a record holds beside its methods: an error's absent source, the impl's constants, the
 //! glue and records of its associated types, its supertraits' records and a `Copy` impl's clone.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Impl;
@@ -27,6 +27,7 @@ impl<'a> TsCodegen<'_, 'a> {
         runtime_supertraits: &[&TraitRef],
         span: SpanId,
         properties: &mut Vec<(String, JsExpression<'a>)>,
+        getters: &mut Vec<(String, TSType<'a>, JsExpression<'a>)>,
     ) -> Option<()> {
         // An error has no source where its impl of `Error` does not give one.
         if trait_ref.trait_id == TraitId::Std(StdTrait::Error)
@@ -48,8 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
 
-        // A `Try` is made of its residual by its `FromResidual` of it, which `Try` requires, and a
-        // `Residual` holds the record of the `Try` of what its family goes on with.
+        // A `Try` is made of its residual by its `FromResidual` of it, which `Try` requires.
         if trait_ref.trait_id == TraitId::Std(StdTrait::Try) {
             let from_residual = implementation
                 .trait_bounds
@@ -68,21 +68,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 "fromResidual".to_string(),
                 self.js.member(record, "fromResidual"),
             ));
-        }
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Residual) {
-            let tried = implementation
-                .associated_types
-                .iter()
-                .flat_map(|associated| &associated.proofs)
-                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Try));
-            let Some(tried) = tried else {
-                self.error(
-                    span,
-                    "rydshift: an impl of `Residual` without the proof of its `TryType`'s `Try`",
-                );
-                return None;
-            };
-            properties.push(("tryType_0".to_string(), self.trait_record(tried, span)?));
         }
         for constant in &implementation.associated_constants {
             let symbol = self.krate.symbols.get(constant.symbol)?;
@@ -117,6 +102,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     .supertraits
                     .iter()
                     .filter(|nested| runtime_bound(nested.trait_ref.trait_id))
+                    // A `Try` record holds its `FromResidual`'s member itself.
+                    .filter(|nested| {
+                        !(proof.trait_ref.trait_id == TraitId::Std(StdTrait::Try)
+                            && nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromResidual))
+                    })
                     .map(|nested| {
                         Some((
                             self.trait_record_member(nested.trait_ref.trait_id, span)?,
@@ -127,10 +117,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 if !supertraits.is_empty() {
                     record = self.js.object_with_spread(record, supertraits);
                 }
-                properties.push((
-                    self.associated_bound_member_name(&associated.id, bound_index)?,
-                    record,
-                ));
+                let member = self.associated_bound_member_name(&associated.id, bound_index)?;
+                // `Try`'s residual is a `Residual` whose family's `Try` is the impl's again: each
+                // record reads the other once it is read, typed as its bound says.
+                if matches!(
+                    trait_ref.trait_id,
+                    TraitId::Std(StdTrait::Try | StdTrait::Residual)
+                ) {
+                    getters.push((member, self.std_dictionary_type(&proof.trait_ref), record));
+                } else {
+                    properties.push((member, record));
+                }
             }
         }
         for (index, supertrait) in runtime_supertraits.iter().enumerate() {

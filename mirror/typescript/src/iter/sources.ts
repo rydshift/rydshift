@@ -1,3 +1,4 @@
+import type { Location } from "../lang/location.ts";
 import { narrow } from "../num/integer/crossing.ts";
 import type { Clone, Default } from "../lang/traits.ts";
 import type { Dyn } from "../lang/index.ts";
@@ -271,10 +272,12 @@ function ownConsumers<I, T, P extends number | bigint>(
     ...(rposition === undefined ? {} : { rposition: (target: I, predicate: (value: T) => boolean) => indexed(rposition(target, predicate)) }),
     ...(nthBack === undefined ? {} : { nthBack: (target: I, index: number) => nthBack(target, widened(index)) }),
     ...(findMap === undefined ? {} : { findMap: findMap.bind(record) }),
-    ...(advanceBy === undefined ? {} : { advanceBy: (target: I, count: number) => left(advanceBy(target, widened(count))) }),
+    ...(advanceBy === undefined
+      ? {}
+      : { advanceBy: (target: I, count: number, at?: Location) => left(advanceBy(target, widened(count), at)) }),
     ...(advanceBackBy === undefined
       ? {}
-      : { advanceBackBy: (target: I, count: number) => left(advanceBackBy(target, widened(count))) }),
+      : { advanceBackBy: (target: I, count: number, at?: Location) => left(advanceBackBy(target, widened(count), at)) }),
   };
 }
 

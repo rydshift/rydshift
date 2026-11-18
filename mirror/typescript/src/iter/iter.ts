@@ -102,8 +102,8 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
    * and `nth_back` step past what they skip by: how many of `count` it could not step past, where
    * it could not step past them all.
    */
-  advanceBy?(iterator: I, count: P): Result<undefined, P>;
-  advanceBackBy?(iterator: I, count: P): Result<undefined, P>;
+  advanceBy?(iterator: I, count: P, at?: Location): Result<undefined, P>;
+  advanceBackBy?(iterator: I, count: P, at?: Location): Result<undefined, P>;
   findMap?<U>(iterator: I, mapper: (value: T) => Option<U>): Option<U>;
   /** The glue of its items, where they have some, which generic code drops them with. */
   readonly Item_drop?: ((value: T) => void) | undefined;
@@ -180,8 +180,8 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly maxBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
   readonly minBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
   readonly nthBack?: ErasedCall<[unknown, P], Option<T>> | undefined;
-  readonly advanceBy?: ErasedCall<[unknown, P], Result<undefined, P>> | undefined;
-  readonly advanceBackBy?: ErasedCall<[unknown, P], Result<undefined, P>> | undefined;
+  readonly advanceBy?: ErasedCall<[unknown, P, Location?], Result<undefined, P>> | undefined;
+  readonly advanceBackBy?: ErasedCall<[unknown, P, Location?], Result<undefined, P>> | undefined;
   findMap?<U>(iterator: unknown, mapper: (value: T) => Option<U>): Option<U>;
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
@@ -397,8 +397,12 @@ export abstract class Iter<T> implements Iterable<T> {
     throw new TypeError("itemAt requires an iterator read by position");
   }
 
-  /** `advance_by`: what is left of `count` once it has stepped past as many as it holds, each dropped. */
-  advanceBy(count: number, dropItem?: (value: T) => void): number {
+  /**
+   * `advance_by`: what is left of `count` once it has stepped past as many as it holds, each
+   * dropped. `_at` is where the standard library calls it, which an impl's own that tracks its
+   * caller reports.
+   */
+  advanceBy(count: number, dropItem?: (value: T) => void, _at?: Location): number {
     for (let taken = 0; taken < count; taken += 1) {
       const value = this.next();
       if (!isPresent(value)) return count - taken;
@@ -407,7 +411,7 @@ export abstract class Iter<T> implements Iterable<T> {
     return 0;
   }
 
-  advanceBackBy(count: number, dropItem?: (value: T) => void): number {
+  advanceBackBy(count: number, dropItem?: (value: T) => void, _at?: Location): number {
     for (let taken = 0; taken < count; taken += 1) {
       const value = pullBack(this);
       if (!isPresent(value)) return count - taken;
@@ -418,12 +422,14 @@ export abstract class Iter<T> implements Iterable<T> {
 
   /** The item `index` places on, each one before it dropped with `dropItem` or as the source would. */
   nth(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.advanceBy(index, dropItem) === 0 ? this.next() : null;
+    return this.advanceBy(index, dropItem, stdLocations().iterators.iteratorNthAdvanceBy) === 0 ? this.next() : null;
   }
 
   /** As `nth`, from the back. */
   nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.advanceBackBy(index, dropItem) === 0 ? pullBack(this) : null;
+    return this.advanceBackBy(index, dropItem, stdLocations().iterators.iteratorNthBackAdvanceBackBy) === 0
+      ? pullBack(this)
+      : null;
   }
 
   /** `count`; `at` is where it is called, which an infinite iterator panics at. */
@@ -1027,15 +1033,15 @@ export class RecordIter<I, T> extends Iter<T> {
     return this.record.nth === undefined ? super.nth(index, dropItem) : this.record.nth(this.iterator, index);
   }
   /** The iterator's own `advance_by`, or Rust's, which Rust's `nth` steps past what it skips by. */
-  override advanceBy(count: number, dropItem?: (value: T) => void): number {
+  override advanceBy(count: number, dropItem?: (value: T) => void, at?: Location): number {
     if (this.record.advanceBy === undefined) return super.advanceBy(count, dropItem);
-    const stepped = this.record.advanceBy(this.iterator, count);
+    const stepped = this.record.advanceBy(this.iterator, count, at);
     return stepped.ok ? 0 : stepped.error;
   }
   /** The iterator's own `advance_back_by`, or Rust's, which Rust's `nth_back` steps by. */
-  override advanceBackBy(count: number, dropItem?: (value: T) => void): number {
+  override advanceBackBy(count: number, dropItem?: (value: T) => void, at?: Location): number {
     if (this.record.advanceBackBy === undefined) return super.advanceBackBy(count, dropItem);
-    const stepped = this.record.advanceBackBy(this.iterator, count);
+    const stepped = this.record.advanceBackBy(this.iterator, count, at);
     return stepped.ok ? 0 : stepped.error;
   }
   override drop(): undefined {

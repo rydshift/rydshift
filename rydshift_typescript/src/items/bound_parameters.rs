@@ -41,6 +41,16 @@ impl<'a> TsCodegen<'_, 'a> {
         if !bound.mentions_parameters() {
             return None;
         }
+        self.dictionary_parameter(index, bound)
+    }
+
+    /// The parameter of index `index` that a dictionary of `bound` is handed as, of the types
+    /// `bound` names, whether or not they are parameters.
+    pub(crate) fn dictionary_parameter(
+        &self,
+        index: usize,
+        bound: &TraitRef,
+    ) -> Option<JsParam<'a>> {
         let name = Positional::Dictionary.name(index);
         let ty = match bound.trait_id {
             TraitId::Std(StdTrait::Copy) => {

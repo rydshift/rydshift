@@ -163,3 +163,25 @@ impl TsCodegen<'_, '_> {
         None
     }
 }
+
+/// `trait_ref`, a bound of a standard trait's declaration of a method whose own parameters are
+/// `own`'s, at `selected`, the trait's impl: its `Self` the impl's type, and each other
+/// parameter of the trait's the impl's argument in its place, after `Self`.
+pub(super) fn substitute_standard_trait_ref(
+    trait_ref: &TraitRef,
+    own: &Generics,
+    selected: &TraitRef,
+) -> TraitRef {
+    trait_ref.map_types(|ty| {
+        ty.with_parameters(&|parameter| {
+            if parameter.is_self {
+                return Some(selected.self_ty.clone());
+            }
+            if own.params.iter().any(|param| param.id == *parameter) {
+                return None;
+            }
+            let argument = usize::try_from(parameter.index).ok()?.checked_sub(1)?;
+            selected.arguments.get(argument).cloned()
+        })
+    })
+}

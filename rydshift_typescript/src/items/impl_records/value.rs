@@ -22,7 +22,9 @@ use crate::runtime::{RuntimeType, RuntimeValue};
 use crate::types::boxed::boxed_mutable_reference;
 
 use super::member_bounds::std_member_contract;
-use crate::items::substitutions::{substitute_self, substitute_trait_ref, substitute_trait_type};
+use crate::items::substitutions::{
+    substitute_self, substitute_standard_trait_ref, substitute_trait_ref, substitute_trait_type,
+};
 
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
 /// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
@@ -123,10 +125,39 @@ impl<'a> TsCodegen<'_, 'a> {
                 .or(contract.as_ref())
                 .map(|declaration| own_named(declaration, &function.generics));
             let member_generics = renamed.as_ref().unwrap_or(&function.generics);
+            // What the declaration's bounds name of the trait's `Self` and parameters is the
+            // impl's.
+            // `Self`'s associated types are what the impl gives them, and what the standard
+            // library's impls of `Try` give is written as its type.
+            let at_impl = |bound: &TraitRef| {
+                let substituted = match trait_item {
+                    Some(declaration) => substitute_trait_ref(bound, declaration, trait_ref),
+                    None => substitute_standard_trait_ref(bound, &function.generics, trait_ref),
+                };
+                substituted.map_types(|ty| {
+                    standard_projections(&ty.replaced(&|part| {
+                        let Type::Projection {
+                            trait_ref: projected,
+                            associated,
+                        } = part
+                        else {
+                            return None;
+                        };
+                        if **projected != *trait_ref {
+                            return None;
+                        }
+                        implementation
+                            .associated_types
+                            .iter()
+                            .find(|value| value.id == *associated)
+                            .map(|value| value.ty.clone())
+                    }))
+                })
+            };
             let own = self
                 .member_generics(
                     member_generics,
-                    &TraitRef::clone,
+                    &at_impl,
                     implementation.generics.bounds.len(),
                     impl_glue,
                     &self.met_required(function.symbol),
@@ -288,38 +319,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     member_generics,
                     &selected_bound,
                     implementation.generics.bounds.len(),
-                    &|candidate| {
-                        // A standard trait declares its bounds of its own `Self`, which the impl
-                        // writes as its type.
-                        let substituted = match trait_item {
-                            Some(declaration) => {
-                                substitute_trait_ref(candidate, declaration, trait_ref)
-                            }
-                            None => {
-                                candidate.map_types(|ty| substitute_self(ty, &trait_ref.self_ty))
-                            }
-                        };
-                        // `Self`'s associated types are what the impl gives them.
-                        substituted.map_types(|ty| {
-                            standard_projections(&ty.replaced(&|part| {
-                                let Type::Projection {
-                                    trait_ref: projected,
-                                    associated,
-                                } = part
-                                else {
-                                    return None;
-                                };
-                                if **projected != *trait_ref {
-                                    return None;
-                                }
-                                implementation
-                                    .associated_types
-                                    .iter()
-                                    .find(|value| value.id == *associated)
-                                    .map(|value| value.ty.clone())
-                            }))
-                        })
-                    },
+                    &at_impl,
                     span,
                 ) else {
                     self.error(
@@ -467,13 +467,15 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
 
+        let mut getters = Vec::new();
         self.record_extras(
             implementation,
             trait_ref,
             runtime_supertraits,
             span,
             &mut properties,
+            &mut getters,
         )?;
-        Some(self.js.object(properties))
+        Some(self.js.object_with_getters(properties, getters))
     }
 }

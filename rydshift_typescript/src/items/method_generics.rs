@@ -138,8 +138,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 .bounds
                 .iter()
                 .enumerate()
+                // Whether a bound takes a dictionary is the declaration's, the same at every
+                // instance, which the dictionary's type is written at.
+                .filter(|(_, bound)| bound.mentions_parameters())
                 .filter_map(|(index, bound)| {
-                    self.bound_dictionary(first_dictionary.saturating_add(index), &selected(bound))
+                    self.dictionary_parameter(
+                        first_dictionary.saturating_add(index),
+                        &selected(bound),
+                    )
                 })
                 .collect(),
             required: self.bind_required(required),

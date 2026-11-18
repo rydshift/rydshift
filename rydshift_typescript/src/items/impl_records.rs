@@ -59,13 +59,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 }));
         }
-        // What the impls of the trait's own bounds, its supertraits among them, fix their
-        // associated types at, so the records of those bounds name the types they hold.
+        // What the impls of the trait's own bounds, its supertraits among them, and of the bounds
+        // of its associated types fix their associated types at, so the records of those bounds
+        // name the types they hold.
         self.projections.borrow_mut().extend(
             implementation
                 .trait_bounds
                 .iter()
                 .flatten()
+                .chain(
+                    implementation
+                        .associated_types
+                        .iter()
+                        .flat_map(|associated| &associated.proofs),
+                )
                 .filter_map(|proof| match proof.source {
                     ProofSource::Local(symbol) => {
                         Some((proof, self.index.implementation_of(symbol)?))

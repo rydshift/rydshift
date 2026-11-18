@@ -16,7 +16,7 @@ import type { Cow } from "../borrow/cow.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
-import { ArrayIter, Iter, isPresent, owning } from "./iter.ts";
+import { ArrayIter, Iter, isPresent, owning, stop as stopFlow } from "./iter.ts";
 import { type Buffer, capacityOverflow, full, inPlaceCap, made, minimumNonZeroCap, reserved } from "../vec/capacity.ts";
 import { fold } from "./consumers.ts";
 import { of } from "./sources.ts";
@@ -267,12 +267,19 @@ function collectFallible<T, U, R, C>(
 ): { readonly stopped: false; readonly built: C } | { readonly stopped: true; readonly residual: R } {
   let stop: { readonly residual: R } | undefined;
   try {
+    // Each payload is taken as Rust's `GenericShunt` takes it: by a `try_fold` of the source,
+    // which the item it gives stops, as an impl's own `try_fold` sees.
     while (stop === undefined) {
-      const next = self.next();
-      if (!isPresent(next)) break;
-      const item = step(unwrapSome(next));
-      if (item.stops) stop = { residual: item.residual };
-      else collector.add(item.value);
+      const pulled = self.tryFold<undefined, { readonly value: U } | undefined>(undefined, (_, item) => {
+        const stepped = step(item);
+        if (stepped.stops) {
+          stop = { residual: stepped.residual };
+          return stopFlow(undefined);
+        }
+        return stopFlow({ value: stepped.value });
+      });
+      if (pulled.tag === "Continue" || pulled[0] === undefined) break;
+      collector.add(pulled[0].value);
     }
   } catch (error) {
     unwinding(error, () => withCleanup(() => self.drop(), () => collector.abandon()));

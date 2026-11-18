@@ -242,6 +242,38 @@ impl<'a> Js<'a> {
         Expression::new_object_expression(SPAN, properties, self)
     }
 
+    /// An object literal with plain `key: value` properties, then `get key(): type { return
+    /// value; }` getters, which read what they give only once the object is read.
+    pub fn object_with_getters(
+        &self,
+        properties: impl IntoIterator<Item = (String, Expression<'a>)>,
+        getters: impl IntoIterator<Item = (String, TSType<'a>, Expression<'a>)>,
+    ) -> Expression<'a> {
+        let mut all: Vec<_> = properties
+            .into_iter()
+            .map(|(key, value)| self.property(&key, value))
+            .collect();
+        all.extend(getters.into_iter().map(|(key, ty, value)| {
+            let getter = self.function_expr(super::Function {
+                type_params: Vec::new(),
+                params: Vec::new(),
+                return_type: ty,
+                body: vec![self.ret(Some(value))],
+            });
+            ObjectPropertyKind::new_object_property(
+                SPAN,
+                PropertyKind::Get,
+                self.property_key(&key),
+                getter,
+                false,
+                false,
+                false,
+                self,
+            )
+        }));
+        Expression::new_object_expression(SPAN, self.vec(all), self)
+    }
+
     /// `{ ...first, ...second, ... }`.
     pub fn object_of_spreads(&self, bases: Vec<Expression<'a>>) -> Expression<'a> {
         let properties = bases
