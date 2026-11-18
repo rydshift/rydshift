@@ -90,10 +90,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
-        let identity = GenericArgs::identity_for_item(self.resolver.tcx, def_id);
+        let tcx = self.resolver.tcx;
+        let identity = GenericArgs::identity_for_item(tcx, def_id);
+        // Its bounds name the trait's associated types of the receiver, which the call's types
+        // give.
+        let instantiated = self
+            .resolver
+            .provided_trait_refs(def_id, generic_args, span)
+            .into_iter()
+            .map(|trait_ref| {
+                tcx.try_normalize_erasing_regions(
+                    self.typing_env,
+                    rustc_middle::ty::Unnormalized::new_wip(trait_ref),
+                )
+                .unwrap_or(trait_ref)
+            })
+            .collect();
         self.proofs_of(
-            self.resolver
-                .provided_trait_refs(def_id, generic_args, span),
+            instantiated,
             self.resolver.provided_trait_refs(def_id, identity, span),
             span,
         )

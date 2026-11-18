@@ -4,8 +4,8 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rustc_span::sym;
 use rydshift_ir::call::{
-    Call, CallItem, ProofSource, RangeBoundsMethod, StdTraitMethod, StdTraitMethodName, TraitId,
-    TraitMethodId,
+    Call, CallItem, Proof, ProofSource, RangeBoundsMethod, StdTraitMethod, StdTraitMethodName,
+    TraitId, TraitMethodId,
 };
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
@@ -13,6 +13,7 @@ use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
@@ -154,10 +155,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut proof = self.selected_proof(selected, span);
         // `Iterator::collect` is proved for the iterator it is called on. An iterator
         // of this crate, or one behind a bound, keeps that proof: it says how the
-        // iterator yields. The collection it is gathered into is a standard one.
-        let yields = (self.resolver.tcx.get_diagnostic_item(sym::Iterator) == Some(trait_def)
-            && !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin))
-        .then(|| proof.clone());
+        // iterator yields, also where a `&mut` or a box of it is collected. The
+        // collection it is gathered into is a standard one.
+        let yields = (self.resolver.tcx.get_diagnostic_item(sym::Iterator) == Some(trait_def))
+            .then(|| yielding(&proof))
+            .flatten();
         if yields.is_some() {
             proof.source = ProofSource::Standard;
         }
@@ -256,4 +258,45 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             arguments: self.std_arguments(def_id, generic_args, site, operands),
         })
     }
+}
+
+/// The proof of how the iterator `proof` proves yields, where it is of the crate's or a bound's:
+/// `proof` itself, or the one a standard impl for a `&mut` or a box of it forwards to.
+fn yielding(proof: &Proof) -> Option<Proof> {
+    if !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) {
+        return Some(proof.clone());
+    }
+    let forwarded = match &proof.trait_ref.self_ty {
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } => pointee.as_ref(),
+        Type::Std(StdType::Box, held) => held.first()?,
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => return None,
+    };
+    proof
+        .nested
+        .iter()
+        .filter(|nested| {
+            nested.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                && nested.trait_ref.self_ty == *forwarded
+        })
+        .find_map(yielding)
 }

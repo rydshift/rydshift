@@ -389,6 +389,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Extend
                     | StdTrait::Termination
                     | StdTrait::RangeBounds
+                    | StdTrait::Try
+                    | StdTrait::FromResidual
+                    | StdTrait::Residual
             )
         ) || self.resolver.is_user(trait_id)
     }
