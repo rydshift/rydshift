@@ -171,6 +171,15 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error_unplaced("rydshift: a function with no place in the source");
             return None;
         };
+        // A fold an impl writes its own of takes its folder as the runtime's requirement does,
+        // for the call alone, which Rust's types say it cannot outlive.
+        let folding = match member {
+            Member::TraitImpl { trait_id, .. } => folds::overridden(trait_id, &rust_name).is_some(),
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => false,
+        };
         let mut witnesses = self.type_parameters(&function.generics);
         let parent = match member {
             Member::Module => None,
@@ -344,7 +353,7 @@ impl<'ir> SwiftCodegen<'ir> {
             ));
             layers.push(Layer::bindings(bound.bindings));
             swift_params.push(Param {
-                escaping: self.try_fold.borrow().is_none(),
+                escaping: !folding,
                 label: None,
                 name,
                 ty,

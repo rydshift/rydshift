@@ -18,7 +18,8 @@ impl<'ir> SwiftCodegen<'ir> {
     /// The requirement of the protocol of `trait_item` `method` is: generic at the method's own
     /// type parameters and the witnesses of its bounds, numbered after the trait's as a default
     /// method numbers them, then handed the drop of each of its own type parameters whose values
-    /// it may drop, so an impl's method and the default both meet it.
+    /// it may drop and of what its own bounds give, so an impl's method and the default both meet
+    /// it.
     pub(in crate::items) fn requirement(
         &self,
         method: &TraitMethod,
@@ -59,6 +60,13 @@ impl<'ir> SwiftCodegen<'ir> {
         for param in &dropped {
             witnesses.add_drop_glue(&param.id, self.parameter_name(&param.id));
         }
+        // The glue of what its own bounds give, after the glue of its own parameters.
+        let projected = self.own_projected_drops(parent.bounds.len(), &method.generics);
+        let outer_projected = self.projected.replace(projected);
+        let projected_generics = self.projected_drop_generics(&mut witnesses, place);
+        let projected_params = self.projected_drop_params();
+        self.projected.replace(outer_projected);
+        projected_generics?;
         let (const_generics, const_requirements) =
             self.const_generics(method.generics.params.iter(), place)?;
         witnesses.generics.extend(const_generics);
@@ -106,6 +114,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 inout: false,
             });
         }
+        params.extend(projected_params);
         if method.caller.handed() {
             params.push(Param {
                 escaping: true,

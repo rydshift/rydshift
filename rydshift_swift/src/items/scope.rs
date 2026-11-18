@@ -96,15 +96,32 @@ impl<'ir> SwiftCodegen<'ir> {
                     &projections,
                 )
             }
-            // A member of a witness drops what the impl's bounds give by the glue the witness holds.
+            // A member of a witness drops what the impl's bounds give by the glue the witness holds,
+            // and what its own give, where it meets a requirement, by the glue it is handed.
             Member::TraitImpl { implementation, .. } => self
                 .context
                 .index
                 .implementation(implementation)
-                .map(|implementation| self.witness_projected(implementation))
+                .map(|implementation| {
+                    let mut projected = self.witness_projected(implementation);
+                    if self.hands_own_projected(implementation, function) {
+                        projected.extend(self.own_projected_drops(
+                            implementation.generics.bounds.len(),
+                            &function.generics,
+                        ));
+                    }
+                    projected
+                })
                 .unwrap_or_default(),
-            // A default drops what the trait's bounds on `Self` give by the enum of its protocol.
-            Member::TraitDefault(trait_item) => self.default_projected(trait_item),
+            // A default drops what the trait's bounds on `Self` give by the enum of its protocol,
+            // and what its own give by the glue it is handed, as the requirement is.
+            Member::TraitDefault(trait_item) => {
+                let mut projected = self.default_projected(trait_item);
+                projected.extend(
+                    self.own_projected_drops(trait_item.generics.bounds.len(), &function.generics),
+                );
+                projected
+            }
         }
     }
 

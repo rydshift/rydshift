@@ -5,15 +5,12 @@
 // type of the family that holds no output: `Option<Infallible>`, `Result<Infallible, E>`.
 
 /// `Try` of `Value`: what it goes on with, `Output`, and what stops it, `Residual`, of which it is
-/// made again, as its `FromResidual` of its own residual does.
-public protocol TryWitness {
-    associatedtype Value
+/// made again: it is its own `FromResidual` of its own residual.
+public protocol TryWitness: FromResidualWitness {
     associatedtype Output
-    associatedtype Residual
     static func fromOutput(_ output: Output) -> Value
     /// The `ControlFlow` of what it goes on with or stops at, held as a `Result` is.
     static func branch(_ value: Value) -> RustResult<Output, Residual>
-    static func fromResidual(_ residual: Residual) -> Value
 }
 
 /// `FromResidual<Residual>` of `Value`.
@@ -21,6 +18,15 @@ public protocol FromResidualWitness {
     associatedtype Value
     associatedtype Residual
     static func fromResidual(_ residual: Residual) -> Value
+    /// `from_residual` of a call that hands its location, which an impl that tracks its caller,
+    /// as `Result`'s does, reports what it converts at.
+    static func fromResidual(_ residual: Residual, at location: Location) -> Value
+}
+
+extension FromResidualWitness {
+    public static func fromResidual(_ residual: Residual, at location: Location) -> Value {
+        fromResidual(residual)
+    }
 }
 
 /// `Residual<Output>` of `Value`: the type of its family that goes on with `Output`, `TryType`,
@@ -146,6 +152,13 @@ public enum FromResidualResult<T, Converting: FromWitness>: FromResidualWitness 
         case .err(let failure): return .err(Converting.from(failure))
         }
     }
+
+    public static func fromResidual(_ residual: Residual, at location: Location) -> Value {
+        switch residual {
+        case .ok(let never): switch never {}
+        case .err(let failure): return .err(Converting.from(failure, at: location))
+        }
+    }
 }
 
 /// `FromResidual<Result<Infallible, E>>` of `Poll<Result<T, F>>`: the error, ready.
@@ -156,6 +169,10 @@ public enum FromResidualPollResult<T, Converting: FromWitness>: FromResidualWitn
     public static func fromResidual(_ residual: Residual) -> Value {
         .ready(FromResidualResult<T, Converting>.fromResidual(residual))
     }
+
+    public static func fromResidual(_ residual: Residual, at location: Location) -> Value {
+        .ready(FromResidualResult<T, Converting>.fromResidual(residual, at: location))
+    }
 }
 
 /// `FromResidual<Result<Infallible, E>>` of `Poll<Option<Result<T, F>>>`: the error, ready.
@@ -165,6 +182,10 @@ public enum FromResidualPollOptionResult<T, Converting: FromWitness>: FromResidu
 
     public static func fromResidual(_ residual: Residual) -> Value {
         .ready(.some(FromResidualResult<T, Converting>.fromResidual(residual)))
+    }
+
+    public static func fromResidual(_ residual: Residual, at location: Location) -> Value {
+        .ready(.some(FromResidualResult<T, Converting>.fromResidual(residual, at: location)))
     }
 }
 

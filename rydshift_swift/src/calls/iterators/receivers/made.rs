@@ -1,7 +1,7 @@
 //! The iterator a value of a type is made into: its own, a borrow's, or the runtime's of a collection.
 
 use super::types::iterable_item;
-use super::{Borrow, Reading, elements};
+use super::{Borrow, Reached, Reading, elements};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
@@ -222,7 +222,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | Type::Host(_),
                 Borrow::Owned | Borrow::Shared | Borrow::Mutable,
             ) => {
-                let iterator = self.as_iter(value, ty, proofs, asked, span)?;
+                let iterator = self.as_iter(value, ty, proofs, asked, Reached::Reference, span)?;
                 // A `&mut` of an iterator of the standard library's is Rust's `&mut I`.
                 if matches!(borrow, Borrow::Mutable) && yielded(held).is_some() {
                     iterator.member("byRef").call(Vec::new())

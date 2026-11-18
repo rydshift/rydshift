@@ -20,7 +20,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use self::methods::Method;
 use self::owning::Called;
-use self::receivers::trait_proof;
+use self::receivers::{Reached, trait_proof};
 pub(in crate::calls) use self::receivers::{iterable_item, trait_proof_for};
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
@@ -148,11 +148,18 @@ impl<'ir> Lowering<'ir, '_> {
         if function == IterFunction::ByRef {
             return Some(receiver_value);
         }
+        // A method of `&mut self` is handed a `&mut` of its `Self`, the iterator itself.
+        let reached = if takes_by_value(function) {
+            Reached::Reference
+        } else {
+            Reached::Itself
+        };
         let mut iterator = self.as_iter(
             receiver_value,
             &receiver.ty,
             &call.proofs,
             Asked::ByType,
+            reached,
             span,
         )?;
         // A method that takes the iterator by value, called through a `&mut` of one of the

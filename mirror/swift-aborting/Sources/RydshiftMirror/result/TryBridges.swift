@@ -38,6 +38,11 @@ public enum TryAs<Bridged: TryWitness, AsValue, AsResidual>: TryWitness {
         let made = Bridged.fromResidual(unsafeBitCast(residual, to: Bridged.Residual.self))
         return unsafeBitCast(made, to: AsValue.self)
     }
+
+    public static func fromResidual(_ residual: AsResidual, at location: Location) -> AsValue {
+        let made = Bridged.fromResidual(unsafeBitCast(residual, to: Bridged.Residual.self), at: location)
+        return unsafeBitCast(made, to: AsValue.self)
+    }
 }
 
 /// `Residual<Bridged.Output>` of `AsValue`, whose family goes on as `AsTryType`: `Bridged`'s of

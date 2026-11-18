@@ -1,11 +1,16 @@
 // Iterators behind `&mut` that preserve the capabilities Rust forwards for `&mut I`.
 
-/// An iterator behind `&mut`, stepped through its `Iterator` witness.
+/// An iterator behind `&mut`, stepped through its `Iterator` witness. Where the call's `Self` is
+/// the iterator it borrows, which a method of `&mut self` is handed, `reachesOwn` says so, and
+/// the impl's own of those methods run; where it is the `&mut`, they are Rust's defaults over
+/// what the borrow forwards.
 public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
     let place: MutRef<Witness.Value>
+    let reachesOwn: Swift.Bool
 
-    public init(_ place: MutRef<Witness.Value>) {
+    public init(_ place: MutRef<Witness.Value>, reachesOwn: Swift.Bool = false) {
         self.place = place
+        self.reachesOwn = reachesOwn
     }
 
     override var programIterator: Any? { place }
@@ -29,7 +34,41 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryFold(place, initial, folder)
     }
+    override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) throws(Panic) -> Flow<Void, Stop>)
+        throws(Panic) -> Flow<Void, Stop>?
+    {
+        reachesOwn ? try Witness.tryForEach(place, visitor) : nil
+    }
+    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Item) throws(Panic) -> Flow<Swift.Bool, Stop>)
+        throws(Panic) -> Flow<Witness.Item?, Stop>?
+    {
+        reachesOwn ? try Witness.tryFind(place, predicate) : nil
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Flow<Witness.Item, Stop>)
+        throws(Panic) -> Flow<Witness.Item?, Stop>?
+    {
+        reachesOwn ? try Witness.tryReduce(place, reducer) : nil
+    }
+    override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        reachesOwn ? try Witness.any(place, predicate) : nil
+    }
+    override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        reachesOwn ? try Witness.all(place, predicate) : nil
+    }
+    override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Item?? {
+        reachesOwn ? .some(try Witness.find(place, predicate)) : nil
+    }
+    override func ownPositionImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
+        reachesOwn ? .some(try Witness.position(place, predicate)) : nil
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Witness.Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? {
+        reachesOwn ? .some(try Witness.findMap(place, mapper)) : nil
+    }
 }
+
+/// An iterator of the program's behind a `&mut`, stepped in the place it borrows, as Rust's
+/// `impl Iterator for &mut I` forwards `next` and `nth` to it.
+public final class Borrowed<Witness: IteratorWitness>: BorrowedCapable<Witness> {}
 
 /// A double-ended iterator behind `&mut`.
 public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:

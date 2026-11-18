@@ -464,7 +464,13 @@ the requirement where the impl writes one; else the impl's own of a method the d
 as the default reaches it (`ne` through `eq` and `eq_by`, `lt` and its kin through `partial_cmp`
 and `partial_cmp_by`, `cmp` through `cmp_by`, `is_sorted` through `is_sorted_by`, and the keyed
 ones through `map`), whose comparison or closure a helper of the runtime's makes
-(`iter/ProvidedDefaults.swift`); else the standard library's (`calls/provided/`). The default of
+(`iter/ProvidedDefaults.swift`), handed the location in the standard library where the default
+calls it (`ProvidedMethod::reached_at`), which one that tracks its caller reports; else the
+standard library's (`calls/provided/`). The runtime's `nth` and `nth_back` reach an impl's own
+`advance_by` and `advance_back_by` the same way. A method of `&mut self` called on an iterator
+of the crate's or a bound's is handed the iterator itself, so its holder behind the borrow runs
+the impl's own consumers (`reachesOwn`, `iter/BorrowedCapabilities.swift`); one that takes `self`
+through a `&mut` reaches only what Rust's `impl Iterator for &mut I` forwards. The default of
 each requirement is never reached. An impl's own `try_find` and `try_reduce` are short-circuiting
 folds the runtime's holders carry, as `try_fold` is, their result `Residual::TryType` the flow of
 the same stop. An impl's own `try_collect` gives `<<Item as Try>::Residual as
@@ -475,8 +481,9 @@ back (`result/TryBridges.swift`), by `unsafeBitCast` between types Rust's typing
 Generic code bounded by `Try`, `FromResidual` or `Residual` is handed their witnesses
 (`result/TryWitnesses.swift`), the standard library's impls of `Option`, `Result`, `ControlFlow`
 and a `Poll` of a result among them, and `Try::from_output`, `branch` and
-`FromResidual::from_residual` call them; in a short-circuiting fold an impl writes its own of they
-are the runtime's flow, and so is `?` on the fold's result.
+`FromResidual::from_residual` call them, the last handed its location, which `Result`'s reports
+what it converts at and an impl that tracks none drops; in a short-circuiting fold an impl writes
+its own of they are the runtime's flow, and so is `?` on the fold's result.
 A `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of
 another iterator handed to generic code is witnessed by `Box.Iterator` or `MutRef.Iterator`,
@@ -593,9 +600,14 @@ that associated type; any other trait's method is handed none, but a crate's `Su
 through the witness of its bound (`IteratedGlue`, `IntoIteratedGlue`,
 `drops/glues.rs::iterated_glues`), and a parameter of a protocol of Swift's needs none. It is
 handed the same for what each bound by `Iterator`, `Future`, `IntoIterator`, `Deref`, `ToOwned`,
-`Index` or `BuildHasher` of a type parameter gives (`DropItem0`, `DropOutput1`,
+`Index`, `BuildHasher`, `Try` or `Residual` of a type parameter gives (`DropItem0`, `DropOutput1`,
 `drops/projected.rs`), which a call makes of the type its proof's impl gives, or hands on from
-its own. A concrete `IntoIterator` proof uses `IntoIteratorGlue<Witness>`, so its selected
+its own. A trait's method is handed it for its own bounds after the glue of its own parameters,
+as its requirement declares it, a trait's of the crate's and the runtime's provided methods of
+the iterator traits alike; an impl's member that meets a requirement numbered otherwise is
+handed it by name through its adapter (`items/impls/adapted/forwarding.rs`). Within a
+short-circuiting fold an impl writes its own of, what stops its flow is the fold's result
+parameter. A concrete `IntoIterator` proof uses `IntoIteratorGlue<Witness>`, so its selected
 `IntoIter` type and its glue remain identical. Projection glue follows user and standard supertrait paths,
 and a call selects the proof at the end of the same path. A bound on a user associated type
 exposes its projections through requirements and glue enums beside the trait protocol

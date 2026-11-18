@@ -92,8 +92,14 @@ public protocol IteratorImplWitness: IteratorWitness {
 }
 
 extension IteratorImplWitness {
-    /// `advance_by`, then `next`: each item it passes over is dropped as it is taken.
+    /// `advance_by`, then `next`: the impl's own `advance_by` where it writes one, and otherwise
+    /// each item it passes over dropped as it is taken.
     public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item? {
+        if owns(.advanceBy) {
+            let advanced = try advanceBy(iterator, index, StdLocations.current.iterators.iteratorNthAdvanceBy)
+            guard case .ok = advanced else { return nil }
+            return try next(iterator)
+        }
         var skipped: Swift.UInt = 0
         while skipped < index {
             guard let item = try next(iterator) else { return nil }
@@ -254,36 +260,6 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
             (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
             try Witness.forEach(iterator, Owning(escaped, drop: nil))
         }
-    }
-}
-
-/// An iterator of the program's behind a `&mut`, stepped in the place it borrows, as Rust's
-/// `impl Iterator for &mut I` forwards `next` and `nth` to it. Every other method is Rust's
-/// default over those, which drops what it passes over and leaves the iterator to its owner.
-public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
-    let place: MutRef<Witness.Value>
-
-    public init(_ place: MutRef<Witness.Value>) {
-        self.place = place
-    }
-
-    override var programIterator: Any? { place }
-
-    override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
-    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
-    override func foldImpl<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        folded(try Witness.tryFold(place, initial) {
-            (accumulated: Accumulated, item: Witness.Item) throws(Panic) -> Flow<Accumulated, Never> in
-            .proceed(try folder(accumulated, item))
-        })
-    }
-    override func tryFoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try Witness.tryFold(place, initial, folder)
     }
 }
 

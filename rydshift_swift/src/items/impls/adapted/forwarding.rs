@@ -1,0 +1,270 @@
+//! The member that meets a requirement for an impl's method generic other than it: it hands the
+//! method the requirement's witnesses and glue in the places the method takes them.
+
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::item::{CallerKind, Code, Function, Impl};
+use rydshift_ir::types::tried::standard_projections;
+
+use super::Met;
+use crate::SwiftCodegen;
+use crate::body::locations::{CALLER, location_literal};
+use crate::drops::projected::projected_drop_parameter;
+use crate::generics::witness_parameter;
+use crate::swift::{Argument, Declaration, Expression, Param, Statement, Type as SwiftType};
+
+impl SwiftCodegen<'_> {
+    /// The members that meet `met` for `function` of `implementation`, declared as `declared`:
+    /// none where the method takes the requirement's witnesses itself.
+    pub(super) fn met_members(
+        &self,
+        implementation: &Impl,
+        function: &Function,
+        declared: &Declaration,
+        met: Met,
+    ) -> Option<Vec<Declaration>> {
+        let Some((implemented, isolated)) = callee(declared) else {
+            return Some(Vec::new());
+        };
+        let Code::Body { params, .. } = &function.code else {
+            return Some(Vec::new());
+        };
+        let Declaration::Function(required) = &met.requirement else {
+            return Some(Vec::new());
+        };
+        // Which of the requirement's witnesses each of the method's witnesses is.
+        let offset = implementation.generics.bounds.len();
+        let mut handed = Vec::new();
+        let mut glues = Vec::new();
+        let mut bridges = Vec::new();
+        for (position, bound) in function.generics.bounds.iter().enumerate() {
+            let own_name = witness_parameter(offset.saturating_add(position)).to_lowercase();
+            if !implemented
+                .params
+                .iter()
+                .any(|param| param.name == own_name)
+            {
+                continue;
+            }
+            let Some(declared_position) = declared_bound(&met.bounds, bound) else {
+                self.error_unplaced(
+                    "rydshift: a bound of an impl's method that its trait's method does not declare",
+                );
+                return None;
+            };
+            let required = witness_parameter(met.offset.saturating_add(declared_position));
+            // The glue of what the bound gives is the requirement's of the same bound.
+            for associated in self.bound_given(bound, &function.generics.projections) {
+                let own_glue =
+                    projected_drop_parameter(offset.saturating_add(position), associated);
+                if implemented
+                    .params
+                    .iter()
+                    .any(|param| param.name == own_glue)
+                {
+                    glues.push((
+                        own_glue,
+                        projected_drop_parameter(
+                            met.offset.saturating_add(declared_position),
+                            associated,
+                        ),
+                    ));
+                }
+            }
+            if met.bridged
+                && let Some(bridge) = self.bridge(
+                    bound,
+                    &required,
+                    &function.output,
+                    self.symbol_span(function.symbol),
+                )
+            {
+                bridges.push((own_name.clone(), bridge?));
+            }
+            handed.push((own_name, required.to_lowercase()));
+        }
+        let required_witnesses: Vec<&str> = required
+            .params
+            .iter()
+            .filter(|param| param.name.starts_with("witness"))
+            .map(|param| param.name.as_str())
+            .collect();
+        let same = handed.len() == required_witnesses.len()
+            && handed
+                .iter()
+                .zip(&required_witnesses)
+                .all(|((_, required_name), name)| required_name == name)
+            && (met.located || caller_label(&required.params) == caller_label(&implemented.params));
+        if same && glues.iter().all(|(own, required)| own == required) {
+            return Some(Vec::new());
+        }
+        handed.extend(glues);
+        // The requirement's member takes the method's name, and the shim's keeps its own.
+        let mut requirement = met.requirement;
+        if let Declaration::Function(adapter) = &mut requirement {
+            adapter.name.clone_from(&implemented.name);
+        }
+        std::iter::once(requirement)
+            .chain(met.shim)
+            .map(|adapter| {
+                let adapter = self.forwarding_adapter(
+                    adapter,
+                    implemented,
+                    Forwarded {
+                        values: params.len(),
+                        handed: &handed,
+                        bridges: &bridges,
+                        bitcast: met.bridged,
+                    },
+                    function.caller,
+                )?;
+                Some(if isolated {
+                    Declaration::MainActor(Box::new(adapter))
+                } else {
+                    adapter
+                })
+            })
+            .collect()
+    }
+
+    /// `adapter`, a requirement, with the body that calls `implemented`: its first `values`
+    /// parameters are the requirement's, each witness of `handed` the requirement's it names,
+    /// and the rest the requirement's of the same name, or, for the caller's location it does
+    /// not take, the definition Rust's shim hands.
+    fn forwarding_adapter(
+        &self,
+        adapter: Declaration,
+        implemented: &crate::swift::Function,
+        forwarded: Forwarded<'_>,
+        caller: CallerKind,
+    ) -> Option<Declaration> {
+        let Forwarded {
+            values,
+            handed,
+            bridges,
+            bitcast,
+        } = forwarded;
+        let Declaration::Function(mut adapter) = adapter else {
+            return None;
+        };
+        let mut arguments = Vec::new();
+        for (position, param) in implemented.params.iter().enumerate() {
+            let given = if position < values {
+                adapter.params.get(position)
+            } else if let Some((_, required_name)) =
+                handed.iter().find(|(own_name, _)| *own_name == param.name)
+            {
+                adapter
+                    .params
+                    .iter()
+                    .find(|given| given.name == *required_name)
+            } else {
+                adapter.params.iter().find(|given| given.name == param.name)
+            };
+            let bridge = bridges.iter().find(|(own_name, _)| *own_name == param.name);
+            let value = match (given, caller) {
+                (Some(_), _) if let Some((_, bridge)) = bridge => {
+                    Expression::Metatype(bridge.clone())
+                }
+                (Some(given), _) => passed(given),
+                (None, CallerKind::Tracked { definition }) if param.name == CALLER => {
+                    let literal = location_literal(&self.context.krate.source_files, definition);
+                    if literal.is_none() {
+                        self.error_unplaced("rydshift: a panic location names no source file");
+                    }
+                    literal?
+                }
+                (None, CallerKind::Own | CallerKind::Tracked { .. }) => {
+                    self.error_unplaced(
+                        "rydshift: an impl's method takes what its trait's requirement does not hand",
+                    );
+                    return None;
+                }
+            };
+            arguments.push(Argument {
+                label: param.label.clone(),
+                value,
+            });
+        }
+        let call = Expression::TypeName(SwiftType::Conforming)
+            .member(&implemented.name)
+            .call_with(arguments)
+            .tried();
+        // What the impl gives at its concrete types is the requirement's, as Rust's types say.
+        let call = if bitcast {
+            Expression::path("Swift", &["unsafeBitCast"]).call_with(vec![
+                Argument::unlabelled(call),
+                Argument {
+                    label: Some("to".to_owned()),
+                    value: Expression::Metatype(adapter.output.clone()),
+                },
+            ])
+        } else {
+            call
+        };
+        adapter.body = Some(vec![Statement::Return(Some(call))]);
+        Some(Declaration::Function(adapter))
+    }
+}
+
+/// How a member calls the method it meets a requirement through: its first `values` parameters
+/// the requirement's, each witness of `handed` the requirement's it names, those of `bridges` the
+/// bridges that read the requirement's at the impl's types, and what it gives cast to the
+/// requirement's where `bitcast` says.
+struct Forwarded<'a> {
+    values: usize,
+    handed: &'a [(String, String)],
+    bridges: &'a [(String, SwiftType)],
+    bitcast: bool,
+}
+
+/// The position among `declared`, a method's bounds as its trait declares them at an impl, of
+/// the one `bound`, a bound of the impl's method, is: the same trait of the same type, or the
+/// only one of that trait of that type, which the impl writes at the types its trait's
+/// associated types are.
+fn declared_bound(declared: &[TraitRef], bound: &TraitRef) -> Option<usize> {
+    // The impl's bounds name what the standard library's impls of `Try` give its types.
+    let declared: Vec<TraitRef> = declared
+        .iter()
+        .map(|declared| declared.map_types(standard_projections))
+        .collect();
+    let bound = &bound.map_types(standard_projections);
+    if let Some(position) = declared.iter().position(|declared| declared == bound) {
+        return Some(position);
+    }
+    let mut alike = declared.iter().enumerate().filter(|(_, declared)| {
+        declared.trait_id == bound.trait_id && declared.self_ty == bound.self_ty
+    });
+    let (position, _) = alike.next()?;
+    alike.next().is_none().then_some(position)
+}
+
+/// The function `declared` is, and whether it runs on the main actor.
+fn callee(declared: &Declaration) -> Option<(&crate::swift::Function, bool)> {
+    if let Declaration::Function(function) = declared {
+        return Some((function, false));
+    }
+    if let Declaration::MainActor(inner) = declared
+        && let Declaration::Function(function) = &**inner
+    {
+        return Some((function, true));
+    }
+    None
+}
+
+/// The label of the caller's location among `params`, where they take it.
+fn caller_label(params: &[Param]) -> Option<Option<&str>> {
+    params
+        .iter()
+        .find(|param| param.name == CALLER)
+        .map(|param| param.label.as_deref())
+}
+
+/// What a call hands for `param`: the parameter itself, or its place where it is `inout`.
+fn passed(param: &Param) -> Expression {
+    let value = Expression::name(&param.name);
+    if param.inout {
+        Expression::InOut(Box::new(value))
+    } else {
+        value
+    }
+}

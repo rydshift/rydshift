@@ -14,13 +14,23 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::body::Lowering;
 use crate::index::Owner;
 use crate::runtime::Runtime;
-use crate::swift::Expression as SwiftExpression;
+use crate::swift::{Argument, Expression as SwiftExpression, Literal};
 use crate::types::iterators::Asked;
 use crate::types::{mutable_reference_is_object, substituted, yielded};
 
 pub(super) use types::trait_proof;
 use types::{bound_item, has_vtable_proof, iterator_proof};
 pub(in crate::calls) use types::{iterable_item, trait_proof_for};
+
+/// Whose methods a call reaches through a `&mut` of an iterator.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Reached {
+    /// Rust's `impl Iterator for &mut I`'s: the call's `Self` is the `&mut`.
+    Reference,
+    /// The iterator's own: the call's `Self` is the iterator it borrows, which a method of
+    /// `&mut self` is handed.
+    Itself,
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// What the crate's impl of `Iterator` that `proof` selects yields, at the proof's types.
@@ -48,6 +58,7 @@ impl<'ir> Lowering<'ir, '_> {
         ty: &Type,
         proofs: &[Proof],
         asked: Asked,
+        reached: Reached,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let (borrowed, iterator) = match ty {
@@ -108,7 +119,7 @@ impl<'ir> Lowering<'ir, '_> {
             } else {
                 (held.clone(), value.member("value"))
             };
-            let stepped = self.as_iter(held_value, &inner, proofs, asked, span)?;
+            let stepped = self.as_iter(held_value, &inner, proofs, asked, reached, span)?;
             return Some(Runtime::Boxed.value().call(vec![stepped]));
         }
         // What is no iterator of the runtime's is one of the crate's or a bound's, whose proof the
@@ -199,7 +210,14 @@ impl<'ir> Lowering<'ir, '_> {
                     vec![self.module.witness_type(proof, span)?],
                 ),
             };
-            let held = SwiftExpression::TypeName(holder.ty(witnesses)).call(vec![value]);
+            let mut handed = vec![Argument::unlabelled(value)];
+            if reached == Reached::Itself {
+                handed.push(Argument {
+                    label: Some("reachesOwn".to_owned()),
+                    value: SwiftExpression::Literal(Literal::Bool(true)),
+                });
+            }
+            let held = SwiftExpression::TypeName(holder.ty(witnesses)).call_with(handed);
             return self.stepped_items_dropped(held, proof, span);
         }
         // What the adapter owns it drops as the adapter drops.

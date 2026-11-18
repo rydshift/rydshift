@@ -409,6 +409,11 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         let mut record = record;
         for step in steps {
+            // A record of `Try` makes its type of its residual itself, as its `FromResidual` of
+            // its own residual, the only one it is bound by.
+            if *step == TraitId::Std(StdTrait::FromResidual) {
+                continue;
+            }
             record = self
                 .js
                 .member(record, &self.trait_record_member(*step, span)?);

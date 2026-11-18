@@ -20,8 +20,15 @@ public protocol DoubleEndedIteratorWitness: DoubleEndedProvidedWitness {
 
 /// Rust's defaults of an impl of the program's, whose impl of `Iterator` drops its items.
 extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
-    /// `advance_back_by`, then `next_back`: each item it passes over is dropped as it is taken.
+    /// `advance_back_by`, then `next_back`: the impl's own `advance_back_by` where it writes one,
+    /// and otherwise each item it passes over dropped as it is taken.
     public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Bound0.Item? {
+        if owns(.advanceBackBy) {
+            let advanced = advanceBackBy(
+                iterator, index, StdLocations.current.iterators.iteratorNthBackAdvanceBackBy)
+            guard case .ok = advanced else { return nil }
+            return nextBack(iterator)
+        }
         var skipped: Swift.UInt = 0
         while skipped < index {
             guard let item = nextBack(iterator) else { return nil }

@@ -5,6 +5,8 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::folded::{Folded, folded};
+use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::given;
@@ -35,9 +37,22 @@ impl SwiftCodegen<'_> {
         if !given(trait_ref.trait_id).contains(associated) {
             return None;
         }
+        if let Some(standard) = standard_projection(trait_ref, &AssociatedTypeId::Std(*associated))
+        {
+            return Some(standard);
+        }
+        // What stops the flow of a short-circuiting fold being written is its result parameter,
+        // which names the stop.
+        if let Some((result, _)) = self.try_fold.borrow().as_ref()
+            && let Some(Folded::Residual) = folded(projected, result)
+        {
+            return Some(Type::Parameter(result.clone()));
+        }
         // An iterator of the runtime's is what its `into_iter` makes, and gives what it does.
         let known = match associated {
-            StdAssociatedType::Output => runtime_future_output(&trait_ref.self_ty).cloned(),
+            StdAssociatedType::Output if trait_ref.trait_id == TraitId::Std(StdTrait::Future) => {
+                runtime_future_output(&trait_ref.self_ty).cloned()
+            }
             StdAssociatedType::Item => yielded(&trait_ref.self_ty),
             StdAssociatedType::IntoIter => yielded(&trait_ref.self_ty)
                 .is_some()
@@ -76,7 +91,7 @@ impl SwiftCodegen<'_> {
             | StdAssociatedType::Residual
             | StdAssociatedType::TryType
             | StdAssociatedType::Owned => None,
-            StdAssociatedType::Hasher => None,
+            StdAssociatedType::Output | StdAssociatedType::Hasher => None,
         };
         known
             .or_else(|| self.declared_projection(projected, trait_ref))

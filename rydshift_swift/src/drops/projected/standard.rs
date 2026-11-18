@@ -3,7 +3,8 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{StdAssociatedType, Type};
+use rydshift_ir::types::tried::standard_projection;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 
@@ -37,6 +38,14 @@ impl SwiftCodegen<'_> {
             && associated == StdAssociatedType::Hasher
         {
             return hasher_type(&proof.trait_ref.self_ty);
+        }
+        // `Option`, `Result`, `ControlFlow` and the polls of a `Result` go on with and stop at
+        // what their family says.
+        if matches!(
+            proof.trait_ref.trait_id,
+            TraitId::Std(StdTrait::Try | StdTrait::Residual)
+        ) {
+            return standard_projection(&proof.trait_ref, &AssociatedTypeId::Std(associated));
         }
         None
     }

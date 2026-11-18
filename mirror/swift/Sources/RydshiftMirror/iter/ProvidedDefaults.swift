@@ -5,54 +5,65 @@
 
 extension IteratorProvidedWitness {
     /// `eq`, and `ne` before it negates it, as `eq_by` of `==`.
-    public static func eqByEq<I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue>(
+    public static func eqByEq<
+        I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue,
+        DropItem1: DropGlue
+    >(
         _ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type,
-        _ caller: Location
+        _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location
     ) throws(Panic) -> Swift.Bool
-    where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I {
+    where
+        Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I,
+        DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    {
         let compared = Owning<Item, Witness1.Item, Location, Location, Swift.Bool>(
             { (left: Item, right: Witness1.Item, at: Location, _: Location) throws(Panic) -> Swift.Bool in
                 try Witness2.eq(left, right, at: at)
             }, drop: nil)
-        return try eqBy(param0, param1, compared, witness1, dropI, caller)
+        return try eqBy(param0, param1, compared, witness1, dropI, dropIntoIter1, dropItem1, caller)
     }
 
     /// `partial_cmp`, and `lt` and its kin before they read the ordering, as `partial_cmp_by` of
     /// `partial_cmp`.
     public static func partialCmpByPartialCmp<
-        I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue
+        I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue,
+        DropIntoIter1: DropGlue, DropItem1: DropGlue
     >(
         _ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type,
-        _ dropI: DropI.Type, _ caller: Location
+        _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location
     ) throws(Panic) -> Ordering?
     where
         Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item,
-        Witness3.Other == Witness1.Item, DropI.Value == I
+        Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter,
+        DropItem1.Value == Witness1.Item
     {
         let compared = Owning<Item, Witness1.Item, Location, Location, Ordering?>(
             { (left: Item, right: Witness1.Item, at: Location, _: Location) throws(Panic) -> Ordering? in
                 try Witness2.partialCmp(left, right, at: at)
             }, drop: nil)
-        return try partialCmpBy(param0, param1, compared, witness1, dropI, caller)
+        return try partialCmpBy(param0, param1, compared, witness1, dropI, dropIntoIter1, dropItem1, caller)
     }
 
-    /// `cmp`, as `cmp_by` of `cmp`.
+    /// `cmp`, as `cmp_by` of `cmp`, handed the glue of its items, which `cmp_by` takes of what it
+    /// compares them to and `cmp` pins to them.
     public static func cmpByCmp<
         I, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness,
-        Witness4: PartialEqWitness, DropI: DropGlue
+        Witness4: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem: DropGlue
     >(
         _ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type,
-        _ witness4: Witness4.Type, _ dropI: DropI.Type, _ caller: Location
+        _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type,
+        _ dropItem: DropItem.Type, _ caller: Location
     ) throws(Panic) -> Ordering
     where
         Witness1.Value == I, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item,
-        Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == I
+        Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == I,
+        DropIntoIter1.Value == Witness1.IntoIter, DropItem.Value == Item
     {
         let compared = Owning<Item, Witness1.Item, Location, Location, Ordering>(
             { (left: Item, right: Witness1.Item, _: Location, _: Location) throws(Panic) -> Ordering in
                 try Witness2.cmp(left, right)
             }, drop: nil)
-        return try cmpBy(param0, param1, compared, witness1, dropI, caller)
+        return try cmpBy(param0, param1, compared, witness1, dropI, dropIntoIter1, dropItem, caller)
     }
 
     /// `is_sorted`, as `is_sorted_by` of `<=`.

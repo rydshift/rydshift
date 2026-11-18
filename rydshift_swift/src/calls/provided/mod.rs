@@ -11,7 +11,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use self::fallbacks::{Answer, Comparison, Mapped, Through, fallbacks};
@@ -35,7 +35,6 @@ pub(super) fn reaches_own(provided: &ProvidedCall) -> bool {
 #[derive(Clone)]
 struct Site<'ir> {
     provided: &'ir ProvidedCall,
-    call: &'ir Call,
     arguments: &'ir [Expression],
     /// The witness of the receiver's impl.
     witness: SwiftType,
@@ -93,7 +92,6 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         let site = Site {
             provided,
-            call,
             arguments,
             witness: self.module.witness_type(&provided.receiver, span)?,
             span,
@@ -108,7 +106,24 @@ impl<'ir> Lowering<'ir, '_> {
         let mut otherwise = Vec::new();
         let standard = self.dispatched_item(call, arguments, expression, &mut otherwise)?;
         otherwise.push(assigned(standard));
-        for reached in fallbacks(provided.method).iter().rev() {
+        let reaching = fallbacks(provided.method);
+        for (position, reached) in reaching.iter().enumerate().rev() {
+            // The default that calls it, in the standard library, is where it reports.
+            let calling = match position
+                .checked_sub(1)
+                .and_then(|before| reaching.get(before))
+            {
+                Some(before) => before.method,
+                None => provided.method,
+            };
+            let Some(at) = calling.reached_at(reached.method) else {
+                self.module.error(
+                    span,
+                    "rydshift: a provided method reached where the standard library calls it nowhere",
+                );
+                return None;
+            };
+            let at = CallerLocation::Std(StdPanicSite::Iterators(at));
             let Some(link) = provided
                 .links
                 .iter()
@@ -119,14 +134,20 @@ impl<'ir> Lowering<'ir, '_> {
             let mut then = Vec::new();
             let (name, extra) = match reached.through {
                 Through::Same => (requirement_name(reached.method), Vec::new()),
+                // `cmp` pins what it compares to its items, whose glue `cmp_by` takes.
+                Through::Comparing(Comparison::Cmp) => (
+                    comparing(Comparison::Cmp).to_owned(),
+                    vec![self.item_glue(&site)?],
+                ),
                 Through::Comparing(comparison) => (comparing(comparison).to_owned(), Vec::new()),
-                Through::Mapping(Mapped::Keyed) => {
-                    ("mapKeyed".to_owned(), self.keyed_glue(&site, &link.declared)?)
-                }
+                Through::Mapping(Mapped::Keyed) => (
+                    "mapKeyed".to_owned(),
+                    self.keyed_glue(&site, &link.declared)?,
+                ),
                 Through::Mapping(Mapped::Itself) => ("mapItself".to_owned(), Vec::new()),
             };
             let output = linked_output(reached.method, &expression.ty);
-            let called = self.own_call(&site, name, extra, &output, &mut then)?;
+            let called = self.own_call(&site, name, extra, Some(at), &output, &mut then)?;
             match self.answered(called, reached.answer, &mut then) {
                 Some(value) => then.push(assigned(value)),
                 None => then.push(Statement::Expression(
@@ -148,6 +169,7 @@ impl<'ir> Lowering<'ir, '_> {
             &site,
             requirement_name(provided.method),
             Vec::new(),
+            call.caller.or(call.site),
             &expression.ty,
             &mut own,
         )?;
@@ -167,12 +189,13 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The call of `name` on the witness, a requirement or a default's helper in the shape of the
     /// requirement of the call's own method, handed what the trait declares that method to take
-    /// and `extra`, which gives `output`.
+    /// and `extra`, and the location `caller`, which gives `output`.
     fn own_call(
         &mut self,
         site: &Site<'ir>,
         name: String,
         extra: Vec<SwiftExpression>,
+        caller: Option<CallerLocation>,
         output: &Type,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -187,15 +210,27 @@ impl<'ir> Lowering<'ir, '_> {
             output,
             trait_item: None,
             proofs: &handed.proofs,
-            type_arguments: &handed.type_arguments,
+            // The declaration's parameters are the method's own, after the trait's `Self`.
+            type_arguments: handed.type_arguments.get(1..).unwrap_or_default(),
             dropped: handed.type_arguments.get(1..).unwrap_or_default(),
             layouts: None,
             required: Vec::new(),
             const_arguments: &handed.const_arguments,
             extra,
-            caller: site.call.caller.or(site.call.site),
+            caller,
         };
         self.witness_method_call(&call, site.arguments, output, site.span, out)
+    }
+
+    /// The glue type of the receiver's items.
+    fn item_glue(&self, site: &Site<'ir>) -> Option<SwiftExpression> {
+        let item = Type::Projection {
+            trait_ref: Box::new(site.provided.receiver.trait_ref.clone()),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+        };
+        Some(SwiftExpression::Metatype(
+            self.module.drop_glue_type(&item, site.span)?,
+        ))
     }
 
     /// The glue of what `max_by_key` and `min_by_key` map each item to, `(key, item)`, as `map`,
@@ -207,10 +242,12 @@ impl<'ir> Lowering<'ir, '_> {
             associated: AssociatedTypeId::Std(StdAssociatedType::Item),
         };
         let key = handed.type_arguments.get(1).cloned().unwrap_or(Type::Unit);
-        // The closure `map` takes is its own, and is handed no glue.
+        // The closure `map` takes is its own, and is handed no glue; `map` bounds nothing that
+        // gives a type.
         self.module.standard_drop_glues(
             map,
             &[Type::Tuple(vec![key, item]), Type::Unit],
+            &[],
             site.span,
         )
     }

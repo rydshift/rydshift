@@ -97,11 +97,21 @@ impl<'ir> Lowering<'ir, '_> {
             Owner::TraitImpl(implementation) => {
                 let held = type_params(&implementation.generics).count();
                 let own = call.type_arguments.get(held..).unwrap_or_default();
+                let parent = implementation
+                    .generics
+                    .bounds
+                    .iter()
+                    .filter(|bound| self.module.proof_bearing(bound))
+                    .count();
+                let own_proofs = call.proofs.get(parent..).unwrap_or_default();
                 match self.module.declared_method(implementation, function) {
-                    Some((trait_item, method)) => {
-                        self.module
-                            .method_drop_glues(trait_item, &method.generics, own, span)?
-                    }
+                    Some((trait_item, method)) => self.module.method_drop_glues(
+                        trait_item,
+                        &method.generics,
+                        own,
+                        own_proofs,
+                        span,
+                    )?,
                     None => {
                         let mut dropping_themselves = owning_params(&function.generics);
                         dropping_themselves.extend(
@@ -115,7 +125,12 @@ impl<'ir> Lowering<'ir, '_> {
                             own,
                             span,
                         )?;
-                        Vec::new()
+                        if self.module.hands_own_projected(implementation, function) {
+                            self.module
+                                .own_projected_glues(&function.generics, own_proofs, span)?
+                        } else {
+                            Vec::new()
+                        }
                     }
                 }
             }
@@ -123,10 +138,17 @@ impl<'ir> Lowering<'ir, '_> {
             // handed the drops of its own as its requirement is.
             Owner::Trait(trait_item) => {
                 let held = type_params(&trait_item.generics).count();
+                let parent = trait_item
+                    .generics
+                    .bounds
+                    .iter()
+                    .filter(|bound| self.module.proof_bearing(bound))
+                    .count();
                 self.module.method_drop_glues(
                     trait_item,
                     &function.generics,
                     call.type_arguments.get(held..).unwrap_or_default(),
+                    call.proofs.get(parent..).unwrap_or_default(),
                     span,
                 )?
             }

@@ -12,9 +12,11 @@ use rydshift_ir::types::tried::{Family, family};
 use super::conversions::Library;
 use super::runtime_type;
 use crate::SwiftCodegen;
+use crate::body::locations::CALLER;
 use crate::runtime::{Runtime, Tries, panics};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
+    Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement,
+    Type as SwiftType,
 };
 
 impl SwiftCodegen<'_> {
@@ -38,9 +40,7 @@ impl SwiftCodegen<'_> {
         let (made, arguments) = match library {
             Library::Try => match shape {
                 Family::Option(output) => (Tries::TryOption, vec![ty(output)?]),
-                Family::Result(output, error) => {
-                    (Tries::TryResult, vec![ty(output)?, ty(error)?])
-                }
+                Family::Result(output, error) => (Tries::TryResult, vec![ty(output)?, ty(error)?]),
                 Family::PollResult(output, error) => {
                     (Tries::TryPollResult, vec![ty(output)?, ty(error)?])
                 }
@@ -51,14 +51,13 @@ impl SwiftCodegen<'_> {
             // A result is made of an error by the `From` of its own error its impl is bound by.
             Library::FromResidual => {
                 let converted = |output: &Type, error: &Type| -> Option<Vec<SwiftType>> {
-                    let conversion = match proof
-                        .nested
-                        .iter()
-                        .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::From))
-                    {
-                        Some(from) => self.witness_type(from, span)?,
-                        None => runtime_type(Runtime::Reflexive, vec![ty(error)?]),
-                    };
+                    let conversion =
+                        match proof.nested.iter().find(|nested| {
+                            nested.trait_ref.trait_id == TraitId::Std(StdTrait::From)
+                        }) {
+                            Some(from) => self.witness_type(from, span)?,
+                            None => runtime_type(Runtime::Reflexive, vec![ty(error)?]),
+                        };
                     Some(vec![ty(output)?, conversion])
                 };
                 match shape {
@@ -69,9 +68,10 @@ impl SwiftCodegen<'_> {
                     Family::PollResult(output, error) => {
                         (Tries::FromResidualPollResult, converted(output, error)?)
                     }
-                    Family::PollOptionResult(output, error) => {
-                        (Tries::FromResidualPollOptionResult, converted(output, error)?)
-                    }
+                    Family::PollOptionResult(output, error) => (
+                        Tries::FromResidualPollOptionResult,
+                        converted(output, error)?,
+                    ),
                 }
             }
             // A residual's family goes on with the trait's argument.
@@ -79,7 +79,9 @@ impl SwiftCodegen<'_> {
                 let output = self.library_argument(proof, span)?;
                 match shape {
                     Family::Option(_) => (Tries::ResidualOption, vec![ty(output)?]),
-                    Family::Result(_, error) => (Tries::ResidualResult, vec![ty(error)?, ty(output)?]),
+                    Family::Result(_, error) => {
+                        (Tries::ResidualResult, vec![ty(error)?, ty(output)?])
+                    }
                     Family::PollResult(..) | Family::PollOptionResult(..) => {
                         self.error(span, "rydshift: a `Residual` of a poll, which has none");
                         return None;
@@ -118,13 +120,14 @@ impl SwiftCodegen<'_> {
 }
 
 impl SwiftCodegen<'_> {
-    /// The member of the crate's impl of `Try` that makes its type of a residual, as its impl of
-    /// `FromResidual` of its own residual, which `Try` requires, does.
-    pub(super) fn try_from_residual_member(
+    /// The members of the crate's impl of `Try` that make its type of a residual, as its impl of
+    /// `FromResidual` of its own residual, which `Try` requires, does: of a call that hands no
+    /// location, and of one that hands it on.
+    pub(super) fn try_from_residual_members(
         &self,
         implementation: &Impl,
         place: SpanId,
-    ) -> Option<Declaration> {
+    ) -> Option<[Declaration; 2]> {
         let Some(from_residual) = implementation
             .trait_bounds
             .iter()
@@ -138,30 +141,57 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let value = self.swift_type(&implementation.self_ty, Some(place))?;
-        Some(Declaration::Function(SwiftFunction {
-            name: "fromResidual".to_owned(),
-            is_static: true,
-            generics: Vec::new(),
-            params: vec![Param {
-                escaping: true,
-                label: None,
-                name: "residual".to_owned(),
-                ty: SwiftType::Named {
-                    path: vec!["Residual".to_owned()],
-                    arguments: Vec::new(),
-                },
-                inout: false,
-            }],
-            throws: Some(panics()),
-            output: value,
-            requirements: Vec::new(),
-            body: Some(vec![Statement::Return(Some(
-                Expression::TypeName(self.witness_type(from_residual, place)?)
-                    .member("fromResidual")
-                    .call(vec![Expression::name("residual")])
-                    .tried(),
-            ))]),
-        }))
+        let witness = self.witness_type(from_residual, place)?;
+        let residual = Param {
+            escaping: true,
+            label: None,
+            name: "residual".to_owned(),
+            ty: SwiftType::Named {
+                path: vec!["Residual".to_owned()],
+                arguments: Vec::new(),
+            },
+            inout: false,
+        };
+        let location = Param {
+            escaping: true,
+            label: Some("at".to_owned()),
+            name: CALLER.to_owned(),
+            ty: Runtime::Location.ty(Vec::new()),
+            inout: false,
+        };
+        let member = |params: Vec<Param>, arguments: Vec<Argument>| {
+            Declaration::Function(SwiftFunction {
+                name: "fromResidual".to_owned(),
+                is_static: true,
+                generics: Vec::new(),
+                params,
+                throws: Some(panics()),
+                output: value.clone(),
+                requirements: Vec::new(),
+                body: Some(vec![Statement::Return(Some(
+                    Expression::TypeName(witness.clone())
+                        .member("fromResidual")
+                        .call_with(arguments)
+                        .tried(),
+                ))]),
+            })
+        };
+        Some([
+            member(
+                vec![residual.clone()],
+                vec![Argument::unlabelled(Expression::name("residual"))],
+            ),
+            member(
+                vec![residual, location],
+                vec![
+                    Argument::unlabelled(Expression::name("residual")),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: Expression::name(CALLER),
+                    },
+                ],
+            ),
+        ])
     }
 
     /// The witness of the `Try` of what the crate's impl of `Residual` makes, `made`, which the

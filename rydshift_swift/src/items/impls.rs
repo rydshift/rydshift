@@ -6,7 +6,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
-use rydshift_ir::item::Impl;
+use rydshift_ir::item::{Impl, RequirementCaller};
 use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -220,6 +220,15 @@ impl<'ir> SwiftCodegen<'ir> {
                     .is_some_and(|name| tracked_requirement(trait_id, &name))
             {
                 members.extend(located_overload(&declared));
+            }
+            // `from_residual` is required of a call that hands no location too, which one that
+            // tracks its caller meets with its definition, as rustc's shim does.
+            if trait_id == TraitId::Std(StdTrait::FromResidual) && function.caller.tracks() {
+                members.extend(self.caller_members(
+                    &declared,
+                    RequirementCaller::Own,
+                    function.caller,
+                )?);
             }
             if let TraitId::Std(std_trait) = trait_id
                 && std_trait != StdTrait::Drop

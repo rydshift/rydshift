@@ -25,12 +25,26 @@ impl SwiftCodegen<'_> {
     ) -> Vec<BoundProjection> {
         let mut expanded = Vec::new();
         for (index, bound) in bounds.enumerate() {
-            if !matches!(bound.self_ty, Type::Parameter(_)) {
+            // What a bound of `Self` gives, the witness or the protocol holds the glue of.
+            if !matches!(&bound.self_ty, Type::Parameter(param) if !param.is_self) {
                 continue;
             }
             expanded.extend(self.expanded_bound(index, bound, projections));
         }
         expanded
+    }
+
+    /// What `bound` and its supertraits give that generic code is handed the glue of, where
+    /// nothing pins it.
+    pub(crate) fn bound_given(
+        &self,
+        bound: &TraitRef,
+        projections: &[ProjectionEquality],
+    ) -> Vec<StdAssociatedType> {
+        self.expanded_bound(0, bound, projections)
+            .into_iter()
+            .map(|projected| projected.associated)
+            .collect()
     }
 
     /// What `bound` and its supertraits give, using `index` to name their glue.

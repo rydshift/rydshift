@@ -39,7 +39,7 @@ impl Lowering<'_, '_> {
                     self.module.error(span, ERASED_UNBOUND);
                     return None;
                 };
-                (erased.params.clone(), erased.output.clone(), true)
+                (erased.params.clone(), erased.output.clone(), erased.located)
             }
             Type::Unit
             | Type::Never

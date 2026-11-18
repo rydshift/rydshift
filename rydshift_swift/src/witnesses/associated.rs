@@ -271,6 +271,14 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut current = from;
         let mut remaining = steps;
         while let Some((step, rest)) = remaining.split_first() {
+            // A witness of `Try` is its own `FromResidual` of its own residual.
+            if current == TraitId::Std(StdTrait::Try)
+                && *step == TraitId::Std(StdTrait::FromResidual)
+            {
+                current = *step;
+                remaining = rest;
+                continue;
+            }
             // `Ord` names its `PartialOrd` supertrait as the comparison witness its defaults use.
             if current == TraitId::Std(StdTrait::Ord) && *step == TraitId::Std(StdTrait::PartialOrd)
             {

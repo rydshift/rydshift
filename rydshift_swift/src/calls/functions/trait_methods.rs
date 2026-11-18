@@ -3,10 +3,10 @@
 use std::borrow::Cow;
 
 use rydshift_ir::call::{Call, CallItem, ConstArgument, Proof, ProofSource, TraitId};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Lending, Trait};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -97,8 +97,10 @@ impl<'ir> Lowering<'ir, '_> {
             | CallItem::Host(_) => None,
         };
         let Some(trait_item) = trait_item else {
-            self.module
-                .error(span, "rydshift: a call of a method of a trait the crate does not have");
+            self.module.error(
+                span,
+                "rydshift: a call of a method of a trait the crate does not have",
+            );
             return None;
         };
         // The trait's type arguments come first, then the method's own, whose drops it is handed.
@@ -227,13 +229,17 @@ impl<'ir> Lowering<'ir, '_> {
                 .const_argument_values(site.const_arguments, span)?,
         );
         values.extend(match site.trait_item {
-            Some(trait_item) => {
+            Some(trait_item) => self.module.method_drop_glues(
+                trait_item,
+                site.generics,
+                site.dropped,
+                site.proofs,
+                span,
+            )?,
+            None => {
                 self.module
-                    .method_drop_glues(trait_item, site.generics, site.dropped, span)?
+                    .standard_drop_glues(site.generics, site.dropped, site.proofs, span)?
             }
-            None => self
-                .module
-                .standard_drop_glues(site.generics, site.dropped, span)?,
         });
         values.extend(site.extra.iter().cloned());
         if let Some(caller) = site.caller {

@@ -356,6 +356,7 @@ impl<'ir> Lowering<'ir, '_> {
             trait_item,
             &declared.generics,
             own.type_arguments.get(held..).unwrap_or_default(),
+            &own.proofs,
             span,
         )?);
         // A value whose type takes the locations a call hands is handed on the caller's, as a

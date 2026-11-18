@@ -133,7 +133,7 @@ impl SwiftCodegen<'_> {
                     "Residual",
                     &associated(StdAssociatedType::Residual)?.ty,
                 )?);
-                made.push(self.try_from_residual_member(implementation, place)?);
+                made.extend(self.try_from_residual_members(implementation, place)?);
                 made
             }
             Library::Residual => {

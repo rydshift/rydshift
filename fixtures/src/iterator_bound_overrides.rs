@@ -208,6 +208,10 @@ impl Iterator for Stepped {
         Some(left)
     }
 
+    #[expect(
+        clippy::while_let_on_iterator,
+        reason = "the fixture steps itself by its own `next`"
+    )]
     fn try_fold<B, F, R>(&mut self, init: B, mut f: F) -> R
     where
         F: FnMut(B, u32) -> R,
@@ -221,6 +225,10 @@ impl Iterator for Stepped {
         R::from_output(accumulated)
     }
 
+    #[expect(
+        clippy::while_let_on_iterator,
+        reason = "the fixture steps itself by its own `next`"
+    )]
     fn try_find<R>(
         &mut self,
         mut f: impl FnMut(&u32) -> R,
@@ -237,6 +245,10 @@ impl Iterator for Stepped {
         Try::from_output(None)
     }
 
+    #[expect(
+        clippy::while_let_on_iterator,
+        reason = "the fixture steps itself by its own `next`"
+    )]
     fn try_reduce<R>(
         &mut self,
         mut f: impl FnMut(u32, u32) -> R,
@@ -398,15 +410,25 @@ fn short_circuits<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
         "try_find {:?}",
         make().try_find(|value| (*value < 9).then_some(*value == 2))
     );
-    let found: Result<Option<u32>, u32> =
-        make().try_find(|value| if *value == 3 { Err(*value) } else { Ok(*value == 1) });
+    let found: Result<Option<u32>, u32> = make().try_find(|value| {
+        if *value == 3 {
+            Err(*value)
+        } else {
+            Ok(*value == 1)
+        }
+    });
     println!("try_find {found:?}");
     println!(
         "try_reduce {:?}",
         make().try_reduce(|left, right| left.checked_add(right))
     );
-    let reduced: Result<Option<u32>, u32> =
-        make().try_reduce(|left, right| if right == 2 { Err(left) } else { Ok(left + right) });
+    let reduced: Result<Option<u32>, u32> = make().try_reduce(|left, right| {
+        if right == 2 {
+            Err(left)
+        } else {
+            Ok(left + right)
+        }
+    });
     println!("try_reduce {reduced:?}");
     let mut options = make().map(|value| (value != 2).then_some(value));
     println!(
@@ -429,7 +451,11 @@ fn from_the_back<I: DoubleEndedIterator<Item = u32>>(make: impl Fn() -> I) {
         make().try_rfold(0_u32, |sum, value| sum.checked_add(value))
     );
     let summed: Result<u32, u32> = make().try_rfold(0, |sum, value| {
-        if value == 2 { Err(sum) } else { Ok(sum + value) }
+        if value == 2 {
+            Err(sum)
+        } else {
+            Ok(sum + value)
+        }
     });
     println!("try_rfold {summed:?}");
     let flowed = make().try_rfold(0_u32, |sum, value| {
@@ -448,6 +474,121 @@ fn from_the_back<I: DoubleEndedIterator<Item = u32>>(make: impl Fn() -> I) {
         }
     });
     println!("try_fold {folded:?}");
+}
+
+/// Writes `advance_back_by`, which `nth_back`'s default reaches, and its own `rfind`.
+impl DoubleEndedIterator for Reached {
+    fn next_back(&mut self) -> Option<u32> {
+        self.next()
+    }
+
+    fn advance_back_by(&mut self, n: usize) -> Result<(), NonZero<usize>> {
+        println!("own advance_back_by {n}");
+        self.0 = self.0.saturating_sub(u32::try_from(n).unwrap_or(u32::MAX));
+        Ok(())
+    }
+
+    fn rfind<P: FnMut(&u32) -> bool>(&mut self, mut predicate: P) -> Option<u32> {
+        println!("own rfind {}", predicate(&self.0));
+        None
+    }
+}
+
+/// Each double-ended method whose default reaches another, or that an impl writes, through a
+/// bound.
+fn reached_back<I: DoubleEndedIterator<Item = u32>>(make: impl Fn() -> I) {
+    println!("nth_back {:?}", make().nth_back(1));
+    println!("rfind {:?}", make().rfind(|value| *value > 1));
+}
+
+/// Writes its own `advance_by`, `eq` and `map`, which track their caller and panic: the defaults
+/// of `nth`, `ne` and `max_by_key` call them in the standard library, which is where they report.
+pub struct Tracked;
+
+impl Iterator for Tracked {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        None
+    }
+
+    #[track_caller]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where `nth`'s default calls it"
+    )]
+    fn advance_by(&mut self, n: usize) -> Result<(), NonZero<usize>> {
+        panic!("advanced by {n}");
+    }
+
+    #[track_caller]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where `ne`'s default calls it"
+    )]
+    fn eq<I>(self, _other: I) -> bool
+    where
+        I: IntoIterator,
+        u32: PartialEq<I::Item>,
+    {
+        panic!("compared");
+    }
+
+    #[track_caller]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where `max_by_key`'s default calls it"
+    )]
+    fn map<B, F: FnMut(u32) -> B>(self, _f: F) -> std::iter::Map<Self, F> {
+        panic!("mapped");
+    }
+}
+
+impl DoubleEndedIterator for Tracked {
+    fn next_back(&mut self) -> Option<u32> {
+        None
+    }
+
+    #[track_caller]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where `nth_back`'s default calls it"
+    )]
+    fn advance_back_by(&mut self, n: usize) -> Result<(), NonZero<usize>> {
+        panic!("advanced back by {n}");
+    }
+}
+
+fn advanced<I: Iterator>(mut items: I) -> Option<I::Item> {
+    items.nth(1)
+}
+
+fn advanced_back<I: DoubleEndedIterator>(mut items: I) -> Option<I::Item> {
+    items.nth_back(1)
+}
+
+fn unequal<I: Iterator<Item = u32>>(items: I) -> bool {
+    items.ne([1_u32])
+}
+
+fn keyed<I: Iterator<Item = u32>>(items: I) -> Option<u32> {
+    items.max_by_key(|value| *value)
+}
+
+pub fn panic_case_tracked_advance_by() {
+    let _item = advanced(Tracked);
+}
+
+pub fn panic_case_tracked_advance_back_by() {
+    let _item = advanced_back(Tracked);
+}
+
+pub fn panic_case_tracked_eq_through_ne() {
+    let _unequal = unequal(Tracked);
+}
+
+pub fn panic_case_tracked_map_through_max_by_key() {
+    let _largest = keyed(Tracked);
 }
 
 /// Each method whose default reaches another, through a bound.
@@ -476,19 +617,30 @@ pub fn main() {
     through(|| [3_u32, 1, 2].into_iter());
     reached(|| Reached(4));
     reached(|| [3_u32, 4].into_iter());
+    reached_back(|| Reached(4));
+    reached_back(|| [3_u32, 4].into_iter());
+    println!("direct nth_back {:?}", Reached(4).nth_back(1));
     println!("{:?}", largest_by_key([2_u32, 5, 1].into_iter()));
     from_the_back(|| [1_u32, 2, 3].into_iter());
     short_circuits(|| [1_u32, 2, 3].into_iter());
     short_circuits(|| Countdown(4));
     short_circuits(|| Stepped(4));
-    println!("{:?} {:?}", folded(Stepped(4)), folded([u32::MAX, 1].into_iter()));
+    println!(
+        "{:?} {:?}",
+        folded(Stepped(4)),
+        folded([u32::MAX, 1].into_iter())
+    );
     println!(
         "{:?} {:?} {:?}",
         doubled(Some(2_u32)),
         doubled(None::<u32>),
         doubled::<Result<u32, String>>(Err("no".to_owned()))
     );
-    println!("{:?} {:?}", outcomes(Outcome::Done(3)), outcomes(Outcome::Failed("none")));
+    println!(
+        "{:?} {:?}",
+        outcomes(Outcome::Done(3)),
+        outcomes(Outcome::Failed("none"))
+    );
     println!(
         "{:?} {:?} {:?}",
         gathered(Maybes(4)),

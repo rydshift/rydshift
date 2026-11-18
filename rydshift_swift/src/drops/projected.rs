@@ -1,11 +1,11 @@
-//! What a bound by the standard library's `Iterator`, `Future` or `IntoIterator` gives: generic
+//! What a bound by the standard library's `Iterator`, `Future`, `IntoIterator` or `Try` gives: generic
 //! code cannot know what dropping one does, so whoever names the type it gives hands generic code
 //! its glue type, as it does for a type parameter. The error of a bound by `FromStr`,
 //! `TryFrom` or `TryInto`, what an operator gives and what `IntoIterator` makes, is dropped by the
 //! bound's witness, whose protocol has its drop.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -58,6 +58,8 @@ pub(super) fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
         TraitId::Std(StdTrait::ToOwned) => &[StdAssociatedType::Owned],
         TraitId::Std(StdTrait::Index) => &[StdAssociatedType::Output],
         TraitId::Std(StdTrait::BuildHasher) => &[StdAssociatedType::Hasher],
+        TraitId::Std(StdTrait::Try) => &[StdAssociatedType::Output, StdAssociatedType::Residual],
+        TraitId::Std(StdTrait::Residual) => &[StdAssociatedType::TryType],
         TraitId::Std(_) | TraitId::User(_) => &[],
     }
 }
@@ -94,7 +96,7 @@ pub(crate) fn projected_bounds<'bound>(
 }
 
 /// The name of the metatype parameter that drops what the bound of index `index` gives.
-fn projected_drop_parameter(index: usize, associated: StdAssociatedType) -> String {
+pub(crate) fn projected_drop_parameter(index: usize, associated: StdAssociatedType) -> String {
     format!("drop{}{index}", associated.as_str())
 }
 
@@ -182,14 +184,32 @@ impl SwiftCodegen<'_> {
         bounds: impl Iterator<Item = &'bound TraitRef>,
         projections: &[ProjectionEquality],
     ) -> Vec<Projected> {
+        self.offset_projected_drops(0, bounds, projections)
+    }
+
+    /// The same for the bounds of a method's own generics `own`, numbered after the `offset`
+    /// bounds of what it is a member of.
+    pub(crate) fn own_projected_drops(&self, offset: usize, own: &Generics) -> Vec<Projected> {
+        self.offset_projected_drops(offset, own.bounds.iter(), &own.projections)
+    }
+
+    fn offset_projected_drops<'bound>(
+        &self,
+        offset: usize,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        projections: &[ProjectionEquality],
+    ) -> Vec<Projected> {
         self.expanded_projected_bounds(bounds, projections)
             .into_iter()
-            .map(|projected| Projected {
-                projection: projection(&projected.trait_ref, projected.associated),
-                glue: ProjectedGlue::Handed {
-                    param: projected_drop_parameter(projected.index, projected.associated),
-                    glue: projected_glue_name(projected.index, projected.associated),
-                },
+            .map(|projected| {
+                let index = offset.saturating_add(projected.index);
+                Projected {
+                    projection: projection(&projected.trait_ref, projected.associated),
+                    glue: ProjectedGlue::Handed {
+                        param: projected_drop_parameter(index, projected.associated),
+                        glue: projected_glue_name(index, projected.associated),
+                    },
+                }
             })
             .collect()
     }
