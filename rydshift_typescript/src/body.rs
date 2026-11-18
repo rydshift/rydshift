@@ -389,3 +389,67 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.ident(&name)
     }
 }
+
+/// Whether evaluating `expression` never ends with its value: it is of `!`, or what gives its
+/// value is, through a block, a scope or a coercion.
+pub(crate) fn diverges(expression: &Expression) -> bool {
+    if matches!(expression.ty, Type::Never) {
+        return true;
+    }
+    match &expression.kind {
+        ExpressionKind::Block(block) => match &block.tail {
+            Some(tail) => diverges(tail),
+            None => matches!(
+                block.statements.last(),
+                Some(IrStatement::Expression(last)) if diverges(last)
+            ),
+        },
+        ExpressionKind::Scope { value, .. } => diverges(value),
+        ExpressionKind::Coerce { operand, .. } => diverges(operand),
+        ExpressionKind::Literal(..)
+        | ExpressionKind::Local(..)
+        | ExpressionKind::Item(..)
+        | ExpressionKind::Static(..)
+        | ExpressionKind::StaticMut(..)
+        | ExpressionKind::Function(..)
+        | ExpressionKind::Constructor { .. }
+        | ExpressionKind::Constant { .. }
+        | ExpressionKind::TraitFunction { .. }
+        | ExpressionKind::Unary { .. }
+        | ExpressionKind::Cast(..)
+        | ExpressionKind::Copy { .. }
+        | ExpressionKind::Binary { .. }
+        | ExpressionKind::Logical { .. }
+        | ExpressionKind::Let { .. }
+        | ExpressionKind::Call { .. }
+        | ExpressionKind::CallValue { .. }
+        | ExpressionKind::Closure { .. }
+        | ExpressionKind::Yield(..)
+        | ExpressionKind::Try { .. }
+        | ExpressionKind::Temporary { .. }
+        | ExpressionKind::If { .. }
+        | ExpressionKind::Match { .. }
+        | ExpressionKind::For { .. }
+        | ExpressionKind::Loop { .. }
+        | ExpressionKind::Labelled { .. }
+        | ExpressionKind::Break { .. }
+        | ExpressionKind::Continue { .. }
+        | ExpressionKind::Assign { .. }
+        | ExpressionKind::AssignOp { .. }
+        | ExpressionKind::Return(..)
+        | ExpressionKind::Borrow { .. }
+        | ExpressionKind::Deref(..)
+        | ExpressionKind::Tuple(..)
+        | ExpressionKind::Array(..)
+        | ExpressionKind::Repeat { .. }
+        | ExpressionKind::Adt { .. }
+        | ExpressionKind::StdAdt { .. }
+        | ExpressionKind::Range { .. }
+        | ExpressionKind::Index { .. }
+        | ExpressionKind::TupleField { .. }
+        | ExpressionKind::Field { .. }
+        | ExpressionKind::StdField { .. }
+        | ExpressionKind::FormatArguments { .. }
+        | ExpressionKind::IntegerCrossing { .. } => false,
+    }
+}

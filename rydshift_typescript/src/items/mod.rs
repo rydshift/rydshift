@@ -29,9 +29,10 @@ use rydshift_ir::types::{
 
 use super::TsCodegen;
 use super::body::Dest;
+use super::body::diverges;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::{Positional, value_case};
-use super::runtime::RuntimeType;
+use super::runtime::{RuntimeType, RuntimeValue};
 use super::types::held_as_runtime_hasher;
 
 /// What a generated function returns: its own body, or an expression written in it.
@@ -360,7 +361,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         params.extend(self.bind_parameter_glue(parent, &function.generics));
         // What a callback writes is no value of the function's output.
         let made = matches!(returned, FunctionBody::Made(_));
-        let body = match returned {
+        let returned_value = match &returned {
+            FunctionBody::Whole => Some(&function_body.value),
+            FunctionBody::Returning(value) => Some(*value),
+            FunctionBody::Made(_) => None,
+        };
+        let mut body = match returned {
             FunctionBody::Whole => self.bind_parameters(parameters, || {
                 self.expression_into(&function_body.value, &Dest::Return);
             }),
@@ -374,6 +380,25 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.push(self.js.ret(Some(value)));
             }),
         };
+        // A body whose value diverges ends in a call that never returns, which TypeScript does
+        // not follow out of nested `try` blocks.
+        let diverging = match returned_value {
+            Some(value) => diverges(value),
+            None => false,
+        };
+        if diverging
+            && !matches!(
+                body.last(),
+                Some(Statement::ReturnStatement(_) | Statement::ThrowStatement(_))
+            )
+        {
+            body.push(
+                self.js.ret(Some(
+                    self.js
+                        .call(self.runtime_member(RuntimeValue::Never, "unreachable"), []),
+                )),
+            );
+        }
         JsFunction {
             type_params: parent
                 .into_iter()

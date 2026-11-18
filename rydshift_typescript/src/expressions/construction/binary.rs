@@ -1,6 +1,6 @@
 //! Binary operators.
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, UnaryOperator};
 use rydshift_ir::call::Proof;
 use rydshift_ir::operator::{BinaryOp, Overflow};
 use rydshift_ir::std_item::StdType;
@@ -138,13 +138,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Char | Type::Str | Type::Std(StdType::String, _),
             ) => js.binary(left, operator, right),
             (Some(_), _) => self.rejected(span, "rydshift: this comparison is not generated"),
+            // Both sides are evaluated, as numbers, which TypeScript takes `&` and `|` of.
             (None, Type::Bool) => match op {
-                BinaryOp::BitAnd => {
-                    js.not(js.not(js.binary(left, BinaryOperator::BitwiseAnd, right)))
-                }
-                BinaryOp::BitOr => {
-                    js.not(js.not(js.binary(left, BinaryOperator::BitwiseOR, right)))
-                }
+                BinaryOp::BitAnd => js.not(js.not(js.binary(
+                    js.unary(UnaryOperator::UnaryPlus, left),
+                    BinaryOperator::BitwiseAnd,
+                    js.unary(UnaryOperator::UnaryPlus, right),
+                ))),
+                BinaryOp::BitOr => js.not(js.not(js.binary(
+                    js.unary(UnaryOperator::UnaryPlus, left),
+                    BinaryOperator::BitwiseOR,
+                    js.unary(UnaryOperator::UnaryPlus, right),
+                ))),
                 BinaryOp::BitXor => js.binary(left, BinaryOperator::StrictInequality, right),
                 BinaryOp::Add
                 | BinaryOp::Sub

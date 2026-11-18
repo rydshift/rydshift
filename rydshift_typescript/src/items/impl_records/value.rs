@@ -8,8 +8,8 @@ use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::tried::standard_projections;
 use rydshift_ir::types::Type;
+use rydshift_ir::types::tried::standard_projections;
 
 use crate::TsCodegen;
 use crate::calls::records::held::Counting;
@@ -49,6 +49,9 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
 
 mod copied;
 mod extras;
+mod named;
+
+use named::own_named;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn impl_record_value(
@@ -113,10 +116,13 @@ impl<'a> TsCodegen<'_, 'a> {
             // trait's declaration, so the two have to ask for the same things.
             let impl_glue = Self::glue_parameter_count(&implementation.generics);
             let contract = std_member_contract(trait_ref, &symbol.name, function);
-            let member_generics = declared
+            // The declaration's parameters are the function's own, in the same places, which the
+            // member names as the function does.
+            let renamed = declared
                 .map(|method| &method.generics)
                 .or(contract.as_ref())
-                .unwrap_or(&function.generics);
+                .map(|declaration| own_named(declaration, &function.generics));
+            let member_generics = renamed.as_ref().unwrap_or(&function.generics);
             let own = self
                 .member_generics(
                     member_generics,

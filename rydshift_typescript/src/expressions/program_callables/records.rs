@@ -4,6 +4,7 @@
 //! of it.
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -50,9 +51,16 @@ impl<'a> TsCodegen<'_, 'a> {
             .remaking_members(proof.trait_ref.trait_id)
             .into_iter()
             .map(|member| js.string(&member));
-        js.call(
-            self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldRecord.as_str()),
-            [record, remake, js.array(remaking)],
+        // The record reads what the function holds, so it is the function's record, which its
+        // type as the value's does not say.
+        JsExpression::new_ts_as_expression(
+            SPAN,
+            js.call(
+                self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldRecord.as_str()),
+                [record, remake, js.array(remaking)],
+            ),
+            js.ty_never(),
+            js,
         )
     }
 

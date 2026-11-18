@@ -55,7 +55,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether the program holds the standard iterator `ty` as a mapping of the runtime's own,
     /// whose items cross out of the runtime as it yields them.
     pub(crate) fn crossed_iterator(&self, ty: &Type) -> bool {
-        if self.program.integers != IntegerHolding::Exact {
+        // A value the runtime still holds is its own iterator, which crosses once it leaves.
+        if self.program.integers != IntegerHolding::Exact || self.runtime_held.get() {
             return false;
         }
         let Type::Std(std_type, arguments) = ty.peel_references() else {
