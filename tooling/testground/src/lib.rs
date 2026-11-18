@@ -39,7 +39,10 @@
     read_buf,
     borrowed_buf_init,
     iter_advance_by,
-    iter_order_by
+    iter_order_by,
+    exact_size_is_empty,
+    iter_is_partitioned,
+    iter_partition_in_place,
 )]
 #![expect(
     internal_features,
@@ -127,6 +130,7 @@ pub mod objects;
 pub mod operand_places;
 pub mod operator_objects;
 pub mod options;
+pub mod own_consumers;
 pub mod own_folds;
 pub mod owned_containers;
 pub mod owned_generics;

@@ -35,7 +35,10 @@
     read_buf,
     borrowed_buf_init,
     iter_advance_by,
-    iter_order_by
+    iter_order_by,
+    exact_size_is_empty,
+    iter_is_partitioned,
+    iter_partition_in_place,
 )]
 #![expect(
     internal_features,
@@ -501,6 +504,7 @@ pub mod track_caller_boxed;
 pub mod track_caller_closures;
 pub mod track_caller_map;
 pub mod track_caller_values;
+pub mod tracked_consumers;
 pub mod tracked_folds;
 pub mod trait_callable_parameter;
 pub mod trait_combined_layouts;
