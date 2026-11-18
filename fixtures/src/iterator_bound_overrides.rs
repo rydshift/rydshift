@@ -255,6 +255,44 @@ impl Iterator for Stepped {
     }
 }
 
+/// Yields optional values and writes its own `try_collect`, whose result its item's family gives.
+pub struct Maybes(pub u32);
+
+impl Iterator for Maybes {
+    type Item = Option<u32>;
+
+    fn next(&mut self) -> Option<Option<u32>> {
+        let left = self.0.checked_sub(1)?;
+        self.0 = left;
+        Some((left != 1).then_some(left))
+    }
+
+    fn try_collect<B>(&mut self) -> <<Self::Item as Try>::Residual as Residual<B>>::TryType
+    where
+        Self::Item: Try<Residual: Residual<B>>,
+        B: FromIterator<<Self::Item as Try>::Output>,
+    {
+        println!("own try_collect {}", self.0);
+        let mut stopped = false;
+        let made: B = self
+            .by_ref()
+            .map_while(|item| {
+                stopped |= item.is_none();
+                item
+            })
+            .collect();
+        if stopped {
+            FromResidual::from_residual(None::<std::convert::Infallible>)
+        } else {
+            Try::from_output(made)
+        }
+    }
+}
+
+fn gathered<I: Iterator<Item = Option<u32>>>(mut items: I) -> Option<Vec<u32>> {
+    items.try_collect()
+}
+
 fn folded<I: Iterator<Item = u32>>(mut items: I) -> Option<u32> {
     items.try_fold(0_u32, |sum, value| sum.checked_add(value))
 }
@@ -451,6 +489,12 @@ pub fn main() {
         doubled::<Result<u32, String>>(Err("no".to_owned()))
     );
     println!("{:?} {:?}", outcomes(Outcome::Done(3)), outcomes(Outcome::Failed("none")));
+    println!(
+        "{:?} {:?} {:?}",
+        gathered(Maybes(4)),
+        gathered(Maybes(1)),
+        gathered([Some(1_u32), None].into_iter())
+    );
     println!("{:?}", largest_of(Countdown(6)));
     // A sum or a product called as the trait's own, of the standard library's impl.
     println!(

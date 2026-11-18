@@ -5,18 +5,12 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
-use rustc_middle::ty::{
-    EarlyBinder, GenericArgsRef, Instance, InstanceKind, Ty, TyCtxt, TyKind, TypeVisitableExt,
-    TypingEnv, Unnormalized,
-};
+use rustc_middle::ty::{Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv};
 use rustc_span::Span;
 use rydshift_ir::need::Need;
-use rydshift_ir::provided::ProvidedMethod;
-use rydshift_ir::std_item::StdTrait;
 
 use crate::resolve::host::has_host_attribute;
-use crate::resolve::mono::root_instances;
-use crate::resolve::paths::{std_key, std_path};
+use crate::resolve::paths::std_key;
 
 /// The needs of having a value of type `ty`: what the type is made of, through its type
 /// arguments, but not through the fields of the structs, enums and unions it names. Those are
@@ -75,10 +69,6 @@ struct BodyScan<'scan, 'tcx> {
     /// Where a function is named as the callee of a call whose need is already charged to
     /// the call.
     called: Vec<Span>,
-    /// The item the body is checked in, and the instances rustc makes of it, read once a call
-    /// through a bound asks for them.
-    root: DefId,
-    instances: Option<Vec<GenericArgsRef<'tcx>>>,
 }
 
 impl<'tcx> BodyScan<'_, 'tcx> {
@@ -164,47 +154,6 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// The provided method of an iterator trait that naming the function `ty` is the type of
-    /// calls through a bound, where an impl of the crate's an instance of the body reaches
-    /// writes its own of it.
-    fn overridden_through_bound(&mut self, ty: Ty<'tcx>) -> Option<ProvidedMethod> {
-        let TyKind::FnDef(function, arguments) = ty.kind() else {
-            return None;
-        };
-        let arguments = arguments.skip_binder();
-        if function.is_local() || !arguments.has_param() {
-            return None;
-        }
-        let tcx = self.tcx;
-        let trait_def = tcx.trait_of_assoc(*function)?;
-        if !tcx.defaultness(*function).has_value() {
-            return None;
-        }
-        let method = ProvidedMethod::of(
-            StdTrait::parse(&std_path(tcx, trait_def))?,
-            tcx.item_name(*function).as_str(),
-        )?;
-        let root = self.root;
-        let instances = self
-            .instances
-            .get_or_insert_with(|| root_instances(tcx, root));
-        let typing_env = TypingEnv::fully_monomorphized();
-        let reaches_own = instances.iter().any(|instance| {
-            let instantiated = EarlyBinder::bind(tcx, arguments)
-                .instantiate(tcx, instance)
-                .skip_normalization();
-            let instantiated = tcx
-                .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(instantiated))
-                .unwrap_or(instantiated);
-            matches!(
-                Instance::try_resolve(tcx, typing_env, *function, instantiated),
-                Ok(Some(Instance { def: InstanceKind::Item(target), .. }))
-                    if target.is_local() && tcx.impl_of_assoc(target).is_some()
-            )
-        });
-        reaches_own.then_some(method)
-    }
-
     /// The need of naming the function that `ty` is the type of, called or not.
     fn function_need(&self, ty: Ty<'tcx>) -> Option<Need> {
         let TyKind::FnDef(function, _) = ty.kind() else {
@@ -249,9 +198,6 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             self.scanned.named.push(*def_id);
         }
         self.touched_by_function(expr.ty, expr.span);
-        if let Some(method) = self.overridden_through_bound(expr.ty) {
-            self.site(Need::ProvidedOverride(method), expr.span);
-        }
         if let Some(binding) = self.binding(expr.ty)
             && !self
                 .scanned
@@ -330,8 +276,6 @@ pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
         thir: &thir,
         scanned: Scanned::default(),
         called: Vec::new(),
-        root: tcx.typeck_root_def_id(owner.to_def_id()),
-        instances: None,
     };
     for param in &thir.params {
         match &param.pat {

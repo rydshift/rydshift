@@ -12,27 +12,15 @@ use rydshift_ir::plugin::{IR_VERSION, Islands};
 use super::CONVENTIONS;
 use super::decisions::declared;
 use super::island::native::Native;
-use super::provided::UNWITNESSED;
-use rydshift_ir::provided::ProvidedMethod;
 
 /// The platforms whose bindings Swift calls: Apple's.
 pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
-/// The needs Swift expresses: layout queries and threads, Swift's own, and each provided
-/// iterator method a protocol of the runtime's iterator witnesses requires, which an impl's own
-/// meets and generic code reaches through the witness.
+/// The needs Swift expresses: layout queries and threads, Swift's own.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    [Need::LayoutQuery, Need::Threads]
-        .into_iter()
-        .chain(
-            ProvidedMethod::ALL
-                .into_iter()
-                .filter(|method| !UNWITNESSED.contains(method))
-                .map(Need::ProvidedOverride),
-        )
-        .collect()
+    BTreeSet::from([Need::LayoutQuery, Need::Threads])
 }
 
 /// Swift has values, references, calls, layouts and threads of its own. Every other need is set

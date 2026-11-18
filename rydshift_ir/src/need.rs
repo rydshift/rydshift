@@ -19,10 +19,6 @@ pub enum Need {
     /// Threads of the program, and what blocks one: `std::thread`, the channels of
     /// `std::sync::mpsc`, `Condvar` and `Barrier`.
     Threads,
-    /// A call through a bound of a provided method of an iterator trait, which an impl of the
-    /// program's the call reaches at an instance of the code it is written in writes its own of:
-    /// what the back end hands generic code of the impl must carry that method.
-    ProvidedOverride(crate::provided::ProvidedMethod),
 }
 
 /// What a layout query learns of the type it is asked of.
@@ -138,9 +134,6 @@ impl Need {
             Need::InlineAssembly => "inline assembly",
             Need::Simd => "SIMD vectors and intrinsics",
             Need::Threads => "threads",
-            Need::ProvidedOverride(_) => {
-                "calls through a bound of an iterator's own provided method"
-            }
         }
     }
 

@@ -17,6 +17,8 @@ pub(crate) enum Tries {
     FromResidualPollOptionResult,
     ResidualOption,
     ResidualResult,
+    FromIteratorAs,
+    ResidualAs,
 }
 
 impl Tries {
@@ -35,6 +37,8 @@ impl Tries {
             Self::FromResidualPollOptionResult => "FromResidualPollOptionResult",
             Self::ResidualOption => "ResidualOption",
             Self::ResidualResult => "ResidualResult",
+            Self::FromIteratorAs => "FromIteratorAs",
+            Self::ResidualAs => "ResidualAs",
         }
     }
 }

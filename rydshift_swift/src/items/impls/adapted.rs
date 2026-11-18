@@ -10,13 +10,16 @@ use rydshift_ir::item::{
 };
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::types::tried::standard_projections;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::shims::requirement_shim;
 use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
 use crate::generics::{own_bound, witness_parameter};
+use crate::runtime::{Runtime, Tries};
 use crate::swift::{Argument, Declaration, Expression, Param, Statement, Type as SwiftType};
+use rydshift_ir::symbol::SpanId;
 
 /// What a method of an impl meets: the requirement, its entry for a trait object where it has
 /// one, the bounds whose witnesses it takes as they are at the impl, and the position the first
@@ -29,6 +32,9 @@ struct Met {
     /// Whether the members of a method its trait says how it tracks meet the requirement's
     /// location (`shims.rs`), as they do for a trait of the crate's.
     located: bool,
+    /// Whether the requirement names the types the impl's concrete item gives as projections
+    /// Swift cannot relate to them (`try_collect`'s), which the member bridges.
+    bridged: bool,
 }
 
 /// Where a trait's own generic parameters are at an impl: its `Self` the impl's type, each of
@@ -152,6 +158,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .collect(),
             offset: trait_item.generics.bounds.len(),
             located: function.requirement.is_some_and(RequirementCaller::handed),
+            bridged: false,
         };
         self.met_members(implementation, function, declared, met)
     }
@@ -205,6 +212,23 @@ impl<'ir> SwiftCodegen<'ir> {
             output: function.output.clone(),
             default: None,
         };
+        // `try_collect` gives what its item's residual's family goes on with, of the witness of
+        // its bound by `Residual`, which the impl's concrete item names as a concrete type.
+        let bridged = self.context.index.item_name(self.context.krate, function.symbol).as_deref()
+            == Some("try_collect");
+        let mut method = method;
+        if bridged
+            && let Some(residual) = method
+                .generics
+                .bounds
+                .iter()
+                .find(|bound| bound.trait_id == TraitId::Std(StdTrait::Residual))
+        {
+            method.output = Type::Projection {
+                trait_ref: Box::new(residual.clone()),
+                associated: AssociatedTypeId::Std(StdAssociatedType::TryType),
+            };
+        }
         let standard = Trait {
             symbol: function.symbol,
             generics: Generics::default(),
@@ -227,6 +251,7 @@ impl<'ir> SwiftCodegen<'ir> {
             bounds: method.generics.bounds,
             offset: 0,
             located: false,
+            bridged,
         };
         self.met_members(implementation, function, declared, met)
     }
@@ -252,6 +277,7 @@ impl<'ir> SwiftCodegen<'ir> {
         // Which of the requirement's witnesses each of the method's witnesses is.
         let offset = implementation.generics.bounds.len();
         let mut handed = Vec::new();
+        let mut bridges = Vec::new();
         for (position, bound) in function.generics.bounds.iter().enumerate() {
             let own_name = witness_parameter(offset.saturating_add(position)).to_lowercase();
             if !implemented.params.iter().any(|param| param.name == own_name) {
@@ -263,9 +289,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            let required_name =
-                witness_parameter(met.offset.saturating_add(declared_position)).to_lowercase();
-            handed.push((own_name, required_name));
+            let required = witness_parameter(met.offset.saturating_add(declared_position));
+            if met.bridged
+                && let Some(bridge) =
+                    self.bridge(bound, &required, &function.output, self.symbol_span(function.symbol))
+            {
+                bridges.push((own_name.clone(), bridge?));
+            }
+            handed.push((own_name, required.to_lowercase()));
         }
         let required_witnesses: Vec<&str> = required
             .params
@@ -288,8 +319,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 let adapter = self.forwarding_adapter(
                     adapter,
                     implemented,
-                    params.len(),
-                    &handed,
+                    Forwarded {
+                        values: params.len(),
+                        handed: &handed,
+                        bridges: &bridges,
+                        bitcast: met.bridged,
+                    },
                     function.caller,
                 )?;
                 Some(if isolated {
@@ -309,10 +344,15 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         adapter: Declaration,
         implemented: &crate::swift::Function,
-        values: usize,
-        handed: &[(String, String)],
+        forwarded: Forwarded<'_>,
         caller: CallerKind,
     ) -> Option<Declaration> {
+        let Forwarded {
+            values,
+            handed,
+            bridges,
+            bitcast,
+        } = forwarded;
         let Declaration::Function(mut adapter) = adapter else {
             return None;
         };
@@ -330,7 +370,11 @@ impl<'ir> SwiftCodegen<'ir> {
             } else {
                 adapter.params.iter().find(|given| given.name == param.name)
             };
+            let bridge = bridges.iter().find(|(own_name, _)| *own_name == param.name);
             let value = match (given, caller) {
+                (Some(_), _) if let Some((_, bridge)) = bridge => {
+                    Expression::Metatype(bridge.clone())
+                }
                 (Some(given), _) => passed(given),
                 (None, CallerKind::Tracked { definition }) if param.name == CALLER => {
                     let literal = location_literal(&self.context.krate.source_files, definition);
@@ -356,9 +400,32 @@ impl<'ir> SwiftCodegen<'ir> {
             .member(&implemented.name)
             .call_with(arguments)
             .tried();
+        // What the impl gives at its concrete types is the requirement's, as Rust's types say.
+        let call = if bitcast {
+            Expression::path("Swift", &["unsafeBitCast"]).call_with(vec![
+                Argument::unlabelled(call),
+                Argument {
+                    label: Some("to".to_owned()),
+                    value: Expression::Metatype(adapter.output.clone()),
+                },
+            ])
+        } else {
+            call
+        };
         adapter.body = Some(vec![Statement::Return(Some(call))]);
         Some(Declaration::Function(adapter))
     }
+}
+
+/// How a member calls the method it meets a requirement through: its first `values` parameters
+/// the requirement's, each witness of `handed` the requirement's it names, those of `bridges` the
+/// bridges that read the requirement's at the impl's types, and what it gives cast to the
+/// requirement's where `bitcast` says.
+struct Forwarded<'a> {
+    values: usize,
+    handed: &'a [(String, String)],
+    bridges: &'a [(String, SwiftType)],
+    bitcast: bool,
 }
 
 /// The position among `declared`, a method's bounds as its trait declares them at an impl, of
@@ -366,6 +433,12 @@ impl<'ir> SwiftCodegen<'ir> {
 /// only one of that trait of that type, which the impl writes at the types its trait's
 /// associated types are.
 fn declared_bound(declared: &[TraitRef], bound: &TraitRef) -> Option<usize> {
+    // The impl's bounds name what the standard library's impls of `Try` give its types.
+    let declared: Vec<TraitRef> = declared
+        .iter()
+        .map(|declared| declared.map_types(standard_projections))
+        .collect();
+    let bound = &bound.map_types(standard_projections);
     if let Some(position) = declared.iter().position(|declared| declared == bound) {
         return Some(position);
     }
@@ -404,5 +477,38 @@ fn passed(param: &Param) -> Expression {
         Expression::InOut(Box::new(value))
     } else {
         value
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// The bridge that hands `required`, the requirement's witness of `bound`, as the impl's
+    /// method takes it at its concrete types: a `Residual` of the impl's residual, whose family
+    /// goes on as `output`, and a `FromIterator` of the impl's item's output.
+    fn bridge(
+        &self,
+        bound: &TraitRef,
+        required: &str,
+        output: &Type,
+        place: Option<SpanId>,
+    ) -> Option<Option<SwiftType>> {
+        let required = SwiftType::Named {
+            path: vec![required.to_owned()],
+            arguments: Vec::new(),
+        };
+        let ty = |ty: &Type| self.swift_type(ty, place);
+        Some(if bound.trait_id == TraitId::Std(StdTrait::Residual) {
+            let (Some(value), Some(made)) = (ty(&bound.self_ty), ty(output)) else {
+                return Some(None);
+            };
+            Some(Runtime::Tries(Tries::ResidualAs).ty(vec![required, value, made]))
+        } else if bound.trait_id == TraitId::Std(StdTrait::FromIterator) {
+            let element = bound.arguments.first()?;
+            let Some(element) = ty(element) else {
+                return Some(None);
+            };
+            Some(Runtime::Tries(Tries::FromIteratorAs).ty(vec![required, element]))
+        } else {
+            return None;
+        })
     }
 }

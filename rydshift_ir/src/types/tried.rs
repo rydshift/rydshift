@@ -96,3 +96,25 @@ pub fn standard_projection(trait_ref: &TraitRef, associated: &AssociatedTypeId) 
         (TraitId::Std(_) | TraitId::User(_), _) => None,
     }
 }
+
+/// `ty` with each projection the standard library's impls of `Try` and `Residual` give a type
+/// replaced by that type, innermost first.
+pub fn standard_projections(ty: &Type) -> Type {
+    let mut current = ty.clone();
+    loop {
+        let replaced = current.replaced(&|part| {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = part
+            else {
+                return None;
+            };
+            standard_projection(trait_ref, associated)
+        });
+        if replaced == current {
+            return current;
+        }
+        current = replaced;
+    }
+}

@@ -467,10 +467,12 @@ ones through `map`), whose comparison or closure a helper of the runtime's makes
 (`iter/ProvidedDefaults.swift`); else the standard library's (`calls/provided/`). The default of
 each requirement is never reached. An impl's own `try_find` and `try_reduce` are short-circuiting
 folds the runtime's holders carry, as `try_fold` is, their result `Residual::TryType` the flow of
-the same stop. An impl's own `try_collect` is a need Swift does not express
-(`Need::ProvidedOverride`): its requirement goes on as `<<Item as Try>::Residual as
-Residual<B>>::TryType`, which a witness of a concrete item cannot meet without generic associated
-types. Generic code bounded by `Try`, `FromResidual` or `Residual` is handed their witnesses
+the same stop. An impl's own `try_collect` gives `<<Item as Try>::Residual as
+Residual<B>>::TryType`, which Swift cannot relate to the concrete type an impl of a concrete item
+gives without generic associated types: its member hands the impl's method the requirement's
+witnesses through bridges that read the same values at the impl's types, and casts what it gives
+back (`result/TryBridges.swift`), by `unsafeBitCast` between types Rust's typing makes identical.
+Generic code bounded by `Try`, `FromResidual` or `Residual` is handed their witnesses
 (`result/TryWitnesses.swift`), the standard library's impls of `Option`, `Result`, `ControlFlow`
 and a `Poll` of a result among them, and `Try::from_output`, `branch` and
 `FromResidual::from_residual` call them; in a short-circuiting fold an impl writes its own of they

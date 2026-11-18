@@ -32,7 +32,3 @@ pub(crate) const CARRIED: [ProvidedMethod; 22] = [
     ProvidedMethod::TryRfold,
     ProvidedMethod::Len,
 ];
-
-/// The provided methods whose declaration bounds the iterator's item by `Try`, which Swift has
-/// no witness of: an impl's own of one is refused where a call through a bound reaches it.
-pub(crate) const UNWITNESSED: [ProvidedMethod; 1] = [ProvidedMethod::TryCollect];

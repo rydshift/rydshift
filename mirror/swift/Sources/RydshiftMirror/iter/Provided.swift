@@ -31,6 +31,7 @@ public enum OwnedProvided: Sendable {
     case byRef
     case collect
     case collectInto
+    case tryCollect
     case partition
     case partitionInPlace
     case isPartitioned
@@ -125,6 +126,8 @@ public protocol IteratorProvidedWitness {
     static func collect<B, Witness1: FromIteratorWitness, DropB: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ dropB: DropB.Type, _ caller: Location) throws(Panic) -> B where Witness1.Value == B, Witness1.A == Item, DropB.Value == B
 
     static func collectInto<E, Witness1: ExtendWitness, DropE: DropGlue>(_ param0: Value, _ param1: MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type, _ caller: Location) throws(Panic) -> MutRef<E> where Witness1.Value == E, Witness1.A == Item, DropE.Value == E
+
+    static func tryCollect<B, Witness2: TryWitness, Witness3: ResidualWitness, Witness4: FromIteratorWitness, DropB: DropGlue>(_ param0: MutRef<Value>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) throws(Panic) -> Witness3.TryType where Witness2.Value == Item, Witness3.Value == Witness2.Residual, Witness3.Output == B, Witness4.Value == B, Witness4.A == Witness2.Output, DropB.Value == B
 
     static func partition<B, Witness3: DefaultWitness, Witness4: ExtendWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) throws(Panic) -> (B, B) where Witness3.Value == B, Witness4.Value == B, Witness4.A == Item, DropB.Value == B
 
@@ -284,6 +287,10 @@ extension IteratorProvidedWitness {
 
     public static func collectInto<E, Witness1: ExtendWitness, DropE: DropGlue>(_ param0: Value, _ param1: MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type, _ caller: Location) throws(Panic) -> MutRef<E> where Witness1.Value == E, Witness1.A == Item, DropE.Value == E {
         unmetProvided(.collectInto)
+    }
+
+    public static func tryCollect<B, Witness2: TryWitness, Witness3: ResidualWitness, Witness4: FromIteratorWitness, DropB: DropGlue>(_ param0: MutRef<Value>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) throws(Panic) -> Witness3.TryType where Witness2.Value == Item, Witness3.Value == Witness2.Residual, Witness3.Output == B, Witness4.Value == B, Witness4.A == Witness2.Output, DropB.Value == B {
+        unmetProvided(.tryCollect)
     }
 
     public static func partition<B, Witness3: DefaultWitness, Witness4: ExtendWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) throws(Panic) -> (B, B) where Witness3.Value == B, Witness4.Value == B, Witness4.A == Item, DropB.Value == B {
