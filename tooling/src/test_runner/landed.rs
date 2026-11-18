@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 
 use super::arguments::RunnerError;
 use super::process::remove_directory;
-use super::suites::Suite;
+use super::suites::{Run, Suite};
 
 pub(super) enum Landed {
     All,
@@ -133,13 +133,21 @@ pub(super) fn landing_package(
         ),
     )?;
     write(&package.join("Cargo.toml"), &text)?;
-    let library = original.join("src/lib.rs");
-    let declared = fs::read_to_string(&library)
-        .map_err(|error| RunnerError::io(format!("failed to read {}", library.display()), error))?;
+    // A suite of binaries alone has no library.
+    let declared = if suite.run == Run::Binaries {
+        String::new()
+    } else {
+        let library = original.join("src/lib.rs");
+        fs::read_to_string(&library).map_err(|error| {
+            RunnerError::io(format!("failed to read {}", library.display()), error)
+        })?
+    };
     let kept = kept_declarations(&declared, |module| {
         modules.iter().chain(reached).any(|kept| kept == module)
     });
-    write(&source.join("lib.rs"), &(kept.join("\n") + "\n"))?;
+    if suite.run != Run::Binaries {
+        write(&source.join("lib.rs"), &(kept.join("\n") + "\n"))?;
+    }
     // A private module is what the fixture modules share, which every build of the suite has.
     let shared = kept.iter().filter_map(|line| {
         line.trim()
