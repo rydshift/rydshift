@@ -93,13 +93,29 @@ const RESUMED_AFTER_PANICKING = "`async fn` resumed after panicking";
 
 /**
  * Where a future is: not yet polled, suspended in its coroutine, ended, after which a poll panics
- * with the message it holds and its drop drops nothing, or dropped.
+ * with the message it holds and its drop drops nothing, or dropped. Every stage has every field,
+ * so a poll reads one shape of them.
  */
 export type Stage<T> =
-	| { readonly kind: "unstarted" }
-	| { readonly kind: "suspended"; readonly running: Generator<undefined, T, Context> }
-	| { readonly kind: "ended"; readonly message: string }
-	| { readonly kind: "dropped" };
+	| { readonly kind: "unstarted"; readonly running: undefined; readonly message: undefined }
+	| { readonly kind: "suspended"; readonly running: Generator<undefined, T, Context>; readonly message: undefined }
+	| { readonly kind: "ended"; readonly running: undefined; readonly message: string }
+	| { readonly kind: "dropped"; readonly running: undefined; readonly message: undefined };
+
+const UNSTARTED: Stage<never> = { kind: "unstarted", running: undefined, message: undefined };
+const DROPPED_STAGE: Stage<never> = { kind: "dropped", running: undefined, message: undefined };
+
+/** The stage a future ends in, after which a poll panics with `message`. */
+function endedWith(message: string): Stage<never> {
+	return { kind: "ended", running: undefined, message };
+}
+
+/** The stages every future ends in, but one whose poll after completion says something else. */
+const ENDED_COMPLETED = endedWith(RESUMED_AFTER_COMPLETION);
+const ENDED_PANICKING = endedWith(RESUMED_AFTER_PANICKING);
+
+/** `Poll::Pending`, which holds nothing, so every poll that is pending gives the one value. */
+const PENDING: Poll<never> = { tag: "Pending" };
 
 /** A Rust future: lazy until polled, stepping its coroutine once per `poll`. */
 export class Future<T> {
@@ -107,7 +123,7 @@ export class Future<T> {
 	readonly dropUnstarted: (() => void) | undefined;
 	/** What a poll after the future was ready panics with. */
 	readonly afterCompletion: string;
-	stage: Stage<T> = { kind: "unstarted" };
+	stage: Stage<T> = UNSTARTED;
 
 	constructor(body: Coroutine<T>, dropUnstarted: (() => void) | undefined, afterCompletion = RESUMED_AFTER_COMPLETION) {
 		this.body = body;
@@ -167,7 +183,7 @@ export const FutureFuture = {
  */
 export function drop<T>(self: Future<T>): undefined {
 	const stage = self.stage;
-	self.stage = { kind: "dropped" };
+	self.stage = DROPPED_STAGE;
 	switch (stage.kind) {
 		case "ended":
 		case "dropped":
@@ -207,17 +223,19 @@ export function stepFuture<T>(self: Future<T>, context: Context, at?: Location):
 	try {
 		step = stage.kind === "unstarted" ? start(self, context) : stage.running.next(context);
 	} catch (error) {
-		// A body that panicked has unwound: nothing of it is left to drop.
-		self.stage = { kind: "ended", message: RESUMED_AFTER_PANICKING };
-		throw error;
-	} finally {
 		resumedAt = outer;
+		// A body that panicked has unwound: nothing of it is left to drop.
+		self.stage = ENDED_PANICKING;
+		throw error;
 	}
+	resumedAt = outer;
 	if (step.done === true) {
-		self.stage = { kind: "ended", message: self.afterCompletion };
+		self.stage = self.afterCompletion === RESUMED_AFTER_COMPLETION
+			? ENDED_COMPLETED
+			: endedWith(self.afterCompletion);
 		return { tag: "Ready", 0: step.value };
 	}
-	return { tag: "Pending" };
+	return PENDING;
 }
 
 /** Where the poll that is resuming a body was called, which a `#[track_caller]` body reports. */
@@ -236,6 +254,6 @@ export function caller(): Location {
 
 export function start<T>(self: Future<T>, context: Context): IteratorResult<undefined, T> {
 	const running = self.body(context);
-	self.stage = { kind: "suspended", running };
+	self.stage = { kind: "suspended", running, message: undefined };
 	return running.next(context);
 }
