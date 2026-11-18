@@ -1186,21 +1186,21 @@ function items(stopAt: number | bigint): MapIter<[number | bigint, string], Opti
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_207370(stopAt));
+	}), closureOf$[crate]_207861(stopAt));
 }
 function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Brittle, Brittle>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_207395(stopAt));
+	}), closureOf$[crate]_207886(stopAt));
 }
 function keyed(stopAt: number | bigint): MapIter<[number | bigint, string], Option<[number | bigint, Brittle]>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_207424(stopAt));
+	}), closureOf$[crate]_207915(stopAt));
 }
 function collections(): undefined {
 	const deque: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(items(2), {
@@ -1437,7 +1437,7 @@ function collections(): undefined {
 														let unwound5 = false;
 														try {
 															let v2!: Arguments;
-															const args3: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_207550)] satisfies [number | bigint];
+															const args3: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_208041)] satisfies [number | bigint];
 															const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 															v2 = Fmt.compose(["deque gathered ", "\n"], args4, [{
 																arg: 0,
@@ -1586,7 +1586,7 @@ function collections(): undefined {
 																						let unwound = false;
 																						try {
 																							let v6!: Arguments;
-																							const args11: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_207676)] satisfies [number | bigint];
+																							const args11: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_208167)] satisfies [number | bigint];
 																							const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 																							v6 = Fmt.compose(["heap result gathered ", "\n"], args12, [{
 																								arg: 0,
@@ -2476,11 +2476,11 @@ export function panicCaseRepeatLastIsInfinite(): undefined {
 export const impl0 = { default: () => {
 	return default_();
 } };
-const closureOf$[crate]_207370 = (stopAt2: number | bigint): {
+const closureOf$[crate]_207861 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Brittle>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:207370", [stopAt2], (parameter: [number | bigint, string]): Option<Brittle> => {
+	return Island.closureMade("[crate]:207861", [stopAt2], (parameter: [number | bigint, string]): Option<Brittle> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2492,19 +2492,19 @@ const closureOf$[crate]_207370 = (stopAt2: number | bigint): {
 		});
 	});
 };
-Island.registerClosure("[crate]:207370", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:207861", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_207370);
-const closureOf$[crate]_207395 = (stopAt2: number | bigint): {
+}), closureOf$[crate]_207861);
+const closureOf$[crate]_207886 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Brittle, Brittle>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:207395", [stopAt2], (parameter: [number | bigint, string]): Result<Brittle, Brittle> => {
+	return Island.closureMade("[crate]:207886", [stopAt2], (parameter: [number | bigint, string]): Result<Brittle, Brittle> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2516,19 +2516,19 @@ const closureOf$[crate]_207395 = (stopAt2: number | bigint): {
 		}
 	});
 };
-Island.registerClosure("[crate]:207395", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:207886", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_207395);
-const closureOf$[crate]_207424 = (stopAt2: number | bigint): {
+}), closureOf$[crate]_207886);
+const closureOf$[crate]_207915 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<[number | bigint, Brittle]>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:207424", [stopAt2], (parameter: [number | bigint, string]): Option<[number | bigint, Brittle]> => {
+	return Island.closureMade("[crate]:207915", [stopAt2], (parameter: [number | bigint, string]): Option<[number | bigint, Brittle]> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2540,23 +2540,23 @@ const closureOf$[crate]_207424 = (stopAt2: number | bigint): {
 		});
 	});
 };
-Island.registerClosure("[crate]:207424", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:207915", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_207424);
-const pointed$[crate]_207550: {
+}), closureOf$[crate]_207915);
+const pointed$[crate]_208041: {
 	"call"(arg0: VecDeque<Brittle>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: VecDeque<Brittle>): number | bigint => {
 	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
 };
-Island.registerValue("[crate]:207550", pointed$[crate]_207550);
-const pointed$[crate]_207676: {
+Island.registerValue("[crate]:208041", pointed$[crate]_208041);
+const pointed$[crate]_208167: {
 	"call"(arg0: BinaryHeap<Brittle>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_2: BinaryHeap<Brittle>): number | bigint => {
 	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
 };
-Island.registerValue("[crate]:207676", pointed$[crate]_207676);
+Island.registerValue("[crate]:208167", pointed$[crate]_208167);

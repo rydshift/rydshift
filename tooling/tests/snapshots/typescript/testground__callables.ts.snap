@@ -339,7 +339,7 @@ function twice<F extends {
 			}["call"] => {
 				const step3: F = step2;
 				let owned = true;
-				return Island.closureMade("[crate]:21652:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+				return Island.closureMade("[crate]:21698:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 					return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 				}, (): void => {
 					if (owned) {
@@ -398,7 +398,7 @@ function compose<
 						const first3: F = first2;
 						let owned = true;
 						let owned2 = true;
-						return Island.closureMade("[crate]:21667:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+						return Island.closureMade("[crate]:21713:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 							return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 						}, (): void => {
 							if (owned) {
@@ -979,7 +979,7 @@ function crossings(): undefined {
 	let v4!: Arguments;
 	const s: number = sumAll<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>([pointed$[crate]_21931, pointed$[crate]_21938] satisfies {
+	}["call"]>([pointed$[crate]_21977, pointed$[crate]_21984] satisfies {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"][], 10);
 	const repeat: {
@@ -3983,7 +3983,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:21698:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -3993,7 +3993,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:21698:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4024,7 +4024,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:21698:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4034,7 +4034,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:21698:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4065,7 +4065,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:21698:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4075,7 +4075,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21652:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:21698:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4098,7 +4098,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("[crate]:21652", function<F extends {
+Island.registerMaker("[crate]:21698", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
 	const closureOf = (step2: F): {
@@ -4106,7 +4106,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21652:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:21698:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4116,7 +4116,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 			}
 		}));
 	};
-	return ["[crate]:21652:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:21698:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
 (function<
 	F extends {
@@ -4133,7 +4133,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:21667:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:21713:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4148,7 +4148,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21667:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:21713:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -4186,7 +4186,7 @@ Island.registerMaker("[crate]:21652", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("[crate]:21667", function<
+Island.registerMaker("[crate]:21713", function<
 	F extends {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"],
@@ -4201,7 +4201,7 @@ Island.registerMaker("[crate]:21667", function<
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:21667:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:21713:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4216,17 +4216,17 @@ Island.registerMaker("[crate]:21667", function<
 			}
 		}));
 	};
-	return ["[crate]:21667:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
+	return ["[crate]:21713:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
 } as never);
-const pointed$[crate]_21931: {
+const pointed$[crate]_21977: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value9: number): number => {
 	return I32.add(value9, 1, panicSite20);
 };
-Island.registerValue("[crate]:21931", pointed$[crate]_21931);
-const pointed$[crate]_21938: {
+Island.registerValue("[crate]:21977", pointed$[crate]_21977);
+const pointed$[crate]_21984: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value10: number): number => {
 	return I32.add(value10, 2, panicSite21);
 };
-Island.registerValue("[crate]:21938", pointed$[crate]_21938);
+Island.registerValue("[crate]:21984", pointed$[crate]_21984);

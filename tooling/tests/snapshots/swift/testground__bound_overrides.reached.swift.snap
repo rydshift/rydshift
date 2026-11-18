@@ -536,6 +536,10 @@ extension crate.bound_overrides {
                 return try Self.advanceBy(param0, param1, at: caller)
             }
 
+            public static func advanceBy(_ this: RydshiftMirror.MutRef<crate.bound_overrides.reached.Tracked>, _ n: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
+                return try Self.advanceBy(this, n, at: RydshiftMirror.Location(file: "tooling/testground/src/bound_overrides/reached.rs", line: (114 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+
             public static func advanceBy(_ this: RydshiftMirror.MutRef<crate.bound_overrides.reached.Tracked>, _ n: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
                 return try Self.advanceBy(&this.value, n, at: caller)
             }
@@ -608,6 +612,10 @@ extension crate.bound_overrides {
 
             public static func advanceBackBy(_ param0: RydshiftMirror.MutRef<crate.bound_overrides.reached.Tracked>, _ param1: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
                 return try Self.advanceBackBy(param0, param1, at: caller)
+            }
+
+            public static func advanceBackBy(_ this: RydshiftMirror.MutRef<crate.bound_overrides.reached.Tracked>, _ n: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
+                return try Self.advanceBackBy(this, n, at: RydshiftMirror.Location(file: "tooling/testground/src/bound_overrides/reached.rs", line: (151 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func advanceBackBy(_ this: RydshiftMirror.MutRef<crate.bound_overrides.reached.Tracked>, _ n: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {

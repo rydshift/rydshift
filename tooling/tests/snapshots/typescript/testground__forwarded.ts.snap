@@ -558,7 +558,7 @@ function boxes(): undefined {
 				nth: (iterator: Countdown, index: number | bigint) => {
 					return nth(iterator, index);
 				},
-				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 					return fold(iterator, initial, folder);
 				}
 			},
@@ -575,7 +575,7 @@ function boxes(): undefined {
 				nth: (iterator: Countdown, index: number | bigint) => {
 					return nth(iterator, index);
 				},
-				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 					return fold(iterator, initial, folder);
 				}
 			},
@@ -592,7 +592,7 @@ function boxes(): undefined {
 				nth: (iterator: Countdown, index: number | bigint) => {
 					return nth(iterator, index);
 				},
-				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 					return fold(iterator, initial, folder);
 				}
 			},
@@ -663,7 +663,7 @@ function boxes(): undefined {
 			nth: (iterator: Countdown, index: number | bigint) => {
 				return nth(iterator, index);
 			},
-			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 				return fold(iterator, initial, folder);
 			}
 		},
@@ -694,7 +694,7 @@ function boxes(): undefined {
 			nth: (iterator: Countdown, index: number | bigint) => {
 				return nth(iterator, index);
 			},
-			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 				return fold(iterator, initial, folder);
 			}
 		},
@@ -729,7 +729,7 @@ function boxes(): undefined {
 				nth: (iterator: Countdown, index: number | bigint) => {
 					return nth(iterator, index);
 				},
-				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 					return fold(iterator, initial, folder);
 				}
 			},
@@ -767,7 +767,7 @@ function boxes(): undefined {
 			nth: (iterator: Countdown, index: number | bigint) => {
 				return nth(iterator, index);
 			},
-			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 				return fold(iterator, initial, folder);
 			}
 		},
@@ -783,7 +783,7 @@ function boxes(): undefined {
 			nth: (iterator: Countdown, index: number | bigint) => {
 				return nth(iterator, index);
 			},
-			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+			fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 				return fold(iterator, initial, folder);
 			}
 		},
@@ -827,7 +827,7 @@ function boxes(): undefined {
 		nth: (iterator: Countdown, index: number | bigint) => {
 			return nth(iterator, index);
 		},
-		fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+		fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 			return fold(iterator, initial, folder);
 		}
 	})), total<ArrayIter<number>>(Vec.intoIter<number>(Vec.made([
@@ -1036,7 +1036,7 @@ function boxes(): undefined {
 						nth: (iterator: Countdown, index: number | bigint) => {
 							return nth(iterator, index);
 						},
-						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 							return fold(iterator, initial, folder);
 						}
 					})), firsts<Countdown>({ 0: 2 } satisfies Countdown, Iter.boxedRecord(Iter.boxedRecord({
@@ -1049,7 +1049,7 @@ function boxes(): undefined {
 						nth: (iterator: Countdown, index: number | bigint) => {
 							return nth(iterator, index);
 						},
-						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 							return fold(iterator, initial, folder);
 						}
 					})))] satisfies [number, Option<number>];
@@ -1093,7 +1093,7 @@ function boxes(): undefined {
 						nth: (iterator: Countdown, index: number | bigint) => {
 							return nth(iterator, index);
 						},
-						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 							return fold(iterator, initial, folder);
 						}
 					})))] satisfies [Option<number>, number];
@@ -1136,7 +1136,7 @@ function boxes(): undefined {
 							nth: (iterator: Countdown, index: number | bigint) => {
 								return nth(iterator, index);
 							},
-							fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+							fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 								return fold(iterator, initial, folder);
 							}
 						},
@@ -1544,7 +1544,7 @@ function loops(): undefined {
 				nth: (iterator: Countdown, index: number | bigint) => {
 					return nth(iterator, index);
 				},
-				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 					return fold(iterator, initial, folder);
 				}
 			}))) {
@@ -1577,7 +1577,7 @@ function loops(): undefined {
 				nth: (iterator: Countdown, index: number | bigint) => {
 					return nth(iterator, index);
 				},
-				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+				fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 					return fold(iterator, initial, folder);
 				}
 			})))) {
@@ -1598,7 +1598,7 @@ function loops(): undefined {
 					nth: (iterator: Countdown, index: number | bigint) => {
 						return nth(iterator, index);
 					},
-					fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown): Folded => {
+					fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: Location): Folded => {
 						return fold(iterator, initial, folder);
 					}
 				},

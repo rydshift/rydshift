@@ -191,7 +191,7 @@ function caesar(text: string, amount: number): RustString {
 	}));
 }
 function normalized(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$[crate]_170575, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$[crate]_171066, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -1549,9 +1549,9 @@ export function panicCaseInvalidBase(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_170575: {
+const pointed$[crate]_171066: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:170575", pointed$[crate]_170575);
+Island.registerValue("[crate]:171066", pointed$[crate]_171066);

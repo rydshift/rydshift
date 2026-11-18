@@ -2811,7 +2811,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>(pointed$[crate]_123838, {
+	}["call"]>(pointed$[crate]_123884, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -3460,9 +3460,9 @@ export function impl39<
 	};
 	return record13;
 }
-const pointed$[crate]_123838: {
+const pointed$[crate]_123884: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("[crate]:123838", pointed$[crate]_123838);
+Island.registerValue("[crate]:123884", pointed$[crate]_123884);

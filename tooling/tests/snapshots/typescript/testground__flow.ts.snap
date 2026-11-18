@@ -744,7 +744,7 @@ export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_65730;
+	}["call"] = pointed$[crate]_65776;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
@@ -800,9 +800,9 @@ export function main(): undefined {
 	print(v14);
 	return;
 }
-const pointed$[crate]_65730: {
+const pointed$[crate]_65776: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:65730", pointed$[crate]_65730);
+Island.registerValue("[crate]:65776", pointed$[crate]_65776);

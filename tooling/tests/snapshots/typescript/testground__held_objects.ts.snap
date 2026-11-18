@@ -4119,7 +4119,7 @@ function locked(): undefined {
 					...vt3,
 					Speak: vt3,
 					[Dyn.DROP_GLUE]: dropGlue10,
-					[Dyn.COPY_KEY]: "[crate]:87513"
+					[Dyn.COPY_KEY]: "[crate]:87559"
 				}
 			};
 			{
@@ -4946,7 +4946,7 @@ function poisoned(): undefined {
 			...vt2,
 			Speak: vt2,
 			[Dyn.DROP_GLUE]: dropGlue10,
-			[Dyn.COPY_KEY]: "[crate]:87637"
+			[Dyn.COPY_KEY]: "[crate]:87683"
 		}
 	};
 	{
@@ -6021,7 +6021,7 @@ function poisoned(): undefined {
 									...vt4,
 									Speak: vt4,
 									[Dyn.DROP_GLUE]: dropGlue10,
-									[Dyn.COPY_KEY]: "[crate]:87869"
+									[Dyn.COPY_KEY]: "[crate]:87915"
 								}
 							};
 							{
@@ -7038,7 +7038,7 @@ function iterators(): undefined {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<Mutex<unknown>>> = {
-				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_88084()))),
+				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_88130()))),
 				layout: {
 					size: 2,
 					align: 1,
@@ -7051,7 +7051,7 @@ function iterators(): undefined {
 				vtable: {
 					...vt3,
 					Iterator: vt3,
-					[Dyn.COPY_KEY]: "[crate]:88095"
+					[Dyn.COPY_KEY]: "[crate]:88141"
 				}
 			};
 			{
@@ -8185,7 +8185,7 @@ function undropped(): undefined {
 		vtable: {
 			...vt3,
 			Speak: vt3,
-			[Dyn.COPY_KEY]: "[crate]:88313"
+			[Dyn.COPY_KEY]: "[crate]:88359"
 		}
 	};
 	let live = true;
@@ -9551,7 +9551,7 @@ export const impl8 = {
 		return rename(deref(arg0), arg1);
 	}
 };
-Island.registerObject("[crate]:87513", Island.of<Dog>({
+Island.registerObject("[crate]:87559", Island.of<Dog>({
 	encode: (writer, value2) => {
 		Island.text.encode(writer, value2.name);
 		Island.u8.encode(writer, value2.barks);
@@ -9568,7 +9568,7 @@ Island.registerObject("[crate]:87513", Island.of<Dog>({
 		...vt2,
 		Speak: vt2,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:87513"
+		[Dyn.COPY_KEY]: "[crate]:87559"
 	};
 }, {
 	size: 24,
@@ -9585,7 +9585,7 @@ Island.registerObject("[crate]:87513", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:87637", Island.of<Dog>({
+Island.registerObject("[crate]:87683", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -9602,7 +9602,7 @@ Island.registerObject("[crate]:87637", Island.of<Dog>({
 		...vt,
 		Speak: vt,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:87637"
+		[Dyn.COPY_KEY]: "[crate]:87683"
 	};
 }, {
 	size: 24,
@@ -9619,7 +9619,7 @@ Island.registerObject("[crate]:87637", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:87869", Island.of<Dog>({
+Island.registerObject("[crate]:87915", Island.of<Dog>({
 	encode: (writer2, value2) => {
 		Island.text.encode(writer2, value2.name);
 		Island.u8.encode(writer2, value2.barks);
@@ -9636,7 +9636,7 @@ Island.registerObject("[crate]:87869", Island.of<Dog>({
 		...vt3,
 		Speak: vt3,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:87869"
+		[Dyn.COPY_KEY]: "[crate]:87915"
 	};
 }, {
 	size: 24,
@@ -9653,20 +9653,20 @@ Island.registerObject("[crate]:87869", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const closureOf$[crate]_88084 = (): {
+const closureOf$[crate]_88130 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:88084", [], (value2: number): boolean => {
+	return Island.closureMade("[crate]:88130", [], (value2: number): boolean => {
 		return U8.rem(value2, 2, panicSite23) === 1;
 	});
 };
-Island.registerClosure("[crate]:88084", Island.of<[]>({
+Island.registerClosure("[crate]:88130", Island.of<[]>({
 	encode: (writer, value3) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_88084);
-Island.registerObject("[crate]:88095", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
+}), closureOf$[crate]_88130);
+Island.registerObject("[crate]:88141", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]>(), void 0)])) as Wire<FilterIter<number>>, () => {
 	const vt2 = {
@@ -9686,7 +9686,7 @@ Island.registerObject("[crate]:88095", Island.steppedIter(Island.items(Island.u8
 	return {
 		...vt2,
 		Iterator: vt2,
-		[Dyn.COPY_KEY]: "[crate]:88095"
+		[Dyn.COPY_KEY]: "[crate]:88141"
 	};
 }, {
 	size: 2,
@@ -9697,7 +9697,7 @@ Island.registerObject("[crate]:88095", Island.steppedIter(Island.items(Island.u8
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:88313", Island.of<Dog>({
+Island.registerObject("[crate]:88359", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -9713,7 +9713,7 @@ Island.registerObject("[crate]:88313", Island.of<Dog>({
 	return {
 		...vt2,
 		Speak: vt2,
-		[Dyn.COPY_KEY]: "[crate]:88313"
+		[Dyn.COPY_KEY]: "[crate]:88359"
 	};
 }, {
 	size: 24,
