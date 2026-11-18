@@ -6,15 +6,30 @@ import type { Location } from "../lang/location.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import { stdLocations } from "../lang/std-locations.ts";
-import { from, newString, push, pushStr, withCapacity } from "./basics.ts";
+import { from, newString, withCapacity } from "./basics.ts";
+import { grownCapacity } from "./capacity.ts";
 import { RustString } from "./rust-string.ts";
 import { textLength } from "../str/utf8.ts";
 
+/** The string a formatting writes into, grown as `push_str` grows it, made once at the end. */
 class RustStringSink implements FormatSink {
-	value: RustString;
-	constructor(value: RustString) { this.value = value; }
-	writeStr(text: string): FmtResult { this.value = pushStr(this.value, text); return OK_UNIT; }
-	writeChar(character: string): FmtResult { this.value = push(this.value, character); return OK_UNIT; }
+	text: string;
+	len: number;
+	cap: number;
+	constructor(initial: RustString) {
+		this.text = initial.text;
+		this.len = initial.len;
+		this.cap = initial.cap;
+	}
+	writeStr(text: string): FmtResult { this.append(text); return OK_UNIT; }
+	writeChar(character: string): FmtResult { this.append(character); return OK_UNIT; }
+	append(suffix: string): void {
+		const suffixLength = textLength(suffix);
+		this.cap = grownCapacity(this.len, this.cap, suffixLength);
+		this.text += suffix;
+		this.len += suffixLength;
+	}
+	get value(): RustString { return new RustString(this.text, this.len, this.cap); }
 }
 
 function estimatedCapacity(argumentsValue: Arguments): number {

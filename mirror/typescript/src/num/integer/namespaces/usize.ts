@@ -25,8 +25,11 @@ import {
 	safeHybrid,
 } from "../hybrid.ts";
 import {
-	binary, display, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
-} from "../representation.ts";
+	parse,
+} from "../parse.ts";
+import {
+	binary, display, hash, lowerHex, octal, ord, partialEq, upperHex,
+} from "../representation-traits.ts";
 import {
 	productAt as generalProductAt, sumAt as generalSumAt,
 } from "../sites.ts";

@@ -20,8 +20,7 @@ import {
   writeUsize as writeUsizeHasher,
 } from "../../hash/hash.ts";
 import type { Ordering } from "../../cmp/index.ts";
-import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
-import type { Result } from "../../result/index.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import type {
   Binary,
   Display,
@@ -31,10 +30,8 @@ import type {
   PartialEq,
   UpperHex,
 } from "../../lang/traits.ts";
-import { ParseIntError } from "./errors.ts";
 import type { Integer } from "./spec.ts";
 import type { IntegerState } from "./state.ts";
-import { fromStrRadixAt } from "./sites.ts";
 import type { Location } from "../../lang/location.ts";
 import { RustString } from "../../string/rust-string.ts";
 import { textLength } from "../../str/utf8.ts";
@@ -374,64 +371,6 @@ export function remGuard<T extends Integer>(
   }
 }
 
-export function parse<T extends Integer>(
-  spec: IntegerState<T>,
-  value: string,
-  radix: number,
-): Result<T, ParseIntError> {
-  if (!Number.isInteger(radix) || radix < 2 || radix > 36) {
-    panic(
-      `from_ascii_bytes_radix: radix must lie in the range \`[2, 36]\` - found ${radix}`,
-      FORMATTED,
-      "report",
-      fromStrRadixAt(spec.kind),
-    );
-  }
-  if (value.length === 0) {
-    return { ok: false, error: new ParseIntError("Empty") };
-  }
-  let negative = false;
-  let offset = 0;
-  const first = value[0];
-  if (first === "+") offset = 1;
-  else if (first === "-") {
-    if (!spec.signed) {
-      return { ok: false, error: new ParseIntError("InvalidDigit") };
-    }
-    negative = true;
-    offset = 1;
-  }
-  if (offset === value.length) {
-    return { ok: false, error: new ParseIntError("InvalidDigit") };
-  }
-  let accumulated = 0n;
-  for (; offset < value.length; offset += 1) {
-    const code = value.charCodeAt(offset);
-    const digit = code >= 48 && code <= 57
-      ? code - 48
-      : code >= 97 && code <= 122
-      ? code - 87
-      : code >= 65 && code <= 90
-      ? code - 55
-      : -1;
-    if (digit < 0 || digit >= radix) {
-      return { ok: false, error: new ParseIntError("InvalidDigit") };
-    }
-    accumulated = accumulated * BigInt(radix) + BigInt(digit);
-    const signedValue = negative ? -accumulated : accumulated;
-    if (!inRange(spec, signedValue)) {
-      return {
-        ok: false,
-        error: new ParseIntError(negative ? "NegOverflow" : "PosOverflow"),
-      };
-    }
-  }
-  return {
-    ok: true,
-    value: represented(spec, negative ? -accumulated : accumulated),
-  };
-}
-
 export function bytesOf<T extends Integer>(
   spec: IntegerState<T>,
   value: T,
@@ -468,10 +407,17 @@ export function writeBase<T extends Integer>(
   upper: boolean,
   prefix: string,
 ): undefined {
-  const raw = bigintValue(spec, value);
-  const negative = radix === 10 && raw < 0n;
-  const magnitude = radix === 10 ? (negative ? -raw : raw) : raw & spec.mask;
-  let digits = magnitude.toString(radix);
+  let negative: boolean;
+  let digits: string;
+  // A width up to 32 bits is a number, whose digits and two's complement a number holds exactly.
+  if (typeof value === "number" && spec.bits <= 32) {
+    negative = radix === 10 && value < 0;
+    digits = (radix === 10 ? Math.abs(value) : (value & spec.maskNumber) >>> 0).toString(radix);
+  } else {
+    const raw = bigintValue(spec, value);
+    negative = radix === 10 && raw < 0n;
+    digits = (radix === 10 ? (negative ? -raw : raw) : raw & spec.mask).toString(radix);
+  }
   if (upper) digits = digits.toUpperCase();
   padIntegralFormatter(
     formatter,
@@ -480,5 +426,3 @@ export function writeBase<T extends Integer>(
     digits,
   );
 }
-
-export * from "./representation_traits.ts";

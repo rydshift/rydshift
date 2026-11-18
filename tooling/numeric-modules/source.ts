@@ -19,7 +19,7 @@ export function exportsOf(module: string, directory = INTEGER): Map<string, Expo
 	const text = readFileSync(resolve(directory, `${module}.ts`), "utf8");
 	const found = new Map<string, Exported>();
 	const imports = new Map<string, string>();
-	for (const match of text.matchAll(/^import \{([^}]*)\} from "\.\/(\w+)\.ts";/gm)) {
+	for (const match of text.matchAll(/^import \{([^}]*)\} from "\.\/([\w-]+)\.ts";/gm)) {
 		for (const name of (match[1] ?? "").split(",")) imports.set(name.trim(), match[2] ?? "");
 	}
 	for (const match of text.matchAll(/^export function (\w+)(?:<[^(]*>)?\(([^)]*)\)(?:: ([^\n]*?))? \{\n([\s\S]*?)\n\}$/gm)) {

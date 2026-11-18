@@ -9,14 +9,26 @@ export function withCapacityValue(capacityValue: Count): number {
 	return checkedByteCapacity(capacityValue);
 }
 
+/** Whether `length` bytes and `additional` more fit in `capacityValue`, exactly. */
+function fits(length: number, capacityValue: number, additional: Count): boolean {
+	if (typeof additional === "number") {
+		const required = length + additional;
+		if (Number.isSafeInteger(required)) return required <= capacityValue;
+	}
+	return BigInt(length) + (typeof additional === "bigint" ? additional : BigInt(additional)) <= BigInt(capacityValue);
+}
+
+/** The capacity `reserve(additional)` leaves a string of `length` bytes in `capacityValue`. */
+export function grownCapacity(length: number, capacityValue: number, additional: Count): number {
+	return fits(length, capacityValue, additional) ? capacityValue : amortizedByteCapacity(capacityValue, length, additional);
+}
+
 export function reservedCapacity(value: RustString, additional: Count): number {
-	const required = BigInt(value.len) + (typeof additional === "bigint" ? additional : BigInt(additional));
-	return required <= BigInt(value.cap) ? value.cap : amortizedByteCapacity(value.cap, value.len, additional);
+	return grownCapacity(value.len, value.cap, additional);
 }
 
 export function exactReservedCapacity(value: RustString, additional: Count): number {
-	const required = BigInt(value.len) + (typeof additional === "bigint" ? additional : BigInt(additional));
-	return required <= BigInt(value.cap) ? value.cap : exactByteCapacity(value.len, additional);
+	return fits(value.len, value.cap, additional) ? value.cap : exactByteCapacity(value.len, additional);
 }
 
 /**

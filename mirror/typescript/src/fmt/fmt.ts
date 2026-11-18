@@ -126,22 +126,44 @@ export function pad(self: Formatter, value: string): FmtResult {
 	const { width, precision } = self.spec;
 	if (width === null && precision === null) return self.sink.writeStr(value);
 	const shown = precision === null ? value : [...value].slice(0, precision).join("");
-	const characters = [...shown].length;
+	const characters = characterCount(shown);
 	if (width === null || characters >= width) return self.sink.writeStr(shown);
 	return padded(self, width - characters, "left", () => self.sink.writeStr(shown));
+}
+
+/** How many characters `text` holds, as `chars().count()` counts them, a lone surrogate as one. */
+function characterCount(text: string): number {
+	let count = text.length;
+	for (let index = 1; index < text.length; index += 1) {
+		const unit = text.charCodeAt(index);
+		const before = text.charCodeAt(index - 1);
+		if (unit >= 0xdc00 && unit <= 0xdfff && before >= 0xd800 && before <= 0xdbff) count -= 1;
+	}
+	return count;
 }
 
 /** `Formatter::pad_integral`: the digits, with the sign and, for `#`, the prefix, padded to the width. */
 export function padIntegral(self: Formatter, isNonNegative: boolean, prefix: string, digits: string): FmtResult {
 	const sign = isNonNegative ? (self.spec.sign === "+" ? "+" : "") : "-";
 	const shownPrefix = self.spec.alternate ? prefix : "";
-	const length = sign.length + [...shownPrefix].length + [...digits].length;
+	const length = sign.length + characterCount(shownPrefix) + characterCount(digits);
+	const width = self.spec.width;
+	// Unpadded, the sign, the prefix and the digits are each their own write, as Rust's are.
+	if (width === null || length >= width) {
+		if (sign !== "") {
+			const result = self.sink.writeChar(sign);
+			if (failed(result)) return result;
+		}
+		if (shownPrefix !== "") {
+			const result = self.sink.writeStr(shownPrefix);
+			if (failed(result)) return result;
+		}
+		return self.sink.writeStr(digits);
+	}
 	const head = () => written(
 		() => (sign === "" ? OK_UNIT : self.sink.writeChar(sign)),
 		() => (shownPrefix === "" ? OK_UNIT : self.sink.writeStr(shownPrefix)),
 	);
-	const width = self.spec.width;
-	if (width === null || length >= width) return written(head, () => self.sink.writeStr(digits));
 	if (self.spec.zeroPad) {
 		const ahead = head();
 		if (failed(ahead)) return ahead;

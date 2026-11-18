@@ -1,7 +1,8 @@
 import { panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
 import type { Integer } from "./spec.ts";
-import { bigintValue, divGuard, namespaceCountOnes, numberUnsigned, numberWrapped, remGuard, represented, wrapped } from "./representation.ts";
+import { bigintValue, divGuard, numberUnsigned, numberWrapped, remGuard, represented, wrapped } from "./representation.ts";
+import { namespaceCountOnes } from "./representation-traits.ts";
 import type { IntegerState } from "./state.ts";
 
 export function divEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T, at?: Location): T {

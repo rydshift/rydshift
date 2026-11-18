@@ -81,6 +81,8 @@ const GENERAL_MODULES = [
 	"bits",
 	"utility",
 	"representation",
+	"representation-traits",
+	"parse",
 	"sites",
 ];
 /** Members whose function has another name than the member. */
