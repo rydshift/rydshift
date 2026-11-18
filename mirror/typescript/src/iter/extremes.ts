@@ -9,19 +9,26 @@ import { some, unwrapSome } from "../option/option.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { ITERATOR_MAX_BY_KEY_COMPARE, ITERATOR_MIN_BY_KEY_COMPARE } from "../lang/std-locations.ts";
+import {
+	ITERATOR_MAX_BY_KEY_COMPARE,
+	ITERATOR_MAX_BY_REDUCE,
+	ITERATOR_MAX_REDUCE,
+	ITERATOR_MIN_BY_KEY_COMPARE,
+	ITERATOR_MIN_BY_REDUCE,
+	ITERATOR_MIN_REDUCE,
+} from "../lang/std-locations.ts";
 import { Iter, isPresent, lend } from "./iter.ts";
 import { of } from "./sources.ts";
 import { holdingTwo, reduce } from "./consumers.ts";
 
 /** `reduce(Ord::max)`: the type's own `max`, or `other < self` keeping `self`, so of equal items the last. */
 export function max<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd<T>, dropItem?: (value: T) => void): Option<T> {
-  return reduce(self, (best, value) => ordMax(best, value, ord, order, dropItem));
+  return reduce(self, (best, value) => ordMax(best, value, ord, order, dropItem), stdAt(ITERATOR_MAX_REDUCE));
 }
 
 /** `reduce(Ord::min)`: of equal items the first. */
 export function min<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd<T>, dropItem?: (value: T) => void): Option<T> {
-  return reduce(self, (best, value) => ordMin(best, value, ord, order, dropItem));
+  return reduce(self, (best, value) => ordMin(best, value, ord, order, dropItem), stdAt(ITERATOR_MIN_REDUCE));
 }
 
 /** `max_by`: of equal items the last; the one it does not keep is dropped. */
@@ -36,7 +43,7 @@ export function maxBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering
     }
     self.release(value, dropItem);
     return best;
-  });
+  }, stdAt(ITERATOR_MAX_BY_REDUCE));
 }
 
 /** `min_by`: of equal items the first. */
@@ -51,7 +58,7 @@ export function minBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering
     }
     self.release(value, dropItem);
     return best;
-  });
+  }, stdAt(ITERATOR_MIN_BY_REDUCE));
 }
 
 /**

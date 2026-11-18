@@ -222,11 +222,20 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.any(place, predicate)
     }
+    override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try Witness.any(place, predicate, at: location)
+    }
     override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.all(place, predicate)
     }
+    override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try Witness.all(place, predicate, at: location)
+    }
     override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Item?? {
         .some(try Witness.find(place, predicate))
+    }
+    override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Witness.Item?? {
+        .some(try Witness.find(place, predicate, at: location))
     }
     override func ownPositionImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
         .some(try Witness.position(place, predicate))
@@ -237,6 +246,10 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item) throws(Panic) -> Witness.Item?? {
         taken = true
         return .some(try Witness.reduce(iterator, reducer))
+    }
+    override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item, at location: Location) throws(Panic) -> Witness.Item?? {
+        taken = true
+        return .some(try Witness.reduce(iterator, reducer, at: location))
     }
     override func ownMaxByImpl(_ compare: (Witness.Item, Witness.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Item?? {
         taken = true
@@ -249,6 +262,7 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
 
     override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
+    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint { try Witness.sizeHint(iterator, at: location) }
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
 
     override func countImpl() throws(Panic) -> Swift.UInt {

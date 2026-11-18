@@ -102,6 +102,11 @@ public class Iter<Item> {
         (0, nil)
     }
 
+    /// `size_hint` where the standard library calls it.
+    func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint {
+        try sizeHintImpl()
+    }
+
     /// The drop of the iterator: what it still holds of what it owns. One that owns nothing with
     /// a destructor, or borrows what it gives, drops nothing.
     func dropImpl() throws(Panic) {}
@@ -139,9 +144,14 @@ public class Iter<Item> {
         try Panics.withCleanup(body) { () throws(Panic) in try discard(item) }
     }
 
+    /// `len` where the standard library calls it.
+    func lenImpl(at location: Location) throws(Panic) -> Swift.UInt {
+        try lenImpl()
+    }
+
     /// `ExactSizeIterator::len`: the hint, which must be exact.
     func lenImpl() throws(Panic) -> Swift.UInt {
-        let (lower, upper) = try sizeHint()
+        let (lower, upper) = try sizeHint(at: StdLocations.current.iterators.iteratorLenSizeHint)
         guard upper == lower else {
             let left = upper.map { (known: Swift.UInt) in "Some(\(known))" } ?? "None"
             try Panics.raise(
@@ -335,6 +345,24 @@ public class Iter<Item> {
     func ownPositionImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? { nil }
     func ownFindMapImpl<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? { nil }
     func ownReduceImpl(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?? { nil }
+    // These where the standard library calls them, which only an impl's own that tracks its caller
+    // reports: an iterator of the program's hands it to its witness.
+    func ownAnyImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try ownAnyImpl(predicate)
+    }
+    func ownFindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item?? {
+        try ownFindImpl(predicate)
+    }
+    /// The impl's own `rfind`, which only a double-ended iterator of the program's has.
+    func ownRfindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item?? {
+        nil
+    }
+    func ownAllImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try ownAllImpl(predicate)
+    }
+    func ownReduceImpl(_ reducer: (Item, Item) throws(Panic) -> Item, at location: Location) throws(Panic) -> Item?? {
+        try ownReduceImpl(reducer)
+    }
     func ownMaxByImpl(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? { nil }
     func ownMinByImpl(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? { nil }
 }

@@ -31,13 +31,24 @@ public final class SteppedBackExact<
     override func ownAnyImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try base.ownAny(predicate)
     }
+    override func ownAnyImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try base.ownAny(predicate, at: location)
+    }
     override func ownAllImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try base.ownAll(predicate)
+    }
+    override func ownAllImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try base.ownAll(predicate, at: location)
     }
     override func ownFindImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic)
         -> Back.Bound0.Item??
     {
         try base.ownFind(predicate)
+    }
+    override func ownFindImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic)
+        -> Back.Bound0.Item??
+    {
+        try base.ownFind(predicate, at: location)
     }
     override func ownPositionImpl(_ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic)
         -> Swift.UInt??
@@ -54,6 +65,11 @@ public final class SteppedBackExact<
     ) throws(Panic) -> Back.Bound0.Item?? {
         try base.ownReduce(reducer)
     }
+    override func ownReduceImpl(
+        _ reducer: (Back.Bound0.Item, Back.Bound0.Item) throws(Panic) -> Back.Bound0.Item, at location: Location
+    ) throws(Panic) -> Back.Bound0.Item?? {
+        try base.ownReduce(reducer, at: location)
+    }
     override func ownMaxByImpl(_ compare: (Back.Bound0.Item, Back.Bound0.Item) throws(Panic) -> Ordering)
         throws(Panic) -> Back.Bound0.Item??
     {
@@ -67,12 +83,19 @@ public final class SteppedBackExact<
     override func nextImpl() throws(Panic) -> Back.Bound0.Item? { try base.next() }
     override func nextBackImpl() throws(Panic) -> Back.Bound0.Item? { try base.nextBack() }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try base.sizeHint() }
+    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint { try base.sizeHint(at: location) }
     override func lenImpl() throws(Panic) -> Swift.UInt { try Exact.len(base.iterator) }
+    override func lenImpl(at location: Location) throws(Panic) -> Swift.UInt { try Exact.len(base.iterator, at: location) }
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Back.Bound0.Item? {
         try base.nth(index)
     }
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Back.Bound0.Item? {
         try base.nthBack(index)
+    }
+    override func ownRfindImpl(
+        _ predicate: (Back.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Back.Bound0.Item?? {
+        try base.ownRfind(predicate, at: location)
     }
     override func countImpl() throws(Panic) -> Swift.UInt { try base.count() }
     override func lastImpl() throws(Panic) -> Back.Bound0.Item? { try base.last() }

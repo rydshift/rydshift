@@ -13,6 +13,7 @@ import {
 	ITERATOR_POSITION_TRY_FOLD,
 	ITERATOR_REDUCE_FOLD,
 	ITERATOR_RFIND_TRY_RFOLD,
+	ITERATOR_RPOSITION_LEN,
 	ITERATOR_RPOSITION_TRY_RFOLD,
 } from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
@@ -152,8 +153,8 @@ export function rfold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, 
 }
 
 /** `reduce`: the first item, then a fold of the rest from it. */
-export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => T): Option<T> {
-  const own = self.ownReduce(reducer);
+export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => T, at?: Location): Option<T> {
+  const own = self.ownReduce(reducer, at);
   if (own !== undefined) return own;
   const first = self.next();
   if (!isPresent(first)) {
@@ -172,24 +173,24 @@ export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefine
   return undefined;
 }
 
-export function all<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
-  const own = self.ownAll(predicate);
+export function all<T>(self: Iter<T>, predicate: (value: T) => boolean, at?: Location): boolean {
+  const own = self.ownAll(predicate, at);
   if (own !== undefined) return own;
   return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
     predicate(value) ? proceed(undefined) : stop(undefined), undefined, stdAt(ITERATOR_ALL_TRY_FOLD)
   ).tag === "Continue";
 }
 
-export function any<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
-  const own = self.ownAny(predicate);
+export function any<T>(self: Iter<T>, predicate: (value: T) => boolean, at?: Location): boolean {
+  const own = self.ownAny(predicate, at);
   if (own !== undefined) return own;
   return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
     predicate(value) ? stop(undefined) : proceed(undefined), undefined, stdAt(ITERATOR_ANY_TRY_FOLD)
   ).tag === "Break";
 }
 
-export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
-  const own = self.ownFind(predicate);
+export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void, at?: Location): Option<T> {
+  const own = self.ownFind(predicate, at);
   if (own !== undefined) return own;
   return found(self.tryFold<undefined, T>(undefined, (_unit, value) => {
     if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
@@ -198,8 +199,8 @@ export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropIte
   }, undefined, stdAt(ITERATOR_FIND_TRY_FOLD)));
 }
 
-export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
-  const own = self.ownRfind(predicate);
+export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void, at?: Location): Option<T> {
+  const own = self.ownRfind(predicate, at);
   if (own !== undefined) return own;
   return found(self.tryRfold<undefined, T>(undefined, (_unit, value) => {
     if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
@@ -233,7 +234,7 @@ export function position<T>(self: Iter<T>, predicate: (value: T) => boolean): Op
 export function rposition<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
   const own = self.ownRposition(predicate);
   if (own !== undefined) return own;
-  const flow = self.tryRfold<number, number>(self.len(), (index, value) => {
+  const flow = self.tryRfold<number, number>(self.len(stdAt(ITERATOR_RPOSITION_LEN)), (index, value) => {
     const at = index - 1;
     return predicate(value) ? stop(at) : proceed(at);
   }, stdAt(ITERATOR_RPOSITION_TRY_RFOLD));

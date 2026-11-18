@@ -151,22 +151,22 @@ extension IteratorImplWitness {
     public static func maxBy(_ iterator: Value, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
         -> Item?
     {
-        try reduce(iterator) { (best: Item, item: Item) throws(Panic) -> Item in
+        try reduce(iterator, { (best: Item, item: Item) throws(Panic) -> Item in
             let keepsBest = try weighed(best, item, compare) == .Greater
             try _dropItem(keepsBest ? item : best)
             return keepsBest ? best : item
-        }
+        }, at: StdLocations.current.iterators.iteratorMaxByReduce)
     }
 
     /// `min_by`, through the impl's `reduce`: of equal items the first, each other dropped.
     public static func minBy(_ iterator: Value, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
         -> Item?
     {
-        try reduce(iterator) { (best: Item, item: Item) throws(Panic) -> Item in
+        try reduce(iterator, { (best: Item, item: Item) throws(Panic) -> Item in
             let keepsBest = try weighed(best, item, compare) != .Greater
             try _dropItem(keepsBest ? item : best)
             return keepsBest ? best : item
-        }
+        }, at: StdLocations.current.iterators.iteratorMinByReduce)
     }
 }
 
@@ -202,6 +202,30 @@ extension Iter {
         return try ownAllImpl(predicate)
     }
 
+    /// The impl's own `any` where the standard library calls it.
+    func ownAny(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        if let exchange { return try exchange.ownAny(predicate, at: location) }
+        return try ownAnyImpl(predicate, at: location)
+    }
+
+    /// The impl's own `find` where the standard library calls it.
+    func ownFind(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownFind(predicate, at: location) }
+        return try ownFindImpl(predicate, at: location)
+    }
+
+    /// The impl's own `rfind` where the standard library calls it.
+    func ownRfind(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownRfind(predicate, at: location) }
+        return try ownRfindImpl(predicate, at: location)
+    }
+
+    /// The impl's own `all` where the standard library calls it.
+    func ownAll(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        if let exchange { return try exchange.ownAll(predicate, at: location) }
+        return try ownAllImpl(predicate, at: location)
+    }
+
     func ownFind(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item?? {
         if let exchange { return try exchange.ownFind(predicate) }
         return try ownFindImpl(predicate)
@@ -220,6 +244,12 @@ extension Iter {
     func ownReduce(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?? {
         if let exchange { return try exchange.ownReduce(reducer) }
         return try ownReduceImpl(reducer)
+    }
+
+    /// The impl's own `reduce` where the standard library calls it.
+    func ownReduce(_ reducer: (Item, Item) throws(Panic) -> Item, at location: Location) throws(Panic) -> Item?? {
+        if let exchange { return try exchange.ownReduce(reducer, at: location) }
+        return try ownReduceImpl(reducer, at: location)
     }
 
     func ownMaxBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? {

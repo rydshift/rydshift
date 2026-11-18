@@ -275,6 +275,9 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::NthBack => call_method("nthBack", rest, Panics::May),
             IterFunction::SizeHint => call_method("sizeHint", rest, Panics::May),
             IterFunction::Len => call_method("len", rest, Panics::May),
+            IterFunction::IsEmpty => call_method("isEmpty", rest, Panics::May),
+            IterFunction::IsPartitioned => call_method("isPartitioned", rest, Panics::May),
+            IterFunction::PartitionInPlace => call_method("partitionInPlace", rest, Panics::May),
             IterFunction::Peek => call_method("peek", rest, Panics::May),
             IterFunction::NextIf => call_method("nextIf", rest, Panics::May),
             IterFunction::NextIfEq => {

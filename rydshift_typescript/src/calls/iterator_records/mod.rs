@@ -1,6 +1,7 @@
 //! The record of an `Iterator` bound: how a generic item steps an iterator it is handed.
 
 mod folds;
+mod hints;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
@@ -160,9 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // An iterator that does not override `size_hint` has the default, which the runtime
         // gives where the record has none.
         let size_hint = method("size_hint").map(|function| {
-            self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
-                self.js.call(callee(function), [iterator])
-            })
+            self.size_hint_member(&bound.trait_ref.self_ty, callee(function), function)
         });
         // Each of `count`, `last` and `nth` the impl writes its own of, which Rust's defaults
         // never stand for.
@@ -186,20 +185,6 @@ impl<'a> TsCodegen<'_, 'a> {
                             optional: false,
                         });
                         arguments.push(self.js.ident(index));
-                        // The runtime hands where the standard library calls `advance_by`,
-                        // which one that tracks its caller reports, after the layouts it needs.
-                        if overridden == IteratorOverride::AdvanceBy && function.caller.tracks() {
-                            let at = JsParam {
-                                optional: true,
-                                ..self.caller_param()
-                            };
-                            arguments.extend(
-                                (0..self.needed_layouts(function.symbol).len())
-                                    .map(|_| self.js.undefined()),
-                            );
-                            arguments.push(self.js.ident(&at.name));
-                            params.push(at);
-                        }
                     }
                     IteratorOverride::Fold => {
                         let handed = self.fold_codec_arguments(function, factory_record.is_some());
@@ -269,6 +254,19 @@ impl<'a> TsCodegen<'_, 'a> {
                         ));
                     }
                     IteratorOverride::Count | IteratorOverride::Last => {}
+                }
+                // The runtime hands where the standard library calls it, which one that tracks
+                // its caller reports, after the layouts it needs.
+                if function.caller.tracks() {
+                    let at = JsParam {
+                        optional: true,
+                        ..self.caller_param()
+                    };
+                    arguments.extend(
+                        (0..self.needed_layouts(function.symbol).len()).map(|_| self.js.undefined()),
+                    );
+                    arguments.push(self.js.ident(&at.name));
+                    params.push(at);
                 }
                 let mut call = self.js.call(callee(function), arguments);
                 // What `find_map` gives is of the type its closure maps to, which the record's
@@ -394,7 +392,7 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.object([(member.as_str().to_string(), stepped)]))
     }
 
-    fn iterator_member(
+    pub(super) fn iterator_member(
         &self,
         self_ty: &Type,
         body: impl FnOnce(JsExpression<'a>) -> JsExpression<'a>,

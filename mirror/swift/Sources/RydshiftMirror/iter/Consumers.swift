@@ -5,7 +5,15 @@ extension Iter {
     public func reduce(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item? {
         if case .some(let own) = try ownReduce(reducer) { return own }
         guard let first = try next() else { return nil }
-        return try fold(first, reducer)
+        return try fold(first, at: StdLocations.current.iterators.iteratorReduceFold, reducer)
+    }
+
+    /// `reduce` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    public func reduce(_ reducer: (Item, Item) throws(Panic) -> Item, at location: Location) throws(Panic) -> Item? {
+        if case .some(let own) = try ownReduce(reducer, at: location) { return own }
+        guard let first = try next() else { return nil }
+        return try fold(first, at: StdLocations.current.iterators.iteratorReduceFold, reducer)
     }
 
     /// What a `try_fold` that stops at an item gives: the item, where one stopped it.
@@ -18,9 +26,24 @@ extension Iter {
 
     public func all(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
         if let own = try ownAll(predicate) { return own }
-        return stopped(try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Void> in
+        return stopped(try tryFold((), at: StdLocations.current.iterators.iteratorAllTryFold) {
+            (_: Void, item: Item) throws(Panic) -> Flow<Void, Void> in
             try predicate(item) ? .proceed(()) : .stop(())
         }) == nil
+    }
+
+    /// `all` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    public func all(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool {
+        if let own = try ownAll(predicate, at: location) { return own }
+        return try all(predicate)
+    }
+
+    /// `any` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    public func any(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool {
+        if let own = try ownAny(predicate, at: location) { return own }
+        return try any(predicate)
     }
 
     public func any(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
@@ -28,6 +51,19 @@ extension Iter {
         return stopped(try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Void> in
             try predicate(item) ? .stop(()) : .proceed(())
         }) != nil
+    }
+
+    /// `find` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    public func find(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item? {
+        if case .some(let own) = try ownFind(predicate, at: location) { return own }
+        return try find(predicate)
+    }
+
+    /// `rfind` where the standard library calls it: the impl's own where it writes one.
+    public func rfind(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item? {
+        if case .some(let own) = try ownRfind(predicate, at: location) { return own }
+        return try rfind(predicate)
     }
 
     /// `find`: each item the predicate rejects dropped.
@@ -64,7 +100,7 @@ extension Iter {
 
     /// As Rust's: counted down from the length, from the back.
     public func rposition(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt? {
-        let flow = try tryRfold(try len(), at: StdLocations.current.iterators.iteratorRpositionTryRfold) {
+        let flow = try tryRfold(try len(at: StdLocations.current.iterators.iteratorRpositionLen), at: StdLocations.current.iterators.iteratorRpositionTryRfold) {
             (index: Swift.UInt, item: Item) throws(Panic) -> Flow<Swift.UInt, Swift.UInt> in
             let position = index - 1
             return try predicate(item) ? .stop(position) : .proceed(position)
@@ -99,46 +135,46 @@ extension Iter {
     /// `max_by`: of equal items, the last; each other dropped.
     public func maxBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item? {
         if case .some(let own) = try ownMaxBy(compare) { return own }
-        return try reduce { (best: Item, item: Item) throws(Panic) in
+        return try reduce({ (best: Item, item: Item) throws(Panic) in
             try chosen(best, item, keepsBest: try weighed(best, item, compare) == .Greater)
-        }
+        }, at: StdLocations.current.iterators.iteratorMaxByReduce)
     }
 
     /// `min_by`: of equal items, the first; each other dropped.
     public func minBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item? {
         if case .some(let own) = try ownMinBy(compare) { return own }
-        return try reduce { (best: Item, item: Item) throws(Panic) in
+        return try reduce({ (best: Item, item: Item) throws(Panic) in
             try chosen(best, item, keepsBest: try weighed(best, item, compare) != .Greater)
-        }
+        }, at: StdLocations.current.iterators.iteratorMinByReduce)
     }
 
     /// `reduce(Ord::max)`, by the impl's own `max` or Rust's default.
     public func max<Compared: OrdWitness>(_ compared: Compared.Type) throws(Panic) -> Item?
     where Compared.Value == Item {
-        try reduce { (best: Item, item: Item) throws(Panic) in try Compared.max(best, item) }
+        try reduce({ (best: Item, item: Item) throws(Panic) in try Compared.max(best, item) }, at: StdLocations.current.iterators.iteratorMaxReduce)
     }
 
     public func min<Compared: OrdWitness>(_ compared: Compared.Type) throws(Panic) -> Item?
     where Compared.Value == Item {
-        try reduce { (best: Item, item: Item) throws(Panic) in try Compared.min(best, item) }
+        try reduce({ (best: Item, item: Item) throws(Panic) in try Compared.min(best, item) }, at: StdLocations.current.iterators.iteratorMinReduce)
     }
 
     /// `max` of items with glue: `Ord::max` drops the one it does not give, as Rust's takes both.
     public func maxDropping<Compared: OrdWitness, Glue: DropGlue>(
         _ compared: Compared.Type, _ glue: Glue.Type
     ) throws(Panic) -> Item? where Compared.Value == Item, Glue.Value == Item {
-        try reduce { (best: Item, item: Item) throws(Panic) in
+        try reduce({ (best: Item, item: Item) throws(Panic) in
             try Compared.maxDropping(best, item, glue)
-        }
+        }, at: StdLocations.current.iterators.iteratorMaxReduce)
     }
 
     /// `min` of items with glue: `Ord::min` drops the one it does not give.
     public func minDropping<Compared: OrdWitness, Glue: DropGlue>(
         _ compared: Compared.Type, _ glue: Glue.Type
     ) throws(Panic) -> Item? where Compared.Value == Item, Glue.Value == Item {
-        try reduce { (best: Item, item: Item) throws(Panic) in
+        try reduce({ (best: Item, item: Item) throws(Panic) in
             try Compared.minDropping(best, item, glue)
-        }
+        }, at: StdLocations.current.iterators.iteratorMinReduce)
     }
 
     /// `max_by_key`: `max` of each item beside its key, Rust's `KeyAndValue`, which keeps the best
@@ -378,7 +414,7 @@ extension Iter {
     public func isSortedBy(_ ordered: (Item, Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
         guard var last = try next() else { return true }
         return try Panics.withCleanup({ () throws(Panic) in
-            try all { (current: Item) throws(Panic) in
+            try all({ (current: Item) throws(Panic) in
                 guard try kept(current, { (current: Item) throws(Panic) in try ordered(last, current) }) else {
                     return false
                 }
@@ -386,7 +422,7 @@ extension Iter {
                 last = current
                 try discard(previous)
                 return true
-            }
+            }, at: StdLocations.current.iterators.iteratorIsSortedByAll)
         }) { () throws(Panic) in try discard(last) }
     }
 

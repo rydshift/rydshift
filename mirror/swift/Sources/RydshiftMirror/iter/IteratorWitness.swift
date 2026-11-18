@@ -57,6 +57,21 @@ public protocol IteratorWitness: IteratorProvidedWitness {
     static func findMap<Mapped>(_ iterator: MutRef<Value>, _ mapper: (Item) throws(Panic) -> Mapped?)
         throws(Panic) -> Mapped?
     static func reduce(_ iterator: Value, _ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?
+    // `size_hint`, `any`, `all`, `find` and `reduce` where the standard library calls them, which
+    // an impl's own that tracks its caller reports.
+    static func sizeHint(_ iterator: Value, at location: Location) throws(Panic) -> SizeHint
+    static func any(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Swift.Bool
+    static func find(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Item?
+    static func all(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Swift.Bool
+    static func reduce(
+        _ iterator: Value, _ reducer: (Item, Item) throws(Panic) -> Item, at location: Location
+    ) throws(Panic) -> Item?
     static func maxBy(_ iterator: Value, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
         -> Item?
     static func minBy(_ iterator: Value, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
@@ -96,6 +111,39 @@ extension IteratorWitness {
         _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>, at location: Location
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try tryFold(iterator, initial, folder)
+    }
+
+    /// An impl whose own `size_hint` tracks no caller is handed no location.
+    public static func sizeHint(_ iterator: Value, at location: Location) throws(Panic) -> SizeHint {
+        try sizeHint(iterator)
+    }
+
+    /// An impl whose own `any` tracks no caller is handed no location.
+    public static func any(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Swift.Bool {
+        try any(iterator, predicate)
+    }
+
+    /// An impl whose own `find` tracks no caller is handed no location.
+    public static func find(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Item? {
+        try find(iterator, predicate)
+    }
+
+    /// An impl whose own `all` tracks no caller is handed no location.
+    public static func all(
+        _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Swift.Bool {
+        try all(iterator, predicate)
+    }
+
+    /// An impl whose own `reduce` tracks no caller is handed no location.
+    public static func reduce(
+        _ iterator: Value, _ reducer: (Item, Item) throws(Panic) -> Item, at location: Location
+    ) throws(Panic) -> Item? {
+        try reduce(iterator, reducer)
     }
 
     public static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint {
@@ -225,6 +273,7 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
 
     override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
+    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint { try Witness.sizeHint(iterator, at: location) }
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
     override func countImpl() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
     // The impl's own provided consumers, which its witness gives Rust's defaults of.
@@ -246,11 +295,20 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.any(place, predicate)
     }
+    override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try Witness.any(place, predicate, at: location)
+    }
     override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.all(place, predicate)
     }
+    override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try Witness.all(place, predicate, at: location)
+    }
     override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Item?? {
         .some(try Witness.find(place, predicate))
+    }
+    override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Witness.Item?? {
+        .some(try Witness.find(place, predicate, at: location))
     }
     override func ownPositionImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
         .some(try Witness.position(place, predicate))
@@ -260,6 +318,9 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
     }
     override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item) throws(Panic) -> Witness.Item?? {
         .some(try Witness.reduce(iterator, reducer))
+    }
+    override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item, at location: Location) throws(Panic) -> Witness.Item?? {
+        .some(try Witness.reduce(iterator, reducer, at: location))
     }
     override func ownMaxByImpl(_ compare: (Witness.Item, Witness.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Item?? {
         .some(try Witness.maxBy(iterator, compare))

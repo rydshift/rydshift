@@ -161,6 +161,7 @@ export {
 	nextIfEq,
 	drop,
 } from "../consumers.ts";
+export { isEmpty, isPartitioned, partitionInPlace } from "../partitioned.ts";
 export {
 	max,
 	min,

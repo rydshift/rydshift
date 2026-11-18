@@ -3,12 +3,13 @@ import type { Option } from "../option/index.ts";
 import { unwrapSome } from "../option/option.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { Iter, isPresent, proceed, stop } from "./iter.ts";
+import { all } from "./consumers.ts";
 import { from, of } from "./sources.ts";
 import { map } from "./adapters.ts";
 import { lessOrEqual } from "../cmp/cmp.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { ITERATOR_EQ_ITEM, ITERATOR_PARTIAL_CMP_ITEM } from "../lang/std-locations.ts";
+import { ITERATOR_EQ_ITEM, ITERATOR_IS_SORTED_BY_ALL, ITERATOR_PARTIAL_CMP_ITEM } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 
 /** A collection handed over by value is iterated as its owner. */
@@ -154,8 +155,9 @@ export function isSortedBy<T>(self: Iter<T>, compare: (left: T, right: T) => boo
     return true;
   }
   let previous = unwrapSome(first);
-  // As Rust's: an `all` of what follows the first item, each compared with the one before it.
-  return withCleanup(() => self.tryFold<undefined, undefined>(undefined, (_unit, current) => {
+  // As Rust's: an `all` of what follows the first item, each compared with the one before it,
+  // which is the impl's own `all` where it writes one.
+  return withCleanup(() => all(self, (current) => {
     let ordered: boolean;
     try {
       ordered = compare(previous, current);
@@ -165,13 +167,13 @@ export function isSortedBy<T>(self: Iter<T>, compare: (left: T, right: T) => boo
     }
     if (!ordered) {
       dropItem?.(current);
-      return stop(undefined);
+      return false;
     }
     const replaced = previous;
     previous = current;
     dropItem?.(replaced);
-    return proceed(undefined);
-  }).tag === "Continue", () => withCleanup(() => dropItem?.(previous), () => self.drop()));
+    return true;
+  }, stdAt(ITERATOR_IS_SORTED_BY_ALL)), () => withCleanup(() => dropItem?.(previous), () => self.drop()));
 }
 
 /** `is_sorted`: `is_sorted_by` with `PartialOrd::le`. */

@@ -7,9 +7,17 @@ public protocol ExactSizeIteratorWitness: ExactSizeProvidedWitness {
     associatedtype Value
     associatedtype Bound0: IteratorWitness where Bound0.Value == Value
     static func len(_ iterator: Value) throws(Panic) -> Swift.UInt
+    /// `len` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    static func len(_ iterator: Value, at location: Location) throws(Panic) -> Swift.UInt
 }
 
 extension ExactSizeIteratorWitness {
+    /// An impl whose own `len` tracks no caller is handed no location.
+    public static func len(_ iterator: Value, at location: Location) throws(Panic) -> Swift.UInt {
+        try len(iterator)
+    }
+
     /// Rust's default: the hint of the impl of `Iterator`, which must be exact.
     public static func len(_ iterator: Value) throws(Panic) -> Swift.UInt {
         try Stepped<Bound0>(iterator).len()
@@ -59,7 +67,9 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
 
     override func nextImpl() throws(Panic) -> Witness.Bound0.Item? { try Witness.Bound0.next(place) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator) }
+    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator, at: location) }
     override func lenImpl() throws(Panic) -> Swift.UInt { try Witness.len(iterator) }
+    override func lenImpl(at location: Location) throws(Panic) -> Swift.UInt { try Witness.len(iterator, at: location) }
 
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.Bound0.nth(place, index)

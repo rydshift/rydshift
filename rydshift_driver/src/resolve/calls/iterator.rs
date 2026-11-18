@@ -98,8 +98,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Last
             | IterFunction::Nth
             | IterFunction::Len
+            | IterFunction::IsEmpty
             | IterFunction::Unzip
             | IterFunction::Partition
+            | IterFunction::PartitionInPlace
+            | IterFunction::IsPartitioned
             | IterFunction::Cloned
             | IterFunction::MapWhile
             | IterFunction::Fuse
@@ -294,9 +297,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Any
             | IterFunction::Last
             | IterFunction::Nth
-            | IterFunction::Len => None,
+            | IterFunction::Len
+            | IterFunction::IsEmpty => None,
             IterFunction::Unzip
             | IterFunction::Partition
+            | IterFunction::PartitionInPlace
+            | IterFunction::IsPartitioned
             | IterFunction::Cloned
             | IterFunction::MapWhile
             | IterFunction::Fuse

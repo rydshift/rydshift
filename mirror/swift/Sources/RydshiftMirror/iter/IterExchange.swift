@@ -35,6 +35,12 @@ extension Iter {
         return try sizeHintImpl()
     }
 
+    /// `size_hint` where the standard library calls it.
+    public func sizeHint(at location: Location) throws(Panic) -> SizeHint {
+        if let exchange { return try exchange.sizeHint(at: location) }
+        return try sizeHintImpl(at: location)
+    }
+
     public func drop() throws(Panic) {
         if let exchange {
             self.exchange = nil
@@ -51,6 +57,12 @@ extension Iter {
     public func len() throws(Panic) -> Swift.UInt {
         if let exchange { return try exchange.len() }
         return try lenImpl()
+    }
+
+    /// `len` where the standard library calls it.
+    public func len(at location: Location) throws(Panic) -> Swift.UInt {
+        if let exchange { return try exchange.len(at: location) }
+        return try lenImpl(at: location)
     }
 
     public var trustedLen: Swift.Bool { exchange?.trustedLen ?? trustedLenImpl }

@@ -167,11 +167,20 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
     override func ownAnyImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.Bound0.any(place, predicate)
     }
+    override func ownAnyImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try Witness.Bound0.any(place, predicate, at: location)
+    }
     override func ownAllImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
         try Witness.Bound0.all(place, predicate)
     }
+    override func ownAllImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try Witness.Bound0.all(place, predicate, at: location)
+    }
     override func ownFindImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Bound0.Item?? {
         .some(try Witness.Bound0.find(place, predicate))
+    }
+    override func ownFindImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Witness.Bound0.Item?? {
+        .some(try Witness.Bound0.find(place, predicate, at: location))
     }
     override func ownPositionImpl(_ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
         .some(try Witness.Bound0.position(place, predicate))
@@ -182,6 +191,10 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
     override func ownReduceImpl(_ reducer: (Witness.Bound0.Item, Witness.Bound0.Item) throws(Panic) -> Witness.Bound0.Item) throws(Panic) -> Witness.Bound0.Item?? {
         taken = true
         return .some(try Witness.Bound0.reduce(iterator, reducer))
+    }
+    override func ownReduceImpl(_ reducer: (Witness.Bound0.Item, Witness.Bound0.Item) throws(Panic) -> Witness.Bound0.Item, at location: Location) throws(Panic) -> Witness.Bound0.Item?? {
+        taken = true
+        return .some(try Witness.Bound0.reduce(iterator, reducer, at: location))
     }
     override func ownMaxByImpl(_ compare: (Witness.Bound0.Item, Witness.Bound0.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Bound0.Item?? {
         taken = true
@@ -195,6 +208,7 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
     override func nextImpl() throws(Panic) -> Witness.Bound0.Item? { try Witness.Bound0.next(place) }
     override func nextBackImpl() throws(Panic) -> Witness.Bound0.Item? { try Witness.nextBack(place) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator) }
+    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator, at: location) }
 
     override func countImpl() throws(Panic) -> Swift.UInt {
         taken = true
@@ -212,6 +226,17 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
 
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.nthBack(place, index)
+    }
+    override func ownRfindImpl(
+        _ predicate: (Witness.Bound0.Item) throws(Panic) -> Swift.Bool, at location: Location
+    ) throws(Panic) -> Witness.Bound0.Item?? {
+        guard Witness.owns(.rfind) else { return nil }
+        return .some(try withoutActuallyEscaping(predicate) {
+            (escaped: @escaping (Witness.Bound0.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Bound0.Item? in
+            try Witness.rfind(place, Owning({ (item: Witness.Bound0.Item, _: Location, _: Location) throws(Panic) in
+                try escaped(item)
+            }, drop: nil), location)
+        })
     }
     override func foldImpl<Accumulated>(
         _ initial: Accumulated,

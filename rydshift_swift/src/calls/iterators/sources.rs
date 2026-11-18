@@ -159,6 +159,9 @@ impl Lowering<'_, '_> {
             | IterFunction::Last
             | IterFunction::Nth
             | IterFunction::Len
+            | IterFunction::IsEmpty
+            | IterFunction::IsPartitioned
+            | IterFunction::PartitionInPlace
             | IterFunction::Unzip
             | IterFunction::Partition
             | IterFunction::Cloned

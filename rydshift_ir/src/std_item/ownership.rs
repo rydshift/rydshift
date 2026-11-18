@@ -268,6 +268,7 @@ impl IterFunction {
             | Self::Ge
             | Self::IsSorted
             | Self::IsSortedBy
+            | Self::IsPartitioned
             // What it gathered is dropped when the iterator panics.
             | Self::CollectVec
             | Self::CollectOptionVec
@@ -327,8 +328,10 @@ impl IterFunction {
             | Self::ForEach
             | Self::SizeHint
             | Self::Len
+            | Self::IsEmpty
             | Self::Unzip
             | Self::Partition
+            | Self::PartitionInPlace
             | Self::Once
             | Self::OnceWith
             | Self::RepeatWith
