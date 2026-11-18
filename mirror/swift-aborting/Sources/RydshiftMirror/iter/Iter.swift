@@ -8,6 +8,23 @@ public enum Flow<Proceed, Stop> {
     case stop(Stop)
 }
 
+extension Flow {
+    /// What it goes on with, where it goes on.
+    public var proceeded: Proceed? {
+        guard case .proceed(let value) = self else { return nil }
+        return value
+    }
+
+    /// `Try::branch` of it: the `ControlFlow` of what it goes on with or what stops it, held as a
+    /// `Result` is, `Continue` first.
+    public var branched: RustResult<Proceed, Stop> {
+        switch self {
+        case .proceed(let value): return .ok(value)
+        case .stop(let stop): return .err(stop)
+        }
+    }
+}
+
 /// How the standard library may read an iterator by position, as `TrustedRandomAccess` lets it,
 /// which changes which items of it are read: not at all, only where it is not coerced
 /// (`TrustedRandomAccessNoCoerce`), or wherever.
@@ -275,6 +292,19 @@ public class Iter<Item> {
 
     // An impl's own of each provided consumer, which a holder of an iterator of the program's
     // answers from its witness (`OwnConsumers.swift`); no other iterator has one.
+    func ownTryForEachImpl<Stop>(_ visitor: (Item) -> Flow<Void, Stop>) -> Flow<Void, Stop>? {
+        nil
+    }
+    func ownTryFindImpl<Stop>(_ predicate: (Item) -> Flow<Swift.Bool, Stop>)
+        -> Flow<Item?, Stop>?
+    {
+        nil
+    }
+    func ownTryReduceImpl<Stop>(_ reducer: (Item, Item) -> Flow<Item, Stop>)
+        -> Flow<Item?, Stop>?
+    {
+        nil
+    }
     func ownAnyImpl(_ predicate: (Item) -> Swift.Bool) -> Swift.Bool? { nil }
     func ownAllImpl(_ predicate: (Item) -> Swift.Bool) -> Swift.Bool? { nil }
     func ownFindImpl(_ predicate: (Item) -> Swift.Bool) -> Item?? { nil }

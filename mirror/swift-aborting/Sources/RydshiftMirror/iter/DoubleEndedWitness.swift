@@ -3,11 +3,10 @@
 // library's impl of it for its own iterators, and the double-ended iterator a bound hands in
 // that an adapter of the standard library owns.
 
-/// `DoubleEndedIterator` of `Value`, beside `Bound0`, its impl of `Iterator`. A method the impl
-/// writes is its own, and any other Rust's default.
-public protocol DoubleEndedIteratorWitness {
-    associatedtype Value
-    associatedtype Bound0: IteratorWitness where Bound0.Value == Value
+/// `DoubleEndedIterator` of `Value`, beside `Bound0`, its impl of `Iterator`, which
+/// `DoubleEndedProvidedWitness` declares. A method the impl writes is its own, and any other
+/// Rust's default.
+public protocol DoubleEndedIteratorWitness: DoubleEndedProvidedWitness {
     static func nextBack(_ iterator: MutRef<Value>) -> Bound0.Item?
     static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Bound0.Item?
     static func rfold<Accumulated>(
@@ -122,6 +121,18 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
     }
 
     // The impl's own provided consumers, which its witness gives Rust's defaults of.
+    override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Bound0.Item) -> Flow<Void, Stop>)-> Flow<Void, Stop>?
+    {
+        Witness.Bound0.tryForEach(place, visitor)
+    }
+    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Bound0.Item) -> Flow<Swift.Bool, Stop>)-> Flow<Witness.Bound0.Item?, Stop>?
+    {
+        Witness.Bound0.tryFind(place, predicate)
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Bound0.Item, Witness.Bound0.Item) -> Flow<Witness.Bound0.Item, Stop>)-> Flow<Witness.Bound0.Item?, Stop>?
+    {
+        Witness.Bound0.tryReduce(place, reducer)
+    }
     override func ownAnyImpl(_ predicate: (Witness.Bound0.Item) -> Swift.Bool) -> Swift.Bool? {
         Witness.Bound0.any(place, predicate)
     }

@@ -6,7 +6,7 @@
 /// `Iterator` of `Value`, as a bound hands it: `next` and `nth` take the iterator through a
 /// `&mut`, as Rust's do, and `count` and `last` take it by value, which they drop once they are
 /// done, and as they panic, as a value of its type drops.
-public protocol IteratorWitness {
+public protocol IteratorWitness: IteratorProvidedWitness {
     associatedtype Value
     associatedtype Item
     static func next(_ iterator: MutRef<Value>) -> Item?
@@ -26,6 +26,15 @@ public protocol IteratorWitness {
         _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop>
     static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>)
+    static func tryForEach<Stop>(
+        _ iterator: MutRef<Value>, _ visitor: (Item) -> Flow<Void, Stop>
+    ) -> Flow<Void, Stop>
+    static func tryFind<Stop>(
+        _ iterator: MutRef<Value>, _ predicate: (Item) -> Flow<Swift.Bool, Stop>
+    ) -> Flow<Item?, Stop>
+    static func tryReduce<Stop>(
+        _ iterator: MutRef<Value>, _ reducer: (Item, Item) -> Flow<Item, Stop>
+    ) -> Flow<Item?, Stop>
     // The provided consumers of one closure an impl may write its own of (`OwnConsumers.swift`).
     static func any(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool)
         -> Swift.Bool
@@ -52,6 +61,13 @@ public enum IteratedGlue<Witness: IteratorWitness>: DropGlue {
 }
 
 extension IteratorWitness {
+    /// Rust's default `try_for_each`: `try_fold` of nothing, through the impl's own `try_fold`.
+    public static func tryForEach<Stop>(
+        _ iterator: MutRef<Value>, _ visitor: (Item) -> Flow<Void, Stop>
+    ) -> Flow<Void, Stop> {
+        tryFold(iterator, ()) { (_: Void, item: Item) -> Flow<Void, Stop> in visitor(item) }
+    }
+
     public static func sizeHint(_ iterator: Value) -> SizeHint {
         (0, nil)
     }
@@ -170,6 +186,18 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func nthImpl(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
     override func countImpl() -> Swift.UInt { Witness.count(iterator) }
     // The impl's own provided consumers, which its witness gives Rust's defaults of.
+    override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) -> Flow<Void, Stop>)-> Flow<Void, Stop>?
+    {
+        Witness.tryForEach(place, visitor)
+    }
+    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Item) -> Flow<Swift.Bool, Stop>)-> Flow<Witness.Item?, Stop>?
+    {
+        Witness.tryFind(place, predicate)
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Item, Witness.Item) -> Flow<Witness.Item, Stop>)-> Flow<Witness.Item?, Stop>?
+    {
+        Witness.tryReduce(place, reducer)
+    }
     override func ownAnyImpl(_ predicate: (Witness.Item) -> Swift.Bool) -> Swift.Bool? {
         Witness.any(place, predicate)
     }

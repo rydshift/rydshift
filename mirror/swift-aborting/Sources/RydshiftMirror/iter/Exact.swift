@@ -4,7 +4,7 @@
 
 /// `ExactSizeIterator` of `Value`, beside `Bound0`, its impl of `Iterator`. `len` is the impl's
 /// where it writes one, and Rust's default otherwise.
-public protocol ExactSizeIteratorWitness {
+public protocol ExactSizeIteratorWitness: ExactSizeProvidedWitness {
     associatedtype Value
     associatedtype Bound0: IteratorWitness where Bound0.Value == Value
     static func len(_ iterator: Value) -> Swift.UInt

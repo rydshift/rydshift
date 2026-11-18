@@ -14,6 +14,19 @@ public final class SteppedBackExact<
     }
 
     override func dropImpl() { base.drop() }
+    override func ownTryForEachImpl<Stop>(_ visitor: (Back.Bound0.Item) -> Flow<Void, Stop>)-> Flow<Void, Stop>?
+    {
+        base.ownTryForEach(visitor)
+    }
+    override func ownTryFindImpl<Stop>(_ predicate: (Back.Bound0.Item) -> Flow<Swift.Bool, Stop>)-> Flow<Back.Bound0.Item?, Stop>?
+    {
+        base.ownTryFind(predicate)
+    }
+    override func ownTryReduceImpl<Stop>(
+        _ reducer: (Back.Bound0.Item, Back.Bound0.Item) -> Flow<Back.Bound0.Item, Stop>
+    ) -> Flow<Back.Bound0.Item?, Stop>? {
+        base.ownTryReduce(reducer)
+    }
     override func ownAnyImpl(_ predicate: (Back.Bound0.Item) -> Swift.Bool) -> Swift.Bool? {
         base.ownAny(predicate)
     }
