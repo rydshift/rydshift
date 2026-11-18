@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeFrom, RefRecord, deref, Cell, TypeId, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, RustLayout, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, RustLayout, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/layouts.rs", 95, 24);
 const panicSite1 = Location.at("tooling/testground/src/layouts.rs", 174, 10);
 const panicSite2 = Location.at("tooling/testground/src/layouts.rs", 174, 33);
@@ -21,17 +21,19 @@ const panicSite13 = Location.at("tooling/testground/src/layouts.rs", 224, 37);
 const panicSite14 = Location.at("tooling/testground/src/layouts.rs", 233, 35);
 const panicSite15 = Location.at("tooling/testground/src/layouts.rs", 233, 59);
 const panicSite16 = Location.at("tooling/testground/src/layouts.rs", 258, 15);
-const panicSite17 = Location.at("tooling/testground/src/layouts.rs", 292, 35);
-const panicSite18 = Location.at("tooling/testground/src/layouts.rs", 308, 37);
-const panicSite19 = Location.at("tooling/testground/src/layouts.rs", 309, 44);
-const panicSite20 = Location.at("tooling/testground/src/layouts.rs", 310, 40);
-const panicSite21 = Location.at("tooling/testground/src/layouts.rs", 315, 55);
-const panicSite22 = Location.at("tooling/testground/src/layouts.rs", 316, 49);
-const panicSite23 = Location.at("tooling/testground/src/layouts.rs", 317, 48);
-const panicSite24 = Location.at("tooling/testground/src/layouts.rs", 324, 43);
-const panicSite25 = Location.at("tooling/testground/src/layouts.rs", 324, 54);
-const panicSite26 = Location.at("tooling/testground/src/layouts.rs", 327, 29);
-const panicSite27 = Location.at("tooling/testground/src/layouts.rs", 333, 37);
+const panicSite17 = Location.at("tooling/testground/src/layouts.rs", 281, 47);
+const panicSite18 = Location.at("tooling/testground/src/layouts.rs", 291, 14);
+const panicSite19 = Location.at("tooling/testground/src/layouts.rs", 292, 35);
+const panicSite20 = Location.at("tooling/testground/src/layouts.rs", 308, 37);
+const panicSite21 = Location.at("tooling/testground/src/layouts.rs", 309, 44);
+const panicSite22 = Location.at("tooling/testground/src/layouts.rs", 310, 40);
+const panicSite23 = Location.at("tooling/testground/src/layouts.rs", 315, 55);
+const panicSite24 = Location.at("tooling/testground/src/layouts.rs", 316, 49);
+const panicSite25 = Location.at("tooling/testground/src/layouts.rs", 317, 48);
+const panicSite26 = Location.at("tooling/testground/src/layouts.rs", 324, 43);
+const panicSite27 = Location.at("tooling/testground/src/layouts.rs", 324, 54);
+const panicSite28 = Location.at("tooling/testground/src/layouts.rs", 327, 29);
+const panicSite29 = Location.at("tooling/testground/src/layouts.rs", 333, 37);
 function dropGlue0<
 	K,
 	V
@@ -2162,8 +2164,33 @@ export function sortedItems<
 	{
 		let unwound2 = false;
 		try {
-			live = false;
-			let items: Associated0[] = Iter.collectVec(Iter.fromRecordHybrid(self, dictionary1, drop0), dictionary1.Item_drop, layout0);
+			const impl = dictionary1;
+			let provided!: Associated0[];
+			const own = Reflect.get(impl, "collect");
+			if (own !== void 0) {
+				live = false;
+				provided = own(self, { fromIter: <
+					Taken,
+					Made
+				>(iterator: Taken, takenRecord: {
+					readonly intoIter: (value: Taken) => Made;
+					readonly intoIter_0: {
+						readonly next: (iterator: Made) => Option<Associated0>;
+						readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+						readonly Item_drop?: ((value: Associated0) => void) | undefined;
+					};
+					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+					readonly Item_drop?: ((value: Associated0) => void) | undefined;
+				}, dropTaken?: (value: Taken) => void): Associated0[] => {
+					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
+				} }, panicSite17, (value: Associated0[]): void => {
+					dropGlue13(value, dictionary1.Item_drop);
+				});
+			} else {
+				live = false;
+				provided = Iter.collectVec(Iter.fromRecordHybrid(self, dictionary1, drop0), dictionary1.Item_drop, layout0);
+			}
+			let items: Associated0[] = provided;
 			let live2 = true;
 			{
 				let unwound = false;
@@ -2287,8 +2314,17 @@ export function sortedPositions<
 	{
 		let unwound4 = false;
 		try {
-			live = false;
-			const held: MapIter<[number, Associated0], [number | bigint, Associated0]> = IntegerCrossing.iterator(Iter.enumerate(Iter.fromRecordHybrid(self, dictionary1, drop0)), (crossed) => {
+			const impl = dictionary1;
+			let provided!: EnumerateIter<Associated0>;
+			const own = Reflect.get(impl, "enumerate");
+			if (own !== void 0) {
+				live = false;
+				provided = own(self, panicSite18);
+			} else {
+				live = false;
+				provided = Iter.enumerate(Iter.fromRecordHybrid(self, dictionary1, drop0));
+			}
+			const held: MapIter<[number, Associated0], [number | bigint, Associated0]> = IntegerCrossing.iterator(provided, (crossed) => {
 				return IntegerCrossing.pair(crossed, (crossed2) => {
 					return IntegerCrossing.wideHybrid(crossed2);
 				}, IntegerCrossing.same);
@@ -2314,7 +2350,7 @@ export function sortedPositions<
 								{
 									let unwound = false;
 									try {
-										const s: number | bigint = Usize.rem(index, 3, panicSite17);
+										const s: number | bigint = Usize.rem(index, 3, panicSite19);
 										live2 = false;
 										return [s, item] satisfies [number | bigint, Associated0];
 									} catch (thrown) {
@@ -2523,7 +2559,7 @@ export function main(): undefined {
 	const small: Logged[] = keys<Logged, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"]>((value: number): Logged => {
-		return { 0: U32.rem(value, 9, panicSite18) } satisfies Logged;
+		return { 0: U32.rem(value, 9, panicSite20) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -2536,7 +2572,7 @@ export function main(): undefined {
 	const wide: Wide[] = keys<Wide, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Wide;
 	}["call"]>((value2: number): Wide => {
-		const s: bigint = U64.cast(U32.rem(value2, 6, panicSite19), "u32");
+		const s: bigint = U64.cast(U32.rem(value2, 6, panicSite21), "u32");
 		const repeat: bigint = U64.cast(value2, "u32");
 		return {
 			0: s,
@@ -2557,7 +2593,7 @@ export function main(): undefined {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Counted;
 	}["call"]>((value3: number): Counted => {
 		return {
-			0: U32.rem(value3, 5, panicSite20),
+			0: U32.rem(value3, 5, panicSite22),
 			1: Cell.new(0)
 		} satisfies Counted;
 	}, {
@@ -2664,7 +2700,7 @@ export function main(): undefined {
 	let values: Logged[] = keys<Logged, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"]>((value4: number): Logged => {
-		return { 0: U32.rem(value4, 7, panicSite21) } satisfies Logged;
+		return { 0: U32.rem(value4, 7, panicSite23) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -2680,7 +2716,7 @@ export function main(): undefined {
 		return U16.cast({
 			...U32.PartialEq,
 			isEq: true
-		}.eq(U32.rem(value5, 3, panicSite22), 0), "bool");
+		}.eq(U32.rem(value5, 3, panicSite24), 0), "bool");
 	}, {
 		size: 2,
 		align: 2,
@@ -2715,7 +2751,7 @@ export function main(): undefined {
 	arranged<Logged[], Logged>(values, keys<Logged, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"]>((value6: number): Logged => {
-		return { 0: U32.rem(value6, 4, panicSite23) } satisfies Logged;
+		return { 0: U32.rem(value6, 4, panicSite25) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -2800,7 +2836,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>(pointed$[crate]_121033, {
+	}["call"]>(pointed$[crate]_123838, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -2812,7 +2848,7 @@ export function main(): undefined {
 	arranged<bigint[], number[]>(numbers, keys<number[], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number[];
 	}["call"]>((value7: number): number[] => {
-		return [U32.rem(value7, 2, panicSite24), U32.rem(value7, 5, panicSite25)] satisfies number[];
+		return [U32.rem(value7, 2, panicSite26), U32.rem(value7, 5, panicSite27)] satisfies number[];
 	}, {
 		size: 8,
 		align: 4,
@@ -2851,7 +2887,7 @@ export function main(): undefined {
 	const args5: [[number | bigint, Logged][]] = [sortedPositions<ArrayIter<Logged>, Logged>(Vec.intoIter<Logged>(keys<Logged, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"]>((value8: number): Logged => {
-		return { 0: U32.rem(value8, 6, panicSite26) } satisfies Logged;
+		return { 0: U32.rem(value8, 6, panicSite28) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -2936,7 +2972,7 @@ export function main(): undefined {
 	const args7: [Option<[number | bigint, Wide]>] = [Vec.first(sortedPositions<ArrayIter<Wide>, Wide>(Vec.intoIter<Wide>(keys<Wide, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Wide;
 	}["call"]>((value9: number): Wide => {
-		const s2: bigint = U64.cast(U32.rem(value9, 4, panicSite27), "u32");
+		const s2: bigint = U64.cast(U32.rem(value9, 4, panicSite29), "u32");
 		const repeat2: bigint = 0n;
 		return {
 			0: s2,
@@ -3449,9 +3485,9 @@ export function impl39<
 	};
 	return record13;
 }
-const pointed$[crate]_121033: {
+const pointed$[crate]_123838: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("[crate]:121033", pointed$[crate]_121033);
+Island.registerValue("[crate]:123838", pointed$[crate]_123838);

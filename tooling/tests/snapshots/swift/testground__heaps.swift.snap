@@ -135,27 +135,32 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("cmp "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                if try (try crate.heaps.PANICKING.get()).isSomeAnd({ (rank: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                    return (rank == this._0) || (rank == other._0)
-                }) {
-                    do {
-                        var value_4: RydshiftMirror.Arguments
-                        let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
-                        let value_5: Swift.UInt32 = args_2._0
-                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_5, formatter_2)
-                        })]
-                        value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
-                        try RydshiftMirror.Panics.raise(value_4, at: RydshiftMirror.Location(file: "tooling/testground/src/heaps.rs", line: (56 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                do {
+                    let value_4: Swift.Optional<Swift.UInt32> = try crate.heaps.PANICKING.get()
+                    let `self`: crate.heaps.Ranked = this
+                    let other_1: crate.heaps.Ranked = other
+                    if try value_4.isSomeAnd({ (rank: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        return (rank == `self`._0) || (rank == other_1._0)
+                    }) {
+                        do {
+                            var value_5: RydshiftMirror.Arguments
+                            let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                            let value_6: Swift.UInt32 = args_2._0
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_6, formatter_2)
+                            })]
+                            value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                            try RydshiftMirror.Panics.raise(value_5, at: RydshiftMirror.Location(file: "tooling/testground/src/heaps.rs", line: (56 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        }
                     }
                 }
                 block: do {
                     block_1: do {
-                        let value_6: Swift.Optional<Swift.UInt32> = try crate.heaps.BUDGET.get()
-                        if !(value_6 != nil) {
+                        let value_7: Swift.Optional<Swift.UInt32> = try crate.heaps.BUDGET.get()
+                        if !(value_7 != nil) {
                             break block_1
                         }
-                        let left: Swift.UInt32 = value_6!
+                        let left: Swift.UInt32 = value_7!
                         if left == (0 as Swift.UInt32) {
                             try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("out of comparisons")), at: RydshiftMirror.Location(file: "tooling/testground/src/heaps.rs", line: (60 as Swift.UInt32), column: (17 as Swift.UInt32)))
                         }

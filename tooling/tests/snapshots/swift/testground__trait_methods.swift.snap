@@ -1712,7 +1712,7 @@ extension crate {
             }
         }
 
-        public static func all_spoken<T, Witness1: crate.trait_methods.Spoken, DropT: RydshiftMirror.DropGlue>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> where Witness1.Value == T, DropT.Value == T {
+        public static func all_spoken<T, Witness1: crate.trait_methods.Spoken, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> where Witness1.Value == T, DropT.Value == T {
             return try RydshiftMirror.Elements(items, .coercible).map({ (argument: T) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                 return try Witness1.spoken(argument)
             }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
@@ -1941,9 +1941,9 @@ extension crate {
             }
             do {
                 var value_11: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.trait_methods.all_spoken([crate.trait_methods.Tile((3 as Swift.UInt32)), crate.trait_methods.Tile((4 as Swift.UInt32))][...], crate.trait_methods.impl13.self, RydshiftMirror.NoGlue<crate.trait_methods.Tile>.self)
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.trait_methods.all_spoken([crate.trait_methods.Tile((3 as Swift.UInt32)), crate.trait_methods.Tile((4 as Swift.UInt32))][...], crate.trait_methods.impl13.self, crate.trait_methods._Layout1.self, RydshiftMirror.NoGlue<crate.trait_methods.Tile>.self)
                 let value_12: RydshiftMirror.Vec<RydshiftMirror.RustString> = temporary_2
-                let temporary_3: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.trait_methods.all_spoken([(5 as Swift.UInt8)][...], crate.trait_methods.impl14.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+                let temporary_3: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.trait_methods.all_spoken([(5 as Swift.UInt8)][...], crate.trait_methods.impl14.self, crate.trait_methods._Layout2.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
                 let value_13: RydshiftMirror.Vec<RydshiftMirror.RustString> = temporary_3
                 let temporary_4: RydshiftMirror.RustString = try crate.trait_methods.left()
                 let value_14: RydshiftMirror.RustString = temporary_4
@@ -2012,11 +2012,11 @@ extension crate {
             }
             do {
                 var value_37: RydshiftMirror.Arguments
-                let temporary_7: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.trait_methods.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("2"), RydshiftMirror.Str("3")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.TableItems.Of<crate.trait_methods._Layout1>.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
+                let temporary_7: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.trait_methods.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("2"), RydshiftMirror.Str("3")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.TableItems.Of<crate.trait_methods._Layout3>.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
                 let value_38: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = temporary_7
-                let temporary_8: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.trait_methods.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("two")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.TableItems.Of<crate.trait_methods._Layout1>.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
+                let temporary_8: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.trait_methods.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("two")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.TableItems.Of<crate.trait_methods._Layout3>.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
                 let value_39: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = temporary_8
-                let temporary_9: RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.trait_methods.Point>, RydshiftMirror.RustString> = try crate.trait_methods.read_all([RydshiftMirror.Str("1,2"), RydshiftMirror.Str("3")][...], crate.trait_methods.impl20.self, RydshiftMirror.TableItems.Of<crate.trait_methods._Layout2>.self, RydshiftMirror.NoGlue<crate.trait_methods.Point>.self)
+                let temporary_9: RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.trait_methods.Point>, RydshiftMirror.RustString> = try crate.trait_methods.read_all([RydshiftMirror.Str("1,2"), RydshiftMirror.Str("3")][...], crate.trait_methods.impl20.self, RydshiftMirror.TableItems.Of<crate.trait_methods._Layout4>.self, RydshiftMirror.NoGlue<crate.trait_methods.Point>.self)
                 let args_8: (RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError>, RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError>, RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.trait_methods.Point>, RydshiftMirror.RustString>) = (value_38, value_39, temporary_9)
                 let value_40: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = args_8.0
                 let value_42: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -2429,11 +2429,55 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3073373089765067036, high: 17282828294499161290)
+                return RydshiftMirror.TypeId(low: 14457149033441565079, high: 12177644901519649781)
             }
         }
 
         public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::trait_methods::Tile")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9628801261284490278, high: 15270677201865478755)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
             }
@@ -2455,7 +2499,7 @@ extension crate {
             }
         }
 
-        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
             }
@@ -2473,7 +2517,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 18104436268496323522, high: 11015799025055113668)
+                return RydshiftMirror.TypeId(low: 11447098601341914707, high: 6025453036310104095)
             }
         }
     }

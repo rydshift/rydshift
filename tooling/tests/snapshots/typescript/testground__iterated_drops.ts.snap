@@ -109,7 +109,7 @@ function dropGlue12(value: Rc<number>[]): void {
 	});
 }
 function adapters(): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_106772)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_109577)) {
 		const item2: Tick = item;
 		{
 			let unwound = false;
@@ -164,7 +164,7 @@ function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after mapped\n"], [], []));
-	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), pointed$[crate]_106838)) {
+	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), pointed$[crate]_109643)) {
 		const item4: Tick = item3;
 		{
 			let unwound2 = false;
@@ -303,7 +303,7 @@ function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after filter mapped\n"], [], []));
-	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_106980), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
+	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_109785), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
 	{
 		let unwound7 = false;
 		try {
@@ -429,7 +429,7 @@ function adapters(): undefined {
 			}
 		}
 	}
-	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_107027), dropGlue0);
+	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_109832), dropGlue0);
 	let live = true;
 	{
 		let unwound48 = false;
@@ -525,7 +525,7 @@ function adapters(): undefined {
 				}
 			}
 			print(Fmt.compose(["after peekable\n"], [], []));
-			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_107128), dropGlue0);
+			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_109933), dropGlue0);
 			let live2 = true;
 			{
 				let unwound47 = false;
@@ -655,7 +655,7 @@ function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after flat mapped\n"], [], []));
-					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_107248), ticks(Range.new<number>(120, 122)), dropGlue0);
+					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_110053), ticks(Range.new<number>(120, 122)), dropGlue0);
 					{
 						let unwound14 = false;
 						try {
@@ -726,7 +726,7 @@ function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after chained\n"], [], []));
-					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_107319), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
+					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_110124), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
 						return IntegerCrossing.pair(crossed, (crossed2) => {
 							return IntegerCrossing.wideHybrid(crossed2);
 						}, IntegerCrossing.same);
@@ -2848,7 +2848,7 @@ function consumers(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_108806), (item8: Tick): boolean => {
+							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_111611), (item8: Tick): boolean => {
 								return Cmp.ne({
 									...U8.PartialEq,
 									isEq: true
@@ -3400,7 +3400,7 @@ export function main(): undefined {
 }
 export function panicCaseLoopBody(): undefined {
 	const values: number[] = [1, 2] satisfies number[];
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_109093)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_111898)) {
 		const tick: Tick = item;
 		{
 			let unwound = false;
@@ -4767,57 +4767,57 @@ export function panicCaseNextIfClosure(): undefined {
 		}
 	}
 }
-const pointed$[crate]_106772: {
+const pointed$[crate]_109577: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:106772", pointed$[crate]_106772);
-const pointed$[crate]_106838: {
+Island.registerValue("[crate]:109577", pointed$[crate]_109577);
+const pointed$[crate]_109643: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:106838", pointed$[crate]_106838);
-const pointed$[crate]_106980: {
+Island.registerValue("[crate]:109643", pointed$[crate]_109643);
+const pointed$[crate]_109785: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:106980", pointed$[crate]_106980);
-const pointed$[crate]_107027: {
+Island.registerValue("[crate]:109785", pointed$[crate]_109785);
+const pointed$[crate]_109832: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:107027", pointed$[crate]_107027);
-const pointed$[crate]_107128: {
+Island.registerValue("[crate]:109832", pointed$[crate]_109832);
+const pointed$[crate]_109933: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:107128", pointed$[crate]_107128);
-const pointed$[crate]_107248: {
+Island.registerValue("[crate]:109933", pointed$[crate]_109933);
+const pointed$[crate]_110053: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:107248", pointed$[crate]_107248);
-const pointed$[crate]_107319: {
+Island.registerValue("[crate]:110053", pointed$[crate]_110053);
+const pointed$[crate]_110124: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:107319", pointed$[crate]_107319);
-const pointed$[crate]_108806: {
+Island.registerValue("[crate]:110124", pointed$[crate]_110124);
+const pointed$[crate]_111611: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:108806", pointed$[crate]_108806);
-const pointed$[crate]_109093: {
+Island.registerValue("[crate]:111611", pointed$[crate]_111611);
+const pointed$[crate]_111898: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:109093", pointed$[crate]_109093);
+Island.registerValue("[crate]:111898", pointed$[crate]_111898);

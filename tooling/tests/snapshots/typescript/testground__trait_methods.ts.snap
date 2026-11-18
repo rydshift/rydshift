@@ -1747,7 +1747,7 @@ export function spoken4(self: Held2): RustString {
 function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustString[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:223084:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3356,7 +3356,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:223084:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3375,7 +3375,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:223084:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3391,10 +3391,10 @@ export const impl20 = { fromStr: (arg0: string) => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:5394", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+Island.registerMaker("values:[crate]:5530", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:219387:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:223084:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};

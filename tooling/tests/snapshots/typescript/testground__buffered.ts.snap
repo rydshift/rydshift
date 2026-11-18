@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, Never, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Cursor, SeekFrom } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/buffered.rs", 18, 9);
 const panicSite1 = Location.at("tooling/testground/src/buffered.rs", 19, 45);
@@ -1791,6 +1791,7 @@ export function panicCaseStreamPositionBeforeBuffer(): undefined {
 type Panicking = {};
 export function write4(self: Panicking, _: number[] | SliceMut<number>): Result<number | bigint, IoError> {
 	panicArguments(Fmt.compose(["the writer panicked"], [], []), panicSite26);
+	return Never.unreachable();
 }
 export function flush4(self: Panicking): Result<undefined, IoError> {
 	return ok(void 0);

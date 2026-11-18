@@ -2703,13 +2703,13 @@ function listeners(): undefined {
 function addOffset(offset: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_23025(offset);
+	return closureOf$[crate]_25830(offset);
 }
 function counter(start: number, step: number): Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]> {
 	let value: number = start;
-	return closureOf$[crate]_23039(value, step);
+	return closureOf$[crate]_25844(value, step);
 }
 function boxedScale(scale: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -2753,7 +2753,7 @@ function compose<
 						const inner3: G = inner2;
 						let owned = true;
 						let owned2 = true;
-						return Island.closureMade("[crate]:23065:" + Browser.instanceKey([
+						return Island.closureMade("[crate]:25870:" + Browser.instanceKey([
 							Layouts.identityOf(layout0),
 							Layouts.identityOf(layout1),
 							Layouts.identityOf(layout2),
@@ -2844,7 +2844,7 @@ function compose<
 function prefixed(prefix: RustString): Remade<{
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 }["call"]> {
-	return closureOf$[crate]_23078(prefix);
+	return closureOf$[crate]_25883(prefix);
 }
 type Memoizer<F> = {
 	calculation: F;
@@ -3920,7 +3920,7 @@ export const impl5 = { fmt: (arg0: Event, arg1: Formatter) => {
 export const impl6 = { default: () => {
 	return default_();
 } };
-Island.registerValue("[crate]:474", factorial);
+Island.registerValue("[crate]:569", factorial);
 (function<
 	A,
 	B,
@@ -3939,7 +3939,7 @@ Island.registerValue("[crate]:474", factorial);
 		const inner3: G = inner2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:23065:" + Browser.instanceKey([
+		return Island.closureMade("[crate]:25870:" + Browser.instanceKey([
 			"[identity]",
 			"[identity]",
 			"[identity]",
@@ -3985,7 +3985,7 @@ Island.registerValue("[crate]:474", factorial);
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:23065:" + Browser.instanceKey([
+	return Island.registerClosure("[crate]:25870:" + Browser.instanceKey([
 		"[identity]",
 		"[identity]",
 		"[identity]",
@@ -4069,7 +4069,7 @@ Island.registerValue("[crate]:474", factorial);
 }["call"]): void => {
 	Closure.drop(value);
 });
-Island.registerMaker("[crate]:23065", function<
+Island.registerMaker("[crate]:25870", function<
 	A,
 	B,
 	C,
@@ -4087,7 +4087,7 @@ Island.registerMaker("[crate]:23065", function<
 		const inner3: G = inner2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:23065:" + Browser.instanceKey([
+		return Island.closureMade("[crate]:25870:" + Browser.instanceKey([
 			Layouts.identityOf(layout0),
 			Layouts.identityOf(layout1),
 			Layouts.identityOf(layout2),
@@ -4133,7 +4133,7 @@ Island.registerMaker("[crate]:23065", function<
 			}
 		}));
 	};
-	return ["[crate]:23065:" + Browser.instanceKey([
+	return ["[crate]:25870:" + Browser.instanceKey([
 		Layouts.identityOf(layout0),
 		Layouts.identityOf(layout1),
 		Layouts.identityOf(layout2),
@@ -4141,23 +4141,23 @@ Island.registerMaker("[crate]:23065", function<
 		Layouts.identityOf(layout4)
 	], []), closureOf];
 } as never);
-const closureOf$[crate]_23025 = (offset2: number): {
+const closureOf$[crate]_25830 = (offset2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const offset3: number = offset2;
-	return Island.closureMade("[crate]:23025", [offset2], (value: number): number => {
+	return Island.closureMade("[crate]:25830", [offset2], (value: number): number => {
 		return I32.Add.add(value, offset3, panicSite26);
 	});
 };
-Island.registerClosure("[crate]:23025", Island.of<[number]>({
+Island.registerClosure("[crate]:25830", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.i32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_23025);
-const closureOf$[crate]_23039 = (value2: number, step2: number): Remade<{
+}), closureOf$[crate]_25830);
+const closureOf$[crate]_25844 = (value2: number, step2: number): Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]> => {
 	const make = (value3: number, step3: number): Remade<{
@@ -4171,12 +4171,12 @@ const closureOf$[crate]_23039 = (value2: number, step2: number): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
 			const made: [number, number] = Tuple.Clone<[number, number]>([I32.Clone, I32.Clone], [void 0, void 0], Location.std().library.closureCloneCapture).clone([value3, step3]);
-			return closureOf$[crate]_23039(made[0], made[1]);
+			return closureOf$[crate]_25844(made[0], made[1]);
 		});
 	};
-	return Island.closureMade("[crate]:23039", [value2, step2], make(value2, step2));
+	return Island.closureMade("[crate]:25844", [value2, step2], make(value2, step2));
 };
-Island.registerClosure("[crate]:23039", Island.of<[number, number]>({
+Island.registerClosure("[crate]:25844", Island.of<[number, number]>({
 	encode: (writer, value4) => {
 		Island.i32.encode(writer, value4[0]);
 		Island.i32.encode(writer, value4[1]);
@@ -4184,8 +4184,8 @@ Island.registerClosure("[crate]:23039", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_23039);
-const closureOf$[crate]_23078 = (prefix2: RustString): Remade<{
+}), closureOf$[crate]_25844);
+const closureOf$[crate]_25883 = (prefix2: RustString): Remade<{
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 }["call"]> => {
 	const make = (prefix3: RustString): Remade<{
@@ -4197,16 +4197,16 @@ const closureOf$[crate]_23078 = (prefix2: RustString): Remade<{
 			"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
 		}["call"]> => {
 			const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([prefix3]);
-			return closureOf$[crate]_23078(made[0]);
+			return closureOf$[crate]_25883(made[0]);
 		});
 	};
-	return Island.closureMade("[crate]:23078", [prefix2], make(prefix2));
+	return Island.closureMade("[crate]:25883", [prefix2], make(prefix2));
 };
-Island.registerClosure("[crate]:23078", Island.of<[RustString]>({
+Island.registerClosure("[crate]:25883", Island.of<[RustString]>({
 	encode: (writer, value) => {
 		Island.rustString.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.rustString.decode(reader)];
 	}
-}), closureOf$[crate]_23078);
+}), closureOf$[crate]_25883);

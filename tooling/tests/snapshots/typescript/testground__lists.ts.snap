@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, Cmp, unwinding, Option, Tuple, RefRecord, Ordering, Discriminant, LinkedList, Iter, IterDebug, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/lists.rs", 35, 9);
-const panicSite1 = Location.at("tooling/testground/src/lists.rs", 50, 9);
-const panicSite2 = Location.at("tooling/testground/src/lists.rs", 53, 46);
+const panicSite0 = Location.at("tooling/testground/src/lists.rs", 40, 9);
+const panicSite1 = Location.at("tooling/testground/src/lists.rs", 55, 9);
+const panicSite2 = Location.at("tooling/testground/src/lists.rs", 58, 46);
 function dropGlue1(value: Loud): void {
 	drop(value);
 }

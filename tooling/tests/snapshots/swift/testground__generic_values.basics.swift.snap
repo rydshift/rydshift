@@ -618,8 +618,7 @@ extension crate.generic_values {
         }
 
         public static func call_function(_ function: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>, _ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let operand: Swift.Optional<RydshiftMirror.Owning<Swift.Int32, Swift.Int32>> = .`some`(function)
-            return try operand!.call(value)
+            return try function.call(value)
         }
 
         public static func largest<T, Witness1: RydshiftMirror.PartialOrdWitness, Witness2: RydshiftMirror.PartialEqWitness, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Other == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness4.Value == T {
@@ -1418,7 +1417,7 @@ extension crate.generic_values {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9494566479253184859, high: 16841305934699861132)
+                return RydshiftMirror.TypeId(low: 9039671869688852805, high: 15011073074516265451)
             }
         }
     }

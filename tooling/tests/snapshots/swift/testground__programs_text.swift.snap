@@ -105,8 +105,10 @@ extension crate {
                 let index: Swift.UInt = parameter.0
                 let line: RydshiftMirror.Str = parameter.1
                 let trimmed: RydshiftMirror.Str = line.trim()
-                return try (!trimmed.isEmpty).then({ () throws(RydshiftMirror.Panic) -> (Swift.UInt, RydshiftMirror.RustString, Swift.UInt) in
-                    return (try RydshiftMirror.Integer<Swift.UInt>.add(index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_text.rs", line: (70 as Swift.UInt32), column: (21 as Swift.UInt32))), RydshiftMirror.RustString(trimmed), try trimmed.splitWhitespace().count())
+                let value: Swift.Bool = !trimmed.isEmpty
+                let trimmed_1: RydshiftMirror.Str = trimmed
+                return try value.then({ () throws(RydshiftMirror.Panic) -> (Swift.UInt, RydshiftMirror.RustString, Swift.UInt) in
+                    return (try RydshiftMirror.Integer<Swift.UInt>.add(index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_text.rs", line: (70 as Swift.UInt32), column: (21 as Swift.UInt32))), RydshiftMirror.RustString(trimmed_1), try trimmed_1.splitWhitespace().count())
                 })
             }).collectVec(RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int)))
         }
@@ -530,7 +532,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9076948552586745553, high: 18280581218927233103)
+                return RydshiftMirror.TypeId(low: 2705662166096818569, high: 3844911128667452531)
             }
         }
 
@@ -552,7 +554,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2192831401081287015, high: 9592691798603146314)
+                return RydshiftMirror.TypeId(low: 17381849372370356828, high: 6598775778292452780)
             }
         }
     }
@@ -613,8 +615,11 @@ extension crate.programs_text.TextStats {
             return (word.str, count)
         }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         try RydshiftMirror.Sorts.sortBy(&words.elements, { (left: (RydshiftMirror.Str, Swift.UInt), right: (RydshiftMirror.Str, Swift.UInt)) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-            return try (try RydshiftMirror.Integer<Swift.UInt>.Ord.cmp(right.1, left.1)).thenWith({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                return try RydshiftMirror.Str.Ord.cmp(left.0, right.0)
+            let value: RydshiftMirror.Ordering = try RydshiftMirror.Integer<Swift.UInt>.Ord.cmp(right.1, left.1)
+            let left_1: RydshiftMirror.Str = left.0
+            let right_1: RydshiftMirror.Str = right.0
+            return try value.thenWith({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                return try RydshiftMirror.Str.Ord.cmp(left_1, right_1)
             })
         }, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: true, freeze: true))
         return words

@@ -89,7 +89,7 @@ extension crate {
             }
             do {
                 var value_16: RydshiftMirror.Arguments
-                let args_4: (RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str) = (RydshiftMirror.Str("macos"), RydshiftMirror.Str("unix"), RydshiftMirror.Str("x86_64"), RydshiftMirror.Str("dylib"), RydshiftMirror.Str(""), RydshiftMirror.Str("lib"))
+                let args_4: (RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str) = (RydshiftMirror.Str("linux"), RydshiftMirror.Str("unix"), RydshiftMirror.Str("x86_64"), RydshiftMirror.Str("so"), RydshiftMirror.Str(""), RydshiftMirror.Str("lib"))
                 let value_17: RydshiftMirror.Str = args_4.0
                 let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_17, formatter_8)

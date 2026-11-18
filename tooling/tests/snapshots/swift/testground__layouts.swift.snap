@@ -1181,8 +1181,10 @@ extension crate {
                     let options: RydshiftMirror.Vec<Swift.Optional<crate.layouts.Tagged<K>>> = try operand_4!.map({ (parameter: (Swift.UInt, K)) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.layouts.Tagged<K>> in
                         let index: Swift.UInt = parameter.0
                         let key_1: K = parameter.1
-                        return try ((try RydshiftMirror.Integer<Swift.UInt>.rem(index, (4 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (208 as Swift.UInt32), column: (14 as Swift.UInt32)))) != (0 as Swift.UInt)).then({ () throws(RydshiftMirror.Panic) -> crate.layouts.Tagged<K> in
-                            return crate.layouts.Tagged<K>(tag: (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (209 as Swift.UInt32), column: (22 as Swift.UInt32)))) == (0 as Swift.UInt), value: try Witness5.clone(key_1, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (210 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                        let value_1: Swift.Bool = (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (4 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (208 as Swift.UInt32), column: (14 as Swift.UInt32)))) != (0 as Swift.UInt)
+                        let key_2: K = key_1
+                        return try value_1.then({ () throws(RydshiftMirror.Panic) -> crate.layouts.Tagged<K> in
+                            return crate.layouts.Tagged<K>(tag: (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (209 as Swift.UInt32), column: (22 as Swift.UInt32)))) == (0 as Swift.UInt), value: try Witness5.clone(key_2, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (210 as Swift.UInt32), column: (28 as Swift.UInt32))))
                         })
                     }).dropping({ (dropped: Swift.Optional<crate.layouts.Tagged<K>>) throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let payload) = dropped {
@@ -1196,12 +1198,12 @@ extension crate {
                         let operand_7: Swift.Optional<RydshiftMirror.EnumerateIter<(K, V)>> = .`some`((try RydshiftMirror.Elements(keys, .coercible).zip(RydshiftMirror.Elements(values, .coercible))).enumerate())
                         let eithers: RydshiftMirror.Vec<crate.layouts.Either<K, V>> = try operand_7!.map({ (parameter_1: (Swift.UInt, (K, V))) throws(RydshiftMirror.Panic) -> crate.layouts.Either<K, V> in
                             let index_1: Swift.UInt = parameter_1.0
-                            let key_2: K = parameter_1.1.0
-                            let value_1: V = parameter_1.1.1
+                            let key_3: K = parameter_1.1.0
+                            let value_2: V = parameter_1.1.1
                             if (try RydshiftMirror.Integer<Swift.UInt>.rem(index_1, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (221 as Swift.UInt32), column: (16 as Swift.UInt32)))) == (0 as Swift.UInt) {
-                                return crate.layouts.Either<K, V>.Left(try Witness5.clone(key_2, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (222 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                                return crate.layouts.Either<K, V>.Left(try Witness5.clone(key_3, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (222 as Swift.UInt32), column: (34 as Swift.UInt32))))
                             } else {
-                                let operand_9: Swift.Optional<V> = .`some`(try Witness10.clone(value_1, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (224 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                                let operand_9: Swift.Optional<V> = .`some`(try Witness10.clone(value_2, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (224 as Swift.UInt32), column: (37 as Swift.UInt32))))
                                 return crate.layouts.Either<K, V>.Right(operand_9!, (3 as Swift.UInt8))
                             }
                         }).dropping({ (dropped: crate.layouts.Either<K, V>) throws(RydshiftMirror.Panic) -> () in
@@ -1213,13 +1215,13 @@ extension crate {
                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
                             let operand_10: Swift.Optional<RydshiftMirror.ZipIter<K, V>> = .`some`(try RydshiftMirror.Elements(keys, .coercible).zip(RydshiftMirror.Elements(values, .coercible)))
                             let nested: RydshiftMirror.Vec<((K, Swift.UInt8), Swift.Optional<V>)> = try operand_10!.map({ (parameter_2: (K, V)) throws(RydshiftMirror.Panic) -> ((K, Swift.UInt8), Swift.Optional<V>) in
-                                let key_3: K = parameter_2.0
-                                let value_2: V = parameter_2.1
-                                let operand_11: Swift.Optional<K> = .`some`(try Witness5.clone(key_3, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (233 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                                let key_4: K = parameter_2.0
+                                let value_3: V = parameter_2.1
+                                let operand_11: Swift.Optional<K> = .`some`(try Witness5.clone(key_4, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (233 as Swift.UInt32), column: (35 as Swift.UInt32))))
                                 var operand_12: Swift.Optional<(K, Swift.UInt8)> = .`some`((operand_11!, (1 as Swift.UInt8)))
-                                var value_3: Swift.Optional<V>
+                                var value_4: Swift.Optional<V>
                                 do throws(RydshiftMirror.Panic) {
-                                    value_3 = Swift.Optional<V>.`some`(try Witness10.clone(value_2, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (233 as Swift.UInt32), column: (59 as Swift.UInt32))))
+                                    value_4 = Swift.Optional<V>.`some`(try Witness10.clone(value_3, at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (233 as Swift.UInt32), column: (59 as Swift.UInt32))))
                                 } catch let panic_1 {
                                     RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
                                         if case .`some`(let dropped_1) = operand_12 {
@@ -1229,7 +1231,7 @@ extension crate {
                                     })
                                     throw panic_1
                                 }
-                                return (operand_12!, value_3)
+                                return (operand_12!, value_4)
                             }).dropping({ (dropped: ((K, Swift.UInt8), Swift.Optional<V>)) throws(RydshiftMirror.Panic) -> () in
                                 do throws(RydshiftMirror.Panic) {
                                     try DropK.drop(dropped.0.0)
@@ -1250,32 +1252,32 @@ extension crate {
                                 try RydshiftMirror.Sorts.sort(&nested.elements, RydshiftMirror.TuplePartialOrd<RydshiftMirror.TuplePartialOrd<Witness3, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd>, RydshiftMirror.Option<V>.PartialOrd<Witness8>>.self, crate.layouts._Composed5<Layout0, crate.layouts._Layout0, Layout1>.layout)
                                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
                                 do {
-                                    var value_4: RydshiftMirror.Arguments
+                                    var value_5: RydshiftMirror.Arguments
                                     let args: (RydshiftMirror.PhantomData, RydshiftMirror.PhantomData) = (RydshiftMirror.PhantomData(), RydshiftMirror.PhantomData())
-                                    let value_5: RydshiftMirror.PhantomData = args.0
-                                    let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                        return try RydshiftMirror.PhantomData.Debug<crate.layouts._Composed6<Layout0, Layout1>>.fmt(value_5, formatter)
+                                    let value_6: RydshiftMirror.PhantomData = args.0
+                                    let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.PhantomData.Debug<crate.layouts._Composed6<Layout0, Layout1>>.fmt(value_6, formatter)
                                     })
-                                    let value_6: RydshiftMirror.PhantomData = args.1
-                                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                        return try RydshiftMirror.PhantomData.Debug<crate.layouts._Composed7<crate.layouts._Layout10, Layout0, Layout1, crate.layouts._Layout0>>.fmt(value_6, formatter_1)
+                                    let value_7: RydshiftMirror.PhantomData = args.1
+                                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.PhantomData.Debug<crate.layouts._Composed7<crate.layouts._Layout10, Layout0, Layout1, crate.layouts._Layout0>>.fmt(value_7, formatter_1)
                                     })]
-                                    value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                                    try RydshiftMirror.Io.print(value_4)
+                                    value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                    try RydshiftMirror.Io.print(value_5)
                                 }
                                 do {
-                                    var value_8: RydshiftMirror.Arguments
+                                    var value_9: RydshiftMirror.Arguments
                                     let args_2: (Swift.Optional<(K, V)>, Swift.Optional<crate.layouts.Either<K, V>>) = (pairs.elements[...].first, eithers.elements[...].last)
-                                    let value_9: Swift.Optional<(K, V)> = args_2.0
-                                    let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                        return try RydshiftMirror.Option<(K, V)>.Debug<RydshiftMirror.TupleDebug<Witness6, Witness11>>.fmt(value_9, formatter_2)
+                                    let value_10: Swift.Optional<(K, V)> = args_2.0
+                                    let value_12: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Option<(K, V)>.Debug<RydshiftMirror.TupleDebug<Witness6, Witness11>>.fmt(value_10, formatter_2)
                                     })
-                                    let value_10: Swift.Optional<crate.layouts.Either<K, V>> = args_2.1
-                                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_11, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                        return try RydshiftMirror.Option<crate.layouts.Either<K, V>>.Debug<crate.layouts.impl31<K, V, Witness6, Witness11, DropK, DropV>>.fmt(value_10, formatter_3)
+                                    let value_11: Swift.Optional<crate.layouts.Either<K, V>> = args_2.1
+                                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_12, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Option<crate.layouts.Either<K, V>>.Debug<crate.layouts.impl31<K, V, Witness6, Witness11, DropK, DropV>>.fmt(value_11, formatter_3)
                                     })]
-                                    value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
-                                    try RydshiftMirror.Io.print(value_8)
+                                    value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                                    try RydshiftMirror.Io.print(value_9)
                                 }
                                 if RydshiftMirror.Live.holds(live_nested) {
                                     live_nested = false
@@ -1958,7 +1960,7 @@ extension crate {
                 let value_28 = RydshiftMirror.Owning({ (value_27: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.layouts.Logged in
                     return crate.layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_27, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (327 as Swift.UInt32), column: (29 as Swift.UInt32))))
                 }, drop: nil)
-                let temporary_3: RydshiftMirror.Vec<(Swift.UInt, crate.layouts.Logged)> = try crate.layouts.impl39<RydshiftMirror.Elements<crate.layouts.Logged>, RydshiftMirror.IteratingAs<crate.layouts.Logged, RydshiftMirror.Elements<crate.layouts.Logged>>, crate.layouts._Layout13, crate.layouts.drop_glue_2, RydshiftMirror.NoGlue<crate.layouts.Logged>>.sorted_positions((try crate.layouts.keys(value_28.adapted({ (adapted_8: RydshiftMirror.Owning<Swift.UInt32, crate.layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layouts.Logged in
+                let temporary_3: RydshiftMirror.Vec<(Swift.UInt, crate.layouts.Logged)> = try crate.layouts.impl39<RydshiftMirror.Elements<crate.layouts.Logged>, RydshiftMirror.IteratingAs<crate.layouts.Logged, RydshiftMirror.Elements<crate.layouts.Logged>>, crate.layouts._Layout13, crate.layouts.drop_glue_3, RydshiftMirror.NoGlue<crate.layouts.Logged>>.sorted_positions((try crate.layouts.keys(value_28.adapted({ (adapted_8: RydshiftMirror.Owning<Swift.UInt32, crate.layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layouts.Logged in
                     return { (argument_8: Swift.UInt32, caller_8: RydshiftMirror.Location, trait_caller_8: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layouts.Logged in
                         return try adapted_8.call(argument_8)
                     }
@@ -1978,7 +1980,7 @@ extension crate {
                     let value_32: Swift.UInt64 = (0 as Swift.UInt64)
                     return crate.layouts.Wide(value_33, Swift.Array<Swift.UInt64>(repeating: value_32, count: (6 as Swift.Int)))
                 }, drop: nil)
-                let temporary_4: RydshiftMirror.Vec<(Swift.UInt, crate.layouts.Wide)> = try crate.layouts.impl39<RydshiftMirror.Elements<crate.layouts.Wide>, RydshiftMirror.IteratingAs<crate.layouts.Wide, RydshiftMirror.Elements<crate.layouts.Wide>>, crate.layouts._Layout14, crate.layouts.drop_glue_3, RydshiftMirror.NoGlue<crate.layouts.Wide>>.sorted_positions((try crate.layouts.keys(value_34.adapted({ (adapted_9: RydshiftMirror.Owning<Swift.UInt32, crate.layouts.Wide>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layouts.Wide in
+                let temporary_4: RydshiftMirror.Vec<(Swift.UInt, crate.layouts.Wide)> = try crate.layouts.impl39<RydshiftMirror.Elements<crate.layouts.Wide>, RydshiftMirror.IteratingAs<crate.layouts.Wide, RydshiftMirror.Elements<crate.layouts.Wide>>, crate.layouts._Layout14, crate.layouts.drop_glue_4, RydshiftMirror.NoGlue<crate.layouts.Wide>>.sorted_positions((try crate.layouts.keys(value_34.adapted({ (adapted_9: RydshiftMirror.Owning<Swift.UInt32, crate.layouts.Wide>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layouts.Wide in
                     return { (argument_9: Swift.UInt32, caller_9: RydshiftMirror.Location, trait_caller_9: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layouts.Wide in
                         return try adapted_9.call(argument_9)
                     }
@@ -1994,7 +1996,17 @@ extension crate {
             return
         }
 
-        public enum drop_glue_0<Projected0, DropProjected0: RydshiftMirror.DropGlue, Value, DropValue: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0, DropValue.Value == Value {
+        public enum drop_glue_0<Projected0, DropProjected0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0 {
+            public typealias Value = RydshiftMirror.Vec<Projected0>
+
+            public static func drop(_ value: RydshiftMirror.Vec<Projected0>) throws(RydshiftMirror.Panic) -> () {
+                try RydshiftMirror.Panics.dropAll(value.elements, { (element: Projected0) throws(RydshiftMirror.Panic) -> () in
+                    try DropProjected0.drop(element)
+                })
+            }
+        }
+
+        public enum drop_glue_1<Projected0, DropProjected0: RydshiftMirror.DropGlue, Value, DropValue: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0, DropValue.Value == Value {
             public typealias Value = RydshiftMirror.MapIter<(Swift.UInt, Projected0), (Swift.UInt, Projected0)>
 
             public static func drop(_ value: RydshiftMirror.MapIter<(Swift.UInt, Projected0), (Swift.UInt, Projected0)>) throws(RydshiftMirror.Panic) -> () {
@@ -2002,7 +2014,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_1<Projected0, DropProjected0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0 {
+        public enum drop_glue_2<Projected0, DropProjected0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0 {
             public typealias Value = (Swift.UInt, Projected0)
 
             public static func drop(_ value: (Swift.UInt, Projected0)) throws(RydshiftMirror.Panic) -> () {
@@ -2010,7 +2022,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_2: RydshiftMirror.DropGlue {
+        public enum drop_glue_3: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.Elements<crate.layouts.Logged>
 
             public static func drop(_ value: RydshiftMirror.Elements<crate.layouts.Logged>) throws(RydshiftMirror.Panic) -> () {
@@ -2018,7 +2030,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_3: RydshiftMirror.DropGlue {
+        public enum drop_glue_4: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.Elements<crate.layouts.Wide>
 
             public static func drop(_ value: RydshiftMirror.Elements<crate.layouts.Wide>) throws(RydshiftMirror.Panic) -> () {
@@ -2028,13 +2040,13 @@ extension crate {
 
         public enum type_identity_0: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17860096975712362116, high: 4395030732799840051)
+                return RydshiftMirror.TypeId(low: 13094041308594958714, high: 3369493278205878610)
             }
         }
 
         public enum type_identity_1: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5197716546082998493, high: 14685556454871099899)
+                return RydshiftMirror.TypeId(low: 18024685253286820834, high: 4043484494048107639)
             }
         }
 
@@ -2122,7 +2134,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12791085106999194480, high: 6574696288154766138)
+                return RydshiftMirror.TypeId(low: 17575871098808943493, high: 11595708099833459115)
             }
         }
 
@@ -2144,7 +2156,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1510781215708760022, high: 4178367493401566409)
+                return RydshiftMirror.TypeId(low: 15528365536329960489, high: 5954715122482198447)
             }
         }
 
@@ -2210,7 +2222,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10011611315461279405, high: 5245724511932847703)
+                return RydshiftMirror.TypeId(low: 960475559650706419, high: 17249289320963813500)
             }
         }
 
@@ -2342,7 +2354,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 18343158119777942182, high: 13138177825934481501)
+                return RydshiftMirror.TypeId(low: 14727665362573632287, high: 16278679085475697187)
             }
         }
 
@@ -2364,7 +2376,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 295767005977503582, high: 17386000811476140264)
+                return RydshiftMirror.TypeId(low: 13444109384680403887, high: 9018613102204125417)
             }
         }
 
@@ -2386,7 +2398,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17459291425073673243, high: 6481051936085568231)
+                return RydshiftMirror.TypeId(low: 17936180748662726418, high: 272363882312473487)
             }
         }
 
@@ -2616,12 +2628,19 @@ extension crate.layouts.Ranked {
     public static func _laid_sorted_items<Witness3: RydshiftMirror.OrdWitness, Witness4: RydshiftMirror.PartialOrdWitness, Witness5: RydshiftMirror.PartialEqWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ this: Value, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Self.Bound1.Item> where Witness3.Value == Self.Bound1.Item, Witness4.Value == Self.Bound1.Item, Witness4.Other == Self.Bound1.Item, Witness5.Value == Self.Bound1.Item, Witness5.Other == Self.Bound1.Item {
         var live_this: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
-            live_this = false
-            let items: RydshiftMirror.Vec<Self.Bound1.Item> = try RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
-                try crate.layouts.Ranked_Glue<Self>.drop(dropped)
-            }).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
-                try crate.layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped)
-            }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<Layout0>.self))
+            let provided: RydshiftMirror.Vec<Self.Bound1.Item>
+            if Self.Bound1.owns(.collect) {
+                live_this = false
+                provided = try Self.Bound1.collect(this, RydshiftMirror.Vec<Self.Bound1.Item>.FromIterator<RydshiftMirror.TableItems.Of<Layout0>>.self, crate.layouts.drop_glue_0<Self.Bound1.Item, crate.layouts.Ranked_Bound1Item_Glue<Self>>.self, RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (281 as Swift.UInt32), column: (47 as Swift.UInt32)))
+            } else {
+                live_this = false
+                provided = try RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
+                    try crate.layouts.Ranked_Glue<Self>.drop(dropped)
+                }).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try crate.layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped)
+                }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<Layout0>.self))
+            }
+            let items: RydshiftMirror.Vec<Self.Bound1.Item> = provided
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try RydshiftMirror.Sorts.sort(&items.elements, Witness4.self, Layout0.layout)
@@ -2662,15 +2681,22 @@ extension crate.layouts.Ranked {
     public static func _laid_sorted_positions<Witness3: RydshiftMirror.OrdWitness, Witness4: RydshiftMirror.PartialOrdWitness, Witness5: RydshiftMirror.PartialEqWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ this: Value, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.UInt, Self.Bound1.Item)> where Witness3.Value == Self.Bound1.Item, Witness4.Value == Self.Bound1.Item, Witness4.Other == Self.Bound1.Item, Witness5.Value == Self.Bound1.Item, Witness5.Other == Self.Bound1.Item {
         var live_this: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
-            live_this = false
-            let operand_1: Swift.Optional<RydshiftMirror.EnumerateIter<Self.Bound1.Item>> = .`some`(RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
-                try crate.layouts.Ranked_Glue<Self>.drop(dropped)
-            }).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
-                try crate.layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped)
-            }).enumerate().dropping({ (dropped: (Swift.UInt, Self.Bound1.Item)) throws(RydshiftMirror.Panic) -> () in
-                try crate.layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped.1)
-            }))
-            let result_1: RydshiftMirror.Vec<(Swift.UInt, Self.Bound1.Item)> = try crate.layouts.impl39<RydshiftMirror.MapIter<(Swift.UInt, Self.Bound1.Item), (Swift.UInt, Self.Bound1.Item)>, RydshiftMirror.IteratingAs<(Swift.UInt, Self.Bound1.Item), RydshiftMirror.MapIter<(Swift.UInt, Self.Bound1.Item), (Swift.UInt, Self.Bound1.Item)>>, crate.layouts._Composed1<crate.layouts._Layout11, Layout0>, crate.layouts.drop_glue_0<Self.Bound1.Item, crate.layouts.Ranked_Bound1Item_Glue<Self>, Value, crate.layouts.Ranked_Glue<Self>>, crate.layouts.drop_glue_1<Self.Bound1.Item, crate.layouts.Ranked_Bound1Item_Glue<Self>>>.sorted_items(operand_1!.map({ (parameter: (Swift.UInt, Self.Bound1.Item)) throws(RydshiftMirror.Panic) -> (Swift.UInt, Self.Bound1.Item) in
+            let provided: RydshiftMirror.EnumerateIter<Self.Bound1.Item>
+            if Self.Bound1.owns(.enumerate) {
+                live_this = false
+                provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "tooling/testground/src/layouts.rs", line: (291 as Swift.UInt32), column: (14 as Swift.UInt32)))
+            } else {
+                live_this = false
+                provided = RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
+                    try crate.layouts.Ranked_Glue<Self>.drop(dropped)
+                }).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try crate.layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped)
+                }).enumerate().dropping({ (dropped: (Swift.UInt, Self.Bound1.Item)) throws(RydshiftMirror.Panic) -> () in
+                    try crate.layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped.1)
+                })
+            }
+            let operand_2: Swift.Optional<RydshiftMirror.EnumerateIter<Self.Bound1.Item>> = .`some`(provided)
+            let result_1: RydshiftMirror.Vec<(Swift.UInt, Self.Bound1.Item)> = try crate.layouts.impl39<RydshiftMirror.MapIter<(Swift.UInt, Self.Bound1.Item), (Swift.UInt, Self.Bound1.Item)>, RydshiftMirror.IteratingAs<(Swift.UInt, Self.Bound1.Item), RydshiftMirror.MapIter<(Swift.UInt, Self.Bound1.Item), (Swift.UInt, Self.Bound1.Item)>>, crate.layouts._Composed1<crate.layouts._Layout11, Layout0>, crate.layouts.drop_glue_1<Self.Bound1.Item, crate.layouts.Ranked_Bound1Item_Glue<Self>, Value, crate.layouts.Ranked_Glue<Self>>, crate.layouts.drop_glue_2<Self.Bound1.Item, crate.layouts.Ranked_Bound1Item_Glue<Self>>>.sorted_items(operand_2!.map({ (parameter: (Swift.UInt, Self.Bound1.Item)) throws(RydshiftMirror.Panic) -> (Swift.UInt, Self.Bound1.Item) in
                 let index: Swift.UInt = parameter.0
                 let item: Self.Bound1.Item = parameter.1
                 var holds_part: Swift.Bool = true

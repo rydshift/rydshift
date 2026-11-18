@@ -1700,8 +1700,66 @@ extension crate {
             }
         }
 
+        public struct Held<F> {
+            public var filtered: RydshiftMirror.FilterIter<Swift.UInt32>
+
+            public init(filtered: RydshiftMirror.FilterIter<Swift.UInt32>) {
+                self.filtered = filtered
+            }
+
+            public static func _drop<DropF: RydshiftMirror.DropGlue>(_ value: Self, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> () where DropF.Value == F {
+                try value.filtered.drop()
+            }
+        }
+
+        public static func held(_ threshold: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.adapters.Held<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool> {
+            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`(RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32), (10 as Swift.UInt32), (15 as Swift.UInt32), (20 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional))
+            let threshold_1: Swift.UInt32 = threshold
+            return crate.adapters.Held<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool>(filtered: operand!.filter({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                return value > threshold_1
+            }))
+        }
+
+        public static func held_adapters() throws(RydshiftMirror.Panic) -> () {
+            let held: crate.adapters.Held<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool> = try crate.adapters.held((9 as Swift.UInt32))
+            var holds_part: Swift.Bool = true
+            var live_held: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                _ = try held.filtered.next()
+                do {
+                    var value: RydshiftMirror.Arguments
+                    holds_part = false
+                    let temporary: RydshiftMirror.Vec<Swift.UInt32> = try held.filtered.collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
+                    let value_1: RydshiftMirror.Vec<Swift.UInt32> = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("held "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if RydshiftMirror.Live.holds(live_held) {
+                    live_held = false
+                    if RydshiftMirror.Live.holds(holds_part) {
+                        try held.filtered.drop()
+                    }
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_held) {
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try held.filtered.drop()
+                        }
+                    }
+                })
+                throw panic
+            }
+        }
+
         public static func main() throws(RydshiftMirror.Panic) -> () {
             try crate.adapters.every_adapter()
+            try crate.adapters.held_adapters()
             try crate.adapters.reads()
             try crate.adapters.consumers()
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))

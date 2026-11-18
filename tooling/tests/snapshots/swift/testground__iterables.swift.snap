@@ -180,13 +180,28 @@ extension crate {
         public static func gathered<J, Witness1: RydshiftMirror.IntoIteratorWitness, DropJ: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue>(_ values: J, _ witness1: Witness1.Type, _ dropJ: DropJ.Type, _ dropIntoIter1: DropIntoIter1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> where Witness1.Value == J, Witness1.Item == Swift.UInt32, DropJ.Value == J, DropIntoIter1.Value == Witness1.IntoIter {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                live_values = false
-                let operand_1: Swift.Optional<Witness1.IntoIter> = .`some`(try Witness1.intoIter(values))
-                let result: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(operand_1!, { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
-                    try DropIntoIter1.drop(dropped)
-                }).map({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/iterables.rs", line: (69 as Swift.UInt32), column: (36 as Swift.UInt32)))
-                }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let provided: RydshiftMirror.MapIter<Swift.UInt32, Swift.UInt32>
+                if Witness1.IntoIterBound0.owns(.map) {
+                    live_values = false
+                    let operand_3: Swift.Optional<Witness1.IntoIter> = .`some`(try Witness1.intoIter(values))
+                    let value_2 = RydshiftMirror.Owning({ (value_1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.add(value_1, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/iterables.rs", line: (69 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                    }, drop: nil)
+                    provided = try Witness1.IntoIterBound0.map(operand_3!, value_2.adapted({ (adapted: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return { (argument: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted.call(argument)
+                        }
+                    }), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/testground/src/iterables.rs", line: (69 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                } else {
+                    live_values = false
+                    let operand_1: Swift.Optional<Witness1.IntoIter> = .`some`(try Witness1.intoIter(values))
+                    provided = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(operand_1!, { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                        try DropIntoIter1.drop(dropped)
+                    }).map({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/iterables.rs", line: (69 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                    })
+                }
+                let result: RydshiftMirror.Vec<Swift.UInt32> = try provided.collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropJ.drop(values)
@@ -388,10 +403,17 @@ extension crate {
         public static func sum_shared<Iterable, Witness1: RydshiftMirror.IntoIteratorWitness, DropIterable: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue>(_ values: Iterable, _ witness1: Witness1.Type, _ dropIterable: DropIterable.Type, _ dropIntoIter1: DropIntoIter1.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness1.Value == Iterable, Witness1.Item == Swift.Int32, DropIterable.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                live_values = false
-                let value = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
-                    try DropIntoIter1.drop(dropped)
-                }).copied()
+                let provided: RydshiftMirror.CopiedIter<Swift.Int32>
+                if Witness1.IntoIterBound0.owns(.copied) {
+                    live_values = false
+                    provided = try Witness1.IntoIterBound0.copied(try Witness1.intoIter(values), RydshiftMirror.Integer<Swift.Int32>.Copy.self, RydshiftMirror.Integer<Swift.Int32>.Clone.self, Witness1.IntoIterBound0.self, RydshiftMirror.Location(file: "tooling/testground/src/iterables.rs", line: (96 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                } else {
+                    live_values = false
+                    provided = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                        try DropIntoIter1.drop(dropped)
+                    }).copied()
+                }
+                let value = provided
                 let result: Swift.Int32 = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try value.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
                 }, { () throws(RydshiftMirror.Panic) -> () in
@@ -415,15 +437,22 @@ extension crate {
         public static func sum_owned<Iterable, Witness1: RydshiftMirror.IntoIteratorWitness, DropIterable: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue>(_ values: Iterable, _ witness1: Witness1.Type, _ dropIterable: DropIterable.Type, _ dropIntoIter1: DropIntoIter1.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness1.Value == Iterable, Witness1.Item == Swift.Int32, DropIterable.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                live_values = false
-                let value = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
-                    try DropIntoIter1.drop(dropped)
-                })
-                let result: Swift.Int32 = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try value.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
-                }, { () throws(RydshiftMirror.Panic) -> () in
-                    try value.drop()
-                })
+                let provided: Swift.Int32
+                if Witness1.IntoIterBound0.owns(.sum) {
+                    live_values = false
+                    provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(values), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.Int32>.Add>.self, RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.Location(file: "tooling/testground/src/iterables.rs", line: (100 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                } else {
+                    live_values = false
+                    let value = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                        try DropIntoIter1.drop(dropped)
+                    })
+                    provided = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    })
+                }
+                let result: Swift.Int32 = provided
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropIterable.drop(values)

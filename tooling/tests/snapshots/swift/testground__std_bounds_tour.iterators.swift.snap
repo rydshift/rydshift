@@ -37,13 +37,28 @@ extension crate.std_bounds_tour {
         public static func backwards<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.Int32, DropI.Value == I {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                live_values = false
-                let operand: Swift.Optional<I> = .`some`(values)
-                let result: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.SteppedBack<Witness1>(operand!, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
-                    try DropI.drop(dropped)
-                }).map({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (10 as Swift.UInt32), column: (24 as Swift.UInt32)))
-                }).rev().collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let provided: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>
+                if Witness2.owns(.map) {
+                    live_values = false
+                    let operand_1: Swift.Optional<I> = .`some`(values)
+                    let value_2 = RydshiftMirror.Owning({ (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (10 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    }, drop: nil)
+                    provided = try Witness2.map(operand_1!, value_2.adapted({ (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (argument: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted.call(argument)
+                        }
+                    }), RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (10 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                } else {
+                    live_values = false
+                    let operand: Swift.Optional<I> = .`some`(values)
+                    provided = RydshiftMirror.SteppedBack<Witness1>(operand!, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                        try DropI.drop(dropped)
+                    }).map({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (10 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    })
+                }
+                let result: RydshiftMirror.Vec<Swift.Int32> = try provided.rev().collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropI.drop(values)
@@ -81,7 +96,7 @@ extension crate.std_bounds_tour {
         }
 
         public static func find_five<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, Witness3: RydshiftMirror.ExactSizeIteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.Int32, Witness3.Value == I, Witness3.Bound0.Item == Swift.Int32, Witness3.Bound0 == Witness2, DropI.Value == I {
-            return try RydshiftMirror.BorrowedBackExact<Witness1, Witness3>(values).find({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            return try RydshiftMirror.BorrowedBackExact<Witness1, Witness3>(values, reachesOwn: true).find({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return value == (5 as Swift.Int32)
             })
         }

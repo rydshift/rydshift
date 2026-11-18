@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location, Future, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, ref, deref, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, HashMap, Iter, Location, Future, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, SliceMut, Context, Poll } from "@rydshift/mirror";
 import { Loud, drop as drop_2, made } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/temporaries.rs", 31, 14);
@@ -2291,6 +2291,7 @@ export function main(): Promise<undefined> {
 function boom(): number | bigint {
 	print(Fmt.compose(["boom\n"], [], []));
 	panicArguments(Fmt.compose(["boom"], [], []), panicSite23);
+	return Never.unreachable();
 }
 export function panicCaseLaterOperand(): undefined {
 	const held: Loud = { 0: "held" } satisfies Loud;
@@ -2365,6 +2366,7 @@ function panicPinned(value: Loud): undefined {
 	}]);
 	print(v);
 	panicArguments(Fmt.compose(["panic in pinned call"], [], []), panicSite25);
+	return Never.unreachable();
 }
 export function panicCaseSuperLet(): undefined {
 	let pinned!: Loud;

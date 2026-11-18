@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Island, Vec, panicArguments, unwinding, Option, Result, Unit, RefRecord, OnceCell, OnceLock, LazyCell, LazyLock, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/lazy_values.rs", 64, 48);
+const panicSite0 = Location.at("tooling/testground/src/lazy_values.rs", 68, 48);
 function dropGlue0(value: Result<number, Dyn<{
 	readonly typeId: string;
 } & {
@@ -513,7 +513,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLazyCellPoisoned(): undefined {
-	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_121764);
+	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_124569);
 	const first: Result<number, Dyn<{
 		readonly typeId: string;
 	} & {
@@ -599,9 +599,9 @@ export function panicCaseOnceCellReentrantInit(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_121764: {
+const pointed$[crate]_124569: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): never => {
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
 };
-Island.registerValue("[crate]:121764", pointed$[crate]_121764);
+Island.registerValue("[crate]:124569", pointed$[crate]_124569);

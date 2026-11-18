@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Unwind, Location } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Never, Unwind, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/thread_panics.rs", 114, 50);
@@ -663,6 +663,7 @@ export function panicCaseUncaught(): undefined {
 		literal: "[identity]",
 		formatted: "[identity]"
 	}, panicSite8, dropGlue0);
+	return Never.unreachable();
 }
 export function panicCaseCondvarWaitWhileDropsClosure(): undefined {
 	Island.call(island, "rydshift:lib:testground_islands:island:568");

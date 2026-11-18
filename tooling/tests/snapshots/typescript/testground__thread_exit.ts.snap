@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_4 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -561,6 +561,7 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		return;
 	});
 	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
+	return Never.unreachable();
 }
 export function panicCaseUpdateClosure(): undefined {
 	const s: LocalKey<Cell<number>> = COUNT();
@@ -763,8 +764,8 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 	}
 	return;
 }
-Island.registerValue("[crate]:5255", FIRST());
-Island.registerValue("[crate]:5256", SECOND());
-Island.registerValue("[crate]:5257", MAKER());
-Island.registerValue("[crate]:5258", LATE());
-Island.registerValue("[crate]:5259", COUNT());
+Island.registerValue("[crate]:5391", FIRST());
+Island.registerValue("[crate]:5392", SECOND());
+Island.registerValue("[crate]:5393", MAKER());
+Island.registerValue("[crate]:5394", LATE());
+Island.registerValue("[crate]:5395", COUNT());

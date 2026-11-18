@@ -14,22 +14,24 @@ const panicSite6 = Location.at("tooling/testground/src/programs_pipelines.rs", 1
 const panicSite7 = Location.at("tooling/testground/src/programs_pipelines.rs", 153, 44);
 const panicSite8 = Location.at("tooling/testground/src/programs_pipelines.rs", 162, 24);
 const panicSite9 = Location.at("tooling/testground/src/programs_pipelines.rs", 163, 27);
-const panicSite10 = Location.at("tooling/testground/src/programs_pipelines.rs", 179, 13);
-const panicSite11 = Location.at("tooling/testground/src/programs_pipelines.rs", 285, 33);
-const panicSite12 = Location.at("tooling/testground/src/programs_pipelines.rs", 306, 39);
-const panicSite13 = Location.at("tooling/testground/src/programs_pipelines.rs", 315, 28);
-const panicSite14 = Location.at("tooling/testground/src/programs_pipelines.rs", 320, 24);
-const panicSite15 = Location.at("tooling/testground/src/programs_pipelines.rs", 326, 18);
-const panicSite16 = Location.at("tooling/testground/src/programs_pipelines.rs", 327, 18);
-const panicSite17 = Location.at("tooling/testground/src/programs_pipelines.rs", 362, 17);
-const panicSite18 = Location.at("tooling/testground/src/programs_pipelines.rs", 370, 14);
-const panicSite19 = Location.at("tooling/testground/src/programs_pipelines.rs", 371, 28);
-const panicSite20 = Location.at("tooling/testground/src/programs_pipelines.rs", 371, 40);
-const panicSite21 = Location.at("tooling/testground/src/programs_pipelines.rs", 371, 27);
-const panicSite22 = Location.at("tooling/testground/src/programs_pipelines.rs", 384, 29);
-const panicSite23 = Location.at("tooling/testground/src/programs_pipelines.rs", 385, 26);
-const panicSite24 = Location.at("tooling/testground/src/programs_pipelines.rs", 390, 44);
-const panicSite25 = Location.at("tooling/testground/src/programs_pipelines.rs", 398, 29);
+const panicSite10 = Location.at("tooling/testground/src/programs_pipelines.rs", 176, 24);
+const panicSite11 = Location.at("tooling/testground/src/programs_pipelines.rs", 179, 13);
+const panicSite12 = Location.at("tooling/testground/src/programs_pipelines.rs", 205, 14);
+const panicSite13 = Location.at("tooling/testground/src/programs_pipelines.rs", 285, 33);
+const panicSite14 = Location.at("tooling/testground/src/programs_pipelines.rs", 306, 39);
+const panicSite15 = Location.at("tooling/testground/src/programs_pipelines.rs", 315, 28);
+const panicSite16 = Location.at("tooling/testground/src/programs_pipelines.rs", 320, 24);
+const panicSite17 = Location.at("tooling/testground/src/programs_pipelines.rs", 326, 18);
+const panicSite18 = Location.at("tooling/testground/src/programs_pipelines.rs", 327, 18);
+const panicSite19 = Location.at("tooling/testground/src/programs_pipelines.rs", 362, 17);
+const panicSite20 = Location.at("tooling/testground/src/programs_pipelines.rs", 370, 14);
+const panicSite21 = Location.at("tooling/testground/src/programs_pipelines.rs", 371, 28);
+const panicSite22 = Location.at("tooling/testground/src/programs_pipelines.rs", 371, 40);
+const panicSite23 = Location.at("tooling/testground/src/programs_pipelines.rs", 371, 27);
+const panicSite24 = Location.at("tooling/testground/src/programs_pipelines.rs", 384, 29);
+const panicSite25 = Location.at("tooling/testground/src/programs_pipelines.rs", 385, 26);
+const panicSite26 = Location.at("tooling/testground/src/programs_pipelines.rs", 390, 44);
+const panicSite27 = Location.at("tooling/testground/src/programs_pipelines.rs", 398, 29);
 function dropGlue0(value: Countdown): void {
 	drop(value);
 }
@@ -135,7 +137,7 @@ function tokenize(expression: string): RustString[] {
 			}
 			let token: RustString = RustString.fromChar(character);
 			loop2: while (true) {
-				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_173500)) {
+				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_177197)) {
 					const extended: Ref<RustString> = ref(() => {
 						return token;
 					}, (value: RustString) => {
@@ -498,51 +500,92 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 }, drop0?: (value: Parameter1) => void): [string, number | bigint][] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound4 = false;
 		try {
-			live = false;
-			const held: Parameter1 = names;
-			let s!: {
-				"call"(arg0: string, caller0?: Location, traitCaller?: Location): Option<string>;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (name: string): Option<string> => {
-						return Iter.next(Str.chars(name));
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
+			const impl = dictionary1;
+			let provided!: FilterMapIter<string, string>;
+			const own = Reflect.get(impl, "filterMap");
+			if (own !== void 0) {
+				live = false;
+				const held2: Parameter1 = names;
+				let s2!: {
+					"call"(arg0: string, caller0?: Location, traitCaller?: Location): Option<string>;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound2 = false;
+					try {
+						s2 = (name2: string): Option<string> => {
+							return Iter.next(Str.chars(name2));
+						};
+						live3 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
 							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
 							}
 						}
 					}
 				}
+				provided = own(held2, s2, panicSite10);
+			} else {
+				live = false;
+				const held: Parameter1 = names;
+				let s!: {
+					"call"(arg0: string, caller0?: Location, traitCaller?: Location): Option<string>;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						s = (name: string): Option<string> => {
+							return Iter.next(Str.chars(name));
+						};
+						live2 = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.filterMap(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
 			}
-			const held2: FilterMapIter<string, string> = Iter.filterMap(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
-			let s2!: HashMap<string, number | bigint, RandomState>;
-			let s3!: {
+			const held3: FilterMapIter<string, string> = provided;
+			let s3!: HashMap<string, number | bigint, RandomState>;
+			let s4!: {
 				"call"(arg0: HashMap<string, number | bigint, RandomState>, arg1: string, caller0?: Location, traitCaller?: Location): HashMap<string, number | bigint, RandomState>;
 			}["call"];
-			let live3 = true;
+			let live4 = true;
 			{
-				let unwound2 = false;
+				let unwound3 = false;
 				try {
-					s2 = HashMap.new(Char.Hash, {
+					s3 = HashMap.new(Char.Hash, {
 						...Char.PartialEq,
 						isEq: true
 					}, {
@@ -560,29 +603,29 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE) satisfies HashMap<string, number | bigint, RandomState>;
-					s3 = (counts: HashMap<string, number | bigint, RandomState>, initial: string): HashMap<string, number | bigint, RandomState> => {
+					s4 = (counts: HashMap<string, number | bigint, RandomState>, initial: string): HashMap<string, number | bigint, RandomState> => {
 						const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(counts, initial), Usize.Default);
-						place.v = Usize.add(place.v, 1, panicSite10);
+						place.v = Usize.add(place.v, 1, panicSite11);
 						return counts;
 					};
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							Iter.drop(held2);
+					live4 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live4) {
+							Iter.drop(held3);
 						}
 					});
-					throw thrown2;
+					throw thrown3;
 				} finally {
-					if (!unwound2) {
-						if (live3) {
-							Iter.drop(held2);
+					if (!unwound3) {
+						if (live4) {
+							Iter.drop(held3);
 						}
 					}
 				}
 			}
-			const counts2: HashMap<string, number | bigint, RandomState> = Iter.fold(held2, s2, s3);
+			const counts2: HashMap<string, number | bigint, RandomState> = Iter.fold(held3, s3, s4);
 			let sorted: [string, number | bigint][] = Iter.collectVec(HashMap.intoIter(counts2), void 0, {
 				size: 16,
 				align: 8,
@@ -619,18 +662,18 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return sorted;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(names);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown4;
 		} finally {
-			if (!unwound3) {
+			if (!unwound4) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(names);
@@ -815,8 +858,17 @@ function cycled<I>(iterator: I, dictionary1: {
 	{
 		let unwound2 = false;
 		try {
-			live = false;
-			const held: CycleIter<number> = Iter.cycle(Iter.fromRecordHybrid(iterator, dictionary1, drop0), Iter.cloneRecord(dictionary2));
+			const impl = dictionary1;
+			let provided!: CycleIter<number>;
+			const own = Reflect.get(impl, "cycle");
+			if (own !== void 0) {
+				live = false;
+				provided = own(iterator, dictionary2, panicSite12);
+			} else {
+				live = false;
+				provided = Iter.cycle(Iter.fromRecordHybrid(iterator, dictionary1, drop0), Iter.cloneRecord(dictionary2));
+			}
+			const held: CycleIter<number> = provided;
 			let s!: number;
 			let live2 = true;
 			{
@@ -1422,7 +1474,7 @@ function stations(): undefined {
 	] satisfies string[]) {
 		const word: string = item;
 		HashMap.orInsertWith(HashMap.andModify(HashMap.entry(counts, word), (count: Ref<number>): undefined => {
-			count.v = I32.add(count.v, 1, panicSite11);
+			count.v = I32.add(count.v, 1, panicSite13);
 			return;
 		}), (): number => {
 			return 1;
@@ -1549,7 +1601,7 @@ function stations(): undefined {
 		let color!: string;
 		const patternValue2 = parameter2;
 		true && (index = patternValue2[0], true) && (color = patternValue2[1], true);
-		return [color, Usize.Add.add(index, 1, panicSite12)] satisfies [string, number | bigint];
+		return [color, Usize.Add.add(index, 1, panicSite14)] satisfies [string, number | bigint];
 	}), Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -1647,7 +1699,7 @@ function sequences(): undefined {
 		return {
 			...I32.PartialEq,
 			isEq: true
-		}.eq(I32.rem(value, 2, panicSite13), 0);
+		}.eq(I32.rem(value, 2, panicSite15), 0);
 	});
 	Vec.sortUnstableBy(numbers, (left: number, right: number): OrderingType => {
 		return I32.Ord.cmp(right, left);
@@ -1678,7 +1730,7 @@ function sequences(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const tail: number[] = Vec.splitOff(numbers, IntegerCrossing.narrowHybrid(1), panicSite14);
+	const tail: number[] = Vec.splitOff(numbers, IntegerCrossing.narrowHybrid(1), panicSite16);
 	let v!: Arguments;
 	const args: [number[], number[], number[]] = [
 		drained,
@@ -1743,7 +1795,7 @@ function sequences(): undefined {
 	Vec.rotateLeft(sequence, IntegerCrossing.narrowHybrid(3));
 	let v2!: Arguments;
 	const args3: [(number[] | SliceMut<number>)[], (number[] | SliceMut<number>)[], number[]] = [
-		Iter.collectVec(Vec.chunks(sequence, IntegerCrossing.narrowHybrid(4), panicSite15), void 0, {
+		Iter.collectVec(Vec.chunks(sequence, IntegerCrossing.narrowHybrid(4), panicSite17), void 0, {
 			size: 16,
 			align: 8,
 			niche: {
@@ -1758,7 +1810,7 @@ function sequences(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
-		Iter.collectVec(Iter.take(Vec.windows(sequence, IntegerCrossing.narrowHybrid(3), panicSite16), IntegerCrossing.narrowHybrid(4)), void 0, {
+		Iter.collectVec(Iter.take(Vec.windows(sequence, IntegerCrossing.narrowHybrid(3), panicSite18), IntegerCrossing.narrowHybrid(4)), void 0, {
 			size: 16,
 			align: 8,
 			niche: {
@@ -2083,7 +2135,7 @@ function sequences(): undefined {
 		2,
 		-5
 	] satisfies number[], void 0, "positional"), 0, (total: Ref<number>, value5: number): Option<number> => {
-		total.v = I32.add(total.v, value5, panicSite17);
+		total.v = I32.add(total.v, value5, panicSite19);
 		return some(total.v);
 	}), void 0, {
 		size: 4,
@@ -2108,8 +2160,8 @@ function sequences(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number[]] = [Iter.collectVec(Iter.map(Vec.windows(firstTwelve, IntegerCrossing.narrowHybrid(2), panicSite18), (window: bigint[] | SliceMut<bigint>): number => {
-		return I32.cast(U64.sub(Vec.index(window, IntegerCrossing.narrowHybrid(1), panicSite19), Vec.index(window, IntegerCrossing.narrowHybrid(0), panicSite20), panicSite21), "u64");
+	const args17: [number[]] = [Iter.collectVec(Iter.map(Vec.windows(firstTwelve, IntegerCrossing.narrowHybrid(2), panicSite20), (window: bigint[] | SliceMut<bigint>): number => {
+		return I32.cast(U64.sub(Vec.index(window, IntegerCrossing.narrowHybrid(1), panicSite21), Vec.index(window, IntegerCrossing.narrowHybrid(0), panicSite22), panicSite23), "u64");
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -2157,9 +2209,9 @@ function sequences(): undefined {
 		return {
 			...I32.PartialEq,
 			isEq: true
-		}.eq(I32.rem(value6, 2, panicSite22), 0);
+		}.eq(I32.rem(value6, 2, panicSite24), 0);
 	}), (value7: number): number => {
-		return I32.Mul.mul(value7, value7, panicSite23);
+		return I32.Mul.mul(value7, value7, panicSite25);
 	}), (value8: number): boolean => {
 		return Cmp.lt(I32.PartialOrd, value8, 200);
 	}), void 0, {
@@ -2188,7 +2240,7 @@ function sequences(): undefined {
 		const s: RangeInclusive<number> = RangeInclusive.new<number>(1, 4, I32);
 		const page2: number = page;
 		return Iter.collectVec(Iter.map(s, (row: number): number => {
-			return I32.Add.add(I32.Mul.mul(page2, 10, panicSite24), row, panicSite24);
+			return I32.Add.add(I32.Mul.mul(page2, 10, panicSite26), row, panicSite26);
 		}), void 0, {
 			size: 4,
 			align: 4,
@@ -2218,7 +2270,7 @@ function sequences(): undefined {
 		return {
 			...I32.PartialEq,
 			isEq: true
-		}.eq(I32.rem(value10, 2, panicSite25), 0);
+		}.eq(I32.rem(value10, 2, panicSite27), 0);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -2724,9 +2776,9 @@ export const impl5 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next2(deref(arg0));
 } };
-const pointed$[crate]_173500: {
+const pointed$[crate]_177197: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:173500", pointed$[crate]_173500);
+Island.registerValue("[crate]:177197", pointed$[crate]_177197);

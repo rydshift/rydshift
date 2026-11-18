@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Remade } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -2151,6 +2151,7 @@ export function panicCaseCallableHolder(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseCallableDestructor(): undefined {
 	const loud: Loud = { 0: "destructor panic" } satisfies Loud;
@@ -2215,6 +2216,7 @@ export function panicCaseCallableDestructor(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseTraitDefault(): undefined {
 	run<undefined, Loud>({ 0: "default panic" } satisfies Loud, true, impl5<Loud>(dropGlue0), void 0, dropGlue0);

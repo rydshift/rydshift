@@ -8,12 +8,19 @@ extension crate {
         public static func listed<I, Witness1: RydshiftMirror.IntoIteratorWitness, DropI: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ values: I, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness1.Item> where Witness1.Value == I, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                live_values = false
-                let result: RydshiftMirror.Vec<Witness1.Item> = try RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
-                    try DropIntoIter1.drop(dropped)
-                }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
-                    try DropItem1.drop(dropped)
-                }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
+                let provided: RydshiftMirror.Vec<Witness1.Item>
+                if Witness1.IntoIterBound0.owns(.collect) {
+                    live_values = false
+                    provided = try Witness1.IntoIterBound0.collect(try Witness1.intoIter(values), RydshiftMirror.Vec<Witness1.Item>.FromIterator<Layout0>.self, crate.std_witnesses.drop_glue_0<Witness1.Item, DropItem1>.self, RydshiftMirror.Location(file: "tooling/testground/src/std_witnesses.rs", line: (21 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                } else {
+                    live_values = false
+                    provided = try RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                        try DropIntoIter1.drop(dropped)
+                    }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                        try DropItem1.drop(dropped)
+                    }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
+                }
+                let result: RydshiftMirror.Vec<Witness1.Item> = provided
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropI.drop(values)
@@ -359,7 +366,7 @@ extension crate {
                 }, crate.kit.impl32.self, RydshiftMirror.EqPartialEq<crate.kit.impl35>.self, RydshiftMirror.RandomState.BuildHasher.self, (1 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.kit.Tick, ()>(key: { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Tick._drop(dropped)
                 }, value: nil), nil))
-                let set: RydshiftMirror.HashSet<crate.kit.Tick, RydshiftMirror.RandomState> = try crate.std_witnesses.extended(operand_4!, RydshiftMirror.Vec<crate.kit.Tick>(elements: [crate.kit.Tick((10 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.HashSet<crate.kit.Tick, RydshiftMirror.RandomState>.Extend<crate.std_witnesses.drop_glue_0>.self, crate.std_witnesses.drop_glue_0.self, crate.std_witnesses.drop_glue_1.self)
+                let set: RydshiftMirror.HashSet<crate.kit.Tick, RydshiftMirror.RandomState> = try crate.std_witnesses.extended(operand_4!, RydshiftMirror.Vec<crate.kit.Tick>(elements: [crate.kit.Tick((10 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.HashSet<crate.kit.Tick, RydshiftMirror.RandomState>.Extend<crate.std_witnesses.drop_glue_1>.self, crate.std_witnesses.drop_glue_1.self, crate.std_witnesses.drop_glue_2.self)
                 var live_set: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -387,7 +394,7 @@ extension crate {
                     }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.Int32, crate.kit.Tick>(key: nil, value: { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                         try crate.kit.Tick._drop(dropped)
                     }), nil))
-                    let map_1: RydshiftMirror.HashMap<Swift.Int32, crate.kit.Tick, RydshiftMirror.RandomState> = try crate.std_witnesses.extended(operand_10!, RydshiftMirror.Vec<(Swift.Int32, crate.kit.Tick)>(elements: [((1 as Swift.Int32), crate.kit.Tick((4 as Swift.UInt8)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.HashMap<Swift.Int32, crate.kit.Tick, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.Int32>, crate.std_witnesses.drop_glue_0>.self, crate.std_witnesses.drop_glue_2.self, crate.std_witnesses.drop_glue_3.self)
+                    let map_1: RydshiftMirror.HashMap<Swift.Int32, crate.kit.Tick, RydshiftMirror.RandomState> = try crate.std_witnesses.extended(operand_10!, RydshiftMirror.Vec<(Swift.Int32, crate.kit.Tick)>(elements: [((1 as Swift.Int32), crate.kit.Tick((4 as Swift.UInt8)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.HashMap<Swift.Int32, crate.kit.Tick, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.Int32>, crate.std_witnesses.drop_glue_1>.self, crate.std_witnesses.drop_glue_3.self, crate.std_witnesses.drop_glue_4.self)
                     var live_map_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -423,10 +430,10 @@ extension crate {
                         }
                         let boxed: RydshiftMirror.Box<RydshiftMirror.Str> = try crate.std_witnesses.made(RydshiftMirror.Box<RydshiftMirror.Str>.Default<RydshiftMirror.Str.Default>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<RydshiftMirror.Str>>.self)
                         let elements: RydshiftMirror.Box<Swift.ArraySlice<Swift.Int32>> = try crate.std_witnesses.made(RydshiftMirror.Box<Swift.ArraySlice<Swift.Int32>>.Default<RydshiftMirror.Slices<Swift.Int32>.Default>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<Swift.ArraySlice<Swift.Int32>>>.self)
-                        let shared: RydshiftMirror.Rc<RydshiftMirror.Str> = try crate.std_witnesses.made(RydshiftMirror.Rc<RydshiftMirror.Str>.Default<RydshiftMirror.Str.Default>.self, crate.std_witnesses.drop_glue_4.self)
+                        let shared: RydshiftMirror.Rc<RydshiftMirror.Str> = try crate.std_witnesses.made(RydshiftMirror.Rc<RydshiftMirror.Str>.Default<RydshiftMirror.Str.Default>.self, crate.std_witnesses.drop_glue_5.self)
                         var live_shared: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let shared_elements: RydshiftMirror.Rc<Swift.ArraySlice<Swift.UInt8>> = try crate.std_witnesses.made(RydshiftMirror.Rc<Swift.ArraySlice<Swift.UInt8>>.Default<RydshiftMirror.Slices<Swift.UInt8>.Default>.self, crate.std_witnesses.drop_glue_5.self)
+                            let shared_elements: RydshiftMirror.Rc<Swift.ArraySlice<Swift.UInt8>> = try crate.std_witnesses.made(RydshiftMirror.Rc<Swift.ArraySlice<Swift.UInt8>>.Default<RydshiftMirror.Slices<Swift.UInt8>.Default>.self, crate.std_witnesses.drop_glue_6.self)
                             var live_shared_elements: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let none: Swift.Array<RydshiftMirror.RustString> = try crate.std_witnesses.made(RydshiftMirror.Arrays<RydshiftMirror.RustString>.DefaultEmpty.self, RydshiftMirror.NoGlue<Swift.Array<RydshiftMirror.RustString>>.self)
@@ -459,7 +466,7 @@ extension crate {
                                 let cell: RydshiftMirror.RefCell<Swift.Int32> = RydshiftMirror.RefCell<Swift.Int32>((4 as Swift.Int32))
                                 do {
                                     var value_74: RydshiftMirror.Arguments
-                                    let args_24: (Swift.Int32, Swift.Int32, Swift.Int32) = (try crate.std_witnesses.read(try cell.borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/std_witnesses.rs", line: (120 as Swift.UInt32), column: (19 as Swift.UInt32))), RydshiftMirror.Ref<Swift.Int32>.Deref.self, crate.std_witnesses.drop_glue_6.self), try crate.std_witnesses.read(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/std_witnesses.rs", line: (121 as Swift.UInt32), column: (19 as Swift.UInt32))), RydshiftMirror.RefMut<Swift.Int32>.Deref.self, crate.std_witnesses.drop_glue_7.self), try crate.std_witnesses.read((6 as Swift.Int32), RydshiftMirror.Itself<Swift.Int32>.self, RydshiftMirror.NoGlue<Swift.Int32>.self))
+                                    let args_24: (Swift.Int32, Swift.Int32, Swift.Int32) = (try crate.std_witnesses.read(try cell.borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/std_witnesses.rs", line: (120 as Swift.UInt32), column: (19 as Swift.UInt32))), RydshiftMirror.Ref<Swift.Int32>.Deref.self, crate.std_witnesses.drop_glue_7.self), try crate.std_witnesses.read(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/std_witnesses.rs", line: (121 as Swift.UInt32), column: (19 as Swift.UInt32))), RydshiftMirror.RefMut<Swift.Int32>.Deref.self, crate.std_witnesses.drop_glue_8.self), try crate.std_witnesses.read((6 as Swift.Int32), RydshiftMirror.Itself<Swift.Int32>.self, RydshiftMirror.NoGlue<Swift.Int32>.self))
                                     let value_75: Swift.Int32 = args_24.0
                                     let value_77: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_75, formatter_31)
@@ -488,7 +495,7 @@ extension crate {
                                             do {
                                                 var value_81: RydshiftMirror.Arguments
                                                 live_greatest = false
-                                                let args_26: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.std_witnesses.read(greatest, RydshiftMirror.PeekMut<Swift.Int32>.Deref.self, crate.std_witnesses.drop_glue_8.self))
+                                                let args_26: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.std_witnesses.read(greatest, RydshiftMirror.PeekMut<Swift.Int32>.Deref.self, crate.std_witnesses.drop_glue_9.self))
                                                 let value_82: Swift.Int32 = args_26._0
                                                 let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_34: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_82, formatter_34)
@@ -527,10 +534,10 @@ extension crate {
                                                 var value_83: RydshiftMirror.Arguments
                                                 let temporary_15: RydshiftMirror.Vec<Swift.Int32> = try heap_1.intoSortedVec()
                                                 let value_84: RydshiftMirror.Vec<Swift.Int32> = temporary_15
-                                                let temporary_16: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(iterator, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_9.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                                let temporary_16: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(iterator, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_10.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                                                 let value_86: RydshiftMirror.Vec<Swift.Int32> = temporary_16
                                                 let temporary_17: RydshiftMirror.BinaryHeap<Swift.Int32> = try RydshiftMirror.BinaryHeap<Swift.Int32>.from(RydshiftMirror.Elements([(3 as Swift.Int32)], .positional), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
-                                                let value_85 = try crate.std_witnesses.cloned(temporary_17.iter(), RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_10.self)
+                                                let value_85 = try crate.std_witnesses.cloned(temporary_17.iter(), RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_11.self)
                                                 let args_28: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>, Swift.UInt) = (value_84, value_86, try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
                                                     return try value_85.count()
                                                 }, { () throws(RydshiftMirror.Panic) -> () in
@@ -553,13 +560,13 @@ extension crate {
                                             }
                                             do {
                                                 var value_92: RydshiftMirror.Arguments
-                                                let temporary_18: RydshiftMirror.Vec<RydshiftMirror.RustString> = try (try crate.std_witnesses.cloned(into, RydshiftMirror.IterClone<RydshiftMirror.RustString, RydshiftMirror.Elements<RydshiftMirror.RustString>.VecCloneEach<RydshiftMirror.RustString.Clone>>.self, crate.std_witnesses.drop_glue_11.self)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+                                                let temporary_18: RydshiftMirror.Vec<RydshiftMirror.RustString> = try (try crate.std_witnesses.cloned(into, RydshiftMirror.IterClone<RydshiftMirror.RustString, RydshiftMirror.Elements<RydshiftMirror.RustString>.VecCloneEach<RydshiftMirror.RustString.Clone>>.self, crate.std_witnesses.drop_glue_12.self)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                                                 let value_93: RydshiftMirror.Vec<RydshiftMirror.RustString> = temporary_18
-                                                let temporary_19: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(walk, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Listed<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_12.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                                let temporary_19: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(walk, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Listed<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_13.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                                                 let value_96: RydshiftMirror.Vec<Swift.Int32> = temporary_19
                                                 let value_94 = tree_1
                                                 let value_95 = RydshiftMirror.RustRangeFrom<Swift.Int32>((2 as Swift.Int32), RydshiftMirror.OverflowChecks.checked)
-                                                let temporary_20: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(try value_94.range(try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.startBound(value_95), try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.endBound(value_95), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Itself<Swift.Int32>.self), RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Listed<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_13.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                                let temporary_20: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(try value_94.range(try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.startBound(value_95), try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.endBound(value_95), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Itself<Swift.Int32>.self), RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Listed<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_14.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                                                 let args_30: (RydshiftMirror.Vec<RydshiftMirror.RustString>, RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = (value_93, value_96, temporary_20)
                                                 let value_97: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_30.0
                                                 let value_99: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_38: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -581,7 +588,7 @@ extension crate {
                                                 let temporary_21: RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(5 as Swift.Int32)], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                                                     return try RydshiftMirror.RandomState.Default.`default`()
                                                 }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (4 as Swift.Int), RydshiftMirror.TableGroup.wide)
-                                                let temporary_22: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(temporary_21.iter(), RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Listed<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_14.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                                let temporary_22: RydshiftMirror.Vec<Swift.Int32> = try (try crate.std_witnesses.cloned(temporary_21.iter(), RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Listed<Swift.Int32>.Clone>.self, crate.std_witnesses.drop_glue_15.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                                                 let args_32: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(temporary_22)
                                                 let value_103: RydshiftMirror.Vec<Swift.Int32> = args_32._0
                                                 let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_41: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1383,8 +1390,17 @@ extension crate {
             return value_1
         }
 
-        public static func bump_object(_ counter: inout any crate.std_witnesses.Object_Counter) throws(RydshiftMirror.Panic) -> () {
-            try counter.Counter_bump((2 as Swift.UInt32))
+        public static func bump_object(_ counter_place: inout any crate.std_witnesses.Object_Counter) throws(RydshiftMirror.Panic) -> () {
+            var counter_held: any crate.std_witnesses.Object_Counter = counter_place
+            defer {
+                counter_place = counter_held
+            }
+            let counter: RydshiftMirror.MutRef<any crate.std_witnesses.Object_Counter> = RydshiftMirror.MutRef(get: { () -> any crate.std_witnesses.Object_Counter in
+                return counter_held
+            }, set: { (written: any crate.std_witnesses.Object_Counter) -> () in
+                counter_held = written
+            })
+            try counter.value.Counter_bump((2 as Swift.UInt32))
             return
         }
 
@@ -1620,7 +1636,17 @@ extension crate {
             return
         }
 
-        public enum drop_glue_0: RydshiftMirror.DropGlue {
+        public enum drop_glue_0<Projected0, DropProjected0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0 {
+            public typealias Value = RydshiftMirror.Vec<Projected0>
+
+            public static func drop(_ value: RydshiftMirror.Vec<Projected0>) throws(RydshiftMirror.Panic) -> () {
+                try RydshiftMirror.Panics.dropAll(value.elements, { (element: Projected0) throws(RydshiftMirror.Panic) -> () in
+                    try DropProjected0.drop(element)
+                })
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
             public typealias Value = crate.kit.Tick
 
             public static func drop(_ value: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () {
@@ -1628,7 +1654,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_1: RydshiftMirror.DropGlue {
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.HashSet<crate.kit.Tick, RydshiftMirror.RandomState>
 
             public static func drop(_ value: RydshiftMirror.HashSet<crate.kit.Tick, RydshiftMirror.RandomState>) throws(RydshiftMirror.Panic) -> () {
@@ -1639,7 +1665,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_2: RydshiftMirror.DropGlue {
+        public enum drop_glue_3: RydshiftMirror.DropGlue {
             public typealias Value = (Swift.Int32, crate.kit.Tick)
 
             public static func drop(_ value: (Swift.Int32, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> () {
@@ -1647,7 +1673,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_3: RydshiftMirror.DropGlue {
+        public enum drop_glue_4: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.HashMap<Swift.Int32, crate.kit.Tick, RydshiftMirror.RandomState>
 
             public static func drop(_ value: RydshiftMirror.HashMap<Swift.Int32, crate.kit.Tick, RydshiftMirror.RandomState>) throws(RydshiftMirror.Panic) -> () {
@@ -1659,7 +1685,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_4: RydshiftMirror.DropGlue {
+        public enum drop_glue_5: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.Rc<RydshiftMirror.Str>
 
             public static func drop(_ value: RydshiftMirror.Rc<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> () {
@@ -1667,7 +1693,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_5: RydshiftMirror.DropGlue {
+        public enum drop_glue_6: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.Rc<Swift.ArraySlice<Swift.UInt8>>
 
             public static func drop(_ value: RydshiftMirror.Rc<Swift.ArraySlice<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () {
@@ -1675,7 +1701,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_6: RydshiftMirror.DropGlue {
+        public enum drop_glue_7: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.Ref<Swift.Int32>
 
             public static func drop(_ value: RydshiftMirror.Ref<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
@@ -1683,7 +1709,7 @@ extension crate {
             }
         }
 
-        public enum drop_glue_7: RydshiftMirror.DropGlue {
+        public enum drop_glue_8: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.RefMut<Swift.Int32>
 
             public static func drop(_ value: RydshiftMirror.RefMut<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
@@ -1691,18 +1717,10 @@ extension crate {
             }
         }
 
-        public enum drop_glue_8: RydshiftMirror.DropGlue {
+        public enum drop_glue_9: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.PeekMut<Swift.Int32>
 
             public static func drop(_ value: RydshiftMirror.PeekMut<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
-                try value.drop()
-            }
-        }
-
-        public enum drop_glue_9: RydshiftMirror.DropGlue {
-            public typealias Value = RydshiftMirror.Iter<Swift.Int32>
-
-            public static func drop(_ value: RydshiftMirror.Iter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
@@ -1716,17 +1734,17 @@ extension crate {
         }
 
         public enum drop_glue_11: RydshiftMirror.DropGlue {
-            public typealias Value = RydshiftMirror.Iter<RydshiftMirror.RustString>
+            public typealias Value = RydshiftMirror.Iter<Swift.Int32>
 
-            public static func drop(_ value: RydshiftMirror.Iter<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
 
         public enum drop_glue_12: RydshiftMirror.DropGlue {
-            public typealias Value = RydshiftMirror.Iter<Swift.Int32>
+            public typealias Value = RydshiftMirror.Iter<RydshiftMirror.RustString>
 
-            public static func drop(_ value: RydshiftMirror.Iter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.Iter<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
@@ -1740,6 +1758,14 @@ extension crate {
         }
 
         public enum drop_glue_14: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_15: RydshiftMirror.DropGlue {
             public typealias Value = RydshiftMirror.Iter<Swift.Int32>
 
             public static func drop(_ value: RydshiftMirror.Iter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
@@ -1853,7 +1879,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1404171302191661691, high: 11135465338866467271)
+                return RydshiftMirror.TypeId(low: 8235082001895026900, high: 14414728362248751606)
             }
         }
     }

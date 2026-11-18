@@ -503,7 +503,7 @@ extension crate {
             }, set: { (written: RydshiftMirror.DynHasher) -> () in
                 hasher_held = written
             })
-            try RydshiftMirror.DynHasher.Hasher.writeU64(hasher.value, (73 as Swift.UInt64))
+            try RydshiftMirror.DynHasher.Hasher.writeU64(hasher, (73 as Swift.UInt64))
             return try RydshiftMirror.MutRef<RydshiftMirror.DynHasher>.Hasher<RydshiftMirror.DynHasher.Hasher>.finish(hasher)
         }
 
@@ -1755,7 +1755,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11255936971182666477, high: 3678844633141896635)
+                return RydshiftMirror.TypeId(low: 13469290312890453869, high: 18245244651003157418)
             }
         }
 
@@ -1843,7 +1843,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2336282555043103767, high: 144658009281521822)
+                return RydshiftMirror.TypeId(low: 417855037875546808, high: 14277332662038640586)
             }
         }
 
@@ -1865,7 +1865,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11883804208896856310, high: 4834961811093739541)
+                return RydshiftMirror.TypeId(low: 4741999013262483098, high: 11235220144439766681)
             }
         }
 
@@ -1931,7 +1931,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12379026154412840107, high: 7896026545327592169)
+                return RydshiftMirror.TypeId(low: 17669449423274422013, high: 17958120997542886376)
             }
         }
     }

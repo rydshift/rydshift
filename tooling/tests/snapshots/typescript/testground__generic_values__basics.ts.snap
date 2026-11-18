@@ -638,7 +638,7 @@ export function partialCmp3(self: Priority, other: Priority): Option<OrderingTyp
 function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_76935(amount);
+	return closureOf$[crate]_79740(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -1779,19 +1779,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_76935 = (amount2: number): {
+const closureOf$[crate]_79740 = (amount2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:76935", [amount2], (value2: number): number => {
+	return Island.closureMade("[crate]:79740", [amount2], (value2: number): number => {
 		return I32.Add.add(value2, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:76935", Island.of<[number]>({
+Island.registerClosure("[crate]:79740", Island.of<[number]>({
 	encode: (writer, value3) => {
 		Island.i32.encode(writer, value3[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_76935);
+}), closureOf$[crate]_79740);

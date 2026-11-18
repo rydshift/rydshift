@@ -2963,7 +2963,7 @@ export const impl0 = {
 	next: (arg0: Hinted | Ref<Hinted>) => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Hinted) => {
+	sizeHint: (arg0: Hinted, caller0?: Location) => {
 		return sizeHint(arg0);
 	}
 };

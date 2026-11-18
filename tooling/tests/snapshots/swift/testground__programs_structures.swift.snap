@@ -2416,8 +2416,10 @@ extension crate {
                         break block_2
                     }
                     let name: RydshiftMirror.RustString = value._Variable_0
-                    return try (try environment.getBorrowed(name.str, RydshiftMirror.Itself<RydshiftMirror.Str>.self, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self, RydshiftMirror.RandomState.BuildHasher.self)).okOrElse({ () throws(RydshiftMirror.Panic) -> crate.programs_structures.ParseError in
-                        return crate.programs_structures.ParseError.Unknown(try RydshiftMirror.RustString.Clone.clone(name, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (428 as Swift.UInt32), column: (53 as Swift.UInt32))))
+                    let value_2: Swift.Optional<Swift.Int64> = try environment.getBorrowed(name.str, RydshiftMirror.Itself<RydshiftMirror.Str>.self, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self, RydshiftMirror.RandomState.BuildHasher.self)
+                    let name_1: RydshiftMirror.RustString = name
+                    return try value_2.okOrElse({ () throws(RydshiftMirror.Panic) -> crate.programs_structures.ParseError in
+                        return crate.programs_structures.ParseError.Unknown(try RydshiftMirror.RustString.Clone.clone(name_1, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (428 as Swift.UInt32), column: (53 as Swift.UInt32))))
                     })
                 }
                 block_3: do {
@@ -2425,11 +2427,11 @@ extension crate {
                         break block_3
                     }
                     let inner: RydshiftMirror.Box<crate.programs_structures.Expr> = value._Negate_0
-                    let value_2: RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError> = try crate.programs_structures.evaluate(inner.value, environment)
-                    if !value_2.isOk {
-                        return .err(value_2.errValue)
+                    let value_3: RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError> = try crate.programs_structures.evaluate(inner.value, environment)
+                    if !value_3.isOk {
+                        return .err(value_3.errValue)
                     }
-                    return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.neg(value_2.okValue, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (429 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.neg(value_3.okValue, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (429 as Swift.UInt32), column: (35 as Swift.UInt32))))
                 }
                 block_4: do {
                     if !(value._variant == (3 as Swift.Int)) {
@@ -2438,40 +2440,40 @@ extension crate {
                     let left: RydshiftMirror.Box<crate.programs_structures.Expr> = value._Binary_left
                     let `operator`: crate.programs_structures.Token = value._Binary_operator
                     let right: RydshiftMirror.Box<crate.programs_structures.Expr> = value._Binary_right
-                    let value_3: RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError> = try crate.programs_structures.evaluate(left.value, environment)
-                    if !value_3.isOk {
-                        return .err(value_3.errValue)
-                    }
-                    let value_5: Swift.Int64 = value_3.okValue
-                    let value_4: RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError> = try crate.programs_structures.evaluate(right.value, environment)
+                    let value_4: RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError> = try crate.programs_structures.evaluate(left.value, environment)
                     if !value_4.isOk {
                         return .err(value_4.errValue)
                     }
-                    let value_6: (Swift.Int64, Swift.Int64) = (value_5, value_4.okValue)
-                    let left_1: Swift.Int64 = value_6.0
-                    let right_1: Swift.Int64 = value_6.1
-                    let value_7: crate.programs_structures.Token = `operator`
+                    let value_6: Swift.Int64 = value_4.okValue
+                    let value_5: RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError> = try crate.programs_structures.evaluate(right.value, environment)
+                    if !value_5.isOk {
+                        return .err(value_5.errValue)
+                    }
+                    let value_7: (Swift.Int64, Swift.Int64) = (value_6, value_5.okValue)
+                    let left_1: Swift.Int64 = value_7.0
+                    let right_1: Swift.Int64 = value_7.1
+                    let value_8: crate.programs_structures.Token = `operator`
                     block_5: do {
                         block_6: do {
-                            if !(value_7._variant == (2 as Swift.Int)) {
+                            if !(value_8._variant == (2 as Swift.Int)) {
                                 break block_6
                             }
                             return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.add(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (437 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         }
                         block_7: do {
-                            if !(value_7._variant == (3 as Swift.Int)) {
+                            if !(value_8._variant == (3 as Swift.Int)) {
                                 break block_7
                             }
                             return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.sub(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (438 as Swift.UInt32), column: (36 as Swift.UInt32))))
                         }
                         block_8: do {
-                            if !(value_7._variant == (4 as Swift.Int)) {
+                            if !(value_8._variant == (4 as Swift.Int)) {
                                 break block_8
                             }
                             return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.mul(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (439 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         }
                         block_9: do {
-                            if !(value_7._variant == (5 as Swift.Int)) {
+                            if !(value_8._variant == (5 as Swift.Int)) {
                                 break block_9
                             }
                             if !(right_1 == (0 as Swift.Int64)) {
@@ -2480,7 +2482,7 @@ extension crate {
                             return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.err(crate.programs_structures.ParseError.DivisionByZero)
                         }
                         block_10: do {
-                            if !(value_7._variant == (5 as Swift.Int)) {
+                            if !(value_8._variant == (5 as Swift.Int)) {
                                 break block_10
                             }
                             return RydshiftMirror.RustResult<Swift.Int64, crate.programs_structures.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.div(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_structures.rs", line: (441 as Swift.UInt32), column: (36 as Swift.UInt32))))

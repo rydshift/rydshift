@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, deref, Duration, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ErasedIteratorRecord, Ref, SliceMut, RandomState, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { Arguments, Argument, ErasedIteratorRecord, Ref, SliceMut, RandomState, SortLayout, ArrayIter, MapIter, RevIter } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/forwarded.rs", 45, 27);
@@ -18,6 +18,7 @@ const panicSite8 = Location.at("tooling/testground/src/forwarded.rs", 153, 9);
 const panicSite9 = Location.at("tooling/testground/src/forwarded.rs", 161, 5);
 const panicSite10 = Location.at("tooling/testground/src/forwarded.rs", 165, 88);
 const panicSite11 = Location.at("tooling/testground/src/forwarded.rs", 188, 24);
+const panicSite12 = Location.at("tooling/testground/src/forwarded.rs", 201, 12);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -1977,11 +1978,20 @@ function reversed<
 	{
 		let unwound = false;
 		try {
-			live = false;
-			return Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(values, {
-				...dictionary2,
-				...dictionary1
-			}, drop0)), dictionary2.Item_drop, layout0);
+			const impl = dictionary2;
+			let provided!: RevIter<Associated0>;
+			const own = Reflect.get(impl, "rev");
+			if (own !== void 0) {
+				live = false;
+				provided = own(values, dictionary1, dictionary2, panicSite12);
+			} else {
+				live = false;
+				provided = Iter.rev(Iter.fromRecordHybrid(values, {
+					...dictionary2,
+					...dictionary1
+				}, drop0));
+			}
+			return Iter.collectVec(provided, dictionary2.Item_drop, layout0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -3064,10 +3074,10 @@ export const impl0 = {
 	next: (arg0: Countdown | Ref<Countdown>) => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Countdown) => {
+	sizeHint: (arg0: Countdown, caller0?: Location) => {
 		return sizeHint(arg0);
 	},
-	nth: (arg0: Countdown | Ref<Countdown>, arg1: number | bigint) => {
+	nth: (arg0: Countdown | Ref<Countdown>, arg1: number | bigint, caller0?: Location) => {
 		return nth(deref(arg0), arg1);
 	},
 	fold: <
@@ -3075,7 +3085,7 @@ export const impl0 = {
 		F extends {
 			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
 		}["call"]
-	>(arg0: Countdown, arg1: B, arg2: F, foldCodecs?: unknown, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
+	>(arg0: Countdown, arg1: B, arg2: F, foldCodecs?: unknown, caller0?: Location, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
 		return fold(arg0, arg1, arg2, drop0, drop1);
 	}
 };

@@ -94,10 +94,13 @@ extension crate {
                 try value.drop()
                 return
             }, drop: nil, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (27 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            let values_1: Swift.ArraySlice<Swift.UInt32> = values.shared
             func make() -> RydshiftMirror.Owning<RydshiftMirror.ThreadScope, RydshiftMirror.Vec<Swift.UInt32>> {
                 return RydshiftMirror.Owning({ (scope_1: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> in
-                    let handles: RydshiftMirror.Vec<RydshiftMirror.ScopedJoinHandle<Swift.UInt32>> = try (try RydshiftMirror.Slices<Swift.UInt32>.chunks(values.shared, Swift.UInt(truncatingIfNeeded: size), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (34 as Swift.UInt32), column: (14 as Swift.UInt32)))).map({ (chunk_2: Swift.ArraySlice<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.ScopedJoinHandle<Swift.UInt32> in
-                        let value_4: RydshiftMirror.ThreadScope = scope_1
+                    let value_5: RydshiftMirror.Iter<Swift.ArraySlice<Swift.UInt32>> = try RydshiftMirror.Slices<Swift.UInt32>.chunks(values_1, Swift.UInt(truncatingIfNeeded: size), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (34 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    let scope_2: RydshiftMirror.ThreadScope = scope_1
+                    let handles: RydshiftMirror.Vec<RydshiftMirror.ScopedJoinHandle<Swift.UInt32>> = try value_5.map({ (chunk_2: Swift.ArraySlice<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.ScopedJoinHandle<Swift.UInt32> in
+                        let value_4: RydshiftMirror.ThreadScope = scope_2
                         let chunk_3: Swift.ArraySlice<Swift.UInt32> = chunk_2
                         return try value_4.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return try RydshiftMirror.Elements(chunk_3, .coercible).accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
@@ -908,8 +911,10 @@ extension crate {
             let barrier: RydshiftMirror.Barrier = RydshiftMirror.Barrier(Swift.UInt(truncatingIfNeeded: threads))
             let arrived: RydshiftMirror.RustAtomic<Swift.UInt64> = RydshiftMirror.RustAtomic<Swift.UInt64>((0 as Swift.UInt64))
             let all_arrived: Swift.Bool = try RydshiftMirror.Threads.scope({ (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                let handles: RydshiftMirror.Vec<RydshiftMirror.ScopedJoinHandle<Swift.UInt64>> = try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), threads).map({ (ignored: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.ScopedJoinHandle<Swift.UInt64> in
-                    return try scope.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                let value_1: RydshiftMirror.RustRange<Swift.UInt32> = RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), threads)
+                let scope_1: RydshiftMirror.ThreadScope = scope
+                let handles: RydshiftMirror.Vec<RydshiftMirror.ScopedJoinHandle<Swift.UInt64>> = try value_1.map({ (ignored: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.ScopedJoinHandle<Swift.UInt64> in
+                    return try scope_1.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt64 in
                         _ = arrived.fetchAdd((1 as Swift.UInt64), RydshiftMirror.AtomicOrdering.SeqCst)
                         _ = barrier.wait()
                         return try arrived.load(RydshiftMirror.AtomicOrdering.SeqCst)
@@ -980,7 +985,7 @@ extension crate {
             let pair: RydshiftMirror.Rc<(RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar)> = RydshiftMirror.Rc<(RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar)>((RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>(Swift.Optional<Swift.UInt32>.none), RydshiftMirror.Condvar()))
             var live_pair: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                var value_1: RydshiftMirror.JoinHandle<Swift.UInt32>
+                var value_2: RydshiftMirror.JoinHandle<Swift.UInt32>
                 let pair_1: RydshiftMirror.Rc<(RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar)> = try RydshiftMirror.Rc<(RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar)>.Clone.clone(pair, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (206 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 var live_pair_1: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -989,9 +994,9 @@ extension crate {
                         let pair_2: RydshiftMirror.Rc<(RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar)> = taken
                         var owned_pair_2: Swift.Bool = true
                         return RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                            let value_2: (RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar) = pair_2.value
-                            let slot: RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>> = value_2.0
-                            let ready: RydshiftMirror.Condvar = value_2.1
+                            let value_3: (RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar) = pair_2.value
+                            let slot: RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>> = value_3.0
+                            let ready: RydshiftMirror.Condvar = value_3.1
                             var held: RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>> = try (try slot.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>) throws(RydshiftMirror.Panic) -> () in
                                 dropped.intoInner().drop()
                             }, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (209 as Swift.UInt32), column: (40 as Swift.UInt32)))
@@ -1000,15 +1005,15 @@ extension crate {
                                 block: while true {
                                     if held.value.isNone {
                                         do {
-                                            let value_3: RydshiftMirror.Condvar = ready
+                                            let value_4: RydshiftMirror.Condvar = ready
                                             live_held = false
-                                            let value_4: RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>> = try (try value_3.wait(held)).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>) throws(RydshiftMirror.Panic) -> () in
+                                            let value_5: RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>> = try (try value_4.wait(held)).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>) throws(RydshiftMirror.Panic) -> () in
                                                 dropped.intoInner().drop()
                                             }, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (211 as Swift.UInt32), column: (41 as Swift.UInt32)))
                                             if RydshiftMirror.Live.holds(live_held) {
                                                 held.drop()
                                             }
-                                            held = value_4
+                                            held = value_5
                                             live_held = true
                                         }
                                     } else {
@@ -1041,7 +1046,7 @@ extension crate {
                             return make(pair_2)
                         })
                     }
-                    value_1 = try RydshiftMirror.Threads.spawn(make(pair_1), drop: nil)
+                    value_2 = try RydshiftMirror.Threads.spawn(make(pair_1), drop: nil)
                 } catch let panic_4 {
                     RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_pair_1) {
@@ -1053,25 +1058,25 @@ extension crate {
                 if RydshiftMirror.Live.holds(live_pair_1) {
                     try pair_1.release()
                 }
-                let waiter: RydshiftMirror.JoinHandle<Swift.UInt32> = value_1
+                let waiter: RydshiftMirror.JoinHandle<Swift.UInt32> = value_2
                 var live_waiter: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let value_5: (RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar) = pair.value
-                    let slot_1: RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>> = value_5.0
-                    let ready_1: RydshiftMirror.Condvar = value_5.1
+                    let value_6: (RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>>, RydshiftMirror.Condvar) = pair.value
+                    let slot_1: RydshiftMirror.Mutex<Swift.Optional<Swift.UInt32>> = value_6.0
+                    let ready_1: RydshiftMirror.Condvar = value_6.1
                     do {
                         var temporary_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>> = nil
                         do throws(RydshiftMirror.Panic) {
-                            let value_6: Swift.Optional<Swift.UInt32> = Swift.Optional<Swift.UInt32>.`some`(value)
+                            let value_7: Swift.Optional<Swift.UInt32> = Swift.Optional<Swift.UInt32>.`some`(value)
                             temporary_1 = .`some`(try (try slot_1.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>>) throws(RydshiftMirror.Panic) -> () in
                                 dropped.intoInner().drop()
                             }, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (217 as Swift.UInt32), column: (18 as Swift.UInt32))))
-                            let value_7 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>> in
+                            let value_8 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>> in
                                 return temporary_1!
                             }, set: { (written: RydshiftMirror.MutexGuard<Swift.Optional<Swift.UInt32>>) -> () in
                                 temporary_1! = written
                             }).value.place
-                            value_7.value = value_6
+                            value_8.value = value_7
                         } catch let panic_5 {
                             RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
                                 if case .`some`(let dropped_2) = temporary_1 {
@@ -1091,16 +1096,16 @@ extension crate {
                     do {
                         var temporary_2: Swift.Optional<RydshiftMirror.RwLockWriteGuard<Swift.UInt32>> = nil
                         do throws(RydshiftMirror.Panic) {
-                            let value_8: Swift.UInt32 = value
+                            let value_9: Swift.UInt32 = value
                             temporary_2 = .`some`(try (try shared.write()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.UInt32>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> () in
                                 dropped.intoInner().drop()
                             }, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (220 as Swift.UInt32), column: (21 as Swift.UInt32))))
-                            let value_9 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RwLockWriteGuard<Swift.UInt32> in
+                            let value_10 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RwLockWriteGuard<Swift.UInt32> in
                                 return temporary_2!
                             }, set: { (written_1: RydshiftMirror.RwLockWriteGuard<Swift.UInt32>) -> () in
                                 temporary_2! = written_1
                             }).value.place
-                            value_9.value = value_8
+                            value_10.value = value_9
                         } catch let panic_6 {
                             RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
                                 if case .`some`(let dropped_3) = temporary_2 {
@@ -1115,9 +1120,11 @@ extension crate {
                             dropped_3.drop()
                         }
                     }
-                    let read: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Threads.scope({ (scope_1: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> in
-                        let readers: RydshiftMirror.Vec<RydshiftMirror.ScopedJoinHandle<Swift.UInt32>> = try RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (3 as Swift.Int32)).map({ (ignored_1: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.ScopedJoinHandle<Swift.UInt32> in
-                            return try scope_1.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    let read: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Threads.scope({ (scope_2: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> in
+                        let value_11: RydshiftMirror.RustRange<Swift.Int32> = RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (3 as Swift.Int32))
+                        let scope_3: RydshiftMirror.ThreadScope = scope_2
+                        let readers: RydshiftMirror.Vec<RydshiftMirror.ScopedJoinHandle<Swift.UInt32>> = try value_11.map({ (ignored_1: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.ScopedJoinHandle<Swift.UInt32> in
+                            return try scope_3.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 var temporary_3: Swift.Optional<RydshiftMirror.RwLockReadGuard<Swift.UInt32>> = nil
                                 do throws(RydshiftMirror.Panic) {
                                     temporary_3 = .`some`(try (try shared.read()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.UInt32>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> () in
@@ -1187,9 +1194,9 @@ extension crate {
                             throw panic_9
                         }
                     }, drop: nil, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (221 as Swift.UInt32), column: (16 as Swift.UInt32)))
-                    let value_10: Swift.Bool = all_arrived
+                    let value_12: Swift.Bool = all_arrived
                     live_waiter = false
-                    let result_6: (Swift.Bool, Swift.UInt32, RydshiftMirror.Vec<Swift.UInt32>) = (value_10, try waiter.join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+                    let result_6: (Swift.Bool, Swift.UInt32, RydshiftMirror.Vec<Swift.UInt32>) = (value_12, try waiter.join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.value.drop()
                     }, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/spun_threads.rs", line: (230 as Swift.UInt32), column: (33 as Swift.UInt32))), read)
                     if RydshiftMirror.Live.holds(live_waiter) {

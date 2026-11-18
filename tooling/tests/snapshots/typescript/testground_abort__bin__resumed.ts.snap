@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./resumed.std-locations.ts";
-import { U8, Str, Fmt, Dyn, print, Process, Island, unwinding, abortOnPanic, Discriminant, Unwind } from "@rydshift/mirror";
+import { U8, Str, Fmt, Dyn, print, Process, Island, unwinding, abortOnPanic, Never, Discriminant, Unwind } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
 function dropGlue0(value: Guard): void {
@@ -68,6 +68,7 @@ function main(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 Island.registerObject("[crate]:40", Island.u8, () => {
 	const vt = { typeId: "[identity]" };

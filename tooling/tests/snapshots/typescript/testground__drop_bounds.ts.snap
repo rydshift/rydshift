@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Never, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_5, made, drop_4 as drop_4_2 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -271,6 +271,7 @@ function take(value: Loud, borrowed: Loud): undefined {
 function panickingIndex(): number | bigint {
 	print(Fmt.compose(["index\n"], [], []));
 	panicArguments(Fmt.compose(["index"], [], []), panicSite0);
+	return Never.unreachable();
 }
 function replaceGeneric<Value>(place: Value | Ref<Value>, value: Value, drop0?: (value: Value) => void): undefined {
 	let live = true;
@@ -1434,7 +1435,7 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_46351), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_49156), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2025,6 +2026,7 @@ export function panicCaseBorrowedTemporary(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseScopeEnd(): undefined {
 	let pinned!: Loud;
@@ -2069,6 +2071,7 @@ export function panicCaseScopeEnd(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseStandardStore(): undefined {
 	const cell2: Cell<Loud> = Cell.new(made("standard old"));
@@ -2089,6 +2092,7 @@ export function panicCaseStandardStore(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseGenericStore(): undefined {
 	let generic: Loud = made("old");
@@ -2135,6 +2139,7 @@ export function panicCaseGenericStore(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseImpliedBounds(): undefined {
 	let v!: Arguments;
@@ -2153,6 +2158,7 @@ export function panicCaseImpliedBounds(): undefined {
 	}]);
 	print(v);
 	panicArguments(Fmt.compose(["after bound"], [], []), panicSite7);
+	return Never.unreachable();
 }
 export const impl0 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
 	return eq(arg0, arg1);
@@ -2199,8 +2205,8 @@ export function impl6(supertrait0: {
 export const impl8 = { describe: (arg0: number) => {
 	return describe(arg0);
 } };
-Island.registerValue("[crate]:1000", LOCAL());
-const pointed$[crate]_46351: {
+Island.registerValue("[crate]:1095", LOCAL());
+const pointed$[crate]_49156: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2208,4 +2214,4 @@ const pointed$[crate]_46351: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:46351", pointed$[crate]_46351);
+Island.registerValue("[crate]:49156", pointed$[crate]_49156);

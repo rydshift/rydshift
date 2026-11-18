@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground_dependent.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, Never, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Context, Poll, SortLayout, ArrayIter, TextIter, MapIter } from "@rydshift/mirror";
 import { encodedLen } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
@@ -235,6 +235,7 @@ export function cmp(self: Shown, other: Shown): OrderingType {
 type Tracked = {};
 export function untrackedName(self: Tracked, caller0: Location): number {
 	panicArguments(Fmt.compose(["tracked dependency impl"], [], []), caller0);
+	return Never.unreachable();
 }
 function rankedMarked<T>(items: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;

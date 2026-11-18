@@ -385,12 +385,7 @@ extension crate {
         }
 
         public static func total(_ items: RydshiftMirror.Iter<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let value = items
-            return try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try value.accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
-            }, { () throws(RydshiftMirror.Panic) -> () in
-                try value.drop()
-            })
+            return try items.byRef().accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
         }
 
         public static func iterators() throws(RydshiftMirror.Panic) -> () {
@@ -982,13 +977,13 @@ extension crate {
 
         public enum type_identity_1: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3337565224165112367, high: 9775520675857462643)
+                return RydshiftMirror.TypeId(low: 6894514858405217799, high: 2994642416877216240)
             }
         }
 
         public enum type_identity_2: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17652494861874450797, high: 13497541075495449658)
+                return RydshiftMirror.TypeId(low: 5977283453850941992, high: 15125133454033529628)
             }
         }
 
@@ -1034,7 +1029,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7030922075938059238, high: 8174333526377419844)
+                return RydshiftMirror.TypeId(low: 11867016005034791868, high: 7642166335853875624)
             }
         }
 
@@ -1056,7 +1051,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17591898048307634805, high: 11140944037771661647)
+                return RydshiftMirror.TypeId(low: 7460048715064848433, high: 8334141817086714684)
             }
         }
 
@@ -1100,7 +1095,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17652494861874450797, high: 13497541075495449658)
+                return RydshiftMirror.TypeId(low: 5977283453850941992, high: 15125133454033529628)
             }
         }
 
@@ -1122,7 +1117,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
             }
         }
 
@@ -1144,7 +1139,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3337565224165112367, high: 9775520675857462643)
+                return RydshiftMirror.TypeId(low: 6894514858405217799, high: 2994642416877216240)
             }
         }
 

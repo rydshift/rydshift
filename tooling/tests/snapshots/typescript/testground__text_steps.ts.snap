@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./testground.std-locations.ts";
 import { Isize, U8, U16, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Vec, panicLiteral, Option, Result, Tuple, DecodeUtf16Error, Utf8Chunk, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, ArrayIter, RepeatWith, EncodeUtf16, Utf8Chunks, MapIter, FlatMapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/text_steps.rs", 38, 59);
-const panicSite1 = Location.at("tooling/testground/src/text_steps.rs", 59, 9);
-const panicSite2 = Location.at("tooling/testground/src/text_steps.rs", 60, 9);
-const panicSite3 = Location.at("tooling/testground/src/text_steps.rs", 66, 9);
+const panicSite0 = Location.at("tooling/testground/src/text_steps.rs", 48, 59);
+const panicSite1 = Location.at("tooling/testground/src/text_steps.rs", 73, 9);
+const panicSite2 = Location.at("tooling/testground/src/text_steps.rs", 74, 9);
+const panicSite3 = Location.at("tooling/testground/src/text_steps.rs", 80, 9);
 function utf16(): undefined {
 	const units: number[] = Iter.collectVec(Str.encodeUtf16("a😀é"), void 0, {
 		size: 2,

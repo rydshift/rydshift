@@ -288,7 +288,7 @@ extension crate {
                             }
                             let value_14 = value_11
                             found = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Bool in
-                                return try RydshiftMirror.Borrowed<crate.drops_library.impl1>(value_13).`any`({ (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                return try RydshiftMirror.Borrowed<crate.drops_library.impl1>(value_13, reachesOwn: true).`any`({ (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                     return try value_14.call(argument)
                                 })
                             }, { () throws(RydshiftMirror.Panic) -> () in
@@ -2736,7 +2736,7 @@ extension crate {
                 }
                 let value_3 = value
                 _ = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Bool in
-                    return try RydshiftMirror.Borrowed<crate.drops_library.impl1>(value_2).`any`({ (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    return try RydshiftMirror.Borrowed<crate.drops_library.impl1>(value_2, reachesOwn: true).`any`({ (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         return try value_3.call(argument)
                     })
                 }, { () throws(RydshiftMirror.Panic) -> () in

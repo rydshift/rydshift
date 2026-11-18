@@ -9,6 +9,7 @@ import { tally, checksum, update, label } from "./deps/fixtures_islands_dependen
 import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
 import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/island_crates.rs", 112, 10);
 function dropGlue0(value: IslandValue): void {
 	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:0", value);
 }
@@ -142,77 +143,153 @@ function shown<
 }, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): string {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound5 = false;
 		try {
-			live = false;
-			const held: Parameter1 = values;
-			let s!: {
-				"call"(arg0: T, caller0?: Location, traitCaller?: Location): string;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (value: T): string => {
-						{
-							let unwound = false;
-							try {
-								let v!: string;
-								let v2!: Arguments;
-								const args: [T] = [value] satisfies [T];
-								const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
-								v2 = Fmt.compose(["", ""], args2, [{
-									arg: 0,
-									fill: " ",
-									align: null,
-									sign: null,
-									alternate: false,
-									zeroPad: false,
-									width: null,
-									precision: 4,
-									debugHex: null
-								}]);
-								v = format(v2);
-								return v;
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(value);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(value);
+			const impl = dictionary3;
+			let provided!: MapIter<T, string>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: Parameter1 = values;
+				let s2!: {
+					"call"(arg0: T, caller0?: Location, traitCaller?: Location): string;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound4 = false;
+					try {
+						s2 = (value2: T): string => {
+							{
+								let unwound3 = false;
+								try {
+									let v3!: string;
+									let v4!: Arguments;
+									const args3: [T] = [value2] satisfies [T];
+									const args4: Argument[] = [Fmt.arg(args3[0], dictionary2.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["", ""], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 4,
+										debugHex: null
+									}]);
+									v3 = format(v4);
+									return v3;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (drop0 !== void 0) {
+											drop0(value2);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (drop0 !== void 0) {
+											drop0(value2);
+										}
 									}
 								}
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							if (drop1 !== void 0) {
-								drop1(held);
+						};
+						live3 = false;
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live3) {
+								if (drop1 !== void 0) {
+									drop1(held2);
+								}
 							}
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							if (drop1 !== void 0) {
-								drop1(held);
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live3) {
+								if (drop1 !== void 0) {
+									drop1(held2);
+								}
 							}
 						}
 					}
 				}
+				provided = own(held2, s2, panicSite0);
+			} else {
+				live = false;
+				const held: Parameter1 = values;
+				let s!: {
+					"call"(arg0: T, caller0?: Location, traitCaller?: Location): string;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						s = (value: T): string => {
+							{
+								let unwound = false;
+								try {
+									let v!: string;
+									let v2!: Arguments;
+									const args: [T] = [value] satisfies [T];
+									const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+									v2 = Fmt.compose(["", ""], args2, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 4,
+										debugHex: null
+									}]);
+									v = format(v2);
+									return v;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (drop0 !== void 0) {
+											drop0(value);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (drop0 !== void 0) {
+											drop0(value);
+										}
+									}
+								}
+							}
+						};
+						live2 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								if (drop1 !== void 0) {
+									drop1(held);
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								if (drop1 !== void 0) {
+									drop1(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s);
 			}
-			return Str.joinBorrowed(Iter.collectVec(Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s), void 0, {
+			return Str.joinBorrowed(Iter.collectVec(provided, void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -229,18 +306,18 @@ function shown<
 			}), " ", { borrow: (value: string) => {
 				return value;
 			} });
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(values);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown5;
 		} finally {
-			if (!unwound3) {
+			if (!unwound5) {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(values);

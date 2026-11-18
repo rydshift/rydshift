@@ -919,7 +919,7 @@ export function cmp(self: Keyed, other: Keyed): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-function items(stop: number): MapIter<[number, number], Option<[number, Tick]>> {
+function items(stop2: number): MapIter<[number, number], Option<[number, Tick]>> {
 	return Iter.map(Iter.zip(Vec.intoIter<number>([
 		5,
 		2,
@@ -927,7 +927,7 @@ function items(stop: number): MapIter<[number, number], Option<[number, Tick]>> 
 		2,
 		9,
 		4
-	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$[crate]_31697(stop));
+	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$[crate]_34502(stop2));
 }
 function collected(): undefined {
 	const found: Option<BTreeMap<number, Tick>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
@@ -1131,7 +1131,7 @@ function collected(): undefined {
 									});
 									let v3!: Arguments;
 									const args5: [Option<number[]>, Option<BTreeSet<number>>, Option<HashSet<number, RandomState>>, Option<VecDeque<Tick>>] = [
-										Option.map(heap, pointed$[crate]_31824),
+										Option.map(heap, pointed$[crate]_34629),
 										set,
 										hashSet,
 										deque
@@ -1789,11 +1789,11 @@ export const impl6 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: Location) =>
 export const impl7 = { cmp: (arg0: Keyed, arg1: Keyed) => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$[crate]_31697 = (stop2: number): {
+const closureOf$[crate]_34502 = (stop3: number): {
 	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Option<[number, Tick]>;
 }["call"] => {
-	const stop3: number = stop2;
-	return Island.closureMade("[crate]:31697", [stop2], (parameter: [number, number]): Option<[number, Tick]> => {
+	const stop4: number = stop3;
+	return Island.closureMade("[crate]:34502", [stop3], (parameter: [number, number]): Option<[number, Tick]> => {
 		let key!: number;
 		let value!: number;
 		const patternValue = parameter;
@@ -1801,22 +1801,22 @@ const closureOf$[crate]_31697 = (stop2: number): {
 		return Option.boolThen(Cmp.ne({
 			...U8.PartialEq,
 			isEq: true
-		}, value, stop3), (): [number, Tick] => {
+		}, value, stop4), (): [number, Tick] => {
 			return [key, { 0: value } satisfies Tick] satisfies [number, Tick];
 		});
 	});
 };
-Island.registerClosure("[crate]:31697", Island.of<[number]>({
+Island.registerClosure("[crate]:34502", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_31697);
-const pointed$[crate]_31824: {
+}), closureOf$[crate]_34502);
+const pointed$[crate]_34629: {
 	"call"(arg0: BinaryHeap<number>, caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: BinaryHeap<number>): number[] => {
 	return BinaryHeap.intoSortedVec(argument0_);
 };
-Island.registerValue("[crate]:31824", pointed$[crate]_31824);
+Island.registerValue("[crate]:34629", pointed$[crate]_34629);

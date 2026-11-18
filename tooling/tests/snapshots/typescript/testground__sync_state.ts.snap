@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Dyn, Closure, print, Thread, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, deref, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Dyn, Closure, print, Thread, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, deref, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Never, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError, AtomicType, AtomicOrderingType, Remade } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_5 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/sync_state.rs", 39, 5);
@@ -1896,6 +1896,7 @@ export function drop_3(self: Reader): undefined {
 type PanickyDebug = {};
 export function fmt(self: PanickyDebug, _formatter: Formatter): Result<undefined, FmtError> {
 	panicArguments(Fmt.compose(["debug panics"], [], []), panicSite14);
+	return Never.unreachable();
 }
 type DebugWitness = {
 	0: Mutex<PanickyDebug>;
@@ -2373,6 +2374,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseGuardTakenWhileUnwinding(): undefined {
 	const mutex: Mutex<number> = Mutex.new(1);
@@ -2409,6 +2411,7 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseRwlockPoisonedByWriter(): undefined {
 	const lock: RwLock<number> = RwLock.new(7);
@@ -2467,6 +2470,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 	const lock: RwLock<number> = RwLock.new(3);
@@ -2525,6 +2529,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseMutexPoisonedByDebug(): undefined {
 	const mutex: Mutex<PanickyDebug> = Mutex.new({} satisfies PanickyDebug);
@@ -2581,5 +2586,5 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 export const impl5 = { fmt: (arg0: PanickyDebug, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
-Island.registerValue("[crate]:5152", plusFour);
-Island.registerValue("[crate]:5153", plusFive);
+Island.registerValue("[crate]:5288", plusFour);
+Island.registerValue("[crate]:5289", plusFive);

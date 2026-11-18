@@ -255,7 +255,16 @@ extension crate {
             return try Witness1.flush(out)
         }
 
-        public static func through_object(_ out: inout RydshiftMirror.DynIoWrite) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.IoError> {
+        public static func through_object(_ out_place: inout RydshiftMirror.DynIoWrite) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.IoError> {
+            var out_held: RydshiftMirror.DynIoWrite = out_place
+            defer {
+                out_place = out_held
+            }
+            let out: RydshiftMirror.MutRef<RydshiftMirror.DynIoWrite> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DynIoWrite in
+                return out_held
+            }, set: { (written: RydshiftMirror.DynIoWrite) -> () in
+                out_held = written
+            })
             do {
                 let value: RydshiftMirror.RustResult<(), RydshiftMirror.IoError> = try RydshiftMirror.DynIoWrite.Write.writeFmt(out, RydshiftMirror.Arguments(text: RydshiftMirror.Str("object 1\n")))
                 if !value.isOk {
@@ -266,10 +275,10 @@ extension crate {
             if !value_1.isOk {
                 return .err(value_1.errValue)
             }
-            let written: Swift.UInt = value_1.okValue
-            let value_4: RydshiftMirror.DynIoWrite = out
+            let written_1: Swift.UInt = value_1.okValue
+            let value_4: RydshiftMirror.MutRef<RydshiftMirror.DynIoWrite> = out
             var value_2: RydshiftMirror.Arguments
-            let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(written)
+            let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(written_1)
             let value_3: Swift.UInt = args._0
             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_3, formatter)
@@ -1106,7 +1115,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
             }
         }
 
@@ -1128,7 +1137,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 400931316998378142, high: 1256601716557938253)
+                return RydshiftMirror.TypeId(low: 9528969853826816895, high: 15068539466522093335)
             }
         }
 
@@ -1150,7 +1159,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5419818180240396482, high: 15222509540630498010)
+                return RydshiftMirror.TypeId(low: 8007977317774521905, high: 13677632483903470154)
             }
         }
 
@@ -1172,7 +1181,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 427953675492890369, high: 4956569601628166420)
+                return RydshiftMirror.TypeId(low: 15327177556355698930, high: 10088245549816649784)
             }
         }
     }

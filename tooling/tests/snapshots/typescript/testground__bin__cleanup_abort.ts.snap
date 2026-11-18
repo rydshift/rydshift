@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./cleanup_abort.std-locations.ts";
-import { Fmt, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import { Fmt, Process, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
 import { Brittle, drop_2 } from "../kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/bin/cleanup_abort.rs", 11, 5);
 function dropGlue0(value: Brittle): void {
@@ -58,5 +58,6 @@ function main(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 Process.run(main);

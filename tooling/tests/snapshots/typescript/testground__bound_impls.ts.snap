@@ -7,17 +7,18 @@ import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, Rando
 const panicSite0 = Location.at("tooling/testground/src/bound_impls.rs", 14, 5);
 const panicSite1 = Location.at("tooling/testground/src/bound_impls.rs", 18, 12);
 const panicSite2 = Location.at("tooling/testground/src/bound_impls.rs", 22, 5);
-const panicSite3 = Location.at("tooling/testground/src/bound_impls.rs", 60, 56);
-const panicSite4 = Location.at("tooling/testground/src/bound_impls.rs", 62, 48);
-const panicSite5 = Location.at("tooling/testground/src/bound_impls.rs", 64, 42);
-const panicSite6 = Location.at("tooling/testground/src/bound_impls.rs", 83, 9);
-const panicSite7 = Location.at("tooling/testground/src/bound_impls.rs", 88, 17);
-const panicSite8 = Location.at("tooling/testground/src/bound_impls.rs", 94, 53);
-const panicSite9 = Location.at("tooling/testground/src/bound_impls.rs", 95, 63);
-const panicSite10 = Location.at("tooling/testground/src/bound_impls.rs", 96, 54);
-const panicSite11 = Location.at("tooling/testground/src/bound_impls.rs", 118, 56);
-const panicSite12 = Location.at("tooling/testground/src/bound_impls.rs", 166, 20);
-const panicSite13 = Location.at("tooling/testground/src/bound_impls.rs", 174, 46);
+const panicSite3 = Location.at("tooling/testground/src/bound_impls.rs", 26, 47);
+const panicSite4 = Location.at("tooling/testground/src/bound_impls.rs", 60, 56);
+const panicSite5 = Location.at("tooling/testground/src/bound_impls.rs", 62, 48);
+const panicSite6 = Location.at("tooling/testground/src/bound_impls.rs", 64, 42);
+const panicSite7 = Location.at("tooling/testground/src/bound_impls.rs", 83, 9);
+const panicSite8 = Location.at("tooling/testground/src/bound_impls.rs", 88, 17);
+const panicSite9 = Location.at("tooling/testground/src/bound_impls.rs", 94, 53);
+const panicSite10 = Location.at("tooling/testground/src/bound_impls.rs", 95, 63);
+const panicSite11 = Location.at("tooling/testground/src/bound_impls.rs", 96, 54);
+const panicSite12 = Location.at("tooling/testground/src/bound_impls.rs", 118, 56);
+const panicSite13 = Location.at("tooling/testground/src/bound_impls.rs", 166, 20);
+const panicSite14 = Location.at("tooling/testground/src/bound_impls.rs", 174, 46);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -205,8 +206,33 @@ function sorted<
 	{
 		let unwound2 = false;
 		try {
-			live = false;
-			let held: T[] = Iter.collectVec(Iter.fromRecordHybrid(dictionary6.intoIter(values), dictionary6.intoIter_0, dictionary6.IntoIter_drop), dictionary6.intoIter_0.Item_drop, layout0);
+			const impl = dictionary6.intoIter_0;
+			let provided!: T[];
+			const own = Reflect.get(impl, "collect");
+			if (own !== void 0) {
+				live = false;
+				provided = own(dictionary6.intoIter(values), { fromIter: <
+					Taken,
+					Made
+				>(iterator: Taken, takenRecord: {
+					readonly intoIter: (value: Taken) => Made;
+					readonly intoIter_0: {
+						readonly next: (iterator: Made) => Option<T>;
+						readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+						readonly Item_drop?: ((value: T) => void) | undefined;
+					};
+					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+					readonly Item_drop?: ((value: T) => void) | undefined;
+				}, dropTaken?: (value: Taken) => void): T[] => {
+					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), drop0, layout0);
+				} }, panicSite3, (value: T[]): void => {
+					dropGlue0(value, drop0);
+				});
+			} else {
+				live = false;
+				provided = Iter.collectVec(Iter.fromRecordHybrid(dictionary6.intoIter(values), dictionary6.intoIter_0, dictionary6.IntoIter_drop), dictionary6.intoIter_0.Item_drop, layout0);
+			}
+			let held: T[] = provided;
 			let live2 = true;
 			{
 				let unwound = false;
@@ -730,7 +756,7 @@ function boundConversions(): undefined {
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								});
 							} });
-							const cloned: RustString[] = made<RustString[] | SliceMut<RustString>, RustString[]>(Vec.indexRange([RustString.from("x")] satisfies RustString[], RangeFull.new(), panicSite3), { from: (value: RustString[] | SliceMut<RustString>) => {
+							const cloned: RustString[] = made<RustString[] | SliceMut<RustString>, RustString[]>(Vec.indexRange([RustString.from("x")] satisfies RustString[], RangeFull.new(), panicSite4), { from: (value: RustString[] | SliceMut<RustString>) => {
 								return Vec.made(Vec.toVec(value, RustString.Clone, void 0, Location.std().collections.vecCloneElement), {
 									size: 24,
 									align: 8,
@@ -758,7 +784,7 @@ function boundConversions(): undefined {
 							}), { from: (value: number[]) => {
 								return value;
 							} });
-							const sharedSlice: Rc<number[]> = made<number[] | SliceMut<number>, Rc<number[]>>(Vec.indexRange([6, 7] satisfies number[], RangeFull.new(), panicSite4), { from: (value: number[] | SliceMut<number>) => {
+							const sharedSlice: Rc<number[]> = made<number[] | SliceMut<number>, Rc<number[]>>(Vec.indexRange([6, 7] satisfies number[], RangeFull.new(), panicSite5), { from: (value: number[] | SliceMut<number>) => {
 								return Rc.new(Vec.toVec(value, U8.Clone, void 0, Location.std().collections.clonedIteratorElement));
 							} }, void 0, dropGlue2);
 							{
@@ -775,7 +801,7 @@ function boundConversions(): undefined {
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 										});
 									} });
-									const borrowed: Cow<number[] | SliceMut<number>, number[]> = made<number[] | SliceMut<number>, Cow<number[] | SliceMut<number>, number[]>>(Vec.indexRange([9] satisfies number[], RangeFull.new(), panicSite5), { from: (value: number[] | SliceMut<number>) => {
+									const borrowed: Cow<number[] | SliceMut<number>, number[]> = made<number[] | SliceMut<number>, Cow<number[] | SliceMut<number>, number[]>>(Vec.indexRange([9] satisfies number[], RangeFull.new(), panicSite6), { from: (value: number[] | SliceMut<number>) => {
 										return {
 											tag: "Borrowed",
 											0: value
@@ -1006,7 +1032,7 @@ function boundConversions(): undefined {
 											} });
 											let value2!: Ref<number>;
 											if (true && lentMutably !== null && (value2 = lentMutably, true)) {
-												value2.v = U8.add(value2.v, 1, panicSite6);
+												value2.v = U8.add(value2.v, 1, panicSite7);
 											}
 											let tmp!: BorrowRef<number> | undefined;
 											{
@@ -1014,7 +1040,7 @@ function boundConversions(): undefined {
 												try {
 													let v6!: Arguments;
 													const s4: number = Cell.get(cell2);
-													const t: BorrowRef<number> = RefCell.borrow(refcell, panicSite7);
+													const t: BorrowRef<number> = RefCell.borrow(refcell, panicSite8);
 													tmp = t;
 													const s6: number = s4;
 													const s7: BorrowRef<number> = t;
@@ -1228,11 +1254,11 @@ function boundConversions(): undefined {
 											}), { tryFrom: (value: number[]) => {
 												return Vec.arrayOfOwned(value, 3);
 											} });
-											const copied: Result<number[], TryFromSliceError> = tried<number[] | SliceMut<number>, number[], TryFromSliceError>(Vec.indexRange([3, 4] satisfies number[], RangeFull.new(), panicSite8), { tryFrom: (value: number[] | SliceMut<number>) => {
+											const copied: Result<number[], TryFromSliceError> = tried<number[] | SliceMut<number>, number[], TryFromSliceError>(Vec.indexRange([3, 4] satisfies number[], RangeFull.new(), panicSite9), { tryFrom: (value: number[] | SliceMut<number>) => {
 												return Vec.arrayOfSlice(value, 2);
 											} });
-											const short: Result<number[], TryFromSliceError> = Vec.arrayOfSlice(Vec.indexRange([5] satisfies number[], RangeFull.new(), panicSite9), 2);
-											const reference: Result<number[], TryFromSliceError> = tried<number[] | SliceMut<number>, number[], TryFromSliceError>(Vec.indexRange([6] satisfies number[], RangeFull.new(), panicSite10), { tryFrom: (value: number[] | SliceMut<number>) => {
+											const short: Result<number[], TryFromSliceError> = Vec.arrayOfSlice(Vec.indexRange([5] satisfies number[], RangeFull.new(), panicSite10), 2);
+											const reference: Result<number[], TryFromSliceError> = tried<number[] | SliceMut<number>, number[], TryFromSliceError>(Vec.indexRange([6] satisfies number[], RangeFull.new(), panicSite11), { tryFrom: (value: number[] | SliceMut<number>) => {
 												return Vec.arrayRefOfSlice(value, 1);
 											} });
 											const boxedArray: Result<number[], number[]> = tried<number[], number[], number[]>(Vec.made([7, 8] satisfies number[], {
@@ -1558,7 +1584,7 @@ function gatheredWrappers(): undefined {
 							return {
 								...U8.PartialEq,
 								isEq: true
-							}.eq(U8.rem(value, 2, panicSite11), 1);
+							}.eq(U8.rem(value, 2, panicSite12), 1);
 						}), void 0, {
 							size: 1,
 							align: 1,
@@ -2302,7 +2328,7 @@ function upper<T>(value: T, dictionary1: {
 function boundViews(): undefined {
 	const cell2: RefCell<number> = RefCell.new(5);
 	let v!: Arguments;
-	const s: RustString = shown(RefCell.borrow(cell2, panicSite12), { deref: (value: BorrowRef<number>) => {
+	const s: RustString = shown(RefCell.borrow(cell2, panicSite13), { deref: (value: BorrowRef<number>) => {
 		return value.v;
 	} }, U8.Debug, (value: BorrowRef<number>): void => {
 		BorrowRef.drop(value);
@@ -2407,7 +2433,7 @@ function boundViews(): undefined {
 			let v2!: Arguments;
 			const variant2: Cow<number[] | SliceMut<number>, number[]> = {
 				tag: "Borrowed",
-				0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite13)
+				0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite14)
 			};
 			const s4: number | bigint = asBytesLen<Cow<number[] | SliceMut<number>, number[]>>(variant2, { asRef: (value: Cow<number[] | SliceMut<number>, number[]>) => {
 				return Cow.deref(value, {

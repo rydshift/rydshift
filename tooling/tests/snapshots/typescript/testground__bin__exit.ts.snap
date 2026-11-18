@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./exit.std-locations.ts";
-import { I32, Fmt, print, Io, Process, unwinding, Result } from "@rydshift/mirror";
+import { I32, Fmt, print, Io, Process, unwinding, Result, Never } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { drop } from "../kit.ts";
 import type { Loud } from "../kit.ts";
@@ -60,5 +60,6 @@ function main(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 Process.run(main);

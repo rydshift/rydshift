@@ -332,7 +332,7 @@ extension crate {
                     }, set: { (written: crate.forwarded.Countdown) -> () in
                         box.value = written
                     })
-                }(boxed))).nth((1 as Swift.UInt)), try crate.forwarded.impl0.sizeHint(boxed.value))
+                }(boxed), reachesOwn: true)).nth((1 as Swift.UInt)), try crate.forwarded.impl0.sizeHint(boxed.value))
                 let value_1: Swift.Optional<Swift.UInt32> = args.0
                 let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_1, formatter)
@@ -884,14 +884,21 @@ extension crate {
         public static func reversed<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness2.Item> where Witness1.Value == I, Witness1.Bound0 == Witness2, Witness2.Value == I, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                live_values = false
-                let result: RydshiftMirror.Vec<Witness2.Item> = try RydshiftMirror.SteppedBack<Witness1>(values, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
-                    try DropI.drop(dropped)
-                }).dropping({ (dropped: Witness2.Item) throws(RydshiftMirror.Panic) -> () in
-                    try DropItem1.drop(dropped)
-                }).rev().dropping({ (dropped: Witness2.Item) throws(RydshiftMirror.Panic) -> () in
-                    try DropItem1.drop(dropped)
-                }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
+                let provided: RydshiftMirror.RevIter<Witness2.Item>
+                if Witness2.owns(.rev) {
+                    live_values = false
+                    provided = try Witness2.rev(values, Witness1.self, Witness2.self, RydshiftMirror.Location(file: "tooling/testground/src/forwarded.rs", line: (201 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                } else {
+                    live_values = false
+                    provided = RydshiftMirror.SteppedBack<Witness1>(values, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                        try DropI.drop(dropped)
+                    }).dropping({ (dropped: Witness2.Item) throws(RydshiftMirror.Panic) -> () in
+                        try DropItem1.drop(dropped)
+                    }).rev().dropping({ (dropped: Witness2.Item) throws(RydshiftMirror.Panic) -> () in
+                        try DropItem1.drop(dropped)
+                    })
+                }
+                let result: RydshiftMirror.Vec<Witness2.Item> = try provided.collectVec(RydshiftMirror.VecGrowth(Layout0.self))
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropI.drop(values)
@@ -1265,7 +1272,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17591898048307634805, high: 11140944037771661647)
+                return RydshiftMirror.TypeId(low: 7460048715064848433, high: 8334141817086714684)
             }
         }
 

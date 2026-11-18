@@ -5,18 +5,20 @@ import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range as MirrorRange, deref, Ordering, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./fields_and_names/helpers.ts";
-const panicSite0 = Location.at("tooling/testground/src/fields_and_names.rs", 79, 31);
-const panicSite1 = Location.at("tooling/testground/src/fields_and_names.rs", 80, 9);
-const panicSite2 = Location.at("tooling/testground/src/fields_and_names.rs", 192, 9);
-const panicSite3 = Location.at("tooling/testground/src/fields_and_names.rs", 213, 17);
-const panicSite4 = Location.at("tooling/testground/src/fields_and_names.rs", 226, 5);
-const panicSite5 = Location.at("tooling/testground/src/fields_and_names.rs", 233, 20);
-const panicSite6 = Location.at("tooling/testground/src/fields_and_names.rs", 234, 20);
-const panicSite7 = Location.at("tooling/testground/src/fields_and_names.rs", 239, 25);
-const panicSite8 = Location.at("tooling/testground/src/fields_and_names.rs", 243, 68);
-const panicSite9 = Location.at("tooling/testground/src/fields_and_names.rs", 266, 18);
-const panicSite10 = Location.at("tooling/testground/src/fields_and_names.rs", 285, 22);
-const panicSite11 = Location.at("tooling/testground/src/fields_and_names.rs", 285, 13);
+const panicSite0 = Location.at("tooling/testground/src/fields_and_names.rs", 21, 32);
+const panicSite1 = Location.at("tooling/testground/src/fields_and_names.rs", 22, 34);
+const panicSite2 = Location.at("tooling/testground/src/fields_and_names.rs", 79, 31);
+const panicSite3 = Location.at("tooling/testground/src/fields_and_names.rs", 80, 9);
+const panicSite4 = Location.at("tooling/testground/src/fields_and_names.rs", 192, 9);
+const panicSite5 = Location.at("tooling/testground/src/fields_and_names.rs", 213, 17);
+const panicSite6 = Location.at("tooling/testground/src/fields_and_names.rs", 226, 5);
+const panicSite7 = Location.at("tooling/testground/src/fields_and_names.rs", 233, 20);
+const panicSite8 = Location.at("tooling/testground/src/fields_and_names.rs", 234, 20);
+const panicSite9 = Location.at("tooling/testground/src/fields_and_names.rs", 239, 25);
+const panicSite10 = Location.at("tooling/testground/src/fields_and_names.rs", 243, 68);
+const panicSite11 = Location.at("tooling/testground/src/fields_and_names.rs", 266, 18);
+const panicSite12 = Location.at("tooling/testground/src/fields_and_names.rs", 285, 22);
+const panicSite13 = Location.at("tooling/testground/src/fields_and_names.rs", 285, 13);
 function dropGlue0<
 	I,
 	Associated0
@@ -248,15 +250,33 @@ function interleave<
 			{
 				let unwound2 = false;
 				try {
-					live = false;
-					const held: FuseIter<Associated1> = Iter.fuse(Iter.fromRecordHybrid(dictionary2.intoIter(left), dictionary2.intoIter_0, dictionary2.IntoIter_drop));
+					const impl = dictionary2.intoIter_0;
+					let provided!: FuseIter<Associated1>;
+					const own = Reflect.get(impl, "fuse");
+					if (own !== void 0) {
+						live = false;
+						provided = own(dictionary2.intoIter(left), panicSite0);
+					} else {
+						live = false;
+						provided = Iter.fuse(Iter.fromRecordHybrid(dictionary2.intoIter(left), dictionary2.intoIter_0, dictionary2.IntoIter_drop));
+					}
+					const held: FuseIter<Associated1> = provided;
 					let s!: FuseIter<Associated1>;
 					let live3 = true;
 					{
 						let unwound = false;
 						try {
-							live2 = false;
-							s = Iter.fuse(Iter.fromRecordHybrid(dictionary3.intoIter(right), dictionary3.intoIter_0, dictionary3.IntoIter_drop));
+							const impl14 = dictionary3.intoIter_0;
+							let provided2!: FuseIter<Associated1>;
+							const own2 = Reflect.get(impl14, "fuse");
+							if (own2 !== void 0) {
+								live2 = false;
+								provided2 = own2(dictionary3.intoIter(right), panicSite1);
+							} else {
+								live2 = false;
+								provided2 = Iter.fuse(Iter.fromRecordHybrid(dictionary3.intoIter(right), dictionary3.intoIter_0, dictionary3.IntoIter_drop));
+							}
+							s = provided2;
 							live3 = false;
 						} catch (thrown) {
 							unwound = true;
@@ -625,11 +645,11 @@ export function next2<
 	{
 		let unwound = false;
 		try {
-			const value: Option<Associated0> = some(dictionary2.clone(item, panicSite0));
+			const value: Option<Associated0> = some(dictionary2.clone(item, panicSite2));
 			const old: Option<Associated0> = self.last;
 			self.last = value;
 			dropGlue0(old, dictionary1.Item_drop);
-			self.taken = Usize.add(self.taken, 1, panicSite1);
+			self.taken = Usize.add(self.taken, 1, panicSite3);
 			live = false;
 			return some(item);
 		} catch (thrown) {
@@ -869,7 +889,7 @@ function chained<
 							{
 								let unwound2 = false;
 								try {
-									s = (Island.instanceValue("[crate]:54398:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+									s = (Island.instanceValue("[crate]:57203:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 										return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 											let live3 = true;
 											{
@@ -1816,7 +1836,7 @@ export type Range = {
 	high: number;
 };
 export const Range = { width: function(self: Range): number {
-	return I32.sub(self.high, self.low, panicSite2);
+	return I32.sub(self.high, self.low, panicSite4);
 } };
 export function fmt4(self: Range, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Range", ["low", "high"], [self.low, self.high], [I32.Debug, I32.Debug]);
@@ -1870,7 +1890,7 @@ function runtimeNamesAsLocals(input: string): Result<number, RustString> {
 		return err(try_.error);
 	}
 	const parsed: number = try_.value;
-	const total: number = I32.Add.add(I32.Add.add(parsed, panic, panicSite3), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite3);
+	const total: number = I32.Add.add(I32.Add.add(parsed, panic, panicSite5), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite5);
 	return ok(total);
 }
 function firstUse(): number {
@@ -1879,13 +1899,13 @@ function firstUse(): number {
 function localBesideAnImport(): number {
 	const helper2: number = 100;
 	const scale: number = 2;
-	return I32.Add.add(I32.Add.add(helper2, helper(), panicSite4), scale2(scale), panicSite4);
+	return I32.Add.add(I32.Add.add(helper2, helper(), panicSite6), scale2(scale), panicSite6);
 }
 function compilerShapedNames(): number {
 	const dictionary0_: number = 1;
 	const argument: number = 2;
-	const argument_2: number = I32.Add.add(argument, 3, panicSite5);
-	const argument_3: number = I32.Mul.mul(argument_2, 2, panicSite6);
+	const argument_2: number = I32.Add.add(argument, 3, panicSite7);
+	const argument_3: number = I32.Mul.mul(argument_2, 2, panicSite8);
 	const ordering: number = 4;
 	const matched: number = 5;
 	const value: number = Iter.sum(Iter.map(Vec.iter([
@@ -1894,7 +1914,7 @@ function compilerShapedNames(): number {
 		ordering,
 		matched
 	] satisfies number[]), (argument_4: number): number => {
-		return I32.add(argument_4, 1, panicSite7);
+		return I32.add(argument_4, 1, panicSite9);
 	}), I32);
 	let patternValue: OrderingType = I32.Ord.cmp(value, 20);
 	let matched2: boolean = false;
@@ -1904,7 +1924,7 @@ function compilerShapedNames(): number {
 	}
 	if (!matched2 && (false || true && patternValue === Ordering.Equal || true && patternValue === Ordering.Greater)) {
 		matched2 = true;
-		return I32.Add.add(value, ordering, panicSite8);
+		return I32.Add.add(value, ordering, panicSite10);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -1935,7 +1955,7 @@ function repeated(value: number, N_: number | bigint): [number[], number | bigin
 	const repeat: number = value;
 	return [Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
 		return repeat;
-	}), Usize.Mul.mul(N_, 2, panicSite9)] satisfies [number[], number | bigint];
+	}), Usize.Mul.mul(N_, 2, panicSite11)] satisfies [number[], number | bigint];
 }
 function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
 	readonly clone: (value: Parameter0, at?: Location) => Parameter0;
@@ -1959,7 +1979,7 @@ function labels(): number {
 			}.eq(row, 3)) {
 				break loop;
 			}
-			total = I32.add(total, I32.Add.add(I32.Mul.mul(row, 10, panicSite10), column, panicSite10), panicSite11);
+			total = I32.add(total, I32.Add.add(I32.Mul.mul(row, 10, panicSite12), column, panicSite12), panicSite13);
 		}
 	}
 	return total;
@@ -2570,7 +2590,7 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:54398:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:57203:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{
@@ -2626,7 +2646,7 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:1262", function<
+Island.registerMaker("values:[crate]:1357", function<
 	I,
 	Associated0
 >(items: I, dictionary1: {
@@ -2651,7 +2671,7 @@ Island.registerMaker("values:[crate]:1262", function<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:54398:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:57203:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{

@@ -3,21 +3,22 @@ source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
-import type { Arguments, Argument, ErasedIteratorRecord, ControlFlow, Ref, Formatter, SliceMut, FmtError, SortLayout, ArrayIter, ZipIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/iteration.rs", 66, 11);
-const panicSite1 = Location.at("tooling/testground/src/iteration.rs", 88, 5);
-const panicSite2 = Location.at("tooling/testground/src/iteration.rs", 93, 9);
-const panicSite3 = Location.at("tooling/testground/src/iteration.rs", 108, 54);
-const panicSite4 = Location.at("tooling/testground/src/iteration.rs", 170, 9);
-const panicSite5 = Location.at("tooling/testground/src/iteration.rs", 208, 14);
-const panicSite6 = Location.at("tooling/testground/src/iteration.rs", 209, 18);
-const panicSite7 = Location.at("tooling/testground/src/iteration.rs", 214, 15);
-const panicSite8 = Location.at("tooling/testground/src/iteration.rs", 215, 15);
-const panicSite9 = Location.at("tooling/testground/src/iteration.rs", 220, 15);
-const panicSite10 = Location.at("tooling/testground/src/iteration.rs", 221, 15);
-const panicSite11 = Location.at("tooling/testground/src/iteration.rs", 224, 32);
-const panicSite12 = Location.at("tooling/testground/src/iteration.rs", 270, 27);
-const panicSite13 = Location.at("tooling/testground/src/iteration.rs", 286, 71);
+import type { Arguments, Argument, ErasedIteratorRecord, ControlFlow, Ref, Formatter, SliceMut, FmtError, SortLayout, ArrayIter, MapIter, ZipIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/iteration.rs", 62, 14);
+const panicSite1 = Location.at("tooling/testground/src/iteration.rs", 66, 11);
+const panicSite2 = Location.at("tooling/testground/src/iteration.rs", 88, 5);
+const panicSite3 = Location.at("tooling/testground/src/iteration.rs", 93, 9);
+const panicSite4 = Location.at("tooling/testground/src/iteration.rs", 108, 54);
+const panicSite5 = Location.at("tooling/testground/src/iteration.rs", 170, 9);
+const panicSite6 = Location.at("tooling/testground/src/iteration.rs", 208, 14);
+const panicSite7 = Location.at("tooling/testground/src/iteration.rs", 209, 18);
+const panicSite8 = Location.at("tooling/testground/src/iteration.rs", 214, 15);
+const panicSite9 = Location.at("tooling/testground/src/iteration.rs", 215, 15);
+const panicSite10 = Location.at("tooling/testground/src/iteration.rs", 220, 15);
+const panicSite11 = Location.at("tooling/testground/src/iteration.rs", 221, 15);
+const panicSite12 = Location.at("tooling/testground/src/iteration.rs", 224, 32);
+const panicSite13 = Location.at("tooling/testground/src/iteration.rs", 270, 27);
+const panicSite14 = Location.at("tooling/testground/src/iteration.rs", 288, 60);
 function dropGlue0<Item>(value: Item[], drop0?: (value: Item) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -244,58 +245,103 @@ function fusedTotal<I>(iterator: I, dictionary1: {
 }, layout0: SortLayout, drop0?: (value: I) => void): number {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
-			live = false;
-			const held: I = iterator;
-			let s!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (Island.instanceValue("[crate]:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-						return (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-					}) as unknown) as {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"];
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
+			const impl = dictionary1;
+			let provided!: MapIter<number, number>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: I = iterator;
+				let s2!: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound2 = false;
+					try {
+						s2 = (Island.instanceValue("[crate]:113087:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							return (argument0_2: number): number => {
+								return U32.cast(argument0_2, "u8");
+							};
+						}) as unknown) as {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+						live3 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
 							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
 							}
 						}
 					}
 				}
+				provided = own(held2, s2, panicSite0);
+			} else {
+				live = false;
+				const held: I = iterator;
+				let s!: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						s = (Island.instanceValue("[crate]:113087:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							return (argument0_: number): number => {
+								return U32.cast(argument0_, "u8");
+							};
+						}) as unknown) as {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+						live2 = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
 			}
-			return Iter.sum(Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s), U32);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.sum(provided, U32);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
@@ -335,7 +381,7 @@ function trustedCount<
 		let unwound = false;
 		try {
 			live = false;
-			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary1, drop0), dictionary1.Item_drop, panicSite0));
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary1, drop0), dictionary1.Item_drop, panicSite1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -531,12 +577,12 @@ function zipped<
 function total(values: number[]): number {
 	let iterator: ArrayIter<number> = Vec.iter<number>(values);
 	const first: number = Option.unwrapOr(Option.copied(Iter.next(iterator)), 0);
-	return I32.Add.add(first, Iter.sum(iterator, I32), panicSite1);
+	return I32.Add.add(first, Iter.sum(iterator, I32), panicSite2);
 }
 function bump(values: number[]): undefined {
 	loop: for (const item of Vec.iterMut<number>(values)) {
 		const value: Ref<number> = item;
-		value.v = I32.add(value.v, 1, panicSite2);
+		value.v = I32.add(value.v, 1, panicSite3);
 	}
 	return;
 }
@@ -593,7 +639,7 @@ function protocol(): undefined {
 	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} }), (value2: number): number => {
-		return U32.Mul.mul(value2, 2, panicSite3);
+		return U32.Mul.mul(value2, 2, panicSite4);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -1154,7 +1200,7 @@ function fallibleLoops(): undefined {
 		optional = value3;
 	}), true)) {
 		const value4: Ref<number> = item3;
-		value4.v = I32.add(value4.v, 1, panicSite4);
+		value4.v = I32.add(value4.v, 1, panicSite5);
 	}
 	let v3!: Arguments;
 	const args5: [Option<number>] = [optional] satisfies [Option<number>];
@@ -1848,7 +1894,7 @@ function objects(): undefined {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 													}, BorrowRefMut<unknown>> = {
-														data: RefCell.borrowMut(fat8.data, panicSite5),
+														data: RefCell.borrowMut(fat8.data, panicSite6),
 														layout: fat8.layout,
 														vtable: fat8.vtable
 													};
@@ -1871,7 +1917,7 @@ function objects(): undefined {
 													});
 													const s4: number | bigint = s3;
 													const s5: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn3.data, dyn3.vtable.Iterator));
-													const t2: BorrowRefMut<Countdown> = RefCell.borrowMut(concrete.value, panicSite6);
+													const t2: BorrowRefMut<Countdown> = RefCell.borrowMut(concrete.value, panicSite7);
 													tmp2 = t2;
 													const args5: [number | bigint, Option<number>, Option<number>] = [
 														s4,
@@ -2023,7 +2069,7 @@ function objects(): undefined {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = {
-																data: RefCell.borrowMut(fat10.data, panicSite7),
+																data: RefCell.borrowMut(fat10.data, panicSite8),
 																layout: fat10.layout,
 																vtable: fat10.vtable
 															};
@@ -2057,7 +2103,7 @@ function objects(): undefined {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
 															}, BorrowRefMut<unknown>> = {
-																data: RefCell.borrowMut(fat12.data, panicSite8),
+																data: RefCell.borrowMut(fat12.data, panicSite9),
 																layout: fat12.layout,
 																vtable: fat12.vtable
 															};
@@ -2246,7 +2292,7 @@ function objects(): undefined {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRefMut<unknown>> = {
-																		data: RefCell.borrowMut(fat14.data, panicSite9),
+																		data: RefCell.borrowMut(fat14.data, panicSite10),
 																		layout: fat14.layout,
 																		vtable: fat14.vtable
 																	};
@@ -2303,7 +2349,7 @@ function objects(): undefined {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
 																	}, BorrowRefMut<unknown>> = {
-																		data: RefCell.borrowMut(fat16.data, panicSite10),
+																		data: RefCell.borrowMut(fat16.data, panicSite11),
 																		layout: fat16.layout,
 																		vtable: fat16.vtable
 																	};
@@ -2494,7 +2540,7 @@ function objects(): undefined {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
 																			}, BorrowRef<unknown>> = {
-																				data: RefCell.borrow(fat18.data, panicSite11),
+																				data: RefCell.borrow(fat18.data, panicSite12),
 																				layout: fat18.layout,
 																				vtable: fat18.vtable
 																			};
@@ -2719,7 +2765,7 @@ export function rfold<
 										return f;
 									}, (value2: F) => {
 										f = value2;
-									}))(accumulated, value, panicSite12, Location.std().library.fnMutCallMut);
+									}))(accumulated, value, panicSite13, Location.std().library.fnMutCallMut);
 									live2 = true;
 									if (was) {
 										if (drop0 !== void 0) {
@@ -2865,7 +2911,7 @@ function fromTheBack(): undefined {
 		front: 0,
 		back: 4
 	} satisfies Ends, 0, (total2: number, value: number): number => {
-		return U32.Add.add(U32.Mul.mul(total2, 10, panicSite13), value, panicSite13);
+		return U32.Add.add(U32.Mul.mul(total2, 10, panicSite14), value, panicSite14);
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -2997,7 +3043,7 @@ export const impl2 = {
 			"call"(arg0: Accumulated, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<Parameter2, Accumulated>;
 		}["call"],
 		Parameter2
-	>(arg0: Folding | Ref<Folding>, arg1: Accumulated, arg2: Folder, foldCodecs?: unknown, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void, drop2?: (value: ControlFlow<Parameter2, Accumulated>) => void): ControlFlow<Parameter2, Accumulated> => {
+	>(arg0: Folding | Ref<Folding>, arg1: Accumulated, arg2: Folder, foldCodecs?: unknown, caller0?: Location, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void, drop2?: (value: ControlFlow<Parameter2, Accumulated>) => void): ControlFlow<Parameter2, Accumulated> => {
 		return tryFold(deref(arg0), arg1, arg2, drop0, drop1, drop2);
 	}
 };
@@ -3013,7 +3059,7 @@ export const impl4 = {
 		F extends {
 			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
 		}["call"]
-	>(arg0: Ends, arg1: B, arg2: F, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
+	>(arg0: Ends, arg1: B, arg2: F, caller0?: Location, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
 		return rfold(arg0, arg1, arg2, drop0, drop1);
 	},
 	tryRfold: <
@@ -3022,7 +3068,7 @@ export const impl4 = {
 			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, B>;
 		}["call"],
 		R
-	>(arg0: Ends | Ref<Ends>, arg1: B, arg2: F, drop0?: (value: B) => void, drop1?: (value: F) => void, drop2?: (value: ControlFlow<R, B>) => void): ControlFlow<R, B> => {
+	>(arg0: Ends | Ref<Ends>, arg1: B, arg2: F, caller0?: Location, drop0?: (value: B) => void, drop1?: (value: F) => void, drop2?: (value: ControlFlow<R, B>) => void): ControlFlow<R, B> => {
 		return tryRfold(deref(arg0), arg1, arg2, drop0, drop1, drop2);
 	}
 };
@@ -3048,7 +3094,7 @@ export const impl4 = {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:113087:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -3099,7 +3145,7 @@ export const impl4 = {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:113087:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -3128,7 +3174,7 @@ export const impl4 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2459", function<I>(iterator: I, dictionary1: {
+Island.registerMaker("values:[crate]:2554", function<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I) => Option<number>;
 	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I) => number | bigint) | undefined;
@@ -3150,7 +3196,7 @@ Island.registerMaker("values:[crate]:2459", function<I>(iterator: I, dictionary1
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:110282:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:113087:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};

@@ -181,7 +181,7 @@ function loops(limit: number): [number[], number[], number[], number] {
 	] satisfies [number[], number[], number[], number];
 }
 type Visits = [number, number][];
-function labeled(stop: number): [[number, number][], [number, number][], [number, number][], [number, number][]] {
+function labeled(stop2: number): [[number, number][], [number, number][], [number, number][], [number, number][]] {
 	let fors: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -207,7 +207,7 @@ function labeled(stop: number): [[number, number][], [number, number][], [number
 			}.eq(column, 3)) {
 				continue loop;
 			}
-			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite7), stop)) {
+			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite7), stop2)) {
 				break loop;
 			}
 			Vec.push(fors, [row, column] satisfies [number, number]);
@@ -228,7 +228,7 @@ function labeled(stop: number): [[number, number][], [number, number][], [number
 			let column2: number = 0;
 			loop4: while (true) {
 				if (Cmp.lt(I32.PartialOrd, column2, 4)) {
-					if (Cmp.ge(I32.PartialOrd, I32.Add.add(row2, column2, panicSite8), stop)) {
+					if (Cmp.ge(I32.PartialOrd, I32.Add.add(row2, column2, panicSite8), stop2)) {
 						break loop3;
 					}
 					Vec.push(whiles, [row2, column2] satisfies [number, number]);
@@ -255,7 +255,7 @@ function labeled(stop: number): [[number, number][], [number, number][], [number
 	loop5: while (true) {
 		let column3: number = 0;
 		loop6: while (true) {
-			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row3, column3, panicSite11), stop)) {
+			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row3, column3, panicSite11), stop2)) {
 				break loop5;
 			}
 			Vec.push(loops2, [row3, column3] satisfies [number, number]);
@@ -278,7 +278,7 @@ function labeled(stop: number): [[number, number][], [number, number][], [number
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop7: for (const item3 of Range.new<number>(0, stop)) {
+	loop7: for (const item3 of Range.new<number>(0, stop2)) {
 		const row4: number = item3;
 		loop8: for (const item4 of Range.new<number>(0, 3)) {
 			const column4: number = item4;
@@ -553,9 +553,9 @@ export function main(): undefined {
 		3,
 		7
 	] satisfies number[]) {
-		const stop: number = item2;
+		const stop2: number = item2;
 		let v4!: Arguments;
-		const args7: [[[number, number][], [number, number][], [number, number][], [number, number][]], number] = [labeled(stop), labeledValue(stop)] satisfies [[[number, number][], [number, number][], [number, number][], [number, number][]], number];
+		const args7: [[[number, number][], [number, number][], [number, number][], [number, number][]], number] = [labeled(stop2), labeledValue(stop2)] satisfies [[[number, number][], [number, number][], [number, number][], [number, number][]], number];
 		const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[[number, number][], [number, number][], [number, number][], [number, number][]]>([
 			Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])),
 			Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])),
@@ -768,7 +768,7 @@ export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_62925;
+	}["call"] = pointed$[crate]_65730;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
@@ -833,9 +833,9 @@ export function main(): undefined {
 	print(v14);
 	return;
 }
-const pointed$[crate]_62925: {
+const pointed$[crate]_65730: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:62925", pointed$[crate]_62925);
+Island.registerValue("[crate]:65730", pointed$[crate]_65730);

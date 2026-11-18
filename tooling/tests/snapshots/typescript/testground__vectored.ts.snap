@@ -9,13 +9,13 @@ const panicSite1 = Location.at("tooling/testground/src/vectored.rs", 20, 47);
 const panicSite2 = Location.at("tooling/testground/src/vectored.rs", 37, 15);
 const panicSite3 = Location.at("tooling/testground/src/vectored.rs", 37, 51);
 const panicSite4 = Location.at("tooling/testground/src/vectored.rs", 37, 25);
-const panicSite5 = Location.at("tooling/testground/src/vectored.rs", 56, 5);
-const panicSite6 = Location.at("tooling/testground/src/vectored.rs", 58, 5);
-const panicSite7 = Location.at("tooling/testground/src/vectored.rs", 118, 70);
-const panicSite8 = Location.at("tooling/testground/src/vectored.rs", 125, 30);
-const panicSite9 = Location.at("tooling/testground/src/vectored.rs", 125, 48);
-const panicSite10 = Location.at("tooling/testground/src/vectored.rs", 137, 48);
-const panicSite11 = Location.at("tooling/testground/src/vectored.rs", 149, 66);
+const panicSite5 = Location.at("tooling/testground/src/vectored.rs", 59, 5);
+const panicSite6 = Location.at("tooling/testground/src/vectored.rs", 61, 5);
+const panicSite7 = Location.at("tooling/testground/src/vectored.rs", 132, 70);
+const panicSite8 = Location.at("tooling/testground/src/vectored.rs", 139, 30);
+const panicSite9 = Location.at("tooling/testground/src/vectored.rs", 139, 48);
+const panicSite10 = Location.at("tooling/testground/src/vectored.rs", 154, 48);
+const panicSite11 = Location.at("tooling/testground/src/vectored.rs", 169, 66);
 function dropGlue0(value: LineWriter<number[]>): void {
 	LineWriter.flushOnDrop(value);
 }
@@ -946,7 +946,7 @@ function reads(): Result<undefined, IoError> {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_226902)] satisfies [Result<number[], IoError>];
+	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_230599)] satisfies [Result<number[], IoError>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U8.Debug), Io.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1470,7 +1470,7 @@ export const impl1 = {
 		return false;
 	}
 };
-const pointed$[crate]_226902: {
+const pointed$[crate]_230599: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[] | SliceMut<number>): number[] => {
 	return Vec.made(Vec.toVec(argument0_, U8.Clone), {
@@ -1483,4 +1483,4 @@ const pointed$[crate]_226902: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:226902", pointed$[crate]_226902);
+Island.registerValue("[crate]:230599", pointed$[crate]_230599);

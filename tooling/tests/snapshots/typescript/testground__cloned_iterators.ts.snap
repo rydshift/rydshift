@@ -7,21 +7,23 @@ import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Peekable,
 import { impl28, drop_3 } from "./kit.ts";
 import type { Cloned } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/cloned_iterators.rs", 39, 25);
-const panicSite1 = Location.at("tooling/testground/src/cloned_iterators.rs", 48, 13);
-const panicSite2 = Location.at("tooling/testground/src/cloned_iterators.rs", 56, 13);
-const panicSite3 = Location.at("tooling/testground/src/cloned_iterators.rs", 57, 13);
-const panicSite4 = Location.at("tooling/testground/src/cloned_iterators.rs", 91, 10);
-const panicSite5 = Location.at("tooling/testground/src/cloned_iterators.rs", 115, 22);
-const panicSite6 = Location.at("tooling/testground/src/cloned_iterators.rs", 116, 25);
-const panicSite7 = Location.at("tooling/testground/src/cloned_iterators.rs", 123, 48);
-const panicSite8 = Location.at("tooling/testground/src/cloned_iterators.rs", 127, 56);
-const panicSite9 = Location.at("tooling/testground/src/cloned_iterators.rs", 166, 89);
-const panicSite10 = Location.at("tooling/testground/src/cloned_iterators.rs", 185, 38);
-const panicSite11 = Location.at("tooling/testground/src/cloned_iterators.rs", 199, 33);
-const panicSite12 = Location.at("tooling/testground/src/cloned_iterators.rs", 204, 10);
-const panicSite13 = Location.at("tooling/testground/src/cloned_iterators.rs", 221, 29);
-const panicSite14 = Location.at("tooling/testground/src/cloned_iterators.rs", 260, 11);
-const panicSite15 = Location.at("tooling/testground/src/cloned_iterators.rs", 288, 81);
+const panicSite1 = Location.at("tooling/testground/src/cloned_iterators.rs", 40, 15);
+const panicSite2 = Location.at("tooling/testground/src/cloned_iterators.rs", 40, 31);
+const panicSite3 = Location.at("tooling/testground/src/cloned_iterators.rs", 48, 13);
+const panicSite4 = Location.at("tooling/testground/src/cloned_iterators.rs", 56, 13);
+const panicSite5 = Location.at("tooling/testground/src/cloned_iterators.rs", 57, 13);
+const panicSite6 = Location.at("tooling/testground/src/cloned_iterators.rs", 91, 10);
+const panicSite7 = Location.at("tooling/testground/src/cloned_iterators.rs", 115, 22);
+const panicSite8 = Location.at("tooling/testground/src/cloned_iterators.rs", 116, 25);
+const panicSite9 = Location.at("tooling/testground/src/cloned_iterators.rs", 123, 48);
+const panicSite10 = Location.at("tooling/testground/src/cloned_iterators.rs", 127, 56);
+const panicSite11 = Location.at("tooling/testground/src/cloned_iterators.rs", 166, 89);
+const panicSite12 = Location.at("tooling/testground/src/cloned_iterators.rs", 185, 38);
+const panicSite13 = Location.at("tooling/testground/src/cloned_iterators.rs", 199, 33);
+const panicSite14 = Location.at("tooling/testground/src/cloned_iterators.rs", 204, 10);
+const panicSite15 = Location.at("tooling/testground/src/cloned_iterators.rs", 221, 29);
+const panicSite16 = Location.at("tooling/testground/src/cloned_iterators.rs", 260, 11);
+const panicSite17 = Location.at("tooling/testground/src/cloned_iterators.rs", 288, 81);
 function dropGlue0<
 	I,
 	Associated0
@@ -142,15 +144,65 @@ function halves<
 			{
 				let unwound2 = false;
 				try {
-					live = false;
-					const held: Associated0[] = Iter.collectVec(Iter.fromRecordHybrid(iterator, dictionary1, drop0), dictionary1.Item_drop, layout0);
+					const impl = dictionary1;
+					let provided!: Associated0[];
+					const own = Reflect.get(impl, "collect");
+					if (own !== void 0) {
+						live = false;
+						provided = own(iterator, { fromIter: <
+							Taken,
+							Made
+						>(iterator: Taken, takenRecord: {
+							readonly intoIter: (value: Taken) => Made;
+							readonly intoIter_0: {
+								readonly next: (iterator: Made) => Option<Associated0>;
+								readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+								readonly Item_drop?: ((value: Associated0) => void) | undefined;
+							};
+							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+							readonly Item_drop?: ((value: Associated0) => void) | undefined;
+						}, dropTaken?: (value: Taken) => void): Associated0[] => {
+							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
+						} }, panicSite1, (value: Associated0[]): void => {
+							dropGlue0(value, dictionary1.Item_drop);
+						});
+					} else {
+						live = false;
+						provided = Iter.collectVec(Iter.fromRecordHybrid(iterator, dictionary1, drop0), dictionary1.Item_drop, layout0);
+					}
+					const held: Associated0[] = provided;
 					let s!: Associated0[];
 					let live3 = true;
 					{
 						let unwound = false;
 						try {
-							live2 = false;
-							s = Iter.collectVec(Iter.fromRecordHybrid(copy, dictionary1, drop0), dictionary1.Item_drop, layout0);
+							const impl7 = dictionary1;
+							let provided2!: Associated0[];
+							const own2 = Reflect.get(impl7, "collect");
+							if (own2 !== void 0) {
+								live2 = false;
+								provided2 = own2(copy, { fromIter: <
+									Taken,
+									Made
+								>(iterator: Taken, takenRecord: {
+									readonly intoIter: (value: Taken) => Made;
+									readonly intoIter_0: {
+										readonly next: (iterator: Made) => Option<Associated0>;
+										readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+										readonly Item_drop?: ((value: Associated0) => void) | undefined;
+									};
+									readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+									readonly Item_drop?: ((value: Associated0) => void) | undefined;
+								}, dropTaken?: (value: Taken) => void): Associated0[] => {
+									return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
+								} }, panicSite2, (value: Associated0[]): void => {
+									dropGlue0(value, dictionary1.Item_drop);
+								});
+							} else {
+								live2 = false;
+								provided2 = Iter.collectVec(Iter.fromRecordHybrid(copy, dictionary1, drop0), dictionary1.Item_drop, layout0);
+							}
+							s = provided2;
 							live3 = false;
 						} catch (thrown) {
 							unwound = true;
@@ -231,7 +283,7 @@ function cycles(): undefined {
 			debugHex: null
 		}]);
 		print(v);
-		return I32.mul(value, 2, panicSite1);
+		return I32.mul(value, 2, panicSite3);
 	}), Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>())), IntegerCrossing.narrowHybrid(5)), void 0, {
@@ -249,8 +301,8 @@ function cycles(): undefined {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]> => {
 		return Closure.remade((value2: number): number => {
-			count2 = I32.add(count2, 1, panicSite2);
-			return I32.Add.add(I32.Mul.mul(value2, 10, panicSite3), count2, panicSite3);
+			count2 = I32.add(count2, 1, panicSite4);
+			return I32.Add.add(I32.Mul.mul(value2, 10, panicSite5), count2, panicSite5);
 		}, (): Remade<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
@@ -497,7 +549,7 @@ function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustString[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustString[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_26541), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_29346), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -558,7 +610,7 @@ function cycles(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.index(moved, 0, panicSite4).x = 9;
+	Vec.index(moved, 0, panicSite6).x = 9;
 	const letters: RustString = RustString.collectChars(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), IntegerCrossing.narrowHybrid(5)));
 	const paired: [number, string][] = Iter.collectVec(Iter.take(Iter.cycle(Iter.zip(Range.new<number>(1, 3), Str.chars("xyz")), Iter.cloneZip<number, string>(Range.Clone(I32.Clone), Iter.cloneText<string>())), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 8,
@@ -763,12 +815,12 @@ function adapters(): undefined {
 		6
 	] satisfies (number | bigint)[];
 	let filtered: FilterIter<number | bigint> = Iter.filter(Iter.map(Vec.iter(values), (value: number | bigint): number | bigint => {
-		return Usize.mul(value, 3, panicSite5);
+		return Usize.mul(value, 3, panicSite7);
 	}), (value2: number | bigint): boolean => {
 		return {
 			...Usize.PartialEq,
 			isEq: true
-		}.eq(Usize.rem(value2, 2, panicSite6), 0);
+		}.eq(Usize.rem(value2, 2, panicSite8), 0);
 	});
 	Iter.next(filtered);
 	let v!: Arguments;
@@ -823,7 +875,7 @@ function adapters(): undefined {
 		let value3!: number | bigint;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (value3 = patternValue[1], true);
-		return Usize.add(Usize.Mul.mul(index, 100, panicSite7), value3, panicSite7);
+		return Usize.add(Usize.Mul.mul(index, 100, panicSite9), value3, panicSite9);
 	}), {
 		next: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
 			return Iter.next(iterator);
@@ -869,7 +921,7 @@ function adapters(): undefined {
 		let right!: number | bigint;
 		const patternValue2 = parameter2;
 		true && (left = patternValue2[0], true) && (right = patternValue2[1], true);
-		return Usize.mul(left, right, panicSite8);
+		return Usize.mul(left, right, panicSite10);
 	}), {
 		next: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
 			return Iter.next(iterator);
@@ -1261,7 +1313,7 @@ function adapters(): undefined {
 	}]);
 	print(v11);
 	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): Option<number> => {
-		return Cmp.lt(I32.PartialOrd, value11, 50) ? some(I32.mul(value11, 3, panicSite9)) : null;
+		return Cmp.lt(I32.PartialOrd, value11, 50) ? some(I32.mul(value11, 3, panicSite11)) : null;
 	});
 	Iter.next(successors);
 	let repeated: RepeatNIter<number> = Iter.repeatN(7, IntegerCrossing.narrowHybrid(3), I32.Clone);
@@ -1430,7 +1482,7 @@ function sources(): undefined {
 	});
 	Iter.nextBack(indices);
 	let v2!: Arguments;
-	const args3: [Option<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite10)] satisfies [Option<[number | bigint, string]>];
+	const args3: [Option<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite12)] satisfies [Option<[number | bigint, string]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1616,7 +1668,7 @@ function sources(): undefined {
 		let value!: number;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && (value = patternValue[1], true);
-		return U32.add(key, value, panicSite11);
+		return U32.add(key, value, panicSite13);
 	}), U32)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
@@ -1665,7 +1717,7 @@ function sources(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (first = patternValue2[0], true) && (second = patternValue2[1], true);
-	Vec.index(first, 0, panicSite12).x = 9;
+	Vec.index(first, 0, panicSite14).x = 9;
 	let v6!: Arguments;
 	const args11: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(impl3).fmt), Fmt.arg(args11[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
@@ -1766,9 +1818,9 @@ function sources(): undefined {
 						4,
 						5
 					] satisfies number[];
-					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite13);
+					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite15);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_27651, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_30456, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -2186,7 +2238,7 @@ function ends(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.index(copied, 0, panicSite14).x = 9;
+	Vec.index(copied, 0, panicSite16).x = 9;
 	let v!: Arguments;
 	const args: [Point[], Point[]] = [points, copied] satisfies [Point[], Point[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl3).fmt), Fmt.arg(args[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
@@ -2447,7 +2499,7 @@ function ends(): undefined {
 						let unwound2 = false;
 						try {
 							s2 = (item: Cloned): Option<Cloned> => {
-								return some({ 0: U32.Add.add(item[0], 1, panicSite15) } satisfies Cloned);
+								return some({ 0: U32.Add.add(item[0], 1, panicSite17) } satisfies Cloned);
 							};
 							live4 = false;
 						} catch (thrown2) {
@@ -2604,15 +2656,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_26541: {
+const pointed$[crate]_29346: {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: RustString): string => {
 	return argument0_.text;
 };
-Island.registerValue("[crate]:26541", pointed$[crate]_26541);
-const pointed$[crate]_27651: {
+Island.registerValue("[crate]:29346", pointed$[crate]_29346);
+const pointed$[crate]_30456: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:27651", pointed$[crate]_27651);
+Island.registerValue("[crate]:30456", pointed$[crate]_30456);

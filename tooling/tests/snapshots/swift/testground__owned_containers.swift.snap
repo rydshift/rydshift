@@ -1359,7 +1359,7 @@ extension crate {
                                     return make_2(dropped_1)
                                 })
                             }
-                            let value_8: crate.owned_containers.DroppingHolder = crate.owned_containers.DroppingHolder(try Swift.Optional<RydshiftMirror.Owning<()>>.`some`(make_2(dropped)).map({ (crossing: RydshiftMirror.Owning<()>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
+                            let value_8: crate.owned_containers.DroppingHolder = crate.owned_containers.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(make_2(dropped)).map({ (crossing: RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
                                 let value_7 = crossing
                                 let crossed: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_7.adapted({ (adapted_2: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                                     return { (caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
@@ -1551,7 +1551,7 @@ extension crate {
                         return make(loud_1)
                     })
                 }
-                let _holder: crate.owned_containers.DroppingHolder = crate.owned_containers.DroppingHolder(try Swift.Optional<RydshiftMirror.Owning<()>>.`some`(make(loud)).map({ (crossing: RydshiftMirror.Owning<()>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
+                let _holder: crate.owned_containers.DroppingHolder = crate.owned_containers.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(make(loud)).map({ (crossing: RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
                     let value_1 = crossing
                     let crossed: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_1.adapted({ (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                         return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
@@ -1612,7 +1612,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17591898048307634805, high: 11140944037771661647)
+                return RydshiftMirror.TypeId(low: 7460048715064848433, high: 8334141817086714684)
             }
         }
 
@@ -1634,7 +1634,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2497754061629205469, high: 12736905041925150228)
+                return RydshiftMirror.TypeId(low: 2664376925630045469, high: 10924474441762330886)
             }
         }
     }

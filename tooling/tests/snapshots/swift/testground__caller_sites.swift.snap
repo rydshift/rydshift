@@ -399,10 +399,7 @@ extension crate {
                     let borrowed: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning({ (argument_9: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         return try value_3(argument_9, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                     }, drop: nil)
-                    do {
-                        let operand_2: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(borrowed)
-                        _ = try operand_2!.call((6 as Swift.UInt8))
-                    }
+                    _ = try borrowed.call((6 as Swift.UInt8))
                     let assigned_closure_1 = { (argument_10: Swift.UInt8, call_site_7: RydshiftMirror.Location, caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         return try crate.caller_sites.tracked(argument_10, caller)
                     }
@@ -420,10 +417,7 @@ extension crate {
                             return try value_4(argument_12, RydshiftMirror.StdLocations.current.library.fnMutCallMut, RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                         }, drop: nil)
                     })
-                    do {
-                        let operand_3: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(changed.value)
-                        _ = try operand_3!.call((7 as Swift.UInt8))
-                    }
+                    _ = try changed.value.call((7 as Swift.UInt8))
                     do {
                         let temporary: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.caller_sites.answered()
                         let value_5 = temporary
@@ -483,8 +477,8 @@ extension crate {
                     var live_boxed_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
-                            let operand_4: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(boxed_1)
-                            _ = try operand_4!.call((15 as Swift.UInt8))
+                            let operand_2: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(boxed_1)
+                            _ = try operand_2!.call((15 as Swift.UInt8))
                         }
                         do {
                             let temporary_3: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.caller_sites.answered_closure()

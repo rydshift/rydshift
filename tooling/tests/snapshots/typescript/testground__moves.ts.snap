@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, Cmp, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Location, Future } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, Cmp, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Never, Location, Future } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
 import { drop, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -294,10 +294,12 @@ function chosen(value: number): boolean {
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
 	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
+	return Never.unreachable();
 }
 function failing(): Loud {
 	print(Fmt.compose(["failing\n"], [], []));
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite1);
+	return Never.unreachable();
 }
 function fallible(fail: boolean): Result<number, RustString> {
 	if (fail) {

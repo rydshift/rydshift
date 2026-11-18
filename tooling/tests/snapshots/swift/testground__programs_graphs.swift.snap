@@ -444,8 +444,11 @@ extension crate {
         }
 
         public static func trace<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.AddWitness, Witness4: RydshiftMirror.DefaultWitness>(_ matrix: crate.programs_graphs.Matrix<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness3.Rhs == T, Witness3.Output == T, Witness4.Value == T {
-            return try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), matrix.rows).fold(try Witness4.`default`(), { (total: T, index: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
-                return try Witness3.add(Witness1.copy(total), Witness1.copy(try crate.programs_graphs.impl9<T, RydshiftMirror.NoGlue<T>>.index(matrix, (index, index), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_graphs.rs", line: (318 as Swift.UInt32), column: (70 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_graphs.rs", line: (318 as Swift.UInt32), column: (56 as Swift.UInt32)))
+            let value: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), matrix.rows)
+            let value_1: T = try Witness4.`default`()
+            let matrix_1: crate.programs_graphs.Matrix<T> = matrix
+            return try value.fold(value_1, { (total: T, index: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
+                return try Witness3.add(Witness1.copy(total), Witness1.copy(try crate.programs_graphs.impl9<T, RydshiftMirror.NoGlue<T>>.index(matrix_1, (index, index), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_graphs.rs", line: (318 as Swift.UInt32), column: (70 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_graphs.rs", line: (318 as Swift.UInt32), column: (56 as Swift.UInt32)))
             })
         }
 
@@ -1015,8 +1018,10 @@ extension crate.programs_graphs.Matrix {
 
 extension crate.programs_graphs.Matrix {
     public static func transpose<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind>(_ this: crate.programs_graphs.Matrix<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> crate.programs_graphs.Matrix<T> where Witness1.Value == T, Witness2.Value == T {
-        let operand: Swift.Optional<RydshiftMirror.Iter<(Swift.UInt, Swift.UInt)>> = .`some`(RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.columns).flatMap({ (column: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.UInt, (Swift.UInt, Swift.UInt)> in
-            let value: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.rows)
+        let value_1: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.columns)
+        let `self`: crate.programs_graphs.Matrix<T> = this
+        let operand: Swift.Optional<RydshiftMirror.Iter<(Swift.UInt, Swift.UInt)>> = .`some`(value_1.flatMap({ (column: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.UInt, (Swift.UInt, Swift.UInt)> in
+            let value: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), `self`.rows)
             let column_1: Swift.UInt = column
             return value.map({ (row: Swift.UInt) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.UInt) in
                 return (row, column_1)
@@ -1024,8 +1029,9 @@ extension crate.programs_graphs.Matrix {
         }, { (inner: RydshiftMirror.MapIter<Swift.UInt, (Swift.UInt, Swift.UInt)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.UInt, Swift.UInt)> in
             return inner
         }, RydshiftMirror.Holds.many, keeps: true))
+        let self_1: crate.programs_graphs.Matrix<T> = this
         let values: RydshiftMirror.Vec<T> = try operand!.map({ (place: (Swift.UInt, Swift.UInt)) throws(RydshiftMirror.Panic) -> T in
-            return Witness1.copy(try crate.programs_graphs.impl9<T, RydshiftMirror.NoGlue<T>>.index(this, place, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_graphs.rs", line: (213 as Swift.UInt32), column: (30 as Swift.UInt32))))
+            return Witness1.copy(try crate.programs_graphs.impl9<T, RydshiftMirror.NoGlue<T>>.index(self_1, place, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_graphs.rs", line: (213 as Swift.UInt32), column: (30 as Swift.UInt32))))
         }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
         return try crate.programs_graphs.Matrix.new(this.columns, this.rows, values, RydshiftMirror.NoGlue<T>.self)
     }

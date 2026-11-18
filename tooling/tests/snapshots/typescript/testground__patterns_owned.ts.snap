@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Range, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, ArrayIter, MapIter } from "@rydshift/mirror";
 import { drop, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -5884,6 +5884,7 @@ export function panicCaseAfterPartialMove(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 function checked(index: number | bigint, parameter: [Tick, Tick]): number {
 	let moved = false;

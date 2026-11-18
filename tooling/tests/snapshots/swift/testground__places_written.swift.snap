@@ -431,21 +431,21 @@ extension crate {
         public protocol Slot {
             associatedtype Value
 
-            associatedtype _Associated3500_Value
+            associatedtype _Associated3634_Value
 
-            static func _drop_Associated3500_Value(_ param0: _Associated3500_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3634_Value(_ param0: _Associated3634_Value) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Slot__Associated3500_Value_Glue<Witness: Slot>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3500_Value
+        public enum Slot__Associated3634_Value_Glue<Witness: Slot>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3634_Value
 
-            public static func drop(_ value: Witness._Associated3500_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3500_Value(value)
+            public static func drop(_ value: Witness._Associated3634_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3634_Value(value)
             }
         }
 
-        public protocol Object_Slot<_Associated3500_Value> {
-            associatedtype _Associated3500_Value
+        public protocol Object_Slot<_Associated3634_Value> {
+            associatedtype _Associated3634_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -466,7 +466,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3500_Value = ObjectImplWitness._Associated3500_Value
+                public typealias _Associated3634_Value = ObjectImplWitness._Associated3634_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -490,7 +490,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3500_Value = ObjectImplWitness._Associated3500_Value
+                public typealias _Associated3634_Value = ObjectImplWitness._Associated3634_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -514,7 +514,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3500_Value = ObjectImplWitness._Associated3500_Value
+                public typealias _Associated3634_Value = ObjectImplWitness._Associated3634_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -528,9 +528,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.places_written.Slot where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.places_written.Object_Slot<ObjectAssociated0>
 
-                public typealias _Associated3500_Value = ObjectAssociated0
+                public typealias _Associated3634_Value = ObjectAssociated0
 
-                public static func _drop_Associated3500_Value(_ param0: _Associated3500_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3634_Value(_ param0: _Associated3634_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
             }
@@ -544,26 +544,26 @@ extension crate {
         public enum impl0: crate.places_written.Slot {
             public typealias Value = crate.places_written.NumberSlot
 
-            public typealias _Associated3500_Value = Swift.Int32
+            public typealias _Associated3634_Value = Swift.Int32
 
-            public static func _drop_Associated3500_Value(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3634_Value(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
-        public static func replace_projected<S, Witness1: crate.places_written.Slot, DropS: RydshiftMirror.DropGlue>(_ ignored: S, _ value: inout Witness1._Associated3500_Value, _ replacement: Witness1._Associated3500_Value, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated3500_Value where Witness1.Value == S, DropS.Value == S {
+        public static func replace_projected<S, Witness1: crate.places_written.Slot, DropS: RydshiftMirror.DropGlue>(_ ignored: S, _ value: inout Witness1._Associated3634_Value, _ replacement: Witness1._Associated3634_Value, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated3634_Value where Witness1.Value == S, DropS.Value == S {
             var live_replacement: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_replacement = false
-                let result: Witness1._Associated3500_Value = RydshiftMirror.Memory.replace(&value, replacement)
+                let result: Witness1._Associated3634_Value = RydshiftMirror.Memory.replace(&value, replacement)
                 if RydshiftMirror.Live.holds(live_replacement) {
                     live_replacement = false
-                    try Witness1._drop_Associated3500_Value(replacement)
+                    try Witness1._drop_Associated3634_Value(replacement)
                 }
                 return result
             } catch let panic {
                 RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_replacement) {
-                        try Witness1._drop_Associated3500_Value(replacement)
+                        try Witness1._drop_Associated3634_Value(replacement)
                     }
                 })
                 throw panic
@@ -721,8 +721,17 @@ extension crate {
             }
         }
 
-        public static func change_object(_ value: inout any crate.places_written.Object_MutableNumber) throws(RydshiftMirror.Panic) -> () {
-            try value.MutableNumber_add((4 as Swift.Int32))
+        public static func change_object(_ value_place: inout any crate.places_written.Object_MutableNumber) throws(RydshiftMirror.Panic) -> () {
+            var value_held: any crate.places_written.Object_MutableNumber = value_place
+            defer {
+                value_place = value_held
+            }
+            let value: RydshiftMirror.MutRef<any crate.places_written.Object_MutableNumber> = RydshiftMirror.MutRef(get: { () -> any crate.places_written.Object_MutableNumber in
+                return value_held
+            }, set: { (written: any crate.places_written.Object_MutableNumber) -> () in
+                value_held = written
+            })
+            try value.value.MutableNumber_add((4 as Swift.Int32))
             return
         }
 
@@ -734,9 +743,17 @@ extension crate {
             return
         }
 
-        public static func call_closure(_ callback: inout RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let operand: Swift.Optional<RydshiftMirror.Owning<Swift.Int32, Swift.Int32>> = .`some`(callback)
-            return try operand!.call((6 as Swift.Int32))
+        public static func call_closure(_ callback_place: inout RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            var callback_held: RydshiftMirror.Owning<Swift.Int32, Swift.Int32> = callback_place
+            defer {
+                callback_place = callback_held
+            }
+            let callback: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.Int32, Swift.Int32>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.Int32, Swift.Int32> in
+                return callback_held
+            }, set: { (written: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> () in
+                callback_held = written
+            })
+            return try callback.value.call((6 as Swift.Int32))
         }
 
         public static func plus_one(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -1741,7 +1758,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17539241790773411992, high: 454741930135225560)
+                return RydshiftMirror.TypeId(low: 7281335421508275510, high: 16505735795509779721)
             }
         }
 
@@ -1763,7 +1780,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16687361806624500151, high: 2313911462681186061)
+                return RydshiftMirror.TypeId(low: 11791145508764973433, high: 1498442440172935988)
             }
         }
     }

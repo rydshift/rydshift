@@ -123,30 +123,34 @@ extension crate {
         }
 
         public static func parse(_ label: RydshiftMirror.Str, _ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.held_in_island.Cell, RydshiftMirror.RustString> {
-            let operand: Swift.Optional<RydshiftMirror.RustResult<crate.held_in_island.Cell, RydshiftMirror.ParseIntError>> = .`some`(try RydshiftMirror.Integer<Swift.Int64>.fromStr(text).map({ (value: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
-                return try crate.held_in_island.Cell.new(label, value)
+            let value_1: RydshiftMirror.RustResult<Swift.Int64, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int64>.fromStr(text)
+            let label_1: RydshiftMirror.Str = label
+            let operand: Swift.Optional<RydshiftMirror.RustResult<crate.held_in_island.Cell, RydshiftMirror.ParseIntError>> = .`some`(try value_1.map({ (value: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
+                return try crate.held_in_island.Cell.new(label_1, value)
             }))
             return try operand!.mapErr({ (error: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                var value_1: RydshiftMirror.RustString
-                var value_2: RydshiftMirror.Arguments
+                var value_2: RydshiftMirror.RustString
+                var value_3: RydshiftMirror.Arguments
                 let args: (RydshiftMirror.Str, RydshiftMirror.ParseIntError) = (text, error)
-                let value_3: RydshiftMirror.Str = args.0
-                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+                let value_4: RydshiftMirror.Str = args.0
+                let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_4, formatter)
                 })
-                let value_4: RydshiftMirror.ParseIntError = args.1
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.ParseIntError.Display.fmt(value_4, formatter_1)
+                let value_5: RydshiftMirror.ParseIntError = args.1
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_6, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.ParseIntError.Display.fmt(value_5, formatter_1)
                 })]
-                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("`"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("` is no number: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                value_1 = try RydshiftMirror.RustString.format(value_2)
-                return value_1
+                value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("`"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("` is no number: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value_2 = try RydshiftMirror.RustString.format(value_3)
+                return value_2
             })
         }
 
         public static func holding(_ label: RydshiftMirror.Str, _ value: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.held_in_island.Cell> {
-            return try (value != (0 as Swift.Int64)).then({ () throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
-                return try crate.held_in_island.Cell.new(label, value)
+            let value_1: Swift.Bool = value != (0 as Swift.Int64)
+            let label_1: RydshiftMirror.Str = label
+            return try value_1.then({ () throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
+                return try crate.held_in_island.Cell.new(label_1, value)
             })
         }
 
@@ -1376,7 +1380,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16687444776945987945, high: 10630146126465056695)
+                return RydshiftMirror.TypeId(low: 1228611871779113988, high: 15252948065107285975)
             }
         }
 
@@ -1398,7 +1402,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16051772173326268700, high: 2665104841466191054)
+                return RydshiftMirror.TypeId(low: 4020477651855173114, high: 13937274686399763774)
             }
         }
     }

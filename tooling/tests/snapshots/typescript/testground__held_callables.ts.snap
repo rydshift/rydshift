@@ -2465,7 +2465,7 @@ export const impl5 = {
 	next: (arg0: Countdown | Ref<Countdown>) => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Countdown) => {
+	sizeHint: (arg0: Countdown, caller0?: Location) => {
 		return sizeHint(arg0);
 	}
 };

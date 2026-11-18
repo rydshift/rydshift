@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../testground_decided.std-locations.ts";
-import { I8, I32, U32, U64, IntegerCrossing, F32, F64, Str, Fmt, Formatter, format, print, panicArguments, measureInUtf16, Result, ref, Cell, Location } from "@rydshift/mirror";
+import { I8, I32, U32, U64, IntegerCrossing, F32, F64, Str, Fmt, Formatter, format, print, panicArguments, measureInUtf16, Result, ref, Cell, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 measureInUtf16();
 const panicSite0 = Location.at("tooling/testground/decided/src/decided_formats.rs", 70, 24);
@@ -270,6 +270,7 @@ export function message(): undefined {
 	} satisfies Point, limit] satisfies [Point, number];
 	v = Fmt.text(`the limit ${args[1]} is ${Fmt.shown(args[0], impl0.fmt)} short`);
 	panicArguments(v, panicSite2);
+	return Never.unreachable();
 }
 export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
 	return fmt(arg0, arg1);

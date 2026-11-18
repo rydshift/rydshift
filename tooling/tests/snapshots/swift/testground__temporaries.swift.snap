@@ -193,10 +193,11 @@ extension crate {
                     break block
                 }
             }
+            let items_1: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>> = items
             let push: (Swift.Int32) throws(RydshiftMirror.Panic) -> () = { (value_2: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
                 var temporary_5: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_5 = .`some`(try items.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/temporaries.rs", line: (38 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    temporary_5 = .`some`(try items_1.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/temporaries.rs", line: (38 as Swift.UInt32), column: (35 as Swift.UInt32))))
                     try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                         return temporary_5!
                     }, set: { (written_2: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
@@ -221,10 +222,11 @@ extension crate {
                 let value_3 = push
                 try value_3((7 as Swift.Int32))
             }
+            let items_2: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>> = items
             let length: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
                 var temporary_6: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_6 = .`some`(try items.borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/temporaries.rs", line: (40 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                    temporary_6 = .`some`(try items_2.borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/temporaries.rs", line: (40 as Swift.UInt32), column: (27 as Swift.UInt32))))
                     let result: Swift.UInt = temporary_6!.value.len
                     if case .`some`(let dropped_7) = temporary_6 {
                         temporary_6 = nil

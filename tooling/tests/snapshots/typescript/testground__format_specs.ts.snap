@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, ref, FmtError, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, ref, Never, FmtError, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/format_specs.rs", 126, 9);
 const panicSite1 = Location.at("tooling/testground/src/format_specs.rs", 127, 9);
@@ -1712,6 +1712,7 @@ export function panicCaseFormattedMessage(): undefined {
 		debugHex: null
 	}]);
 	panicArguments(v, panicSite6);
+	return Never.unreachable();
 }
 export function panicCaseAssertEqMessage(): undefined {
 	let patternValue: [number, number] = [1, 2] satisfies [number, number];

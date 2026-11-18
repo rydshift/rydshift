@@ -253,8 +253,20 @@ extension crate {
             }
         }
 
-        public enum impl3<T, DropT: RydshiftMirror.DropGlue> where DropT.Value == T {
+        public enum impl3<T, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.TryWitness where DropT.Value == T {
             public typealias Value = crate.tries.Outcome<T>
+
+            public typealias Output = T
+
+            public typealias Residual = RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>
+
+            public static func fromResidual(_ residual: Residual) throws(RydshiftMirror.Panic) -> crate.tries.Outcome<T> {
+                return try crate.tries.impl4<T, DropT>.fromResidual(residual)
+            }
+
+            public static func fromResidual(_ residual: Residual, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.tries.Outcome<T> {
+                return try crate.tries.impl4<T, DropT>.fromResidual(residual, at: caller)
+            }
 
             public static func fromOutput(_ output: T) throws(RydshiftMirror.Panic) -> crate.tries.Outcome<T> {
                 var live_output: Swift.Bool = true
@@ -347,8 +359,10 @@ extension crate {
             }
         }
 
-        public enum impl4<T, DropT: RydshiftMirror.DropGlue> where DropT.Value == T {
+        public enum impl4<T, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.FromResidualWitness where DropT.Value == T {
             public typealias Value = crate.tries.Outcome<T>
+
+            public typealias Residual = RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>
 
             public static func fromResidual(_ residual: RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.tries.Outcome<T> {
                 return try Self.fromResidual(residual)

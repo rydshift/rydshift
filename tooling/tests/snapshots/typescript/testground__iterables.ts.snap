@@ -9,11 +9,14 @@ import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/iterables.rs", 63, 18);
 const panicSite1 = Location.at("tooling/testground/src/iterables.rs", 63, 9);
 const panicSite2 = Location.at("tooling/testground/src/iterables.rs", 69, 36);
-const panicSite3 = Location.at("tooling/testground/src/iterables.rs", 91, 9);
-const panicSite4 = Location.at("tooling/testground/src/iterables.rs", 173, 9);
-const panicSite5 = Location.at("tooling/testground/src/iterables.rs", 177, 9);
-const panicSite6 = Location.at("tooling/testground/src/iterables.rs", 181, 9);
-const panicSite7 = Location.at("tooling/testground/src/iterables.rs", 218, 9);
+const panicSite3 = Location.at("tooling/testground/src/iterables.rs", 69, 24);
+const panicSite4 = Location.at("tooling/testground/src/iterables.rs", 91, 9);
+const panicSite5 = Location.at("tooling/testground/src/iterables.rs", 96, 24);
+const panicSite6 = Location.at("tooling/testground/src/iterables.rs", 100, 24);
+const panicSite7 = Location.at("tooling/testground/src/iterables.rs", 173, 9);
+const panicSite8 = Location.at("tooling/testground/src/iterables.rs", 177, 9);
+const panicSite9 = Location.at("tooling/testground/src/iterables.rs", 181, 9);
+const panicSite10 = Location.at("tooling/testground/src/iterables.rs", 218, 9);
 function dropGlue0(value: Tick): void {
 	drop_4(value);
 }
@@ -207,42 +210,83 @@ function gathered<
 }, drop0?: (value: J) => void): number[] {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
-			live = false;
-			const held: Associated0 = dictionary1.intoIter(values);
-			let s!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (value: number): number => {
-						return U32.Add.add(value, 1, panicSite2);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (dictionary1.IntoIter_drop !== void 0) {
-								dictionary1.IntoIter_drop(held);
+			const impl = dictionary1.intoIter_0;
+			let provided!: MapIter<number, number>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: Associated0 = dictionary1.intoIter(values);
+				let s2!: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound2 = false;
+					try {
+						s2 = (value2: number): number => {
+							return U32.Add.add(value2, 1, panicSite2);
+						};
+						live3 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								if (dictionary1.IntoIter_drop !== void 0) {
+									dictionary1.IntoIter_drop(held2);
+								}
 							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (dictionary1.IntoIter_drop !== void 0) {
-								dictionary1.IntoIter_drop(held);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								if (dictionary1.IntoIter_drop !== void 0) {
+									dictionary1.IntoIter_drop(held2);
+								}
 							}
 						}
 					}
 				}
+				provided = own(held2, s2, panicSite3);
+			} else {
+				live = false;
+				const held: Associated0 = dictionary1.intoIter(values);
+				let s!: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						s = (value: number): number => {
+							return U32.Add.add(value, 1, panicSite2);
+						};
+						live2 = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (dictionary1.IntoIter_drop !== void 0) {
+									dictionary1.IntoIter_drop(held);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (dictionary1.IntoIter_drop !== void 0) {
+									dictionary1.IntoIter_drop(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s);
 			}
-			return Iter.collectVec(Iter.map(Iter.fromRecordHybrid(held, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s), void 0, {
+			return Iter.collectVec(provided, void 0, {
 				size: 4,
 				align: 4,
 				copy: true,
@@ -251,18 +295,18 @@ function gathered<
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(values);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(values);
@@ -622,7 +666,7 @@ function addMut<
 				try {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const value: Ref<number> = item;
-						value.v = I32.add(value.v, 10, panicSite3);
+						value.v = I32.add(value.v, 10, panicSite4);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -697,8 +741,17 @@ function sumShared<
 	{
 		let unwound = false;
 		try {
-			live = false;
-			return Iter.sum(Iter.copied(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop)), I32);
+			const impl = dictionary1.intoIter_0;
+			let provided!: MapIter<number, number>;
+			const own = Reflect.get(impl, "copied");
+			if (own !== void 0) {
+				live = false;
+				provided = own(dictionary1.intoIter(values), I32.Clone, I32.Clone, dictionary1.intoIter_0, panicSite5);
+			} else {
+				live = false;
+				provided = Iter.copied(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop));
+			}
+			return Iter.sum(provided, I32);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -755,8 +808,23 @@ function sumOwned<
 	{
 		let unwound = false;
 		try {
-			live = false;
-			return Iter.sum(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), I32);
+			const impl = dictionary1.intoIter_0;
+			let provided!: number;
+			const own = Reflect.get(impl, "sum");
+			if (own !== void 0) {
+				live = false;
+				provided = own(dictionary1.intoIter(values), { sum: <Taken>(iterator: Taken, takenRecord: {
+					readonly next: (iterator: Taken) => Option<number>;
+					readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+					readonly Item_drop?: ((value: number) => void) | undefined;
+				}, dropTaken?: (value: Taken) => void): number => {
+					return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
+				} }, panicSite6);
+			} else {
+				live = false;
+				provided = Iter.sum(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), I32);
+			}
+			return provided;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1860,7 +1928,7 @@ function kinds(): undefined {
 	});
 	loop: for (const item of VecDeque.iterMut(deque)) {
 		const value: Ref<number> = item;
-		value.v = I32.add(value.v, 1, panicSite4);
+		value.v = I32.add(value.v, 1, panicSite7);
 	}
 	let tree: BTreeMap<number, number> = BTreeMap.from([[1, 5] satisfies [number, number], [2, 6] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
 		...I32.PartialEq,
@@ -1879,7 +1947,7 @@ function kinds(): undefined {
 		let value2!: Ref<number>;
 		const patternValue = item3;
 		true && true && (value2 = patternValue[1], true);
-		value2.v = I32.add(value2.v, 10, panicSite5);
+		value2.v = I32.add(value2.v, 10, panicSite8);
 	}
 	let table: HashMap<number, number, RandomState> = HashMap.from([[1, 7] satisfies [number, number], [2, 8] satisfies [number, number]] satisfies [number, number][], I32.Hash, {
 		...I32.PartialEq,
@@ -1898,7 +1966,7 @@ function kinds(): undefined {
 		let value3!: Ref<number>;
 		const patternValue2 = item5;
 		true && true && (value3 = patternValue2[1], true);
-		value3.v = I32.add(value3.v, 10, panicSite6);
+		value3.v = I32.add(value3.v, 10, panicSite9);
 	}
 	let v!: Arguments;
 	const args: [number, number[], VecDeque<number>, BTreeMap<number, number>] = [
@@ -2238,7 +2306,7 @@ type Failing = {
 };
 export function next3(self: Failing): Option<number> {
 	if (!!self.given) {
-		panicArguments(Fmt.compose(["no second value"], [], []), panicSite7);
+		panicArguments(Fmt.compose(["no second value"], [], []), panicSite10);
 	}
 	self.given = true;
 	return some(1);

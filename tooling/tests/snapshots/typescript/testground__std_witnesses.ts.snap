@@ -6,53 +6,64 @@ import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, AtomicOrdering,
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, AtomicOrderingType, SortLayout, ArrayIter, UncountedIter } from "@rydshift/mirror";
 import { impl30, impl32, impl35, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
-const panicSite0 = Location.at("tooling/testground/src/std_witnesses.rs", 25, 24);
-const panicSite1 = Location.at("tooling/testground/src/std_witnesses.rs", 38, 11);
-const panicSite2 = Location.at("tooling/testground/src/std_witnesses.rs", 48, 5);
-const panicSite3 = Location.at("tooling/testground/src/std_witnesses.rs", 62, 23);
-const panicSite4 = Location.at("tooling/testground/src/std_witnesses.rs", 120, 19);
-const panicSite5 = Location.at("tooling/testground/src/std_witnesses.rs", 121, 19);
-const panicSite6 = Location.at("tooling/testground/src/std_witnesses.rs", 139, 47);
-const panicSite7 = Location.at("tooling/testground/src/std_witnesses.rs", 203, 9);
-const panicSite8 = Location.at("tooling/testground/src/std_witnesses.rs", 222, 9);
-const panicSite9 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 15);
-const panicSite10 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 27);
-const panicSite11 = Location.at("tooling/testground/src/std_witnesses.rs", 292, 17);
-function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+const panicSite0 = Location.at("tooling/testground/src/std_witnesses.rs", 21, 24);
+const panicSite1 = Location.at("tooling/testground/src/std_witnesses.rs", 25, 24);
+const panicSite2 = Location.at("tooling/testground/src/std_witnesses.rs", 38, 11);
+const panicSite3 = Location.at("tooling/testground/src/std_witnesses.rs", 48, 5);
+const panicSite4 = Location.at("tooling/testground/src/std_witnesses.rs", 62, 23);
+const panicSite5 = Location.at("tooling/testground/src/std_witnesses.rs", 120, 19);
+const panicSite6 = Location.at("tooling/testground/src/std_witnesses.rs", 121, 19);
+const panicSite7 = Location.at("tooling/testground/src/std_witnesses.rs", 139, 47);
+const panicSite8 = Location.at("tooling/testground/src/std_witnesses.rs", 203, 9);
+const panicSite9 = Location.at("tooling/testground/src/std_witnesses.rs", 222, 9);
+const panicSite10 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 15);
+const panicSite11 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 27);
+const panicSite12 = Location.at("tooling/testground/src/std_witnesses.rs", 292, 17);
+function dropGlue0<
+	I,
+	Associated0
+>(value: Associated0[], drop0?: (value: Associated0) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue1(value: Tick): void {
-	drop_4(value);
-}
-function dropGlue2(value: HashSet<Tick, RandomState>): void {
-	for (const entry of value) {
-		dropGlue1(entry);
-	}
-}
-function dropGlue3(value: HashMap<number, Tick, RandomState>): void {
-	for (const entry of value) {
-		dropGlue1(entry[1]);
-	}
-}
-function dropGlue4(value: [number, Tick]): void {
-	dropGlue1(value[1]);
-}
-function dropGlue5(value: Rc<string>): void {
-	Rc.drop(value);
-}
-function dropGlue6(value: Rc<number[]>): void {
-	Rc.drop(value);
-}
-function dropGlue7(value: Tick[]): void {
+function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue1(element);
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
 	});
 }
-function dropGlue8(value: Dyn<{
+function dropGlue2(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue3(value: HashSet<Tick, RandomState>): void {
+	for (const entry of value) {
+		dropGlue2(entry);
+	}
+}
+function dropGlue4(value: HashMap<number, Tick, RandomState>): void {
+	for (const entry of value) {
+		dropGlue2(entry[1]);
+	}
+}
+function dropGlue5(value: [number, Tick]): void {
+	dropGlue2(value[1]);
+}
+function dropGlue6(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function dropGlue7(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue8(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element);
+	});
+}
+function dropGlue9(value: Dyn<{
 	"bump"(arg0: unknown, arg1: number): undefined;
 	"total"(arg0: unknown): number;
 } & {
@@ -104,8 +115,33 @@ function listed<
 	{
 		let unwound = false;
 		try {
-			live = false;
-			return Iter.collectVec(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, layout0);
+			const impl = dictionary1.intoIter_0;
+			let provided!: Associated1[];
+			const own = Reflect.get(impl, "collect");
+			if (own !== void 0) {
+				live = false;
+				provided = own(dictionary1.intoIter(values), { fromIter: <
+					Taken,
+					Made
+				>(iterator: Taken, takenRecord: {
+					readonly intoIter: (value: Taken) => Made;
+					readonly intoIter_0: {
+						readonly next: (iterator: Made) => Option<Associated1>;
+						readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+						readonly Item_drop?: ((value: Associated1) => void) | undefined;
+					};
+					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+					readonly Item_drop?: ((value: Associated1) => void) | undefined;
+				}, dropTaken?: (value: Taken) => void): Associated1[] => {
+					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
+				} }, panicSite0, (value: Associated1[]): void => {
+					dropGlue0(value, dictionary1.Item_drop);
+				});
+			} else {
+				live = false;
+				provided = Iter.collectVec(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, layout0);
+			}
+			return provided;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -164,7 +200,7 @@ function counted<
 		let unwound = false;
 		try {
 			live = false;
-			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite0));
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -242,7 +278,7 @@ function extended<
 						},
 						Item_drop: drop0
 					}, (value: T[]): void => {
-						dropGlue0(value, drop0);
+						dropGlue1(value, drop0);
 					});
 					live = false;
 					return collection;
@@ -250,14 +286,14 @@ function extended<
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue0(values, drop0);
+							dropGlue1(values, drop0);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue0(values, drop0);
+							dropGlue1(values, drop0);
 						}
 					}
 				}
@@ -293,7 +329,7 @@ function cloned<T>(value: T, dictionary1: {
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): T {
-	return dictionary1.clone(value, panicSite1);
+	return dictionary1.clone(value, panicSite2);
 }
 function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: Hasher): undefined;
@@ -310,7 +346,7 @@ function read<T>(lent2: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return I32.Mul.mul(dictionary1.deref(lent2), 10, panicSite2);
+			return I32.Mul.mul(dictionary1.deref(lent2), 10, panicSite3);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -348,14 +384,14 @@ function sorted<T>(values: T[], dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue0(values, drop0);
+					dropGlue1(values, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue0(values, drop0);
+					dropGlue1(values, drop0);
 				}
 			}
 		}
@@ -443,7 +479,7 @@ function witnesses(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
-		listed(Vec.indexRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite3), {
+		listed(Vec.indexRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite4), {
 			intoIter: (value: number[] | SliceMut<number>) => {
 				return Vec.iter<number>(value);
 			},
@@ -1045,14 +1081,14 @@ function witnesses(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue1(held);
+					dropGlue2(held);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue1(held);
+					dropGlue2(held);
 				}
 			}
 		}
@@ -1528,7 +1564,7 @@ function witnesses(): undefined {
 				name: "testground::kit::Tick",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE, dropGlue1);
+			}, HashMap.WIDE, dropGlue2);
 			let s3!: Tick[];
 			let live2 = true;
 			{
@@ -1548,14 +1584,14 @@ function witnesses(): undefined {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue2(held2);
+							dropGlue3(held2);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue2(held2);
+							dropGlue3(held2);
 						}
 					}
 				}
@@ -1573,8 +1609,8 @@ function witnesses(): undefined {
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: Tick) => void) | undefined;
 			}, dropTaken?: (value: Taken) => void): undefined => {
-				HashSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dropGlue1);
-			} }, dropGlue1, dropGlue2);
+				HashSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dropGlue2);
+			} }, dropGlue2, dropGlue3);
 			let live3 = true;
 			{
 				let unwound8 = false;
@@ -1595,7 +1631,7 @@ function witnesses(): undefined {
 					}]);
 					print(v9);
 					live3 = false;
-					dropGlue2(set);
+					dropGlue3(set);
 					const held3: HashMap<number, Tick, RandomState> = HashMap.from([[1, { 0: 3 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
 						...I32.PartialEq,
 						isEq: true
@@ -1607,7 +1643,7 @@ function witnesses(): undefined {
 						name: "(i32, testground::kit::Tick)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}, HashMap.WIDE, { value: dropGlue1 });
+					}, HashMap.WIDE, { value: dropGlue2 });
 					let s4!: [number, Tick][];
 					let live4 = true;
 					{
@@ -1627,14 +1663,14 @@ function witnesses(): undefined {
 							unwound3 = true;
 							unwinding(thrown3, () => {
 								if (live4) {
-									dropGlue3(held3);
+									dropGlue4(held3);
 								}
 							});
 							throw thrown3;
 						} finally {
 							if (!unwound3) {
 								if (live4) {
-									dropGlue3(held3);
+									dropGlue4(held3);
 								}
 							}
 						}
@@ -1652,8 +1688,8 @@ function witnesses(): undefined {
 						readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 						readonly Item_drop?: ((value: [number, Tick]) => void) | undefined;
 					}, dropTaken?: (value: Taken) => void): undefined => {
-						HashMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), { value: dropGlue1 });
-					} }, dropGlue4, dropGlue3);
+						HashMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), { value: dropGlue2 });
+					} }, dropGlue5, dropGlue4);
 					let live5 = true;
 					{
 						let unwound7 = false;
@@ -1679,7 +1715,7 @@ function witnesses(): undefined {
 							}]);
 							print(v10);
 							live5 = false;
-							dropGlue3(map2);
+							dropGlue4(map2);
 							const copies: number[] = extended<number, number[]>(Vec.made(Vec.new(), {
 								size: 4,
 								align: 4,
@@ -1765,13 +1801,13 @@ function witnesses(): undefined {
 							} });
 							const shared: Rc<string> = made<Rc<string>>(Rc.Default<string>({ default: () => {
 								return "";
-							} }), dropGlue5);
+							} }), dropGlue6);
 							{
 								let unwound6 = false;
 								try {
 									const sharedElements: Rc<number[]> = made<Rc<number[]>>(Rc.Default<number[]>({ default: () => {
 										return [];
-									} }), dropGlue6);
+									} }), dropGlue7);
 									{
 										let unwound5 = false;
 										try {
@@ -1861,12 +1897,12 @@ function witnesses(): undefined {
 											const cell2: RefCell<number> = RefCell.new(4);
 											let v13!: Arguments;
 											const args25: [number, number, number] = [
-												read<BorrowRef<number>>(RefCell.borrow(cell2, panicSite4), { deref: (value: BorrowRef<number>) => {
+												read<BorrowRef<number>>(RefCell.borrow(cell2, panicSite5), { deref: (value: BorrowRef<number>) => {
 													return value.v;
 												} }, (value: BorrowRef<number>): void => {
 													BorrowRef.drop(value);
 												}),
-												read<BorrowRefMut<number>>(RefCell.borrowMut(cell2, panicSite5), { deref: (value: BorrowRefMut<number>) => {
+												read<BorrowRefMut<number>>(RefCell.borrowMut(cell2, panicSite6), { deref: (value: BorrowRefMut<number>) => {
 													return value.v;
 												} }, (value: BorrowRefMut<number>): void => {
 													BorrowRefMut.drop(value);
@@ -2044,7 +2080,7 @@ function witnesses(): undefined {
 													name: "i32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-												})), Iter.cloneArray<number>()), void 0, panicSite6))
+												})), Iter.cloneArray<number>()), void 0, panicSite7))
 											] satisfies [number[], number[], number | bigint];
 											const args30: Argument[] = [
 												Fmt.arg(args29[0], Vec.Debug(I32.Debug).fmt),
@@ -2251,24 +2287,24 @@ function witnesses(): undefined {
 										} catch (thrown5) {
 											unwound5 = true;
 											unwinding(thrown5, () => {
-												dropGlue6(sharedElements);
+												dropGlue7(sharedElements);
 											});
 											throw thrown5;
 										} finally {
 											if (!unwound5) {
-												dropGlue6(sharedElements);
+												dropGlue7(sharedElements);
 											}
 										}
 									}
 								} catch (thrown6) {
 									unwound6 = true;
 									unwinding(thrown6, () => {
-										dropGlue5(shared);
+										dropGlue6(shared);
 									});
 									throw thrown6;
 								} finally {
 									if (!unwound6) {
-										dropGlue5(shared);
+										dropGlue6(shared);
 									}
 								}
 							}
@@ -2276,14 +2312,14 @@ function witnesses(): undefined {
 							unwound7 = true;
 							unwinding(thrown7, () => {
 								if (live5) {
-									dropGlue3(map2);
+									dropGlue4(map2);
 								}
 							});
 							throw thrown7;
 						} finally {
 							if (!unwound7) {
 								if (live5) {
-									dropGlue3(map2);
+									dropGlue4(map2);
 								}
 							}
 						}
@@ -2292,14 +2328,14 @@ function witnesses(): undefined {
 					unwound8 = true;
 					unwinding(thrown8, () => {
 						if (live3) {
-							dropGlue2(set);
+							dropGlue3(set);
 						}
 					});
 					throw thrown8;
 				} finally {
 					if (!unwound8) {
 						if (live3) {
-							dropGlue2(set);
+							dropGlue3(set);
 						}
 					}
 				}
@@ -2307,12 +2343,12 @@ function witnesses(): undefined {
 		} catch (thrown9) {
 			unwound9 = true;
 			unwinding(thrown9, () => {
-				dropGlue7(owned);
+				dropGlue8(owned);
 			});
 			throw thrown9;
 		} finally {
 			if (!unwound9) {
-				dropGlue7(owned);
+				dropGlue8(owned);
 			}
 		}
 	}
@@ -2531,7 +2567,7 @@ type Tally = {
 	0: number;
 };
 export function bump(self: Tally, by: number): undefined {
-	self[0] = U32.add(self[0], by, panicSite7);
+	self[0] = U32.add(self[0], by, panicSite8);
 	return;
 }
 export function total(self: Tally): number {
@@ -2549,7 +2585,7 @@ function forward(values: number[]): undefined {
 function double(values: number[] | SliceMut<number>): undefined {
 	loop: for (const item of Vec.iterMut(values)) {
 		const value: Ref<number> = item;
-		value.v = I32.mul(value.v, 2, panicSite8);
+		value.v = I32.mul(value.v, 2, panicSite9);
 	}
 	return;
 }
@@ -2790,7 +2826,7 @@ function lent(): undefined {
 	const args7: [RustString, Shape, boolean] = [
 		show<Shape[]>(shapes, Vec.Debug(impl1)),
 		impl2.default(),
-		Cmp.lt(impl8, Vec.index(shapes, 1, panicSite9), Vec.index(shapes, 2, panicSite10))
+		Cmp.lt(impl8, Vec.index(shapes, 1, panicSite10), Vec.index(shapes, 2, panicSite11))
 	] satisfies [RustString, Shape, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
@@ -3098,7 +3134,7 @@ function lent(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
-					}> = deref(Vec.index(counters, 0, panicSite11));
+					}> = deref(Vec.index(counters, 0, panicSite12));
 					const args13: [number, number, number] = [
 						s3,
 						s4,
@@ -3154,12 +3190,12 @@ function lent(): undefined {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue8(counters);
+						dropGlue9(counters);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue8(counters);
+						dropGlue9(counters);
 					}
 				}
 			}

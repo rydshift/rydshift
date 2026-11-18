@@ -172,20 +172,20 @@ function throughFnOnce<F extends {
 function answered(): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return pointed$[crate]_20622;
+	return pointed$[crate]_23427;
 }
 function returned(early: boolean): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
 	if (early) {
-		return pointed$[crate]_20627;
+		return pointed$[crate]_23432;
 	}
-	return pointed$[crate]_20631;
+	return pointed$[crate]_23436;
 }
 function answeredClosure(): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_20633();
+	return closureOf$[crate]_23438();
 }
 type Counter = {};
 export function tally(self: Counter, value: number, caller0: Location): number {
@@ -254,27 +254,27 @@ type Held<F> = {
 function values(): undefined {
 	const held: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_20714;
+	}["call"] = pointed$[crate]_23519;
 	tracked(0, panicSite4);
 	throughFn<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>(pointed$[crate]_20719);
+	}["call"]>(pointed$[crate]_23524);
 	throughFnMut<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>(pointed$[crate]_20721);
+	}["call"]>(pointed$[crate]_23526);
 	throughFnOnce<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>(pointed$[crate]_20723);
+	}["call"]>(pointed$[crate]_23528);
 	const boxed: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_20725;
+	}["call"] = pointed$[crate]_23530;
 	{
 		let unwound6 = false;
 		try {
 			boxed(4, Location.std().library.fnCall, Location.std().library.fnCall);
 			const once: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"] = pointed$[crate]_20733;
+			}["call"] = pointed$[crate]_23538;
 			let live = true;
 			{
 				let unwound5 = false;
@@ -302,14 +302,14 @@ function values(): undefined {
 					}
 					const borrowed: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"] = pointed$[crate]_20740;
+					}["call"] = pointed$[crate]_23545;
 					borrowed(6, Location.std().library.fnCall, Location.std().library.fnCall);
 					let again: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"] = pointed$[crate]_20750;
+					}["call"] = pointed$[crate]_23555;
 					let borrow: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"] = pointed$[crate]_20753;
+					}["call"] = pointed$[crate]_23558;
 					const changed: Ref<{
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"]> = ref(() => {
@@ -349,10 +349,10 @@ function values(): undefined {
 					pointer(12);
 					tallied<{
 						"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"]>(pointed$[crate]_20786);
+					}["call"]>(pointed$[crate]_23591);
 					const method: {
 						"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"] = pointed$[crate]_20788;
+					}["call"] = pointed$[crate]_23593;
 					tally({} satisfies Counter, 13, panicSite9);
 					tracked(14, panicSite10);
 					const closure: {
@@ -1082,29 +1082,29 @@ export const impl6 = { clone: (arg0: Values, caller0?: Location) => {
 export const impl7 = { next: (arg0: Values | Ref<Values>) => {
 	return next(deref(arg0));
 } };
-Island.registerValue("[crate]:395", tracked);
-const pointed$[crate]_20622: {
+Island.registerValue("[crate]:490", tracked);
+const pointed$[crate]_23427: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20622", pointed$[crate]_20622);
-const pointed$[crate]_20627: {
+Island.registerValue("[crate]:23427", pointed$[crate]_23427);
+const pointed$[crate]_23432: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20627", pointed$[crate]_20627);
-const pointed$[crate]_20631: {
+Island.registerValue("[crate]:23432", pointed$[crate]_23432);
+const pointed$[crate]_23436: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20631", pointed$[crate]_20631);
-const closureOf$[crate]_20633 = (): {
+Island.registerValue("[crate]:23436", pointed$[crate]_23436);
+const closureOf$[crate]_23438 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
-	return Island.closureMade("[crate]:20633", [], (value: number, caller0: Location, traitCaller: Location): number => {
+	return Island.closureMade("[crate]:23438", [], (value: number, caller0: Location, traitCaller: Location): number => {
 		let v!: Arguments;
 		const args: [Location, number] = [caller0, value] satisfies [Location, number];
 		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
@@ -1137,75 +1137,75 @@ const closureOf$[crate]_20633 = (): {
 		return value;
 	});
 };
-Island.registerClosure("[crate]:20633", Island.of<[]>({
+Island.registerClosure("[crate]:23438", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_20633);
-const pointed$[crate]_20714: {
+}), closureOf$[crate]_23438);
+const pointed$[crate]_23519: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20714", pointed$[crate]_20714);
-const pointed$[crate]_20719: {
+Island.registerValue("[crate]:23519", pointed$[crate]_23519);
+const pointed$[crate]_23524: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20719", pointed$[crate]_20719);
-const pointed$[crate]_20721: {
+Island.registerValue("[crate]:23524", pointed$[crate]_23524);
+const pointed$[crate]_23526: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20721", pointed$[crate]_20721);
-const pointed$[crate]_20723: {
+Island.registerValue("[crate]:23526", pointed$[crate]_23526);
+const pointed$[crate]_23528: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20723", pointed$[crate]_20723);
-const pointed$[crate]_20725: {
+Island.registerValue("[crate]:23528", pointed$[crate]_23528);
+const pointed$[crate]_23530: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20725", pointed$[crate]_20725);
-const pointed$[crate]_20733: {
+Island.registerValue("[crate]:23530", pointed$[crate]_23530);
+const pointed$[crate]_23538: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20733", pointed$[crate]_20733);
-const pointed$[crate]_20740: {
+Island.registerValue("[crate]:23538", pointed$[crate]_23538);
+const pointed$[crate]_23545: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20740", pointed$[crate]_20740);
-const pointed$[crate]_20750: {
+Island.registerValue("[crate]:23545", pointed$[crate]_23545);
+const pointed$[crate]_23555: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20750", pointed$[crate]_20750);
-const pointed$[crate]_20753: {
+Island.registerValue("[crate]:23555", pointed$[crate]_23555);
+const pointed$[crate]_23558: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number, callSite: Location, caller0: Location): number => {
 	return tracked(argument0, caller0);
 };
-Island.registerValue("[crate]:20753", pointed$[crate]_20753);
-const pointed$[crate]_20786: {
+Island.registerValue("[crate]:23558", pointed$[crate]_23558);
+const pointed$[crate]_23591: {
 	"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: Counter, argument1: number, callSite: Location, caller0: Location): number => {
 	return impl0.tally(argument0, argument1, caller0);
 };
-Island.registerValue("[crate]:20786", pointed$[crate]_20786);
-const pointed$[crate]_20788: {
+Island.registerValue("[crate]:23591", pointed$[crate]_23591);
+const pointed$[crate]_23593: {
 	"call"(arg0: Counter, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: Counter, argument1: number, callSite: Location, caller0: Location): number => {
 	return impl0.tally(argument0, argument1, caller0);
 };
-Island.registerValue("[crate]:20788", pointed$[crate]_20788);
+Island.registerValue("[crate]:23593", pointed$[crate]_23593);

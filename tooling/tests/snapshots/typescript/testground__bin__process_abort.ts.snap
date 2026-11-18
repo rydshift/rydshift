@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./process_abort.std-locations.ts";
-import { Fmt, print, eprint, Io, Process, unwinding } from "@rydshift/mirror";
+import { Fmt, print, eprint, Io, Process, unwinding, Never } from "@rydshift/mirror";
 import { drop } from "../kit.ts";
 import type { Loud } from "../kit.ts";
 function dropGlue0(value: Loud): void {
@@ -29,5 +29,6 @@ function main(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 Process.run(main);

@@ -5,16 +5,17 @@ import "../testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, some, unwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 10, 24);
-const panicSite1 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 33, 13);
-const panicSite2 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 34, 13);
-const panicSite3 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 39, 36);
-const panicSite4 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 47, 13);
-const panicSite5 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 78, 20);
-const panicSite6 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 79, 20);
-const panicSite7 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 87, 13);
-const panicSite8 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 88, 13);
-const panicSite9 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 113, 26);
-const panicSite10 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 117, 35);
+const panicSite1 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 10, 12);
+const panicSite2 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 33, 13);
+const panicSite3 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 34, 13);
+const panicSite4 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 39, 36);
+const panicSite5 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 47, 13);
+const panicSite6 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 78, 20);
+const panicSite7 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 79, 20);
+const panicSite8 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 87, 13);
+const panicSite9 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 88, 13);
+const panicSite10 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 113, 26);
+const panicSite11 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 117, 35);
 function ends<I>(values: I, dictionary1: {
 	readonly nextBack: (iterator: I) => Option<number>;
 }, dictionary2: {
@@ -93,45 +94,86 @@ function backwards<I>(values: I, dictionary1: {
 }, drop0?: (value: I) => void): number[] {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
-			live = false;
-			const held: I = values;
-			let s!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (value: number): number => {
-						return I32.Mul.mul(value, 10, panicSite0);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
+			const impl = dictionary2;
+			let provided!: MapIter<number, number>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: I = values;
+				let s2!: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound2 = false;
+					try {
+						s2 = (value2: number): number => {
+							return I32.Mul.mul(value2, 10, panicSite0);
+						};
+						live3 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
 							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
 							}
 						}
 					}
 				}
+				provided = own(held2, s2, panicSite1);
+			} else {
+				live = false;
+				const held: I = values;
+				let s!: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						s = (value: number): number => {
+							return I32.Mul.mul(value, 10, panicSite0);
+						};
+						live2 = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, {
+					...dictionary2,
+					...dictionary1
+				}, drop0), s);
 			}
-			return Iter.collectVec(Iter.rev(Iter.map(Iter.fromRecordHybrid(held, {
-				...dictionary2,
-				...dictionary1
-			}, drop0), s)), void 0, {
+			return Iter.collectVec(Iter.rev(provided), void 0, {
 				size: 4,
 				align: 4,
 				copy: true,
@@ -140,18 +182,18 @@ function backwards<I>(values: I, dictionary1: {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(values);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(values);
@@ -252,17 +294,17 @@ type Span = {
 };
 export function next(self: Span): Option<number> {
 	return Option.boolThen(Cmp.lt(I32.PartialOrd, self.low, self.high), (): number => {
-		self.low = I32.add(self.low, 1, panicSite1);
-		return I32.sub(self.low, 1, panicSite2);
+		self.low = I32.add(self.low, 1, panicSite2);
+		return I32.sub(self.low, 1, panicSite3);
 	});
 }
 export function sizeHint(self: Span): [number | bigint, Option<number | bigint>] {
-	const left: number | bigint = Result.unwrapOr(Usize.tryCast(I32.sub(self.high, self.low, panicSite3), "i32"), 0);
+	const left: number | bigint = Result.unwrapOr(Usize.tryCast(I32.sub(self.high, self.low, panicSite4), "i32"), 0);
 	return [left, some(left)] satisfies [number | bigint, Option<number | bigint>];
 }
 export function nextBack(self: Span): Option<number> {
 	return Option.boolThen(Cmp.lt(I32.PartialOrd, self.low, self.high), (): number => {
-		self.high = I32.sub(self.high, 1, panicSite4);
+		self.high = I32.sub(self.high, 1, panicSite5);
 		return self.high;
 	});
 }
@@ -458,8 +500,8 @@ export function sum<I>(values: I, dictionary1: {
 					s = impl4.default();
 					s2 = (ledger: Ledger, value: number): Ledger => {
 						return {
-							count: I32.Add.add(ledger.count, 1, panicSite5),
-							total: I32.Add.add(ledger.total, value, panicSite6)
+							count: I32.Add.add(ledger.count, 1, panicSite6),
+							total: I32.Add.add(ledger.total, value, panicSite7)
 						} satisfies Ledger;
 					};
 					live2 = false;
@@ -547,8 +589,8 @@ export function extend<
 				try {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
-						self.count = I32.add(self.count, 1, panicSite7);
-						self.total = I32.add(self.total, value, panicSite8);
+						self.count = I32.add(self.count, 1, panicSite8);
+						self.total = I32.add(self.total, value, panicSite9);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -775,7 +817,7 @@ export function run(): undefined {
 			...impl1,
 			...impl2
 		}), (value: number): number => {
-			return I32.Add.add(value, 1, panicSite9);
+			return I32.Add.add(value, 1, panicSite10);
 		}), void 0, {
 			size: 4,
 			align: 4,
@@ -801,7 +843,7 @@ export function run(): undefined {
 			},
 			...impl1,
 			...impl2
-		}), void 0, panicSite10))
+		}), void 0, panicSite11))
 	] satisfies [number[], Option<number>, Option<number>, number | bigint];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt),
@@ -1078,7 +1120,7 @@ export const impl0 = {
 	next: (arg0: Span | Ref<Span>) => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Span) => {
+	sizeHint: (arg0: Span, caller0?: Location) => {
 		return sizeHint(arg0);
 	}
 };

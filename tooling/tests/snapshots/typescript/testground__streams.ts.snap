@@ -247,7 +247,7 @@ function input(): Result<undefined, IoError> {
 		return locked;
 	}, (value2: undefined) => {
 		locked = value2;
-	})), pointed$[crate]_206227)] satisfies [Result<number | bigint, IoError>];
+	})), pointed$[crate]_209924)] satisfies [Result<number | bigint, IoError>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -466,9 +466,9 @@ export function main(): undefined {
 	print(v2);
 	return;
 }
-const pointed$[crate]_206227: {
+const pointed$[crate]_209924: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: number[] | SliceMut<number>): number | bigint => {
 	return IntegerCrossing.wideHybrid(Vec.len(argument0_));
 };
-Island.registerValue("[crate]:206227", pointed$[crate]_206227);
+Island.registerValue("[crate]:209924", pointed$[crate]_209924);

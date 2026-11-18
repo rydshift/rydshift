@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Never, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, VecDeque, Poll } from "@rydshift/mirror";
 import { drop as drop_2, Brittle, drop_2 as drop_2_2, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -296,6 +296,7 @@ type Guarded = {
 export function drop(self: Guarded): undefined {
 	print(Fmt.compose(["drop guarded\n"], [], []));
 	panicArguments(Fmt.compose(["guarded"], [], []), panicSite0);
+	return Never.unreachable();
 }
 type Boxed = {
 	inner: Tick;
@@ -2263,6 +2264,7 @@ export function panicCaseWhileUnwinding(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseTemporaryPattern(): undefined {
 	let v!: [Tick, Tick];
@@ -2333,4 +2335,5 @@ export function panicCaseTemporaryPattern(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
