@@ -124,6 +124,17 @@ pub fn main() {
     let mut path = PathBuf::from("root");
     path.extend(visited(vec!["a", "b"]));
     println!("path {}", path.display());
+    // An `Extend` of references steps what it is handed through an adapter, whose `for_each`
+    // reaches none of the iterator's.
+    let held = [7_u32, 8];
+    let mut referenced: BTreeSet<u32> = BTreeSet::new();
+    referenced.extend(visited(held.iter().collect()));
+    let mut text_of = String::new();
+    text_of.extend(visited(vec![&'k']));
+    let pairs = [(1_u32, 2_u32)];
+    let mut mapped: BTreeMap<u32, u32> = BTreeMap::new();
+    mapped.extend(visited(pairs.iter().map(|(key, value)| (key, value)).collect()));
+    println!("referenced {referenced:?} {text_of} {mapped:?}");
     // These step or fold, and reach no `for_each` of the iterator's.
     let (even, odd): (Vec<u32>, Vec<u32>) = visited(vec![1, 2, 3]).partition(|value| value % 2 == 0);
     let mut set = HashSet::new();

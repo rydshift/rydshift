@@ -58,3 +58,77 @@ extension Vec {
         }
     }
 }
+
+// The standard library's impls of `Extend` of references to what a collection holds: each steps
+// what it is handed through an adapter before `Inner`, the impl of `Extend` of what it holds,
+// takes it, and takes one item, or reserves, as `Inner` does.
+
+/// `cloned`, by `Cloning`.
+public enum ExtendCloned<Inner: ExtendWitness, Cloning: CloneWitness>: ExtendWitness
+where Cloning.Value == Inner.A {
+    public typealias Value = Inner.Value
+    public typealias A = Inner.A
+
+    public static func extend<I, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type
+    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
+        let items = try madeIterator(iterable, witness0).cloned(Cloning.self)
+        try Inner.extend(value, items, Iterable<IteratingAs<A, ClonedIter<A>>>.self)
+    }
+
+    public static func extendOne(
+        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?
+    ) throws(Panic) {
+        try Inner.extendOne(value, item, dropItem)
+    }
+
+    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt) throws(Panic) {
+        try Inner.extendReserve(value, additional)
+    }
+}
+
+/// `copied`.
+public enum ExtendCopied<Inner: ExtendWitness>: ExtendWitness {
+    public typealias Value = Inner.Value
+    public typealias A = Inner.A
+
+    public static func extend<I, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type
+    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
+        let items = try madeIterator(iterable, witness0).copied()
+        try Inner.extend(value, items, Iterable<IteratingAs<A, CopiedIter<A>>>.self)
+    }
+
+    public static func extendOne(
+        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?
+    ) throws(Panic) {
+        try Inner.extendOne(value, item, dropItem)
+    }
+
+    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt) throws(Panic) {
+        try Inner.extendReserve(value, additional)
+    }
+}
+
+/// A `map` of each pair of references to the pair it copies.
+public enum ExtendMapped<Inner: ExtendWitness>: ExtendWitness {
+    public typealias Value = Inner.Value
+    public typealias A = Inner.A
+
+    public static func extend<I, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type
+    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
+        let items = try madeIterator(iterable, witness0).map { (pair: A) throws(Panic) -> A in pair }
+        try Inner.extend(value, items, Iterable<IteratingAs<A, MapIter<A, A>>>.self)
+    }
+
+    public static func extendOne(
+        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?
+    ) throws(Panic) {
+        try Inner.extendOne(value, item, dropItem)
+    }
+
+    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt) throws(Panic) {
+        try Inner.extendReserve(value, additional)
+    }
+}

@@ -14,6 +14,7 @@ pub mod collection;
 pub mod collection_method;
 pub mod constant;
 pub mod duration;
+pub mod extension;
 pub mod env;
 pub mod fmt;
 pub mod fs;

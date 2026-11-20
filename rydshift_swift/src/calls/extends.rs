@@ -3,15 +3,79 @@
 use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::extension::ReferencedItems;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::runtime::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
+    /// The iterator an `extend` of a standard collection takes, made of `value`, what it is
+    /// handed, and wrapped in what Rust's impl of `Extend` of references steps it through:
+    /// `cloned`, by the `Clone` the impl's proof carries, `copied`, or a `map` of each pair to
+    /// itself.
+    pub(super) fn extended_iterator(
+        &mut self,
+        value: SwiftExpression,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let iterable = arguments.get(1)?;
+        let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
+        let Some(extended) = arguments.first().map(|receiver| receiver.ty.peel_references()) else {
+            return Some(iterator);
+        };
+        let Some(proof) = call.proofs.iter().find(|proof| {
+            proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend)
+                && proof.trait_ref.self_ty == *extended
+        }) else {
+            return Some(iterator);
+        };
+        let Some(element) = proof.trait_ref.arguments.first() else {
+            return Some(iterator);
+        };
+        let Some(kind) = ReferencedItems::of(extended, element) else {
+            return Some(iterator);
+        };
+        Some(match kind {
+            ReferencedItems::Cloned => {
+                let Type::Reference { pointee, .. } = element else {
+                    return Some(iterator);
+                };
+                let Some(clone) = proof.nested.iter().find(|nested| {
+                    nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+                        && nested.trait_ref.self_ty == **pointee
+                }) else {
+                    self.module.error(
+                        span,
+                        "rydshift: an `Extend` of references without its items' `Clone`",
+                    );
+                    return None;
+                };
+                let witness = self.module.witness_type(clone, span)?;
+                iterator
+                    .member("cloned")
+                    .call(vec![SwiftExpression::Metatype(witness)])
+            }
+            ReferencedItems::Copied => iterator.member("copied").call(Vec::new()),
+            ReferencedItems::Mapped => {
+                let pair = self.module.swift_type(element, Some(span))?;
+                iterator.member("map").call(vec![SwiftExpression::Closure {
+                    params: vec![("pair".to_owned(), pair.clone())],
+                    throws: Some(panics()),
+                    output: pair,
+                    body: vec![Statement::Return(Some(SwiftExpression::name("pair")))],
+                }])
+            }
+        })
+    }
+
     pub(super) fn extend_call(
         &mut self,
         call: &'ir Call,
@@ -38,7 +102,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: an `extend` without what it extends by");
             return None;
         };
-        let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
+        let iterator = self.extended_iterator(value, call, arguments, span)?;
         match arguments
             .first()
             .map(|receiver| receiver.ty.peel_references())

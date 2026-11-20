@@ -68,7 +68,14 @@ takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and a
 gathered as a panic of the iterator's drop unwinds, as `Vec::from_iter` does; a `Splice` puts its
 replacements in as its drop runs, filling the drained places, reserving what the replacements'
 hint says is left as `move_tail` reserves it, then gathering the rest (`vec/Splice.swift`); a
-`Boxed` iterator forwards only what Rust's `impl Iterator for Box<I>` forwards; mutable chunks are views that write through their source, with `chunks_exact_mut`
+`Boxed` iterator forwards only what Rust's `impl Iterator for Box<I>` forwards, `ByRef` what
+`impl Iterator for &mut I` does, and `ObjectSafe` a trait object's vtable, the methods that do not
+need `Self: Sized`; an iterator of the program's is a `Stepped` subclass over its witness, whose
+located hooks (`nextImpl(at:)`, `forEachImpl(_:at:)` and their kin) hand an own method that tracks
+its caller where the library calls it; `ExtendWitness` requires `extendOne` and `extendReserve`,
+Rust's defaults where an impl writes neither, a tuple's `TupleExtend` is `default_extend` over
+`ExtendedField`s that each drop their part after a field before them panics, and `ExtendCloned`,
+`ExtendCopied` and `ExtendMapped` step references through Rust's adapters; mutable chunks are views that write through their source, with `chunks_exact_mut`
 omitting its trailing short window; its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are
 held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,

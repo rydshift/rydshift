@@ -97,9 +97,17 @@ carry the fixed length and drop partially made values if an element's default th
 and a box of a `str` or a slice, whose impls ask no default of what they hold, are empty. A
 mutable slice or string likewise defaults to its empty view. Slice iterators, mutable slice
 iterators, vector owning iterators and `Empty` use one record that makes an empty `ArrayIter`.
-A record of `Extend` hands the collection the iterator its bound makes; `()`'s takes each item and
-keeps none. Text records accept boxed and borrowed-or-owned text, and tuple records distribute
-each item field through the corresponding field's record. Formatting arguments and panic locations expose their standard copy, clone and
+A record of `Extend` hands the collection the iterator its bound makes; `()`'s takes each item by
+a `for_each` and keeps none. Its `extendReserve` is the collection's own where Rust's writes one (a
+vector's, a deque's and a heap's `reserve`, the hash tables' half of it once they hold entries, a
+string's of characters), and the runtime's `extendOne` and `extendReserve` (`iter/extended.ts`)
+call the record's or Rust's defaults: `extend` of the one item, and nothing. A call of either,
+on any type, is a call of its impl's record. Text records accept boxed and borrowed-or-owned text,
+and extend the string's place as it grows; tuple records are Rust's `default_extend`: each field
+reserves for the hint, then a `for_each` hands each field its part by its `extend_one`, a panic
+dropping the parts after it. An `extend` of a standard collection by references to what it holds
+wraps the iterator in the adapter Rust's impl steps it through (`referenced_items`), cloning by
+the `Clone` the driver nests in the impl's proof. Formatting arguments and panic locations expose their standard copy, clone and
 formatting records; a waker its clone, which shares its data, and its `Debug`, which writes the
 addresses of its data and vtable as `fmt::Pointer` does (`fmt/pointer.ts`, `lang/address.ts`),
 and a context its `Debug`.

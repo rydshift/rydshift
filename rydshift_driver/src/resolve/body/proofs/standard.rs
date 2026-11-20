@@ -45,6 +45,33 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         )))
     }
 
+    /// The proof of `Clone` of `T`, of a standard impl of `Extend<&T>`, where `T` has one and the
+    /// impl's bounds do not already prove it: the `cloned` the impl steps what it is handed through
+    /// clones each item by it.
+    pub(super) fn cloned_item_proof(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        nested: &[Proof],
+        span: Span,
+    ) -> Option<Proof> {
+        let tcx = self.resolver.tcx;
+        if std_trait_def(tcx, StdTrait::Extend) != Some(selected.def_id) {
+            return None;
+        }
+        let TyKind::Ref(_, pointee, _) = selected.args.types().nth(1)?.kind() else {
+            return None;
+        };
+        let clone = std_trait_def(tcx, StdTrait::Clone)?;
+        let cloned = RustTraitRef::new(tcx, clone, [*pointee]);
+        select_impl(tcx, self.typing_env, cloned)?;
+        let proof = self.selected_proof(cloned, span);
+        let proved = nested.iter().any(|bound| {
+            bound.trait_ref.trait_id == proof.trait_ref.trait_id
+                && bound.trait_ref.self_ty == proof.trait_ref.self_ty
+        });
+        (!proved).then_some(proof)
+    }
+
     /// The proof of `Iterator` of what a standard impl of `IntoIterator` makes, which its record
     /// steps, where the impl's bounds do not already prove it as the impl every iterator has
     /// does; and of an iterator of the crate's, the proofs of its own extensions.

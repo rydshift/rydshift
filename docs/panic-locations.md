@@ -73,6 +73,20 @@ conformance runner holds each panic's header to Rust's.
   `NonZero`'s impl for that width, also through a reference, and through a bound in Swift by the
   runtime's `NonZeroNeg`, which ignores the location it is handed. `NonZero`'s division of an unsigned integer cannot panic, so
   it is its own function (`NonZeroFunction::Quotient`, `Remainder`), and no checked operator.
+- **An iterator's own method the standard library calls.** Where Rust's default of a provided
+  method, an adapter, a consumer or a collection calls a method that an iterator of the program's
+  writes for itself, a tracked one reports the line of the library's call. Each line is a
+  `StdPanicSite` of the iterators family, which the location oracle places by running an
+  iterator that notes where each of its methods is called (`location_oracle/iterators/`:
+  `consumed.rs` for `next` and `size_hint`, `for_eached.rs` for `for_each`, `adapters/`, `folds.rs`
+  and `tracked.rs`). The runtimes call the method at that site: a default reaches another where
+  `ProvidedMethod::reached_at` says; an adapter calls its source's where its Rust type does; a
+  box, a `&mut` and a trait object forward what Rust's impls forward; `extend` and `FromIterator`
+  step by `next`, ask `size_hint` and call `for_each` as each of Rust's impls does, wrapping
+  references in the `cloned`, `copied` or `map` Rust's impl steps them through
+  (`std_item::extension::ReferencedItems`); a formatter's `entries` and `OsString`'s impls step
+  their `for` loops by `next`. An iterator that writes none of these is reached by Rust's
+  defaults at the same sites.
 - **A site inside the standard library.** Some panics are raised in std code that is not
   `#[track_caller]`: overflow in `Sum` and `pow`, capacity overflow, a sort's order violation, a
   derived `clone` an adapter calls. Each is a `StdPanicSite` (`rydshift_ir/src/std_sites/`, one

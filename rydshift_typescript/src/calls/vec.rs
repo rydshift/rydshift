@@ -38,6 +38,12 @@ impl<'a> TsCodegen<'_, 'a> {
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        // An impl of `Extend` of references steps what it is handed through an adapter first.
+        let values = if function == VecFunction::Extend {
+            self.referenced_items(impls, arguments, values, span)
+        } else {
+            values
+        };
         // A string is extended by its own `Extend`, which writes the text back.
         if function == VecFunction::Extend
             && arguments.first().is_some_and(|receiver| {

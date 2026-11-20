@@ -131,6 +131,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 }
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);
+                let cloned = self.cloned_item_proof(selected, &nested, span);
+                nested.extend(cloned);
                 supertraits = self.supertrait_proofs(selected, span);
                 ProofSource::Standard
             }

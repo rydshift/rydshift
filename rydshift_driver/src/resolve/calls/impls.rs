@@ -279,7 +279,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::Truncate
                 | VecFunction::Drain
                 | VecFunction::Splice
-                | VecFunction::Extend
                 | VecFunction::ExtendOne
                 | VecFunction::ExtendReserve
                 | VecFunction::SplitOff
@@ -287,6 +286,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::RetainMut
                 | VecFunction::DedupBy,
             ) => Vec::new(),
+            // The impl `extend` is of, whose nested proofs say how it steps what it is handed.
+            StdItem::Vec(VecFunction::Extend) => {
+                let mut types = generic_args.types();
+                match (types.next(), types.next()) {
+                    (Some(extended), Some(element)) => {
+                        vec![self.prove(StdTrait::Extend, extended, &[element], span)]
+                    }
+                    _ => Vec::new(),
+                }
+            }
             StdItem::Vec(
                 VecFunction::ExtendFromSlice | VecFunction::Resize | VecFunction::ToVec,
             ) => generic_args

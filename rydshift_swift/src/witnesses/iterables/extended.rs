@@ -1,8 +1,9 @@
 //! The witnesses of the standard library's `Extend`: a collection's, text's and `()`'s, each the
 //! runtime's, handed the glue of what a hash table drops of what it takes.
 
-use rydshift_ir::call::Proof;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::extension::ReferencedItems;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -34,12 +35,44 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the standard library's `Extend` that `proof` selects. One of borrows of
-    /// `Copy` elements is the one of the elements, as Swift holds a borrow as its value.
+    /// what a collection holds is the one of what it holds, as Swift holds a borrow as its value,
+    /// wrapped in what Rust's impl steps what it is handed through first.
     pub(in crate::witnesses) fn extend_witness(
         &self,
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
+        let inner = self.library_extend_witness(proof, span)?;
+        let Some(element) = proof.trait_ref.arguments.first() else {
+            return Some(inner);
+        };
+        Some(match ReferencedItems::of(&proof.trait_ref.self_ty, element) {
+            None => inner,
+            Some(ReferencedItems::Cloned) => {
+                let Type::Reference { pointee, .. } = element else {
+                    return Some(inner);
+                };
+                let Some(clone) = proof.nested.iter().find(|nested| {
+                    nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+                        && nested.trait_ref.self_ty == **pointee
+                }) else {
+                    self.error(
+                        span,
+                        "rydshift: an `Extend` of references without its items' `Clone`",
+                    );
+                    return None;
+                };
+                runtime_type(
+                    Runtime::ExtendCloned,
+                    vec![inner, self.witness_type(clone, span)?],
+                )
+            }
+            Some(ReferencedItems::Copied) => runtime_type(Runtime::ExtendCopied, vec![inner]),
+            Some(ReferencedItems::Mapped) => runtime_type(Runtime::ExtendMapped, vec![inner]),
+        })
+    }
+
+    fn library_extend_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let taken = self.library_argument(proof, span)?;
         let collection = &proof.trait_ref.self_ty;
         let swift = |part: &Type| self.swift_type(part, Some(span));

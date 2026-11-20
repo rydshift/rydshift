@@ -283,7 +283,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: an `extend` without what it extends by");
                     return None;
                 };
-                let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
+                let iterator = self.extended_iterator(value, call, arguments, span)?;
                 called("extend", vec![iterator]).tried()
             }
             (Ordered::Map, CollectionOperation::FirstKeyValue) => {

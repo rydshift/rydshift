@@ -3,9 +3,11 @@
 //! `Extend::extend_one` and `extend_reserve`: each impl's own, or Rust's defaults, called
 //! directly, through a bound, and by `partition`, `unzip` and a tuple's `extend`, which reserve
 //! for the hint and hand each field one item at a time; and the standard library's own, which
-//! grow each collection's room as Rust's do.
+//! grow each collection's room as Rust's do. Its `Extend` of references clones each item it is
+//! handed where Rust's steps them through `cloned`, and copies them where through `copied`.
 
 use std::collections::{BTreeSet, BinaryHeap, HashMap, HashSet, LinkedList, VecDeque};
+use std::fmt;
 
 /// Notes each call of its `Extend` impl's methods.
 #[derive(Default, Debug)]
@@ -52,6 +54,27 @@ impl Iterator for Hinted {
     fn size_hint(&self) -> (usize, Option<usize>) {
         (2, None)
     }
+}
+
+/// A `Copy` value whose own `clone` says it is called.
+#[derive(Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Noisy(pub u32);
+
+#[expect(
+    clippy::non_canonical_clone_impl,
+    reason = "the fixture's clone says it is called, which `Extend` of references reaches"
+)]
+impl Clone for Noisy {
+    fn clone(&self) -> Self {
+        println!("clone {}", self.0);
+        *self
+    }
+}
+
+fn extended_by_references<E: for<'a> Extend<&'a Noisy> + fmt::Debug>(mut target: E) {
+    let held = [Noisy(5)];
+    target.extend(held.iter());
+    println!("bound {target:?}");
 }
 
 fn reserve_one<E: Extend<u32>>(target: &mut E) {
@@ -118,4 +141,25 @@ pub fn main() {
     unit.extend_one(());
     Extend::<()>::extend_reserve(&mut unit, 4);
     println!("{unit:?}");
+    let noisy = [Noisy(1), Noisy(2)];
+    let mut copies: Vec<Noisy> = Vec::new();
+    copies.extend(noisy.iter());
+    copies.extend(noisy.iter().rev());
+    let mut tree: BTreeSet<Noisy> = BTreeSet::new();
+    tree.extend(noisy.iter());
+    let mut list: LinkedList<Noisy> = LinkedList::new();
+    list.extend(noisy.iter());
+    let mut heap: BinaryHeap<Noisy> = BinaryHeap::new();
+    heap.extend(noisy.iter());
+    let mut deque: VecDeque<Noisy> = VecDeque::new();
+    deque.extend(noisy.iter());
+    let mut set: HashSet<Noisy> = HashSet::new();
+    set.extend(noisy.iter());
+    let pairs = [(Noisy(3), Noisy(4))];
+    let mut map: HashMap<Noisy, Noisy> = HashMap::new();
+    map.extend(pairs.iter().map(|(key, value)| (key, value)));
+    println!("{copies:?} {tree:?} {list:?} {} {deque:?} {} {}", heap.len(), set.len(), map.len());
+    extended_by_references(Vec::new());
+    extended_by_references(BTreeSet::new());
+    extended_by_references(VecDeque::new());
 }

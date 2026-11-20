@@ -5,6 +5,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::extension::ReferencedItems;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -89,7 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let extending = self.std_call_with(
                 StdCall {
                     item: StdItem::Vec(VecFunction::Extend),
-                    impls: &[],
+                    impls: std::slice::from_ref(bound),
                     layouts: None,
                     caller: None,
                     site: None,
@@ -239,6 +240,81 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(namespace, "extendReserve"),
             [self.extended_value(extended), additional],
         ))
+    }
+
+    /// What an `extend` of a standard collection is handed, `values`' second, wrapped in what
+    /// Rust's impl of `Extend` of references steps it through: `cloned`, by the `Clone` the impl's
+    /// proof among `impls` carries, `copied`, or a `map` of each pair to itself.
+    pub(crate) fn referenced_items(
+        &self,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> std::vec::IntoIter<JsExpression<'a>> {
+        let Some(extended) = arguments.first().map(|receiver| receiver.ty.peel_references()) else {
+            return values;
+        };
+        let Some(proof) = impls.iter().find(|proof| {
+            proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend)
+                && proof.trait_ref.self_ty == *extended
+        }) else {
+            return values;
+        };
+        let Some(kind) = proof
+            .trait_ref
+            .arguments
+            .first()
+            .and_then(|element| ReferencedItems::of(extended, element))
+        else {
+            return values;
+        };
+        let mut values: Vec<_> = values.collect();
+        let Some(items) = values.get_mut(1) else {
+            return values.into_iter();
+        };
+        let taken = std::mem::replace(items, self.js.undefined());
+        let iterated = self
+            .js
+            .call(self.runtime_member(RuntimeValue::Iter, "from"), [taken]);
+        let adapter = |method: IterMethod| self.runtime_member(RuntimeValue::Iter, method.as_str());
+        *items = match kind {
+            ReferencedItems::Cloned => {
+                let record = proof
+                    .trait_ref
+                    .arguments
+                    .first()
+                    .and_then(|element| {
+                        let Type::Reference { pointee, .. } = element else {
+                            return None;
+                        };
+                        proof.nested.iter().find(|nested| {
+                            nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+                                && nested.trait_ref.self_ty == **pointee
+                        })
+                    })
+                    .and_then(|clone| self.trait_record(clone, span));
+                let Some(record) = record else {
+                    *items = self.rejected(span, "rydshift: an `Extend` of references without its items' `Clone`");
+                    return values.into_iter();
+                };
+                self.js.call(adapter(IterMethod::Cloned), [iterated, record])
+            }
+            ReferencedItems::Copied => self.js.call(adapter(IterMethod::Copied), [iterated]),
+            ReferencedItems::Mapped => {
+                let pair = "pair";
+                let identity = self.js.arrow_expr(
+                    vec![JsParam {
+                        name: pair.to_string(),
+                        ty: None,
+                        optional: false,
+                    }],
+                    self.js.ident(pair),
+                );
+                self.js.call(adapter(IterMethod::Map), [iterated, identity])
+            }
+        };
+        values.into_iter()
     }
 
     /// The glue of each part of a tuple an extension takes, `undefined` where none has any.
