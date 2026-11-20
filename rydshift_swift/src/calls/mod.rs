@@ -231,7 +231,9 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Num(function) => {
                 self.num_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
+            StdItem::Mem(function) => {
+                self.mem_call(function, call, arguments, &expression.ty, span, out)
+            }
             StdItem::Char(function) => self.char_call(function, arguments, out),
             StdItem::Range(function) => {
                 self.range_call(function, call, arguments, &expression.ty, span, out)

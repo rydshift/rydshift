@@ -476,7 +476,9 @@ impl SwiftCodegen<'_> {
                 | StdType::BufReader
                 | StdType::BufWriter
                 | StdType::LineWriter
-                | StdType::IntoInnerError,
+                | StdType::IntoInnerError
+                | StdType::BorrowedBuf
+                | StdType::BorrowedCursor,
                 _,
             ) => return self.reader_value_witness(witnessed, ty, proof, span),
             Type::Parameter(_)

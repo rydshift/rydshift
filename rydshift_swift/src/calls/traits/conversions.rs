@@ -2,8 +2,8 @@
 
 use rydshift_ir::call::{Call, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -70,6 +70,27 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let (source, target) = self.conversion(target, arguments, span)?;
                 let value = self.one(arguments, span, out)?;
+                // A buffer filled from its start is made of the slice it lends, initialized or
+                // not, or of what a cursor has not filled.
+                if matches!(target, Type::Std(StdType::BorrowedBuf, _)) {
+                    let made = if let Type::Reference { pointee, .. } = source
+                        && let Type::Slice(element) = &**pointee
+                    {
+                        Some(if matches!(**element, Type::Std(StdType::MaybeUninit, _)) {
+                            "fromUninit"
+                        } else {
+                            "fromInit"
+                        })
+                    } else if matches!(source, Type::Std(StdType::BorrowedCursor, _)) {
+                        Some("fromCursor")
+                    } else {
+                        None
+                    };
+                    if let Some(made) = made {
+                        let buffer = SwiftExpression::TypeName(self.ty(target, span)?);
+                        return Some(buffer.member(made).call(vec![value]));
+                    }
+                }
                 self.converted(value, source, target, &call.proofs, call.layouts, span)
             }
             StdTraitMethodName::TryFrom | StdTraitMethodName::TryInto => {

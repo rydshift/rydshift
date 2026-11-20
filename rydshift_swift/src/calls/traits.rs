@@ -128,6 +128,15 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 self.one(arguments, span, out)
             }
+            // A buffer of vectored io is the slice of bytes it views.
+            StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
+                if matches!(
+                    self_type,
+                    Some(Type::Std(StdType::IoSlice | StdType::IoSliceMut, _))
+                ) =>
+            {
+                self.one(arguments, span, out)
+            }
             // A `ManuallyDrop` is the value it holds.
             StdTraitMethodName::Deref
                 if matches!(self_type, Some(Type::Std(StdType::ManuallyDrop, _))) =>

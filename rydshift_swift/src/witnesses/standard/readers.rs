@@ -1,7 +1,7 @@
 //! The witnesses of the library's readers' derives and impls: a cursor's `Debug`, `Clone` and
 //! `PartialEq`, a `SeekFrom`'s, those of the unit structs `Empty` and `Sink`, and the `Debug` of
-//! `Repeat`, `Take` and `Chain`, and those of the buffered readers and writers and the error of a
-//! writer given back.
+//! `Repeat`, `Take` and `Chain`, those of the buffered readers and writers and the error of a
+//! writer given back, and the `Debug` of a buffer filled from its start and of its cursor.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -78,6 +78,10 @@ impl SwiftCodegen<'_> {
                 )
             }
             Type::Std(StdType::IoRepeat, _) if debug => own(Vec::new()),
+            // A buffer filled from its start, and its cursor, write their state.
+            Type::Std(StdType::BorrowedBuf | StdType::BorrowedCursor, _) if debug => {
+                own(Vec::new())
+            }
             Type::Std(StdType::IoTake, _) if debug => own(vec![nested(0)?]),
             Type::Std(StdType::IoChain, _) if debug => own(vec![nested(0)?, nested(1)?]),
             Type::Std(StdType::BufReader, _) if debug => runtime(Reading::BufReaderDebug),

@@ -16,6 +16,7 @@ use crate::runtime::{Reading, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, mutable_reference_is_object};
 
+mod borrowed;
 mod buffered;
 
 const COPY_IMPL: &str =
@@ -193,10 +194,9 @@ impl<'ir> Lowering<'ir, '_> {
             IoFunction::Buffered(buffered) => {
                 self.buffered_call(buffered, call, arguments, span, out)
             }
-            // A buffer of vectored io is the slice of bytes it views, moved through its place.
-            IoFunction::Borrowed(_) => self
-                .module
-                .unsupported(Some(span), "a buffer filled from its start, or its cursor"),
+            IoFunction::Borrowed(function) => {
+                self.borrowed_buf_call(function, call, arguments, span, out)
+            }
             IoFunction::Slices(slices) => {
                 let member = match slices {
                     IoSliceFunction::New

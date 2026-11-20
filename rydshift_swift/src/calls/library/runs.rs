@@ -53,9 +53,17 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let name = function.runtime_name();
         match function.shape() {
-            RunsShape::Remainder => self
-                .module
-                .unsupported(Some(span), "what exact chunks of a slice leave over"),
+            // The exact runs keep what they leave over, which they never give.
+            RunsShape::Remainder => {
+                let Some(runs) = values.into_iter().next() else {
+                    self.module.error(
+                        span,
+                        "rydshift: the remainder of exact runs without the runs",
+                    );
+                    return None;
+                };
+                Some(runs.member(name).call(Vec::new()))
+            }
             RunsShape::Sized => Some(slices(self)?.member(name).call(values).tried()),
             RunsShape::SizedMut => {
                 let mut values = values.into_iter();

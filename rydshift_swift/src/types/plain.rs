@@ -211,6 +211,16 @@ pub(super) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
             Holds::Arguments,
         ),
         (
+            StdType::BorrowedBuf,
+            Runtime::Reading(Reading::BorrowedBuf),
+            Holds::Arguments,
+        ),
+        (
+            StdType::BorrowedCursor,
+            Runtime::Reading(Reading::BorrowedCursor),
+            Holds::Arguments,
+        ),
+        (
             StdType::IntoInnerError,
             Runtime::Reading(Reading::IntoInnerError),
             Holds::Arguments,

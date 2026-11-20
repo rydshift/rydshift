@@ -139,6 +139,8 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::BufWriter
                 | StdType::LineWriter
                 | StdType::IoChain
+                | StdType::BorrowedBuf
+                | StdType::BorrowedCursor
                 | StdType::Mutex
                 | StdType::RwLock
                 | StdType::Atomic
