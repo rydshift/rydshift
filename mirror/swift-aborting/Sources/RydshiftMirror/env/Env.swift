@@ -18,9 +18,16 @@ public enum VarError {
         }
     }
 
+    /// What a pattern of `NotUnicode` binds, read, and written through a `ref mut` binding.
     public var notUnicodeValue: Vec<UInt8> {
-        guard case .NotUnicode(let value) = self else { fatalError("rydshift: the value of a `VarError` of none") }
-        return value
+        get {
+            guard case .NotUnicode(let value) = self else { fatalError("rydshift: the value of a `VarError` of none") }
+            return value
+        }
+        set {
+            guard case .NotUnicode = self else { fatalError("rydshift: the value of a `VarError` of none") }
+            self = .NotUnicode(newValue)
+        }
     }
 }
 

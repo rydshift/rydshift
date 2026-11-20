@@ -14,6 +14,9 @@ final class RawTable<T> {
     var slots: [T?]
     var items: Swift.Int
     var growthLeft: Swift.Int
+    /// The table this one is a copy of, lent to generic code that holds the items otherwise,
+    /// which takes this one's items back once the borrow ends (`HashMapLent.swift`).
+    var origin: AnyObject?
 
     init(
         _ group: TableGroup, _ itemSize: Swift.Int?, _ bucketMask: Swift.Int, _ ctrl: [UInt8], _ slots: [T?],

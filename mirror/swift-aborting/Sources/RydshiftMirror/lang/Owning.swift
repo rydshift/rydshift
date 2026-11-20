@@ -10,6 +10,9 @@ public final class Owning<each Argument, Output> {
     var glue: (() -> Void)?
     /// How it is made again, where its clone copies what it holds (`Remaking.swift`).
     var remaking: Remaking<repeat each Argument, Output>?
+    /// The place of the program's value it was made of, where it is one of a type of the
+    /// program's that implements a function trait (`OwningProgram.swift`).
+    var program: AnyObject?
 
     public init(
         _ call: @escaping (repeat each Argument) -> Output,
@@ -49,6 +52,7 @@ public final class Owning<each Argument, Output> {
         other.function = held
         Swift.swap(&glue, &other.glue)
         Swift.swap(&remaking, &other.remaking)
+        Swift.swap(&program, &other.program)
     }
 }
 

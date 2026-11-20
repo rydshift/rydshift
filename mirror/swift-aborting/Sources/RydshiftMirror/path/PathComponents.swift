@@ -30,25 +30,54 @@ public enum PathPrefix {
     public func isVerbatim() -> Swift.Bool { variant <= 2 }
 
     /// What a pattern of a variant binds: the text it holds, a server's share, and a disk, each
-    /// read only of a variant that holds it.
+    /// read, and written through a `ref mut` binding, only of a variant that holds it.
     public var text: Vec<UInt8> {
-        switch self {
-        case .Verbatim(let text), .DeviceNS(let text), .VerbatimUNC(let text, _), .UNC(let text, _): text
-        case .VerbatimDisk, .Disk: fatalError("rydshift: the text of a disk's prefix")
+        get {
+            switch self {
+            case .Verbatim(let text), .DeviceNS(let text), .VerbatimUNC(let text, _), .UNC(let text, _): text
+            case .VerbatimDisk, .Disk: fatalError("rydshift: the text of a disk's prefix")
+            }
+        }
+        set {
+            switch self {
+            case .Verbatim: self = .Verbatim(newValue)
+            case .DeviceNS: self = .DeviceNS(newValue)
+            case .VerbatimUNC(_, let share): self = .VerbatimUNC(newValue, share)
+            case .UNC(_, let share): self = .UNC(newValue, share)
+            case .VerbatimDisk, .Disk: fatalError("rydshift: the text of a disk's prefix")
+            }
         }
     }
 
     public var share: Vec<UInt8> {
-        switch self {
-        case .VerbatimUNC(_, let share), .UNC(_, let share): share
-        case .Verbatim, .DeviceNS, .VerbatimDisk, .Disk: fatalError("rydshift: the share of a prefix of no server")
+        get {
+            switch self {
+            case .VerbatimUNC(_, let share), .UNC(_, let share): share
+            case .Verbatim, .DeviceNS, .VerbatimDisk, .Disk: fatalError("rydshift: the share of a prefix of no server")
+            }
+        }
+        set {
+            switch self {
+            case .VerbatimUNC(let text, _): self = .VerbatimUNC(text, newValue)
+            case .UNC(let text, _): self = .UNC(text, newValue)
+            case .Verbatim, .DeviceNS, .VerbatimDisk, .Disk: fatalError("rydshift: the share of a prefix of no server")
+            }
         }
     }
 
     public var disk: UInt8 {
-        switch self {
-        case .VerbatimDisk(let disk), .Disk(let disk): disk
-        case .Verbatim, .DeviceNS, .VerbatimUNC, .UNC: fatalError("rydshift: the disk of a prefix of none")
+        get {
+            switch self {
+            case .VerbatimDisk(let disk), .Disk(let disk): disk
+            case .Verbatim, .DeviceNS, .VerbatimUNC, .UNC: fatalError("rydshift: the disk of a prefix of none")
+            }
+        }
+        set {
+            switch self {
+            case .VerbatimDisk: self = .VerbatimDisk(newValue)
+            case .Disk: self = .Disk(newValue)
+            case .Verbatim, .DeviceNS, .VerbatimUNC, .UNC: fatalError("rydshift: the disk of a prefix of none")
+            }
         }
     }
 }
@@ -81,14 +110,28 @@ public enum PathComponent {
         }
     }
 
+    /// What a pattern of `Prefix` or `Normal` binds, read, and written through a `ref mut` binding,
+    /// only of that variant.
     public var prefixValue: PrefixComponent {
-        guard case .Prefix(let prefix) = self else { fatalError("rydshift: the prefix of a component of none") }
-        return prefix
+        get {
+            guard case .Prefix(let prefix) = self else { fatalError("rydshift: the prefix of a component of none") }
+            return prefix
+        }
+        set {
+            guard case .Prefix = self else { fatalError("rydshift: the prefix of a component of none") }
+            self = .Prefix(newValue)
+        }
     }
 
     public var normalValue: Vec<UInt8> {
-        guard case .Normal(let name) = self else { fatalError("rydshift: the name of a component of none") }
-        return name
+        get {
+            guard case .Normal(let name) = self else { fatalError("rydshift: the name of a component of none") }
+            return name
+        }
+        set {
+            guard case .Normal = self else { fatalError("rydshift: the name of a component of none") }
+            self = .Normal(newValue)
+        }
     }
 
     /// `as_os_str`.

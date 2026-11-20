@@ -145,3 +145,35 @@ public enum BackIteratingAs<Item, Source: Iter<Item>>: DoubleEndedIteratorWitnes
     }
 }
 
+/// What a `&mut` of a standard iterator of the class `Source` is to a bound by
+/// `DoubleEndedIterator`, Rust's `impl DoubleEndedIterator for &mut I`: `rfold` folds the iterator
+/// it borrows by its `try_rfold`, and leaves it to its owner.
+public enum BackIteratingThrough<Item, Source: Iter<Item>>: DoubleEndedIteratorWitness {
+    public typealias Value = Source
+    public typealias Bound0 = IteratingThrough<Item, Source>
+
+    public static func nextBack(_ iterator: MutRef<Source>) -> Item? {
+        iterator.value.nextBack()
+    }
+
+    public static func nthBack(_ iterator: MutRef<Source>, _ index: Swift.UInt) -> Item? {
+        iterator.value.nthBack(index)
+    }
+
+    public static func rfold<Accumulated>(
+        _ iterator: Source, _ initial: Accumulated,
+        _ folder: Owning<Accumulated, Item, Accumulated>
+    ) -> Accumulated {
+        folded(iterator.tryRfold(initial) {
+            (accumulated: Accumulated, item: Item) -> Flow<Accumulated, Never> in
+            .proceed(folder.call(accumulated, item))
+        })
+    }
+
+    public static func tryRfold<Accumulated, Stop>(
+        _ iterator: MutRef<Source>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        iterator.value.tryRfold(initial, folder)
+    }
+}

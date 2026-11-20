@@ -39,6 +39,26 @@ public final class BufWriter<W> {
 
     var innerPlace: MutRef<W> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
 
+    /// A writer of `inner` that writes through what it is handed, with `buf` and its state.
+    init(
+        inner: W, buf: Vec<UInt8>, panicked: Swift.Bool,
+        write: @escaping (MutRef<W>, ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError>,
+        writeAll: @escaping (MutRef<W>, ArraySlice<UInt8>) -> RustResult<(), IoError>,
+        flush: @escaping (MutRef<W>) -> RustResult<(), IoError>,
+        writeVectored: @escaping (MutRef<W>, ArraySlice<ArraySlice<UInt8>>)
+            -> RustResult<Swift.UInt, IoError>,
+        isWriteVectored: @escaping (W) -> Swift.Bool
+    ) {
+        self.inner = inner
+        self.buf = buf
+        self.panicked = panicked
+        writeInner = write
+        writeAllInner = writeAll
+        flushInner = flush
+        writeVectoredInner = writeVectored
+        isWriteVectoredInner = isWriteVectored
+    }
+
     var spare: Swift.Int { Swift.Int(buf.capacity) - buf.elements.count }
 
     /// `flush_buf`: every buffered byte written, those written taken off the front however it ends.

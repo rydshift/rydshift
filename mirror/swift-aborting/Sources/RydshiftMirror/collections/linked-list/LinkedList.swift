@@ -169,8 +169,8 @@ public final class LinkedList<T> {
         len -= 1
     }
 
-    /// `retain_mut` (unstable `linked_list_retain`): each element the predicate rejects unlinked
-    /// and dropped as it is met, front to back.
+    /// `retain` (unstable `linked_list_retain`), which lends each element mutably: each element the
+    /// predicate rejects unlinked and dropped as it is met, front to back.
     public func retainMut(
         _ keep: (MutRef<T>) -> Swift.Bool, _ dropElement: ((T) -> Void)? = nil
     ) {
@@ -185,7 +185,7 @@ public final class LinkedList<T> {
         }
     }
 
-    /// `retain`: `retain_mut` of the element itself.
+    /// `retain` of elements a `&mut` of which is the element itself, an object of the runtime's.
     public func retain(
         _ keep: (T) -> Swift.Bool, _ dropElement: ((T) -> Void)? = nil
     ) {

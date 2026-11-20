@@ -22,6 +22,9 @@ public final class ChunksExact<T>: Iter<ArraySlice<T>> {
 
     var left: Swift.UInt { Swift.UInt(slice.count / size) }
 
+    /// `ChunksExact::remainder`: what is left over past the last run, whatever it has given.
+    public func chunksRemainder() -> ArraySlice<T> { rem }
+
     override func nextImpl() -> ArraySlice<T>? {
         guard slice.count >= size else { return nil }
         let chunk = part(0, size)

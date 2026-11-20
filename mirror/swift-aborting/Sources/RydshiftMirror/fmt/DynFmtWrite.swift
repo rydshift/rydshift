@@ -51,6 +51,20 @@ public struct DynFmtWrite {
         glue()
     }
 
+    /// `write_str`, `write_char` and `write_fmt` of the object, as `write!` calls them on a
+    /// writer: the concrete writer's, through the place it was made from.
+    public func writeStr(_ text: Str) -> FmtResult {
+        writeStrCall(text)
+    }
+
+    public func writeChar(_ character: Unicode.Scalar) -> FmtResult {
+        writeCharCall(character)
+    }
+
+    public func writeFmt(_ arguments: Arguments) -> FmtResult {
+        writeFmtCall(arguments)
+    }
+
     /// The object's own `fmt::Write`, by a `&mut` of it.
     public enum Write: FmtWriteWitness {
         public typealias Value = DynFmtWrite

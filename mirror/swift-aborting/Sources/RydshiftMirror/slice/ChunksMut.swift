@@ -14,12 +14,19 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
     var rest: MutSlice<T>
     let size: Swift.Int
     let anchor: Anchor
+    /// What exact runs leave over, which they never give: nothing where the runs are not exact.
+    let leftOver: MutSlice<T>
 
-    init(_ rest: MutSlice<T>, _ size: Swift.Int, _ anchor: Anchor) {
+    init(_ rest: MutSlice<T>, _ size: Swift.Int, _ anchor: Anchor, leftOver: MutSlice<T>) {
         self.rest = rest
         self.size = size
         self.anchor = anchor
+        self.leftOver = leftOver
     }
+
+    /// `ChunksExactMut::into_remainder` and `RChunksExactMut::into_remainder`: what is left over,
+    /// lent mutably for as long as the slice was.
+    public func chunksIntoRemainder() -> MutSlice<T> { leftOver }
 
     /// `len().div_ceil(size)`.
     var left: Swift.UInt {
@@ -77,11 +84,11 @@ extension MutSlice {
     ) -> ChunksMut<T> {
         guard size != 0 else { Panics.raise("chunk size must be non-zero", at: location) }
         let whole = Swift.Int(clamping: size)
-        guard exact else { return ChunksMut(self, whole, anchor) }
+        guard exact else { return ChunksMut(self, whole, anchor, leftOver: rest(count, 0)) }
         let over = count % whole
         switch anchor {
-        case .front: return ChunksMut(rest(0, over), whole, anchor)
-        case .back: return ChunksMut(rest(over, 0), whole, anchor)
+        case .front: return ChunksMut(rest(0, over), whole, anchor, leftOver: rest(count - over, 0))
+        case .back: return ChunksMut(rest(over, 0), whole, anchor, leftOver: rest(0, count - over))
         }
     }
 

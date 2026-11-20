@@ -280,9 +280,16 @@ public enum FsTryLockError {
         }
     }
 
+    /// What a pattern of `Error` binds, read, and written through a `ref mut` binding.
     public var errorValue: IoError {
-        guard case .Error(let error) = self else { fatalError("rydshift: the error of a `TryLockError` of none") }
-        return error
+        get {
+            guard case .Error(let error) = self else { fatalError("rydshift: the error of a `TryLockError` of none") }
+            return error
+        }
+        set {
+            guard case .Error = self else { fatalError("rydshift: the error of a `TryLockError` of none") }
+            self = .Error(newValue)
+        }
     }
 
     /// Its drop: the error's, where it holds one.

@@ -184,3 +184,22 @@ extension RustRangeFull: SliceBounds {
         0..<length
     }
 }
+
+// What generic code that holds the end otherwise is handed or gives back: the range of its end
+// crossed.
+
+extension RustRangeTo {
+    public func crossed<Crossed, Failure: Swift.Error>(
+        _ each: (T) throws(Failure) -> Crossed
+    ) throws(Failure) -> RustRangeTo<Crossed> {
+        RustRangeTo<Crossed>(try each(end))
+    }
+}
+
+extension RustRangeToInclusive {
+    public func crossed<Crossed, Failure: Swift.Error>(
+        _ each: (T) throws(Failure) -> Crossed
+    ) throws(Failure) -> RustRangeToInclusive<Crossed> {
+        RustRangeToInclusive<Crossed>(try each(end))
+    }
+}

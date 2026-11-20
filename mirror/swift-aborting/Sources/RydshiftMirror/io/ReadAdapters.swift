@@ -108,6 +108,12 @@ public final class IoChain<T, U> {
         doneFirst = false
     }
 
+    init(_ first: T, _ second: U, doneFirst: Swift.Bool) {
+        self.first = first
+        self.second = second
+        self.doneFirst = doneFirst
+    }
+
     public func getRef() -> (T, U) { (first, second) }
     public func intoInner() -> (T, U) { (first, second) }
 
