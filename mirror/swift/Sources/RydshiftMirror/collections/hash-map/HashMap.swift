@@ -484,12 +484,19 @@ public final class HashMap<K, V, S> {
     /// iterator is dropped once it is done, and as a panic unwinds.
     public func extend(_ items: Iter<(K, V)>, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
         try items.owning { () throws(Panic) in
-            let (hint, _) = try items.sizeHint(at: StdLocations.current.iterators.hashMapExtendSizeHint)
+            let (hint, _) = try items.sizeHint(
+                at: isEmpty ? StdLocations.current.iterators.hashMapExtendSizeHint : StdLocations.current.iterators.hashMapExtendHalfSizeHint)
             try reserve(isEmpty ? hint : hint / 2 + hint % 2, drops)
-            try items.forEach { (entry: (K, V)) throws(Panic) in
+            try items.forEach({ (entry: (K, V)) throws(Panic) in
                 if let replaced = try insert(entry.0, entry.1, drops) { try drops.dropValue(replaced) }
-            }
+            }, at: StdLocations.current.iterators.hashMapExtendForEach)
         }
         try items.drop()
+    }
+
+    /// `extend_reserve`, as `hashbrown`'s: all of what is asked for into an empty map, half of
+    /// it, rounded up, into one that holds entries.
+    public func extendReserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
+        try reserve(isEmpty ? additional : additional / 2 + additional % 2, drops)
     }
 }

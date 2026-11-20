@@ -117,6 +117,16 @@ public class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
             }
         }
     }
+    override func forEachImpl(
+        _ visitor: (Witness.Item) throws(Panic) -> Void, at location: Location
+    ) throws(Panic) {
+        try taking { () throws(Panic) in
+            try withoutActuallyEscaping(visitor) {
+                (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
+                try Witness.forEach(iterator, Owning(escaped, drop: nil), at: location)
+            }
+        }
+    }
 
     // The impl's own provided consumers, which its witness gives Rust's defaults of.
     override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) throws(Panic) -> Flow<Void, Stop>)

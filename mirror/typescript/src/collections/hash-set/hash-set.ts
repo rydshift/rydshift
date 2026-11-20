@@ -17,6 +17,7 @@ import {
   clear as clearHashMap,
   containsKey as containsKeyHashMap,
   extendFrom,
+  extendReserve as extendReserveHashMap,
   type ExtendSites,
   guarded,
   hasher as hasherHashMap,
@@ -54,7 +55,7 @@ import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import { HASH_MAP_EQUIVALENT_KEY, MAP_FOLD_FOLD, MAP_SIZE_HINT_SIZE_HINT } from "../../lang/std-locations.ts";
 import { cloneShared } from "../../lang/closure.ts";
-import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
+import { debugSet as debugSetFormatter, entriesDebugSet, finishDebugList } from "../../fmt/builders.ts";
 
 export class HashSet<T, S> implements Iterable<T> {
   constructor(public readonly map: HashMap<T, true, S>) {}
@@ -64,7 +65,16 @@ export class HashSet<T, S> implements Iterable<T> {
 }
 
 /** Where a set's `extend` calls the iterator's methods: through the `map` it extends its map by. */
-const SET_EXTEND: ExtendSites = { sizeHint: MAP_SIZE_HINT_SIZE_HINT, fold: MAP_FOLD_FOLD };
+const SET_EXTEND: ExtendSites = {
+  sizeHint: MAP_SIZE_HINT_SIZE_HINT,
+  halfSizeHint: MAP_SIZE_HINT_SIZE_HINT,
+  consumed: { fold: MAP_FOLD_FOLD },
+};
+
+/** `extend_reserve`: its map's. */
+export function extendReserve<T, S>(self: HashSet<T, S>, additional: number): undefined {
+  return extendReserveHashMap(self.map, additional);
+}
 
 export function newHashSet<T>(hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, group: Group): HashSet<T, RandomState> {
   return new HashSet(newHashMap(hash, eq, layout, group));
@@ -324,7 +334,7 @@ export function DebugHashSet<T, S>(element: Debug<T>): Debug<HashSet<T, S>> {
   return {
     fmt: (set, formatter: Formatter) => {
       const builder = debugSetFormatter(formatter);
-      entriesDebugList(builder, set, element);
+      entriesDebugSet(builder, set, element);
       finishDebugList(builder);
     },
   };

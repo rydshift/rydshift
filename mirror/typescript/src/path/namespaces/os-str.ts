@@ -42,7 +42,7 @@ export {
 	tryReserveExact,
 	withCapacity,
 } from "../os-str.ts";
-export { collectCows, collectOwned, collectViewed, extendViewed } from "../accumulate.ts";
+export { collectCows, collectOwned, collectViewed, extendViewed, extendViewedCows, extendViewedOwned } from "../accumulate.ts";
 export {
 	CloneBytes as Clone,
 	DebugBytes as Debug,

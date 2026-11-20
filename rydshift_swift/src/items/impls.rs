@@ -13,7 +13,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 use super::names::tracked_requirement;
-use super::shims::located_overload;
+use super::shims::{dropping_overload, located_overload};
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
@@ -250,6 +250,16 @@ impl<'ir> SwiftCodegen<'ir> {
                         RequirementCaller::Own,
                         function.caller,
                     )?);
+                }
+                // An impl's own `extend_one` meets the requirement handed the item's drop too.
+                if std_trait == StdTrait::Extend
+                    && self
+                        .context
+                        .index
+                        .item_name(self.context.krate, function.symbol)
+                        .is_some_and(|name| name == "extend_one")
+                {
+                    members.extend(dropping_overload(&adapter));
                 }
                 members.push(adapter);
             }

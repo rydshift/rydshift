@@ -96,6 +96,12 @@ impl<'ir> Lowering<'ir, '_> {
             receiver
         };
         let made = match function {
+            // The resolver makes each a call of the impl's witness.
+            VecFunction::ExtendOne | VecFunction::ExtendReserve => {
+                self.module
+                    .error(span, "rydshift: an extension method resolved as a vector's");
+                return None;
+            }
             VecFunction::New => {
                 let growth = self.vec_growth(call.layouts, span)?;
                 made(self)?.call_labelled("growth", growth)

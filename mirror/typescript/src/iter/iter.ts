@@ -411,7 +411,7 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   rfind?(iterator: I, predicate: (value: T) => boolean, at?: Location): Option<T>;
   position?(iterator: I, predicate: (value: T) => boolean): Option<P>;
   rposition?(iterator: I, predicate: (value: T) => boolean): Option<P>;
-  forEach?(iterator: I, visitor: (value: T) => void): undefined;
+  forEach?(iterator: I, visitor: (value: T) => void, at?: Location): undefined;
   reduce?(iterator: I, reducer: (accumulator: T, value: T) => T, at?: Location): Option<T>;
   maxBy?(iterator: I, compare: (left: T, right: T) => Ordering): Option<T>;
   minBy?(iterator: I, compare: (left: T, right: T) => Ordering): Option<T>;
@@ -497,7 +497,7 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly rfind?: ErasedCall<[unknown, (value: T) => boolean, Location?], Option<T>> | undefined;
   readonly position?: ErasedCall<[unknown, (value: T) => boolean], Option<P>> | undefined;
   readonly rposition?: ErasedCall<[unknown, (value: T) => boolean], Option<P>> | undefined;
-  readonly forEach?: ErasedCall<[unknown, (value: T) => void], undefined> | undefined;
+  readonly forEach?: ErasedCall<[unknown, (value: T) => void, Location?], undefined> | undefined;
   readonly reduce?: ErasedCall<[unknown, (accumulator: T, value: T) => T, Location?], Option<T>> | undefined;
   readonly maxBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
   readonly minBy?: ErasedCall<[unknown, (left: T, right: T) => Ordering], Option<T>> | undefined;
@@ -793,7 +793,7 @@ export abstract class Iter<T> implements Iterable<T> {
     return undefined;
   }
   /** Whether the impl's own `for_each` ran, which gives nothing to tell from no such method. */
-  ownForEach(_visitor: (value: T) => void): boolean {
+  ownForEach(_visitor: (value: T) => void, _at?: Location): boolean {
     return false;
   }
   ownReduce(_reducer: (accumulator: T, value: T) => T, _at?: Location): Option<T> | undefined {
@@ -1320,9 +1320,9 @@ export class RecordIter<I, T> extends Iter<T> {
   override ownRposition(predicate: (value: T) => boolean): Option<number> | undefined {
     return this.record.rposition?.(this.iterator, predicate);
   }
-  override ownForEach(visitor: (value: T) => void): boolean {
+  override ownForEach(visitor: (value: T) => void, at?: Location): boolean {
     if (this.record.forEach === undefined) return false;
-    this.record.forEach(this.iterator, visitor);
+    this.record.forEach(this.iterator, visitor, at);
     return true;
   }
   override ownReduce(reducer: (accumulator: T, value: T) => T, at?: Location): Option<T> | undefined {

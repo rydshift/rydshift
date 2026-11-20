@@ -5,9 +5,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
-use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -23,6 +21,7 @@ use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::numeric::Numeric;
 use super::super::std_trait_items::from_iterator_item;
+use super::extension::tuple_fields;
 use super::{MADE, TAKEN, TAKEN_GLUE, TAKEN_RECORD};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -80,110 +79,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 params,
                 Some(self.compile_type(&bound.trait_ref.self_ty)),
                 accumulated,
-            ),
-        )]))
-    }
-
-    /// The record of a standard impl of `Extend`: the iterable made an iterator through its
-    /// record, and handed to the collection's `extend` as a call of it would be.
-    pub(crate) fn extension_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
-        if let Some(record) = self.path_extension_record(bound, span) {
-            return record;
-        }
-        let extended = &bound.trait_ref.self_ty;
-        let element = bound.trait_ref.arguments.first()?;
-        let target = RecordParameter::Value.as_str();
-        let iterated = self.stepped_iterable()?;
-        // Generic code borrows its value mutably as a reference object whatever it is, and an
-        // object borrowed mutably is the object, which the reference holds.
-        let target_value = if self.reference_is_boxed(extended) {
-            self.js.ident(target)
-        } else {
-            self.js
-                .call(self.runtime(RuntimeValue::Deref), [self.js.ident(target)])
-        };
-        let borrowed = Type::Reference {
-            mutable: true,
-            pointee: Box::new(extended.clone()),
-        };
-        let operands = [
-            type_operand(borrowed.clone(), span),
-            type_operand(Type::Std(StdType::Iterator, vec![element.clone()]), span),
-        ];
-        let body = self.collect(|| {
-            if let Type::Tuple(fields) = extended {
-                let records = bound
-                    .nested
-                    .iter()
-                    .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend))
-                    .filter_map(|proof| self.trait_record(proof, span))
-                    .collect::<Vec<_>>();
-                if records.len() != fields.len() {
-                    self.error(
-                        span,
-                        "rydshift: a tuple's `Extend` without each field's impl",
-                    );
-                    return;
-                }
-                let extended = self.js.call(
-                    self.runtime_member(RuntimeValue::Iter, IterMethod::ExtendTuple.as_str()),
-                    [iterated, target_value, self.js.array(records)],
-                );
-                self.push(self.js.expr_stmt(extended));
-                return;
-            }
-            // `()` takes each item and keeps none, as `for_each(drop)` does.
-            if *extended == Type::Unit {
-                let visited = self.js.call(
-                    self.runtime_member(RuntimeValue::Iter, IterMethod::ForEach.as_str()),
-                    [
-                        iterated,
-                        self.js.arrow_expr(Vec::new(), self.js.undefined()),
-                    ],
-                );
-                self.push(self.js.expr_stmt(visited));
-                return;
-            }
-            let extending = self.std_call_with(
-                StdCall {
-                    item: StdItem::Vec(VecFunction::Extend),
-                    impls: &[],
-                    layouts: None,
-                    caller: None,
-                    site: None,
-                },
-                &[&operands[0], &operands[1]],
-                &Type::Unit,
-                span,
-                vec![target_value, iterated],
-            );
-            self.push(self.js.expr_stmt(extending));
-        });
-        let params = vec![
-            JsParam {
-                name: target.to_string(),
-                ty: Some(self.compile_type(&borrowed)),
-                optional: false,
-            },
-            JsParam {
-                name: RecordParameter::Iterator.as_str().to_string(),
-                ty: Some(self.js.ty_ref(TAKEN, Vec::new())),
-                optional: false,
-            },
-            JsParam {
-                name: TAKEN_RECORD.to_string(),
-                ty: Some(self.iterable_dictionary(element)),
-                optional: false,
-            },
-            self.taken_glue(),
-        ];
-        Some(self.js.object([(
-            TraitMethod::Extend.as_str().to_string(),
-            self.js.generic_arrow(
-                &[TAKEN.to_string(), MADE.to_string()],
-                params,
-                self.compile_type(&Type::Unit),
-                body,
             ),
         )]))
     }
@@ -363,7 +258,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let gathered = self.js.call_typed(
             self.runtime_member(RuntimeValue::Iter, IterMethod::CollectTuple.as_str()),
             vec![self.compile_type(&bound.trait_ref.self_ty)],
-            [iterated, initial, self.js.array(extensions)],
+            [
+                iterated,
+                initial,
+                self.js.array(extensions),
+                self.glues_of(tuple_fields(element)),
+                self.glues_of(fields),
+            ],
         );
         let body = self.collect(|| self.push(self.js.ret(Some(gathered))));
         let params = vec![
@@ -421,7 +322,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// An operand that stands for its type alone: the standard library's calls read only the types
 /// of what they are handed.
-fn type_operand(ty: Type, span: SpanId) -> Expression {
+pub(super) fn type_operand(ty: Type, span: SpanId) -> Expression {
     Expression {
         kind: ExpressionKind::Literal(Literal::Unit),
         ty,

@@ -272,6 +272,7 @@ pub(crate) enum Runtime {
     TupleDefault,
     TupleDebug,
     TupleExtend,
+    ExtendedField,
     TupleHash,
     TupleOrd,
     TuplePartialEq,

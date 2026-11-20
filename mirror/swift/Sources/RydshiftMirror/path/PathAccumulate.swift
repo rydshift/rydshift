@@ -1,19 +1,40 @@
 /// What `Extend` and `FromIterator` make of operating-system text and paths: each item viewed as
 /// its bytes by its `AsRef`, then pushed, as Rust's `push` takes it, and dropped once pushed.
 
-/// Each item of `items`, pushed by `push` once `Viewed` views it, then dropped by `Glue`; what is
-/// left of `items` drops as a panic unwinds.
+/// How an impl steps what it is handed: a `for` loop, whose `next` is at a site of its own, or a
+/// `for_each`, called at one.
+enum Stepping {
+    case next(Location)
+    case forEach(Location)
+}
+
+/// Each item of `items`, stepped as `stepping` says, pushed by `push` once `Viewed` views it, then
+/// dropped by `Glue`; what is left of `items` drops as a panic unwinds.
 func pushedEach<A, Viewed: AsRefWitness, Glue: DropGlue>(
-    _ items: Iter<A>, _ viewed: Viewed.Type, _ glue: Glue.Type,
+    _ items: Iter<A>, _ viewed: Viewed.Type, _ glue: Glue.Type, _ stepping: Stepping,
     _ push: (Vec<UInt8>) throws(Panic) -> Void
 ) throws(Panic) where Viewed.Value == A, Viewed.Target == Vec<UInt8>, Glue.Value == A {
+    func pushed(_ item: A) throws(Panic) {
+        try items.guarding(item) { () throws(Panic) in try push(try Viewed.asRef(item)) }
+        try Glue.drop(item)
+    }
     try items.owning { () throws(Panic) in
-        while let item = try items.next() {
-            try items.guarding(item) { () throws(Panic) in try push(try Viewed.asRef(item)) }
-            try Glue.drop(item)
+        switch stepping {
+        case .next(let site):
+            while let item = try items.next(at: site) { try pushed(item) }
+        case .forEach(let site):
+            try items.forEach(pushed, at: site)
         }
     }
     try items.drop()
+}
+
+/// Where each `Extend` of an `OsString` steps its `for` loop, by what it takes: buffers, cows of
+/// them, or borrows.
+func osStringExtendSite<Item>(_ item: Item.Type) -> Location {
+    if Item.self == Vec<UInt8>.self { return StdLocations.current.iterators.osStringExtendStringsNext }
+    if Item.self == Cow<Vec<UInt8>, Vec<UInt8>>.self { return StdLocations.current.iterators.osStringExtendCowsNext }
+    return StdLocations.current.iterators.osStringExtendStrsNext
 }
 
 extension OsStrs {
@@ -27,7 +48,9 @@ extension OsStrs {
             _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
-            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) throws(Panic) in
+            try pushedEach(
+                try madeIterator(iterable, witness0), Viewed.self, Glue.self, .next(osStringExtendSite(Item.self))
+            ) { (bytes) throws(Panic) in
                 try OsStrs.push(target, bytes)
             }
         }
@@ -43,7 +66,10 @@ extension OsStrs {
             throws(Panic) -> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
         {
             let target = OsStrs.new()
-            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, NoGlue<Item>.self) { (bytes) throws(Panic) in
+            try pushedEach(
+                try madeIterator(iterable, witness0), Viewed.self, NoGlue<Item>.self,
+                .next(StdLocations.current.iterators.osStringFromStrsNext)
+            ) { (bytes) throws(Panic) in
                 try OsStrs.push(target, bytes)
             }
             return target
@@ -60,8 +86,8 @@ extension OsStrs {
         {
             let items = try madeIterator(iterable, witness0)
             let first = try items.owning { () throws(Panic) -> Vec<UInt8>? in
-                guard let first = try items.next() else { return nil }
-                while let item = try items.next() { try OsStrs.push(first, item) }
+                guard let first = try items.next(at: StdLocations.current.iterators.osStringFromStringsNext) else { return nil }
+                while let item = try items.next(at: StdLocations.current.iterators.osStringExtendStringsNext) { try OsStrs.push(first, item) }
                 return first
             }
             try items.drop()
@@ -79,8 +105,10 @@ extension OsStrs {
         {
             let items = try madeIterator(iterable, witness0)
             let first = try items.owning { () throws(Panic) -> Vec<UInt8>? in
-                guard let first = try items.next().map(OsStrs.fromCow) else { return nil }
-                while let item = try items.next() {
+                guard let first = try items.next(at: StdLocations.current.iterators.osStringFromCowsNext).map(OsStrs.fromCow) else {
+                    return nil
+                }
+                while let item = try items.next(at: StdLocations.current.iterators.osStringExtendCowsNext) {
                     try OsStrs.pushed(first, CowSide.bytes(item)[...])
                 }
                 return first
@@ -102,7 +130,9 @@ extension Paths {
             _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
-            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) throws(Panic) in
+            try pushedEach(
+                try madeIterator(iterable, witness0), Viewed.self, Glue.self, .forEach(StdLocations.current.iterators.pathBufExtendForEach)
+            ) { (bytes) throws(Panic) in
                 try Paths.push(target, bytes)
             }
         }
@@ -118,7 +148,9 @@ extension Paths {
             throws(Panic) -> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
         {
             let target = OsStrs.new()
-            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) throws(Panic) in
+            try pushedEach(
+                try madeIterator(iterable, witness0), Viewed.self, Glue.self, .forEach(StdLocations.current.iterators.pathBufExtendForEach)
+            ) { (bytes) throws(Panic) in
                 try Paths.push(target, bytes)
             }
             return target

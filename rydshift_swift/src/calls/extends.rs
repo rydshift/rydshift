@@ -9,7 +9,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -94,15 +93,16 @@ impl<'ir> Lowering<'ir, '_> {
                         self.module.witness_type(proof, span)
                     })
                     .collect::<Option<Vec<_>>>()?;
+                let witness = self.module.tuple_extend_type(witnesses, &items, span)?;
                 Some(
-                    SwiftExpression::TypeName(Runtime::TupleExtend.ty(witnesses))
+                    SwiftExpression::TypeName(witness)
                         .member("extendIterator")
                         .call(vec![extended, iterator])
                         .tried(),
                 )
             }
-            // `()` extends by units, each of which it takes and drops.
-            Some(Type::Unit) => Some(iterator.member("collectUnit").call(Vec::new()).tried()),
+            // `()` extends by units, each of which its `for_each` takes and drops.
+            Some(Type::Unit) => Some(iterator.member("extendUnit").call(Vec::new()).tried()),
             // The standard library extends nothing else the driver models.
             Some(_) | None => {
                 self.module.error(

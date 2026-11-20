@@ -140,8 +140,30 @@ public struct IteratorsLocations: Sendable {
     public let hashMapExtendSizeHint: Location
     public let stringFromStringsNext: Location
     public let stringFromCowsNext: Location
-    public let iteratorUnzipSizeHint: Location
-    public let iteratorUnzipFold: Location
+    public let tupleExtendSizeHint: Location
+    public let tupleExtendForEach: Location
+    public let unitExtendForEach: Location
+    public let stringExtendCharsForEach: Location
+    public let stringExtendStrsForEach: Location
+    public let stringExtendBoxesForEach: Location
+    public let stringExtendStringsForEach: Location
+    public let stringExtendCowsForEach: Location
+    public let hashMapExtendForEach: Location
+    public let hashMapExtendHalfSizeHint: Location
+    public let btreeMapExtendForEach: Location
+    public let btreeSetExtendForEach: Location
+    public let linkedListExtendForEach: Location
+    public let pathBufExtendForEach: Location
+    public let unitFromIterForEach: Location
+    public let osStringExtendStringsNext: Location
+    public let osStringExtendStrsNext: Location
+    public let osStringExtendCowsNext: Location
+    public let osStringFromStringsNext: Location
+    public let osStringFromStrsNext: Location
+    public let osStringFromCowsNext: Location
+    public let debugListEntriesNext: Location
+    public let debugSetEntriesNext: Location
+    public let debugMapEntriesNext: Location
     public let genericShuntSizeHint: Location
     public let genericShuntTryFoldTryFold: Location
     public let iteratorIsPartitionedAll: Location
@@ -571,8 +593,30 @@ public struct IteratorsLocations: Sendable {
         hashMapExtendSizeHint: Location,
         stringFromStringsNext: Location,
         stringFromCowsNext: Location,
-        iteratorUnzipSizeHint: Location,
-        iteratorUnzipFold: Location,
+        tupleExtendSizeHint: Location,
+        tupleExtendForEach: Location,
+        unitExtendForEach: Location,
+        stringExtendCharsForEach: Location,
+        stringExtendStrsForEach: Location,
+        stringExtendBoxesForEach: Location,
+        stringExtendStringsForEach: Location,
+        stringExtendCowsForEach: Location,
+        hashMapExtendForEach: Location,
+        hashMapExtendHalfSizeHint: Location,
+        btreeMapExtendForEach: Location,
+        btreeSetExtendForEach: Location,
+        linkedListExtendForEach: Location,
+        pathBufExtendForEach: Location,
+        unitFromIterForEach: Location,
+        osStringExtendStringsNext: Location,
+        osStringExtendStrsNext: Location,
+        osStringExtendCowsNext: Location,
+        osStringFromStringsNext: Location,
+        osStringFromStrsNext: Location,
+        osStringFromCowsNext: Location,
+        debugListEntriesNext: Location,
+        debugSetEntriesNext: Location,
+        debugMapEntriesNext: Location,
         genericShuntSizeHint: Location,
         genericShuntTryFoldTryFold: Location,
         iteratorIsPartitionedAll: Location,
@@ -1001,8 +1045,30 @@ public struct IteratorsLocations: Sendable {
         self.hashMapExtendSizeHint = hashMapExtendSizeHint
         self.stringFromStringsNext = stringFromStringsNext
         self.stringFromCowsNext = stringFromCowsNext
-        self.iteratorUnzipSizeHint = iteratorUnzipSizeHint
-        self.iteratorUnzipFold = iteratorUnzipFold
+        self.tupleExtendSizeHint = tupleExtendSizeHint
+        self.tupleExtendForEach = tupleExtendForEach
+        self.unitExtendForEach = unitExtendForEach
+        self.stringExtendCharsForEach = stringExtendCharsForEach
+        self.stringExtendStrsForEach = stringExtendStrsForEach
+        self.stringExtendBoxesForEach = stringExtendBoxesForEach
+        self.stringExtendStringsForEach = stringExtendStringsForEach
+        self.stringExtendCowsForEach = stringExtendCowsForEach
+        self.hashMapExtendForEach = hashMapExtendForEach
+        self.hashMapExtendHalfSizeHint = hashMapExtendHalfSizeHint
+        self.btreeMapExtendForEach = btreeMapExtendForEach
+        self.btreeSetExtendForEach = btreeSetExtendForEach
+        self.linkedListExtendForEach = linkedListExtendForEach
+        self.pathBufExtendForEach = pathBufExtendForEach
+        self.unitFromIterForEach = unitFromIterForEach
+        self.osStringExtendStringsNext = osStringExtendStringsNext
+        self.osStringExtendStrsNext = osStringExtendStrsNext
+        self.osStringExtendCowsNext = osStringExtendCowsNext
+        self.osStringFromStringsNext = osStringFromStringsNext
+        self.osStringFromStrsNext = osStringFromStrsNext
+        self.osStringFromCowsNext = osStringFromCowsNext
+        self.debugListEntriesNext = debugListEntriesNext
+        self.debugSetEntriesNext = debugSetEntriesNext
+        self.debugMapEntriesNext = debugMapEntriesNext
         self.genericShuntSizeHint = genericShuntSizeHint
         self.genericShuntTryFoldTryFold = genericShuntTryFoldTryFold
         self.iteratorIsPartitionedAll = iteratorIsPartitionedAll

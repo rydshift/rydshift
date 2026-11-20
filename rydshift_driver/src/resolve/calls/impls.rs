@@ -280,6 +280,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::Drain
                 | VecFunction::Splice
                 | VecFunction::Extend
+                | VecFunction::ExtendOne
+                | VecFunction::ExtendReserve
                 | VecFunction::SplitOff
                 | VecFunction::ResizeWith
                 | VecFunction::RetainMut

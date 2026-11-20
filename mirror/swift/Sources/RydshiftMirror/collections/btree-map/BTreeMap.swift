@@ -290,9 +290,9 @@ public final class BTreeMap<K, V> {
     /// which is dropped. The iterator is dropped once it is done, and as a panic unwinds.
     public func extend(_ items: Iter<(K, V)>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            try items.forEach { (pair: (K, V)) throws(Panic) in
+            try items.forEach({ (pair: (K, V)) throws(Panic) in
                 if let previous = try insert(pair.0, pair.1) { try drops.dropValue(previous) }
-            }
+            }, at: StdLocations.current.iterators.btreeMapExtendForEach)
         }
         try items.drop()
     }

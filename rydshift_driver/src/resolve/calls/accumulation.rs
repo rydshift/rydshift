@@ -28,6 +28,10 @@ enum Accumulation {
     Sum,
     Product,
     Extend,
+    /// `extend_one` and `extend_reserve`, which every impl's record or witness carries, the
+    /// standard library's among them, Rust's defaults where an impl writes neither.
+    ExtendOne,
+    ExtendReserve,
 }
 
 impl Accumulation {
@@ -38,6 +42,10 @@ impl Accumulation {
             Some(Self::Product)
         } else if item == StdItem::Vec(VecFunction::Extend) {
             Some(Self::Extend)
+        } else if item == StdItem::Vec(VecFunction::ExtendOne) {
+            Some(Self::ExtendOne)
+        } else if item == StdItem::Vec(VecFunction::ExtendReserve) {
+            Some(Self::ExtendReserve)
         } else {
             None
         }
@@ -59,6 +67,8 @@ impl Accumulation {
             Self::Sum => (StdTrait::Sum, StdTraitMethodName::Sum),
             Self::Product => (StdTrait::Product, StdTraitMethodName::Product),
             Self::Extend => (StdTrait::Extend, StdTraitMethodName::Extend),
+            Self::ExtendOne => (StdTrait::Extend, StdTraitMethodName::ExtendOne),
+            Self::ExtendReserve => (StdTrait::Extend, StdTraitMethodName::ExtendReserve),
         };
         StdTraitMethod { trait_id, method }
     }
@@ -76,6 +86,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Option<Call> {
         let accumulation = Accumulation::of(item)?;
         let mut types = generic_args.types();
+        if let Accumulation::ExtendOne | Accumulation::ExtendReserve = accumulation {
+            let extended = types.next()?;
+            let element = types.next()?;
+            return Some(self.extension_method_call(
+                accumulation.method(),
+                [extended, element],
+                site.span,
+            ));
+        }
         // `sum` and `product` are `Iterator`'s, generic over what they make, which takes the
         // iterator's items; `extend` is the trait's own, generic over what it takes in.
         let (self_ty, argument, taken, taken_trait) = match accumulation {
@@ -85,6 +104,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let item = self.iterator_item(iterator, self.typing_env)?;
                 (made, item, iterator, StdTrait::Iterator)
             }
+            Accumulation::ExtendOne | Accumulation::ExtendReserve => return None,
             Accumulation::Extend => {
                 let extended = types.next()?;
                 let element = types.next()?;
@@ -166,8 +186,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let (provided, function) = match Accumulation::of_method(method.method)? {
             Accumulation::Sum => (ProvidedMethod::Sum, IterFunction::Sum),
             Accumulation::Product => (ProvidedMethod::Product, IterFunction::Product),
-            // `extend` is no method of `Sum` or `Product`.
-            Accumulation::Extend => return None,
+            // `extend` and its kin are no methods of `Sum` or `Product`.
+            Accumulation::Extend | Accumulation::ExtendOne | Accumulation::ExtendReserve => {
+                return None;
+            }
         };
         let accumulated = self.resolver.provided_def(provided)?;
         let arguments = tcx.mk_args(&[iterator.into(), made.into()]);
@@ -190,6 +212,35 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// A call of `method` of the impl of its trait for `self_ty` over `argument`, when a bound
     /// or the crate makes it: handed `taken`, which `taken_trait`'s record says how to step.
+    /// `Extend::extend_one` or `extend_reserve` of `extended`, a call of the method of the
+    /// impl the call selects, whose record or witness carries Rust's default where it writes none.
+    fn extension_method_call(
+        &self,
+        method: StdTraitMethod,
+        [extended, element]: [Ty<'tcx>; 2],
+        span: Span,
+    ) -> Call {
+        let tcx = self.resolver.tcx;
+        let proof = std_trait_def(tcx, method.trait_id).map_or_else(
+            || self.prove(method.trait_id, extended, &[element], span),
+            |definition| self.selected_proof(TraitRef::new(tcx, definition, [extended, element]), span),
+        );
+        Call {
+            item: CallItem::TraitMethod {
+                trait_id: TraitId::Std(method.trait_id),
+                method: TraitMethodId::Std(method),
+            },
+            type_arguments: vec![self.ty(extended, span), self.ty(element, span)],
+            selected_self_ty: None,
+            const_arguments: Vec::new(),
+            proofs: vec![proof],
+            layouts: None,
+            caller: None,
+            site: None,
+            provided: None,
+        }
+    }
+
     fn recorded_call(
         &self,
         method: StdTraitMethod,

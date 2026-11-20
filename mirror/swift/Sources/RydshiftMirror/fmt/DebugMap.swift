@@ -114,7 +114,7 @@ public final class DebugMap {
         _ items: Iter<(Key.Value, Value.Value)>, _ key: Key.Type, _ value: Value.Type
     ) throws(Panic) -> DebugMap {
         let result = try items.owning { () throws(Panic) -> DebugMap in
-            while let item = try items.next() {
+            while let item = try items.next(at: StdLocations.current.iterators.debugMapEntriesNext) {
                 _ = try items.discarding(item) { () throws(Panic) in
                     try entry(
                         DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in

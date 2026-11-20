@@ -2,6 +2,7 @@
 //! items, or one that takes them in. Each method is generic over what it takes, so a record's is handed that, its
 //! record and its glue, as a method of the crate's is.
 
+mod extension;
 mod paths;
 pub(super) mod records;
 mod types;
@@ -72,6 +73,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::ExtendOne
+            | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::Report => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }

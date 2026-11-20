@@ -9,6 +9,7 @@ mod adapters;
 mod consumed;
 mod consumers;
 mod folds;
+mod for_eached;
 mod tracked;
 
 use tracked::{
@@ -60,7 +61,14 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "iteratorTryReduceNext", "iteratorIsSortedByNext", "iteratorCompareOtherNext", "iteratorCompareRestNext",
         "iteratorRfoldNextBack", "iteratorTryRfoldNextBack", "iteratorNthBackNextBack", "vecFromIterNext",
         "vecFromIterSizeHint", "vecExtendNext", "vecExtendSizeHint", "vecDequeExtendNext",
-        "vecDequeExtendSizeHint", "vecDequeExtendHeldNext", "stringExtendSizeHint", "hashMapExtendSizeHint", "stringFromStringsNext", "stringFromCowsNext", "iteratorUnzipSizeHint", "iteratorUnzipFold",
+        "vecDequeExtendSizeHint", "vecDequeExtendHeldNext", "stringExtendSizeHint", "hashMapExtendSizeHint", "stringFromStringsNext", "stringFromCowsNext",
+        "tupleExtendSizeHint", "tupleExtendForEach", "unitExtendForEach", "stringExtendCharsForEach",
+        "stringExtendStrsForEach", "stringExtendBoxesForEach", "stringExtendStringsForEach",
+        "stringExtendCowsForEach", "hashMapExtendForEach", "hashMapExtendHalfSizeHint",
+        "btreeMapExtendForEach", "btreeSetExtendForEach", "linkedListExtendForEach", "pathBufExtendForEach",
+        "unitFromIterForEach", "osStringExtendStringsNext", "osStringExtendStrsNext", "osStringExtendCowsNext",
+        "osStringFromStringsNext", "osStringFromStrsNext", "osStringFromCowsNext", "debugListEntriesNext",
+        "debugSetEntriesNext", "debugMapEntriesNext",
         "genericShuntSizeHint", "genericShuntTryFoldTryFold",
         "iteratorIsPartitionedAll", "iteratorIsPartitionedAny",
         "mapNextNext", "mapTryFoldTryFold", "mapSizeHintSizeHint", "mapFoldFold",
@@ -461,6 +469,7 @@ pub(super) fn record_cases() -> io::Result<()> {
     folds::record_fold_sites()?;
     consumers::record_consumer_sites()?;
     consumed::record_consumed_sites()?;
+    for_eached::record_for_each_sites()?;
     adapters::record_adapter_sites()?;
     record_clone_sites()?;
     record_cycle_sites()?;

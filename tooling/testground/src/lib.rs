@@ -40,6 +40,7 @@
     borrowed_buf_init,
     iter_advance_by,
     iter_order_by,
+    extend_one,
     exact_size_is_empty,
     iter_is_partitioned,
     iter_partition_in_place,
@@ -85,6 +86,7 @@ pub mod enums;
 pub mod environment;
 pub mod exchanges;
 pub mod exit_reports;
+pub mod extended_ones;
 pub mod fields_and_names;
 pub mod files;
 pub mod floats;
@@ -156,6 +158,7 @@ pub mod programs_text;
 pub mod programs_types;
 pub mod projections_owned;
 pub mod ranges;
+pub mod reached_for_each;
 pub mod read_buffers;
 pub mod reservations;
 pub mod runs;

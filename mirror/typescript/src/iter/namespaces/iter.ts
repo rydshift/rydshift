@@ -71,6 +71,7 @@ export {
 	collectVec,
 	collectString,
 	collectStringChars,
+	collectStringBoxes,
 	collectStringStrings,
 	collectStringCows,
 	collectHashMap,
@@ -81,6 +82,7 @@ export {
 	collectLinkedList,
 	collectBinaryHeap,
 	collectUnit,
+	extendUnit,
 	collectOption,
 	collectOptionVec,
 	collectOptionString,
@@ -144,11 +146,6 @@ export {
 	sumResults,
 	productResults,
 	partition,
-	collectTuple,
-	partitionInto,
-	extendTuple,
-	unzip,
-	unzipWith,
 	tryFoldOption,
 	tryFoldResult,
 	tryForEachOption,
@@ -165,6 +162,7 @@ export {
 	nextIfEq,
 	drop,
 } from "../consumers.ts";
+export { collectTuple, extendOne, extendOneTuple, extendReserve, extendReserveTuple, extendTuple, partitionInto, unzip } from "../extended.ts";
 export { isEmpty, isPartitioned, partitionInPlace } from "../partitioned.ts";
 export {
 	max,

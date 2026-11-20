@@ -36,6 +36,7 @@
     borrowed_buf_init,
     iter_advance_by,
     iter_order_by,
+    extend_one,
     exact_size_is_empty,
     iter_is_partitioned,
     iter_partition_in_place,
@@ -388,6 +389,7 @@ pub mod drop_labelled_blocks;
 pub mod drop_order_aggregates;
 pub mod drop_temporary_parts;
 pub mod escape_display;
+pub mod extend_one_reserve;
 pub mod fieldless_enum_debug;
 pub mod float_bits;
 pub mod float_classification;
@@ -396,6 +398,7 @@ pub mod float_parts;
 pub mod float_precision_ties;
 pub mod float_single_precision;
 pub mod fmt_write;
+pub mod for_each_reached;
 pub mod formatted_objects;
 pub mod formatter_debug_builders;
 pub mod forwarded_iterator_witnesses;

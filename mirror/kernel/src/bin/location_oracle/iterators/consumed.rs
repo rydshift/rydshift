@@ -5,6 +5,8 @@
 use std::cell::RefCell;
 use std::borrow::Cow;
 use std::collections::{HashMap, VecDeque};
+use std::ffi::{OsStr, OsString};
+use std::fmt;
 use std::io;
 use std::ops::Try;
 use std::panic::Location;
@@ -12,7 +14,7 @@ use std::rc::Rc;
 
 use super::super::record;
 
-type Log = Rc<RefCell<Vec<(&'static str, &'static Location<'static>)>>>;
+pub(super) type Log = Rc<RefCell<Vec<(&'static str, &'static Location<'static>)>>>;
 
 /// An iterator that notes where its `next`, `next_back` and `size_hint` are called.
 struct Plain {
@@ -101,6 +103,57 @@ impl Iterator for Cows {
     }
 }
 
+/// Its items as owned platform strings, for the platform strings that take them in.
+struct OsStrings(Plain);
+
+impl Iterator for OsStrings {
+    type Item = OsString;
+    #[track_caller]
+    fn next(&mut self) -> Option<OsString> {
+        self.0.next().map(|value| OsString::from(value.to_string()))
+    }
+}
+
+/// Its items as borrowed platform strings, the same.
+struct OsStrs(Plain);
+
+impl Iterator for OsStrs {
+    type Item = &'static OsStr;
+    #[track_caller]
+    fn next(&mut self) -> Option<&'static OsStr> {
+        self.0.next().map(|_| OsStr::new("item"))
+    }
+}
+
+/// Its items as owned cows of platform strings, the same.
+struct OsCows(Plain);
+
+impl Iterator for OsCows {
+    type Item = Cow<'static, OsStr>;
+    #[track_caller]
+    fn next(&mut self) -> Option<Cow<'static, OsStr>> {
+        self.0.next().map(|value| Cow::Owned(OsString::from(value.to_string())))
+    }
+}
+
+/// A builder of a formatter's, handed a fresh iterator's entries when it is formatted.
+enum Entries {
+    List(Log),
+    Set(Log),
+    Map(Log),
+}
+
+impl fmt::Debug for Entries {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let plain = |log: &Log| Plain { items: vec![1, 2].into_iter(), log: Rc::clone(log) };
+        match self {
+            Entries::List(log) => formatter.debug_list().entries(plain(log)).finish(),
+            Entries::Set(log) => formatter.debug_set().entries(plain(log)).finish(),
+            Entries::Map(log) => formatter.debug_map().entries(Pairs(plain(log))).finish(),
+        }
+    }
+}
+
 /// Its items as results, for the consumers that collect them.
 struct Results(Plain);
 
@@ -136,24 +189,6 @@ impl Iterator for FoldedResults {
             accumulated = fold(accumulated, Ok(value))?;
         }
         R::from_output(accumulated)
-    }
-}
-
-/// Pairs whose own `fold` notes where it is called, for the tuple of collections that unzips them.
-struct FoldedPairs(Plain);
-
-impl Iterator for FoldedPairs {
-    type Item = (u32, u32);
-    fn next(&mut self) -> Option<(u32, u32)> {
-        self.0.items.next().map(|value| (value, value))
-    }
-    #[track_caller]
-    fn fold<B, F>(self, init: B, mut fold: F) -> B
-    where
-        F: FnMut(B, (u32, u32)) -> B,
-    {
-        self.0.note("fold");
-        self.0.items.map(|value| (value, value)).fold(init, &mut fold)
     }
 }
 
@@ -216,11 +251,35 @@ fn called(run: &str, log: &Log) -> bool {
             let mut held = String::new();
             held.extend(Chars(plain()));
         }
-        "unzip" => {
-            let _answer = Pairs(plain()).unzip::<u32, u32, Vec<u32>, Vec<u32>>();
+        "extend_os_strings" => {
+            let mut held = OsString::new();
+            held.extend(OsStrings(plain()));
         }
-        "unzip_folded" => {
-            let _answer = FoldedPairs(plain()).unzip::<u32, u32, Vec<u32>, Vec<u32>>();
+        "extend_os_strs" => {
+            let mut held = OsString::new();
+            held.extend(OsStrs(plain()));
+        }
+        "extend_os_cows" => {
+            let mut held = OsString::new();
+            held.extend(OsCows(plain()));
+        }
+        "collect_os_strings" => {
+            let _answer = OsStrings(plain()).collect::<OsString>();
+        }
+        "collect_os_strs" => {
+            let _answer = OsStrs(plain()).collect::<OsString>();
+        }
+        "collect_os_cows" => {
+            let _answer = OsCows(plain()).collect::<OsString>();
+        }
+        "debug_list_entries" => {
+            let _answer = format!("{:?}", Entries::List(Rc::clone(log)));
+        }
+        "debug_set_entries" => {
+            let _answer = format!("{:?}", Entries::Set(Rc::clone(log)));
+        }
+        "debug_map_entries" => {
+            let _answer = format!("{:?}", Entries::Map(Rc::clone(log)));
         }
         "collect_result" => {
             let _answer = Results(plain()).collect::<Result<Vec<u32>, ()>>();
@@ -235,13 +294,23 @@ fn called(run: &str, log: &Log) -> bool {
 
 /// Where `run` calls `inner` for the `occurrence`th time, counting each distinct site once.
 fn site(run: &str, inner: &str, occurrence: usize) -> io::Result<String> {
+    site_in(called, run, inner, occurrence)
+}
+
+/// Where `run`, which `called` knows, calls `inner` for the `occurrence`th time.
+pub(super) fn site_in(
+    called: fn(&str, &Log) -> bool,
+    run: &str,
+    inner: &str,
+    occurrence: usize,
+) -> io::Result<String> {
     let log: Log = Rc::new(RefCell::new(Vec::new()));
     if !called(run, &log) {
         return Err(io::Error::other(format!("the oracle runs no `{run}`")));
     }
     let found = log.borrow().iter()
         // A call of the library's, or of a crate compiled into it, as `HashMap`'s `hashbrown`.
-        .filter(|(noted, location)| *noted == inner && !location.file().ends_with(file!()))
+        .filter(|(noted, location)| *noted == inner && !location.file().contains("location_oracle"))
         .map(|(_, location)| *location)
         .fold(Vec::new(), |mut distinct: Vec<&'static Location<'static>>, location| {
             if !distinct.iter().any(|known| known.to_string() == location.to_string()) {
@@ -280,8 +349,15 @@ const SITES: &[(&str, &str, &str, usize)] = &[
     ("hashMapExtendSizeHint", "extend_hash_map", "size_hint", 0),
     ("stringFromStringsNext", "collect_strings", "next", 0),
     ("stringFromCowsNext", "collect_cows", "next", 0),
-    ("iteratorUnzipSizeHint", "unzip", "size_hint", 0),
-    ("iteratorUnzipFold", "unzip_folded", "fold", 0),
+    ("osStringExtendStringsNext", "extend_os_strings", "next", 0),
+    ("osStringExtendStrsNext", "extend_os_strs", "next", 0),
+    ("osStringExtendCowsNext", "extend_os_cows", "next", 0),
+    ("osStringFromStringsNext", "collect_os_strings", "next", 0),
+    ("osStringFromStrsNext", "collect_os_strs", "next", 0),
+    ("osStringFromCowsNext", "collect_os_cows", "next", 0),
+    ("debugListEntriesNext", "debug_list_entries", "next", 0),
+    ("debugSetEntriesNext", "debug_set_entries", "next", 0),
+    ("debugMapEntriesNext", "debug_map_entries", "next", 0),
     ("genericShuntSizeHint", "collect_result", "size_hint", 0),
     ("genericShuntTryFoldTryFold", "collect_folded_result", "try_fold", 0),
 ];

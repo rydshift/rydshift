@@ -459,6 +459,8 @@ impl VecFunction {
             | Self::Remove
             | Self::SwapRemove
             | Self::Extend
+            | Self::ExtendOne
+            | Self::ExtendReserve
             | Self::ExtendFromSlice
             | Self::SplitOff
             | Self::IntoVec

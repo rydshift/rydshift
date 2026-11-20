@@ -380,6 +380,7 @@ impl Runtime {
             Runtime::TupleDefault => "TupleDefault",
             Runtime::TupleDebug => "TupleDebug",
             Runtime::TupleExtend => "TupleExtend",
+            Runtime::ExtendedField => "ExtendedField",
             Runtime::TupleHash => "TupleHash",
             Runtime::TupleOrd => "TupleOrd",
             Runtime::TuplePartialEq => "TuplePartialEq",

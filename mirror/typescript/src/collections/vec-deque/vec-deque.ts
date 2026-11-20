@@ -484,3 +484,8 @@ export function rangeMut<T>(self: VecDeque<T>, bounds: RangeBounds<number>): Arr
   const places = Array.from({ length: end - start }, (_slot, offset) => place(self, start + offset));
   return new DequeIter(places, firstLength(self, start, end), "IterMut");
 }
+
+/** `extend_reserve`: `reserve`, of a deque that keeps its elements' layout. */
+export function extendReserve<T>(deque: VecDeque<T>, additional: number): undefined {
+  return reserve(deque, additional, undefined);
+}

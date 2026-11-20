@@ -131,6 +131,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::Sum | StdTraitMethodName::Product | StdTraitMethodName::Extend => {
                 return self.accumulation_call(method, proofs, arguments, span);
             }
+            StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve => {
+                return self.extension_method_call(method, proof, arguments, span);
+            }
             // A collection whose impl a bound hands in or the crate writes is made by that impl,
             // handed the iterable's record.
             // A tuple's is each field's default extended, which its record spells out.
@@ -207,7 +210,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::RangeBounds(_)
                 | StdTraitMethodName::IoRead(_)
                 | StdTraitMethodName::BufRead(_)
-                | StdTraitMethodName::Seek(_) => {
+                | StdTraitMethodName::Seek(_)
+                | StdTraitMethodName::ExtendOne
+                | StdTraitMethodName::ExtendReserve => {
                     return self.rejected(span, "rydshift: this method dispatches before its impl");
                 }
                 StdTraitMethodName::Write(written) => TraitMethod::of_written(written).as_str(),
@@ -354,6 +359,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
+            | StdTraitMethodName::ExtendOne
+            | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
@@ -440,6 +447,8 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Sum
         | StdTraitMethodName::Product
         | StdTraitMethodName::Extend
+        | StdTraitMethodName::ExtendOne
+        | StdTraitMethodName::ExtendReserve
         | StdTraitMethodName::TypeId
         | StdTraitMethodName::Source
         | StdTraitMethodName::Hasher(_)

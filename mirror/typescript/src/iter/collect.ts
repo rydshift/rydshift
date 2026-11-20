@@ -18,7 +18,7 @@ import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import { ArrayIter, Iter, isPresent, owning } from "./iter.ts";
 import { type Buffer, capacityOverflow, full, inPlaceCap, made, minimumNonZeroCap, reserved } from "../vec/capacity.ts";
-import { fold } from "./consumers.ts";
+import { fold, forEach } from "./consumers.ts";
 import { of } from "./sources.ts";
 import { ShuntIter, type Step, optionStep, resultStep, shunted } from "./shunt.ts";
 import { dropEach } from "../vec/element.ts";
@@ -26,9 +26,16 @@ import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import { stdAt, type StdSite } from "../lang/std-site.ts";
 import {
 	ITERATOR_FOR_EACH_FOLD,
+	STRING_EXTEND_BOXES_FOR_EACH,
+	STRING_EXTEND_CHARS_FOR_EACH,
+	STRING_EXTEND_COWS_FOR_EACH,
 	STRING_EXTEND_SIZE_HINT,
+	STRING_EXTEND_STRINGS_FOR_EACH,
+	STRING_EXTEND_STRS_FOR_EACH,
 	STRING_FROM_COWS_NEXT,
 	STRING_FROM_STRINGS_NEXT,
+	UNIT_EXTEND_FOR_EACH,
+	UNIT_FROM_ITER_FOR_EACH,
 	VEC_EXTEND_NEXT,
 	VEC_EXTEND_SIZE_HINT,
 	VEC_FROM_ITER_NEXT,
@@ -135,35 +142,49 @@ function partText(part: string | Cow<string, string>): string {
   return typeof part === "string" ? part : part[0];
 }
 
-/** `String`'s `FromIterator` of text, a cow of it, or boxed text: each part pushed by a `for_each`. */
+/** `text`, extended by each part by a `for_each`, which the impl of their kind calls at `site`. */
+function joined<P extends string | Cow<string, string>>(text: string, self: Iter<P>, site: StdSite): string {
+  let joinedText = text;
+  forEach(self, (part) => {
+    joinedText += partText(part);
+  }, stdAt(site));
+  return joinedText;
+}
+
+/** `String`'s `FromIterator` of text, or of a cow of it: each part pushed by a `for_each`. */
 export function collectString(self: Iter<string | Cow<string, string>>): string {
-  return self.fold("", (text, part) => text + partText(part), undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
+  return joined("", self, STRING_EXTEND_STRS_FOR_EACH);
+}
+
+/** `FromIterator<Box<str>>`: each box's text pushed by a `for_each`. */
+export function collectStringBoxes(self: Iter<string>): string {
+  return joined("", self, STRING_EXTEND_BOXES_FOR_EACH);
 }
 
 /** `FromIterator<char>`: the iterator's lower bound reserved, then each pushed by a `for_each`. */
 export function collectStringChars(self: Iter<string>): string {
   owning(self, () => self.sizeHint(stdAt(STRING_EXTEND_SIZE_HINT)));
-  return self.fold("", (text, character) => text + character, undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
+  return joined("", self, STRING_EXTEND_CHARS_FOR_EACH);
 }
 
 /** `FromIterator<String>`: the first string, which the rest extend. */
 export function collectStringStrings(self: Iter<string>): string {
-  return extendedFirst(self, STRING_FROM_STRINGS_NEXT);
+  return extendedFirst(self, STRING_FROM_STRINGS_NEXT, STRING_EXTEND_STRINGS_FOR_EACH);
 }
 
 /** `FromIterator<Cow<str>>`: the first cow made owned, which the rest extend. */
 export function collectStringCows(self: Iter<Cow<string, string>>): string {
-  return extendedFirst(self, STRING_FROM_COWS_NEXT);
+  return extendedFirst(self, STRING_FROM_COWS_NEXT, STRING_EXTEND_COWS_FOR_EACH);
 }
 
-/** The first part, taken where Rust's takes it, extended by the rest by a `for_each`. */
-function extendedFirst<P extends string | Cow<string, string>>(self: Iter<P>, site: StdSite): string {
+/** The first part, taken where Rust's takes it at `site`, extended by the rest at `rest`. */
+function extendedFirst<P extends string | Cow<string, string>>(self: Iter<P>, site: StdSite, rest: StdSite): string {
   const first = owning(self, () => self.next(site));
   if (!isPresent(first)) {
     self.drop();
     return "";
   }
-  return self.fold(partText(unwrapSome(first)), (text, part) => text + partText(part), undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
+  return joined(partText(unwrapSome(first)), self, rest);
 }
 
 /**
@@ -248,8 +269,14 @@ export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, layout
 }
 
 /** `impl FromIterator<()> for ()`: Rust's `for_each`, which folds, through an impl's own `fold`. */
+/** `()`'s `FromIterator`: a `for_each` that keeps nothing. */
 export function collectUnit<T>(self: Iter<T>): undefined {
-  return self.fold(undefined, () => undefined, undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
+  return forEach(self, () => undefined, stdAt(UNIT_FROM_ITER_FOR_EACH));
+}
+
+/** `()`'s `Extend`: a `for_each` that drops what it is given. */
+export function extendUnit<T>(self: Iter<T>): undefined {
+  return forEach(self, () => undefined, stdAt(UNIT_EXTEND_FOR_EACH));
 }
 
 /**

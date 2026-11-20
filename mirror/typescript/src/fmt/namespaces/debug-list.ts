@@ -2,6 +2,7 @@
 export {
 	entryDebugList as entry,
 	entriesDebugList as entries,
+	entriesDebugSet as setEntries,
 	finishNonExhaustiveDebugList as finishNonExhaustive,
 	finishDebugList as finish,
 } from "../builders.ts";

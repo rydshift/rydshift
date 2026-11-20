@@ -1076,15 +1076,38 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Iterators(IteratorsSite::StringFromCowsNext) => {
             (SiteFile::Library("library/alloc/src/string.rs"), 2515, 24)
         }
-        StdPanicSite::Iterators(IteratorsSite::IteratorUnzipSizeHint) => (
-            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
-            580,
-            41,
+        StdPanicSite::Iterators(IteratorsSite::OsStringExtendStringsNext) => {
+            (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1820, 9)
+        }
+        StdPanicSite::Iterators(IteratorsSite::OsStringExtendStrsNext) => {
+            (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1830, 9)
+        }
+        StdPanicSite::Iterators(IteratorsSite::OsStringExtendCowsNext) => {
+            (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1840, 9)
+        }
+        StdPanicSite::Iterators(IteratorsSite::OsStringFromStringsNext) => {
+            (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1855, 24)
+        }
+        StdPanicSite::Iterators(IteratorsSite::OsStringFromStrsNext) => {
+            (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1870, 9)
+        }
+        StdPanicSite::Iterators(IteratorsSite::OsStringFromCowsNext) => {
+            (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1886, 24)
+        }
+        StdPanicSite::Iterators(IteratorsSite::DebugListEntriesNext) => (
+            SiteFile::Library("library/core/src/fmt/builders.rs"),
+            908,
+            9,
         ),
-        StdPanicSite::Iterators(IteratorsSite::IteratorUnzipFold) => (
-            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
-            901,
-            14,
+        StdPanicSite::Iterators(IteratorsSite::DebugSetEntriesNext) => (
+            SiteFile::Library("library/core/src/fmt/builders.rs"),
+            693,
+            9,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::DebugMapEntriesNext) => (
+            SiteFile::Library("library/core/src/fmt/builders.rs"),
+            1298,
+            9,
         ),
         StdPanicSite::Iterators(IteratorsSite::GenericShuntSizeHint) => (
             SiteFile::Library("library/core/src/iter/adapters/mod.rs"),
@@ -1096,6 +1119,67 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             195,
             14,
         ),
+        StdPanicSite::Iterators(IteratorsSite::TupleExtendSizeHint) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            580,
+            41,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::TupleExtendForEach) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            585,
+            18,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::UnitExtendForEach) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            456,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::UnitFromIterForEach) => {
+            (SiteFile::Library("library/core/src/unit.rs"), 19, 26)
+        }
+        StdPanicSite::Iterators(IteratorsSite::StringExtendCharsForEach) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2555, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::StringExtendStrsForEach) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2608, 26)
+        }
+        StdPanicSite::Iterators(IteratorsSite::StringExtendBoxesForEach) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2630, 26)
+        }
+        StdPanicSite::Iterators(IteratorsSite::StringExtendStringsForEach) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2638, 26)
+        }
+        StdPanicSite::Iterators(IteratorsSite::StringExtendCowsForEach) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2651, 26)
+        }
+        StdPanicSite::Iterators(IteratorsSite::HashMapExtendForEach) => (
+            SiteFile::Compiled("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/map.rs"),
+            4879,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::HashMapExtendHalfSizeHint) => (
+            SiteFile::Compiled("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/map.rs"),
+            4876,
+            18,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::BtreeMapExtendForEach) => (
+            SiteFile::Library("library/alloc/src/collections/btree/map.rs"),
+            2576,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::BtreeSetExtendForEach) => (
+            SiteFile::Library("library/alloc/src/collections/btree/set.rs"),
+            1615,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::LinkedListExtendForEach) => (
+            SiteFile::Library("library/alloc/src/collections/linked_list.rs"),
+            2156,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::PathBufExtendForEach) => {
+            (SiteFile::Library("library/std/src/path.rs"), 2076, 26)
+        }
         StdPanicSite::Iterators(IteratorsSite::MapNextNext) => (
             SiteFile::Library("library/core/src/iter/adapters/map.rs"),
             107,

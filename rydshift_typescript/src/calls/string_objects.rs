@@ -138,42 +138,33 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(iterable) => self.other_iterator(items, &iterable.ty),
             None => items,
         };
+        // The extension writes the string's place as it grows, as a panic leaves what it pushed.
         let text = self.spill("extended", receiver, &target.ty);
-        let current = js.member(js.ident(&text), ReferenceField::Value.as_str());
-        let extended = if self.holds_string_objects() {
-            let kind = arguments
-                .get(1)
-                .and_then(|iterator| yielded(&iterator.ty))
-                .as_ref()
-                .and_then(text_item);
-            let Some(kind) = kind else {
-                return self.rejected(
-                    span,
-                    "rydshift: a `String` extended with items that are not text",
-                );
-            };
-            // An array of `&str` handed by value reserves for all of its items at once.
-            let str_array = arguments.get(1).is_some_and(|iterable| {
+        let kind = arguments
+            .get(1)
+            .and_then(|iterator| yielded(&iterator.ty))
+            .as_ref()
+            .and_then(text_item);
+        let Some(kind) = kind else {
+            return self.rejected(
+                span,
+                "rydshift: a `String` extended with items that are not text",
+            );
+        };
+        // An array of `&str` handed by value reserves for all of its items at once.
+        let str_array = self.holds_string_objects()
+            && arguments.get(1).is_some_and(|iterable| {
                 matches!(
                     &iterable.ty,
                     Type::Array { element, .. }
                         if matches!(element.as_ref(), Type::Reference { pointee, .. } if **pointee == Type::Str)
                 )
             });
-            let member = if str_array { "extendStrArray" } else { kind.extender() };
-            js.call(
-                self.runtime_member(RuntimeValue::RustString, member),
-                [current, items],
-            )
-        } else {
-            js.call(
-                self.runtime_member(RuntimeValue::Str, StrMethod::Extend.as_str()),
-                [current, items],
-            )
-        };
-        let assigned = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
-        self.push(js.expr_stmt(js.assign(assigned, extended)));
-        js.undefined()
+        let member = if str_array { "extendStrArray" } else { kind.extender() };
+        js.call(
+            self.runtime_member(self.string_namespace(), member),
+            [js.ident(&text), items],
+        )
     }
 
     /// `From::from` that makes a `String` held as an object, or a byte vector of one, which
@@ -296,7 +287,6 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-/// What collecting a `String` takes each item as: `Chars`, `Strs` or `Strings`.
 /// How a string is collected: by the runtime's string object's own collector, or as text by the
 /// runtime's collector of what its items are, inside an option's or a result's where it is one.
 pub(crate) enum StringCollect {
@@ -309,8 +299,8 @@ pub(crate) enum StringCollect {
 #[derive(Clone, Copy)]
 enum TextItems {
     Chars,
-    /// Text, or a box of it.
     Strs,
+    Boxes,
     Strings,
     Cows,
 }
@@ -321,17 +311,20 @@ impl TextItems {
         match self {
             TextItems::Chars => "Chars",
             TextItems::Strs => "Strs",
+            TextItems::Boxes => "Boxes",
             TextItems::Strings => "Strings",
             TextItems::Cows => "Cows",
         }
     }
 
-    /// The string object's `Extend` of them: a cow's is text's.
+    /// The string's `Extend` of them, of the object or of the text: each its own impl's.
     const fn extender(self) -> &'static str {
         match self {
             TextItems::Chars => "extendChars",
-            TextItems::Strs | TextItems::Cows => "extendStrs",
+            TextItems::Strs => "extendStrs",
+            TextItems::Boxes => "extendBoxes",
             TextItems::Strings => "extendStrings",
+            TextItems::Cows => "extendCows",
         }
     }
 
@@ -340,6 +333,7 @@ impl TextItems {
         match self {
             TextItems::Chars => "collectStringChars",
             TextItems::Strs => "collectString",
+            TextItems::Boxes => "collectStringBoxes",
             TextItems::Strings => "collectStringStrings",
             TextItems::Cows => "collectStringCows",
         }
@@ -351,7 +345,7 @@ fn text_item(item: &Type) -> Option<TextItems> {
         Type::Char => Some(TextItems::Chars),
         Type::Str => Some(TextItems::Strs),
         Type::Std(StdType::String, _) => Some(TextItems::Strings),
-        Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => Some(TextItems::Strs),
+        Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => Some(TextItems::Boxes),
         Type::Std(StdType::Cow, parts)
             if matches!(parts.as_slice(), [Type::Str, Type::Std(StdType::String, _)]) =>
         {

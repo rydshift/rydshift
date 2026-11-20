@@ -437,3 +437,8 @@ export function DebugBinaryHeap<T>(element: Debug<T>): Debug<BinaryHeap<T>> {
 export function DefaultBinaryHeap<T>(order: PartialOrd<T>, layout?: SortLayout): Default<BinaryHeap<T>> {
   return { default: () => newBinaryHeap(order, layout) };
 }
+
+/** `extend_reserve`: `reserve`, of a heap that keeps its elements' layout. */
+export function extendReserve<T>(heap: BinaryHeap<T>, additional: number): undefined {
+  return reserve(heap, additional, undefined);
+}

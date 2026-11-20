@@ -89,7 +89,11 @@ export {
 	ceilCharBoundary,
 	splitAt,
 	splitAtChecked,
-	extend,
+	extendChars,
+	extendStrs,
+	extendBoxes,
+	extendStrings,
+	extendCows,
 } from "../mutation.ts";
 export {
 	PartialEqStr as PartialEq,

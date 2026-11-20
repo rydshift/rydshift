@@ -90,10 +90,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     iterated,
                     self.js.call(self.runtime(RuntimeValue::Deref), [target]),
                     self.js.array(records),
+                    self.glues_of(&item_fields),
                 ],
             );
         }
-        // `()` extends by units, each of which it takes and drops, as collecting them does.
+        // `()` extends by units, each of which its `for_each` takes and drops.
         if function == VecFunction::Extend
             && arguments
                 .first()
@@ -107,7 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .js
                 .call(self.runtime_member(RuntimeValue::Iter, "from"), [items]);
             let collected = self.js.call(
-                self.runtime_member(RuntimeValue::Iter, IterMethod::CollectUnit.as_str()),
+                self.runtime_member(RuntimeValue::Iter, IterMethod::ExtendUnit.as_str()),
                 [iterated],
             );
             return if is_inert(&target) {
@@ -178,6 +179,10 @@ impl<'a> TsCodegen<'_, 'a> {
         // A mutable borrow of an element that is an object is the object itself.
         let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
         let method = match function {
+            // The resolver makes each a call of the impl's record.
+            VecFunction::ExtendOne | VecFunction::ExtendReserve => {
+                return self.rejected(span, "rydshift: this method dispatches before its impl");
+            }
             // A vector's capacity follows `RawVec`'s growth, which the runtime keeps beside it.
             VecFunction::Capacity => VecMethod::Capacity,
             VecFunction::ShrinkToFit => VecMethod::ShrinkToFit,
@@ -413,6 +418,8 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::Remove
         | VecFunction::SwapRemove
         | VecFunction::Extend
+        | VecFunction::ExtendOne
+        | VecFunction::ExtendReserve
         | VecFunction::ExtendFromSlice
         | VecFunction::SplitOff
         | VecFunction::Capacity

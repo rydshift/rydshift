@@ -15,6 +15,7 @@ import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import {
 	BTREE_MAP_PARTIAL_CMP_KEY,
+	BTREE_SET_EXTEND_FOR_EACH,
 	BTREE_SET_FROM_ITER_LT,
 	BTREE_SET_GET_OR_INSERT_WITH_EQ,
 } from "../../lang/std-locations.ts";
@@ -48,9 +49,9 @@ import { CloneBTreeMap, PartialEqBTreeMap } from "../btree-map/records.ts";
 import { keyAt } from "../btree-map/tree/node.ts";
 import { map } from "../../iter/adapters.ts";
 import { of, uncounted } from "../../iter/sources.ts";
-import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
+import { debugSet as debugSetFormatter, entriesDebugSet, finishDebugList } from "../../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
-import { consume } from "../../iter/consume.ts";
+import { consumeForEach } from "../../iter/consume.ts";
 
 export class BTreeSet<T> implements Iterable<T> {
   constructor(
@@ -187,9 +188,9 @@ export function retain<T>(self: BTreeSet<T>, predicate: (value: T) => boolean, d
 }
 
 export function extend<T>(self: BTreeSet<T>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {
-  return consume(values, (value) => {
+  return consumeForEach(values, (value) => {
     insert(self, value, dropValue);
-  });
+  }, BTREE_SET_EXTEND_FOR_EACH);
 }
 
 export function range<T>(self: BTreeSet<T>, bounds: RangeBounds<T>, order: PartialOrd<T>, equal: PartialEq<T>): UncountedIter<T> {
@@ -279,7 +280,7 @@ export function DebugBTreeSet<T>(element: Debug<T>): Debug<BTreeSet<T>> {
   return {
     fmt: (set, formatter: Formatter) => {
       const builder = debugSetFormatter(formatter);
-      entriesDebugList(builder, set, element);
+      entriesDebugSet(builder, set, element);
       finishDebugList(builder);
     },
   };

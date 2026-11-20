@@ -147,7 +147,7 @@ export {
 	ArrayDefault,
 } from "../records.ts";
 export { dropEach } from "../element.ts";
-export { reserve, reserveExact, shrinkTo, shrinkToFit, tryReserve, tryReserveExact, withCapacity } from "../room.ts";
+export { extendReserve, reserve, reserveExact, shrinkTo, shrinkToFit, tryReserve, tryReserveExact, withCapacity } from "../room.ts";
 export { adopt, capacity, made } from "../capacity.ts";
 export { arrayMutOfSlice, arrayOfOwned, arrayOfSlice, arrayRefOfSlice, rcArrayOfSlice } from "../arrays.ts";
 export {

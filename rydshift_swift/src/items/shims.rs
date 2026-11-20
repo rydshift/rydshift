@@ -8,7 +8,7 @@ use rydshift_ir::item::{CallerKind, RequirementCaller};
 use super::names::shim_name;
 use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement, Type,
 };
@@ -85,6 +85,35 @@ fn declared_function(
             member
         }
     }))
+}
+
+/// The member that meets `ExtendWitness`'s `extendOne`, which is handed what drops the item where
+/// Rust's default leaves it, for `adapter`, an impl's own `extend_one`, which takes the item.
+pub(super) fn dropping_overload(adapter: &Declaration) -> Option<Declaration> {
+    let (function, wrapped) = declared_function(adapter)?;
+    let arguments = forwarded(&function.params);
+    let item = function.params.get(1)?.ty.clone();
+    let mut params = function.params.clone();
+    params.push(Param {
+        escaping: true,
+        label: None,
+        name: "dropItem".to_owned(),
+        ty: Type::Named {
+            path: vec!["Swift".to_owned(), "Optional".to_owned()],
+            arguments: vec![Type::Function {
+                params: vec![item],
+                throws: Some(Box::new(panic_type())),
+                output: Box::new(Type::unit()),
+            }],
+        },
+        inout: false,
+    });
+    Some(wrapped(forwarding(
+        function,
+        function.name.clone(),
+        params,
+        arguments,
+    )))
 }
 
 /// The member that meets a requirement of the runtime's protocol which takes the caller's

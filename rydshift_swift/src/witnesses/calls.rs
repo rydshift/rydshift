@@ -52,6 +52,8 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::Sum => "sum",
         StdTraitMethodName::Product => "product",
         StdTraitMethodName::Extend => "extend",
+        StdTraitMethodName::ExtendOne => "extendOne",
+        StdTraitMethodName::ExtendReserve => "extendReserve",
         StdTraitMethodName::Source => "source",
         StdTraitMethodName::Write(Written::Arguments) => "writeFmt",
         StdTraitMethodName::Write(Written::Text) => "writeStr",
@@ -116,7 +118,9 @@ fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::Extend
         | StdTraitMethodName::Sum
         | StdTraitMethodName::Product => true,
-        StdTraitMethodName::From
+        StdTraitMethodName::ExtendOne
+        | StdTraitMethodName::ExtendReserve
+        | StdTraitMethodName::From
         | StdTraitMethodName::Into
         | StdTraitMethodName::Deref
         | StdTraitMethodName::DerefMut
@@ -201,6 +205,12 @@ impl<'ir> Lowering<'ir, '_> {
         {
             // `report` is every impl's witness's, the standard library's among them.
             (proof, name)
+        } else if matches!(
+            method,
+            StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve
+        ) {
+            // Every impl's witness has its `extend_one` and `extend_reserve`, or Rust's defaults.
+            (proof, name)
         } else if matches!(proof.source, ProofSource::Vtable { .. })
             && matches!(
                 method,
@@ -261,8 +271,12 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // A witness takes its reader or writer as a `MutRef`, and a `&mut` of an object of the
         // runtime's is the object.
-        let in_place_writer =
-            reads_or_writes(method) && call.type_arguments.first().is_some_and(changed_in_place);
+        let in_place_writer = (reads_or_writes(method)
+            || matches!(
+                method,
+                StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve
+            ))
+            && call.type_arguments.first().is_some_and(changed_in_place);
         // A `&mut` of a trait object is the object, as one of an object of the runtime's that
         // changes in place is.
         let in_place_view = (matches!(method, StdTraitMethodName::View(view) if view.mutable())
@@ -303,6 +317,18 @@ impl<'ir> Lowering<'ir, '_> {
             values.push(SwiftExpression::Metatype(
                 self.module.witness_type(taken, span)?,
             ));
+        }
+        // Rust's default `extend_one` hands the item to an `extend` that may leave it to drop.
+        if method == StdTraitMethodName::ExtendOne {
+            let item = proof.trait_ref.arguments.first();
+            let glued = match item {
+                Some(item) => self.module.has_glue(item, span)?,
+                None => false,
+            };
+            values.push(match item.filter(|_| glued) {
+                Some(item) => self.module.dropping_closure(item, span)?,
+                None => SwiftExpression::Literal(Literal::Nil),
+            });
         }
         // Generic code hands `to_owned` no drop of what a clone that panics leaves made: the
         // witnesses it is handed have nothing to drop there.

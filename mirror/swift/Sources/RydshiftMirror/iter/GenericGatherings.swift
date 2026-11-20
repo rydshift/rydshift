@@ -20,7 +20,8 @@ extension Iter {
         let acceptedPlace = MutRef(get: { accepted }, set: { (value: Making.Value) in accepted = value })
         let rejectedPlace = MutRef(get: { rejected }, set: { (value: Making.Value) in rejected = value })
         do throws(Panic) {
-            try forEach { (item: Item) throws(Panic) in
+            // Rust's `partition` folds, whatever `for_each` the impl writes.
+            try fold((), at: StdLocations.current.iterators.iteratorPartitionFold) { (_: Void, item: Item) throws(Panic) in
                 let place = try guarding(item, { () throws(Panic) in try predicate(item) })
                     ? acceptedPlace : rejectedPlace
                 try Extending.extendOne(place, item, dropItem)
@@ -68,9 +69,14 @@ extension Iter {
         let leftPlace = MutRef(get: { left }, set: { (value: LeftMaking.Value) in left = value })
         let rightPlace = MutRef(get: { right }, set: { (value: RightMaking.Value) in right = value })
         do throws(Panic) {
-            // As Rust's `Extend` of a pair of collections: the hint asked, then one fold.
-            _ = try sizeHint(at: StdLocations.current.iterators.iteratorUnzipSizeHint)
-            try fold((), at: StdLocations.current.iterators.iteratorUnzipFold) { (_: Void, pair: (Left, Right)) throws(Panic) in
+            // As Rust's `default_extend` of the pair: each reserves for the hint's lower bound,
+            // then a `for_each` hands each its part of every item.
+            let lower = try sizeHint(at: StdLocations.current.iterators.tupleExtendSizeHint).0
+            if lower > 0 {
+                try LeftExtending.extendReserve(leftPlace, lower)
+                try RightExtending.extendReserve(rightPlace, lower)
+            }
+            try forEach({ (pair: (Left, Right)) throws(Panic) in
                 do throws(Panic) {
                     try LeftExtending.extendOne(leftPlace, pair.0, dropLeftItem)
                 } catch let panic {
@@ -78,7 +84,7 @@ extension Iter {
                     throw panic
                 }
                 try RightExtending.extendOne(rightPlace, pair.1, dropRightItem)
-            }
+            }, at: StdLocations.current.iterators.tupleExtendForEach)
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in
                 try Panics.withCleanup({ () throws(Panic) in try drop() }) { () throws(Panic) in

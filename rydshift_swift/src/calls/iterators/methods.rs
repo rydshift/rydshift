@@ -1,7 +1,7 @@
 //! Each adapter and consumer of `Iterator`, a method of the runtime's `Iter` on the iterator it
 //! is called on.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -401,27 +401,44 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let Some(item) = iterable_item(receiver) else {
-            self.module.error(
-                span,
-                "rydshift: a gathering iterator method without its item",
-            );
-            return None;
+        // What each output takes: the receiver's item, or its part, or, of an iterator of the
+        // program's, what the output's `Extend` proof takes.
+        let extended_item = |ty: &Type| {
+            call.proofs
+                .iter()
+                .find(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend)
+                        && proof.trait_ref.self_ty == *ty
+                })
+                .and_then(|proof| proof.trait_ref.arguments.first())
+                .cloned()
         };
-        let items: [&Type; 2] = if function == IterFunction::Partition {
-            [&item, &item]
-        } else {
-            let Type::Tuple(parts) = &item else {
+        let items: [Type; 2] = match iterable_item(receiver) {
+            Some(item) if function == IterFunction::Partition => [item.clone(), item],
+            Some(Type::Tuple(parts)) => {
+                let [left_item, right_item] = parts.as_slice() else {
+                    self.module
+                        .error(span, "rydshift: an unzip without a pair item");
+                    return None;
+                };
+                [left_item.clone(), right_item.clone()]
+            }
+            Some(_) => {
                 self.module
                     .error(span, "rydshift: an unzip without a pair item");
                 return None;
-            };
-            let [left_item, right_item] = parts.as_slice() else {
-                self.module
-                    .error(span, "rydshift: an unzip without a pair item");
-                return None;
-            };
-            [left_item, right_item]
+            }
+            None => {
+                let (Some(left_item), Some(right_item)) = (extended_item(left), extended_item(right))
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a gathering output without its `Extend` impl",
+                    );
+                    return None;
+                };
+                [left_item, right_item]
+            }
         };
         let witnesses = |ty: &Type, extended: &Type| -> Option<[SwiftExpression; 2]> {
             let Some(making) = trait_proof(&call.proofs, StdTrait::Default, ty) else {
@@ -444,8 +461,9 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::Metatype(self.module.witness_type(extending, span)?),
             ])
         };
-        let [left_making, left_extending] = witnesses(left, items[0])?;
-        let [right_making, right_extending] = witnesses(right, items[1])?;
+        let [left_item, right_item] = &items;
+        let [left_making, left_extending] = witnesses(left, left_item)?;
+        let [right_making, right_extending] = witnesses(right, right_item)?;
         let nil = || SwiftExpression::Literal(Literal::Nil);
         let dropping = |ty: &Type| -> Option<SwiftExpression> {
             Some(self.glue_drop(ty, span)?.unwrap_or_else(nil))
@@ -460,8 +478,8 @@ impl<'ir> Lowering<'ir, '_> {
                 right_extending,
                 dropping(left)?,
                 dropping(right)?,
-                dropping(items[0])?,
-                dropping(items[1])?,
+                dropping(left_item)?,
+                dropping(right_item)?,
             ])
         }
     }

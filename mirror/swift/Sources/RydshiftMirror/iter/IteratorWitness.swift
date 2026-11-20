@@ -65,6 +65,7 @@ public protocol IteratorWitness: IteratorProvidedWitness {
         _ iterator: MutRef<Value>, _ mapper: (Item) throws(Panic) -> Mapped?, at location: Location
     ) throws(Panic) -> Mapped?
     static func sizeHint(_ iterator: Value, at location: Location) throws(Panic) -> SizeHint
+    static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>, at location: Location) throws(Panic)
     static func any(
         _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
     ) throws(Panic) -> Swift.Bool
@@ -152,6 +153,13 @@ extension IteratorWitness {
         _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
     ) throws(Panic) -> Item? {
         try find(iterator, predicate)
+    }
+
+    /// An impl whose own `for_each` tracks no caller is handed no location.
+    public static func forEach(
+        _ iterator: Value, _ visitor: Owning<Item, Void>, at location: Location
+    ) throws(Panic) {
+        try forEach(iterator, visitor)
     }
 
     /// An impl whose own `all` tracks no caller is handed no location.

@@ -14,8 +14,6 @@ import {
 	ITERATOR_REDUCE_NEXT,
 	ITERATOR_RPOSITION_LEN,
 	ITERATOR_RPOSITION_TRY_RFOLD,
-	ITERATOR_UNZIP_FOLD,
-	ITERATOR_UNZIP_SIZE_HINT,
 } from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { grownByOne, made, reserved } from "../vec/capacity.ts";
@@ -45,70 +43,6 @@ import {
   type SumOps,
 } from "./iter.ts";
 import { of } from "./sources.ts";
-
-type DynamicExtend = {
-  extend: (value: unknown, iterable: unknown[], record: typeof singletonRecord) => undefined;
-};
-
-const singletonRecord = {
-  intoIter: (values: unknown[]) => of(values),
-  intoIter_0: {
-    next: (iterator: Iter<unknown>) => iterator.next(),
-    sizeHint: (iterator: Iter<unknown>) => iterator.sizeHint(),
-  },
-};
-
-function isDynamicExtend(value: unknown): value is DynamicExtend {
-  return typeof value === "object" && value !== null && "extend" in value && typeof value.extend === "function";
-}
-
-function dynamicExtend(value: unknown): DynamicExtend {
-  if (isDynamicExtend(value)) return value;
-  throw new TypeError("an `Extend` record has no extend method");
-}
-
-/** `Extend` of a tuple: each field's record takes the corresponding field of every item. */
-export function extendTuple<T extends unknown[]>(self: Iter<T>, target: unknown[] | Ref<unknown[]>, records: readonly unknown[]): undefined {
-  const values = deref(target);
-  forEach(self, (item) => {
-    for (let index = 0; index < records.length; index += 1) {
-      const current = values[index];
-      const place = cell(current);
-      dynamicExtend(records[index]).extend(place, [item[index]], singletonRecord);
-      values[index] = place.v;
-    }
-  });
-}
-
-/** `FromIterator` of a tuple: its defaults, extended field by field. */
-export function collectTuple<O extends unknown[], I extends unknown[] = unknown[]>(self: Iter<I>, target: O, records: readonly unknown[]): O {
-  extendTuple(self, target, records);
-  return target;
-}
-
-/** `Iterator::partition` into the two defaulted collections selected by its `Extend` records. */
-export function partitionInto<O extends [unknown, unknown], T>(
-  self: Iter<T>, predicate: (value: T) => boolean, target: O, records: readonly unknown[],
-  dropItem?: (value: T) => void, dropLeft?: (value: O[0]) => void,
-  dropRight?: (value: O[1]) => void,
-): O {
-  try {
-    forEach(self, (value) => {
-      const accepts = lend(value, (held) => self.release(held, dropItem), predicate);
-      const index = accepts ? 0 : 1;
-      const place = cell(target[index]);
-      dynamicExtend(records[index]).extend(place, [value], singletonRecord);
-      target[index] = place.v;
-    });
-  } catch (error) {
-    unwinding(error, () => withCleanup(
-      () => dropRight?.(target[1]),
-      () => dropLeft?.(target[0]),
-    ));
-    throw error;
-  }
-  return target;
-}
 
 /**
  * Drops an item that a method consumed without handing it on: with the glue the caller
@@ -167,8 +101,9 @@ export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => 
   return some(self.fold(unwrapSome(first), reducer, undefined, stdAt(ITERATOR_REDUCE_FOLD)));
 }
 
-export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefined {
-  if (self.ownForEach(visitor)) return undefined;
+/** `for_each`: the impl's own, handed `at` where the library calls it, or Rust's default, a fold. */
+export function forEach<T>(self: Iter<T>, visitor: (value: T) => void, at?: Location): undefined {
+  if (self.ownForEach(visitor, at)) return undefined;
   self.fold(undefined, (_unit, value) => {
     visitor(value);
     return undefined;
@@ -280,8 +215,11 @@ export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: ProductO
   return foldOk(self, numeric.productIdentity, (total, value) => numeric.mul(total, value, at));
 }
 
-/** A panic of `predicate` drops the item it was lent, then what `self` still holds, then the two collections, the second first, as Rust unwinds the fold and then `partition`. */
-/** Each vector is made empty and pushed to, as `Extend::extend_one` pushes, grown as `RawVec` grows. */
+/**
+ * Each vector is made empty and pushed to, as `Extend::extend_one` pushes, grown as `RawVec`
+ * grows. A panic of `predicate` drops the item it was lent, then what `self` still holds, then the
+ * two collections, the second first, as Rust unwinds the fold and then `partition`.
+ */
 export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void, layout?: SortLayout): [T[], T[]] {
   const accepted: T[] = made([], layout, 0);
   const rejected: T[] = made([], layout, 0);
@@ -301,31 +239,6 @@ export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dr
     throw error;
   }
   return [accepted, rejected];
-}
-
-/** `Extend` of a pair of vectors: each reserves for the hint's lower bound, then is pushed to. */
-export function unzip<A, B>(self: Iter<[A, B]>, leftLayout?: SortLayout, rightLayout?: SortLayout): [A[], B[]] {
-  const left: A[] = made([], leftLayout, 0);
-  const right: B[] = made([], rightLayout, 0);
-  // As Rust's `Extend` of a pair of collections: the hint reserved for, then one fold.
-  const lower = self.sizeHint(stdAt(ITERATOR_UNZIP_SIZE_HINT))[0];
-  if (lower > 0) {
-    reserved(left, lower);
-    reserved(right, lower);
-  }
-  self.fold(undefined, (_unit, pair) => {
-    grownByOne(left);
-    left.push(pair[0]);
-    grownByOne(right);
-    right.push(pair[1]);
-    return undefined;
-  }, undefined, stdAt(ITERATOR_UNZIP_FOLD));
-  return [left, right];
-}
-
-export function unzipWith<A, B, C, D>(self: Iter<[A, B]>, leftCollector: (values: Iter<A>) => C, rightCollector: (values: Iter<B>) => D): [C, D] {
-  const [left, right] = unzip(self);
-  return [leftCollector(of(left)), rightCollector(of(right))];
 }
 
 export function tryFoldOption<T, U>(

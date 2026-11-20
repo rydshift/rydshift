@@ -1,8 +1,14 @@
 // `fmt::DebugStruct`, `DebugTuple`, `DebugList`, `DebugSet` and `DebugMap`, as Rust's write them:
 // each part written as it comes, and under `{:#?}` each field through a `PadAdapter`.
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
-import { stdAt } from "../lang/std-site.ts";
-import { DEBUG_MAP, DEBUG_STRUCT_FIELDS_FINISH } from "../lang/std-locations.ts";
+import { stdAt, type StdSite } from "../lang/std-site.ts";
+import {
+	DEBUG_LIST_ENTRIES_NEXT,
+	DEBUG_MAP,
+	DEBUG_MAP_ENTRIES_NEXT,
+	DEBUG_SET_ENTRIES_NEXT,
+	DEBUG_STRUCT_FIELDS_FINISH,
+} from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
 import { consume } from "../iter/consume.ts";
 import { failed, type FmtResult, Formatter, type FormatSink, OK_UNIT, outcome, pretty, written, writeStrFormatter } from "./fmt.ts";
@@ -227,13 +233,22 @@ export function entryDebugList<T>(self: DebugList, value: T, record?: Debug<T>):
 
 /** Writes each value; one taken by value is dropped with `dropValue` once written, or as a panic unwinds out of its write. */
 export function entriesDebugList<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>, dropValue?: (value: T) => void): DebugList {
+	return entriesStepped(self, values, DEBUG_LIST_ENTRIES_NEXT, record, dropValue);
+}
+
+/** A set's `entries`, which steps its iterator at a site of its own. */
+export function entriesDebugSet<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>, dropValue?: (value: T) => void): DebugList {
+	return entriesStepped(self, values, DEBUG_SET_ENTRIES_NEXT, record, dropValue);
+}
+
+function entriesStepped<T>(self: DebugList, values: Iterable<T>, site: StdSite, record?: Debug<T>, dropValue?: (value: T) => void): DebugList {
 	consume(values, (value) => {
 		try {
 			entryDebugList(self, value, record);
 		} finally {
 			dropValue?.(value);
 		}
-	});
+	}, undefined, site);
 	return self;
 }
 
@@ -327,7 +342,7 @@ export function entriesDebugMap<K, V>(
 		} finally {
 			dropEntry?.(entry);
 		}
-	});
+	}, undefined, DEBUG_MAP_ENTRIES_NEXT);
 	return self;
 }
 

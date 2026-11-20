@@ -32,6 +32,9 @@ pub enum VecFunction {
     Drain,
     Splice,
     Extend,
+    /// `Extend::extend_one` and `extend_reserve`, which the resolver makes calls of the impl's.
+    ExtendOne,
+    ExtendReserve,
     ExtendFromSlice,
     SplitOff,
     FromElem,
@@ -90,6 +93,8 @@ impl VecFunction {
             "alloc::vec::Vec::drain" => Self::Drain,
             "alloc::vec::Vec::splice" => Self::Splice,
             "core::iter::traits::collect::Extend::extend" => Self::Extend,
+            "core::iter::traits::collect::Extend::extend_one" => Self::ExtendOne,
+            "core::iter::traits::collect::Extend::extend_reserve" => Self::ExtendReserve,
             "alloc::vec::Vec::extend_from_slice" => Self::ExtendFromSlice,
             "alloc::vec::Vec::split_off" => Self::SplitOff,
             "alloc::vec::from_elem" => Self::FromElem,

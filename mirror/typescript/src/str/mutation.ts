@@ -1,13 +1,25 @@
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import { stdAt } from "../lang/std-site.ts";
-import { STR_SPLIT_AT } from "../lang/std-locations.ts";
+import { stdAt, type StdSite } from "../lang/std-site.ts";
+import {
+	STRING_EXTEND_BOXES_FOR_EACH,
+	STRING_EXTEND_CHARS_FOR_EACH,
+	STRING_EXTEND_COWS_FOR_EACH,
+	STRING_EXTEND_SIZE_HINT,
+	STRING_EXTEND_STRINGS_FOR_EACH,
+	STRING_EXTEND_STRS_FOR_EACH,
+	STR_SPLIT_AT,
+} from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { Iter } from "../iter/iter.ts";
 import type { RangeBounds } from "../ops/range.ts";
 import { chars } from "./iterators.ts";
-import { consume } from "../iter/consume.ts";
+import { consumeForEach } from "../iter/consume.ts";
+import { owning } from "../iter/iter.ts";
+import { from } from "../iter/sources.ts";
+import type { Ref } from "../lang/ref.ts";
+import type { Cow } from "../borrow/cow.ts";
 import { sliceRange as checkedSliceRange } from "../slice/range.ts";
 import type { Integer } from "../num/integer/spec.ts";
 import { textLength, utf16IndexFromByte } from "./utf8.ts";
@@ -179,10 +191,26 @@ export function splitAtChecked(
   ]);
 }
 
-export function extend(value: string, values: Iterable<string>): string {
-  let result = value;
-  consume(values, (item) => {
-    result += item;
-  });
-  return result;
+/**
+ * `Extend<char>`: the hint asked, as Rust's reserves for it, then each pushed by a `for_each`,
+ * into the string's place as it grows.
+ */
+export function extendChars(place: Ref<string>, items: Iterable<string>): undefined {
+  const iterator = from(items);
+  owning(iterator, () => iterator.sizeHint(stdAt(STRING_EXTEND_SIZE_HINT)));
+  return consumeForEach(iterator, (character) => {
+    place.v += character;
+  }, STRING_EXTEND_CHARS_FOR_EACH);
 }
+
+/** Each part of text pushed by a `for_each`, which the impl of its kind calls at `site`. */
+function extendTexts(place: Ref<string>, items: Iterable<string | Cow<string, string>>, site: StdSite): undefined {
+  return consumeForEach(items, (part) => {
+    place.v += typeof part === "string" ? part : part[0];
+  }, site);
+}
+
+export const extendStrs = (place: Ref<string>, items: Iterable<string>): undefined => extendTexts(place, items, STRING_EXTEND_STRS_FOR_EACH);
+export const extendBoxes = (place: Ref<string>, items: Iterable<string>): undefined => extendTexts(place, items, STRING_EXTEND_BOXES_FOR_EACH);
+export const extendStrings = (place: Ref<string>, items: Iterable<string>): undefined => extendTexts(place, items, STRING_EXTEND_STRINGS_FOR_EACH);
+export const extendCows = (place: Ref<string>, items: Iterable<Cow<string, string>>): undefined => extendTexts(place, items, STRING_EXTEND_COWS_FOR_EACH);

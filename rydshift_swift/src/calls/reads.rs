@@ -120,6 +120,8 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
+            | StdTraitMethodName::ExtendOne
+            | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::Source
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)

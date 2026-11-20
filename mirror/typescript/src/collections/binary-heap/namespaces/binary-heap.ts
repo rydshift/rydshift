@@ -17,6 +17,7 @@ export {
 	newBinaryHeap as new,
 	withCapacity,
 	reserve,
+	extendReserve,
 	reserveExact,
 	tryReserve,
 	tryReserveExact,

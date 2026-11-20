@@ -170,6 +170,13 @@ extension Iter {
         try forEachImpl(visitor)
     }
 
+    /// `for_each` where the standard library calls it, which an impl's own that tracks its caller
+    /// reports.
+    public func forEach(_ visitor: (Item) throws(Panic) -> Void, at location: Location) throws(Panic) {
+        if let exchange { return try exchange.forEach(visitor, at: location) }
+        try forEachImpl(visitor, at: location)
+    }
+
     public func rfold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
@@ -331,6 +338,9 @@ private final class ExchangedIter<Item>: Iter<Item> {
     }
     override func forEachImpl(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
         try originalThrowing { () throws(Panic) -> Void in try source.forEachImpl(visitor) }
+    }
+    override func forEachImpl(_ visitor: (Item) throws(Panic) -> Void, at location: Location) throws(Panic) {
+        try originalThrowing { () throws(Panic) -> Void in try source.forEachImpl(visitor, at: location) }
     }
     override func foldImpl<Accumulated>(_ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated {
         try originalThrowing { () throws(Panic) -> Accumulated in try source.foldImpl(initial, folder) }

@@ -6,7 +6,13 @@
 import { LITERAL, panic } from "../../lang/panic.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import { stdAt } from "../../lang/std-site.ts";
-import { LINKED_LIST_CONTAINS_ELEMENT, LINKED_LIST_REMOVE, LINKED_LIST_SPLIT_OFF } from "../../lang/std-locations.ts";
+import {
+	LINKED_LIST_CONTAINS_ELEMENT,
+	LINKED_LIST_EXTEND_FOR_EACH,
+	LINKED_LIST_REMOVE,
+	LINKED_LIST_SPLIT_OFF,
+} from "../../lang/std-locations.ts";
+import { consumeForEach } from "../../iter/consume.ts";
 import type { PartialEq } from "../../lang/traits.ts";
 import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
@@ -235,11 +241,10 @@ export function retain<T>(list: LinkedList<T>, keep: (value: T) => boolean, drop
 	return retainMut(list, (value) => keep(value.v), dropElement);
 }
 
-/** `extend`: each value pushed at the back; a list given whole is appended. */
+/** `extend`: each value pushed at the back by a `for_each`; a list given whole is appended. */
 export function extend<T>(list: LinkedList<T>, values: Iterable<T>): undefined {
 	if (values instanceof LinkedList) return append(list, values);
-	for (const value of values) pushBack(list, value);
-	return undefined;
+	return consumeForEach(values, (value) => pushBack(list, value), LINKED_LIST_EXTEND_FOR_EACH);
 }
 
 /** `FromIterator` and `From` of an array: an empty list extended. */

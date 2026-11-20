@@ -320,6 +320,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Sum
                 | StdTraitMethodName::Product
                 | StdTraitMethodName::Extend
+                | StdTraitMethodName::ExtendOne
+                | StdTraitMethodName::ExtendReserve
                 | StdTraitMethodName::TypeId
                 | StdTraitMethodName::Source
                 | StdTraitMethodName::Hasher(_)

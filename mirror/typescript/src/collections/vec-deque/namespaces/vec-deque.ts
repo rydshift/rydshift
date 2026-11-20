@@ -23,6 +23,7 @@ export {
 	newVecDeque as new,
 	withCapacity,
 	reserve,
+	extendReserve,
 	reserveExact,
 	tryReserve,
 	tryReserveExact,

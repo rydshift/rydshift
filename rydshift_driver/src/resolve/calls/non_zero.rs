@@ -185,6 +185,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
+            | StdTraitMethodName::ExtendOne
+            | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)

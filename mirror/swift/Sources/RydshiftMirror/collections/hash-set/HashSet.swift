@@ -169,6 +169,11 @@ public final class HashSet<T, S> {
         try values.drop()
     }
 
+    /// `extend_reserve`: its map's.
+    public func extendReserve(_ additional: Swift.UInt, _ drops: EntryDrops<T, ()> = .none) throws(Panic) {
+        try map.extendReserve(additional, drops)
+    }
+
     /// The values not in `other`, each asked of it as the iterator reaches it.
     public func difference(_ other: HashSet<T, S>) -> FilterIter<T> {
         FilterIter(iter()) { (value: T) throws(Panic) in !(try other.contains(value)) }
@@ -229,7 +234,7 @@ extension HashSet {
         public typealias Value = HashSet<T, S>
 
         public static func fmt(_ value: HashSet<T, S>, _ formatter: Formatter) throws(Panic) -> FmtResult {
-            let set = try DebugList(formatter, open: "{", close: "}")
+            let set = try DebugList(formatter, open: "{", close: "}", entries: StdLocations.current.iterators.debugSetEntriesNext)
             for entry in value.map.entries {
                 try set.entry(DynDebug { (inner) throws(Panic) -> FmtResult in try Element.fmt(entry.key, inner) })
             }

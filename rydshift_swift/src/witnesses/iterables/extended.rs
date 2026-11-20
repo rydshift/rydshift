@@ -12,6 +12,27 @@ use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
+    /// The witness of a tuple's `Extend`: each field's `witnesses`, beside the glue of its part of
+    /// an item, of the types `parts`.
+    pub(crate) fn tuple_extend_type(
+        &self,
+        witnesses: Vec<SwiftType>,
+        parts: &[Type],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let fields = witnesses
+            .into_iter()
+            .zip(parts)
+            .map(|(witness, part)| {
+                Some(runtime_type(
+                    Runtime::ExtendedField,
+                    vec![witness, self.drop_glue_type(part, span)?],
+                ))
+            })
+            .collect::<Option<Vec<_>>>()?;
+        Some(runtime_type(Runtime::TupleExtend, fields))
+    }
+
     /// The witness of the standard library's `Extend` that `proof` selects. One of borrows of
     /// `Copy` elements is the one of the elements, as Swift holds a borrow as its value.
     pub(in crate::witnesses) fn extend_witness(
@@ -97,10 +118,13 @@ impl SwiftCodegen<'_> {
                         witnesses.push(self.witness_type(nested, span)?);
                     }
                 }
+                let Type::Tuple(items) = taken else {
+                    return refused();
+                };
                 if witnesses.len() != fields.len() {
                     return refused();
                 }
-                runtime_type(Runtime::TupleExtend, witnesses)
+                self.tuple_extend_type(witnesses, items, span)?
             }
             Type::Unit => runtime_type(Runtime::Unit, Vec::new()).member("Extend", Vec::new()),
             Type::Never

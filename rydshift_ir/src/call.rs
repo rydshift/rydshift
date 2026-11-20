@@ -127,6 +127,10 @@ pub enum StdTraitMethodName {
     Sum,
     Product,
     Extend,
+    /// `Extend::extend_one` and `extend_reserve`, of any impl: the impl's own, or Rust's default
+    /// over its `extend` and one that reserves nothing.
+    ExtendOne,
+    ExtendReserve,
     /// `Any::type_id`.
     TypeId,
     /// `Error::source`.

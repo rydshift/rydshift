@@ -12,6 +12,10 @@ extension VecDeque {
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == T {
             try value.value.extend(try madeIterator(iterable, witness0))
         }
+
+        public static func extendReserve(_ value: MutRef<VecDeque<T>>, _ additional: Swift.UInt) throws(Panic) {
+            try value.value.reserve(additional)
+        }
     }
 }
 
@@ -24,6 +28,10 @@ extension BinaryHeap {
             _ value: MutRef<BinaryHeap<T>>, _ iterable: I, _ witness0: Witness0.Type
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == T {
             try value.value.extend(try madeIterator(iterable, witness0))
+        }
+
+        public static func extendReserve(_ value: MutRef<BinaryHeap<T>>, _ additional: Swift.UInt) throws(Panic) {
+            try value.value.reserve(additional)
         }
     }
 }
@@ -66,6 +74,10 @@ extension HashSet {
             try value.value.extend(
                 try madeIterator(iterable, witness0), EntryDrops(key: Glue.drop, value: nil))
         }
+
+        public static func extendReserve(_ value: MutRef<HashSet<T, S>>, _ additional: Swift.UInt) throws(Panic) {
+            try value.value.extendReserve(additional, EntryDrops(key: Glue.drop, value: nil))
+        }
     }
 }
 
@@ -83,47 +95,57 @@ extension HashMap {
                 try madeIterator(iterable, witness0),
                 EntryDrops(key: KeyGlue.drop, value: ValueGlue.drop))
         }
+
+        public static func extendReserve(_ value: MutRef<HashMap<K, V, S>>, _ additional: Swift.UInt) throws(Panic) {
+            try value.value.extendReserve(additional, EntryDrops(key: KeyGlue.drop, value: ValueGlue.drop))
+        }
     }
 }
 
 extension RustString {
+    // Each `Extend` of a string: a `for_each` of what it is handed, which each impl calls at a
+    // site of its own, characters after the hint reserves for them.
     public func extendChars(_ items: Iter<Unicode.Scalar>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            try reserve(try items.sizeHint().0)
-            try items.forEach { (character: Unicode.Scalar) throws(Panic) in try push(character) }
+            try reserve(try items.sizeHint(at: StdLocations.current.iterators.stringExtendSizeHint).0)
+            try items.forEach({ (character: Unicode.Scalar) throws(Panic) in try push(character) },
+                at: StdLocations.current.iterators.stringExtendCharsForEach)
         }
         try items.drop()
     }
 
     public func extendStrs(_ items: Iter<Str>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            try items.forEach { (part: Str) throws(Panic) in try pushStr(part) }
+            try items.forEach({ (part: Str) throws(Panic) in try pushStr(part) },
+                at: StdLocations.current.iterators.stringExtendStrsForEach)
         }
         try items.drop()
     }
 
     public func extendStrings(_ items: Iter<RustString>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            try items.forEach { (part: RustString) throws(Panic) in try pushStr(part.str) }
+            try items.forEach({ (part: RustString) throws(Panic) in try pushStr(part.str) },
+                at: StdLocations.current.iterators.stringExtendStringsForEach)
         }
         try items.drop()
     }
 
     public func extendBoxes(_ items: Iter<Box<Str>>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            try items.forEach { (part: Box<Str>) throws(Panic) in try pushStr(part.value) }
+            try items.forEach({ (part: Box<Str>) throws(Panic) in try pushStr(part.value) },
+                at: StdLocations.current.iterators.stringExtendBoxesForEach)
         }
         try items.drop()
     }
 
     public func extendCows(_ items: Iter<Cow<Str, RustString>>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            try items.forEach { (part: Cow<Str, RustString>) throws(Panic) in
+            try items.forEach({ (part: Cow<Str, RustString>) throws(Panic) in
                 switch part {
                 case .Borrowed(let borrowed): try pushStr(borrowed)
                 case .Owned(let owned): try pushStr(owned.str)
                 }
-            }
+            }, at: StdLocations.current.iterators.stringExtendCowsForEach)
         }
         try items.drop()
     }
@@ -137,6 +159,10 @@ extension RustString {
             _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == Unicode.Scalar {
             try value.value.extendChars(try madeIterator(iterable, witness0))
+        }
+
+        public static func extendReserve(_ value: MutRef<RustString>, _ additional: Swift.UInt) throws(Panic) {
+            try value.value.reserve(additional)
         }
     }
 
@@ -199,7 +225,9 @@ extension Unit {
             _ value: MutRef<Void>, _ iterable: I, _ witness0: Witness0.Type
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == Void {
             let items = try madeIterator(iterable, witness0)
-            try items.owning { () throws(Panic) in try items.forEach { (_: Void) throws(Panic) in } }
+            try items.owning { () throws(Panic) in
+                try items.forEach({ (_: Void) throws(Panic) in }, at: StdLocations.current.iterators.unitExtendForEach)
+            }
             try items.drop()
         }
     }

@@ -159,8 +159,14 @@ impl<'a> TsCodegen<'_, 'a> {
                         [iterable, owned_glue],
                     );
                 }
+                // A set's `entries` steps its iterator at a site of its own.
+                let member = if builder == DebugBuilder::Set && method == BuilderMethod::Entries {
+                    "setEntries".to_owned()
+                } else {
+                    member_case(method.name())
+                };
                 js.call(
-                    self.runtime_member(namespace, &member_case(method.name())),
+                    self.runtime_member(namespace, &member),
                     handed.into_iter().chain(records).chain(glue),
                 )
             }

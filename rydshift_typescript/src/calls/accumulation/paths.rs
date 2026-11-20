@@ -75,11 +75,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     operands.into_iter().chain(glue).collect(),
                 )
             }
+            // Each impl of `OsString`'s steps what it is handed in a `for` loop of its own.
             (_, true) => {
                 let operands = [self.extended_target(own), iterated, view];
+                let extender = if owned_items {
+                    "extendViewedOwned"
+                } else if cow_items {
+                    "extendViewedCows"
+                } else {
+                    "extendViewed"
+                };
                 call(
                     RuntimeValue::OsStr,
-                    "extendViewed",
+                    extender,
                     operands.into_iter().chain(glue).collect(),
                 )
             }

@@ -181,11 +181,14 @@ impl SwiftCodegen<'_> {
                 if defaults.len() != fields.len() || extensions.len() != fields.len() {
                     return unsupported();
                 }
+                let Type::Tuple(items) = &item else {
+                    return unsupported();
+                };
                 runtime_type(
                     Runtime::FromDefaultExtend,
                     vec![
                         runtime_type(Runtime::TupleDefault, defaults),
-                        runtime_type(Runtime::TupleExtend, extensions),
+                        self.tuple_extend_type(extensions, items, span)?,
                         self.drop_glue_type(&proof.trait_ref.self_ty, span)?,
                     ],
                 )

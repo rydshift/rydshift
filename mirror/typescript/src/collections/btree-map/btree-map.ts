@@ -38,7 +38,8 @@ import {
 import { removeKvTracking } from "./tree/remove.ts";
 import { type Compare, type SearchBound, leafEdgesSpanning, searchTree } from "./tree/search.ts";
 import { countPairs, splitOff as splitTree } from "./tree/bulk.ts";
-import { consume } from "../../iter/consume.ts";
+import { consumeForEach } from "../../iter/consume.ts";
+import { BTREE_MAP_EXTEND_FOR_EACH } from "../../lang/std-locations.ts";
 
 export class BTreeMap<K, V> implements Iterable<[K, V]> {
   root: Node<K, V> | null = null;
@@ -384,10 +385,10 @@ export function retainValue<K, V>(self: BTreeMap<K, V>, predicate: (key: K, valu
  * comparison that panics drops the pair it was inserting, then the pairs left in `entries`.
  */
 export function extend<K, V>(self: BTreeMap<K, V>, entries: Iterable<[K, V]>, drops?: EntryDrops<K, V>): undefined {
-  return consume(entries, ([key, value]) => {
+  return consumeForEach(entries, ([key, value]) => {
     const previous = insert(self, key, value, drops);
     if (previous !== null && drops?.value !== undefined) drops.value(unwrapSome<V>(previous));
-  });
+  }, BTREE_MAP_EXTEND_FOR_EACH);
 }
 
 function firstKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {

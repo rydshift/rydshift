@@ -374,6 +374,8 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
+            | StdTraitMethodName::ExtendOne
+            | StdTraitMethodName::ExtendReserve
             // Each of these is lowered by the family of what it is called on, or through its
             // witness, before this match.
             | StdTraitMethodName::IoWrite(_)

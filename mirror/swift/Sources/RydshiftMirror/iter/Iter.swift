@@ -296,7 +296,13 @@ public class Iter<Item> {
     }
 
     func forEachImpl(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
-        try fold(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
+        try fold((), at: StdLocations.current.iterators.iteratorForEachFold) {
+            (_: Void, item: Item) throws(Panic) in try visitor(item)
+        }
+    }
+
+    func forEachImpl(_ visitor: (Item) throws(Panic) -> Void, at location: Location) throws(Panic) {
+        try forEachImpl(visitor)
     }
 
     func rfoldImpl<Accumulated>(

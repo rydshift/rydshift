@@ -125,7 +125,6 @@ impl StrMethod {
             Self::From => "from",
             Self::FromChar => "fromChar",
             Self::IntoBytes => "intoBytes",
-            Self::Extend => "extend",
             Self::PartialEqStr => "PartialEqStr",
             Self::StrPartialEq => "StrPartialEq",
             Self::Unspecialized => "unspecialized",
@@ -279,7 +278,6 @@ pub enum StrMethod {
     /// The byte vector a `String` hands its buffer to.
     IntoBytes,
     /// Text with each of an iterable's items appended.
-    Extend,
     /// `String == str` and `str == String`, of a `String` held as an object.
     PartialEqStr,
     StrPartialEq,

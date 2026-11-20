@@ -58,6 +58,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let mut defaults = Vec::with_capacity(fields.len());
         let mut extensions = Vec::with_capacity(fields.len());
+        let mut parts = Vec::with_capacity(fields.len());
         for field in fields {
             let default = impls.iter().find(|proof| {
                 proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default)
@@ -73,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     "rydshift: this impl of a standard trait is not generated",
                 );
             };
+            parts.extend(extension.trait_ref.arguments.first().cloned());
             let (Some(default), Some(extension)) = (
                 self.trait_record(default, span),
                 self.trait_record(extension, span),
@@ -91,7 +93,13 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.call_typed(
                 self.runtime_member(RuntimeValue::Iter, IterMethod::CollectTuple.as_str()),
                 vec![self.compile_type(output)],
-                [receiver, target, records],
+                [
+                    receiver,
+                    target,
+                    records,
+                    self.glues_of(&parts),
+                    self.glues_of(fields),
+                ],
             );
         }
         let Some(predicate) = arguments.into_iter().next() else {

@@ -88,3 +88,8 @@ export function reserveRing(length: number, additional: Count, layout: SortLayou
   if (wanted > USIZE_MAX) panic("capacity overflow", LITERAL, "report", site);
   return layout === undefined ? undefined : room(wanted, layout.size);
 }
+
+/** `extend_reserve`: `reserve`, of a vector that keeps its elements' layout. */
+export function extendReserve<T>(values: readonly T[], additional: number): undefined {
+  return reserve(values, additional, undefined);
+}

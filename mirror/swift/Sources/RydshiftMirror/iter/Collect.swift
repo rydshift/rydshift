@@ -177,7 +177,12 @@ extension Iter {
 
     /// `()`'s `FromIterator`: every item taken by a `for_each`.
     public func collectUnit() throws(Panic) {
-        try forEach { (_: Item) throws(Panic) in }
+        try forEach({ (_: Item) throws(Panic) in }, at: StdLocations.current.iterators.unitFromIterForEach)
+    }
+
+    /// `()`'s `Extend`: every item taken by a `for_each` of its own.
+    public func extendUnit() throws(Panic) {
+        try forEach({ (_: Item) throws(Panic) in }, at: StdLocations.current.iterators.unitExtendForEach)
     }
 
     /// `try_process`: what the shunt gathered, which is dropped once the iterator is where it
@@ -277,14 +282,12 @@ extension Iter {
     }
 }
 
-/// `String`'s `FromIterator`, by what each item is: characters are pushed after the hint
-/// reserves for them, text is pushed, and strings extend the first of them.
+/// `String`'s `FromIterator`, by what each item is: a new string extended, or, of strings and
+/// cows, the string the first of them makes, extended by the rest.
 extension Iter where Item == Unicode.Scalar {
     public func collectString() throws(Panic) -> RustString {
         let text = RustString()
-        let hint = try sizeHint(at: StdLocations.current.iterators.stringExtendSizeHint)
-        try text.reserve(hint.0)
-        try forEach { (character: Unicode.Scalar) throws(Panic) in try text.push(character) }
+        try text.extendChars(self)
         return text
     }
 }
@@ -292,15 +295,21 @@ extension Iter where Item == Unicode.Scalar {
 extension Iter where Item == Str {
     public func collectString() throws(Panic) -> RustString {
         let text = RustString()
-        try forEach { (part: Str) throws(Panic) in try text.pushStr(part) }
+        try text.extendStrs(self)
         return text
     }
 }
 
 extension Iter where Item == RustString {
     public func collectString() throws(Panic) -> RustString {
-        guard let first = try next(at: StdLocations.current.iterators.stringFromStringsNext) else { return RustString() }
-        try forEach { (part: RustString) throws(Panic) in try first.pushStr(part.str) }
+        let first = try owning { () throws(Panic) -> RustString? in
+            try next(at: StdLocations.current.iterators.stringFromStringsNext)
+        }
+        guard let first else {
+            try drop()
+            return RustString()
+        }
+        try first.extendStrings(self)
         return first
     }
 }
@@ -317,14 +326,15 @@ extension Iter where Item == Box<Str> {
 /// `Cow`s of text extend the string the first of them owns, or a copy of the text it borrows.
 extension Iter where Item == Cow<Str, RustString> {
     public func collectString() throws(Panic) -> RustString {
-        guard let first = try next(at: StdLocations.current.iterators.stringFromCowsNext) else { return RustString() }
-        let text = first.intoString()
-        try forEach { (part: Cow<Str, RustString>) throws(Panic) in
-            switch part {
-            case .Borrowed(let borrowed): try text.pushStr(borrowed)
-            case .Owned(let owned): try text.pushStr(owned.str)
-            }
+        let first = try owning { () throws(Panic) -> Cow<Str, RustString>? in
+            try next(at: StdLocations.current.iterators.stringFromCowsNext)
         }
+        guard let first else {
+            try drop()
+            return RustString()
+        }
+        let text = first.intoString()
+        try text.extendCows(self)
         return text
     }
 }
