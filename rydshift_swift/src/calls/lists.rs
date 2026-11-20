@@ -83,10 +83,8 @@ impl<'ir> Lowering<'ir, '_> {
                 called(if objects { "iter" } else { "iterMut" }, Vec::new())
             }
             CollectionOperation::Clear => called("clear", dropping(self, Vec::new())?).tried(),
-            CollectionOperation::Retain => {
-                called("retain", dropping(self, values.collect())?).tried()
-            }
-            CollectionOperation::RetainMut => {
+            // A list's `retain` lends each element mutably, as a `retain_mut` does.
+            CollectionOperation::Retain | CollectionOperation::RetainMut => {
                 let name = if objects { "retain" } else { "retainMut" };
                 called(name, dropping(self, values.collect())?).tried()
             }
