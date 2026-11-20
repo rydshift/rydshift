@@ -35,6 +35,8 @@ pub enum IterFunction {
     StepBy,
     Peekable,
     Peek,
+    /// `Peekable::peek_mut`: a mutable reference to what it peeks at.
+    PeekMut,
     Next,
     FlatMap,
     Flatten,
@@ -231,6 +233,7 @@ impl IterFunction {
             "core::iter::traits::iterator::Iterator::step_by" => Self::StepBy,
             "core::iter::traits::iterator::Iterator::peekable" => Self::Peekable,
             "core::iter::adapters::peekable::Peekable::peek" => Self::Peek,
+            "core::iter::adapters::peekable::Peekable::peek_mut" => Self::PeekMut,
             "core::iter::traits::iterator::Iterator::next" => Self::Next,
             "core::iter::traits::iterator::Iterator::flat_map" => Self::FlatMap,
             "core::iter::traits::iterator::Iterator::flatten" => Self::Flatten,

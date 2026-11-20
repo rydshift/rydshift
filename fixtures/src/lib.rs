@@ -449,6 +449,7 @@ pub mod owned_dyn_debug;
 pub mod owning_closures;
 pub mod param_pattern_drops;
 pub mod peek_mut;
+pub mod peekable_peek_mut;
 pub mod phantom_names;
 pub mod pin_box_mutation;
 pub mod pinned_object_receivers;

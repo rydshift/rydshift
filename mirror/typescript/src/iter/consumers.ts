@@ -303,7 +303,6 @@ export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dr
   return [accepted, rejected];
 }
 
-/** `unzip` into two vectors, which reserve for the hint first. */
 /** `Extend` of a pair of vectors: each reserves for the hint's lower bound, then is pushed to. */
 export function unzip<A, B>(self: Iter<[A, B]>, leftLayout?: SortLayout, rightLayout?: SortLayout): [A[], B[]] {
   const left: A[] = made([], leftLayout, 0);
@@ -404,6 +403,10 @@ export function nextBack<T>(self: Iter<T>): Option<T> {
 
 export function peek<T>(self: Iter<T>): Option<T> {
   return self.peek();
+}
+
+export function peekMut<T>(self: Peekable<T>): Option<Ref<T>> {
+  return self.peekMut();
 }
 
 export function sizeHint<T>(self: Iter<T>): [number, Option<number>] {

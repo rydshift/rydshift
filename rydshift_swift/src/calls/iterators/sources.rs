@@ -132,6 +132,7 @@ impl Lowering<'_, '_> {
             | IterFunction::StepBy
             | IterFunction::Peekable
             | IterFunction::Peek
+            | IterFunction::PeekMut
             | IterFunction::Next
             | IterFunction::FlatMap
             | IterFunction::Flatten

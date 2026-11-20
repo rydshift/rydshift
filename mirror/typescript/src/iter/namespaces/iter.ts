@@ -158,6 +158,7 @@ export {
 	next,
 	nextBack,
 	peek,
+	peekMut,
 	sizeHint,
 	len,
 	nextIf,

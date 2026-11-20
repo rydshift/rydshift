@@ -217,6 +217,7 @@ import {
 	PEEKABLE_NEXT_NEXT,
 	PEEKABLE_NTH_NTH_ITER1,
 	PEEKABLE_NTH_NTH_ITER2,
+	PEEKABLE_PEEK_MUT_NEXT,
 	PEEKABLE_PEEK_NEXT,
 	PEEKABLE_RFOLD_RFOLD_ITER1,
 	PEEKABLE_RFOLD_RFOLD_ITER2,
@@ -320,7 +321,7 @@ import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import type { Ref } from "../lang/ref.ts";
-import { cell } from "../lang/ref.ts";
+import { cell, ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
 import { from } from "./sources.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
@@ -3842,6 +3843,17 @@ export class Peekable<T> extends Iter<T> {
       this.hasCached = true;
     }
     return this.cached;
+  }
+  /** `peek_mut`: a mutable reference to what it peeks at, which it takes where it holds none. */
+  peekMut(): Option<Ref<T>> {
+    if (!this.hasCached) {
+      this.cached = this.source.next(PEEKABLE_PEEK_MUT_NEXT);
+      this.hasCached = true;
+    }
+    if (!isPresent(this.cached)) return null;
+    return some(ref(() => unwrapSome(this.cached), (value: T) => {
+      this.cached = some(value);
+    }));
   }
   next(): Option<T> {
     const held = this.taken();

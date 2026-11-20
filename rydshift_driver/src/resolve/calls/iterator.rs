@@ -69,6 +69,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::StepBy
             | IterFunction::Peekable
             | IterFunction::Peek
+            | IterFunction::PeekMut
             | IterFunction::Next
             | IterFunction::FlatMap
             | IterFunction::Flatten
@@ -272,6 +273,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::StepBy
             | IterFunction::Peekable
             | IterFunction::Peek
+            | IterFunction::PeekMut
             | IterFunction::Next
             | IterFunction::FlatMap
             | IterFunction::Flatten

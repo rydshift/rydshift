@@ -54,6 +54,7 @@ pub(super) fn iter_method(function: IterFunction) -> Option<IterMethod> {
         IterFunction::StepBy => IterMethod::StepBy,
         IterFunction::Peekable => IterMethod::Peekable,
         IterFunction::Peek => IterMethod::Peek,
+        IterFunction::PeekMut => IterMethod::PeekMut,
         IterFunction::Next => IterMethod::Next,
         IterFunction::FlatMap | IterFunction::FlatMapFused => IterMethod::FlatMap,
         IterFunction::Flatten | IterFunction::FlattenFused => IterMethod::Flatten,
@@ -205,6 +206,7 @@ pub(super) fn consumes_iterator(function: IterFunction) -> bool {
             | IterFunction::TryReduceOption
             | IterFunction::TryReduceResult
             | IterFunction::Peek
+            | IterFunction::PeekMut
             | IterFunction::SizeHint
             | IterFunction::Len
             | IterFunction::ByRef

@@ -296,6 +296,7 @@ impl IterFunction {
             | Self::Chain
             | Self::Peekable
             | Self::Peek
+            | Self::PeekMut
             | Self::Next
             | Self::NextBack
             | Self::FlatMap

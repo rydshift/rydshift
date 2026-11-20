@@ -138,6 +138,7 @@ pub mod panic_sites;
 pub mod paths_text;
 pub mod pattern_places;
 pub mod patterns_owned;
+pub mod peeked_mut;
 pub mod places;
 pub mod places_written;
 pub mod pointers;

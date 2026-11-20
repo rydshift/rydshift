@@ -409,6 +409,7 @@ fn takes_by_value(function: IterFunction) -> bool {
             | IterFunction::TryForEachOption
             | IterFunction::TryForEachResult
             | IterFunction::Peek
+            | IterFunction::PeekMut
             | IterFunction::NextIf
             | IterFunction::NextIfEq
             | IterFunction::SizeHint

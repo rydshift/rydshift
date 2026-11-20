@@ -24,6 +24,19 @@ public final class Peekable<Item>: Iter<Item> {
         return value
     }
 
+    /// `peek_mut`: a mutable reference to what it peeks at, which it takes where it holds none.
+    public func peekMut() throws(Panic) -> MutRef<Item>? {
+        if peeked == nil {
+            peeked = .some(try source.next(at: StdLocations.current.iterators.peekablePeekMutNext))
+        }
+        guard case .some(.some(let held)) = peeked else { return nil }
+        var current = held
+        return MutRef(get: { current }, set: { (written: Item) in
+            current = written
+            self.peeked = .some(written)
+        })
+    }
+
     /// What was peeked at, which it no longer holds.
     private func taken() -> Item?? {
         let held = peeked

@@ -279,6 +279,7 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::IsPartitioned => call_method("isPartitioned", rest, Panics::May),
             IterFunction::PartitionInPlace => call_method("partitionInPlace", rest, Panics::May),
             IterFunction::Peek => call_method("peek", rest, Panics::May),
+            IterFunction::PeekMut => call_method("peekMut", rest, Panics::May),
             IterFunction::NextIf => call_method("nextIf", rest, Panics::May),
             IterFunction::NextIfEq => {
                 let mut handed = rest;
