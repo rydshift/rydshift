@@ -6,13 +6,12 @@ pub(crate) mod island;
 mod names;
 pub(crate) mod owning;
 mod reading;
+pub(crate) mod thrown;
 mod tries;
 
 pub(crate) use conversion::Conversion;
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
-
-use crate::swift::{Thrown, Throws, Type};
 
 /// The Swift module of the runtime.
 pub(crate) const MODULE: &str = "RydshiftMirror";
@@ -484,19 +483,6 @@ pub(crate) enum Runtime {
     AtomicOrdering,
     IoError,
     AccessError,
-}
-
-/// What every function and closure of generated code throws: a panic.
-pub(crate) fn panic_type() -> Type {
-    Runtime::Panic.ty(Vec::new())
-}
-
-/// What a function or a closure that may panic throws.
-pub(crate) fn panics() -> Throws {
-    Throws {
-        ty: panic_type(),
-        thrown: Thrown::Panic,
-    }
 }
 
 #[cfg(test)]

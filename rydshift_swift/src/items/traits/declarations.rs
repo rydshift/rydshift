@@ -1,6 +1,6 @@
 //! Small declarations shared by a trait protocol's associated members.
 
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Function, Param, Requirement, Type};
 
 /// `associatedtype name where ..` of a protocol.

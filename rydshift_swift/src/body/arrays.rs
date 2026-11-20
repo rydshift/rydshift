@@ -6,7 +6,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::ArrayLength;
 
 use super::Lowering;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };

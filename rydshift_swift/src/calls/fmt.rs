@@ -11,7 +11,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
 /// The case of the runtime's `Alignment` that `align` is.

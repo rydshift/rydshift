@@ -5,7 +5,7 @@ use rydshift_ir::types::Type;
 
 use super::{GivenBack, Instantiation, Toward};
 use crate::body::Lowering;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::throws::{expression_throws, may_throw};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 

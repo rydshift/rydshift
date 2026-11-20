@@ -45,7 +45,10 @@ impl<T> Iterator for ForEached<T> {
 /// Runs `run` of a fresh iterator that notes into `log`: whether it knows it.
 fn called(run: &str, log: &Log) -> bool {
     fn of<T>(items: Vec<T>, log: &Log) -> ForEached<T> {
-        ForEached { items: items.into_iter(), log: Rc::clone(log) }
+        ForEached {
+            items: items.into_iter(),
+            log: Rc::clone(log),
+        }
     }
     let pairs = || of(vec![(1_u32, 2_u32), (3, 4)], log);
     match run {
@@ -118,13 +121,28 @@ const SITES: &[(&str, &str, &str, usize)] = &[
     ("stringExtendCharsForEach", "extend_chars", "for_each", 0),
     ("stringExtendStrsForEach", "extend_strs", "for_each", 0),
     ("stringExtendBoxesForEach", "extend_boxes", "for_each", 0),
-    ("stringExtendStringsForEach", "extend_strings", "for_each", 0),
+    (
+        "stringExtendStringsForEach",
+        "extend_strings",
+        "for_each",
+        0,
+    ),
     ("stringExtendCowsForEach", "extend_cows", "for_each", 0),
     ("hashMapExtendForEach", "extend_hash_map", "for_each", 0),
-    ("hashMapExtendHalfSizeHint", "extend_held_hash_map", "size_hint", 0),
+    (
+        "hashMapExtendHalfSizeHint",
+        "extend_held_hash_map",
+        "size_hint",
+        0,
+    ),
     ("btreeMapExtendForEach", "extend_btree_map", "for_each", 0),
     ("btreeSetExtendForEach", "extend_btree_set", "for_each", 0),
-    ("linkedListExtendForEach", "extend_linked_list", "for_each", 0),
+    (
+        "linkedListExtendForEach",
+        "extend_linked_list",
+        "for_each",
+        0,
+    ),
     ("pathBufExtendForEach", "extend_path_buf", "for_each", 0),
 ];
 

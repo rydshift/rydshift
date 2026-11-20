@@ -156,7 +156,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             ));
         }
-        let tuple_records = matches!(extended, Type::Tuple(_)).then(|| self.js.array(field_records()));
+        let tuple_records =
+            matches!(extended, Type::Tuple(_)).then(|| self.js.array(field_records()));
         if let Some(reserved) = self.extended_reserve(extended, element, tuple_records) {
             members.push((
                 "extendReserve".to_string(),
@@ -252,7 +253,10 @@ impl<'a> TsCodegen<'_, 'a> {
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> std::vec::IntoIter<JsExpression<'a>> {
-        let Some(extended) = arguments.first().map(|receiver| receiver.ty.peel_references()) else {
+        let Some(extended) = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
+        else {
             return values;
         };
         let Some(proof) = impls.iter().find(|proof| {
@@ -295,10 +299,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .and_then(|clone| self.trait_record(clone, span));
                 let Some(record) = record else {
-                    *items = self.rejected(span, "rydshift: an `Extend` of references without its items' `Clone`");
+                    *items = self.rejected(
+                        span,
+                        "rydshift: an `Extend` of references without its items' `Clone`",
+                    );
                     return values.into_iter();
                 };
-                self.js.call(adapter(IterMethod::Cloned), [iterated, record])
+                self.js
+                    .call(adapter(IterMethod::Cloned), [iterated, record])
             }
             ReferencedItems::Copied => self.js.call(adapter(IterMethod::Copied), [iterated]),
             ReferencedItems::Mapped => {

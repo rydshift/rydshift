@@ -67,7 +67,8 @@ use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use rydshift_ir::located::handed_location;
 

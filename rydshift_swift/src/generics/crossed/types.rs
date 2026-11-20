@@ -62,7 +62,7 @@ impl SwiftCodegen<'_> {
                     }
                     ErasedAs::Function => Some(SwiftType::Function {
                         params: parts,
-                        throws: Some(Box::new(crate::runtime::panic_type())),
+                        throws: Some(Box::new(crate::runtime::thrown::panic_type())),
                         output: Box::new(output),
                     }),
                 }
@@ -85,7 +85,7 @@ impl SwiftCodegen<'_> {
                 } else {
                     Some(SwiftType::Function {
                         params: parts,
-                        throws: Some(Box::new(crate::runtime::panic_type())),
+                        throws: Some(Box::new(crate::runtime::thrown::panic_type())),
                         output: Box::new(output),
                     })
                 }

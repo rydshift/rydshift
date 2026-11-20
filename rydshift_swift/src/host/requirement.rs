@@ -15,7 +15,7 @@ use super::APPLE;
 use super::conversion::Handing;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };

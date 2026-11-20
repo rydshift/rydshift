@@ -6,7 +6,8 @@ use rydshift_ir::item::Trait;
 use super::{HeldGlue, VALUE};
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedOf, erased};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
 };

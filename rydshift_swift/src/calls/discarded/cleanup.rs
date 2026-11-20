@@ -4,7 +4,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::panic_type;
+use crate::runtime::thrown::panic_type;
 use crate::swift::{Catch, Expression as SwiftExpression, Statement};
 
 impl Lowering<'_, '_> {

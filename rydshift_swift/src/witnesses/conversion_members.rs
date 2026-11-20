@@ -10,7 +10,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::associated::{associated_bound_member, bound_member, supertrait_bounds};
 use super::conversions::Library;
 use crate::SwiftCodegen;
-use crate::runtime::{panic_type, panics};
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };

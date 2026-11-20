@@ -9,7 +9,10 @@ impl Iterator for Tracked {
     type Item = u32;
 
     #[track_caller]
-    #[expect(clippy::panic, reason = "the fixture panics where `peek_mut` calls its own `next`")]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where `peek_mut` calls its own `next`"
+    )]
     fn next(&mut self) -> Option<u32> {
         panic!("next called at {}", std::panic::Location::caller());
     }
@@ -25,7 +28,9 @@ pub fn main() {
     println!("{:?}", items.collect::<Vec<u32>>());
     let mut empty = std::iter::empty::<u32>().peekable();
     println!("{:?}", empty.peek_mut());
-    let mut words = vec![String::from("a"), String::from("b")].into_iter().peekable();
+    let mut words = vec![String::from("a"), String::from("b")]
+        .into_iter()
+        .peekable();
     if let Some(word) = words.peek_mut() {
         word.push('!');
     }

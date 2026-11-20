@@ -6,8 +6,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 

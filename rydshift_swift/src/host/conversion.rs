@@ -12,7 +12,8 @@ use rydshift_ir::types::Type;
 use super::APPLE;
 use crate::body::Lowering;
 use crate::items::adts::field_name;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression, Literal, Statement, Type as SwiftType};
 
 /// `Bridge.function(arguments)` of `RydshiftApple`.

@@ -42,7 +42,10 @@ impl<T> Iterator for ForEachPanics<T> {
         self.0.pop()
     }
     #[track_caller]
-    #[expect(clippy::panic, reason = "the fixture panics where the library calls its own `for_each`")]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where the library calls its own `for_each`"
+    )]
     fn for_each<F: FnMut(T)>(self, _visit: F) {
         panic!("for_each called at {}", Location::caller());
     }
@@ -57,7 +60,10 @@ impl<T> Iterator for HintPanics<T> {
         self.0.pop()
     }
     #[track_caller]
-    #[expect(clippy::panic, reason = "the fixture panics where the library calls its own `size_hint`")]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where the library calls its own `size_hint`"
+    )]
     fn size_hint(&self) -> (usize, Option<usize>) {
         panic!("size_hint called at {}", Location::caller());
     }
@@ -69,7 +75,10 @@ pub struct NextPanics<T>(pub Vec<T>);
 impl<T> Iterator for NextPanics<T> {
     type Item = T;
     #[track_caller]
-    #[expect(clippy::panic, reason = "the fixture panics where the library calls its own `next`")]
+    #[expect(
+        clippy::panic,
+        reason = "the fixture panics where the library calls its own `next`"
+    )]
     fn next(&mut self) -> Option<T> {
         panic!("next called at {} of {}", Location::caller(), self.0.len());
     }
@@ -85,9 +94,18 @@ pub enum Entries {
 impl fmt::Debug for Entries {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Entries::List => formatter.debug_list().entries(NextPanics(vec![1_u32])).finish(),
-            Entries::Set => formatter.debug_set().entries(NextPanics(vec![1_u32])).finish(),
-            Entries::Map => formatter.debug_map().entries(NextPanics(vec![(1_u32, 2_u32)])).finish(),
+            Entries::List => formatter
+                .debug_list()
+                .entries(NextPanics(vec![1_u32]))
+                .finish(),
+            Entries::Set => formatter
+                .debug_set()
+                .entries(NextPanics(vec![1_u32]))
+                .finish(),
+            Entries::Map => formatter
+                .debug_map()
+                .entries(NextPanics(vec![(1_u32, 2_u32)]))
+                .finish(),
         }
     }
 }
@@ -106,7 +124,10 @@ pub fn main() {
     text.extend(visited(vec!["c", "d"]));
     text.extend(visited(vec![String::from("e")]));
     text.extend(visited(vec![Box::<str>::from("f")]));
-    text.extend(visited(vec![Cow::Borrowed("g"), Cow::Owned(String::from("h"))]));
+    text.extend(visited(vec![
+        Cow::Borrowed("g"),
+        Cow::Owned(String::from("h")),
+    ]));
     println!("text {text}");
     let collected = visited(vec![String::from("i"), String::from("j")]).collect::<String>();
     println!("collected {collected}");
@@ -133,10 +154,13 @@ pub fn main() {
     text_of.extend(visited(vec![&'k']));
     let pairs = [(1_u32, 2_u32)];
     let mut mapped: BTreeMap<u32, u32> = BTreeMap::new();
-    mapped.extend(visited(pairs.iter().map(|(key, value)| (key, value)).collect()));
+    mapped.extend(visited(
+        pairs.iter().map(|(key, value)| (key, value)).collect(),
+    ));
     println!("referenced {referenced:?} {text_of} {mapped:?}");
     // These step or fold, and reach no `for_each` of the iterator's.
-    let (even, odd): (Vec<u32>, Vec<u32>) = visited(vec![1, 2, 3]).partition(|value| value % 2 == 0);
+    let (even, odd): (Vec<u32>, Vec<u32>) =
+        visited(vec![1, 2, 3]).partition(|value| value % 2 == 0);
     let mut set = HashSet::new();
     set.extend(visited(vec![5_u32]));
     let mut vector = Vec::new();

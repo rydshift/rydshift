@@ -1,9 +1,9 @@
 //! `Extend::extend` of vectors, text, collections and tuples.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
-use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::extension::ReferencedItems;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -11,7 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -28,7 +28,10 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let iterable = arguments.get(1)?;
         let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
-        let Some(extended) = arguments.first().map(|receiver| receiver.ty.peel_references()) else {
+        let Some(extended) = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
+        else {
             return Some(iterator);
         };
         let Some(proof) = call.proofs.iter().find(|proof| {

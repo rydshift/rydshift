@@ -9,7 +9,8 @@ use rydshift_ir::types::Type;
 
 use super::receivers::iterable_item;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 
 /// What a gathering stops at: nothing, a `None`, or an `Err`.

@@ -19,9 +19,7 @@ impl ReferencedItems {
     /// How the standard impl of `Extend<element>` of `extended` steps what it is handed, where it
     /// takes references to what the collection holds.
     pub fn of(extended: &Type, element: &Type) -> Option<Self> {
-        let referenced = |held: Option<&Type>| {
-            matches!(element, Type::Reference { pointee, .. } if Some(pointee.as_ref()) == held)
-        };
+        let referenced = |held: Option<&Type>| matches!(element, Type::Reference { pointee, .. } if Some(pointee.as_ref()) == held);
         match extended {
             Type::Std(
                 StdType::Vec
@@ -32,16 +30,12 @@ impl ReferencedItems {
                 parts,
             ) if referenced(parts.first()) => Some(Self::Cloned),
             Type::Std(StdType::String, _) if referenced(Some(&Type::Char)) => Some(Self::Cloned),
-            Type::Std(StdType::VecDeque, parts) if referenced(parts.first()) => {
-                Some(Self::Copied)
-            }
+            Type::Std(StdType::VecDeque, parts) if referenced(parts.first()) => Some(Self::Copied),
             Type::Std(StdType::HashMap | StdType::BTreeMap, parts) => {
                 let Type::Tuple(pair) = element else {
                     return None;
                 };
-                let held = |part: Option<&Type>, at: usize| {
-                    matches!(part, Some(Type::Reference { pointee, .. }) if Some(pointee.as_ref()) == parts.get(at))
-                };
+                let held = |part: Option<&Type>, at: usize| matches!(part, Some(Type::Reference { pointee, .. }) if Some(pointee.as_ref()) == parts.get(at));
                 (pair.len() == 2 && held(pair.first(), 0) && held(pair.get(1), 1))
                     .then_some(Self::Mapped)
             }

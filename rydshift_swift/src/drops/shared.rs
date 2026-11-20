@@ -7,7 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {

@@ -12,7 +12,8 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use crate::drops::drop_each;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panic_type;
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 

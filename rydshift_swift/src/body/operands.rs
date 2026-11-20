@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use crate::drops::drop_each;
-use crate::runtime::panic_type;
+use crate::runtime::thrown::panic_type;
 use crate::swift::throws::{
     Counted, expression_throws, expression_throws_counted, may_throw, throws_counted,
 };

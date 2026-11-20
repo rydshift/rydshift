@@ -7,7 +7,7 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 
 use super::{Matched, Stage, all, not, tested};
 use crate::body::Lowering;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// An alternative of an or-pattern: whether it matches, and what it binds where it does.

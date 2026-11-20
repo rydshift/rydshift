@@ -181,7 +181,7 @@ impl<'ir> Lowering<'ir, '_> {
         let params = vec![(name, self.named_ty(held, span)?)];
         let throws = match panics {
             Panics::Never => None,
-            Panics::May => Some(crate::runtime::panics()),
+            Panics::May => Some(crate::runtime::thrown::panics()),
         };
         let mapped = option.member("map").call(vec![Expression::Closure {
             params,
@@ -340,7 +340,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .member("mapPayload")
                 .call(vec![Expression::Closure {
                     params: vec![(name, Runtime::MutRef.ty(vec![self.named_ty(held, span)?]))],
-                    throws: Some(crate::runtime::panics()),
+                    throws: Some(crate::runtime::thrown::panics()),
                     output: self.named_ty(lent_ty, span)?,
                     body: vec![Statement::Return(Some(lent))],
                 }])

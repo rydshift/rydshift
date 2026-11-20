@@ -1,4 +1,5 @@
-import { HashMap, clear as clearHashMap, extend as extendHashMap, withDefaultHasher } from "../collections/hash-map/hash-map.ts";
+import { HashMap, clear as clearHashMap, withDefaultHasher } from "../collections/hash-map/hash-map.ts";
+import { extend as extendHashMap } from "../collections/hash-map/extend.ts";
 import { HashSet, clear as clearHashSet, extend as extendHashSet, withDefaultHasherHashSet } from "../collections/hash-set/hash-set.ts";
 import type { BuildHasher } from "../hash/build.ts";
 import type { Group } from "../collections/hash-map/raw/group.ts";

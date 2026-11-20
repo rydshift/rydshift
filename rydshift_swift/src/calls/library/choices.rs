@@ -11,7 +11,8 @@ use super::proved;
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
 use crate::drops::drop_each;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// Which of the four a call is.

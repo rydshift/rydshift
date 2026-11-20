@@ -13,7 +13,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::SwiftCodegen;
 use crate::generics::Witnesses;
 use crate::generics::callables::callable;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
     Type as SwiftType,

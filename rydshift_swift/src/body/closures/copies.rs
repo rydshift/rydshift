@@ -13,7 +13,8 @@ use crate::body::Lowering;
 use crate::body::adts::built;
 use crate::body::expressions::tuple_field;
 use crate::items::{VARIANT, accessor, field_name};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::holds_remade;
 

@@ -174,7 +174,9 @@ fn sorted<I: Iterator<Item = u32>>(items: I) -> bool {
     items.is_sorted_by(|left, right| left <= right)
 }
 
-fn last_position<I: DoubleEndedIterator<Item = u32> + ExactSizeIterator>(mut items: I) -> Option<usize> {
+fn last_position<I: DoubleEndedIterator<Item = u32> + ExactSizeIterator>(
+    mut items: I,
+) -> Option<usize> {
     items.rposition(|value| value > 0)
 }
 
@@ -236,20 +238,36 @@ pub fn panic_case_is_partitioned_reaches_any() {
 
 pub fn panic_case_partition_in_place_reaches_find() {
     let mut held = [1_u32, 2];
-    let _count = in_place(Finds { items: held.iter_mut(), tracked: Tracked::Find });
+    let _count = in_place(Finds {
+        items: held.iter_mut(),
+        tracked: Tracked::Find,
+    });
 }
 
 pub fn panic_case_partition_in_place_reaches_rfind() {
     let mut held = [1_u32, 2];
-    let _count = in_place(Finds { items: held.iter_mut(), tracked: Tracked::Rfind });
+    let _count = in_place(Finds {
+        items: held.iter_mut(),
+        tracked: Tracked::Rfind,
+    });
 }
 
 pub fn main() {
     let mut items = Consumers(Some(3));
     println!("next {:?} {:?}", items.next(), items.next());
     let mut held = [3_u32, 1, 4, 1, 5];
-    println!("partitioned {}", [4_u32, 5, 1].into_iter().is_partitioned(|value| value > 2));
-    println!("in place {}", held.iter_mut().partition_in_place(|value| *value > 2));
+    println!(
+        "partitioned {}",
+        [4_u32, 5, 1].into_iter().is_partitioned(|value| value > 2)
+    );
+    println!(
+        "in place {}",
+        held.iter_mut().partition_in_place(|value| *value > 2)
+    );
     println!("held {held:?}");
-    println!("empty {} {}", [1_u32].iter().is_empty(), std::iter::empty::<u32>().is_empty());
+    println!(
+        "empty {} {}",
+        [1_u32].iter().is_empty(),
+        std::iter::empty::<u32>().is_empty()
+    );
 }

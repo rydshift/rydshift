@@ -1,8 +1,9 @@
 //! An async body's machine's own methods: `step`, which runs the method of the state the machine
 //! is in for each poll, and `drop_owned`, which drops what the body owns.
 
+use crate::runtime::Runtime;
 use crate::runtime::cancellation::cancels;
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Catch, Expression as SwiftExpression, Function, Literal, Param, Statement, Thrown,
     Type as SwiftType,

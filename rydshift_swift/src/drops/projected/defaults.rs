@@ -11,7 +11,8 @@ use rydshift_ir::types::{StdAssociatedType, Type};
 use super::{Projected, ProjectedGlue, projected_bounds, projection};
 use crate::SwiftCodegen;
 use crate::drops::glues::drops_self;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Statement,
     Type as SwiftType,

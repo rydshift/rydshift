@@ -8,7 +8,8 @@ use rydshift_ir::item::{CallerKind, RequirementCaller};
 use super::names::shim_name;
 use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panic_type;
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement, Type,
 };

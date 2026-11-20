@@ -10,7 +10,8 @@ use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::drop_glue_value_name;
 use crate::items::consts::const_kind;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::parameter;
 

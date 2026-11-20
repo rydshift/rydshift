@@ -5,7 +5,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl Lowering<'_, '_> {
@@ -46,7 +47,7 @@ impl Lowering<'_, '_> {
         let given = self.ty(&output, span)?;
         let signature = SwiftType::Function {
             params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
-            throws: Some(Box::new(crate::runtime::panic_type())),
+            throws: Some(Box::new(crate::runtime::thrown::panic_type())),
             output: Box::new(given.clone()),
         };
         let function = SwiftExpression::Closure {
@@ -110,7 +111,7 @@ impl Lowering<'_, '_> {
         let given = self.ty(&output, span)?;
         let signature = SwiftType::Function {
             params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
-            throws: Some(Box::new(crate::runtime::panic_type())),
+            throws: Some(Box::new(crate::runtime::thrown::panic_type())),
             output: Box::new(given.clone()),
         };
         let function = SwiftExpression::Closure {

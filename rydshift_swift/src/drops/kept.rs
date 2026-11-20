@@ -16,7 +16,8 @@ use crate::SwiftCodegen;
 use crate::generics::callables::{callable, erased_by};
 use crate::generics::type_params;
 use crate::items::inout::member_place;
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::substituted;
 

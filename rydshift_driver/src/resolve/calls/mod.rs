@@ -21,6 +21,7 @@ mod site;
 mod slices;
 mod std_methods;
 mod std_traits;
+mod string_impls;
 mod templates;
 mod threads;
 mod tried;

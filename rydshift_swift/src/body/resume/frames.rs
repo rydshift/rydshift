@@ -3,7 +3,7 @@
 
 use super::{Frame, Machine, Tail, called, local};
 use crate::body::Lowering;
-use crate::runtime::panic_type;
+use crate::runtime::thrown::panic_type;
 use crate::swift::{Catch, Expression, Statement};
 
 impl Lowering<'_, '_> {

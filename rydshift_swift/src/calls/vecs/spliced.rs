@@ -9,7 +9,8 @@ use rydshift_ir::types::Type;
 
 use super::slice_bounds;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// What a splice is handed: the vector, its range and its replacements as they are handed, and

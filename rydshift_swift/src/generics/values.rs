@@ -18,7 +18,7 @@ use crate::body::Lowering;
 use crate::index::Owner;
 use crate::items::inout::handed;
 use crate::items::names::shim_name;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{mutable_reference_is_object, substituted};
 

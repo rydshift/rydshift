@@ -214,7 +214,9 @@ impl<'ir> Lowering<'ir, '_> {
                 proof.trait_ref.self_ty,
                 rydshift_ir::types::Type::Tuple(_)
                     | rydshift_ir::types::Type::Std(
-                        rydshift_ir::std_item::StdType::Path(PathType::PathBuf | PathType::OsString),
+                        rydshift_ir::std_item::StdType::Path(
+                            PathType::PathBuf | PathType::OsString
+                        ),
                         _
                     )
             )

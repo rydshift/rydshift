@@ -13,7 +13,8 @@ use rydshift_ir::types::{Cloning, Type};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
 use crate::drops::drop_each;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// How the library calls a closure it is handed.

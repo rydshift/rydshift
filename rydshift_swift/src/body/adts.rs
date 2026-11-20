@@ -17,7 +17,7 @@ use super::Lowering;
 use super::patterns::Matched;
 use crate::generics::handed::Callee;
 use crate::items::{VARIANT, accessor, field_name};
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// The value of `declared`, a variant of a type of `kind` written `swift_type`, made of `fields`,

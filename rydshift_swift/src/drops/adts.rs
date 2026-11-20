@@ -22,7 +22,7 @@ use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Witnesses, drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };

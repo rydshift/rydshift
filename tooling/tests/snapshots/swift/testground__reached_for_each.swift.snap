@@ -184,7 +184,7 @@ extension crate {
             }
 
             public static func forEach(_ this: crate.reached_for_each.ForEachPanics<T>, _ _visit: RydshiftMirror.Owning<T, ()>) throws(RydshiftMirror.Panic) -> () {
-                return try Self.forEach(this, _visit, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.forEach(this, _visit, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func forEach(_ this: crate.reached_for_each.ForEachPanics<T>, _ _visit: RydshiftMirror.Owning<T, ()>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
@@ -260,7 +260,7 @@ extension crate {
             }
 
             public static func sizeHint(_ this: crate.reached_for_each.HintPanics<T>) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Optional<Swift.UInt>) {
-                return try Self.sizeHint(this, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (63 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.sizeHint(this, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (69 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func sizeHint(_ this: crate.reached_for_each.HintPanics<T>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Optional<Swift.UInt>) {
@@ -305,11 +305,11 @@ extension crate {
             }
 
             public static func next(_ this: inout crate.reached_for_each.NextPanics<T>) throws(RydshiftMirror.Panic) -> Swift.Optional<T> {
-                return try Self.next(&this, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (75 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.next(&this, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (84 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func next(_ this: RydshiftMirror.MutRef<crate.reached_for_each.NextPanics<T>>) throws(RydshiftMirror.Panic) -> Swift.Optional<T> {
-                return try Self.next(this, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (75 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.next(this, at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (84 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func next(_ this: RydshiftMirror.MutRef<crate.reached_for_each.NextPanics<T>>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<T> {
@@ -589,7 +589,7 @@ extension crate {
             })
             let value_31: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) in
                 return try value_30.partition({ (value_29: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                    return (try RydshiftMirror.Integer<Swift.UInt32>.rem(value_29, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (141 as Swift.UInt32), column: (86 as Swift.UInt32)))) == (0 as Swift.UInt32)
+                    return (try RydshiftMirror.Integer<Swift.UInt32>.rem(value_29, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/reached_for_each.rs", line: (165 as Swift.UInt32), column: (50 as Swift.UInt32)))) == (0 as Swift.UInt32)
                 }, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             }, { () throws(RydshiftMirror.Panic) -> () in
                 try value_30.drop()

@@ -106,7 +106,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .member("flatMap")
                 .call(vec![SwiftExpression::Closure {
                     params: vec![("unprefixed".to_owned(), Runtime::Str.ty(Vec::new()))],
-                    throws: Some(crate::runtime::panics()),
+                    throws: Some(crate::runtime::thrown::panics()),
                     output: SwiftType::Named {
                         path: vec!["Swift".to_owned(), "Optional".to_owned()],
                         arguments: vec![Runtime::Str.ty(Vec::new())],

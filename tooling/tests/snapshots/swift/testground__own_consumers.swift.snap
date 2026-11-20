@@ -615,7 +615,7 @@ extension crate {
                         return { (argument: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return try adapted.call(argument)
                         }
-                    }), Witness3.self, Witness2.self, Witness1.self, RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (180 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    }), Witness3.self, Witness2.self, Witness1.self, RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (182 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     provided = try RydshiftMirror.BorrowedBackExact<Witness1, Witness3>(RydshiftMirror.MutRef(get: { () -> I in
                         return items_1
@@ -669,7 +669,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 let provided: Swift.Bool
                 if Witness1.owns(.isEmpty) {
-                    provided = try Witness1.isEmpty(items, RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (188 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.isEmpty(items, RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (190 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     provided = try RydshiftMirror.SteppedExact<Witness1>(items, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                         try DropI.drop(dropped)
@@ -707,7 +707,7 @@ extension crate {
                         return { (argument: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return try adapted.call(argument)
                         }
-                    }), RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (192 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    }), RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (194 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     live_items = false
                     let operand: Swift.Optional<I> = .`some`(items)
@@ -752,7 +752,7 @@ extension crate {
                         return { (argument: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return try adapted.call(argument)
                         }
-                    }), Witness1.self, Witness2.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (196 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    }), Witness1.self, Witness2.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/testground/src/own_consumers.rs", line: (198 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     live_items = false
                     let operand: Swift.Optional<I> = .`some`(items)

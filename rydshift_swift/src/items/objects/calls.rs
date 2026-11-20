@@ -11,7 +11,8 @@ use super::declaration::object_method_name;
 use super::shape::{Formatted, Inherited, Receiver};
 use super::standard_kinds::Standard;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 

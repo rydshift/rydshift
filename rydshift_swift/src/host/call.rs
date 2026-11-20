@@ -415,7 +415,7 @@ impl<'ir> Lowering<'ir, '_> {
                     self.rust_value(value, SwiftExpression::Name(name.clone()), value_type, span)?;
                 let convert = SwiftExpression::Closure {
                     params: vec![(name, platform)],
-                    throws: Some(crate::runtime::panics()),
+                    throws: Some(crate::runtime::thrown::panics()),
                     output: rust,
                     body: vec![Statement::Return(Some(converted))],
                 };

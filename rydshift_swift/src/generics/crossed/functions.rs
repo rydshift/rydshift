@@ -7,8 +7,9 @@ use rydshift_ir::types::Type;
 use super::{ERASED_UNBOUND, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
+use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl Lowering<'_, '_> {
@@ -137,7 +138,7 @@ impl Lowering<'_, '_> {
         let (_, to) = self.sides(&output, instantiation, toward, span)?;
         let signature = SwiftType::Function {
             params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
-            throws: Some(Box::new(crate::runtime::panic_type())),
+            throws: Some(Box::new(crate::runtime::thrown::panic_type())),
             output: Box::new(to.clone()),
         };
         let function = SwiftExpression::Closure {
@@ -313,7 +314,7 @@ impl Lowering<'_, '_> {
         let owning = self.fresh("owning");
         let function = SwiftType::Function {
             params,
-            throws: Some(Box::new(crate::runtime::panic_type())),
+            throws: Some(Box::new(crate::runtime::thrown::panic_type())),
             output: Box::new(output),
         };
         Some(Statement::Expression(object.member("assign").call(vec![

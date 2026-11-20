@@ -11,7 +11,8 @@ use super::made::{Made, Making, Pointer, shared_receiver};
 use super::standard::Principal;
 use super::standard_kinds::Standard;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// How `Error::source` of an error is reached, by the impl that selects it.

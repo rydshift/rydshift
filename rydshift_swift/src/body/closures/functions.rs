@@ -7,7 +7,8 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use super::super::Lowering;
 use crate::index::Owner;
 use crate::items::inout::{handed, takes_inout};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {

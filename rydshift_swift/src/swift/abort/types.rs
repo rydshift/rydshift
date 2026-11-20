@@ -2,7 +2,8 @@
 //! throws nothing, but one that takes a resumption.
 
 use super::super::{Generic, Param, Requirement, Type};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panic_type;
 
 pub(super) fn params(taken: Vec<Param>) -> Vec<Param> {
     taken

@@ -17,7 +17,6 @@ use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
-use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 
 use super::super::body::BodyResolver;
@@ -180,70 +179,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Fmt(
                 function @ (FmtFunction::DebugStructFinish(_) | FmtFunction::DebugTupleFinish(_)),
             ) => self.format_field_impls(function, site),
-            StdItem::String(
-                StringFunction::Contains
-                | StringFunction::New
-                | StringFunction::Deref
-                | StringFunction::Trim
-                | StringFunction::IsEmpty
-                | StringFunction::StartsWith
-                | StringFunction::Len
-                | StringFunction::Capacity
-                | StringFunction::Reserve
-                | StringFunction::TryReserve
-                | StringFunction::TryReserveExact
-                | StringFunction::ReserveExact
-                | StringFunction::ShrinkToFit
-                | StringFunction::ShrinkTo
-                | StringFunction::ToUppercase
-                | StringFunction::StripPrefix
-                | StringFunction::Push
-                | StringFunction::Chars
-                | StringFunction::PushStr
-                | StringFunction::Insert
-                | StringFunction::CharIndices
-                | StringFunction::Bytes
-                | StringFunction::Find
-                | StringFunction::Rfind
-                | StringFunction::Split
-                | StringFunction::SplitWhitespace
-                | StringFunction::Lines
-                | StringFunction::TrimStart
-                | StringFunction::TrimEnd
-                | StringFunction::TrimMatches
-                | StringFunction::StripSuffix
-                | StringFunction::Replace
-                | StringFunction::ToLowercase
-                | StringFunction::EndsWith
-                | StringFunction::Repeat
-                | StringFunction::SplitOnce
-                | StringFunction::AsBytes
-                | StringFunction::ToAsciiUppercase
-                | StringFunction::ToAsciiLowercase
-                | StringFunction::MakeAsciiUppercase
-                | StringFunction::MakeAsciiLowercase
-                | StringFunction::EqIgnoreAsciiCase
-                | StringFunction::Truncate
-                | StringFunction::Clear
-                | StringFunction::InsertStr
-                | StringFunction::Retain
-                | StringFunction::Remove
-                | StringFunction::Pop
-                | StringFunction::SplitOff
-                | StringFunction::Drain
-                | StringFunction::TrimStartMatches
-                | StringFunction::TrimEndMatches,
-            ) => Vec::new(),
-            // Text is indexed by any `SliceIndex<str>`, whose impl generic code is handed.
-            StdItem::String(StringFunction::Get | StringFunction::Index) => {
-                self.call_proofs(def_id, generic_args, span)
-            }
-            StdItem::String(StringFunction::Parse) => generic_args
-                .types()
-                .next()
-                .map(|parsed| self.prove(StdTrait::FromStr, parsed, &[], span))
-                .into_iter()
-                .collect(),
+            StdItem::String(function) => self.string_impls(function, def_id, generic_args, span),
             StdItem::Vec(
                 VecFunction::New
                 | VecFunction::WithCapacity

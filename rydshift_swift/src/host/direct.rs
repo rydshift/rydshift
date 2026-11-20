@@ -17,7 +17,7 @@ use super::requirement::apple;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::items::Placed;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Param, Relation, Statement, Type as SwiftType};
 use crate::types::parameter;
 

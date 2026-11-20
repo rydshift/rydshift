@@ -11,8 +11,9 @@ use super::{CODEC, HANDLE, codecs, decoded, encoded};
 use crate::SwiftCodegen;
 use crate::generics::type_params;
 use crate::items::field_name;
+use crate::runtime::Runtime;
 use crate::runtime::island::{Codec, IslandMember};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,

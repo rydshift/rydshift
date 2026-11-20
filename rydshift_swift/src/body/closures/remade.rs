@@ -13,7 +13,8 @@ use super::{Holder, Taken};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
 use crate::drops::drop_each;
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Argument, Catch, Expression as SwiftExpression, Function, Literal, Param as SwiftParam,
     Statement, Type as SwiftType,

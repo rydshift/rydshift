@@ -6,7 +6,8 @@ import { panic, RustPanic } from "../src/lang/panic.ts";
 import { Iter, isDoubleEnded } from "../src/iter/iter.ts";
 import { fromRecord } from "../src/iter/sources.ts";
 import { HashMap } from "../src/index.ts";
-import { capacity, drain, extend, insert, iter, len, newHashMap, withHasher } from "../src/collections/hash-map/hash-map.ts";
+import { capacity, drain, insert, iter, len, newHashMap, withHasher } from "../src/collections/hash-map/hash-map.ts";
+import { extend } from "../src/collections/hash-map/extend.ts";
 import {
   capacity as capacityHashSet,
   drain as drainHashSet,

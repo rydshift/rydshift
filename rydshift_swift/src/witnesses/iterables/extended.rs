@@ -46,30 +46,32 @@ impl SwiftCodegen<'_> {
         let Some(element) = proof.trait_ref.arguments.first() else {
             return Some(inner);
         };
-        Some(match ReferencedItems::of(&proof.trait_ref.self_ty, element) {
-            None => inner,
-            Some(ReferencedItems::Cloned) => {
-                let Type::Reference { pointee, .. } = element else {
-                    return Some(inner);
-                };
-                let Some(clone) = proof.nested.iter().find(|nested| {
-                    nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
-                        && nested.trait_ref.self_ty == **pointee
-                }) else {
-                    self.error(
-                        span,
-                        "rydshift: an `Extend` of references without its items' `Clone`",
-                    );
-                    return None;
-                };
-                runtime_type(
-                    Runtime::ExtendCloned,
-                    vec![inner, self.witness_type(clone, span)?],
-                )
-            }
-            Some(ReferencedItems::Copied) => runtime_type(Runtime::ExtendCopied, vec![inner]),
-            Some(ReferencedItems::Mapped) => runtime_type(Runtime::ExtendMapped, vec![inner]),
-        })
+        Some(
+            match ReferencedItems::of(&proof.trait_ref.self_ty, element) {
+                None => inner,
+                Some(ReferencedItems::Cloned) => {
+                    let Type::Reference { pointee, .. } = element else {
+                        return Some(inner);
+                    };
+                    let Some(clone) = proof.nested.iter().find(|nested| {
+                        nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+                            && nested.trait_ref.self_ty == **pointee
+                    }) else {
+                        self.error(
+                            span,
+                            "rydshift: an `Extend` of references without its items' `Clone`",
+                        );
+                        return None;
+                    };
+                    runtime_type(
+                        Runtime::ExtendCloned,
+                        vec![inner, self.witness_type(clone, span)?],
+                    )
+                }
+                Some(ReferencedItems::Copied) => runtime_type(Runtime::ExtendCopied, vec![inner]),
+                Some(ReferencedItems::Mapped) => runtime_type(Runtime::ExtendMapped, vec![inner]),
+            },
+        )
     }
 
     fn library_extend_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {

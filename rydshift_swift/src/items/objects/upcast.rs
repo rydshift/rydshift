@@ -9,7 +9,8 @@ use rydshift_ir::types::{TraitObject, Type};
 use super::made::{Pointer, pointer_of, unpinned};
 use super::object_behind;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Expression as SwiftExpression, Function, Generic, Param, Statement, Type as SwiftType,
 };

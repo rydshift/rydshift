@@ -7,7 +7,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::StdAssociatedType;
 
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function, Generic, Param, Statement, Type};
 use crate::witnesses::associated::{associated_bound_member, associated_drop};
 

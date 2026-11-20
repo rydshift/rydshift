@@ -5,7 +5,7 @@ use super::support::{any_implementation, counted_receiver, format_implementation
 use super::{Conformer, format_method_name, iterator, object_method_name, param, witness_value};
 use crate::SwiftCodegen;
 use crate::items::names::shim_name;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Literal, Statement};
 use rydshift_ir::item::RequirementCaller;
 use std::collections::BTreeSet;

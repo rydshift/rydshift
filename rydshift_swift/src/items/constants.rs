@@ -14,7 +14,8 @@ use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
 };

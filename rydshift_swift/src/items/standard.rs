@@ -15,7 +15,8 @@ use crate::body::adts::built;
 use crate::drops::glues::VALUE;
 use crate::items::inout::{passed_directly, passed_place};
 use crate::items::{VARIANT, accessor, field_name};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
     Requirement, Statement, Type,

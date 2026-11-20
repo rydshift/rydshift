@@ -87,7 +87,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let shim = SwiftExpression::Closure {
             params: taken,
-            throws: Some(crate::runtime::panics()),
+            throws: Some(crate::runtime::thrown::panics()),
             output: self.ty(&output, span)?,
             body: vec![Statement::Return(Some(called.call(arguments).tried()))],
         };
@@ -107,7 +107,7 @@ impl<'ir> Lowering<'ir, '_> {
                 label: Some("drop".to_owned()),
                 value: SwiftExpression::Closure {
                     params: Vec::new(),
-                    throws: Some(crate::runtime::panics()),
+                    throws: Some(crate::runtime::thrown::panics()),
                     output: crate::swift::Type::unit(),
                     body: vec![Statement::Expression(
                         function.member("drop").call(Vec::new()).tried(),

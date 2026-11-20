@@ -17,7 +17,8 @@ use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{type_params, witness_parameter};
 use crate::paths;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
     Type as SwiftType,

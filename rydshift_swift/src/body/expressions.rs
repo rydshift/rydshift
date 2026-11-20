@@ -14,7 +14,8 @@ use super::{Dest, Lowering};
 use crate::calls::indexing::{Access, IndexSite};
 use crate::generics::values::TraitFunctionValue;
 use crate::items::inout::passed_directly;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.

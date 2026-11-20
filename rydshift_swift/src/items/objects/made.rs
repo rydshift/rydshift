@@ -13,7 +13,8 @@ use super::object_behind;
 use super::shape::Formatted;
 use super::standard::Principal;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 

@@ -86,7 +86,13 @@ pub fn main() {
     let (left, right): (Log, Log) = Hinted(3).unzip();
     println!("{left:?} {right:?}");
     let (small, large): (Vec<u32>, HashSet<u32>) = Hinted(5).unzip();
-    println!("{} {} {} {}", small.len(), small.capacity(), large.len(), large.capacity());
+    println!(
+        "{} {} {} {}",
+        small.len(),
+        small.capacity(),
+        large.len(),
+        large.capacity()
+    );
     let mut pair = (Log::default(), Vec::<u32>::new());
     pair.extend([(1_u32, 2_u32), (3, 4)]);
     println!("{:?} {:?} {}", pair.0, pair.1, pair.1.capacity());
@@ -156,7 +162,12 @@ pub fn main() {
     let pairs = [(Noisy(3), Noisy(4))];
     let mut map: HashMap<Noisy, Noisy> = HashMap::new();
     map.extend(pairs.iter().map(|(key, value)| (key, value)));
-    println!("{copies:?} {tree:?} {list:?} {} {deque:?} {} {}", heap.len(), set.len(), map.len());
+    println!(
+        "{copies:?} {tree:?} {list:?} {} {deque:?} {} {}",
+        heap.len(),
+        set.len(),
+        map.len()
+    );
     extended_by_references(Vec::new());
     extended_by_references(BTreeSet::new());
     extended_by_references(VecDeque::new());

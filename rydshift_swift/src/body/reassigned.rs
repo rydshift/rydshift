@@ -8,7 +8,8 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::symbol::{LocalId, SpanId};
 
 use super::Lowering;
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 

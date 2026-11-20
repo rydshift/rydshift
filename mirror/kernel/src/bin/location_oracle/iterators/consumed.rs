@@ -2,8 +2,8 @@
 //! `next_back` and `size_hint`: the iterator here writes only those, notes where each is called,
 //! and leaves every other method Rust's.
 
-use std::cell::RefCell;
 use std::borrow::Cow;
+use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::ffi::{OsStr, OsString};
 use std::fmt;
@@ -132,7 +132,9 @@ impl Iterator for OsCows {
     type Item = Cow<'static, OsStr>;
     #[track_caller]
     fn next(&mut self) -> Option<Cow<'static, OsStr>> {
-        self.0.next().map(|value| Cow::Owned(OsString::from(value.to_string())))
+        self.0
+            .next()
+            .map(|value| Cow::Owned(OsString::from(value.to_string())))
     }
 }
 
@@ -145,7 +147,10 @@ enum Entries {
 
 impl fmt::Debug for Entries {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let plain = |log: &Log| Plain { items: vec![1, 2].into_iter(), log: Rc::clone(log) };
+        let plain = |log: &Log| Plain {
+            items: vec![1, 2].into_iter(),
+            log: Rc::clone(log),
+        };
         match self {
             Entries::List(log) => formatter.debug_list().entries(plain(log)).finish(),
             Entries::Set(log) => formatter.debug_set().entries(plain(log)).finish(),
@@ -185,7 +190,7 @@ impl Iterator for FoldedResults {
     {
         self.0.note("try_fold");
         let mut accumulated = init;
-        while let Some(value) = self.0.items.next() {
+        for value in self.0.items.by_ref() {
             accumulated = fold(accumulated, Ok(value))?;
         }
         R::from_output(accumulated)
@@ -194,7 +199,10 @@ impl Iterator for FoldedResults {
 
 /// Runs `run` of a fresh iterator that notes into `log`: whether it knows it.
 fn called(run: &str, log: &Log) -> bool {
-    let plain = || Plain { items: vec![1, 2, 3, 4, 5, 6].into_iter(), log: Rc::clone(log) };
+    let plain = || Plain {
+        items: vec![1, 2, 3, 4, 5, 6].into_iter(),
+        log: Rc::clone(log),
+    };
     match run {
         "fold" => {
             let _answer = plain().fold(0, u32::wrapping_add);
@@ -308,16 +316,24 @@ pub(super) fn site_in(
     if !called(run, &log) {
         return Err(io::Error::other(format!("the oracle runs no `{run}`")));
     }
-    let found = log.borrow().iter()
+    let found = log
+        .borrow()
+        .iter()
         // A call of the library's, or of a crate compiled into it, as `HashMap`'s `hashbrown`.
         .filter(|(noted, location)| *noted == inner && !location.file().contains("location_oracle"))
         .map(|(_, location)| *location)
-        .fold(Vec::new(), |mut distinct: Vec<&'static Location<'static>>, location| {
-            if !distinct.iter().any(|known| known.to_string() == location.to_string()) {
-                distinct.push(location);
-            }
-            distinct
-        });
+        .fold(
+            Vec::new(),
+            |mut distinct: Vec<&'static Location<'static>>, location| {
+                if !distinct
+                    .iter()
+                    .any(|known| known.to_string() == location.to_string())
+                {
+                    distinct.push(location);
+                }
+                distinct
+            },
+        );
     found
         .get(occurrence)
         .map(|location| super::super::written(location))
@@ -359,7 +375,12 @@ const SITES: &[(&str, &str, &str, usize)] = &[
     ("debugSetEntriesNext", "debug_set_entries", "next", 0),
     ("debugMapEntriesNext", "debug_map_entries", "next", 0),
     ("genericShuntSizeHint", "collect_result", "size_hint", 0),
-    ("genericShuntTryFoldTryFold", "collect_folded_result", "try_fold", 0),
+    (
+        "genericShuntTryFoldTryFold",
+        "collect_folded_result",
+        "try_fold",
+        0,
+    ),
 ];
 
 pub(super) fn record_consumed_sites() -> io::Result<()> {

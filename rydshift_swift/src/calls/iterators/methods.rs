@@ -286,7 +286,11 @@ impl<'ir> Lowering<'ir, '_> {
                     Type::Std(StdType::Option, parts)
                         if matches!(parts.first(), Some(Type::Reference { pointee, .. }) if crate::types::changed_in_place(pointee))
                 );
-                call_method(if lends_object { "peek" } else { "peekMut" }, rest, Panics::May)
+                call_method(
+                    if lends_object { "peek" } else { "peekMut" },
+                    rest,
+                    Panics::May,
+                )
             }
             IterFunction::NextIf => call_method("nextIf", rest, Panics::May),
             IterFunction::NextIfEq => {
@@ -437,7 +441,8 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             }
             None => {
-                let (Some(left_item), Some(right_item)) = (extended_item(left), extended_item(right))
+                let (Some(left_item), Some(right_item)) =
+                    (extended_item(left), extended_item(right))
                 else {
                     self.module.error(
                         span,

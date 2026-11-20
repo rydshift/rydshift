@@ -24,8 +24,9 @@ use crate::items::Member;
 use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::paths::island_module;
+use crate::runtime::Runtime;
 use crate::runtime::island::{ENTRY_LABELS, IslandMember};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,

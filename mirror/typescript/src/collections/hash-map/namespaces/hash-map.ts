@@ -21,7 +21,6 @@ export {
 	drain,
 	retain,
 	retainValue,
-	extend,
 	newHashMap as new,
 	withCapacity,
 	withHasher,
@@ -29,7 +28,6 @@ export {
 	capacity,
 	hasher,
 	reserve,
-	extendReserve,
 	tryReserve,
 	shrinkTo,
 	shrinkToFit,
@@ -77,3 +75,4 @@ export {
 	DebugHashMap as Debug,
 } from "../records.ts";
 export { WIDE, NEON, GENERIC, GENERIC_NARROW } from "../raw/group.ts";
+export { extend, extendReserve } from "../extend.ts";

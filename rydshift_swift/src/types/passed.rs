@@ -4,7 +4,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panic_type;
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {

@@ -3,7 +3,8 @@
 use super::{COUNTED, GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
 use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{Formatted, Receiver};
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Statement,
     Type as SwiftType,
@@ -216,8 +217,11 @@ pub(super) enum ObjectIterator {
 }
 
 impl ObjectIterator {
-    pub(super) const ALL: [ObjectIterator; 3] =
-        [ObjectIterator::Borrowed, ObjectIterator::Held, ObjectIterator::Owning];
+    pub(super) const ALL: [ObjectIterator; 3] = [
+        ObjectIterator::Borrowed,
+        ObjectIterator::Held,
+        ObjectIterator::Owning,
+    ];
 
     /// The member that makes it.
     pub(super) const fn member(self) -> &'static str {
@@ -242,7 +246,10 @@ pub(super) fn iterator_implementation(
         match made_iterator {
             ObjectIterator::Held => witnessed.call_with(vec![
                 Argument::unlabelled(place),
-                Argument { label: Some("reachesOwn".to_owned()), value: Expression::Literal(crate::swift::Literal::Bool(true)) },
+                Argument {
+                    label: Some("reachesOwn".to_owned()),
+                    value: Expression::Literal(crate::swift::Literal::Bool(true)),
+                },
             ]),
             ObjectIterator::Borrowed | ObjectIterator::Owning => witnessed.call(vec![place]),
         }
@@ -272,7 +279,8 @@ pub(super) fn iterator_implementation(
         (Holder::Placed | Holder::Lent, true) | (Holder::Lent, false) => None,
     };
     // Through its vtable a trait object reaches only the methods that do not need `Self: Sized`.
-    let made = made.map(|made| Expression::TypeName(Runtime::ObjectSafe.ty(Vec::new())).call(vec![made]));
+    let made =
+        made.map(|made| Expression::TypeName(Runtime::ObjectSafe.ty(Vec::new())).call(vec![made]));
     let body = made.map_or_else(
         || {
             vec![Statement::Expression(

@@ -16,9 +16,6 @@ import {
   capacity as capacityHashMap,
   clear as clearHashMap,
   containsKey as containsKeyHashMap,
-  extendFrom,
-  extendReserve as extendReserveHashMap,
-  type ExtendSites,
   guarded,
   hasher as hasherHashMap,
   insert as insertHashMap,
@@ -38,6 +35,7 @@ import {
   withDefaultHasher,
   withHasher as withHasherHashMap,
 } from "../hash-map/hash-map.ts";
+import { type ExtendSites, extendFrom, extendReserve as extendReserveHashMap } from "../hash-map/extend.ts";
 import type { TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
 import type { Count } from "../../vec/capacity.ts";
 import type { Result } from "../../result/index.ts";

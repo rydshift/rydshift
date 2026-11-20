@@ -94,9 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js
                     .member(vtable(), IteratorSupertrait::Iterator.as_str()),
             ];
-            records.extend(
-                extension.map(|principal| self.js.member(vtable(), principal.as_str())),
-            );
+            records.extend(extension.map(|principal| self.js.member(vtable(), principal.as_str())));
             let record = self.object_members(records);
             let data = self
                 .js

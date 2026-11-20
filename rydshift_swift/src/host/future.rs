@@ -12,7 +12,8 @@ use rydshift_ir::types::Type;
 use super::APPLE;
 use super::call::Lowered;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
 

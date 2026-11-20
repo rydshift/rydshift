@@ -17,7 +17,7 @@ use super::requirement::{Conformer, apple};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::type_params;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };

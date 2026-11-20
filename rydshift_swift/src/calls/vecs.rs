@@ -378,25 +378,13 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(values.chain(element_drop).collect())
                     .tried()
             }
+            // An `extend` is lowered by `extend_call` before its operands are.
             VecFunction::Extend => {
-                let is_vector = arguments.first().is_some_and(|receiver| {
-                    matches!(receiver.ty.peel_references(), Type::Std(StdType::Vec, _))
-                });
-                if !is_vector {
-                    self.module.error(
-                        span,
-                        "rydshift: a resolved standard vector extension has no vector receiver",
-                    );
-                    return None;
-                }
-                let vector = receiver()?;
-                let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
-                    self.module
-                        .error(span, "rydshift: an `extend` without what it extends by");
-                    return None;
-                };
-                let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
-                vector.member("extend").call(vec![iterator]).tried()
+                self.module.error(
+                    span,
+                    "rydshift: a vector's `extend` reached its methods' lowering",
+                );
+                return None;
             }
             // The vector gives up the elements of the range at once.
             VecFunction::Drain => {

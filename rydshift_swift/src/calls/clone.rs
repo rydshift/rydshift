@@ -12,7 +12,7 @@ use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::body::locations::std_location;
-use crate::runtime::panic_type;
+use crate::runtime::thrown::panic_type;
 use crate::swift::{Argument, Catch, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 use rydshift_ir::located::handed_location;

@@ -1,6 +1,6 @@
 //! What generated code that steps a future's body throws.
 
-use super::panic_type;
+use super::thrown::panic_type;
 use crate::swift::{Thrown, Throws};
 
 /// What a function or a closure that reads a resumption throws: the cancellation of the future

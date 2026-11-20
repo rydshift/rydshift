@@ -223,7 +223,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let tcx = self.resolver.tcx;
         let proof = std_trait_def(tcx, method.trait_id).map_or_else(
             || self.prove(method.trait_id, extended, &[element], span),
-            |definition| self.selected_proof(TraitRef::new(tcx, definition, [extended, element]), span),
+            |definition| {
+                self.selected_proof(TraitRef::new(tcx, definition, [extended, element]), span)
+            },
         );
         Call {
             item: CallItem::TraitMethod {

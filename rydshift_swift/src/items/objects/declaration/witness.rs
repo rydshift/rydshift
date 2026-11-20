@@ -19,7 +19,8 @@ use crate::items::objects::shape::{
 };
 use crate::items::objects::supertrait_witness_name;
 use crate::items::shims::requirement_shim;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Literal, Relation, Requirement,
     Statement, Type as SwiftType,

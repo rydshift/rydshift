@@ -19,7 +19,8 @@ use super::parts::PartFlag;
 use super::{Dest, Lowering};
 use crate::SwiftCodegen;
 use crate::drops::drop_each;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };

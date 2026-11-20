@@ -10,7 +10,8 @@ use rydshift_ir::types::Type;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::paths;
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement,
     Type as SwiftType,

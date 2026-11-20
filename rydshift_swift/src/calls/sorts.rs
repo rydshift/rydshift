@@ -11,7 +11,8 @@ use rydshift_ir::types::Type;
 
 use super::iterators::owning::Called;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 

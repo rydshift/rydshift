@@ -34,7 +34,8 @@ use crate::body::{Dest, Lowering, MachineScope};
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::type_params;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Generic, Param,
     Relation, Requirement, Statement, Type as SwiftType,

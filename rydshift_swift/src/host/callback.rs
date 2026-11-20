@@ -14,7 +14,7 @@ use super::APPLE;
 use super::conversion::{Handing, callback_signature};
 use super::future::PolledBy;
 use crate::body::Lowering;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 
 /// `RydshiftApple.name` as a value.

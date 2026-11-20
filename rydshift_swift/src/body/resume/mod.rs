@@ -19,7 +19,7 @@ use rydshift_ir::symbol::SpanId;
 use super::Lowering;
 use super::suspend::poll_location;
 use crate::runtime::cancellation::cancels;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Catch, Expression, Function, Param, Statement, Thrown, Type};
 
 pub(crate) struct Machine {

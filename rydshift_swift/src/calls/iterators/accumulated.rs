@@ -13,7 +13,8 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::collect::Stops;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::{float, integer};
 use crate::witnesses::calls::handed;

@@ -13,7 +13,8 @@ use super::conversions::Library;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
-use crate::runtime::{Runtime, Tries, panics};
+use crate::runtime::thrown::panics;
+use crate::runtime::{Runtime, Tries};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement,
     Type as SwiftType,

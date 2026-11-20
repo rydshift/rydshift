@@ -43,7 +43,7 @@
     extend_one,
     exact_size_is_empty,
     iter_is_partitioned,
-    iter_partition_in_place,
+    iter_partition_in_place
 )]
 #![expect(
     internal_features,

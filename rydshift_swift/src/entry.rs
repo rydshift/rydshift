@@ -8,7 +8,8 @@ use rydshift_ir::{CrateKind, Termination};
 use crate::SwiftCodegen;
 use crate::body::locations::path_literal;
 use crate::paths;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Declaration, Expression, Function, Literal, Statement, Type as SwiftType,
 };

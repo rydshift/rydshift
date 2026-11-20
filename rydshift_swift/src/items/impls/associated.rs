@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 use crate::SwiftCodegen;
 use crate::drops::glues::{VALUE, drops_self, drops_trait_parameter};
 use crate::generics::own_bound;
-use crate::runtime::panics;
+use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::witnesses::associated::{
     associated_bound_member, associated_drop, bound_member, copied,

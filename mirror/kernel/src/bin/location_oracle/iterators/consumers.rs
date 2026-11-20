@@ -161,7 +161,11 @@ impl<'a> DoubleEndedIterator for TrackedFinds<'a> {
 }
 
 /// Records where `call` reaches the tracked method of what `made` makes of the held cell.
-fn reached<T>(name: &str, made: impl FnOnce(Rc<RefCell<u8>>) -> T, call: impl FnOnce(T)) -> io::Result<()> {
+fn reached<T>(
+    name: &str,
+    made: impl FnOnce(Rc<RefCell<u8>>) -> T,
+    call: impl FnOnce(T),
+) -> io::Result<()> {
     record_caught(name, || {
         let cell = Rc::new(RefCell::new(0));
         let _borrow = cell.borrow_mut();
@@ -170,7 +174,11 @@ fn reached<T>(name: &str, made: impl FnOnce(Rc<RefCell<u8>>) -> T, call: impl Fn
 }
 
 fn predicates(tracked: Tracked) -> impl FnOnce(Rc<RefCell<u8>>) -> TrackedPredicates {
-    move |cell| TrackedPredicates { cell, item: Some(1), tracked }
+    move |cell| TrackedPredicates {
+        cell,
+        item: Some(1),
+        tracked,
+    }
 }
 
 pub(super) fn record_consumer_sites() -> io::Result<()> {
@@ -189,12 +197,20 @@ pub(super) fn record_consumer_sites() -> io::Result<()> {
     reached("iteratorIsSortedByAll", predicates(Tracked::All), |items| {
         let _answer = items.is_sorted_by(|left, right| left <= right);
     })?;
-    reached("iteratorIsPartitionedAll", predicates(Tracked::All), |items| {
-        let _answer = items.is_partitioned(|value| value > 0);
-    })?;
-    reached("iteratorIsPartitionedAny", predicates(Tracked::Any), |items| {
-        let _answer = items.is_partitioned(|value| value > 1);
-    })?;
+    reached(
+        "iteratorIsPartitionedAll",
+        predicates(Tracked::All),
+        |items| {
+            let _answer = items.is_partitioned(|value| value > 0);
+        },
+    )?;
+    reached(
+        "iteratorIsPartitionedAny",
+        predicates(Tracked::Any),
+        |items| {
+            let _answer = items.is_partitioned(|value| value > 1);
+        },
+    )?;
     reached("iteratorRpositionLen", TrackedLength, |mut items| {
         let _answer = items.rposition(|value| value > 0);
     })?;
@@ -207,7 +223,11 @@ pub(super) fn record_consumer_sites() -> io::Result<()> {
     let mut held = [2_u32, 1];
     reached(
         "iteratorPartitionInPlaceFind",
-        |cell| TrackedFinds { cell, items: held.iter_mut(), find: true },
+        |cell| TrackedFinds {
+            cell,
+            items: held.iter_mut(),
+            find: true,
+        },
         |items| {
             let _answer = items.partition_in_place(|value| *value > 1);
         },
@@ -215,7 +235,11 @@ pub(super) fn record_consumer_sites() -> io::Result<()> {
     let mut held = [2_u32, 1];
     reached(
         "iteratorPartitionInPlaceRfind",
-        |cell| TrackedFinds { cell, items: held.iter_mut(), find: false },
+        |cell| TrackedFinds {
+            cell,
+            items: held.iter_mut(),
+            find: false,
+        },
         |items| {
             let _answer = items.partition_in_place(|value| *value > 1);
         },
