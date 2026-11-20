@@ -338,10 +338,10 @@ extension MapWhileIter {
                 value.source, at: StdLocations.current.iterators.mapWhileClone)
             if let remaking = value.remaking {
                 return source.whileHeld { () in
-                    MapWhileIter(source, remaking.cloned()).dropsAs(value)
+                    MapWhileIter(source, calling: value.calling, remaking.cloned()).dropsAs(value)
                 }
             }
-            return MapWhileIter(source, value.mapper).dropsAs(value)
+            return MapWhileIter(source, calling: value.calling, value.mapper).dropsAs(value)
         }
     }
 }

@@ -109,6 +109,324 @@ public struct IteratorsLocations: Sendable {
     public let iteratorAdvanceBackByTryRfold: Location
     public let iteratorRfindTryRfold: Location
     public let iteratorRpositionTryRfold: Location
+    public let iteratorMaxReduce: Location
+    public let iteratorMinReduce: Location
+    public let iteratorMaxByReduce: Location
+    public let iteratorMinByReduce: Location
+    public let iteratorIsSortedByAll: Location
+    public let iteratorRpositionLen: Location
+    public let iteratorLenSizeHint: Location
+    public let iteratorIsEmptyLen: Location
+    public let iteratorPartitionInPlaceFind: Location
+    public let iteratorPartitionInPlaceRfind: Location
+    public let iteratorFoldNext: Location
+    public let iteratorTryFoldNext: Location
+    public let iteratorNthNext: Location
+    public let iteratorReduceNext: Location
+    public let iteratorTryReduceNext: Location
+    public let iteratorIsSortedByNext: Location
+    public let iteratorCompareOtherNext: Location
+    public let iteratorCompareRestNext: Location
+    public let iteratorRfoldNextBack: Location
+    public let iteratorTryRfoldNextBack: Location
+    public let iteratorNthBackNextBack: Location
+    public let vecFromIterNext: Location
+    public let vecFromIterSizeHint: Location
+    public let vecExtendNext: Location
+    public let vecExtendSizeHint: Location
+    public let vecDequeExtendNext: Location
+    public let vecDequeExtendSizeHint: Location
+    public let vecDequeExtendHeldNext: Location
+    public let stringExtendSizeHint: Location
+    public let hashMapExtendSizeHint: Location
+    public let stringFromStringsNext: Location
+    public let stringFromCowsNext: Location
+    public let tupleExtendSizeHint: Location
+    public let tupleExtendForEach: Location
+    public let unitExtendForEach: Location
+    public let stringExtendCharsForEach: Location
+    public let stringExtendStrsForEach: Location
+    public let stringExtendBoxesForEach: Location
+    public let stringExtendStringsForEach: Location
+    public let stringExtendCowsForEach: Location
+    public let hashMapExtendForEach: Location
+    public let hashMapExtendHalfSizeHint: Location
+    public let btreeMapExtendForEach: Location
+    public let btreeSetExtendForEach: Location
+    public let linkedListExtendForEach: Location
+    public let pathBufExtendForEach: Location
+    public let unitFromIterForEach: Location
+    public let osStringExtendStringsNext: Location
+    public let osStringExtendStrsNext: Location
+    public let osStringExtendCowsNext: Location
+    public let osStringFromStringsNext: Location
+    public let osStringFromStrsNext: Location
+    public let osStringFromCowsNext: Location
+    public let debugListEntriesNext: Location
+    public let debugSetEntriesNext: Location
+    public let debugMapEntriesNext: Location
+    public let genericShuntSizeHint: Location
+    public let genericShuntTryFoldTryFold: Location
+    public let iteratorIsPartitionedAll: Location
+    public let iteratorIsPartitionedAny: Location
+    public let mapNextNext: Location
+    public let mapTryFoldTryFold: Location
+    public let mapSizeHintSizeHint: Location
+    public let mapFoldFold: Location
+    public let mapNextBackNextBack: Location
+    public let mapTryRfoldTryRfold: Location
+    public let mapRfoldRfold: Location
+    public let mapLenLen: Location
+    public let mapIsEmptyIsEmpty: Location
+    public let filterNextFind: Location
+    public let filterTryFoldTryFold: Location
+    public let filterSizeHintSizeHint: Location
+    public let filterCountSizeHint: Location
+    public let filterFoldFold: Location
+    public let filterNextBackRfind: Location
+    public let filterTryRfoldTryRfold: Location
+    public let filterRfoldRfold: Location
+    public let filterMapNextFindMap: Location
+    public let filterMapTryFoldTryFold: Location
+    public let filterMapSizeHintSizeHint: Location
+    public let filterMapFoldFold: Location
+    public let filterMapNextBackTryRfold: Location
+    public let filterMapTryRfoldTryRfold: Location
+    public let filterMapRfoldRfold: Location
+    public let enumerateNextNext: Location
+    public let enumerateNthNth: Location
+    public let enumerateAdvanceByAdvanceBy: Location
+    public let enumerateSizeHintSizeHint: Location
+    public let enumerateFoldFold: Location
+    public let enumerateTryFoldTryFold: Location
+    public let enumerateNextBackNextBack: Location
+    public let enumerateNextBackLen: Location
+    public let enumerateNthBackNthBack: Location
+    public let enumerateNthBackLen: Location
+    public let enumerateAdvanceBackByAdvanceBackBy: Location
+    public let enumerateRfoldLen: Location
+    public let enumerateRfoldRfold: Location
+    public let enumerateTryRfoldLen: Location
+    public let enumerateTryRfoldTryRfold: Location
+    public let enumerateLenLen: Location
+    public let enumerateIsEmptyIsEmpty: Location
+    public let peekableNextNext: Location
+    public let peekableNthNthIter1: Location
+    public let peekableTryFoldTryFold: Location
+    public let peekableSizeHintSizeHint: Location
+    public let peekableFoldFold: Location
+    public let peekableNextBackNextBackIter1: Location
+    public let peekableTryRfoldTryRfoldIter1: Location
+    public let peekableRfoldRfoldIter1: Location
+    public let skipWhileNextFind: Location
+    public let skipWhileTryFoldTryFold: Location
+    public let skipWhileSizeHintSizeHint: Location
+    public let skipWhileFoldFold: Location
+    public let takeWhileNextNext: Location
+    public let takeWhileTryFoldTryFold: Location
+    public let takeWhileSizeHintSizeHint: Location
+    public let mapWhileNextNext: Location
+    public let mapWhileTryFoldTryFold: Location
+    public let mapWhileSizeHintSizeHint: Location
+    public let skipNextNth: Location
+    public let skipNextNext: Location
+    public let skipNthNthIter1: Location
+    public let skipAdvanceByAdvanceByIter1: Location
+    public let skipSizeHintSizeHint: Location
+    public let skipCountNth: Location
+    public let skipLastNth: Location
+    public let skipFoldNth: Location
+    public let skipFoldFold: Location
+    public let skipTryFoldNth: Location
+    public let skipTryFoldTryFold: Location
+    public let skipNextBackNextBack: Location
+    public let skipNthBackNthBackIter1: Location
+    public let skipAdvanceBackByAdvanceBackBy: Location
+    public let skipNthBackNthBackIter2: Location
+    public let skipTryRfoldTryRfold: Location
+    public let takeNextNext: Location
+    public let takeNthNthIter1: Location
+    public let takeAdvanceByAdvanceBy: Location
+    public let takeSizeHintSizeHint: Location
+    public let takeCountAdvanceBy: Location
+    public let takeTryFoldTryFold: Location
+    public let takeNthNthIter2: Location
+    public let takeForEachTryFold: Location
+    public let takeNextBackLen: Location
+    public let takeNextBackNthBack: Location
+    public let takeNthBackLen: Location
+    public let takeNthBackNthBackIter1: Location
+    public let takeAdvanceBackByLen: Location
+    public let takeAdvanceBackByAdvanceBackBy: Location
+    public let takeNthBackNthBackIter2: Location
+    public let takeRfoldLen: Location
+    public let takeRfoldNthBack: Location
+    public let takeRfoldRfold: Location
+    public let takeTryRfoldLen: Location
+    public let takeTryRfoldNthBack: Location
+    public let takeTryRfoldTryRfold: Location
+    public let stepByImplNextNth: Location
+    public let stepByImplNthNext: Location
+    public let stepByImplNthNthIter1: Location
+    public let stepByImplTryFoldNext: Location
+    public let stepByImplTryFoldNth: Location
+    public let stepByImplSizeHintSizeHint: Location
+    public let stepByImplFoldNext: Location
+    public let stepByImplFoldNth: Location
+    public let stepByNextBackIndexLen: Location
+    public let stepByBackImplNextBackNthBack: Location
+    public let stepByBackImplNthBackNthBack: Location
+    public let stepByBackImplTryRfoldNthBack: Location
+    public let stepByBackImplRfoldNthBack: Location
+    public let scanNextNext: Location
+    public let scanTryFoldTryFold: Location
+    public let scanSizeHintSizeHint: Location
+    public let inspectNextNext: Location
+    public let inspectTryFoldTryFold: Location
+    public let inspectSizeHintSizeHint: Location
+    public let inspectFoldFold: Location
+    public let inspectNextBackNextBack: Location
+    public let inspectTryRfoldTryRfold: Location
+    public let inspectRfoldRfold: Location
+    public let inspectLenLen: Location
+    public let inspectIsEmptyIsEmpty: Location
+    public let fnShimNext: Location
+    public let fuseImplNthNth: Location
+    public let fuseImplAdvanceByAdvanceBy: Location
+    public let fuseSizeHintSizeHint: Location
+    public let fuseFoldFold: Location
+    public let fuseImplTryFoldTryFold: Location
+    public let fuseImplFindFind: Location
+    public let fuseImplNextBackNextBack: Location
+    public let fuseImplNthBackNthBack: Location
+    public let fuseImplTryRfoldTryRfold: Location
+    public let fuseRfoldRfold: Location
+    public let fuseImplRfindRfind: Location
+    public let fuseLenLen: Location
+    public let fuseIsEmptyIsEmpty: Location
+    public let revNextNextBack: Location
+    public let revNthNthBack: Location
+    public let revAdvanceByAdvanceBackBy: Location
+    public let revSizeHintSizeHint: Location
+    public let revFoldRfold: Location
+    public let revTryFoldTryRfold: Location
+    public let revFindRfind: Location
+    public let revNextBackNext: Location
+    public let revNthBackNth: Location
+    public let revAdvanceBackByAdvanceBy: Location
+    public let revRfoldFold: Location
+    public let revTryRfoldTryFold: Location
+    public let revRfindFind: Location
+    public let revLenLen: Location
+    public let revIsEmptyIsEmpty: Location
+    public let chainNextNext: Location
+    public let chainNthAdvanceBy: Location
+    public let chainNthNth: Location
+    public let chainAdvanceByAdvanceByA1: Location
+    public let chainAdvanceByAdvanceByB2: Location
+    public let chainSizeHintSizeHintA1: Location
+    public let chainSizeHintSizeHintB2: Location
+    public let chainNthNext: Location
+    public let chainFoldFoldA1: Location
+    public let chainFoldFoldB2: Location
+    public let chainTryFoldTryFoldA1: Location
+    public let chainTryFoldTryFoldB2: Location
+    public let chainFindFindA1: Location
+    public let chainFindFindInner2: Location
+    public let chainNextBackNextBackB1: Location
+    public let chainNthBackAdvanceBackBy: Location
+    public let chainNthBackNthBack: Location
+    public let chainAdvanceBackByAdvanceBackByB1: Location
+    public let chainAdvanceBackByAdvanceBackByA2: Location
+    public let chainNthBackNextBack: Location
+    public let chainRfoldRfoldB1: Location
+    public let chainRfoldRfoldA2: Location
+    public let chainTryRfoldTryRfoldB1: Location
+    public let chainTryRfoldTryRfoldA2: Location
+    public let chainRfindRfindB1: Location
+    public let chainRfindRfindInner2: Location
+    public let peekablePeekNext: Location
+    public let peekablePeekMutNext: Location
+    public let zipGetUncheckedNext: Location
+    public let zipImplSizeHintSizeHintA1: Location
+    public let zipImplSizeHintSizeHintB2: Location
+    public let zipGetUncheckedLen: Location
+    public let zipGetUncheckedNextBack: Location
+    public let cycleNextNextIter1: Location
+    public let cycleAdvanceByAdvanceByIter1: Location
+    public let cycleSizeHintSizeHint: Location
+    public let cycleAdvanceByAdvanceByIter2: Location
+    public let cycleTryFoldTryFoldIter1: Location
+    public let cycleTryFoldTryFoldIter2: Location
+    public let flattenCompatAdvanceByAdvanceBy: Location
+    public let flattenCompatFoldFold: Location
+    public let flattenCompatTryFoldTryFold: Location
+    public let flattenCompatNextBackNextBackB1: Location
+    public let flattenCompatAdvanceBackByAdvanceBackBy: Location
+    public let flattenCompatRfoldRfold: Location
+    public let flattenCompatTryRfoldTryRfold: Location
+    public let mutRefSizeHintSizeHint: Location
+    public let mutRefTryFoldTryFold: Location
+    public let mutRefNextNext: Location
+    public let mutRefTryRfoldTryRfold: Location
+    public let copiedNextNext: Location
+    public let copiedNthNth: Location
+    public let copiedAdvanceByAdvanceBy: Location
+    public let copiedSizeHintSizeHint: Location
+    public let copiedFoldFold: Location
+    public let copiedTryFoldTryFold: Location
+    public let copiedNextBackNextBack: Location
+    public let copiedAdvanceBackByAdvanceBackBy: Location
+    public let copiedRfoldRfold: Location
+    public let copiedTryRfoldTryRfold: Location
+    public let copiedLenLen: Location
+    public let copiedIsEmptyIsEmpty: Location
+    public let clonedNextNext: Location
+    public let clonedTryFoldTryFold: Location
+    public let clonedSizeHintSizeHint: Location
+    public let clonedNextBackNextBack: Location
+    public let clonedTryRfoldTryRfold: Location
+    public let clonedLenLen: Location
+    public let clonedIsEmptyIsEmpty: Location
+    public let mutRefNthNth: Location
+    public let mutRefAdvanceByAdvanceBy: Location
+    public let mutRefNextBackNextBack: Location
+    public let mutRefNthBackNthBack: Location
+    public let mutRefAdvanceBackByAdvanceBackBy: Location
+    public let mutRefLenLen: Location
+    public let mutRefIsEmptyIsEmpty: Location
+    public let boxNextNext: Location
+    public let boxNthNth: Location
+    public let boxSizeHintSizeHint: Location
+    public let boxNextBackNextBack: Location
+    public let boxNthBackNthBack: Location
+    public let boxLenLen: Location
+    public let boxIsEmptyIsEmpty: Location
+    public let peekableNthNthIter2: Location
+    public let peekableNextBackNextBackIter2: Location
+    public let peekableTryRfoldTryRfoldIter2: Location
+    public let peekableRfoldRfoldIter2: Location
+    public let fusedImplNextNext: Location
+    public let fusedImplNthNth: Location
+    public let fusedImplAdvanceByAdvanceBy: Location
+    public let fusedImplTryFoldTryFold: Location
+    public let fusedImplFindFind: Location
+    public let fusedImplNextBackNextBack: Location
+    public let fusedImplNthBackNthBack: Location
+    public let fusedImplTryRfoldTryRfold: Location
+    public let fusedImplRfindRfind: Location
+    public let skipNthNthIter2: Location
+    public let skipNthNthIter3: Location
+    public let skipAdvanceByAdvanceByIter2: Location
+    public let stepByImplNthNthIter2: Location
+    public let stepByImplNthNthIter3: Location
+    public let chainSizeHintSizeHintB3: Location
+    public let chainSizeHintSizeHintA4: Location
+    public let chainNextBackNextBackInner2: Location
+    public let cycleNextNextIter2: Location
+    public let cycleTryFoldTryFoldIter3: Location
+    public let fnShimSizeHint: Location
+    public let flattenCompatNextBackNextBackF2: Location
     public let peekableCountAdd: Location
     public let chainCountAdd: Location
     public let flattenCountIteratorAdd: Location
@@ -244,6 +562,324 @@ public struct IteratorsLocations: Sendable {
         iteratorAdvanceBackByTryRfold: Location,
         iteratorRfindTryRfold: Location,
         iteratorRpositionTryRfold: Location,
+        iteratorMaxReduce: Location,
+        iteratorMinReduce: Location,
+        iteratorMaxByReduce: Location,
+        iteratorMinByReduce: Location,
+        iteratorIsSortedByAll: Location,
+        iteratorRpositionLen: Location,
+        iteratorLenSizeHint: Location,
+        iteratorIsEmptyLen: Location,
+        iteratorPartitionInPlaceFind: Location,
+        iteratorPartitionInPlaceRfind: Location,
+        iteratorFoldNext: Location,
+        iteratorTryFoldNext: Location,
+        iteratorNthNext: Location,
+        iteratorReduceNext: Location,
+        iteratorTryReduceNext: Location,
+        iteratorIsSortedByNext: Location,
+        iteratorCompareOtherNext: Location,
+        iteratorCompareRestNext: Location,
+        iteratorRfoldNextBack: Location,
+        iteratorTryRfoldNextBack: Location,
+        iteratorNthBackNextBack: Location,
+        vecFromIterNext: Location,
+        vecFromIterSizeHint: Location,
+        vecExtendNext: Location,
+        vecExtendSizeHint: Location,
+        vecDequeExtendNext: Location,
+        vecDequeExtendSizeHint: Location,
+        vecDequeExtendHeldNext: Location,
+        stringExtendSizeHint: Location,
+        hashMapExtendSizeHint: Location,
+        stringFromStringsNext: Location,
+        stringFromCowsNext: Location,
+        tupleExtendSizeHint: Location,
+        tupleExtendForEach: Location,
+        unitExtendForEach: Location,
+        stringExtendCharsForEach: Location,
+        stringExtendStrsForEach: Location,
+        stringExtendBoxesForEach: Location,
+        stringExtendStringsForEach: Location,
+        stringExtendCowsForEach: Location,
+        hashMapExtendForEach: Location,
+        hashMapExtendHalfSizeHint: Location,
+        btreeMapExtendForEach: Location,
+        btreeSetExtendForEach: Location,
+        linkedListExtendForEach: Location,
+        pathBufExtendForEach: Location,
+        unitFromIterForEach: Location,
+        osStringExtendStringsNext: Location,
+        osStringExtendStrsNext: Location,
+        osStringExtendCowsNext: Location,
+        osStringFromStringsNext: Location,
+        osStringFromStrsNext: Location,
+        osStringFromCowsNext: Location,
+        debugListEntriesNext: Location,
+        debugSetEntriesNext: Location,
+        debugMapEntriesNext: Location,
+        genericShuntSizeHint: Location,
+        genericShuntTryFoldTryFold: Location,
+        iteratorIsPartitionedAll: Location,
+        iteratorIsPartitionedAny: Location,
+        mapNextNext: Location,
+        mapTryFoldTryFold: Location,
+        mapSizeHintSizeHint: Location,
+        mapFoldFold: Location,
+        mapNextBackNextBack: Location,
+        mapTryRfoldTryRfold: Location,
+        mapRfoldRfold: Location,
+        mapLenLen: Location,
+        mapIsEmptyIsEmpty: Location,
+        filterNextFind: Location,
+        filterTryFoldTryFold: Location,
+        filterSizeHintSizeHint: Location,
+        filterCountSizeHint: Location,
+        filterFoldFold: Location,
+        filterNextBackRfind: Location,
+        filterTryRfoldTryRfold: Location,
+        filterRfoldRfold: Location,
+        filterMapNextFindMap: Location,
+        filterMapTryFoldTryFold: Location,
+        filterMapSizeHintSizeHint: Location,
+        filterMapFoldFold: Location,
+        filterMapNextBackTryRfold: Location,
+        filterMapTryRfoldTryRfold: Location,
+        filterMapRfoldRfold: Location,
+        enumerateNextNext: Location,
+        enumerateNthNth: Location,
+        enumerateAdvanceByAdvanceBy: Location,
+        enumerateSizeHintSizeHint: Location,
+        enumerateFoldFold: Location,
+        enumerateTryFoldTryFold: Location,
+        enumerateNextBackNextBack: Location,
+        enumerateNextBackLen: Location,
+        enumerateNthBackNthBack: Location,
+        enumerateNthBackLen: Location,
+        enumerateAdvanceBackByAdvanceBackBy: Location,
+        enumerateRfoldLen: Location,
+        enumerateRfoldRfold: Location,
+        enumerateTryRfoldLen: Location,
+        enumerateTryRfoldTryRfold: Location,
+        enumerateLenLen: Location,
+        enumerateIsEmptyIsEmpty: Location,
+        peekableNextNext: Location,
+        peekableNthNthIter1: Location,
+        peekableTryFoldTryFold: Location,
+        peekableSizeHintSizeHint: Location,
+        peekableFoldFold: Location,
+        peekableNextBackNextBackIter1: Location,
+        peekableTryRfoldTryRfoldIter1: Location,
+        peekableRfoldRfoldIter1: Location,
+        skipWhileNextFind: Location,
+        skipWhileTryFoldTryFold: Location,
+        skipWhileSizeHintSizeHint: Location,
+        skipWhileFoldFold: Location,
+        takeWhileNextNext: Location,
+        takeWhileTryFoldTryFold: Location,
+        takeWhileSizeHintSizeHint: Location,
+        mapWhileNextNext: Location,
+        mapWhileTryFoldTryFold: Location,
+        mapWhileSizeHintSizeHint: Location,
+        skipNextNth: Location,
+        skipNextNext: Location,
+        skipNthNthIter1: Location,
+        skipAdvanceByAdvanceByIter1: Location,
+        skipSizeHintSizeHint: Location,
+        skipCountNth: Location,
+        skipLastNth: Location,
+        skipFoldNth: Location,
+        skipFoldFold: Location,
+        skipTryFoldNth: Location,
+        skipTryFoldTryFold: Location,
+        skipNextBackNextBack: Location,
+        skipNthBackNthBackIter1: Location,
+        skipAdvanceBackByAdvanceBackBy: Location,
+        skipNthBackNthBackIter2: Location,
+        skipTryRfoldTryRfold: Location,
+        takeNextNext: Location,
+        takeNthNthIter1: Location,
+        takeAdvanceByAdvanceBy: Location,
+        takeSizeHintSizeHint: Location,
+        takeCountAdvanceBy: Location,
+        takeTryFoldTryFold: Location,
+        takeNthNthIter2: Location,
+        takeForEachTryFold: Location,
+        takeNextBackLen: Location,
+        takeNextBackNthBack: Location,
+        takeNthBackLen: Location,
+        takeNthBackNthBackIter1: Location,
+        takeAdvanceBackByLen: Location,
+        takeAdvanceBackByAdvanceBackBy: Location,
+        takeNthBackNthBackIter2: Location,
+        takeRfoldLen: Location,
+        takeRfoldNthBack: Location,
+        takeRfoldRfold: Location,
+        takeTryRfoldLen: Location,
+        takeTryRfoldNthBack: Location,
+        takeTryRfoldTryRfold: Location,
+        stepByImplNextNth: Location,
+        stepByImplNthNext: Location,
+        stepByImplNthNthIter1: Location,
+        stepByImplTryFoldNext: Location,
+        stepByImplTryFoldNth: Location,
+        stepByImplSizeHintSizeHint: Location,
+        stepByImplFoldNext: Location,
+        stepByImplFoldNth: Location,
+        stepByNextBackIndexLen: Location,
+        stepByBackImplNextBackNthBack: Location,
+        stepByBackImplNthBackNthBack: Location,
+        stepByBackImplTryRfoldNthBack: Location,
+        stepByBackImplRfoldNthBack: Location,
+        scanNextNext: Location,
+        scanTryFoldTryFold: Location,
+        scanSizeHintSizeHint: Location,
+        inspectNextNext: Location,
+        inspectTryFoldTryFold: Location,
+        inspectSizeHintSizeHint: Location,
+        inspectFoldFold: Location,
+        inspectNextBackNextBack: Location,
+        inspectTryRfoldTryRfold: Location,
+        inspectRfoldRfold: Location,
+        inspectLenLen: Location,
+        inspectIsEmptyIsEmpty: Location,
+        fnShimNext: Location,
+        fuseImplNthNth: Location,
+        fuseImplAdvanceByAdvanceBy: Location,
+        fuseSizeHintSizeHint: Location,
+        fuseFoldFold: Location,
+        fuseImplTryFoldTryFold: Location,
+        fuseImplFindFind: Location,
+        fuseImplNextBackNextBack: Location,
+        fuseImplNthBackNthBack: Location,
+        fuseImplTryRfoldTryRfold: Location,
+        fuseRfoldRfold: Location,
+        fuseImplRfindRfind: Location,
+        fuseLenLen: Location,
+        fuseIsEmptyIsEmpty: Location,
+        revNextNextBack: Location,
+        revNthNthBack: Location,
+        revAdvanceByAdvanceBackBy: Location,
+        revSizeHintSizeHint: Location,
+        revFoldRfold: Location,
+        revTryFoldTryRfold: Location,
+        revFindRfind: Location,
+        revNextBackNext: Location,
+        revNthBackNth: Location,
+        revAdvanceBackByAdvanceBy: Location,
+        revRfoldFold: Location,
+        revTryRfoldTryFold: Location,
+        revRfindFind: Location,
+        revLenLen: Location,
+        revIsEmptyIsEmpty: Location,
+        chainNextNext: Location,
+        chainNthAdvanceBy: Location,
+        chainNthNth: Location,
+        chainAdvanceByAdvanceByA1: Location,
+        chainAdvanceByAdvanceByB2: Location,
+        chainSizeHintSizeHintA1: Location,
+        chainSizeHintSizeHintB2: Location,
+        chainNthNext: Location,
+        chainFoldFoldA1: Location,
+        chainFoldFoldB2: Location,
+        chainTryFoldTryFoldA1: Location,
+        chainTryFoldTryFoldB2: Location,
+        chainFindFindA1: Location,
+        chainFindFindInner2: Location,
+        chainNextBackNextBackB1: Location,
+        chainNthBackAdvanceBackBy: Location,
+        chainNthBackNthBack: Location,
+        chainAdvanceBackByAdvanceBackByB1: Location,
+        chainAdvanceBackByAdvanceBackByA2: Location,
+        chainNthBackNextBack: Location,
+        chainRfoldRfoldB1: Location,
+        chainRfoldRfoldA2: Location,
+        chainTryRfoldTryRfoldB1: Location,
+        chainTryRfoldTryRfoldA2: Location,
+        chainRfindRfindB1: Location,
+        chainRfindRfindInner2: Location,
+        peekablePeekNext: Location,
+        peekablePeekMutNext: Location,
+        zipGetUncheckedNext: Location,
+        zipImplSizeHintSizeHintA1: Location,
+        zipImplSizeHintSizeHintB2: Location,
+        zipGetUncheckedLen: Location,
+        zipGetUncheckedNextBack: Location,
+        cycleNextNextIter1: Location,
+        cycleAdvanceByAdvanceByIter1: Location,
+        cycleSizeHintSizeHint: Location,
+        cycleAdvanceByAdvanceByIter2: Location,
+        cycleTryFoldTryFoldIter1: Location,
+        cycleTryFoldTryFoldIter2: Location,
+        flattenCompatAdvanceByAdvanceBy: Location,
+        flattenCompatFoldFold: Location,
+        flattenCompatTryFoldTryFold: Location,
+        flattenCompatNextBackNextBackB1: Location,
+        flattenCompatAdvanceBackByAdvanceBackBy: Location,
+        flattenCompatRfoldRfold: Location,
+        flattenCompatTryRfoldTryRfold: Location,
+        mutRefSizeHintSizeHint: Location,
+        mutRefTryFoldTryFold: Location,
+        mutRefNextNext: Location,
+        mutRefTryRfoldTryRfold: Location,
+        copiedNextNext: Location,
+        copiedNthNth: Location,
+        copiedAdvanceByAdvanceBy: Location,
+        copiedSizeHintSizeHint: Location,
+        copiedFoldFold: Location,
+        copiedTryFoldTryFold: Location,
+        copiedNextBackNextBack: Location,
+        copiedAdvanceBackByAdvanceBackBy: Location,
+        copiedRfoldRfold: Location,
+        copiedTryRfoldTryRfold: Location,
+        copiedLenLen: Location,
+        copiedIsEmptyIsEmpty: Location,
+        clonedNextNext: Location,
+        clonedTryFoldTryFold: Location,
+        clonedSizeHintSizeHint: Location,
+        clonedNextBackNextBack: Location,
+        clonedTryRfoldTryRfold: Location,
+        clonedLenLen: Location,
+        clonedIsEmptyIsEmpty: Location,
+        mutRefNthNth: Location,
+        mutRefAdvanceByAdvanceBy: Location,
+        mutRefNextBackNextBack: Location,
+        mutRefNthBackNthBack: Location,
+        mutRefAdvanceBackByAdvanceBackBy: Location,
+        mutRefLenLen: Location,
+        mutRefIsEmptyIsEmpty: Location,
+        boxNextNext: Location,
+        boxNthNth: Location,
+        boxSizeHintSizeHint: Location,
+        boxNextBackNextBack: Location,
+        boxNthBackNthBack: Location,
+        boxLenLen: Location,
+        boxIsEmptyIsEmpty: Location,
+        peekableNthNthIter2: Location,
+        peekableNextBackNextBackIter2: Location,
+        peekableTryRfoldTryRfoldIter2: Location,
+        peekableRfoldRfoldIter2: Location,
+        fusedImplNextNext: Location,
+        fusedImplNthNth: Location,
+        fusedImplAdvanceByAdvanceBy: Location,
+        fusedImplTryFoldTryFold: Location,
+        fusedImplFindFind: Location,
+        fusedImplNextBackNextBack: Location,
+        fusedImplNthBackNthBack: Location,
+        fusedImplTryRfoldTryRfold: Location,
+        fusedImplRfindRfind: Location,
+        skipNthNthIter2: Location,
+        skipNthNthIter3: Location,
+        skipAdvanceByAdvanceByIter2: Location,
+        stepByImplNthNthIter2: Location,
+        stepByImplNthNthIter3: Location,
+        chainSizeHintSizeHintB3: Location,
+        chainSizeHintSizeHintA4: Location,
+        chainNextBackNextBackInner2: Location,
+        cycleNextNextIter2: Location,
+        cycleTryFoldTryFoldIter3: Location,
+        fnShimSizeHint: Location,
+        flattenCompatNextBackNextBackF2: Location,
         peekableCountAdd: Location,
         chainCountAdd: Location,
         flattenCountIteratorAdd: Location,
@@ -378,6 +1014,324 @@ public struct IteratorsLocations: Sendable {
         self.iteratorAdvanceBackByTryRfold = iteratorAdvanceBackByTryRfold
         self.iteratorRfindTryRfold = iteratorRfindTryRfold
         self.iteratorRpositionTryRfold = iteratorRpositionTryRfold
+        self.iteratorMaxReduce = iteratorMaxReduce
+        self.iteratorMinReduce = iteratorMinReduce
+        self.iteratorMaxByReduce = iteratorMaxByReduce
+        self.iteratorMinByReduce = iteratorMinByReduce
+        self.iteratorIsSortedByAll = iteratorIsSortedByAll
+        self.iteratorRpositionLen = iteratorRpositionLen
+        self.iteratorLenSizeHint = iteratorLenSizeHint
+        self.iteratorIsEmptyLen = iteratorIsEmptyLen
+        self.iteratorPartitionInPlaceFind = iteratorPartitionInPlaceFind
+        self.iteratorPartitionInPlaceRfind = iteratorPartitionInPlaceRfind
+        self.iteratorFoldNext = iteratorFoldNext
+        self.iteratorTryFoldNext = iteratorTryFoldNext
+        self.iteratorNthNext = iteratorNthNext
+        self.iteratorReduceNext = iteratorReduceNext
+        self.iteratorTryReduceNext = iteratorTryReduceNext
+        self.iteratorIsSortedByNext = iteratorIsSortedByNext
+        self.iteratorCompareOtherNext = iteratorCompareOtherNext
+        self.iteratorCompareRestNext = iteratorCompareRestNext
+        self.iteratorRfoldNextBack = iteratorRfoldNextBack
+        self.iteratorTryRfoldNextBack = iteratorTryRfoldNextBack
+        self.iteratorNthBackNextBack = iteratorNthBackNextBack
+        self.vecFromIterNext = vecFromIterNext
+        self.vecFromIterSizeHint = vecFromIterSizeHint
+        self.vecExtendNext = vecExtendNext
+        self.vecExtendSizeHint = vecExtendSizeHint
+        self.vecDequeExtendNext = vecDequeExtendNext
+        self.vecDequeExtendSizeHint = vecDequeExtendSizeHint
+        self.vecDequeExtendHeldNext = vecDequeExtendHeldNext
+        self.stringExtendSizeHint = stringExtendSizeHint
+        self.hashMapExtendSizeHint = hashMapExtendSizeHint
+        self.stringFromStringsNext = stringFromStringsNext
+        self.stringFromCowsNext = stringFromCowsNext
+        self.tupleExtendSizeHint = tupleExtendSizeHint
+        self.tupleExtendForEach = tupleExtendForEach
+        self.unitExtendForEach = unitExtendForEach
+        self.stringExtendCharsForEach = stringExtendCharsForEach
+        self.stringExtendStrsForEach = stringExtendStrsForEach
+        self.stringExtendBoxesForEach = stringExtendBoxesForEach
+        self.stringExtendStringsForEach = stringExtendStringsForEach
+        self.stringExtendCowsForEach = stringExtendCowsForEach
+        self.hashMapExtendForEach = hashMapExtendForEach
+        self.hashMapExtendHalfSizeHint = hashMapExtendHalfSizeHint
+        self.btreeMapExtendForEach = btreeMapExtendForEach
+        self.btreeSetExtendForEach = btreeSetExtendForEach
+        self.linkedListExtendForEach = linkedListExtendForEach
+        self.pathBufExtendForEach = pathBufExtendForEach
+        self.unitFromIterForEach = unitFromIterForEach
+        self.osStringExtendStringsNext = osStringExtendStringsNext
+        self.osStringExtendStrsNext = osStringExtendStrsNext
+        self.osStringExtendCowsNext = osStringExtendCowsNext
+        self.osStringFromStringsNext = osStringFromStringsNext
+        self.osStringFromStrsNext = osStringFromStrsNext
+        self.osStringFromCowsNext = osStringFromCowsNext
+        self.debugListEntriesNext = debugListEntriesNext
+        self.debugSetEntriesNext = debugSetEntriesNext
+        self.debugMapEntriesNext = debugMapEntriesNext
+        self.genericShuntSizeHint = genericShuntSizeHint
+        self.genericShuntTryFoldTryFold = genericShuntTryFoldTryFold
+        self.iteratorIsPartitionedAll = iteratorIsPartitionedAll
+        self.iteratorIsPartitionedAny = iteratorIsPartitionedAny
+        self.mapNextNext = mapNextNext
+        self.mapTryFoldTryFold = mapTryFoldTryFold
+        self.mapSizeHintSizeHint = mapSizeHintSizeHint
+        self.mapFoldFold = mapFoldFold
+        self.mapNextBackNextBack = mapNextBackNextBack
+        self.mapTryRfoldTryRfold = mapTryRfoldTryRfold
+        self.mapRfoldRfold = mapRfoldRfold
+        self.mapLenLen = mapLenLen
+        self.mapIsEmptyIsEmpty = mapIsEmptyIsEmpty
+        self.filterNextFind = filterNextFind
+        self.filterTryFoldTryFold = filterTryFoldTryFold
+        self.filterSizeHintSizeHint = filterSizeHintSizeHint
+        self.filterCountSizeHint = filterCountSizeHint
+        self.filterFoldFold = filterFoldFold
+        self.filterNextBackRfind = filterNextBackRfind
+        self.filterTryRfoldTryRfold = filterTryRfoldTryRfold
+        self.filterRfoldRfold = filterRfoldRfold
+        self.filterMapNextFindMap = filterMapNextFindMap
+        self.filterMapTryFoldTryFold = filterMapTryFoldTryFold
+        self.filterMapSizeHintSizeHint = filterMapSizeHintSizeHint
+        self.filterMapFoldFold = filterMapFoldFold
+        self.filterMapNextBackTryRfold = filterMapNextBackTryRfold
+        self.filterMapTryRfoldTryRfold = filterMapTryRfoldTryRfold
+        self.filterMapRfoldRfold = filterMapRfoldRfold
+        self.enumerateNextNext = enumerateNextNext
+        self.enumerateNthNth = enumerateNthNth
+        self.enumerateAdvanceByAdvanceBy = enumerateAdvanceByAdvanceBy
+        self.enumerateSizeHintSizeHint = enumerateSizeHintSizeHint
+        self.enumerateFoldFold = enumerateFoldFold
+        self.enumerateTryFoldTryFold = enumerateTryFoldTryFold
+        self.enumerateNextBackNextBack = enumerateNextBackNextBack
+        self.enumerateNextBackLen = enumerateNextBackLen
+        self.enumerateNthBackNthBack = enumerateNthBackNthBack
+        self.enumerateNthBackLen = enumerateNthBackLen
+        self.enumerateAdvanceBackByAdvanceBackBy = enumerateAdvanceBackByAdvanceBackBy
+        self.enumerateRfoldLen = enumerateRfoldLen
+        self.enumerateRfoldRfold = enumerateRfoldRfold
+        self.enumerateTryRfoldLen = enumerateTryRfoldLen
+        self.enumerateTryRfoldTryRfold = enumerateTryRfoldTryRfold
+        self.enumerateLenLen = enumerateLenLen
+        self.enumerateIsEmptyIsEmpty = enumerateIsEmptyIsEmpty
+        self.peekableNextNext = peekableNextNext
+        self.peekableNthNthIter1 = peekableNthNthIter1
+        self.peekableTryFoldTryFold = peekableTryFoldTryFold
+        self.peekableSizeHintSizeHint = peekableSizeHintSizeHint
+        self.peekableFoldFold = peekableFoldFold
+        self.peekableNextBackNextBackIter1 = peekableNextBackNextBackIter1
+        self.peekableTryRfoldTryRfoldIter1 = peekableTryRfoldTryRfoldIter1
+        self.peekableRfoldRfoldIter1 = peekableRfoldRfoldIter1
+        self.skipWhileNextFind = skipWhileNextFind
+        self.skipWhileTryFoldTryFold = skipWhileTryFoldTryFold
+        self.skipWhileSizeHintSizeHint = skipWhileSizeHintSizeHint
+        self.skipWhileFoldFold = skipWhileFoldFold
+        self.takeWhileNextNext = takeWhileNextNext
+        self.takeWhileTryFoldTryFold = takeWhileTryFoldTryFold
+        self.takeWhileSizeHintSizeHint = takeWhileSizeHintSizeHint
+        self.mapWhileNextNext = mapWhileNextNext
+        self.mapWhileTryFoldTryFold = mapWhileTryFoldTryFold
+        self.mapWhileSizeHintSizeHint = mapWhileSizeHintSizeHint
+        self.skipNextNth = skipNextNth
+        self.skipNextNext = skipNextNext
+        self.skipNthNthIter1 = skipNthNthIter1
+        self.skipAdvanceByAdvanceByIter1 = skipAdvanceByAdvanceByIter1
+        self.skipSizeHintSizeHint = skipSizeHintSizeHint
+        self.skipCountNth = skipCountNth
+        self.skipLastNth = skipLastNth
+        self.skipFoldNth = skipFoldNth
+        self.skipFoldFold = skipFoldFold
+        self.skipTryFoldNth = skipTryFoldNth
+        self.skipTryFoldTryFold = skipTryFoldTryFold
+        self.skipNextBackNextBack = skipNextBackNextBack
+        self.skipNthBackNthBackIter1 = skipNthBackNthBackIter1
+        self.skipAdvanceBackByAdvanceBackBy = skipAdvanceBackByAdvanceBackBy
+        self.skipNthBackNthBackIter2 = skipNthBackNthBackIter2
+        self.skipTryRfoldTryRfold = skipTryRfoldTryRfold
+        self.takeNextNext = takeNextNext
+        self.takeNthNthIter1 = takeNthNthIter1
+        self.takeAdvanceByAdvanceBy = takeAdvanceByAdvanceBy
+        self.takeSizeHintSizeHint = takeSizeHintSizeHint
+        self.takeCountAdvanceBy = takeCountAdvanceBy
+        self.takeTryFoldTryFold = takeTryFoldTryFold
+        self.takeNthNthIter2 = takeNthNthIter2
+        self.takeForEachTryFold = takeForEachTryFold
+        self.takeNextBackLen = takeNextBackLen
+        self.takeNextBackNthBack = takeNextBackNthBack
+        self.takeNthBackLen = takeNthBackLen
+        self.takeNthBackNthBackIter1 = takeNthBackNthBackIter1
+        self.takeAdvanceBackByLen = takeAdvanceBackByLen
+        self.takeAdvanceBackByAdvanceBackBy = takeAdvanceBackByAdvanceBackBy
+        self.takeNthBackNthBackIter2 = takeNthBackNthBackIter2
+        self.takeRfoldLen = takeRfoldLen
+        self.takeRfoldNthBack = takeRfoldNthBack
+        self.takeRfoldRfold = takeRfoldRfold
+        self.takeTryRfoldLen = takeTryRfoldLen
+        self.takeTryRfoldNthBack = takeTryRfoldNthBack
+        self.takeTryRfoldTryRfold = takeTryRfoldTryRfold
+        self.stepByImplNextNth = stepByImplNextNth
+        self.stepByImplNthNext = stepByImplNthNext
+        self.stepByImplNthNthIter1 = stepByImplNthNthIter1
+        self.stepByImplTryFoldNext = stepByImplTryFoldNext
+        self.stepByImplTryFoldNth = stepByImplTryFoldNth
+        self.stepByImplSizeHintSizeHint = stepByImplSizeHintSizeHint
+        self.stepByImplFoldNext = stepByImplFoldNext
+        self.stepByImplFoldNth = stepByImplFoldNth
+        self.stepByNextBackIndexLen = stepByNextBackIndexLen
+        self.stepByBackImplNextBackNthBack = stepByBackImplNextBackNthBack
+        self.stepByBackImplNthBackNthBack = stepByBackImplNthBackNthBack
+        self.stepByBackImplTryRfoldNthBack = stepByBackImplTryRfoldNthBack
+        self.stepByBackImplRfoldNthBack = stepByBackImplRfoldNthBack
+        self.scanNextNext = scanNextNext
+        self.scanTryFoldTryFold = scanTryFoldTryFold
+        self.scanSizeHintSizeHint = scanSizeHintSizeHint
+        self.inspectNextNext = inspectNextNext
+        self.inspectTryFoldTryFold = inspectTryFoldTryFold
+        self.inspectSizeHintSizeHint = inspectSizeHintSizeHint
+        self.inspectFoldFold = inspectFoldFold
+        self.inspectNextBackNextBack = inspectNextBackNextBack
+        self.inspectTryRfoldTryRfold = inspectTryRfoldTryRfold
+        self.inspectRfoldRfold = inspectRfoldRfold
+        self.inspectLenLen = inspectLenLen
+        self.inspectIsEmptyIsEmpty = inspectIsEmptyIsEmpty
+        self.fnShimNext = fnShimNext
+        self.fuseImplNthNth = fuseImplNthNth
+        self.fuseImplAdvanceByAdvanceBy = fuseImplAdvanceByAdvanceBy
+        self.fuseSizeHintSizeHint = fuseSizeHintSizeHint
+        self.fuseFoldFold = fuseFoldFold
+        self.fuseImplTryFoldTryFold = fuseImplTryFoldTryFold
+        self.fuseImplFindFind = fuseImplFindFind
+        self.fuseImplNextBackNextBack = fuseImplNextBackNextBack
+        self.fuseImplNthBackNthBack = fuseImplNthBackNthBack
+        self.fuseImplTryRfoldTryRfold = fuseImplTryRfoldTryRfold
+        self.fuseRfoldRfold = fuseRfoldRfold
+        self.fuseImplRfindRfind = fuseImplRfindRfind
+        self.fuseLenLen = fuseLenLen
+        self.fuseIsEmptyIsEmpty = fuseIsEmptyIsEmpty
+        self.revNextNextBack = revNextNextBack
+        self.revNthNthBack = revNthNthBack
+        self.revAdvanceByAdvanceBackBy = revAdvanceByAdvanceBackBy
+        self.revSizeHintSizeHint = revSizeHintSizeHint
+        self.revFoldRfold = revFoldRfold
+        self.revTryFoldTryRfold = revTryFoldTryRfold
+        self.revFindRfind = revFindRfind
+        self.revNextBackNext = revNextBackNext
+        self.revNthBackNth = revNthBackNth
+        self.revAdvanceBackByAdvanceBy = revAdvanceBackByAdvanceBy
+        self.revRfoldFold = revRfoldFold
+        self.revTryRfoldTryFold = revTryRfoldTryFold
+        self.revRfindFind = revRfindFind
+        self.revLenLen = revLenLen
+        self.revIsEmptyIsEmpty = revIsEmptyIsEmpty
+        self.chainNextNext = chainNextNext
+        self.chainNthAdvanceBy = chainNthAdvanceBy
+        self.chainNthNth = chainNthNth
+        self.chainAdvanceByAdvanceByA1 = chainAdvanceByAdvanceByA1
+        self.chainAdvanceByAdvanceByB2 = chainAdvanceByAdvanceByB2
+        self.chainSizeHintSizeHintA1 = chainSizeHintSizeHintA1
+        self.chainSizeHintSizeHintB2 = chainSizeHintSizeHintB2
+        self.chainNthNext = chainNthNext
+        self.chainFoldFoldA1 = chainFoldFoldA1
+        self.chainFoldFoldB2 = chainFoldFoldB2
+        self.chainTryFoldTryFoldA1 = chainTryFoldTryFoldA1
+        self.chainTryFoldTryFoldB2 = chainTryFoldTryFoldB2
+        self.chainFindFindA1 = chainFindFindA1
+        self.chainFindFindInner2 = chainFindFindInner2
+        self.chainNextBackNextBackB1 = chainNextBackNextBackB1
+        self.chainNthBackAdvanceBackBy = chainNthBackAdvanceBackBy
+        self.chainNthBackNthBack = chainNthBackNthBack
+        self.chainAdvanceBackByAdvanceBackByB1 = chainAdvanceBackByAdvanceBackByB1
+        self.chainAdvanceBackByAdvanceBackByA2 = chainAdvanceBackByAdvanceBackByA2
+        self.chainNthBackNextBack = chainNthBackNextBack
+        self.chainRfoldRfoldB1 = chainRfoldRfoldB1
+        self.chainRfoldRfoldA2 = chainRfoldRfoldA2
+        self.chainTryRfoldTryRfoldB1 = chainTryRfoldTryRfoldB1
+        self.chainTryRfoldTryRfoldA2 = chainTryRfoldTryRfoldA2
+        self.chainRfindRfindB1 = chainRfindRfindB1
+        self.chainRfindRfindInner2 = chainRfindRfindInner2
+        self.peekablePeekNext = peekablePeekNext
+        self.peekablePeekMutNext = peekablePeekMutNext
+        self.zipGetUncheckedNext = zipGetUncheckedNext
+        self.zipImplSizeHintSizeHintA1 = zipImplSizeHintSizeHintA1
+        self.zipImplSizeHintSizeHintB2 = zipImplSizeHintSizeHintB2
+        self.zipGetUncheckedLen = zipGetUncheckedLen
+        self.zipGetUncheckedNextBack = zipGetUncheckedNextBack
+        self.cycleNextNextIter1 = cycleNextNextIter1
+        self.cycleAdvanceByAdvanceByIter1 = cycleAdvanceByAdvanceByIter1
+        self.cycleSizeHintSizeHint = cycleSizeHintSizeHint
+        self.cycleAdvanceByAdvanceByIter2 = cycleAdvanceByAdvanceByIter2
+        self.cycleTryFoldTryFoldIter1 = cycleTryFoldTryFoldIter1
+        self.cycleTryFoldTryFoldIter2 = cycleTryFoldTryFoldIter2
+        self.flattenCompatAdvanceByAdvanceBy = flattenCompatAdvanceByAdvanceBy
+        self.flattenCompatFoldFold = flattenCompatFoldFold
+        self.flattenCompatTryFoldTryFold = flattenCompatTryFoldTryFold
+        self.flattenCompatNextBackNextBackB1 = flattenCompatNextBackNextBackB1
+        self.flattenCompatAdvanceBackByAdvanceBackBy = flattenCompatAdvanceBackByAdvanceBackBy
+        self.flattenCompatRfoldRfold = flattenCompatRfoldRfold
+        self.flattenCompatTryRfoldTryRfold = flattenCompatTryRfoldTryRfold
+        self.mutRefSizeHintSizeHint = mutRefSizeHintSizeHint
+        self.mutRefTryFoldTryFold = mutRefTryFoldTryFold
+        self.mutRefNextNext = mutRefNextNext
+        self.mutRefTryRfoldTryRfold = mutRefTryRfoldTryRfold
+        self.copiedNextNext = copiedNextNext
+        self.copiedNthNth = copiedNthNth
+        self.copiedAdvanceByAdvanceBy = copiedAdvanceByAdvanceBy
+        self.copiedSizeHintSizeHint = copiedSizeHintSizeHint
+        self.copiedFoldFold = copiedFoldFold
+        self.copiedTryFoldTryFold = copiedTryFoldTryFold
+        self.copiedNextBackNextBack = copiedNextBackNextBack
+        self.copiedAdvanceBackByAdvanceBackBy = copiedAdvanceBackByAdvanceBackBy
+        self.copiedRfoldRfold = copiedRfoldRfold
+        self.copiedTryRfoldTryRfold = copiedTryRfoldTryRfold
+        self.copiedLenLen = copiedLenLen
+        self.copiedIsEmptyIsEmpty = copiedIsEmptyIsEmpty
+        self.clonedNextNext = clonedNextNext
+        self.clonedTryFoldTryFold = clonedTryFoldTryFold
+        self.clonedSizeHintSizeHint = clonedSizeHintSizeHint
+        self.clonedNextBackNextBack = clonedNextBackNextBack
+        self.clonedTryRfoldTryRfold = clonedTryRfoldTryRfold
+        self.clonedLenLen = clonedLenLen
+        self.clonedIsEmptyIsEmpty = clonedIsEmptyIsEmpty
+        self.mutRefNthNth = mutRefNthNth
+        self.mutRefAdvanceByAdvanceBy = mutRefAdvanceByAdvanceBy
+        self.mutRefNextBackNextBack = mutRefNextBackNextBack
+        self.mutRefNthBackNthBack = mutRefNthBackNthBack
+        self.mutRefAdvanceBackByAdvanceBackBy = mutRefAdvanceBackByAdvanceBackBy
+        self.mutRefLenLen = mutRefLenLen
+        self.mutRefIsEmptyIsEmpty = mutRefIsEmptyIsEmpty
+        self.boxNextNext = boxNextNext
+        self.boxNthNth = boxNthNth
+        self.boxSizeHintSizeHint = boxSizeHintSizeHint
+        self.boxNextBackNextBack = boxNextBackNextBack
+        self.boxNthBackNthBack = boxNthBackNthBack
+        self.boxLenLen = boxLenLen
+        self.boxIsEmptyIsEmpty = boxIsEmptyIsEmpty
+        self.peekableNthNthIter2 = peekableNthNthIter2
+        self.peekableNextBackNextBackIter2 = peekableNextBackNextBackIter2
+        self.peekableTryRfoldTryRfoldIter2 = peekableTryRfoldTryRfoldIter2
+        self.peekableRfoldRfoldIter2 = peekableRfoldRfoldIter2
+        self.fusedImplNextNext = fusedImplNextNext
+        self.fusedImplNthNth = fusedImplNthNth
+        self.fusedImplAdvanceByAdvanceBy = fusedImplAdvanceByAdvanceBy
+        self.fusedImplTryFoldTryFold = fusedImplTryFoldTryFold
+        self.fusedImplFindFind = fusedImplFindFind
+        self.fusedImplNextBackNextBack = fusedImplNextBackNextBack
+        self.fusedImplNthBackNthBack = fusedImplNthBackNthBack
+        self.fusedImplTryRfoldTryRfold = fusedImplTryRfoldTryRfold
+        self.fusedImplRfindRfind = fusedImplRfindRfind
+        self.skipNthNthIter2 = skipNthNthIter2
+        self.skipNthNthIter3 = skipNthNthIter3
+        self.skipAdvanceByAdvanceByIter2 = skipAdvanceByAdvanceByIter2
+        self.stepByImplNthNthIter2 = stepByImplNthNthIter2
+        self.stepByImplNthNthIter3 = stepByImplNthNthIter3
+        self.chainSizeHintSizeHintB3 = chainSizeHintSizeHintB3
+        self.chainSizeHintSizeHintA4 = chainSizeHintSizeHintA4
+        self.chainNextBackNextBackInner2 = chainNextBackNextBackInner2
+        self.cycleNextNextIter2 = cycleNextNextIter2
+        self.cycleTryFoldTryFoldIter3 = cycleTryFoldTryFoldIter3
+        self.fnShimSizeHint = fnShimSizeHint
+        self.flattenCompatNextBackNextBackF2 = flattenCompatNextBackNextBackF2
         self.peekableCountAdd = peekableCountAdd
         self.chainCountAdd = chainCountAdd
         self.flattenCountIteratorAdd = flattenCountIteratorAdd

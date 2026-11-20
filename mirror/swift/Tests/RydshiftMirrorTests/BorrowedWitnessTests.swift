@@ -49,7 +49,10 @@ import Testing
         var pair = (Vec<Int32>(), RustString())
         let place = MutRef(get: { pair }, set: { pair = $0 })
         let items = Elements<(Int32, Unicode.Scalar)>([(1, "a"), (2, "b")], .sequential)
-        try TupleExtend<Vec<Int32>.Extend, RustString.ExtendChars>.extendIterator(place, items)
+        try TupleExtend<
+            ExtendedField<Vec<Int32>.Extend, NoGlue<Int32>>,
+            ExtendedField<RustString.ExtendChars, NoGlue<Unicode.Scalar>>
+        >.extendIterator(place, items)
         #expect(pair.0.elements == [1, 2])
         #expect(Array(pair.1.str.bytes) == Array("ab".utf8))
     }

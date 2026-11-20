@@ -12,7 +12,7 @@ extension Iter {
         _ other: Iter<Other>, _ compare: (Item, Other) -> Decided?
     ) -> Flow<Ordering, Decided> {
         let flow = tryFold(()) { (_: Void, item: Item) -> Flow<Void, Flow<Ordering, Decided>> in
-            guard let paired = guarding(item, { () in other.next() }) else {
+            guard let paired = guarding(item, { () in other.next(at: StdLocations.current.iterators.iteratorCompareOtherNext) }) else {
                 discard(item)
                 return .stop(.proceed(.Greater))
             }
@@ -27,7 +27,7 @@ extension Iter {
         }
         switch flow {
         case .proceed:
-            guard let left = other.next() else { return .proceed(.Equal) }
+            guard let left = other.next(at: StdLocations.current.iterators.iteratorCompareRestNext) else { return .proceed(.Equal) }
             other.discard(left)
             return .proceed(.Less)
         case .stop(let stopped): return stopped

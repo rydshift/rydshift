@@ -193,8 +193,12 @@ public final class LinkedList<T> {
     }
 
     /// `extend`: each item pushed at the back.
+    /// `extend`: each item pushed at the back by a `for_each`, which drops the iterator after.
     public func extend(_ items: Iter<T>) {
-        while let item = items.next() { pushBack(item) }
+        items.owning { () in
+            items.forEach({ (item: T) in pushBack(item) }, at: StdLocations.current.iterators.linkedListExtendForEach)
+        }
+        items.drop()
     }
 
     /// `FromIterator` and `From` of an array: an empty list extended; what the iterator panics

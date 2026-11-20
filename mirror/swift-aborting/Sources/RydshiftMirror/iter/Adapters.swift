@@ -10,14 +10,18 @@ public final class MapIter<Source, Item>: Iter<Item> {
     var mapper: (Source) -> Item
     var trackedMapper: ((Source, Location) -> Item)?
     var remaking: Owning<Source, Item>?
+    /// Whether it is the map a `Cloned` steps by, which calls the source at `Cloned`'s sites.
+    let cloning: Swift.Bool
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) -> Item) {
         self.source = source
         self.mapper = mapper
         trackedMapper = nil
         remaking = nil
+        cloning = false
     }
 
+    /// The map a `Cloned` steps by, whose clone each item is.
     init(
         _ source: Iter<Source>,
         tracked mapper: @escaping (Source, Location) -> Item
@@ -28,6 +32,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
         }
         trackedMapper = mapper
         remaking = nil
+        cloning = true
     }
 
     init(_ source: Iter<Source>, _ remaking: Owning<Source, Item>) {
@@ -35,7 +40,18 @@ public final class MapIter<Source, Item>: Iter<Item> {
         mapper = { (value: Source) in remaking.call(value) }
         trackedMapper = nil
         self.remaking = remaking
+        cloning = false
     }
+
+    /// Where it calls the source's `next` and the rest: `Map`'s sites, or `Cloned`'s, whose folds
+    /// are a map's.
+    var nextSite: Location { cloning ? StdLocations.current.iterators.clonedNextNext : StdLocations.current.iterators.mapNextNext }
+    var nextBackSite: Location { cloning ? StdLocations.current.iterators.clonedNextBackNextBack : StdLocations.current.iterators.mapNextBackNextBack }
+    var sizeHintSite: Location { cloning ? StdLocations.current.iterators.clonedSizeHintSizeHint : StdLocations.current.iterators.mapSizeHintSizeHint }
+    var lenSite: Location { cloning ? StdLocations.current.iterators.clonedLenLen : StdLocations.current.iterators.mapLenLen }
+    var isEmptySite: Location { cloning ? StdLocations.current.iterators.clonedIsEmptyIsEmpty : StdLocations.current.iterators.mapIsEmptyIsEmpty }
+    var tryFoldSite: Location { cloning ? StdLocations.current.iterators.clonedTryFoldTryFold : StdLocations.current.iterators.mapTryFoldTryFold }
+    var tryRfoldSite: Location { cloning ? StdLocations.current.iterators.clonedTryRfoldTryRfold : StdLocations.current.iterators.mapTryRfoldTryRfold }
 
     func mapped(_ value: Source, at location: Location) -> Item {
         if let trackedMapper { return trackedMapper(value, location) }
@@ -50,17 +66,18 @@ public final class MapIter<Source, Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        guard let value = source.next() else { return nil }
+        guard let value = source.next(at: nextSite) else { return nil }
         return mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
     }
 
     override func nextBackImpl() -> Item? {
-        guard let value = source.nextBack() else { return nil }
+        guard let value = source.nextBack(at: nextBackSite) else { return nil }
         return mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
     }
 
-    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
-    override func lenImpl() -> Swift.UInt { source.len() }
+    override func sizeHintImpl() -> SizeHint { source.sizeHint(at: sizeHintSite) }
+    override func lenImpl() -> Swift.UInt { source.len(at: lenSite) }
+    override func isEmptyImpl() -> Swift.Bool { source.isEmpty(at: isEmptySite) }
     override var trustedLenImpl: Swift.Bool { source.trustedLen }
     override var accessImpl: Access { source.access }
     override func itemImpl(at index: Swift.UInt) -> Item {
@@ -71,7 +88,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial) { (accumulated: Accumulated, value: Source) in
+        source.fold(initial, at: StdLocations.current.iterators.mapFoldFold) { (accumulated: Accumulated, value: Source) in
             folder(accumulated, mapped(
                 value, at: StdLocations.current.iterators.clonedFoldClone))
         }
@@ -80,7 +97,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial) { (accumulated: Accumulated, value: Source) in
+        source.rfold(initial, at: StdLocations.current.iterators.mapRfoldRfold) { (accumulated: Accumulated, value: Source) in
             folder(accumulated, mapped(
                 value, at: StdLocations.current.iterators.clonedRfoldClone))
         }
@@ -89,7 +106,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial) { (accumulated: Accumulated, value: Source) in
+        source.tryFold(initial, at: tryFoldSite) { (accumulated: Accumulated, value: Source) in
             folder(accumulated, mapped(
                 value, at: StdLocations.current.iterators.clonedTryFoldClone))
         }
@@ -98,7 +115,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial) { (accumulated: Accumulated, value: Source) in
+        source.tryRfold(initial, at: tryRfoldSite) { (accumulated: Accumulated, value: Source) in
             folder(accumulated, mapped(
                 value, at: StdLocations.current.iterators.clonedTryFoldClone))
         }
@@ -133,13 +150,16 @@ public final class FilterIter<Item>: Iter<Item> {
         }
     }
 
-    override func nextImpl() -> Item? { source.find(predicate) }
-    override func nextBackImpl() -> Item? { source.rfind(predicate) }
-    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
+    /// As Rust's: the source's `find` and `rfind`.
+    override func nextImpl() -> Item? { source.find(predicate, at: StdLocations.current.iterators.filterNextFind) }
+    override func nextBackImpl() -> Item? { source.rfind(predicate, at: StdLocations.current.iterators.filterNextBackRfind) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint(at: StdLocations.current.iterators.filterSizeHintSizeHint).1) }
 
-    /// As Rust's: a sum of whether each item passes, which overflows where a sum of `usize` does.
+    /// As Rust's: a sum of whether each item passes, which overflows where a sum of `usize` does,
+    /// after it reads the source's bound.
     override func countImpl() -> Swift.UInt {
-        source.fold(0) { (counted: Swift.UInt, item: Item) in
+        _ = source.sizeHint(at: StdLocations.current.iterators.filterCountSizeHint)
+        return source.fold(0, at: StdLocations.current.iterators.mapFoldFold) { (counted: Swift.UInt, item: Item) in
             discarding(item) { () in
                 Integer<Swift.UInt>.add(
                     counted, predicate(item) ? 1 : 0,
@@ -151,7 +171,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial) { (accumulated: Accumulated, item: Item) in
+        source.fold(initial, at: StdLocations.current.iterators.filterFoldFold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : accumulated
         }
     }
@@ -159,7 +179,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial) { (accumulated: Accumulated, item: Item) in
+        source.rfold(initial, at: StdLocations.current.iterators.filterRfoldRfold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : accumulated
         }
     }
@@ -167,7 +187,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial) { (accumulated: Accumulated, item: Item) in
+        source.tryFold(initial, at: StdLocations.current.iterators.filterTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : .proceed(accumulated)
         }
     }
@@ -175,7 +195,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial) { (accumulated: Accumulated, item: Item) in
+        source.tryRfold(initial, at: StdLocations.current.iterators.filterTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : .proceed(accumulated)
         }
     }
@@ -209,10 +229,11 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override func nextImpl() -> Item? { source.findMap(mapper) }
+    /// As Rust's: the source's `find_map`.
+    override func nextImpl() -> Item? { source.findMap(mapper, at: StdLocations.current.iterators.filterMapNextFindMap) }
 
     override func nextBackImpl() -> Item? {
-        let found: Flow<Void, Item> = source.tryRfold(()) { (_: Void, value: Source) in
+        let found: Flow<Void, Item> = source.tryRfold((), at: StdLocations.current.iterators.filterMapNextBackTryRfold) { (_: Void, value: Source) in
             guard let mapped = mapper(value) else { return .proceed(()) }
             return .stop(mapped)
         }
@@ -220,12 +241,12 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         return mapped
     }
 
-    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint(at: StdLocations.current.iterators.filterMapSizeHintSizeHint).1) }
 
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial) { (accumulated: Accumulated, value: Source) in
+        source.fold(initial, at: StdLocations.current.iterators.filterMapFoldFold) { (accumulated: Accumulated, value: Source) in
             guard let mapped = mapper(value) else { return accumulated }
             return folder(accumulated, mapped)
         }
@@ -234,7 +255,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial) { (accumulated: Accumulated, value: Source) in
+        source.rfold(initial, at: StdLocations.current.iterators.filterMapRfoldRfold) { (accumulated: Accumulated, value: Source) in
             guard let mapped = mapper(value) else { return accumulated }
             return folder(accumulated, mapped)
         }
@@ -243,7 +264,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial) { (accumulated: Accumulated, value: Source) in
+        source.tryFold(initial, at: StdLocations.current.iterators.filterMapTryFoldTryFold) { (accumulated: Accumulated, value: Source) in
             guard let mapped = mapper(value) else { return .proceed(accumulated) }
             return folder(accumulated, mapped)
         }
@@ -252,11 +273,17 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial) { (accumulated: Accumulated, value: Source) in
+        source.tryRfold(initial, at: StdLocations.current.iterators.filterMapTryRfoldTryRfold) { (accumulated: Accumulated, value: Source) in
             guard let mapped = mapper(value) else { return .proceed(accumulated) }
             return folder(accumulated, mapped)
         }
     }
+}
+
+/// Whose sites a `map_while` calls its source at: its own, or those of the `scan` it stands for.
+enum MappedWhile {
+    case mapWhile
+    case scan
 }
 
 /// `map_while`, and what `scan` steps, through a closure handed its state.
@@ -267,18 +294,27 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
     let source: Iter<Source>
     let mapper: (Source) -> Item?
     let remaking: Owning<Source, Item?>?
+    /// Whose calls of the source it makes: `map_while`'s, or those of the `scan` it steps.
+    let calling: MappedWhile
 
-    init(_ source: Iter<Source>, _ mapper: @escaping (Source) -> Item?) {
+    init(_ source: Iter<Source>, calling: MappedWhile = .mapWhile, _ mapper: @escaping (Source) -> Item?) {
         self.source = source
         self.mapper = mapper
         remaking = nil
+        self.calling = calling
     }
 
-    init(_ source: Iter<Source>, _ remaking: Owning<Source, Item?>) {
+    init(_ source: Iter<Source>, calling: MappedWhile = .mapWhile, _ remaking: Owning<Source, Item?>) {
         self.source = source
         mapper = { (value: Source) in remaking.call(value) }
         self.remaking = remaking
+        self.calling = calling
     }
+
+    /// Where it calls the source's `next`, `size_hint` and `try_fold`.
+    var nextSite: Location { calling == .scan ? StdLocations.current.iterators.scanNextNext : StdLocations.current.iterators.mapWhileNextNext }
+    var sizeHintSite: Location { calling == .scan ? StdLocations.current.iterators.scanSizeHintSizeHint : StdLocations.current.iterators.mapWhileSizeHintSizeHint }
+    var tryFoldSite: Location { calling == .scan ? StdLocations.current.iterators.scanTryFoldTryFold : StdLocations.current.iterators.mapWhileTryFoldTryFold }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override func dropImpl() {
@@ -288,16 +324,16 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        guard let value = source.next() else { return nil }
+        guard let value = source.next(at: nextSite) else { return nil }
         return mapper(value)
     }
 
-    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint(at: sizeHintSite).1) }
 
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial) {
+        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial, at: tryFoldSite) {
             (accumulated: Accumulated, value: Source) in
             guard let mapped = mapper(value) else { return .stop(.proceed(accumulated)) }
             switch folder(accumulated, mapped) {
@@ -334,38 +370,55 @@ public final class RevIter<Item>: Iter<Item> {
         source.drop()
     }
 
-    override func nextImpl() -> Item? { source.nextBack() }
-    override func nextBackImpl() -> Item? { source.next() }
-    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
-    override func lenImpl() -> Swift.UInt { source.len() }
+    override func nextImpl() -> Item? { source.nextBack(at: StdLocations.current.iterators.revNextNextBack) }
+    override func nextBackImpl() -> Item? { source.next(at: StdLocations.current.iterators.revNextBackNext) }
+    override func sizeHintImpl() -> SizeHint { source.sizeHint(at: StdLocations.current.iterators.revSizeHintSizeHint) }
+    override func lenImpl() -> Swift.UInt { source.len(at: StdLocations.current.iterators.revLenLen) }
+    override func isEmptyImpl() -> Swift.Bool { source.isEmpty(at: StdLocations.current.iterators.revIsEmptyIsEmpty) }
     override var trustedLenImpl: Swift.Bool { source.trustedLen }
-    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt { source.advanceBackBy(count) }
-    override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt { source.advanceBy(count) }
-    override func nthImpl(_ index: Swift.UInt) -> Item? { source.nthBack(index) }
-    override func nthBackImpl(_ index: Swift.UInt) -> Item? { source.nth(index) }
+    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
+        source.advanceBackBy(count, at: StdLocations.current.iterators.revAdvanceByAdvanceBackBy)
+    }
+    override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
+        source.advanceBy(count, at: StdLocations.current.iterators.revAdvanceBackByAdvanceBy)
+    }
+    override func nthImpl(_ index: Swift.UInt) -> Item? { source.nthBack(index, at: StdLocations.current.iterators.revNthNthBack) }
+    override func nthBackImpl(_ index: Swift.UInt) -> Item? { source.nth(index, at: StdLocations.current.iterators.revNthBackNth) }
+
+    /// As Rust's: `find` is the source's `rfind`, which Rust's `Rev` overrides its own with, and
+    /// `rfind` the source's `find`.
+    override func ownFindImpl(_ predicate: (Item) -> Swift.Bool) -> Item?? {
+        .some(source.rfind(predicate, at: StdLocations.current.iterators.revFindRfind))
+    }
+    override func ownFindImpl(_ predicate: (Item) -> Swift.Bool, at location: Location) -> Item?? {
+        ownFindImpl(predicate)
+    }
+    override func ownRfindImpl(_ predicate: (Item) -> Swift.Bool, at location: Location) -> Item?? {
+        .some(source.find(predicate, at: StdLocations.current.iterators.revRfindFind))
+    }
 
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial, folder)
+        source.rfold(initial, at: StdLocations.current.iterators.revFoldRfold, folder)
     }
 
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial, folder)
+        source.fold(initial, at: StdLocations.current.iterators.revRfoldFold, folder)
     }
 
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial, folder)
+        source.tryRfold(initial, at: StdLocations.current.iterators.revTryFoldTryRfold, folder)
     }
 
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial, folder)
+        source.tryFold(initial, at: StdLocations.current.iterators.revTryRfoldTryFold, folder)
     }
 }
 
@@ -417,31 +470,61 @@ public final class FuseIter<Item>: Iter<Item> {
         source?.drop()
     }
 
+    /// Of Rust's two impls, the one for a source Rust knows to be fused, or the other.
+    private func site(_ fused: Location, _ other: Location) -> Location {
+        keeps ? fused : other
+    }
+
     override func nextImpl() -> Item? {
-        stepped { (running: Iter<Item>) in running.next() }
+        // The other impl hands `Iterator::next` to `and_then_or_clear`, which calls it through its shim.
+        stepped { (running: Iter<Item>) in
+            running.next(at: site(StdLocations.current.iterators.fusedImplNextNext, StdLocations.current.iterators.fnShimNext))
+        }
     }
 
     override func nextBackImpl() -> Item? {
-        stepped { (running: Iter<Item>) in running.nextBack() }
+        stepped { (running: Iter<Item>) in
+            running.nextBack(at: site(StdLocations.current.iterators.fusedImplNextBackNextBack, StdLocations.current.iterators.fuseImplNextBackNextBack))
+        }
     }
 
     override func nthImpl(_ index: Swift.UInt) -> Item? {
-        stepped { (running: Iter<Item>) in running.nth(index) }
+        stepped { (running: Iter<Item>) in
+            running.nth(index, at: site(StdLocations.current.iterators.fusedImplNthNth, StdLocations.current.iterators.fuseImplNthNth))
+        }
     }
 
     override func nthBackImpl(_ index: Swift.UInt) -> Item? {
-        stepped { (running: Iter<Item>) in running.nthBack(index) }
+        stepped { (running: Iter<Item>) in
+            running.nthBack(index, at: site(StdLocations.current.iterators.fusedImplNthBackNthBack, StdLocations.current.iterators.fuseImplNthBackNthBack))
+        }
+    }
+
+    /// As Rust's: the source's `find` and `rfind`, which Rust's `Fuse` overrides its own with.
+    override func ownFindImpl(_ predicate: (Item) -> Swift.Bool) -> Item?? {
+        .some(stepped { (running: Iter<Item>) in
+            running.find(predicate, at: site(StdLocations.current.iterators.fusedImplFindFind, StdLocations.current.iterators.fuseImplFindFind))
+        })
+    }
+    override func ownFindImpl(_ predicate: (Item) -> Swift.Bool, at location: Location) -> Item?? {
+        ownFindImpl(predicate)
+    }
+    override func ownRfindImpl(_ predicate: (Item) -> Swift.Bool, at location: Location) -> Item?? {
+        .some(stepped { (running: Iter<Item>) in
+            running.rfind(predicate, at: site(StdLocations.current.iterators.fusedImplRfindRfind, StdLocations.current.iterators.fuseImplRfindRfind))
+        })
     }
 
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         guard let running = source else { return count }
-        let left = running.advanceBy(count)
+        let left = running.advanceBy(count, at: site(StdLocations.current.iterators.fusedImplAdvanceByAdvanceBy, StdLocations.current.iterators.fuseImplAdvanceByAdvanceBy))
         if left != 0 { clear(running) }
         return left
     }
 
-    override func sizeHintImpl() -> SizeHint { source?.sizeHint() ?? (0, 0) }
-    override func lenImpl() -> Swift.UInt { source?.len() ?? 0 }
+    override func sizeHintImpl() -> SizeHint { source?.sizeHint(at: StdLocations.current.iterators.fuseSizeHintSizeHint) ?? (0, 0) }
+    override func lenImpl() -> Swift.UInt { source?.len(at: StdLocations.current.iterators.fuseLenLen) ?? 0 }
+    override func isEmptyImpl() -> Swift.Bool { source?.isEmpty(at: StdLocations.current.iterators.fuseIsEmptyIsEmpty) ?? true }
     override var trustedLenImpl: Swift.Bool { trusted }
     override var accessImpl: Access { reading }
     override var sideEffectsImpl: Swift.Bool { effects }
@@ -462,21 +545,21 @@ public final class FuseIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         guard let running = source else { return initial }
-        return running.fold(initial, folder)
+        return running.fold(initial, at: StdLocations.current.iterators.fuseFoldFold, folder)
     }
 
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         guard let running = source else { return initial }
-        return running.rfold(initial, folder)
+        return running.rfold(initial, at: StdLocations.current.iterators.fuseRfoldRfold, folder)
     }
 
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
-        let flow = running.tryFold(initial, folder)
+        let flow = running.tryFold(initial, at: site(StdLocations.current.iterators.fusedImplTryFoldTryFold, StdLocations.current.iterators.fuseImplTryFoldTryFold), folder)
         if case .proceed = flow { clear(running) }
         return flow
     }
@@ -485,7 +568,7 @@ public final class FuseIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
-        let flow = running.tryRfold(initial, folder)
+        let flow = running.tryRfold(initial, at: site(StdLocations.current.iterators.fusedImplTryRfoldTryRfold, StdLocations.current.iterators.fuseImplTryRfoldTryRfold), folder)
         if case .proceed = flow { clear(running) }
         return flow
     }

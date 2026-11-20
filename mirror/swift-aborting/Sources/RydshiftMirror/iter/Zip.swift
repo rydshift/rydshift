@@ -54,9 +54,9 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
             index += 1
             return (left.item(at: read), right.item(at: read))
         }
-        guard let first = left.next() else { return nil }
+        guard let first = left.next(at: StdLocations.current.iterators.zipGetUncheckedNext) else { return nil }
         // Rust's `Zip` drops the left item it took where the right has none.
-        guard let second = left.guarding(first, { () in right.next() }) else {
+        guard let second = left.guarding(first, { () in right.next(at: StdLocations.current.iterators.zipGetUncheckedNext) }) else {
             left.discard(first)
             return nil
         }
@@ -65,8 +65,8 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
 
     override func sizeHintImpl() -> SizeHint {
         if positional { return (length - index, length - index) }
-        let (leftLower, leftUpper) = left.sizeHint()
-        let (rightLower, rightUpper) = right.sizeHint()
+        let (leftLower, leftUpper) = left.sizeHint(at: StdLocations.current.iterators.zipImplSizeHintSizeHintA1)
+        let (rightLower, rightUpper) = right.sizeHint(at: StdLocations.current.iterators.zipImplSizeHintSizeHintB2)
         let upper: Swift.UInt?
         switch (leftUpper, rightUpper) {
         case (let leftBound?, let rightBound?): upper = Swift.min(leftBound, rightBound)
@@ -120,14 +120,15 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
             }
             return (left.item(at: length), right.item(at: length))
         }
-        let leftLength = left.len()
-        let rightLength = right.len()
+        let leftLength = left.len(at: StdLocations.current.iterators.zipGetUncheckedLen)
+        let rightLength = right.len(at: StdLocations.current.iterators.zipGetUncheckedLen)
+        let back = StdLocations.current.iterators.zipGetUncheckedNextBack
         if leftLength > rightLength {
-            for _ in 0..<(leftLength - rightLength) { _ = left.passed(left.nextBack()) }
+            for _ in 0..<(leftLength - rightLength) { _ = left.passed(left.nextBack(at: back)) }
         } else if rightLength > leftLength {
-            for _ in 0..<(rightLength - leftLength) { _ = right.passed(right.nextBack()) }
+            for _ in 0..<(rightLength - leftLength) { _ = right.passed(right.nextBack(at: back)) }
         }
-        switch (left.nextBack(), right.nextBack()) {
+        switch (left.nextBack(at: back), right.nextBack(at: back)) {
         case (let first?, let second?): return (first, second)
         case (nil, nil): return nil
         case (_?, nil), (nil, _?):
@@ -184,20 +185,42 @@ public final class ChainIter<Item>: Iter<Item> {
 
     override func nextImpl() -> Item? {
         if let running = first {
-            if let value = running.next() { return value }
+            if let value = running.next(at: StdLocations.current.iterators.fnShimNext) { return value }
             first = nil
             running.drop()
         }
-        return second?.next()
+        return second?.next(at: StdLocations.current.iterators.chainNextNext)
     }
 
     override func nextBackImpl() -> Item? {
         if let running = second {
-            if let value = running.nextBack() { return value }
+            if let value = running.nextBack(at: StdLocations.current.iterators.chainNextBackNextBackB1) { return value }
             second = nil
             running.drop()
         }
-        return first?.nextBack()
+        return first?.nextBack(at: StdLocations.current.iterators.chainNextBackNextBackInner2)
+    }
+
+    /// As Rust's: the first side's `find`, which ends it where it finds nothing, then the second's.
+    override func ownFindImpl(_ predicate: (Item) -> Swift.Bool) -> Item?? {
+        if let running = first {
+            if let value = running.find(predicate, at: StdLocations.current.iterators.chainFindFindA1) { return .some(value) }
+            first = nil
+            running.drop()
+        }
+        return .some(second?.find(predicate, at: StdLocations.current.iterators.chainFindFindInner2))
+    }
+    override func ownFindImpl(_ predicate: (Item) -> Swift.Bool, at location: Location) -> Item?? {
+        ownFindImpl(predicate)
+    }
+    /// As Rust's: the second side's `rfind`, which ends it where it finds nothing, then the first's.
+    override func ownRfindImpl(_ predicate: (Item) -> Swift.Bool, at location: Location) -> Item?? {
+        if let running = second {
+            if let value = running.rfind(predicate, at: StdLocations.current.iterators.chainRfindRfindB1) { return .some(value) }
+            second = nil
+            running.drop()
+        }
+        return .some(first?.rfind(predicate, at: StdLocations.current.iterators.chainRfindRfindInner2))
     }
 
     override func countImpl() -> Swift.UInt {
@@ -216,31 +239,31 @@ public final class ChainIter<Item>: Iter<Item> {
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         var left = count
         if let running = first {
-            left = running.advanceBy(left)
+            left = running.advanceBy(left, at: StdLocations.current.iterators.chainAdvanceByAdvanceByA1)
             if left == 0 { return 0 }
             first = nil
             running.drop()
         }
-        return second?.advanceBy(left) ?? left
+        return second?.advanceBy(left, at: StdLocations.current.iterators.chainAdvanceByAdvanceByB2) ?? left
     }
 
     override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
         var left = count
         if let running = second {
-            left = running.advanceBackBy(left)
+            left = running.advanceBackBy(left, at: StdLocations.current.iterators.chainAdvanceBackByAdvanceBackByB1)
             if left == 0 { return 0 }
             second = nil
             running.drop()
         }
-        return first?.advanceBackBy(left) ?? left
+        return first?.advanceBackBy(left, at: StdLocations.current.iterators.chainAdvanceBackByAdvanceBackByA2) ?? left
     }
 
     override func nthImpl(_ index: Swift.UInt) -> Item? {
         var wanted = index
         if let running = first {
-            let left = running.advanceBy(wanted)
+            let left = running.advanceBy(wanted, at: StdLocations.current.iterators.chainNthAdvanceBy)
             if left == 0 {
-                if let value = running.next() { return value }
+                if let value = running.next(at: StdLocations.current.iterators.chainNthNext) { return value }
                 wanted = 0
             } else {
                 wanted = left
@@ -248,15 +271,15 @@ public final class ChainIter<Item>: Iter<Item> {
             first = nil
             running.drop()
         }
-        return second?.nth(wanted)
+        return second?.nth(wanted, at: StdLocations.current.iterators.chainNthNth)
     }
 
     override func nthBackImpl(_ index: Swift.UInt) -> Item? {
         var wanted = index
         if let running = second {
-            let left = running.advanceBackBy(wanted)
+            let left = running.advanceBackBy(wanted, at: StdLocations.current.iterators.chainNthBackAdvanceBackBy)
             if left == 0 {
-                if let value = running.nextBack() { return value }
+                if let value = running.nextBack(at: StdLocations.current.iterators.chainNthBackNextBack) { return value }
                 wanted = 0
             } else {
                 wanted = left
@@ -264,21 +287,21 @@ public final class ChainIter<Item>: Iter<Item> {
             second = nil
             running.drop()
         }
-        return first?.nthBack(wanted)
+        return first?.nthBack(wanted, at: StdLocations.current.iterators.chainNthBackNthBack)
     }
 
     override func sizeHintImpl() -> SizeHint {
         switch (first, second) {
         case (let running?, let following?):
-            let (firstLower, firstUpper) = running.sizeHint()
-            let (secondLower, secondUpper) = following.sizeHint()
+            let (firstLower, firstUpper) = running.sizeHint(at: StdLocations.current.iterators.chainSizeHintSizeHintA1)
+            let (secondLower, secondUpper) = following.sizeHint(at: StdLocations.current.iterators.chainSizeHintSizeHintB2)
             var upper: Swift.UInt? = nil
             if let firstBound = firstUpper, let secondBound = secondUpper {
                 upper = checkedAdd(firstBound, secondBound)
             }
             return (saturatingAdd(firstLower, secondLower), upper)
-        case (let running?, nil): return running.sizeHint()
-        case (nil, let following?): return following.sizeHint()
+        case (let running?, nil): return running.sizeHint(at: StdLocations.current.iterators.chainSizeHintSizeHintA4)
+        case (nil, let following?): return following.sizeHint(at: StdLocations.current.iterators.chainSizeHintSizeHintB3)
         case (nil, nil): return (0, 0)
         }
     }
@@ -287,8 +310,8 @@ public final class ChainIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         var accumulated = initial
-        if let running = first { accumulated = running.fold(accumulated, folder) }
-        if let following = second { accumulated = following.fold(accumulated, folder) }
+        if let running = first { accumulated = running.fold(accumulated, at: StdLocations.current.iterators.chainFoldFoldA1, folder) }
+        if let following = second { accumulated = following.fold(accumulated, at: StdLocations.current.iterators.chainFoldFoldB2, folder) }
         return accumulated
     }
 
@@ -296,8 +319,8 @@ public final class ChainIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         var accumulated = initial
-        if let following = second { accumulated = following.rfold(accumulated, folder) }
-        if let running = first { accumulated = running.rfold(accumulated, folder) }
+        if let following = second { accumulated = following.rfold(accumulated, at: StdLocations.current.iterators.chainRfoldRfoldB1, folder) }
+        if let running = first { accumulated = running.rfold(accumulated, at: StdLocations.current.iterators.chainRfoldRfoldA2, folder) }
         return accumulated
     }
 
@@ -306,14 +329,14 @@ public final class ChainIter<Item>: Iter<Item> {
     ) -> Flow<Accumulated, Stop> {
         var accumulated = initial
         if let running = first {
-            switch running.tryFold(accumulated, folder) {
+            switch running.tryFold(accumulated, at: StdLocations.current.iterators.chainTryFoldTryFoldA1, folder) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
             }
             first = nil
             running.drop()
         }
-        if let following = second { return following.tryFold(accumulated, folder) }
+        if let following = second { return following.tryFold(accumulated, at: StdLocations.current.iterators.chainTryFoldTryFoldB2, folder) }
         return .proceed(accumulated)
     }
 
@@ -322,14 +345,14 @@ public final class ChainIter<Item>: Iter<Item> {
     ) -> Flow<Accumulated, Stop> {
         var accumulated = initial
         if let following = second {
-            switch following.tryRfold(accumulated, folder) {
+            switch following.tryRfold(accumulated, at: StdLocations.current.iterators.chainTryRfoldTryRfoldB1, folder) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
             }
             second = nil
             following.drop()
         }
-        if let running = first { return running.tryRfold(accumulated, folder) }
+        if let running = first { return running.tryRfold(accumulated, at: StdLocations.current.iterators.chainTryRfoldTryRfoldA2, folder) }
         return .proceed(accumulated)
     }
 }

@@ -33,9 +33,9 @@ public final class CycleIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        if let item = running.next() { return item }
+        if let item = running.next(at: StdLocations.current.iterators.cycleNextNextIter1) { return item }
         restart(at: StdLocations.current.iterators.cycleNextClone)
-        return running.next()
+        return running.next(at: StdLocations.current.iterators.cycleNextNextIter2)
     }
 
     /// Empty where the original is, endless where it has an item, and either where it may.
@@ -53,13 +53,13 @@ public final class CycleIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         var accumulated: Accumulated
-        switch running.tryFold(initial, folder) {
+        switch running.tryFold(initial, at: StdLocations.current.iterators.cycleTryFoldTryFoldIter1, folder) {
         case .proceed(let folded): accumulated = folded
         case .stop(let stop): return .stop(stop)
         }
         restart(at: StdLocations.current.iterators.cycleTryFoldClone)
         var empty = true
-        let round = running.tryFold(accumulated) { (held: Accumulated, item: Item) in
+        let round = running.tryFold(accumulated, at: StdLocations.current.iterators.cycleTryFoldTryFoldIter2) { (held: Accumulated, item: Item) in
             empty = false
             return folder(held, item)
         }
@@ -70,7 +70,7 @@ public final class CycleIter<Item>: Iter<Item> {
         if empty { return .proceed(accumulated) }
         while true {
             restart(at: StdLocations.current.iterators.cycleTryFoldClone)
-            switch running.tryFold(accumulated, folder) {
+            switch running.tryFold(accumulated, at: StdLocations.current.iterators.cycleTryFoldTryFoldIter3, folder) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
             }
@@ -79,11 +79,11 @@ public final class CycleIter<Item>: Iter<Item> {
 
     /// Rust's: what it runs, then round after round, until a round takes nothing of what is left.
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
-        var left = running.advanceBy(count)
+        var left = running.advanceBy(count, at: StdLocations.current.iterators.cycleAdvanceByAdvanceByIter1)
         if left == 0 { return 0 }
         while left > 0 {
             restart(at: StdLocations.current.iterators.cycleAdvanceByClone)
-            let rest = running.advanceBy(left)
+            let rest = running.advanceBy(left, at: StdLocations.current.iterators.cycleAdvanceByAdvanceByIter2)
             if rest == 0 || rest == left { return rest }
             left = rest
         }

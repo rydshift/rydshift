@@ -4,7 +4,7 @@ extension BTreeSet {
         public typealias Value = BTreeSet<T>
 
         public static func fmt(_ value: BTreeSet<T>, _ formatter: Formatter) -> FmtResult {
-            let set = DebugList(formatter, open: "{", close: "}")
+            let set = DebugList(formatter, open: "{", close: "}", entries: StdLocations.current.iterators.debugSetEntriesNext)
             for (element, _) in value.map.pairs {
                 set.entry(DynDebug { (inner) -> FmtResult in Element.fmt(element, inner) })
             }

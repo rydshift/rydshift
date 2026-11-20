@@ -115,7 +115,7 @@ public final class DebugMap {
         _ items: Iter<(Key.Value, Value.Value)>, _ key: Key.Type, _ value: Value.Type
     ) -> DebugMap {
         let result = items.owning { () -> DebugMap in
-            while let item = items.next() {
+            while let item = items.next(at: StdLocations.current.iterators.debugMapEntriesNext) {
                 _ = items.discarding(item) { () in
                     entry(
                         DynDebug { (inner: Formatter) -> FmtResult in

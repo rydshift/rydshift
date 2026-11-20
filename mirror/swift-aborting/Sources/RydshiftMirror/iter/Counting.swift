@@ -20,7 +20,7 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     }
 
     override func nextImpl() -> Item? {
-        guard let value = source.next() else { return nil }
+        guard let value = source.next(at: StdLocations.current.iterators.enumerateNextNext) else { return nil }
         let index = counted
         counted = Integer<Swift.UInt>.add(
             counted, 1, at: StdLocations.current.iterators.enumerateNextAdd)
@@ -28,7 +28,7 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     }
 
     override func nthImpl(_ index: Swift.UInt) -> Item? {
-        guard let value = source.nth(index) else { return nil }
+        guard let value = source.nth(index, at: StdLocations.current.iterators.enumerateNthNth) else { return nil }
         let position = Integer<Swift.UInt>.add(
             counted, index, at: StdLocations.current.iterators.enumerateNthPositionAdd)
         counted = Integer<Swift.UInt>.add(
@@ -39,17 +39,17 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     /// As Rust's: what is counted and what is left once the item is taken, which Rust adds
     /// without overflow checks, as it does in `nth_back`, `rfold` and `try_rfold`.
     override func nextBackImpl() -> Item? {
-        guard let value = source.nextBack() else { return nil }
-        return (counted &+ (source.len()), value)
+        guard let value = source.nextBack(at: StdLocations.current.iterators.enumerateNextBackNextBack) else { return nil }
+        return (counted &+ (source.len(at: StdLocations.current.iterators.enumerateNextBackLen)), value)
     }
 
     override func nthBackImpl(_ index: Swift.UInt) -> Item? {
-        guard let value = source.nthBack(index) else { return nil }
-        return (counted &+ (source.len()), value)
+        guard let value = source.nthBack(index, at: StdLocations.current.iterators.enumerateNthBackNthBack) else { return nil }
+        return (counted &+ (source.len(at: StdLocations.current.iterators.enumerateNthBackLen)), value)
     }
 
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
-        let left = source.advanceBy(count)
+        let left = source.advanceBy(count, at: StdLocations.current.iterators.enumerateAdvanceByAdvanceBy)
         counted = Integer<Swift.UInt>.add(
             counted, count &- left,
             at: StdLocations.current.iterators.enumerateAdvanceByAdd)
@@ -57,11 +57,12 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     }
 
     override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
-        source.advanceBackBy(count)
+        source.advanceBackBy(count, at: StdLocations.current.iterators.enumerateAdvanceBackByAdvanceBackBy)
     }
 
-    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
-    override func lenImpl() -> Swift.UInt { source.len() }
+    override func sizeHintImpl() -> SizeHint { source.sizeHint(at: StdLocations.current.iterators.enumerateSizeHintSizeHint) }
+    override func lenImpl() -> Swift.UInt { source.len(at: StdLocations.current.iterators.enumerateLenLen) }
+    override func isEmptyImpl() -> Swift.Bool { source.isEmpty(at: StdLocations.current.iterators.enumerateIsEmptyIsEmpty) }
     override func countImpl() -> Swift.UInt {
         source.count(at: StdLocations.current.iterators.enumerateCountSource)
     }
@@ -79,7 +80,7 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         var index = counted
-        return source.fold(initial) { (accumulated: Accumulated, value: Source) in
+        return source.fold(initial, at: StdLocations.current.iterators.enumerateFoldFold) { (accumulated: Accumulated, value: Source) in
             let folded = folder(accumulated, (index, value))
             index = Integer<Swift.UInt>.add(
                 index, 1, at: StdLocations.current.iterators.enumerateFoldAdd)
@@ -90,7 +91,7 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial) { (accumulated: Accumulated, value: Source) in
+        source.tryFold(initial, at: StdLocations.current.iterators.enumerateTryFoldTryFold) { (accumulated: Accumulated, value: Source) in
             let folded = folder(accumulated, (counted, value))
             counted = Integer<Swift.UInt>.add(
                 counted, 1, at: StdLocations.current.iterators.enumerateTryFoldAdd)
@@ -101,8 +102,8 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        var index = counted &+ (source.len())
-        return source.rfold(initial) { (accumulated: Accumulated, value: Source) in
+        var index = counted &+ (source.len(at: StdLocations.current.iterators.enumerateRfoldLen))
+        return source.rfold(initial, at: StdLocations.current.iterators.enumerateRfoldRfold) { (accumulated: Accumulated, value: Source) in
             index &-= 1
             return folder(accumulated, (index, value))
         }
@@ -111,8 +112,8 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        var index = counted &+ (source.len())
-        return source.tryRfold(initial) { (accumulated: Accumulated, value: Source) in
+        var index = counted &+ (source.len(at: StdLocations.current.iterators.enumerateTryRfoldLen))
+        return source.tryRfold(initial, at: StdLocations.current.iterators.enumerateTryRfoldTryRfold) { (accumulated: Accumulated, value: Source) in
             index &-= 1
             return folder(accumulated, (index, value))
         }
@@ -142,16 +143,16 @@ public final class TakeIter<Item>: Iter<Item> {
     override func nextImpl() -> Item? {
         guard remaining != 0 else { return nil }
         remaining -= 1
-        return source.next()
+        return source.next(at: StdLocations.current.iterators.takeNextNext)
     }
 
     override func nthImpl(_ index: Swift.UInt) -> Item? {
         if remaining > index {
             remaining -= index + 1
-            return source.nth(index)
+            return source.nth(index, at: StdLocations.current.iterators.takeNthNthIter2)
         }
         if remaining > 0 {
-            if let passed = source.nth(remaining - 1) { discard(passed) }
+            if let passed = source.nth(remaining - 1, at: StdLocations.current.iterators.takeNthNthIter1) { discard(passed) }
             remaining = 0
         }
         return nil
@@ -159,12 +160,12 @@ public final class TakeIter<Item>: Iter<Item> {
 
     override func countImpl() -> Swift.UInt {
         guard remaining != 0 else { return 0 }
-        return remaining - (source.advanceBy(remaining))
+        return remaining - (source.advanceBy(remaining, at: StdLocations.current.iterators.takeCountAdvanceBy))
     }
 
     override func sizeHintImpl() -> SizeHint {
         guard remaining != 0 else { return (0, 0) }
-        let (lower, upper) = source.sizeHint()
+        let (lower, upper) = source.sizeHint(at: StdLocations.current.iterators.takeSizeHintSizeHint)
         let bound = upper.map { (known: Swift.UInt) in Swift.min(known, remaining) } ?? remaining
         return (Swift.min(lower, remaining), bound)
     }
@@ -177,7 +178,7 @@ public final class TakeIter<Item>: Iter<Item> {
 
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         let wanted = Swift.min(remaining, count)
-        let advanced = wanted - (source.advanceBy(wanted))
+        let advanced = wanted - (source.advanceBy(wanted, at: StdLocations.current.iterators.takeAdvanceByAdvanceBy))
         remaining -= advanced
         return count - advanced
     }
@@ -186,7 +187,7 @@ public final class TakeIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard remaining != 0 else { return .proceed(initial) }
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial) {
+        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial, at: StdLocations.current.iterators.takeTryFoldTryFold) {
             (accumulated: Accumulated, item: Item) in
             remaining -= 1
             let folded = folder(accumulated, item)
@@ -199,6 +200,18 @@ public final class TakeIter<Item>: Iter<Item> {
         switch flow {
         case .proceed(let accumulated): return .proceed(accumulated)
         case .stop(let inner): return inner
+        }
+    }
+
+    /// As Rust's `for_each`, of a source not read by position: one `try_fold` of the source that
+    /// counts down what is left to take.
+    override func forEachImpl(_ visitor: (Item) -> Void) {
+        guard source.access != .coercible else { return super.forEachImpl(visitor) }
+        guard remaining != 0 else { return }
+        _ = source.tryFold(remaining - 1, at: StdLocations.current.iterators.takeForEachTryFold) {
+            (more: Swift.UInt, item: Item) -> Flow<Swift.UInt, Void> in
+            visitor(item)
+            return more == 0 ? .stop(()) : .proceed(more - 1)
         }
     }
 
@@ -227,18 +240,18 @@ public final class TakeIter<Item>: Iter<Item> {
         guard remaining != 0 else { return nil }
         let taken = remaining
         remaining -= 1
-        return source.nthBack(saturatingSub(source.len(), taken))
+        return source.nthBack(saturatingSub(source.len(at: StdLocations.current.iterators.takeNextBackLen), taken), at: StdLocations.current.iterators.takeNextBackNthBack)
     }
 
     override func nthBackImpl(_ index: Swift.UInt) -> Item? {
         if repeats { return nth(index) }
-        let length = source.len()
+        let length = source.len(at: StdLocations.current.iterators.takeNthBackLen)
         if remaining > index {
             let skipped = saturatingSub(length, remaining) + index
             remaining -= index + 1
-            return source.nthBack(skipped)
+            return source.nthBack(skipped, at: StdLocations.current.iterators.takeNthBackNthBackIter2)
         }
-        if length > 0 { _ = source.passed(source.nthBack(length - 1)) }
+        if length > 0 { _ = source.passed(source.nthBack(length - 1, at: StdLocations.current.iterators.takeNthBackNthBackIter1)) }
         return nil
     }
 
@@ -247,11 +260,11 @@ public final class TakeIter<Item>: Iter<Item> {
     ) -> Flow<Accumulated, Stop> {
         if repeats { return tryFold(initial, folder) }
         guard remaining != 0 else { return .proceed(initial) }
-        let length = source.len()
-        if length > remaining, !(source.passed(source.nthBack(length - remaining - 1))) {
+        let length = source.len(at: StdLocations.current.iterators.takeTryRfoldLen)
+        if length > remaining, !(source.passed(source.nthBack(length - remaining - 1, at: StdLocations.current.iterators.takeTryRfoldNthBack))) {
             return .proceed(initial)
         }
-        return source.tryRfold(initial, folder)
+        return source.tryRfold(initial, at: StdLocations.current.iterators.takeTryRfoldTryRfold, folder)
     }
 
     override func rfoldImpl<Accumulated>(
@@ -259,16 +272,16 @@ public final class TakeIter<Item>: Iter<Item> {
     ) -> Accumulated {
         if repeats { return fold(initial, folder) }
         guard remaining != 0 else { return initial }
-        let length = source.len()
-        if length > remaining, !(source.passed(source.nthBack(length - remaining - 1))) { return initial }
-        return source.rfold(initial, folder)
+        let length = source.len(at: StdLocations.current.iterators.takeRfoldLen)
+        if length > remaining, !(source.passed(source.nthBack(length - remaining - 1, at: StdLocations.current.iterators.takeRfoldNthBack))) { return initial }
+        return source.rfold(initial, at: StdLocations.current.iterators.takeRfoldRfold, folder)
     }
 
     override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
         if repeats { return advanceBy(count) }
-        let trimmed = saturatingSub(source.len(), remaining)
+        let trimmed = saturatingSub(source.len(at: StdLocations.current.iterators.takeAdvanceBackByLen), remaining)
         let wanted = saturatingAdd(trimmed, count)
-        let advanced = wanted - (source.advanceBackBy(wanted)) - trimmed
+        let advanced = wanted - (source.advanceBackBy(wanted, at: StdLocations.current.iterators.takeAdvanceBackByAdvanceBackBy)) - trimmed
         remaining -= advanced
         return count - advanced
     }
@@ -292,35 +305,35 @@ public final class SkipIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        guard skipping > 0 else { return source.next() }
+        guard skipping > 0 else { return source.next(at: StdLocations.current.iterators.skipNextNext) }
         let skipped = skipping
         skipping = 0
-        return source.nth(skipped)
+        return source.nth(skipped, at: StdLocations.current.iterators.skipNextNth)
     }
 
     override func nthImpl(_ index: Swift.UInt) -> Item? {
-        guard skipping > 0 else { return source.nth(index) }
+        guard skipping > 0 else { return source.nth(index, at: StdLocations.current.iterators.skipNthNthIter2) }
         let skipped = skipping
         skipping = 0
         guard let position = checkedAdd(skipped, index) else {
-            guard source.passed(source.nth(skipped - 1)) else { return nil }
-            return source.nth(index)
+            guard source.passed(source.nth(skipped - 1, at: StdLocations.current.iterators.skipNthNthIter3)) else { return nil }
+            return source.nth(index, at: StdLocations.current.iterators.skipNthNthIter1)
         }
-        return source.nth(position)
+        return source.nth(position, at: StdLocations.current.iterators.skipNthNthIter1)
     }
 
     override func countImpl() -> Swift.UInt {
-        if skipping > 0, !(source.passed(source.nth(skipping - 1))) { return 0 }
+        if skipping > 0, !(source.passed(source.nth(skipping - 1, at: StdLocations.current.iterators.skipCountNth))) { return 0 }
         return source.count(at: StdLocations.current.iterators.skipCountSource)
     }
 
     override func lastImpl() -> Item? {
-        if skipping > 0, !(source.passed(source.nth(skipping - 1))) { return nil }
+        if skipping > 0, !(source.passed(source.nth(skipping - 1, at: StdLocations.current.iterators.skipLastNth))) { return nil }
         return source.last(at: StdLocations.current.iterators.skipLastSource)
     }
 
     override func sizeHintImpl() -> SizeHint {
-        let (lower, upper) = source.sizeHint()
+        let (lower, upper) = source.sizeHint(at: StdLocations.current.iterators.skipSizeHintSizeHint)
         return (saturatingSub(lower, skipping), upper.map { (known: Swift.UInt) in saturatingSub(known, skipping) })
     }
 
@@ -345,37 +358,37 @@ public final class SkipIter<Item>: Iter<Item> {
     ) -> Flow<Accumulated, Stop> {
         let skipped = skipping
         skipping = 0
-        if skipped > 0, !(source.passed(source.nth(skipped - 1))) { return .proceed(initial) }
-        return source.tryFold(initial, folder)
+        if skipped > 0, !(source.passed(source.nth(skipped - 1, at: StdLocations.current.iterators.skipTryFoldNth))) { return .proceed(initial) }
+        return source.tryFold(initial, at: StdLocations.current.iterators.skipTryFoldTryFold, folder)
     }
 
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        if skipping > 0, !(source.passed(source.nth(skipping - 1))) { return initial }
-        return source.fold(initial, folder)
+        if skipping > 0, !(source.passed(source.nth(skipping - 1, at: StdLocations.current.iterators.skipFoldNth))) { return initial }
+        return source.fold(initial, at: StdLocations.current.iterators.skipFoldFold, folder)
     }
 
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         if skipping > 0 && count == 0 { return 0 }
         let skipped = skipping
         let wanted = saturatingAdd(skipped, count)
-        let left = source.advanceBy(wanted)
+        let left = source.advanceBy(wanted, at: StdLocations.current.iterators.skipAdvanceByAdvanceByIter1)
         let advanced = wanted - left
         var unmet = count - saturatingSub(advanced, skipped)
         skipping = saturatingSub(skipping, advanced)
-        if left == 0 && unmet > 0 { unmet = source.advanceBy(unmet) }
+        if left == 0 && unmet > 0 { unmet = source.advanceBy(unmet, at: StdLocations.current.iterators.skipAdvanceByAdvanceByIter2) }
         return unmet
     }
 
     override func nextBackImpl() -> Item? {
-        len() > 0 ? source.nextBack() : nil
+        len() > 0 ? source.nextBack(at: StdLocations.current.iterators.skipNextBackNextBack) : nil
     }
 
     override func nthBackImpl(_ index: Swift.UInt) -> Item? {
         let length = len()
-        if index < length { return source.nthBack(index) }
-        if length > 0 { _ = source.passed(source.nthBack(length - 1)) }
+        if index < length { return source.nthBack(index, at: StdLocations.current.iterators.skipNthBackNthBackIter2) }
+        if length > 0 { _ = source.passed(source.nthBack(length - 1, at: StdLocations.current.iterators.skipNthBackNthBackIter1)) }
         return nil
     }
 
@@ -384,7 +397,7 @@ public final class SkipIter<Item>: Iter<Item> {
     ) -> Flow<Accumulated, Stop> {
         var left = len()
         guard left != 0 else { return .proceed(initial) }
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryRfold(initial) {
+        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryRfold(initial, at: StdLocations.current.iterators.skipTryRfoldTryRfold) {
             (accumulated: Accumulated, item: Item) in
             left -= 1
             let folded = folder(accumulated, item)
@@ -410,7 +423,7 @@ public final class SkipIter<Item>: Iter<Item> {
 
     override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
         let taken = Swift.min(len(), count)
-        guard source.advanceBackBy(taken) == 0 else {
+        guard source.advanceBackBy(taken, at: StdLocations.current.iterators.skipAdvanceBackByAdvanceBackBy) == 0 else {
             Panics.raise(
                 "ExactSizeIterator contract violation",
                 at: StdLocations.current.iterators.exactSizeAdvanceBackBy)

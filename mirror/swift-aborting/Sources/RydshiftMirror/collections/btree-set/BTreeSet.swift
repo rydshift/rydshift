@@ -130,7 +130,8 @@ public final class BTreeSet<T> {
     /// iterator is dropped once it is done, and as a panic unwinds.
     public func extend(_ values: Iter<T>) {
         values.owning { () in
-            values.forEach { (value: T) in _ = insert(value) }
+            values.forEach({ (value: T) in _ = insert(value) },
+                at: StdLocations.current.iterators.btreeSetExtendForEach)
         }
         values.drop()
     }

@@ -20,9 +20,22 @@ public final class Peekable<Item>: Iter<Item> {
 
     public func peek() -> Item? {
         if let held = peeked { return held }
-        let value = source.next()
+        let value = source.next(at: StdLocations.current.iterators.peekablePeekNext)
         peeked = .some(value)
         return value
+    }
+
+    /// `peek_mut`: a mutable reference to what it peeks at, which it takes where it holds none.
+    public func peekMut() -> MutRef<Item>? {
+        if peeked == nil {
+            peeked = .some(source.next(at: StdLocations.current.iterators.peekablePeekMutNext))
+        }
+        guard case .some(.some(let held)) = peeked else { return nil }
+        var current = held
+        return MutRef(get: { current }, set: { (written: Item) in
+            current = written
+            self.peeked = .some(written)
+        })
     }
 
     /// What was peeked at, which it no longer holds.
@@ -33,7 +46,7 @@ public final class Peekable<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        guard let held = taken() else { return source.next() }
+        guard let held = taken() else { return source.next(at: StdLocations.current.iterators.peekableNextNext) }
         return held
     }
 
@@ -72,8 +85,8 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.none): return nil
         case .some(.some(let held)):
             if index == 0 { return held }
-            return discarding(held) { () in source.nth(index - 1) }
-        case .none: return source.nth(index)
+            return discarding(held) { () in source.nth(index - 1, at: StdLocations.current.iterators.peekableNthNthIter2) }
+        case .none: return source.nth(index, at: StdLocations.current.iterators.peekableNthNthIter1)
         }
     }
 
@@ -105,7 +118,7 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.some): held = 1
         case .none: held = 0
         }
-        let (lower, upper) = source.sizeHint()
+        let (lower, upper) = source.sizeHint(at: StdLocations.current.iterators.peekableSizeHintSizeHint)
         return (saturatingAdd(lower, held), upper.flatMap { (bound: Swift.UInt) in checkedAdd(bound, held) })
     }
 
@@ -124,7 +137,7 @@ public final class Peekable<Item>: Iter<Item> {
             }
         case .none: break
         }
-        return source.tryFold(accumulated, folder)
+        return source.tryFold(accumulated, at: StdLocations.current.iterators.peekableTryFoldTryFold, folder)
     }
 
     override func foldImpl<Accumulated>(
@@ -136,7 +149,7 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.some(let held)): accumulated = folder(accumulated, held)
         case .none: break
         }
-        return source.fold(accumulated, folder)
+        return source.fold(accumulated, at: StdLocations.current.iterators.peekableFoldFold, folder)
     }
 
     /// As Rust's: the peeked item comes last from the back, and once it is given the end it
@@ -144,11 +157,11 @@ public final class Peekable<Item>: Iter<Item> {
     override func nextBackImpl() -> Item? {
         switch peeked {
         case .some(.some(let held)):
-            if let value = source.nextBack() { return value }
+            if let value = source.nextBack(at: StdLocations.current.iterators.peekableNextBackNextBackIter2) { return value }
             peeked = .some(nil)
             return held
         case .some(.none): return nil
-        case .none: return source.nextBack()
+        case .none: return source.nextBack(at: StdLocations.current.iterators.peekableNextBackNextBackIter1)
         }
     }
 
@@ -158,13 +171,13 @@ public final class Peekable<Item>: Iter<Item> {
         switch taken() {
         case .some(.none): return .proceed(initial)
         case .some(.some(let held)):
-            switch source.tryRfold(initial, folder) {
+            switch source.tryRfold(initial, at: StdLocations.current.iterators.peekableTryRfoldTryRfoldIter2, folder) {
             case .proceed(let accumulated): return folder(accumulated, held)
             case .stop(let stop):
                 peeked = .some(held)
                 return .stop(stop)
             }
-        case .none: return source.tryRfold(initial, folder)
+        case .none: return source.tryRfold(initial, at: StdLocations.current.iterators.peekableTryRfoldTryRfoldIter1, folder)
         }
     }
 
@@ -173,8 +186,8 @@ public final class Peekable<Item>: Iter<Item> {
     ) -> Accumulated {
         switch peeked {
         case .some(.none): return initial
-        case .some(.some(let held)): return folder(source.rfold(initial, folder), held)
-        case .none: return source.rfold(initial, folder)
+        case .some(.some(let held)): return folder(source.rfold(initial, at: StdLocations.current.iterators.peekableRfoldRfoldIter2, folder), held)
+        case .none: return source.rfold(initial, at: StdLocations.current.iterators.peekableRfoldRfoldIter1, folder)
         }
     }
 }

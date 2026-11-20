@@ -236,10 +236,10 @@ extension VecDeque {
                 items.forEach { (item: T) in pushBack(item) }
                 return
             }
-            while let item = items.next() {
-                reserve(items.sizeHint().0.addingReportingOverflow(1).partialValue)
+            while let item = items.next(at: StdLocations.current.iterators.vecDequeExtendNext) {
+                reserve(items.sizeHint(at: StdLocations.current.iterators.vecDequeExtendSizeHint).0.addingReportingOverflow(1).partialValue)
                 pushBack(item)
-                while let held = room, len < held, let next = items.next() {
+                while let held = room, len < held, let next = items.next(at: StdLocations.current.iterators.vecDequeExtendHeldNext) {
                     pushBack(next)
                 }
             }

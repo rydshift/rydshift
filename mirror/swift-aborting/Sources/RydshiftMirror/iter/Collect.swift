@@ -34,13 +34,13 @@ final class Shunt<Source, Payload, Residual>: Iter<Payload> {
     }
 
     override func sizeHintImpl() -> SizeHint {
-        residual == nil ? (0, source.sizeHint().1) : (0, 0)
+        residual == nil ? (0, source.sizeHint(at: StdLocations.current.iterators.genericShuntSizeHint).1) : (0, 0)
     }
 
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Payload) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial) {
+        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial, at: StdLocations.current.iterators.genericShuntTryFoldTryFold) {
             (accumulated: Accumulated, item: Source) in
             switch branch(item) {
             case .proceed(let payload):
@@ -146,13 +146,13 @@ extension Iter {
             dropGathered(vector)
             return vector
         }
-        guard let first = owning({ () in next() }) else {
+        guard let first = owning({ () in next(at: StdLocations.current.iterators.vecFromIterNext) }) else {
             drop()
             return Vec(growth: growth)
         }
         let vector = owning { () -> Vec<Item> in
             guarding(first) { () -> Vec<Item> in
-                let (lower, _) = sizeHint()
+                let (lower, _) = sizeHint(at: StdLocations.current.iterators.vecFromIterSizeHint)
                 let (more, overflow) = lower.addingReportingOverflow(1)
                 let wanted = overflow ? Swift.UInt.max : more
                 let minimum = growth.element.map(VecGrowth.minimumNonZero) ?? 0
@@ -167,7 +167,12 @@ extension Iter {
 
     /// `()`'s `FromIterator`: every item taken by a `for_each`.
     public func collectUnit() {
-        forEach { (_: Item) in }
+        forEach({ (_: Item) in }, at: StdLocations.current.iterators.unitFromIterForEach)
+    }
+
+    /// `()`'s `Extend`: every item taken by a `for_each` of its own.
+    public func extendUnit() {
+        forEach({ (_: Item) in }, at: StdLocations.current.iterators.unitExtendForEach)
     }
 
     /// `try_process`: what the shunt gathered, which is dropped once the iterator is where it
@@ -265,14 +270,12 @@ extension Iter {
     }
 }
 
-/// `String`'s `FromIterator`, by what each item is: characters are pushed after the hint
-/// reserves for them, text is pushed, and strings extend the first of them.
+/// `String`'s `FromIterator`, by what each item is: a new string extended, or, of strings and
+/// cows, the string the first of them makes, extended by the rest.
 extension Iter where Item == Unicode.Scalar {
     public func collectString() -> RustString {
         let text = RustString()
-        let hint = sizeHint()
-        text.reserve(hint.0)
-        forEach { (character: Unicode.Scalar) in text.push(character) }
+        text.extendChars(self)
         return text
     }
 }
@@ -280,15 +283,21 @@ extension Iter where Item == Unicode.Scalar {
 extension Iter where Item == Str {
     public func collectString() -> RustString {
         let text = RustString()
-        forEach { (part: Str) in text.pushStr(part) }
+        text.extendStrs(self)
         return text
     }
 }
 
 extension Iter where Item == RustString {
     public func collectString() -> RustString {
-        guard let first = next() else { return RustString() }
-        forEach { (part: RustString) in first.pushStr(part.str) }
+        let first = owning { () -> RustString? in
+            next(at: StdLocations.current.iterators.stringFromStringsNext)
+        }
+        guard let first else {
+            drop()
+            return RustString()
+        }
+        first.extendStrings(self)
         return first
     }
 }
@@ -305,14 +314,15 @@ extension Iter where Item == Box<Str> {
 /// `Cow`s of text extend the string the first of them owns, or a copy of the text it borrows.
 extension Iter where Item == Cow<Str, RustString> {
     public func collectString() -> RustString {
-        guard let first = next() else { return RustString() }
-        let text = first.intoString()
-        forEach { (part: Cow<Str, RustString>) in
-            switch part {
-            case .Borrowed(let borrowed): text.pushStr(borrowed)
-            case .Owned(let owned): text.pushStr(owned.str)
-            }
+        let first = owning { () -> Cow<Str, RustString>? in
+            next(at: StdLocations.current.iterators.stringFromCowsNext)
         }
+        guard let first else {
+            drop()
+            return RustString()
+        }
+        let text = first.intoString()
+        text.extendCows(self)
         return text
     }
 }

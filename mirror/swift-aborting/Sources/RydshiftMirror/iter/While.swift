@@ -31,7 +31,7 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        guard !finished, let value = source.next() else { return nil }
+        guard !finished, let value = source.next(at: StdLocations.current.iterators.takeWhileNextNext) else { return nil }
         if guarding(value, { () in predicate(value) }) { return value }
         finished = true
         discard(value)
@@ -39,14 +39,14 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     }
 
     override func sizeHintImpl() -> SizeHint {
-        finished ? (0, 0) : (0, source.sizeHint().1)
+        finished ? (0, 0) : (0, source.sizeHint(at: StdLocations.current.iterators.takeWhileSizeHintSizeHint).1)
     }
 
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard !finished else { return .proceed(initial) }
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial) {
+        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial, at: StdLocations.current.iterators.takeWhileTryFoldTryFold) {
             (accumulated: Accumulated, item: Item) in
             guard guarding(item, { () in predicate(item) }) else {
                 finished = true
@@ -95,15 +95,16 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        source.find { (item: Item) in
+        // As Rust's: the source's `find` of the first item not skipped.
+        source.find({ (item: Item) in
             if skipped { return true }
             if predicate(item) { return false }
             skipped = true
             return true
-        }
+        }, at: StdLocations.current.iterators.skipWhileNextFind)
     }
 
-    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint(at: StdLocations.current.iterators.skipWhileSizeHintSizeHint).1) }
 
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
@@ -113,7 +114,7 @@ public final class SkipWhileIter<Item>: Iter<Item> {
             guard let first = next() else { return accumulated }
             accumulated = folder(accumulated, first)
         }
-        return source.fold(accumulated, folder)
+        return source.fold(accumulated, at: StdLocations.current.iterators.skipWhileFoldFold, folder)
     }
 
     override func tryFoldImpl<Accumulated, Stop>(
@@ -127,6 +128,6 @@ public final class SkipWhileIter<Item>: Iter<Item> {
             case .stop(let stop): return .stop(stop)
             }
         }
-        return source.tryFold(accumulated, folder)
+        return source.tryFold(accumulated, at: StdLocations.current.iterators.skipWhileTryFoldTryFold, folder)
     }
 }

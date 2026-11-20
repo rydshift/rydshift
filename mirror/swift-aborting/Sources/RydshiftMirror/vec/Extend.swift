@@ -37,10 +37,10 @@ extension Vec {
     /// `extend_desugared`: each item pushed, one more than the iterator's hint says is left
     /// reserved first wherever the vector is full.
     func extendDesugared(_ items: Iter<T>) {
-        while let item = items.next() {
+        while let item = items.next(at: StdLocations.current.iterators.vecExtendNext) {
             if isFull {
                 items.guarding(item) { () in
-                    let (lower, _) = items.sizeHint()
+                    let (lower, _) = items.sizeHint(at: StdLocations.current.iterators.vecExtendSizeHint)
                     let (more, overflow) = lower.addingReportingOverflow(1)
                     reserve(overflow ? Swift.UInt.max : more)
                 }

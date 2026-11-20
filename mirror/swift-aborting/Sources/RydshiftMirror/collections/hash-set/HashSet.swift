@@ -158,11 +158,17 @@ public final class HashSet<T, S> {
     /// unwinds.
     public func extend(_ values: Iter<T>, _ drops: EntryDrops<T, ()> = .none) {
         values.owning { () in
-            let (hint, _) = values.sizeHint()
+            // Rust's extends its map by a `map` of the values, whose hint and fold reach theirs.
+            let (hint, _) = values.sizeHint(at: StdLocations.current.iterators.mapSizeHintSizeHint)
             map.reserve(isEmpty ? hint : hint / 2 + hint % 2, drops)
-            values.forEach { (value: T) in _ = map.insert(value, (), drops) }
+            values.fold((), at: StdLocations.current.iterators.mapFoldFold) { (_: Void, value: T) in _ = map.insert(value, (), drops) }
         }
         values.drop()
+    }
+
+    /// `extend_reserve`: its map's.
+    public func extendReserve(_ additional: Swift.UInt, _ drops: EntryDrops<T, ()> = .none) {
+        map.extendReserve(additional, drops)
     }
 
     /// The values not in `other`, each asked of it as the iterator reaches it.
@@ -225,7 +231,7 @@ extension HashSet {
         public typealias Value = HashSet<T, S>
 
         public static func fmt(_ value: HashSet<T, S>, _ formatter: Formatter) -> FmtResult {
-            let set = DebugList(formatter, open: "{", close: "}")
+            let set = DebugList(formatter, open: "{", close: "}", entries: StdLocations.current.iterators.debugSetEntriesNext)
             for entry in value.map.entries {
                 set.entry(DynDebug { (inner) -> FmtResult in Element.fmt(entry.key, inner) })
             }

@@ -130,7 +130,7 @@ extension Formatter {
 
     /// `Formatter::debug_set`, written as a list between braces.
     public func debugSet() -> DebugList {
-        DebugList(self, open: "{", close: "}")
+        DebugList(self, open: "{", close: "}", entries: StdLocations.current.iterators.debugSetEntriesNext)
     }
 
     /// `Formatter::debug_map`.
@@ -315,10 +315,16 @@ public final class DebugList {
     var result: FmtResult
     var hasFields = false
     var close: Swift.String
+    /// Where its `entries` steps the iterator it is handed: a list's, or a set's.
+    var entriesSite: Location
 
-    init(_ formatter: Formatter, open: Swift.String, close: Swift.String) {
+    init(
+        _ formatter: Formatter, open: Swift.String, close: Swift.String,
+        entries: Location = StdLocations.current.iterators.debugListEntriesNext
+    ) {
         self.formatter = formatter
         self.close = close
+        entriesSite = entries
         result = formatter.written(open)
     }
 
@@ -333,6 +339,7 @@ public final class DebugList {
         Swift.swap(&result, &other.result)
         Swift.swap(&hasFields, &other.hasFields)
         Swift.swap(&close, &other.close)
+        Swift.swap(&entriesSite, &other.entriesSite)
     }
 
     @discardableResult
@@ -349,7 +356,7 @@ public final class DebugList {
     public func entries<Element: DebugWitness>(_ items: Iter<Element.Value>, _ element: Element.Type)-> DebugList
     {
         let result = items.owning { () -> DebugList in
-            while let item = items.next() {
+            while let item = items.next(at: entriesSite) {
                 _ = items.discarding(item) { () in
                     entry(DynDebug { (inner: Formatter) -> FmtResult in
                         Element.fmt(item, inner)

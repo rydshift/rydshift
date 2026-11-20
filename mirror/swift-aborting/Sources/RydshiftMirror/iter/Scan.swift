@@ -33,7 +33,7 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
         self.step = step
         remaking = nil
         self.dropState = dropState
-        mapped = MapWhileIter(source) { (value: Source) in step(place, value) }
+        mapped = MapWhileIter(source, calling: .scan) { (value: Source) in step(place, value) }
     }
 
     init(
@@ -47,7 +47,7 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
         step = { (state: MutRef<State>, value: Source) in remaking.call(state, value) }
         self.remaking = remaking
         self.dropState = dropState
-        mapped = MapWhileIter(source) { (value: Source) in remaking.call(place, value) }
+        mapped = MapWhileIter(source, calling: .scan) { (value: Source) in remaking.call(place, value) }
     }
 
     /// The drop: what it adapts, then the closure, then its state, as its Rust fields drop.

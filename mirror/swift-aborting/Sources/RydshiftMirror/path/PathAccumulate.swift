@@ -2,19 +2,40 @@
 /// What `Extend` and `FromIterator` make of operating-system text and paths: each item viewed as
 /// its bytes by its `AsRef`, then pushed, as Rust's `push` takes it, and dropped once pushed.
 
-/// Each item of `items`, pushed by `push` once `Viewed` views it, then dropped by `Glue`; what is
-/// left of `items` drops as a panic unwinds.
+/// How an impl steps what it is handed: a `for` loop, whose `next` is at a site of its own, or a
+/// `for_each`, called at one.
+enum Stepping {
+    case next(Location)
+    case forEach(Location)
+}
+
+/// Each item of `items`, stepped as `stepping` says, pushed by `push` once `Viewed` views it, then
+/// dropped by `Glue`; what is left of `items` drops as a panic unwinds.
 func pushedEach<A, Viewed: AsRefWitness, Glue: DropGlue>(
-    _ items: Iter<A>, _ viewed: Viewed.Type, _ glue: Glue.Type,
+    _ items: Iter<A>, _ viewed: Viewed.Type, _ glue: Glue.Type, _ stepping: Stepping,
     _ push: (Vec<UInt8>) -> Void
 ) where Viewed.Value == A, Viewed.Target == Vec<UInt8>, Glue.Value == A {
+    func pushed(_ item: A) {
+        items.guarding(item) { () in push(Viewed.asRef(item)) }
+        Glue.drop(item)
+    }
     items.owning { () in
-        while let item = items.next() {
-            items.guarding(item) { () in push(Viewed.asRef(item)) }
-            Glue.drop(item)
+        switch stepping {
+        case .next(let site):
+            while let item = items.next(at: site) { pushed(item) }
+        case .forEach(let site):
+            items.forEach(pushed, at: site)
         }
     }
     items.drop()
+}
+
+/// Where each `Extend` of an `OsString` steps its `for` loop, by what it takes: buffers, cows of
+/// them, or borrows.
+func osStringExtendSite<Item>(_ item: Item.Type) -> Location {
+    if Item.self == Vec<UInt8>.self { return StdLocations.current.iterators.osStringExtendStringsNext }
+    if Item.self == Cow<Vec<UInt8>, Vec<UInt8>>.self { return StdLocations.current.iterators.osStringExtendCowsNext }
+    return StdLocations.current.iterators.osStringExtendStrsNext
 }
 
 extension OsStrs {
@@ -28,7 +49,9 @@ extension OsStrs {
             _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
         ) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
-            pushedEach(madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) in
+            pushedEach(
+                madeIterator(iterable, witness0), Viewed.self, Glue.self, .next(osStringExtendSite(Item.self))
+            ) { (bytes) in
                 OsStrs.push(target, bytes)
             }
         }
@@ -43,7 +66,10 @@ extension OsStrs {
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
         {
             let target = OsStrs.new()
-            pushedEach(madeIterator(iterable, witness0), Viewed.self, NoGlue<Item>.self) { (bytes) in
+            pushedEach(
+                madeIterator(iterable, witness0), Viewed.self, NoGlue<Item>.self,
+                .next(StdLocations.current.iterators.osStringFromStrsNext)
+            ) { (bytes) in
                 OsStrs.push(target, bytes)
             }
             return target
@@ -59,8 +85,8 @@ extension OsStrs {
         {
             let items = madeIterator(iterable, witness0)
             let first = items.owning { () -> Vec<UInt8>? in
-                guard let first = items.next() else { return nil }
-                while let item = items.next() { OsStrs.push(first, item) }
+                guard let first = items.next(at: StdLocations.current.iterators.osStringFromStringsNext) else { return nil }
+                while let item = items.next(at: StdLocations.current.iterators.osStringExtendStringsNext) { OsStrs.push(first, item) }
                 return first
             }
             items.drop()
@@ -77,8 +103,10 @@ extension OsStrs {
         {
             let items = madeIterator(iterable, witness0)
             let first = items.owning { () -> Vec<UInt8>? in
-                guard let first = items.next().map(OsStrs.fromCow) else { return nil }
-                while let item = items.next() {
+                guard let first = items.next(at: StdLocations.current.iterators.osStringFromCowsNext).map(OsStrs.fromCow) else {
+                    return nil
+                }
+                while let item = items.next(at: StdLocations.current.iterators.osStringExtendCowsNext) {
                     OsStrs.pushed(first, CowSide.bytes(item)[...])
                 }
                 return first
@@ -100,7 +128,9 @@ extension Paths {
             _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
         ) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
-            pushedEach(madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) in
+            pushedEach(
+                madeIterator(iterable, witness0), Viewed.self, Glue.self, .forEach(StdLocations.current.iterators.pathBufExtendForEach)
+            ) { (bytes) in
                 Paths.push(target, bytes)
             }
         }
@@ -115,7 +145,9 @@ extension Paths {
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
         {
             let target = OsStrs.new()
-            pushedEach(madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) in
+            pushedEach(
+                madeIterator(iterable, witness0), Viewed.self, Glue.self, .forEach(StdLocations.current.iterators.pathBufExtendForEach)
+            ) { (bytes) in
                 Paths.push(target, bytes)
             }
             return target

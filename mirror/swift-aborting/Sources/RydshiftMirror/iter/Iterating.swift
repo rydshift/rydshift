@@ -67,6 +67,16 @@ public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
         }
     }
 
+    public static func forEach(
+        _ iterator: Source, _ visitor: Owning<Item, Void>, at location: Location
+    ) {
+        Panics.withCleanup({ () in
+            iterator.forEach({ (item: Item) in visitor.call(item) }, at: location)
+        }) { () in
+            iterator.drop()
+        }
+    }
+
 
     public static func any(_ iterator: MutRef<Source>, _ predicate: (Item) -> Swift.Bool)
         -> Swift.Bool

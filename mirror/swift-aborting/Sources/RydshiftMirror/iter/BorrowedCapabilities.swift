@@ -3,8 +3,9 @@
 
 /// An iterator behind `&mut`, stepped through its `Iterator` witness. Where the call's `Self` is
 /// the iterator it borrows, which a method of `&mut self` is handed, `reachesOwn` says so, and
-/// the impl's own of those methods run; where it is the `&mut`, they are Rust's defaults over
-/// what the borrow forwards.
+/// the impl's own of those methods run where they were called; where it is the `&mut`, each is
+/// what Rust's `impl Iterator for &mut I` forwards, called where that impl calls it, and the rest
+/// are Rust's defaults over those.
 public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
     let place: MutRef<Witness.Value>
     let reachesOwn: Swift.Bool
@@ -16,15 +17,57 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
 
     override var programIterator: Any? { place }
 
-    override func nextImpl() -> Witness.Item? { Witness.next(place) }
-    override func sizeHintImpl() -> SizeHint { Witness.sizeHint(place.value) }
-    override func nthImpl(_ index: Swift.UInt) -> Witness.Item? {
-        Witness.nth(place, index)
+    /// Where a method it forwards is called: `location`, where `Self` is the iterator, and
+    /// otherwise `forwarded`, where Rust's `&mut` impl calls it.
+    func site(_ forwarded: Location, _ location: Location) -> Location {
+        reachesOwn ? location : forwarded
     }
+
+    override func nextImpl() -> Witness.Item? {
+        reachesOwn ? Witness.next(place) : Witness.next(place, at: StdLocations.current.iterators.mutRefNextNext)
+    }
+    override func nextImpl(at location: Location) -> Witness.Item? {
+        Witness.next(place, at: site(StdLocations.current.iterators.mutRefNextNext, location))
+    }
+    override func sizeHintImpl() -> SizeHint {
+        reachesOwn
+            ? Witness.sizeHint(place.value)
+            : Witness.sizeHint(place.value, at: StdLocations.current.iterators.mutRefSizeHintSizeHint)
+    }
+    override func sizeHintImpl(at location: Location) -> SizeHint {
+        Witness.sizeHint(place.value, at: site(StdLocations.current.iterators.mutRefSizeHintSizeHint, location))
+    }
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Item? {
+        reachesOwn ? Witness.nth(place, index) : Witness.nth(place, index, at: StdLocations.current.iterators.mutRefNthNth)
+    }
+    override func nthImpl(_ index: Swift.UInt, at location: Location) -> Witness.Item? {
+        Witness.nth(place, index, at: site(StdLocations.current.iterators.mutRefNthNth, location))
+    }
+    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
+        advanceByImpl(count, at: StdLocations.current.iterators.mutRefAdvanceByAdvanceBy)
+    }
+    /// The impl's own `advance_by` where it writes one, and otherwise Rust's.
+    override func advanceByImpl(_ count: Swift.UInt, at location: Location) -> Swift.UInt {
+        guard Witness.owns(.advanceBy) else { return super.advanceByImpl(count) }
+        switch Witness.advanceBy(place, count, site(StdLocations.current.iterators.mutRefAdvanceByAdvanceBy, location)) {
+        case .ok: return 0
+        case .err(let left): return left
+        }
+    }
+    /// Rust's `fold` of `&mut I`, its `try_fold`, which is what the borrow reaches.
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Accumulated
     ) -> Accumulated {
-        folded(Witness.tryFold(place, initial) {
+        folded(tryFoldImpl(initial) {
+            (accumulated: Accumulated, item: Witness.Item) -> Flow<Accumulated, Never> in
+            .proceed(folder(accumulated, item))
+        })
+    }
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Item) -> Accumulated
+    ) -> Accumulated {
+        folded(tryFoldImpl(initial, at: location) {
             (accumulated: Accumulated, item: Witness.Item) -> Flow<Accumulated, Never> in
             .proceed(folder(accumulated, item))
         })
@@ -33,22 +76,15 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        Witness.tryFold(place, initial, folder)
-    }
-    override func foldImpl<Accumulated>(
-        _ initial: Accumulated, at location: Location,
-        _ folder: (Accumulated, Witness.Item) -> Accumulated
-    ) -> Accumulated {
-        folded(Witness.tryFold(place, initial, {
-            (accumulated: Accumulated, item: Witness.Item) -> Flow<Accumulated, Never> in
-            .proceed(folder(accumulated, item))
-        }, at: location))
+        reachesOwn
+            ? Witness.tryFold(place, initial, folder)
+            : Witness.tryFold(place, initial, folder, at: StdLocations.current.iterators.mutRefTryFoldTryFold)
     }
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, at location: Location,
         _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        Witness.tryFold(place, initial, folder, at: location)
+        Witness.tryFold(place, initial, folder, at: site(StdLocations.current.iterators.mutRefTryFoldTryFold, location))
     }
     override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) -> Flow<Void, Stop>)-> Flow<Void, Stop>?
     {
@@ -65,17 +101,29 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
     override func ownAnyImpl(_ predicate: (Witness.Item) -> Swift.Bool) -> Swift.Bool? {
         reachesOwn ? Witness.any(place, predicate) : nil
     }
+    override func ownAnyImpl(_ predicate: (Witness.Item) -> Swift.Bool, at location: Location) -> Swift.Bool? {
+        reachesOwn ? Witness.any(place, predicate, at: location) : nil
+    }
     override func ownAllImpl(_ predicate: (Witness.Item) -> Swift.Bool) -> Swift.Bool? {
         reachesOwn ? Witness.all(place, predicate) : nil
     }
+    override func ownAllImpl(_ predicate: (Witness.Item) -> Swift.Bool, at location: Location) -> Swift.Bool? {
+        reachesOwn ? Witness.all(place, predicate, at: location) : nil
+    }
     override func ownFindImpl(_ predicate: (Witness.Item) -> Swift.Bool) -> Witness.Item?? {
         reachesOwn ? .some(Witness.find(place, predicate)) : nil
+    }
+    override func ownFindImpl(_ predicate: (Witness.Item) -> Swift.Bool, at location: Location) -> Witness.Item?? {
+        reachesOwn ? .some(Witness.find(place, predicate, at: location)) : nil
     }
     override func ownPositionImpl(_ predicate: (Witness.Item) -> Swift.Bool) -> Swift.UInt?? {
         reachesOwn ? .some(Witness.position(place, predicate)) : nil
     }
     override func ownFindMapImpl<Mapped>(_ mapper: (Witness.Item) -> Mapped?) -> Mapped?? {
         reachesOwn ? .some(Witness.findMap(place, mapper)) : nil
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Witness.Item) -> Mapped?, at location: Location) -> Mapped?? {
+        reachesOwn ? .some(Witness.findMap(place, mapper, at: location)) : nil
     }
 }
 
@@ -84,20 +132,58 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
 public final class Borrowed<Witness: IteratorWitness>: BorrowedCapable<Witness> {}
 
 /// A double-ended iterator behind `&mut`.
-public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
-    BorrowedCapable<Witness.Bound0>
-{
+public class BorrowedBack<Witness: DoubleEndedIteratorWitness>: BorrowedCapable<Witness.Bound0> {
     override func nextBackImpl() -> Witness.Bound0.Item? {
-        Witness.nextBack(place)
+        reachesOwn ? Witness.nextBack(place) : Witness.nextBack(place, at: StdLocations.current.iterators.mutRefNextBackNextBack)
+    }
+    override func nextBackImpl(at location: Location) -> Witness.Bound0.Item? {
+        Witness.nextBack(place, at: site(StdLocations.current.iterators.mutRefNextBackNextBack, location))
     }
     override func nthBackImpl(_ index: Swift.UInt) -> Witness.Bound0.Item? {
-        Witness.nthBack(place, index)
+        reachesOwn
+            ? Witness.nthBack(place, index)
+            : Witness.nthBack(place, index, at: StdLocations.current.iterators.mutRefNthBackNthBack)
+    }
+    override func nthBackImpl(_ index: Swift.UInt, at location: Location) -> Witness.Bound0.Item? {
+        Witness.nthBack(place, index, at: site(StdLocations.current.iterators.mutRefNthBackNthBack, location))
+    }
+    override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
+        advanceBackByImpl(count, at: StdLocations.current.iterators.mutRefAdvanceBackByAdvanceBackBy)
+    }
+    /// The impl's own `advance_back_by` where it writes one, and otherwise Rust's.
+    override func advanceBackByImpl(_ count: Swift.UInt, at location: Location) -> Swift.UInt {
+        guard Witness.owns(.advanceBackBy) else { return super.advanceBackByImpl(count) }
+        let at = site(StdLocations.current.iterators.mutRefAdvanceBackByAdvanceBackBy, location)
+        switch Witness.advanceBackBy(place, count, at) {
+        case .ok: return 0
+        case .err(let left): return left
+        }
+    }
+    override func ownRfindImpl(
+        _ predicate: (Witness.Bound0.Item) -> Swift.Bool, at location: Location
+    ) -> Witness.Bound0.Item?? {
+        guard reachesOwn, Witness.owns(.rfind) else { return nil }
+        return .some(withoutActuallyEscaping(predicate) {
+            (escaped: @escaping (Witness.Bound0.Item) -> Swift.Bool) -> Witness.Bound0.Item? in
+            Witness.rfind(place, Owning({ (item: Witness.Bound0.Item, _: Location, _: Location) in
+                escaped(item)
+            }, drop: nil), location)
+        })
     }
     /// Rust's `rfold` of `&mut I`, its `try_rfold`, which is what the borrow reaches.
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
     ) -> Accumulated {
-        folded(Witness.tryRfold(place, initial) {
+        folded(tryRfoldImpl(initial) {
+            (accumulated: Accumulated, item: Witness.Bound0.Item) -> Flow<Accumulated, Never> in
+            .proceed(folder(accumulated, item))
+        })
+    }
+    override func rfoldImpl<Accumulated>(
+        _ initial: Accumulated, at location: Location,
+        _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
+    ) -> Accumulated {
+        folded(tryRfoldImpl(initial, at: location) {
             (accumulated: Accumulated, item: Witness.Bound0.Item) -> Flow<Accumulated, Never> in
             .proceed(folder(accumulated, item))
         })
@@ -106,53 +192,48 @@ public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        Witness.tryRfold(place, initial, folder)
+        reachesOwn
+            ? Witness.tryRfold(place, initial, folder)
+            : Witness.tryRfold(place, initial, folder, at: StdLocations.current.iterators.mutRefTryRfoldTryRfold)
     }
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, at location: Location,
         _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        Witness.tryRfold(place, initial, folder, at: location)
+        Witness.tryRfold(place, initial, folder, at: site(StdLocations.current.iterators.mutRefTryRfoldTryRfold, location))
     }
 }
 
 /// An exact-size iterator behind `&mut`.
-public final class BorrowedExact<Witness: ExactSizeIteratorWitness>:
-    BorrowedCapable<Witness.Bound0>
-{
-    override func lenImpl() -> Swift.UInt { Witness.len(place.value) }
+public final class BorrowedExact<Witness: ExactSizeIteratorWitness>: BorrowedCapable<Witness.Bound0> {
+    override func lenImpl() -> Swift.UInt { lenImpl(at: StdLocations.current.iterators.mutRefLenLen) }
+    override func lenImpl(at location: Location) -> Swift.UInt {
+        Witness.len(place.value, at: site(StdLocations.current.iterators.mutRefLenLen, location))
+    }
+    override func isEmptyImpl() -> Swift.Bool {
+        isEmptyImpl(at: StdLocations.current.iterators.mutRefIsEmptyIsEmpty)
+    }
+    /// The impl's own `is_empty` where it writes one, and otherwise Rust's.
+    override func isEmptyImpl(at location: Location) -> Swift.Bool {
+        guard Witness.owns(.isEmpty) else { return super.isEmptyImpl() }
+        return Witness.isEmpty(place.value, site(StdLocations.current.iterators.mutRefIsEmptyIsEmpty, location))
+    }
 }
 
 /// A double-ended, exact-size iterator behind `&mut`.
 public final class BorrowedBackExact<Back: DoubleEndedIteratorWitness, Exact: ExactSizeIteratorWitness>:
-    BorrowedCapable<Back.Bound0>
+    BorrowedBack<Back>
 where Back.Value == Exact.Value, Back.Bound0 == Exact.Bound0 {
-    override func nextBackImpl() -> Back.Bound0.Item? {
-        Back.nextBack(place)
+    override func lenImpl() -> Swift.UInt { lenImpl(at: StdLocations.current.iterators.mutRefLenLen) }
+    override func lenImpl(at location: Location) -> Swift.UInt {
+        Exact.len(place.value, at: site(StdLocations.current.iterators.mutRefLenLen, location))
     }
-    override func nthBackImpl(_ index: Swift.UInt) -> Back.Bound0.Item? {
-        Back.nthBack(place, index)
+    override func isEmptyImpl() -> Swift.Bool {
+        isEmptyImpl(at: StdLocations.current.iterators.mutRefIsEmptyIsEmpty)
     }
-    /// Rust's `rfold` of `&mut I`, its `try_rfold`, which is what the borrow reaches.
-    override func rfoldImpl<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Back.Bound0.Item) -> Accumulated
-    ) -> Accumulated {
-        folded(Back.tryRfold(place, initial) {
-            (accumulated: Accumulated, item: Back.Bound0.Item) -> Flow<Accumulated, Never> in
-            .proceed(folder(accumulated, item))
-        })
+    /// The impl's own `is_empty` where it writes one, and otherwise Rust's.
+    override func isEmptyImpl(at location: Location) -> Swift.Bool {
+        guard Exact.owns(.isEmpty) else { return super.isEmptyImpl() }
+        return Exact.isEmpty(place.value, site(StdLocations.current.iterators.mutRefIsEmptyIsEmpty, location))
     }
-    override func tryRfoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated,
-        _ folder: (Accumulated, Back.Bound0.Item) -> Flow<Accumulated, Stop>
-    ) -> Flow<Accumulated, Stop> {
-        Back.tryRfold(place, initial, folder)
-    }
-    override func tryRfoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, at location: Location,
-        _ folder: (Accumulated, Back.Bound0.Item) -> Flow<Accumulated, Stop>
-    ) -> Flow<Accumulated, Stop> {
-        Back.tryRfold(place, initial, folder, at: location)
-    }
-    override func lenImpl() -> Swift.UInt { Exact.len(place.value) }
 }

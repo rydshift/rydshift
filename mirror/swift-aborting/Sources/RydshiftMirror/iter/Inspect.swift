@@ -27,24 +27,25 @@ public final class InspectIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
-        guard let value = source.next() else { return nil }
+        guard let value = source.next(at: StdLocations.current.iterators.inspectNextNext) else { return nil }
         source.guarding(value) { () in inspector(value) }
         return value
     }
 
     override func nextBackImpl() -> Item? {
-        guard let value = source.nextBack() else { return nil }
+        guard let value = source.nextBack(at: StdLocations.current.iterators.inspectNextBackNextBack) else { return nil }
         source.guarding(value) { () in inspector(value) }
         return value
     }
 
-    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
-    override func lenImpl() -> Swift.UInt { source.len() }
+    override func sizeHintImpl() -> SizeHint { source.sizeHint(at: StdLocations.current.iterators.inspectSizeHintSizeHint) }
+    override func lenImpl() -> Swift.UInt { source.len(at: StdLocations.current.iterators.inspectLenLen) }
+    override func isEmptyImpl() -> Swift.Bool { source.isEmpty(at: StdLocations.current.iterators.inspectIsEmptyIsEmpty) }
 
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial) { (accumulated: Accumulated, item: Item) in
+        source.fold(initial, at: StdLocations.current.iterators.inspectFoldFold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }
@@ -53,7 +54,7 @@ public final class InspectIter<Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial) { (accumulated: Accumulated, item: Item) in
+        source.rfold(initial, at: StdLocations.current.iterators.inspectRfoldRfold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }
@@ -62,7 +63,7 @@ public final class InspectIter<Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial) { (accumulated: Accumulated, item: Item) in
+        source.tryFold(initial, at: StdLocations.current.iterators.inspectTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }
@@ -71,7 +72,7 @@ public final class InspectIter<Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial) { (accumulated: Accumulated, item: Item) in
+        source.tryRfold(initial, at: StdLocations.current.iterators.inspectTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }

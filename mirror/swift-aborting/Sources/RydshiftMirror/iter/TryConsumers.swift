@@ -36,7 +36,7 @@ extension Iter {
         -> Flow<Item?, Stop>
     {
         if let own = ownTryReduce(reducer) { return own }
-        guard let first = next() else { return .proceed(nil) }
+        guard let first = next(at: StdLocations.current.iterators.iteratorTryReduceNext) else { return .proceed(nil) }
         switch tryFold(first, reducer) {
         case .proceed(let reduced): return .proceed(reduced)
         case .stop(let stop): return .stop(stop)
