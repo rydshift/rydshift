@@ -45,13 +45,24 @@ impl SwiftCodegen<'_> {
             {
                 continue;
             }
-            let Some(declared_position) = declared_bound(&met.bounds, bound) else {
-                self.error_unplaced(
-                    "rydshift: a bound of an impl's method that its trait's method does not declare",
-                );
-                return None;
+            // A bound the trait's method does not declare is one a bound it declares implies, as
+            // a supertrait of it: its witness is that bound's witness of the supertrait.
+            let (declared_position, implied) = match declared_bound(&met.bounds, bound) {
+                Some(position) => (position, None),
+                None => {
+                    let Some((position, witness)) = self.implied_bound(&met, bound) else {
+                        self.error_unplaced(
+                            "rydshift: a bound of an impl's method that its trait's method does not declare",
+                        );
+                        return None;
+                    };
+                    (position, Some(witness))
+                }
             };
             let required = witness_parameter(met.offset.saturating_add(declared_position));
+            if let Some(witness) = implied {
+                bridges.push((own_name.clone(), witness));
+            }
             // The glue of what the bound gives is the requirement's of the same bound.
             for associated in self.bound_given(bound, &function.generics.projections) {
                 let own_glue =
@@ -94,7 +105,7 @@ impl SwiftCodegen<'_> {
                 .zip(&required_witnesses)
                 .all(|((_, required_name), name)| required_name == name)
             && (met.located || caller_label(&required.params) == caller_label(&implemented.params));
-        if same && glues.iter().all(|(own, required)| own == required) {
+        if same && bridges.is_empty() && glues.iter().all(|(own, required)| own == required) {
             return Some(Vec::new());
         }
         handed.extend(glues);
@@ -124,6 +135,26 @@ impl SwiftCodegen<'_> {
                 })
             })
             .collect()
+    }
+
+    /// The position among `met`'s bounds of the one that implies `bound`, a supertrait of it on
+    /// the same type, and the witness that bound's requirement holds of `bound`.
+    fn implied_bound(&self, met: &Met, bound: &TraitRef) -> Option<(usize, SwiftType)> {
+        let bound = bound.map_types(standard_projections);
+        met.bounds
+            .iter()
+            .enumerate()
+            .find_map(|(position, declared)| {
+                let witness =
+                    SwiftType::named(&witness_parameter(met.offset.saturating_add(position)), &[]);
+                self.user_supertrait_witness(
+                    &declared.map_types(standard_projections),
+                    &bound,
+                    witness,
+                    &mut Vec::new(),
+                )
+                .map(|found| (position, found))
+            })
     }
 
     /// `adapter`, a requirement, with the body that calls `implemented`: its first `values`
