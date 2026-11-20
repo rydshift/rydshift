@@ -1,7 +1,7 @@
-//! A struct of the crate's crossing a call: made again of each of its fields crossed, as a move
-//! of it moves each field.
+//! A struct or an enum of the crate's crossing a call: made again of each of its fields crossed,
+//! as a move of it moves each field, an enum's of the variant it is.
 
-use rydshift_ir::adt::{Adt, AdtKind, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Fields, Variant};
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -10,14 +10,17 @@ use super::{CROSSING, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::adts::built;
 use crate::generics::callables::{ErasedOf, erased};
+use crate::items::adts::{VARIANT, accessor};
 use crate::items::field_name;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression as SwiftExpression, Function, Param, Statement};
+use crate::swift::{
+    Expression as SwiftExpression, Function, Literal, Param, Statement, Type as SwiftType,
+};
 use crate::types::substituted;
 
 impl Lowering<'_, '_> {
-    /// `value`, of `declared`, a struct of the crate's, as the side `toward` holds it. A type
-    /// that keeps its destructor, or an enum, is refused.
+    /// `value`, of `declared`, a struct or an enum of the crate's, as the side `toward` holds it.
+    /// A type that keeps its destructor is refused.
     pub(super) fn crossed_struct(
         &mut self,
         value: SwiftExpression,
@@ -35,14 +38,14 @@ impl Lowering<'_, '_> {
             return None;
         };
         let adt = self.module.context.index.adt(*symbol);
-        let fields = adt.and_then(|adt| {
+        let shape = adt.and_then(|adt| {
             let fields = adt.fields()?;
-            let variant = fields.variants.first()?;
-            (matches!(fields.kind, AdtKind::Struct)
-                && self.module.kept_destructor_impl(adt).is_none())
-            .then_some((adt, variant))
+            self.module
+                .kept_destructor_impl(adt)
+                .is_none()
+                .then_some((adt, fields))
         });
-        let Some((adt, variant)) = fields else {
+        let Some((adt, shape)) = shape else {
             return self.module.unsupported(Some(span), CROSSING);
         };
         // A struct met again inside itself, as a chain holds the rest of the chain, crosses
@@ -69,9 +72,9 @@ impl Lowering<'_, '_> {
             recurs: false,
         });
         let mut body = Vec::new();
-        let fields = self.crossed_fields(
+        let made = self.crossed_shape(
             SwiftExpression::name(&parameter),
-            (adt, variant, arguments),
+            (adt, shape, arguments, &to),
             instantiation,
             toward,
             span,
@@ -81,7 +84,7 @@ impl Lowering<'_, '_> {
             .struct_crossings
             .pop()
             .is_some_and(|crossing| crossing.recurs);
-        let made = built(AdtKind::Struct, variant, to.clone(), fields?, None);
+        let made = made?;
         if !recurs {
             out.push(Statement::Let {
                 name: parameter,
@@ -111,12 +114,82 @@ impl Lowering<'_, '_> {
         Some(SwiftExpression::name(&function).call(vec![value]).tried())
     }
 
+    /// `held`, of `adt`'s `shape` at `arguments`, made again as `to` of its fields crossed: a
+    /// struct's, or the fields of the variant an enum is, chosen by which it is.
+    fn crossed_shape(
+        &mut self,
+        held: SwiftExpression,
+        (adt, shape, arguments, to): (&Adt, &Fields, &[Type], &SwiftType),
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if shape.kind == AdtKind::Struct {
+            let variant = shape.variants.first()?;
+            let fields = self.crossed_fields(
+                held,
+                (adt, variant, arguments, AdtKind::Struct),
+                instantiation,
+                toward,
+                span,
+                out,
+            )?;
+            return Some(built(AdtKind::Struct, variant, to.clone(), fields, None));
+        }
+        let crossed = self.fresh("crossed");
+        out.push(Statement::Let {
+            name: crossed.clone(),
+            ty: Some(to.clone()),
+            value: None,
+        });
+        let mut arms = Vec::new();
+        for variant in &shape.variants {
+            let mut arm = Vec::new();
+            let fields = self.crossed_fields(
+                held.clone(),
+                (adt, variant, arguments, AdtKind::Enum),
+                instantiation,
+                toward,
+                span,
+                &mut arm,
+            )?;
+            arm.push(Statement::Assign {
+                target: SwiftExpression::name(&crossed),
+                value: built(AdtKind::Enum, variant, to.clone(), fields, None),
+            });
+            arms.push(arm);
+        }
+        let last = arms.pop()?;
+        if arms.is_empty() {
+            out.extend(last);
+        } else {
+            out.push(Statement::Switch {
+                value: held.member(VARIANT),
+                cases: (0_u128..)
+                    .zip(arms)
+                    .map(|(position, arm)| {
+                        (
+                            Literal::Integer {
+                                magnitude: position,
+                                negative: false,
+                            },
+                            arm,
+                        )
+                    })
+                    .collect(),
+                default: last,
+            });
+        }
+        Some(SwiftExpression::name(&crossed))
+    }
+
     /// Each field of `held`, a struct of `adt`'s `variant` at `arguments`, crossed toward
     /// `toward`, by its place among the fields.
     fn crossed_fields(
         &mut self,
         held: SwiftExpression,
-        (adt, variant, arguments): (&Adt, &Variant, &[Type]),
+        (adt, variant, arguments, kind): (&Adt, &Variant, &[Type], AdtKind),
         instantiation: &Instantiation,
         toward: Toward,
         span: SpanId,
@@ -130,7 +203,12 @@ impl Lowering<'_, '_> {
             .collect();
         let mut crossed = Vec::new();
         for (index, field) in variant.fields.iter().enumerate() {
-            let read = held.clone().member(&field_name(field, index));
+            // An enum's field is read through the accessor of its variant's.
+            let member = match kind {
+                AdtKind::Struct => field_name(field, index),
+                AdtKind::Enum => accessor(variant, index),
+            };
+            let read = held.clone().member(&member);
             if mentions_any(&field.ty, &own_erased) {
                 crossed.push((index, read));
                 continue;

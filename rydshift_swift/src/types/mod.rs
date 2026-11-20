@@ -174,7 +174,7 @@ pub(crate) fn timed(ty: &Type) -> bool {
 
 /// Whether a range of `ty` is the runtime's, which steps through its values: an integer or a
 /// `char`, which the runtime's `RustStep` is.
-pub(super) fn stepped(ty: &Type) -> bool {
+pub(crate) fn stepped(ty: &Type) -> bool {
     matches!(ty, Type::Int(_) | Type::Char)
 }
 

@@ -207,3 +207,30 @@ extension ValueRangeFrom {
         }
     }
 }
+
+// What generic code that holds the ends otherwise is handed or gives back: the range of its ends
+// each crossed.
+
+extension ValueRange {
+    public func crossed<Crossed, Failure: Swift.Error>(
+        _ each: (T) throws(Failure) -> Crossed
+    ) throws(Failure) -> ValueRange<Crossed> {
+        ValueRange<Crossed>(try each(start), try each(end))
+    }
+}
+
+extension ValueRangeInclusive {
+    public func crossed<Crossed, Failure: Swift.Error>(
+        _ each: (T) throws(Failure) -> Crossed
+    ) throws(Failure) -> ValueRangeInclusive<Crossed> {
+        ValueRangeInclusive<Crossed>(try each(start), try each(end))
+    }
+}
+
+extension ValueRangeFrom {
+    public func crossed<Crossed, Failure: Swift.Error>(
+        _ each: (T) throws(Failure) -> Crossed
+    ) throws(Failure) -> ValueRangeFrom<Crossed> {
+        ValueRangeFrom<Crossed>(try each(start))
+    }
+}

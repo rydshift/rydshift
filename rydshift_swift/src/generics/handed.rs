@@ -83,14 +83,14 @@ impl SwiftCodegen<'_> {
                         == self.is_owning(&instantiated(declared))
                         && tracks(&instantiated(declared)))
             }
-            // A box of a function is its `Owning` on both sides.
+            // A box of a function is its `Owning` on both sides, but for a box of a value of the
+            // program's, which the callee holds as the `Owning` made of it.
             Type::Std(StdType::Box, parts)
-                if parts
+                if let Some(param) = parts
                     .first()
-                    .and_then(|held| owning_param(held, &instantiation.owning))
-                    .is_some() =>
+                    .and_then(|held| owning_param(held, &instantiation.owning)) =>
             {
-                false
+                instantiation.program(param).is_some()
             }
             Type::Function {
                 params,
@@ -330,6 +330,12 @@ impl<'ir> Lowering<'ir, '_> {
                     *value = self.owning_viewed(value.clone(), held, span, out)?;
                     continue;
                 }
+            }
+            if let Some(lent) =
+                self.lent_taken_back(value, declared, &instantiation, span, &mut deferred)
+            {
+                *value = lent?;
+                continue;
             }
             *value = match (&*value, &**declared) {
                 (

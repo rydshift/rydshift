@@ -11,7 +11,8 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::callables::{Called, Erased, ErasedOf, erased};
+use super::callables::{Called, Erased, ErasedAs, ErasedOf, erased};
+use super::crossed::Toward;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -149,6 +150,13 @@ impl SwiftCodegen<'_> {
                     .collect()),
             )
         };
+        // A reader or a writer reads and writes the place the function holds the value in.
+        match proof.trait_ref.trait_id {
+            TraitId::Std(StdTrait::IoWrite) => return forwarded(Runtime::ProgramIoWrite),
+            TraitId::Std(StdTrait::IoRead) => return forwarded(Runtime::ProgramIoRead),
+            TraitId::Std(StdTrait::BufRead) => return forwarded(Runtime::ProgramIoBufRead),
+            TraitId::Std(_) | TraitId::User(_) => {}
+        }
         match Witnessed::of(proof.trait_ref.trait_id) {
             Some(Witnessed::Format(FmtTrait::Debug)) => forwarded(Runtime::ProgramDebug),
             Some(Witnessed::PartialEq) => forwarded(Runtime::ProgramPartialEq),
@@ -200,6 +208,46 @@ impl SwiftCodegen<'_> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// `value`, a value of `program`'s type or the function made of it, as the side `toward`
+    /// holds it: the `Owning` of it toward the callee, and the value again toward the caller.
+    pub(super) fn crossed_program(
+        &mut self,
+        value: SwiftExpression,
+        program: &ProgramCallable,
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        match (toward, program.erased.held) {
+            (Toward::Callee, ErasedAs::Owning) => self.program_owned(value, program, span),
+            (Toward::Callee, ErasedAs::Function) => {
+                Some(self.program_owned(value, program, span)?.member("function"))
+            }
+            (Toward::Caller, ErasedAs::Owning) => self.program_given_back(value, program, span),
+            (Toward::Caller, ErasedAs::Function) => self.module.unsupported(
+                Some(span),
+                "a value of the program's given back by generic code that holds it as a function that owns nothing",
+            ),
+        }
+    }
+
+    /// `value`, a box of a value of `program`'s type or the function made of it, as the side
+    /// `toward` holds it: a box of a function is its `Owning`, which owns what the box held.
+    pub(super) fn crossed_program_box(
+        &mut self,
+        value: SwiftExpression,
+        program: &ProgramCallable,
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        match toward {
+            Toward::Callee => self.crossed_program(value.member("value"), program, toward, span),
+            Toward::Caller => {
+                let held = self.crossed_program(value, program, toward, span)?;
+                Some(Runtime::Box.value().call(vec![held]))
+            }
+        }
+    }
+
     /// `value`, of `program`'s type, as the `Owning` generic code takes it as, which owns it.
     pub(crate) fn program_owned(
         &mut self,

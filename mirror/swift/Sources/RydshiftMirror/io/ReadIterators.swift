@@ -18,6 +18,17 @@ public final class IoBytes<Reader>: Iter<RustResult<UInt8, IoError>> {
         hint = { (held: Reader) in (Hinting.lowerBound(held), Hinting.upperBound(held)) }
     }
 
+    init(
+        reader: Reader, dropReader: ((Reader) throws(Panic) -> Void)?,
+        read: @escaping (MutRef<Reader>, MutSlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>,
+        hint: @escaping (Reader) -> SizeHint
+    ) {
+        self.reader = reader
+        self.dropReader = dropReader
+        self.read = read
+        self.hint = hint
+    }
+
     override func sizeHintImpl() throws(Panic) -> SizeHint { hint(reader) }
 
     /// The iterator, dropping the reader it holds with `drop` as its Rust type's field drops it.
@@ -62,6 +73,15 @@ public final class IoLines<Reader>: Iter<RustResult<RustString, IoError>> {
     public init<Reading: IoBufReadWitness>(_ reader: Reader, _ reading: Reading.Type) where Reading.Value == Reader {
         self.reader = reader
         readLine = { (place: MutRef<Reader>, line: RustString) throws(Panic) in try Reading.readLine(place, line) }
+    }
+
+    init(
+        reader: Reader, dropReader: ((Reader) throws(Panic) -> Void)?,
+        readLine: @escaping (MutRef<Reader>, RustString) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    ) {
+        self.reader = reader
+        self.dropReader = dropReader
+        self.readLine = readLine
     }
 
     /// The iterator, dropping the reader it holds with `drop` as its Rust type's field drops it.
@@ -113,6 +133,16 @@ public final class IoSplit<Reader>: Iter<RustResult<Vec<UInt8>, IoError>> {
         readUntil = { (place: MutRef<Reader>, byte: UInt8, run: Vec<UInt8>) throws(Panic) in
             try Reading.readUntil(place, byte, run)
         }
+    }
+
+    init(
+        reader: Reader, dropReader: ((Reader) throws(Panic) -> Void)?, delimiter: UInt8,
+        readUntil: @escaping (MutRef<Reader>, UInt8, Vec<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    ) {
+        self.reader = reader
+        self.dropReader = dropReader
+        self.delimiter = delimiter
+        self.readUntil = readUntil
     }
 
     /// The iterator, dropping the reader it holds with `drop` as its Rust type's field drops it.

@@ -5,10 +5,12 @@
 //! struct `adts.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, and
 //! what Swift writes alike on both sides `alike.rs`.
 
+mod adapters;
 pub(crate) mod adts;
 mod alike;
 mod functions;
 mod inout;
+mod lent;
 mod shared;
 mod sides;
 mod types;
@@ -18,7 +20,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
-use super::callables::{Erased, ErasedAs};
+use super::callables::Erased;
 use super::programs::ProgramCallable;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
@@ -200,24 +202,22 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(value);
         }
         let instantiated = instantiation.instantiated(declared);
+        if let Some(crossed) = self.crossed_adapter(&value, declared, instantiation, toward, span) {
+            return crossed;
+        }
         match declared {
             // A value of the program's the callee takes as a function is the `Owning` of it toward
             // the callee, and the value again toward the caller.
             Type::Parameter(param) if let Some(program) = instantiation.program(param) => {
                 let program = program.clone();
-                match (toward, program.erased.held) {
-                    (Toward::Callee, ErasedAs::Owning) => self.program_owned(value, &program, span),
-                    (Toward::Callee, ErasedAs::Function) => {
-                        Some(self.program_owned(value, &program, span)?.member("function"))
-                    }
-                    (Toward::Caller, ErasedAs::Owning) => {
-                        self.program_given_back(value, &program, span)
-                    }
-                    (Toward::Caller, ErasedAs::Function) => self.module.unsupported(
-                        Some(span),
-                        "a value of the program's given back by generic code that holds it as a function that owns nothing",
-                    ),
-                }
+                self.crossed_program(value, &program, toward, span)
+            }
+            Type::Std(StdType::Box, parts)
+                if let Some(Type::Parameter(param)) = parts.first()
+                    && let Some(program) = instantiation.program(param) =>
+            {
+                let program = program.clone();
+                self.crossed_program_box(value, &program, toward, span)
             }
             // The callee's `Owning` of a function value the caller holds as a Swift function.
             Type::Parameter(param)

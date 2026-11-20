@@ -42,6 +42,27 @@ impl Lowering<'_, '_> {
         span: SpanId,
         (out, deferred): (&mut [Statement], &mut Vec<Deferred>),
     ) -> Option<SwiftExpression> {
+        // A mutable slice is a view of the caller's elements, which writes through to them.
+        if let Type::Slice(element) = declared {
+            // The variable the slice was to be handed in is read, never written, where the view
+            // is handed in its place.
+            if let SwiftExpression::Name(name) = &place {
+                constant(name, out);
+            }
+            let view = self.crossed_placed(place, element, instantiation, Toward::Callee, span)?;
+            let temporary = self.fresh("viewed");
+            deferred.push(Deferred {
+                made: vec![Statement::Var {
+                    name: temporary.clone(),
+                    ty: None,
+                    value: Some(view),
+                }],
+                written: Vec::new(),
+            });
+            return Some(SwiftExpression::InOut(Box::new(SwiftExpression::name(
+                &temporary,
+            ))));
+        }
         let mut made = Vec::new();
         let read = self.crossed(
             place.clone(),

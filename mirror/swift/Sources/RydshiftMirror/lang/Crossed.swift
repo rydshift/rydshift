@@ -142,3 +142,102 @@ extension Cow {
         }
     }
 }
+
+// A guard crossing to the side that holds what it guards otherwise: the same borrow or lock, its
+// value read and written through the crossing each way, released as the original is.
+
+extension Ref {
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other) -> Ref<Other> {
+        let read = read
+        return Ref<Other>(read: { crossing(read()) }, retain: retain, release: release)
+    }
+}
+
+extension RefMut {
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> RefMut<Other> {
+        RefMut<Other>(place: crossedPlace(place, crossing, back), release: release)
+    }
+}
+
+extension MutexGuard {
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> MutexGuard<Other> {
+        MutexGuard<Other>(owner: owner.crossed(crossing, back), panicking: panicking)
+    }
+}
+
+extension RwLockReadGuard {
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> RwLockReadGuard<Other> {
+        RwLockReadGuard<Other>(owner: owner.crossed(crossing, back), reader: reader)
+    }
+}
+
+extension RwLockWriteGuard {
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> RwLockWriteGuard<Other> {
+        RwLockWriteGuard<Other>(owner: owner.crossed(crossing, back), panicking: panicking)
+    }
+}
+
+extension BTreeMap {
+    /// The map moved to the side that holds its keys as `toward` makes them: each in the same
+    /// place of a tree of the same shape, which the order of the keys they are made of, read
+    /// through `back`, keeps.
+    public func crossedKeys<Other>(_ toward: @escaping (K) -> Other, _ back: @escaping (Other) -> K) -> BTreeMap<Other, V> {
+        let compare = compare
+        let crossed = BTreeMap<Other, V>(
+            { (key: Other, other: Other) throws(Panic) in try compare(back(key), back(other)) },
+            EntryDrops(key: crossedDrop(drops.key, back), value: drops.value))
+        crossed.root = root.map { (tree: TreeNode<K, V>) in tree.crossedKeys(toward, parent: nil) }
+        crossed.length = length
+        return crossed
+    }
+}
+
+extension TreeNode {
+    /// This node and those under it, each key crossed by `toward`, under `parent`.
+    func crossedKeys<Other>(_ toward: (K) -> Other, parent: TreeNode<Other, V>?) -> TreeNode<Other, V> {
+        let crossed = TreeNode<Other, V>(height: height)
+        crossed.keys = keys.map(toward)
+        crossed.values = values
+        crossed.parent = parent
+        crossed.parentIndex = parentIndex
+        crossed.edges = edges.map { (children: [TreeNode<K, V>]) in
+            children.map { (child: TreeNode<K, V>) in child.crossedKeys(toward, parent: crossed) }
+        }
+        return crossed
+    }
+}
+
+extension BTreeSet {
+    /// The set moved to the side that holds its values as `toward` makes them.
+    public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BTreeSet<Other> {
+        BTreeSet<Other>(map.crossedKeys(toward, back))
+    }
+}
+
+extension Vec {
+    /// The copy of the vector lent mutably to the side that holds its elements as `each` makes
+    /// them, which `takeBack` takes back once the borrow ends.
+    public func lent<Lent>(_ each: (T) -> Lent) -> Vec<Lent> {
+        Vec<Lent>(elements: elements.map(each), growth: growth, cap: cap)
+    }
+
+    /// Takes back what `lent`, its copy, holds once the borrow ends, each element made by `back`.
+    public func takeBack<Lent>(_ lent: Vec<Lent>, _ back: (Lent) -> T) {
+        elements = lent.elements.map(back)
+        growth = lent.growth
+        cap = lent.cap
+    }
+}
+
+extension BinaryHeap {
+    /// The heap moved to the side that holds its elements as `toward` makes them: each where it
+    /// was, which the comparisons of the elements they are made of, read through `back`, keep.
+    public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BinaryHeap<Other> {
+        let (le, ge, lt) = (le, ge, lt)
+        return BinaryHeap<Other>(
+            data.lent(toward),
+            { (value: Other, other: Other, location: Location) throws(Panic) in try le(back(value), back(other), location) },
+            { (value: Other, other: Other, location: Location) throws(Panic) in try ge(back(value), back(other), location) },
+            { (value: Other, other: Other, location: Location) throws(Panic) in try lt(back(value), back(other), location) })
+    }
+}

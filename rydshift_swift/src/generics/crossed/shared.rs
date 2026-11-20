@@ -45,7 +45,7 @@ impl Lowering<'_, '_> {
     /// The closure that makes a value of `declared` the side `toward` holds, which a cell's view
     /// calls as its value is read or written. A crossing makes what it hands of the value without
     /// calling it, so it cannot throw.
-    fn placed_crossing(
+    pub(super) fn placed_crossing(
         &mut self,
         declared: &Type,
         instantiation: &Instantiation,

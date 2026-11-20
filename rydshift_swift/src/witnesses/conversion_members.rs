@@ -67,8 +67,10 @@ impl SwiftCodegen<'_> {
         trait_id: TraitId,
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
+        // A trait the runtime writes no conversion of still names its supertraits' witnesses, as
+        // `BufRead` names its `Read`.
         let Some(library) = Library::of(trait_id) else {
-            return Some(Vec::new());
+            return self.supertrait_members(implementation, trait_id, place);
         };
         let alias = |name: &str, ty: &Type| -> Option<Vec<Declaration>> {
             if let Type::Parameter(id) = ty
@@ -216,6 +218,19 @@ impl SwiftCodegen<'_> {
                 made_members
             }
         });
+        members.extend(self.supertrait_members(implementation, trait_id, place)?);
+        Some(members)
+    }
+
+    /// The witness of each supertrait the runtime's protocol of `trait_id` names, of the impl
+    /// `implementation` is bound by.
+    fn supertrait_members(
+        &self,
+        implementation: &Impl,
+        trait_id: TraitId,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let mut members = Vec::new();
         for (position, supertrait) in supertrait_bounds(trait_id).iter().enumerate() {
             let proved = implementation
                 .trait_bounds
