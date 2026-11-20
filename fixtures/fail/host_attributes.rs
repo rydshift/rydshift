@@ -1,3 +1,4 @@
+//@ backend: typescript
 // Host attributes that say nothing the compiler can mean: each is an error at the attribute,
 // whether anything reads its item or not.
 

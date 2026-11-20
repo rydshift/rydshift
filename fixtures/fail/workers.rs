@@ -1,3 +1,4 @@
+//@ backend: typescript
 // A worker runs a function of the crate, whose module is written beside the place it becomes a
 // function value and registered for that value, and its messages cross as bytes: a message is a
 // copy written by the codec of its type, which a place in the sending side's memory has none of.

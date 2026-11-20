@@ -1,3 +1,4 @@
+//@ backend: typescript
 // Host bindings whose Rust types do not say what the platform's operation takes or gives.
 
 pub enum Absent {}
