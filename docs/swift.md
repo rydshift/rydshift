@@ -690,7 +690,25 @@ array, an option, a result, a reference or a struct of the crate's without a des
 keeps is rebuilt around the callee's form of it, and what the call gives back around the caller's
 (`generics/crossed/`). A place the callee takes `inout` is handed a temporary of its form, crossed
 back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
-box, which takes in place what the callee wrote (`Owning.assign`).
+box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
+crate's met again inside itself crosses through a local function of its own that calls itself
+where it recurs (`crossed/adts.rs`). A range of values, a cursor, a `Take`, a `Chain`, a
+`BufReader`, a writer, `Read`'s iterators, a cell's or a lock's guard, a set of either kind and a
+heap are made again around what they hold crossed, and one that reaches what it holds through
+closures reaches it through the crossing each way (`crossed/adapters.rs`, `io/IoCrossed.swift`);
+a writer lent mutably is a view of the caller's that shares its buffer, and a mutable slice handed
+`inout` a view of the caller's elements. A map or a vector lent mutably, or a map's entry handed,
+is a copy the original takes back as the call ends, and an entry given back of a map's copy is the
+entry of the same bucket of the caller's table (`crossed/lent.rs`, `HashMapLent.swift`).
+A value of a type of the program's that implements the function trait a parameter is erased by
+crosses as the `Owning` that calls the impl's `call`, `call_mut` or `call_once` on the place
+that holds the value, by the proofs the call hands (`generics/programs.rs`,
+`lang/OwningProgram.swift`): moved in, it owns and drops the value unless a call by `FnOnce`
+took it; lent, it calls through the caller's place; given back, it is the value again. Each other
+bound of the parameter is the value's own impl read through the function: its formatting traits,
+`PartialEq`, `PartialOrd`, `Ord`, as its impl writes `max`, `min` and `clamp` or not, `Hash`,
+`io::Write`, `Read` and `BufRead` (`ProgramWitness`), and a clone is the function of a clone of
+the value, cloned at the location generic code clones at.
 Where both are `Owning`, the new one is the old one's `adapted`, which drops it and whose clone
 or copy is made of the old one's. A value that takes the locations a call hands, handed to the
 standard library, is handed the line of the method of the function trait the library calls it

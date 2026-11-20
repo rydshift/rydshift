@@ -154,7 +154,10 @@ standard output is a reentrant lock around a `LineWriter` of a kibibyte over the
 made at its first write, and standard error one around the raw stream, each raw write one write
 of the descriptor, as Rust's `Stdout` and `Stderr` are; their `write_fmt` writes each piece by
 `write_all` and fails where the standard library's own instance does (`io/Io.swift`,
-`io/Streams.swift`); its `Duration` (`time/`) is
+`io/Streams.swift`); its `BorrowedBuf` and `BorrowedCursor` keep what is filled, whether the
+rest is initialized and the storage they lend, a slice of optionals where it was made of
+`MaybeUninit`s, and `read_buf` reads through the reader's witness into the part not yet filled
+(`io/BorrowedBuf.swift`); its `Duration` (`time/`) is
 Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
 its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
 `DynDebug` keeps both the formatting closure and the drop glue of an erased value it owns, as
