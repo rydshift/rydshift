@@ -312,8 +312,17 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
+        // One behind a `&mut` is Rust's impl for `&mut I`, whose `Iterator` is `IteratingThrough`.
+        let runtime = if matches!(
+            proof.trait_ref.self_ty,
+            Type::Reference { mutable: true, .. }
+        ) {
+            Runtime::BackIteratingThrough
+        } else {
+            Runtime::BackIteratingAs
+        };
         Some(runtime_type(
-            Runtime::BackIteratingAs,
+            runtime,
             vec![
                 self.swift_type(&item, Some(span))?,
                 self.swift_type(ty, Some(span))?,
@@ -336,8 +345,17 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
+        // One behind a `&mut` is Rust's impl for `&mut I`, whose `Iterator` is `IteratingThrough`.
+        let runtime = if matches!(
+            proof.trait_ref.self_ty,
+            Type::Reference { mutable: true, .. }
+        ) {
+            Runtime::ExactIteratingThrough
+        } else {
+            Runtime::ExactIteratingAs
+        };
         Some(runtime_type(
-            Runtime::ExactIteratingAs,
+            runtime,
             vec![
                 self.swift_type(&item, Some(span))?,
                 self.swift_type(ty, Some(span))?,

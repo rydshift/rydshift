@@ -34,3 +34,15 @@ public enum ExactIteratingAs<Item, Source: Iter<Item>>: ExactSizeIteratorWitness
     }
 }
 
+/// What a `&mut` of a standard iterator of the class `Source` is to a bound by
+/// `ExactSizeIterator`, Rust's `impl ExactSizeIterator for &mut I`: the length of the iterator it
+/// borrows.
+public enum ExactIteratingThrough<Item, Source: Iter<Item>>: ExactSizeIteratorWitness {
+    public typealias Value = Source
+    public typealias Bound0 = IteratingThrough<Item, Source>
+
+    public static func len(_ iterator: Source) throws(Panic) -> Swift.UInt {
+        try iterator.len()
+    }
+}
+
