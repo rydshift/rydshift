@@ -4,7 +4,7 @@
 extension Iter {
     public func reduce(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item? {
         if case .some(let own) = try ownReduce(reducer) { return own }
-        guard let first = try next() else { return nil }
+        guard let first = try next(at: StdLocations.current.iterators.iteratorReduceNext) else { return nil }
         return try fold(first, at: StdLocations.current.iterators.iteratorReduceFold, reducer)
     }
 
@@ -12,7 +12,7 @@ extension Iter {
     /// reports.
     public func reduce(_ reducer: (Item, Item) throws(Panic) -> Item, at location: Location) throws(Panic) -> Item? {
         if case .some(let own) = try ownReduce(reducer, at: location) { return own }
-        guard let first = try next() else { return nil }
+        guard let first = try next(at: StdLocations.current.iterators.iteratorReduceNext) else { return nil }
         return try fold(first, at: StdLocations.current.iterators.iteratorReduceFold, reducer)
     }
 
@@ -237,7 +237,8 @@ extension Iter {
         func keyed(_ item: Item) throws(Panic) -> (Key, Item) {
             (try guarding(item) { () throws(Panic) in try key(item) }, item)
         }
-        guard let first = try next() else {
+        // Rust's maps the source by the key: its first item is the map's `next`.
+        guard let first = try next(at: StdLocations.current.iterators.mapNextNext) else {
             try dropKeyer?()
             return nil
         }
@@ -428,7 +429,7 @@ extension Iter {
     /// holds as `last` is dropped as the next replaces it, and once it ends; one that is out of
     /// order is dropped there.
     public func isSortedBy(_ ordered: (Item, Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
-        guard var last = try next() else { return true }
+        guard var last = try next(at: StdLocations.current.iterators.iteratorIsSortedByNext) else { return true }
         return try Panics.withCleanup({ () throws(Panic) in
             try all({ (current: Item) throws(Panic) in
                 guard try kept(current, { (current: Item) throws(Panic) in try ordered(last, current) }) else {

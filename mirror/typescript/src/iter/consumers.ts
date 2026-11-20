@@ -14,6 +14,8 @@ import {
 	ITERATOR_REDUCE_NEXT,
 	ITERATOR_RPOSITION_LEN,
 	ITERATOR_RPOSITION_TRY_RFOLD,
+	ITERATOR_UNZIP_FOLD,
+	ITERATOR_UNZIP_SIZE_HINT,
 } from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { grownByOne, made, reserved } from "../vec/capacity.ts";
@@ -306,17 +308,19 @@ export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dr
 export function unzip<A, B>(self: Iter<[A, B]>, leftLayout?: SortLayout, rightLayout?: SortLayout): [A[], B[]] {
   const left: A[] = made([], leftLayout, 0);
   const right: B[] = made([], rightLayout, 0);
-  const lower = self.sizeHint()[0];
+  // As Rust's `Extend` of a pair of collections: the hint reserved for, then one fold.
+  const lower = self.sizeHint(stdAt(ITERATOR_UNZIP_SIZE_HINT))[0];
   if (lower > 0) {
     reserved(left, lower);
     reserved(right, lower);
   }
-  forEach(self, (pair) => {
+  self.fold(undefined, (_unit, pair) => {
     grownByOne(left);
     left.push(pair[0]);
     grownByOne(right);
     right.push(pair[1]);
-  });
+    return undefined;
+  }, undefined, stdAt(ITERATOR_UNZIP_FOLD));
   return [left, right];
 }
 

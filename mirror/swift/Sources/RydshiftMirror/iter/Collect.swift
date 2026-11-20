@@ -33,13 +33,13 @@ final class Shunt<Source, Payload, Residual>: Iter<Payload> {
     }
 
     override func sizeHintImpl() throws(Panic) -> SizeHint {
-        residual == nil ? (0, try source.sizeHint().1) : (0, 0)
+        residual == nil ? (0, try source.sizeHint(at: StdLocations.current.iterators.genericShuntSizeHint).1) : (0, 0)
     }
 
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Payload) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = try source.tryFold(initial) {
+        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = try source.tryFold(initial, at: StdLocations.current.iterators.genericShuntTryFoldTryFold) {
             (accumulated: Accumulated, item: Source) throws(Panic) in
             switch branch(item) {
             case .proceed(let payload):
@@ -156,13 +156,13 @@ extension Iter {
             try dropGathered(vector)
             return vector
         }
-        guard let first = try owning({ () throws(Panic) in try next() }) else {
+        guard let first = try owning({ () throws(Panic) in try next(at: StdLocations.current.iterators.vecFromIterNext) }) else {
             try drop()
             return Vec(growth: growth)
         }
         let vector = try owning { () throws(Panic) -> Vec<Item> in
             try guarding(first) { () throws(Panic) -> Vec<Item> in
-                let (lower, _) = try sizeHint()
+                let (lower, _) = try sizeHint(at: StdLocations.current.iterators.vecFromIterSizeHint)
                 let (more, overflow) = lower.addingReportingOverflow(1)
                 let wanted = overflow ? Swift.UInt.max : more
                 let minimum = growth.element.map(VecGrowth.minimumNonZero) ?? 0
@@ -282,7 +282,7 @@ extension Iter {
 extension Iter where Item == Unicode.Scalar {
     public func collectString() throws(Panic) -> RustString {
         let text = RustString()
-        let hint = try sizeHint()
+        let hint = try sizeHint(at: StdLocations.current.iterators.stringExtendSizeHint)
         try text.reserve(hint.0)
         try forEach { (character: Unicode.Scalar) throws(Panic) in try text.push(character) }
         return text
@@ -299,7 +299,7 @@ extension Iter where Item == Str {
 
 extension Iter where Item == RustString {
     public func collectString() throws(Panic) -> RustString {
-        guard let first = try next() else { return RustString() }
+        guard let first = try next(at: StdLocations.current.iterators.stringFromStringsNext) else { return RustString() }
         try forEach { (part: RustString) throws(Panic) in try first.pushStr(part.str) }
         return first
     }
@@ -317,7 +317,7 @@ extension Iter where Item == Box<Str> {
 /// `Cow`s of text extend the string the first of them owns, or a copy of the text it borrows.
 extension Iter where Item == Cow<Str, RustString> {
     public func collectString() throws(Panic) -> RustString {
-        guard let first = try next() else { return RustString() }
+        guard let first = try next(at: StdLocations.current.iterators.stringFromCowsNext) else { return RustString() }
         let text = first.intoString()
         try forEach { (part: Cow<Str, RustString>) throws(Panic) in
             switch part {

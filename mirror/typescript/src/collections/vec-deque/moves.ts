@@ -7,6 +7,9 @@ import { stdAt } from "../../lang/std-site.ts";
 import {
 	REPEAT_NNEXT_CLONE,
 	VEC_DEQUE_CONTAINS_ELEMENT,
+	VEC_DEQUE_EXTEND_HELD_NEXT,
+	VEC_DEQUE_EXTEND_NEXT,
+	VEC_DEQUE_EXTEND_SIZE_HINT,
 	VEC_DEQUE_INSERT,
 	VEC_DEQUE_ROTATE_LEFT,
 	VEC_DEQUE_ROTATE_RIGHT,
@@ -17,7 +20,7 @@ import {
 import type { Clone, Ord, PartialEq } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { Option } from "../../option/index.ts";
-import { ArrayIter, Iter, isPresent } from "../../iter/iter.ts";
+import { ArrayIter, Iter, isPresent, saturatingAdd } from "../../iter/iter.ts";
 import { consume } from "../../iter/consume.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import { binarySearchBy as sliceBinarySearchBy, partitionPoint as slicePartitionPoint } from "../../vec/algorithms.ts";
@@ -248,12 +251,37 @@ export function extend<T>(self: VecDeque<T>, values: Iterable<T>): undefined {
     if (!isPresent(upper)) capacityOverflow();
     reserve(self, unwrapSome(upper), undefined);
   } else {
-    return consume(values, (value) => {
-      if (!zeroSized(self) && self.len === self.ring.length) reserve(self, values.sizeHint()[0] + 1, undefined);
-      pushBack(self, value);
-    });
+    return extendDesugared(self, values);
   }
   return consume(values, (value) => pushBack(self, value));
+}
+
+/**
+ * Rust's `extend` of any other iterator: each item it takes from the outer loop reserves for the
+ * hint the iterator then gives, and the inner loop takes items while the deque has room. The
+ * iterator is dropped once it ends, and as a panic unwinds.
+ */
+function extendDesugared<T>(self: VecDeque<T>, values: Iter<T>): undefined {
+  const roomy = () => zeroSized(self) || self.len < self.ring.length;
+  try {
+    for (let value = values.next(VEC_DEQUE_EXTEND_NEXT); isPresent(value); value = values.next(VEC_DEQUE_EXTEND_NEXT)) {
+      reserve(self, saturatingAdd(values.sizeHint(stdAt(VEC_DEQUE_EXTEND_SIZE_HINT))[0], 1), undefined);
+      pushBack(self, unwrapSome(value));
+      while (roomy()) {
+        const held = values.next(VEC_DEQUE_EXTEND_HELD_NEXT);
+        if (!isPresent(held)) {
+          values.drop();
+          return undefined;
+        }
+        pushBack(self, unwrapSome(held));
+      }
+    }
+  } catch (error) {
+    unwinding(error, () => values.drop());
+    throw error;
+  }
+  values.drop();
+  return undefined;
 }
 
 /** `resize`, as `extend` of `repeat_n(value, extra)`: room reserved at once, clones of `value`

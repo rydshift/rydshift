@@ -3,6 +3,7 @@
 use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::runtime::RuntimeValue;
+use super::string_objects::StringCollect;
 use super::super::runtime::iterator::{FuseEnd, IterMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::iterator_functions::{
@@ -224,12 +225,20 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A `String` held as an object is collected as `FromIterator` of what the items are
         // grows it.
-        if let Some(collected) =
-            self.object_string_collect(function, output, impls, source_arguments)
-        {
+        if let Some(collected) = self.string_collect(function, output, impls, source_arguments) {
             return match collected {
-                Some(member) => self.js.call(
+                Some(StringCollect::Object(member)) => self.js.call(
                     self.runtime_member(RuntimeValue::RustString, &member),
+                    [receiver],
+                ),
+                // Text of an option's or a result's is collected by the shunt into what the
+                // payloads' own `FromIterator` collects.
+                Some(StringCollect::Text { residual: true, collector }) => self.js.call(
+                    self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                    [receiver, self.runtime_member(RuntimeValue::Iter, collector)],
+                ),
+                Some(StringCollect::Text { residual: false, collector }) => self.js.call(
+                    self.runtime_member(RuntimeValue::Iter, collector),
                     [receiver],
                 ),
                 None => self.rejected(

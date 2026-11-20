@@ -55,15 +55,15 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// The `RustString` function that collects a `String` held as an object, where `function`
-    /// collects one: `Some(None)` where its items are not text.
-    pub(crate) fn object_string_collect(
+    /// How a string is collected, where `function` collects one, by the `FromIterator` of what
+    /// its items are: `Some(None)` where they are not text.
+    pub(crate) fn string_collect(
         &self,
         function: IterFunction,
         output: &Type,
         impls: &[Proof],
         source_arguments: &[&Expression],
-    ) -> Option<Option<String>> {
+    ) -> Option<Option<StringCollect>> {
         let residual = if function == IterFunction::CollectString {
             ""
         } else if function == IterFunction::CollectOptionString {
@@ -81,12 +81,9 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             None
         };
-        if !matches!(collected, Some(Type::Std(StdType::String, _))) {
-            return None;
-        }
-        if !self.holds_string_objects() {
-            return None;
-        }
+        // A `String` held as an object grows as the runtime's string object does; any other
+        // string, and a box or a cow of text, is collected as text.
+        let objects = self.holds_string_objects() && matches!(collected, Some(Type::Std(StdType::String, _)));
         // What `FromIterator` takes, as its impl names it, or else what the iterator yields.
         let named = impls
             .iter()
@@ -108,7 +105,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(kind) = held.as_ref().and_then(text_item) else {
             return Some(None);
         };
-        Some(Some(format!("collect{residual}{kind}")))
+        Some(Some(if objects {
+            StringCollect::Object(format!("collect{residual}{}", kind.suffix()))
+        } else {
+            StringCollect::Text {
+                residual: !residual.is_empty(),
+                collector: kind.text_collector(),
+            }
+        }))
     }
 
     /// `Extend` of a `String`, the receiver a `&mut String`: the text it holds afterwards
@@ -156,13 +160,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         if matches!(element.as_ref(), Type::Reference { pointee, .. } if **pointee == Type::Str)
                 )
             });
-            let member = if str_array {
-                "extendStrArray".to_owned()
-            } else {
-                format!("extend{kind}")
-            };
+            let member = if str_array { "extendStrArray" } else { kind.extender() };
             js.call(
-                self.runtime_member(RuntimeValue::RustString, &member),
+                self.runtime_member(RuntimeValue::RustString, member),
                 [current, items],
             )
         } else {
@@ -297,16 +297,65 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 /// What collecting a `String` takes each item as: `Chars`, `Strs` or `Strings`.
-fn text_item(item: &Type) -> Option<&'static str> {
+/// How a string is collected: by the runtime's string object's own collector, or as text by the
+/// runtime's collector of what its items are, inside an option's or a result's where it is one.
+pub(crate) enum StringCollect {
+    Object(String),
+    Text { residual: bool, collector: &'static str },
+}
+
+/// What a string's text items are, each of which `String`'s `Extend` and `FromIterator` grow it by
+/// in a way of its own.
+#[derive(Clone, Copy)]
+enum TextItems {
+    Chars,
+    /// Text, or a box of it.
+    Strs,
+    Strings,
+    Cows,
+}
+
+impl TextItems {
+    /// What a string object's collector and extender of them are named after.
+    const fn suffix(self) -> &'static str {
+        match self {
+            TextItems::Chars => "Chars",
+            TextItems::Strs => "Strs",
+            TextItems::Strings => "Strings",
+            TextItems::Cows => "Cows",
+        }
+    }
+
+    /// The string object's `Extend` of them: a cow's is text's.
+    const fn extender(self) -> &'static str {
+        match self {
+            TextItems::Chars => "extendChars",
+            TextItems::Strs | TextItems::Cows => "extendStrs",
+            TextItems::Strings => "extendStrings",
+        }
+    }
+
+    /// The runtime's collector of a string of them as text.
+    const fn text_collector(self) -> &'static str {
+        match self {
+            TextItems::Chars => "collectStringChars",
+            TextItems::Strs => "collectString",
+            TextItems::Strings => "collectStringStrings",
+            TextItems::Cows => "collectStringCows",
+        }
+    }
+}
+
+fn text_item(item: &Type) -> Option<TextItems> {
     match item.peel_references() {
-        Type::Char => Some("Chars"),
-        Type::Str => Some("Strs"),
-        Type::Std(StdType::String, _) => Some("Strings"),
-        Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => Some("Strs"),
+        Type::Char => Some(TextItems::Chars),
+        Type::Str => Some(TextItems::Strs),
+        Type::Std(StdType::String, _) => Some(TextItems::Strings),
+        Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => Some(TextItems::Strs),
         Type::Std(StdType::Cow, parts)
             if matches!(parts.as_slice(), [Type::Str, Type::Std(StdType::String, _)]) =>
         {
-            Some("Strs")
+            Some(TextItems::Cows)
         }
         Type::Unit
         | Type::Never

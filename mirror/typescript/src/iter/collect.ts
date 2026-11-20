@@ -23,9 +23,12 @@ import { of } from "./sources.ts";
 import { ShuntIter, type Step, optionStep, resultStep, shunted } from "./shunt.ts";
 import { dropEach } from "../vec/element.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
-import { stdAt } from "../lang/std-site.ts";
+import { stdAt, type StdSite } from "../lang/std-site.ts";
 import {
 	ITERATOR_FOR_EACH_FOLD,
+	STRING_EXTEND_SIZE_HINT,
+	STRING_FROM_COWS_NEXT,
+	STRING_FROM_STRINGS_NEXT,
 	VEC_EXTEND_NEXT,
 	VEC_EXTEND_SIZE_HINT,
 	VEC_FROM_ITER_NEXT,
@@ -127,8 +130,40 @@ function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: RustLayout
 }
 
 /** `FromIterator` of text into a `String`: of `char`s, `&str`s, `String`s, or `Cow<str>`s. */
+/** The text of a part: a cow of it is what it holds. */
+function partText(part: string | Cow<string, string>): string {
+  return typeof part === "string" ? part : part[0];
+}
+
+/** `String`'s `FromIterator` of text, a cow of it, or boxed text: each part pushed by a `for_each`. */
 export function collectString(self: Iter<string | Cow<string, string>>): string {
-  return fold(self, "", (text, part) => text + (typeof part === "string" ? part : part[0]));
+  return self.fold("", (text, part) => text + partText(part), undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
+}
+
+/** `FromIterator<char>`: the iterator's lower bound reserved, then each pushed by a `for_each`. */
+export function collectStringChars(self: Iter<string>): string {
+  owning(self, () => self.sizeHint(stdAt(STRING_EXTEND_SIZE_HINT)));
+  return self.fold("", (text, character) => text + character, undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
+}
+
+/** `FromIterator<String>`: the first string, which the rest extend. */
+export function collectStringStrings(self: Iter<string>): string {
+  return extendedFirst(self, STRING_FROM_STRINGS_NEXT);
+}
+
+/** `FromIterator<Cow<str>>`: the first cow made owned, which the rest extend. */
+export function collectStringCows(self: Iter<Cow<string, string>>): string {
+  return extendedFirst(self, STRING_FROM_COWS_NEXT);
+}
+
+/** The first part, taken where Rust's takes it, extended by the rest by a `for_each`. */
+function extendedFirst<P extends string | Cow<string, string>>(self: Iter<P>, site: StdSite): string {
+  const first = owning(self, () => self.next(site));
+  if (!isPresent(first)) {
+    self.drop();
+    return "";
+  }
+  return self.fold(partText(unwrapSome(first)), (text, part) => text + partText(part), undefined, stdAt(ITERATOR_FOR_EACH_FOLD));
 }
 
 /**
@@ -242,8 +277,9 @@ export function collectOptionVec<U>(self: Iter<Option<U>>, dropItem?: (value: U)
   return gatheredOption(collectShunted(self, optionStep, (shunt) => collectVec(shunt, dropItem, layout), dropItem, dropValues(dropItem)));
 }
 
-export function collectOptionString(self: Iter<Option<string>>): Option<string> {
-  return gatheredOption(collectShunted(self, optionStep, (shunt) => collectString(shunt)));
+/** A string of the payloads, by the `FromIterator` of what they are, `collect`. */
+export function collectOptionString<P extends string | Cow<string, string>>(self: Iter<Option<P>>, collect: (parts: Iter<P>) => string): Option<string> {
+  return gatheredOption(collectShunted(self, optionStep, collect));
 }
 
 export function collectOptionUnit(self: Iter<Option<undefined>>): Option<undefined> {
@@ -287,8 +323,8 @@ export function collectResultVec<U, E>(self: Iter<Result<U, E>>, dropItem?: (val
   return gatheredResult(collectShunted(self, resultStep<U, E>, (shunt) => collectVec(shunt, dropItem, layout), dropItem, dropValues(dropItem)));
 }
 
-export function collectResultString<E>(self: Iter<Result<string, E>>): Result<string, E> {
-  return gatheredResult(collectShunted(self, resultStep<string, E>, (shunt) => collectString(shunt)));
+export function collectResultString<P extends string | Cow<string, string>, E>(self: Iter<Result<P, E>>, collect: (parts: Iter<P>) => string): Result<string, E> {
+  return gatheredResult(collectShunted(self, resultStep<P, E>, collect));
 }
 
 export function collectResultUnit<E>(self: Iter<Result<undefined, E>>): Result<undefined, E> {

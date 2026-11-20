@@ -236,10 +236,10 @@ extension VecDeque {
                 try items.forEach { (item: T) throws(Panic) in try pushBack(item) }
                 return
             }
-            while let item = try items.next() {
-                try reserve(try items.sizeHint().0.addingReportingOverflow(1).partialValue)
+            while let item = try items.next(at: StdLocations.current.iterators.vecDequeExtendNext) {
+                try reserve(try items.sizeHint(at: StdLocations.current.iterators.vecDequeExtendSizeHint).0.addingReportingOverflow(1).partialValue)
                 try pushBack(item)
-                while let held = room, len < held, let next = try items.next() {
+                while let held = room, len < held, let next = try items.next(at: StdLocations.current.iterators.vecDequeExtendHeldNext) {
                     try pushBack(next)
                 }
             }

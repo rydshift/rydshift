@@ -11,7 +11,7 @@ extension Iter {
         _ other: Iter<Other>, _ compare: (Item, Other) throws(Panic) -> Decided?
     ) throws(Panic) -> Flow<Ordering, Decided> {
         let flow = try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Flow<Ordering, Decided>> in
-            guard let paired = try guarding(item, { () throws(Panic) in try other.next() }) else {
+            guard let paired = try guarding(item, { () throws(Panic) in try other.next(at: StdLocations.current.iterators.iteratorCompareOtherNext) }) else {
                 try discard(item)
                 return .stop(.proceed(.Greater))
             }
@@ -26,7 +26,7 @@ extension Iter {
         }
         switch flow {
         case .proceed:
-            guard let left = try other.next() else { return .proceed(.Equal) }
+            guard let left = try other.next(at: StdLocations.current.iterators.iteratorCompareRestNext) else { return .proceed(.Equal) }
             try other.discard(left)
             return .proceed(.Less)
         case .stop(let stopped): return stopped

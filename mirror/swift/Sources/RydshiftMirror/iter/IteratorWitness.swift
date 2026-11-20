@@ -197,7 +197,7 @@ extension IteratorImplWitness {
         if owns(.advanceBy) {
             let advanced = try advanceBy(iterator, index, StdLocations.current.iterators.iteratorNthAdvanceBy)
             guard case .ok = advanced else { return nil }
-            return try next(iterator)
+            return try next(iterator, at: StdLocations.current.iterators.iteratorNthNext)
         }
         // Rust's `advance_by` steps past them by `try_fold`.
         if index > 0 {
@@ -208,7 +208,7 @@ extension IteratorImplWitness {
             }, at: StdLocations.current.iterators.iteratorAdvanceByTryFold)
             guard case .stop = flow else { return nil }
         }
-        return try next(iterator)
+        return try next(iterator, at: StdLocations.current.iterators.iteratorNthNext)
     }
 
     /// `fold(0, |count, _| count + 1)`: each item dropped once it is counted.
@@ -244,7 +244,7 @@ extension IteratorImplWitness {
         _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
-        while let item = try next(iterator) {
+        while let item = try next(iterator, at: StdLocations.current.iterators.iteratorTryFoldNext) {
             switch try folder(accumulated, item) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
@@ -268,7 +268,7 @@ extension IteratorImplWitness {
         let place = MutRef(get: { held }, set: { (written: Value) in held = written })
         var accumulated = initial
         do {
-            while let item = try next(place) { accumulated = try folder(accumulated, item) }
+            while let item = try next(place, at: StdLocations.current.iterators.iteratorFoldNext) { accumulated = try folder(accumulated, item) }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in try _dropValue(held) }
             throw panic

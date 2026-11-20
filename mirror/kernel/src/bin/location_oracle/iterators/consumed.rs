@@ -3,6 +3,7 @@
 //! and leaves every other method Rust's.
 
 use std::cell::RefCell;
+use std::borrow::Cow;
 use std::collections::{HashMap, VecDeque};
 use std::io;
 use std::ops::Try;
@@ -78,6 +79,28 @@ impl Iterator for Pairs {
     }
 }
 
+/// Its items as strings, for the strings that take the first one they are given.
+struct Strings(Plain);
+
+impl Iterator for Strings {
+    type Item = String;
+    #[track_caller]
+    fn next(&mut self) -> Option<String> {
+        self.0.next().map(|value| value.to_string())
+    }
+}
+
+/// Its items as owned cows of text, the same.
+struct Cows(Plain);
+
+impl Iterator for Cows {
+    type Item = Cow<'static, str>;
+    #[track_caller]
+    fn next(&mut self) -> Option<Cow<'static, str>> {
+        self.0.next().map(|value| Cow::Owned(value.to_string()))
+    }
+}
+
 /// Its items as results, for the consumers that collect them.
 struct Results(Plain);
 
@@ -113,6 +136,24 @@ impl Iterator for FoldedResults {
             accumulated = fold(accumulated, Ok(value))?;
         }
         R::from_output(accumulated)
+    }
+}
+
+/// Pairs whose own `fold` notes where it is called, for the tuple of collections that unzips them.
+struct FoldedPairs(Plain);
+
+impl Iterator for FoldedPairs {
+    type Item = (u32, u32);
+    fn next(&mut self) -> Option<(u32, u32)> {
+        self.0.items.next().map(|value| (value, value))
+    }
+    #[track_caller]
+    fn fold<B, F>(self, init: B, mut fold: F) -> B
+    where
+        F: FnMut(B, (u32, u32)) -> B,
+    {
+        self.0.note("fold");
+        self.0.items.map(|value| (value, value)).fold(init, &mut fold)
     }
 }
 
@@ -161,6 +202,12 @@ fn called(run: &str, log: &Log) -> bool {
             let mut held = VecDeque::new();
             held.extend(plain());
         }
+        "collect_strings" => {
+            let _answer = Strings(plain()).collect::<String>();
+        }
+        "collect_cows" => {
+            let _answer = Cows(plain()).collect::<String>();
+        }
         "extend_hash_map" => {
             let mut held = HashMap::new();
             held.extend(Pairs(plain()));
@@ -171,6 +218,9 @@ fn called(run: &str, log: &Log) -> bool {
         }
         "unzip" => {
             let _answer = Pairs(plain()).unzip::<u32, u32, Vec<u32>, Vec<u32>>();
+        }
+        "unzip_folded" => {
+            let _answer = FoldedPairs(plain()).unzip::<u32, u32, Vec<u32>, Vec<u32>>();
         }
         "collect_result" => {
             let _answer = Results(plain()).collect::<Result<Vec<u32>, ()>>();
@@ -228,7 +278,10 @@ const SITES: &[(&str, &str, &str, usize)] = &[
     ("vecDequeExtendHeldNext", "extend_vec_deque", "next", 1),
     ("stringExtendSizeHint", "extend_string", "size_hint", 0),
     ("hashMapExtendSizeHint", "extend_hash_map", "size_hint", 0),
+    ("stringFromStringsNext", "collect_strings", "next", 0),
+    ("stringFromCowsNext", "collect_cows", "next", 0),
     ("iteratorUnzipSizeHint", "unzip", "size_hint", 0),
+    ("iteratorUnzipFold", "unzip_folded", "fold", 0),
     ("genericShuntSizeHint", "collect_result", "size_hint", 0),
     ("genericShuntTryFoldTryFold", "collect_folded_result", "try_fold", 0),
 ];

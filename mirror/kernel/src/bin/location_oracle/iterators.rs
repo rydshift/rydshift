@@ -60,7 +60,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "iteratorTryReduceNext", "iteratorIsSortedByNext", "iteratorCompareOtherNext", "iteratorCompareRestNext",
         "iteratorRfoldNextBack", "iteratorTryRfoldNextBack", "iteratorNthBackNextBack", "vecFromIterNext",
         "vecFromIterSizeHint", "vecExtendNext", "vecExtendSizeHint", "vecDequeExtendNext",
-        "vecDequeExtendSizeHint", "vecDequeExtendHeldNext", "stringExtendSizeHint", "hashMapExtendSizeHint", "iteratorUnzipSizeHint",
+        "vecDequeExtendSizeHint", "vecDequeExtendHeldNext", "stringExtendSizeHint", "hashMapExtendSizeHint", "stringFromStringsNext", "stringFromCowsNext", "iteratorUnzipSizeHint", "iteratorUnzipFold",
         "genericShuntSizeHint", "genericShuntTryFoldTryFold",
         "iteratorIsPartitionedAll", "iteratorIsPartitionedAny",
         "mapNextNext", "mapTryFoldTryFold", "mapSizeHintSizeHint", "mapFoldFold",

@@ -484,7 +484,7 @@ public final class HashMap<K, V, S> {
     /// iterator is dropped once it is done, and as a panic unwinds.
     public func extend(_ items: Iter<(K, V)>, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
         try items.owning { () throws(Panic) in
-            let (hint, _) = try items.sizeHint()
+            let (hint, _) = try items.sizeHint(at: StdLocations.current.iterators.hashMapExtendSizeHint)
             try reserve(isEmpty ? hint : hint / 2 + hint % 2, drops)
             try items.forEach { (entry: (K, V)) throws(Panic) in
                 if let replaced = try insert(entry.0, entry.1, drops) { try drops.dropValue(replaced) }

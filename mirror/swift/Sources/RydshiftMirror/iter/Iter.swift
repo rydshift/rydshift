@@ -247,12 +247,12 @@ public class Iter<Item> {
 
     func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard try advanceBy(index) == 0 else { return nil }
-        return try next()
+        return try next(at: StdLocations.current.iterators.iteratorNthNext)
     }
 
     func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard try advanceBackBy(index) == 0 else { return nil }
-        return try nextBack()
+        return try nextBack(at: StdLocations.current.iterators.iteratorNthBackNextBack)
     }
 
     func countImpl() throws(Panic) -> Swift.UInt {
@@ -291,7 +291,7 @@ public class Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
-        while let item = try next() { accumulated = try folder(accumulated, item) }
+        while let item = try next(at: StdLocations.current.iterators.iteratorFoldNext) { accumulated = try folder(accumulated, item) }
         return accumulated
     }
 
@@ -303,7 +303,7 @@ public class Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
-        while let item = try nextBack() { accumulated = try folder(accumulated, item) }
+        while let item = try nextBack(at: StdLocations.current.iterators.iteratorRfoldNextBack) { accumulated = try folder(accumulated, item) }
         return accumulated
     }
 
@@ -311,7 +311,7 @@ public class Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
-        while let item = try next() {
+        while let item = try next(at: StdLocations.current.iterators.iteratorTryFoldNext) {
             switch try folder(accumulated, item) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
@@ -324,7 +324,7 @@ public class Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
-        while let item = try nextBack() {
+        while let item = try nextBack(at: StdLocations.current.iterators.iteratorTryRfoldNextBack) {
             switch try folder(accumulated, item) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)

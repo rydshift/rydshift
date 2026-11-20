@@ -70,6 +70,9 @@ export {
 export {
 	collectVec,
 	collectString,
+	collectStringChars,
+	collectStringStrings,
+	collectStringCows,
 	collectHashMap,
 	collectHashSet,
 	collectBTreeMap,

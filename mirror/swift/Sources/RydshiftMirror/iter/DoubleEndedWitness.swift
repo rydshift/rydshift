@@ -67,7 +67,7 @@ extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
             let advanced = try advanceBackBy(
                 iterator, index, StdLocations.current.iterators.iteratorNthBackAdvanceBackBy)
             guard case .ok = advanced else { return nil }
-            return try nextBack(iterator)
+            return try nextBack(iterator, at: StdLocations.current.iterators.iteratorNthBackNextBack)
         }
         if index > 0 {
             let flow = try tryRfold(iterator, index, {
@@ -77,7 +77,7 @@ extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
             }, at: StdLocations.current.iterators.iteratorAdvanceBackByTryRfold)
             guard case .stop = flow else { return nil }
         }
-        return try nextBack(iterator)
+        return try nextBack(iterator, at: StdLocations.current.iterators.iteratorNthBackNextBack)
     }
 
     /// `next_back` until it gives nothing, which owns `iterator`: dropped once it is done, and as
@@ -89,7 +89,7 @@ extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
         let place = MutRef(get: { held }, set: { (written: Value) in held = written })
         var accumulated = initial
         do {
-            while let item = try nextBack(place) { accumulated = try folder.call(accumulated, item) }
+            while let item = try nextBack(place, at: StdLocations.current.iterators.iteratorRfoldNextBack) { accumulated = try folder.call(accumulated, item) }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in try Bound0._dropValue(held) }
             throw panic
@@ -103,7 +103,7 @@ extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
         _ folder: (Accumulated, Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
-        while let item = try nextBack(iterator) {
+        while let item = try nextBack(iterator, at: StdLocations.current.iterators.iteratorTryRfoldNextBack) {
             switch try folder(accumulated, item) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)

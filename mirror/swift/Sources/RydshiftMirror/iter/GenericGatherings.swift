@@ -68,7 +68,9 @@ extension Iter {
         let leftPlace = MutRef(get: { left }, set: { (value: LeftMaking.Value) in left = value })
         let rightPlace = MutRef(get: { right }, set: { (value: RightMaking.Value) in right = value })
         do throws(Panic) {
-            try forEach { (pair: (Left, Right)) throws(Panic) in
+            // As Rust's `Extend` of a pair of collections: the hint asked, then one fold.
+            _ = try sizeHint(at: StdLocations.current.iterators.iteratorUnzipSizeHint)
+            try fold((), at: StdLocations.current.iterators.iteratorUnzipFold) { (_: Void, pair: (Left, Right)) throws(Panic) in
                 do throws(Panic) {
                     try LeftExtending.extendOne(leftPlace, pair.0, dropLeftItem)
                 } catch let panic {

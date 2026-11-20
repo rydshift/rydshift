@@ -61,12 +61,15 @@ export {
 	collectChars,
 	collectStrs,
 	collectStrings,
+	collectCows,
 	collectOptionChars,
 	collectOptionStrs,
 	collectOptionStrings,
+	collectOptionCows,
 	collectResultChars,
 	collectResultStrs,
 	collectResultStrings,
+	collectResultCows,
 } from "../collect.ts";
 export {
 	PartialEqRustString as PartialEq,

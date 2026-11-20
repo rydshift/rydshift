@@ -138,7 +138,10 @@ public struct IteratorsLocations: Sendable {
     public let vecDequeExtendHeldNext: Location
     public let stringExtendSizeHint: Location
     public let hashMapExtendSizeHint: Location
+    public let stringFromStringsNext: Location
+    public let stringFromCowsNext: Location
     public let iteratorUnzipSizeHint: Location
+    public let iteratorUnzipFold: Location
     public let genericShuntSizeHint: Location
     public let genericShuntTryFoldTryFold: Location
     public let iteratorIsPartitionedAll: Location
@@ -566,7 +569,10 @@ public struct IteratorsLocations: Sendable {
         vecDequeExtendHeldNext: Location,
         stringExtendSizeHint: Location,
         hashMapExtendSizeHint: Location,
+        stringFromStringsNext: Location,
+        stringFromCowsNext: Location,
         iteratorUnzipSizeHint: Location,
+        iteratorUnzipFold: Location,
         genericShuntSizeHint: Location,
         genericShuntTryFoldTryFold: Location,
         iteratorIsPartitionedAll: Location,
@@ -993,7 +999,10 @@ public struct IteratorsLocations: Sendable {
         self.vecDequeExtendHeldNext = vecDequeExtendHeldNext
         self.stringExtendSizeHint = stringExtendSizeHint
         self.hashMapExtendSizeHint = hashMapExtendSizeHint
+        self.stringFromStringsNext = stringFromStringsNext
+        self.stringFromCowsNext = stringFromCowsNext
         self.iteratorUnzipSizeHint = iteratorUnzipSizeHint
+        self.iteratorUnzipFold = iteratorUnzipFold
         self.genericShuntSizeHint = genericShuntSizeHint
         self.genericShuntTryFoldTryFold = genericShuntTryFoldTryFold
         self.iteratorIsPartitionedAll = iteratorIsPartitionedAll

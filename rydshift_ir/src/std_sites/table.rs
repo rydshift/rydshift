@@ -1070,10 +1070,21 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             4874,
             18,
         ),
+        StdPanicSite::Iterators(IteratorsSite::StringFromStringsNext) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2486, 24)
+        }
+        StdPanicSite::Iterators(IteratorsSite::StringFromCowsNext) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2515, 24)
+        }
         StdPanicSite::Iterators(IteratorsSite::IteratorUnzipSizeHint) => (
             SiteFile::Library("library/core/src/iter/traits/collect.rs"),
             580,
             41,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorUnzipFold) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            901,
+            14,
         ),
         StdPanicSite::Iterators(IteratorsSite::GenericShuntSizeHint) => (
             SiteFile::Library("library/core/src/iter/adapters/mod.rs"),
