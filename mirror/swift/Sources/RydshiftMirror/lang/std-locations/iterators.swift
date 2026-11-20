@@ -128,6 +128,7 @@ public struct IteratorsLocations: Sendable {
     public let mapTryRfoldTryRfold: Location
     public let mapRfoldRfold: Location
     public let mapLenLen: Location
+    public let mapIsEmptyIsEmpty: Location
     public let filterNextFind: Location
     public let filterTryFoldTryFold: Location
     public let filterSizeHintSizeHint: Location
@@ -147,7 +148,6 @@ public struct IteratorsLocations: Sendable {
     public let enumerateNthNth: Location
     public let enumerateAdvanceByAdvanceBy: Location
     public let enumerateSizeHintSizeHint: Location
-    public let enumerateCountCount: Location
     public let enumerateFoldFold: Location
     public let enumerateTryFoldTryFold: Location
     public let enumerateNextBackNextBack: Location
@@ -160,16 +160,15 @@ public struct IteratorsLocations: Sendable {
     public let enumerateTryRfoldLen: Location
     public let enumerateTryRfoldTryRfold: Location
     public let enumerateLenLen: Location
+    public let enumerateIsEmptyIsEmpty: Location
     public let peekableNextNext: Location
-    public let peekableNthNth: Location
+    public let peekableNthNthIter1: Location
     public let peekableTryFoldTryFold: Location
     public let peekableSizeHintSizeHint: Location
-    public let peekableCountCount: Location
-    public let peekableLastLast: Location
     public let peekableFoldFold: Location
-    public let peekableNextBackNextBack: Location
-    public let peekableTryRfoldTryRfold: Location
-    public let peekableRfoldRfold: Location
+    public let peekableNextBackNextBackIter1: Location
+    public let peekableTryRfoldTryRfoldIter1: Location
+    public let peekableRfoldRfoldIter1: Location
     public let skipWhileNextFind: Location
     public let skipWhileTryFoldTryFold: Location
     public let skipWhileSizeHintSizeHint: Location
@@ -182,13 +181,11 @@ public struct IteratorsLocations: Sendable {
     public let mapWhileSizeHintSizeHint: Location
     public let skipNextNth: Location
     public let skipNextNext: Location
-    public let skipNthNth: Location
-    public let skipAdvanceByAdvanceBy: Location
+    public let skipNthNthIter1: Location
+    public let skipAdvanceByAdvanceByIter1: Location
     public let skipSizeHintSizeHint: Location
     public let skipCountNth: Location
-    public let skipCountCount: Location
     public let skipLastNth: Location
-    public let skipLastLast: Location
     public let skipFoldNth: Location
     public let skipFoldFold: Location
     public let skipTryFoldNth: Location
@@ -221,7 +218,7 @@ public struct IteratorsLocations: Sendable {
     public let takeTryRfoldTryRfold: Location
     public let stepByImplNextNth: Location
     public let stepByImplNthNext: Location
-    public let stepByImplNthNth: Location
+    public let stepByImplNthNthIter1: Location
     public let stepByImplTryFoldNext: Location
     public let stepByImplTryFoldNth: Location
     public let stepByImplSizeHintSizeHint: Location
@@ -243,12 +240,11 @@ public struct IteratorsLocations: Sendable {
     public let inspectTryRfoldTryRfold: Location
     public let inspectRfoldRfold: Location
     public let inspectLenLen: Location
+    public let inspectIsEmptyIsEmpty: Location
     public let fnShimNext: Location
     public let fuseImplNthNth: Location
     public let fuseImplAdvanceByAdvanceBy: Location
     public let fuseSizeHintSizeHint: Location
-    public let fuseCountCount: Location
-    public let fuseLastLast: Location
     public let fuseFoldFold: Location
     public let fuseImplTryFoldTryFold: Location
     public let fuseImplFindFind: Location
@@ -258,6 +254,7 @@ public struct IteratorsLocations: Sendable {
     public let fuseRfoldRfold: Location
     public let fuseImplRfindRfind: Location
     public let fuseLenLen: Location
+    public let fuseIsEmptyIsEmpty: Location
     public let revNextNextBack: Location
     public let revNthNthBack: Location
     public let revAdvanceByAdvanceBackBy: Location
@@ -272,6 +269,7 @@ public struct IteratorsLocations: Sendable {
     public let revTryRfoldTryFold: Location
     public let revRfindFind: Location
     public let revLenLen: Location
+    public let revIsEmptyIsEmpty: Location
     public let chainNextNext: Location
     public let chainNthAdvanceBy: Location
     public let chainNthNth: Location
@@ -279,9 +277,6 @@ public struct IteratorsLocations: Sendable {
     public let chainAdvanceByAdvanceByB2: Location
     public let chainSizeHintSizeHintA1: Location
     public let chainSizeHintSizeHintB2: Location
-    public let chainCountCountA1: Location
-    public let chainCountCountB2: Location
-    public let fnShimLast: Location
     public let chainNthNext: Location
     public let chainFoldFoldA1: Location
     public let chainFoldFoldB2: Location
@@ -289,7 +284,7 @@ public struct IteratorsLocations: Sendable {
     public let chainTryFoldTryFoldB2: Location
     public let chainFindFindA1: Location
     public let chainFindFindInner2: Location
-    public let chainNextBackNextBack: Location
+    public let chainNextBackNextBackB1: Location
     public let chainNthBackAdvanceBackBy: Location
     public let chainNthBackNthBack: Location
     public let chainAdvanceBackByAdvanceBackByB1: Location
@@ -308,18 +303,16 @@ public struct IteratorsLocations: Sendable {
     public let zipImplSizeHintSizeHintB2: Location
     public let zipGetUncheckedLen: Location
     public let zipGetUncheckedNextBack: Location
-    public let cycleNextNext: Location
+    public let cycleNextNextIter1: Location
     public let cycleAdvanceByAdvanceByIter1: Location
     public let cycleSizeHintSizeHint: Location
     public let cycleAdvanceByAdvanceByIter2: Location
     public let cycleTryFoldTryFoldIter1: Location
     public let cycleTryFoldTryFoldIter2: Location
     public let flattenCompatAdvanceByAdvanceBy: Location
-    public let flattenCompatCountCount: Location
-    public let flattenCompatLastLast: Location
     public let flattenCompatFoldFold: Location
     public let flattenCompatTryFoldTryFold: Location
-    public let flattenCompatNextBackNextBack: Location
+    public let flattenCompatNextBackNextBackB1: Location
     public let flattenCompatAdvanceBackByAdvanceBackBy: Location
     public let flattenCompatRfoldRfold: Location
     public let flattenCompatTryRfoldTryRfold: Location
@@ -331,8 +324,6 @@ public struct IteratorsLocations: Sendable {
     public let copiedNthNth: Location
     public let copiedAdvanceByAdvanceBy: Location
     public let copiedSizeHintSizeHint: Location
-    public let copiedCountCount: Location
-    public let copiedLastLast: Location
     public let copiedFoldFold: Location
     public let copiedTryFoldTryFold: Location
     public let copiedNextBackNextBack: Location
@@ -340,18 +331,53 @@ public struct IteratorsLocations: Sendable {
     public let copiedRfoldRfold: Location
     public let copiedTryRfoldTryRfold: Location
     public let copiedLenLen: Location
+    public let copiedIsEmptyIsEmpty: Location
     public let clonedNextNext: Location
     public let clonedTryFoldTryFold: Location
     public let clonedSizeHintSizeHint: Location
     public let clonedNextBackNextBack: Location
     public let clonedTryRfoldTryRfold: Location
     public let clonedLenLen: Location
+    public let clonedIsEmptyIsEmpty: Location
     public let mutRefNthNth: Location
     public let mutRefAdvanceByAdvanceBy: Location
     public let mutRefNextBackNextBack: Location
     public let mutRefNthBackNthBack: Location
     public let mutRefAdvanceBackByAdvanceBackBy: Location
     public let mutRefLenLen: Location
+    public let mutRefIsEmptyIsEmpty: Location
+    public let boxNextNext: Location
+    public let boxNthNth: Location
+    public let boxSizeHintSizeHint: Location
+    public let boxNextBackNextBack: Location
+    public let boxNthBackNthBack: Location
+    public let boxLenLen: Location
+    public let boxIsEmptyIsEmpty: Location
+    public let peekableNthNthIter2: Location
+    public let peekableNextBackNextBackIter2: Location
+    public let peekableTryRfoldTryRfoldIter2: Location
+    public let peekableRfoldRfoldIter2: Location
+    public let fusedImplNextNext: Location
+    public let fusedImplNthNth: Location
+    public let fusedImplAdvanceByAdvanceBy: Location
+    public let fusedImplTryFoldTryFold: Location
+    public let fusedImplFindFind: Location
+    public let fusedImplNextBackNextBack: Location
+    public let fusedImplNthBackNthBack: Location
+    public let fusedImplTryRfoldTryRfold: Location
+    public let fusedImplRfindRfind: Location
+    public let skipNthNthIter2: Location
+    public let skipNthNthIter3: Location
+    public let skipAdvanceByAdvanceByIter2: Location
+    public let stepByImplNthNthIter2: Location
+    public let stepByImplNthNthIter3: Location
+    public let chainSizeHintSizeHintB3: Location
+    public let chainSizeHintSizeHintA4: Location
+    public let chainNextBackNextBackInner2: Location
+    public let cycleNextNextIter2: Location
+    public let cycleTryFoldTryFoldIter3: Location
+    public let fnShimSizeHint: Location
+    public let flattenCompatNextBackNextBackF2: Location
     public let peekableCountAdd: Location
     public let chainCountAdd: Location
     public let flattenCountIteratorAdd: Location
@@ -507,6 +533,7 @@ public struct IteratorsLocations: Sendable {
         mapTryRfoldTryRfold: Location,
         mapRfoldRfold: Location,
         mapLenLen: Location,
+        mapIsEmptyIsEmpty: Location,
         filterNextFind: Location,
         filterTryFoldTryFold: Location,
         filterSizeHintSizeHint: Location,
@@ -526,7 +553,6 @@ public struct IteratorsLocations: Sendable {
         enumerateNthNth: Location,
         enumerateAdvanceByAdvanceBy: Location,
         enumerateSizeHintSizeHint: Location,
-        enumerateCountCount: Location,
         enumerateFoldFold: Location,
         enumerateTryFoldTryFold: Location,
         enumerateNextBackNextBack: Location,
@@ -539,16 +565,15 @@ public struct IteratorsLocations: Sendable {
         enumerateTryRfoldLen: Location,
         enumerateTryRfoldTryRfold: Location,
         enumerateLenLen: Location,
+        enumerateIsEmptyIsEmpty: Location,
         peekableNextNext: Location,
-        peekableNthNth: Location,
+        peekableNthNthIter1: Location,
         peekableTryFoldTryFold: Location,
         peekableSizeHintSizeHint: Location,
-        peekableCountCount: Location,
-        peekableLastLast: Location,
         peekableFoldFold: Location,
-        peekableNextBackNextBack: Location,
-        peekableTryRfoldTryRfold: Location,
-        peekableRfoldRfold: Location,
+        peekableNextBackNextBackIter1: Location,
+        peekableTryRfoldTryRfoldIter1: Location,
+        peekableRfoldRfoldIter1: Location,
         skipWhileNextFind: Location,
         skipWhileTryFoldTryFold: Location,
         skipWhileSizeHintSizeHint: Location,
@@ -561,13 +586,11 @@ public struct IteratorsLocations: Sendable {
         mapWhileSizeHintSizeHint: Location,
         skipNextNth: Location,
         skipNextNext: Location,
-        skipNthNth: Location,
-        skipAdvanceByAdvanceBy: Location,
+        skipNthNthIter1: Location,
+        skipAdvanceByAdvanceByIter1: Location,
         skipSizeHintSizeHint: Location,
         skipCountNth: Location,
-        skipCountCount: Location,
         skipLastNth: Location,
-        skipLastLast: Location,
         skipFoldNth: Location,
         skipFoldFold: Location,
         skipTryFoldNth: Location,
@@ -600,7 +623,7 @@ public struct IteratorsLocations: Sendable {
         takeTryRfoldTryRfold: Location,
         stepByImplNextNth: Location,
         stepByImplNthNext: Location,
-        stepByImplNthNth: Location,
+        stepByImplNthNthIter1: Location,
         stepByImplTryFoldNext: Location,
         stepByImplTryFoldNth: Location,
         stepByImplSizeHintSizeHint: Location,
@@ -622,12 +645,11 @@ public struct IteratorsLocations: Sendable {
         inspectTryRfoldTryRfold: Location,
         inspectRfoldRfold: Location,
         inspectLenLen: Location,
+        inspectIsEmptyIsEmpty: Location,
         fnShimNext: Location,
         fuseImplNthNth: Location,
         fuseImplAdvanceByAdvanceBy: Location,
         fuseSizeHintSizeHint: Location,
-        fuseCountCount: Location,
-        fuseLastLast: Location,
         fuseFoldFold: Location,
         fuseImplTryFoldTryFold: Location,
         fuseImplFindFind: Location,
@@ -637,6 +659,7 @@ public struct IteratorsLocations: Sendable {
         fuseRfoldRfold: Location,
         fuseImplRfindRfind: Location,
         fuseLenLen: Location,
+        fuseIsEmptyIsEmpty: Location,
         revNextNextBack: Location,
         revNthNthBack: Location,
         revAdvanceByAdvanceBackBy: Location,
@@ -651,6 +674,7 @@ public struct IteratorsLocations: Sendable {
         revTryRfoldTryFold: Location,
         revRfindFind: Location,
         revLenLen: Location,
+        revIsEmptyIsEmpty: Location,
         chainNextNext: Location,
         chainNthAdvanceBy: Location,
         chainNthNth: Location,
@@ -658,9 +682,6 @@ public struct IteratorsLocations: Sendable {
         chainAdvanceByAdvanceByB2: Location,
         chainSizeHintSizeHintA1: Location,
         chainSizeHintSizeHintB2: Location,
-        chainCountCountA1: Location,
-        chainCountCountB2: Location,
-        fnShimLast: Location,
         chainNthNext: Location,
         chainFoldFoldA1: Location,
         chainFoldFoldB2: Location,
@@ -668,7 +689,7 @@ public struct IteratorsLocations: Sendable {
         chainTryFoldTryFoldB2: Location,
         chainFindFindA1: Location,
         chainFindFindInner2: Location,
-        chainNextBackNextBack: Location,
+        chainNextBackNextBackB1: Location,
         chainNthBackAdvanceBackBy: Location,
         chainNthBackNthBack: Location,
         chainAdvanceBackByAdvanceBackByB1: Location,
@@ -687,18 +708,16 @@ public struct IteratorsLocations: Sendable {
         zipImplSizeHintSizeHintB2: Location,
         zipGetUncheckedLen: Location,
         zipGetUncheckedNextBack: Location,
-        cycleNextNext: Location,
+        cycleNextNextIter1: Location,
         cycleAdvanceByAdvanceByIter1: Location,
         cycleSizeHintSizeHint: Location,
         cycleAdvanceByAdvanceByIter2: Location,
         cycleTryFoldTryFoldIter1: Location,
         cycleTryFoldTryFoldIter2: Location,
         flattenCompatAdvanceByAdvanceBy: Location,
-        flattenCompatCountCount: Location,
-        flattenCompatLastLast: Location,
         flattenCompatFoldFold: Location,
         flattenCompatTryFoldTryFold: Location,
-        flattenCompatNextBackNextBack: Location,
+        flattenCompatNextBackNextBackB1: Location,
         flattenCompatAdvanceBackByAdvanceBackBy: Location,
         flattenCompatRfoldRfold: Location,
         flattenCompatTryRfoldTryRfold: Location,
@@ -710,8 +729,6 @@ public struct IteratorsLocations: Sendable {
         copiedNthNth: Location,
         copiedAdvanceByAdvanceBy: Location,
         copiedSizeHintSizeHint: Location,
-        copiedCountCount: Location,
-        copiedLastLast: Location,
         copiedFoldFold: Location,
         copiedTryFoldTryFold: Location,
         copiedNextBackNextBack: Location,
@@ -719,18 +736,53 @@ public struct IteratorsLocations: Sendable {
         copiedRfoldRfold: Location,
         copiedTryRfoldTryRfold: Location,
         copiedLenLen: Location,
+        copiedIsEmptyIsEmpty: Location,
         clonedNextNext: Location,
         clonedTryFoldTryFold: Location,
         clonedSizeHintSizeHint: Location,
         clonedNextBackNextBack: Location,
         clonedTryRfoldTryRfold: Location,
         clonedLenLen: Location,
+        clonedIsEmptyIsEmpty: Location,
         mutRefNthNth: Location,
         mutRefAdvanceByAdvanceBy: Location,
         mutRefNextBackNextBack: Location,
         mutRefNthBackNthBack: Location,
         mutRefAdvanceBackByAdvanceBackBy: Location,
         mutRefLenLen: Location,
+        mutRefIsEmptyIsEmpty: Location,
+        boxNextNext: Location,
+        boxNthNth: Location,
+        boxSizeHintSizeHint: Location,
+        boxNextBackNextBack: Location,
+        boxNthBackNthBack: Location,
+        boxLenLen: Location,
+        boxIsEmptyIsEmpty: Location,
+        peekableNthNthIter2: Location,
+        peekableNextBackNextBackIter2: Location,
+        peekableTryRfoldTryRfoldIter2: Location,
+        peekableRfoldRfoldIter2: Location,
+        fusedImplNextNext: Location,
+        fusedImplNthNth: Location,
+        fusedImplAdvanceByAdvanceBy: Location,
+        fusedImplTryFoldTryFold: Location,
+        fusedImplFindFind: Location,
+        fusedImplNextBackNextBack: Location,
+        fusedImplNthBackNthBack: Location,
+        fusedImplTryRfoldTryRfold: Location,
+        fusedImplRfindRfind: Location,
+        skipNthNthIter2: Location,
+        skipNthNthIter3: Location,
+        skipAdvanceByAdvanceByIter2: Location,
+        stepByImplNthNthIter2: Location,
+        stepByImplNthNthIter3: Location,
+        chainSizeHintSizeHintB3: Location,
+        chainSizeHintSizeHintA4: Location,
+        chainNextBackNextBackInner2: Location,
+        cycleNextNextIter2: Location,
+        cycleTryFoldTryFoldIter3: Location,
+        fnShimSizeHint: Location,
+        flattenCompatNextBackNextBackF2: Location,
         peekableCountAdd: Location,
         chainCountAdd: Location,
         flattenCountIteratorAdd: Location,
@@ -885,6 +937,7 @@ public struct IteratorsLocations: Sendable {
         self.mapTryRfoldTryRfold = mapTryRfoldTryRfold
         self.mapRfoldRfold = mapRfoldRfold
         self.mapLenLen = mapLenLen
+        self.mapIsEmptyIsEmpty = mapIsEmptyIsEmpty
         self.filterNextFind = filterNextFind
         self.filterTryFoldTryFold = filterTryFoldTryFold
         self.filterSizeHintSizeHint = filterSizeHintSizeHint
@@ -904,7 +957,6 @@ public struct IteratorsLocations: Sendable {
         self.enumerateNthNth = enumerateNthNth
         self.enumerateAdvanceByAdvanceBy = enumerateAdvanceByAdvanceBy
         self.enumerateSizeHintSizeHint = enumerateSizeHintSizeHint
-        self.enumerateCountCount = enumerateCountCount
         self.enumerateFoldFold = enumerateFoldFold
         self.enumerateTryFoldTryFold = enumerateTryFoldTryFold
         self.enumerateNextBackNextBack = enumerateNextBackNextBack
@@ -917,16 +969,15 @@ public struct IteratorsLocations: Sendable {
         self.enumerateTryRfoldLen = enumerateTryRfoldLen
         self.enumerateTryRfoldTryRfold = enumerateTryRfoldTryRfold
         self.enumerateLenLen = enumerateLenLen
+        self.enumerateIsEmptyIsEmpty = enumerateIsEmptyIsEmpty
         self.peekableNextNext = peekableNextNext
-        self.peekableNthNth = peekableNthNth
+        self.peekableNthNthIter1 = peekableNthNthIter1
         self.peekableTryFoldTryFold = peekableTryFoldTryFold
         self.peekableSizeHintSizeHint = peekableSizeHintSizeHint
-        self.peekableCountCount = peekableCountCount
-        self.peekableLastLast = peekableLastLast
         self.peekableFoldFold = peekableFoldFold
-        self.peekableNextBackNextBack = peekableNextBackNextBack
-        self.peekableTryRfoldTryRfold = peekableTryRfoldTryRfold
-        self.peekableRfoldRfold = peekableRfoldRfold
+        self.peekableNextBackNextBackIter1 = peekableNextBackNextBackIter1
+        self.peekableTryRfoldTryRfoldIter1 = peekableTryRfoldTryRfoldIter1
+        self.peekableRfoldRfoldIter1 = peekableRfoldRfoldIter1
         self.skipWhileNextFind = skipWhileNextFind
         self.skipWhileTryFoldTryFold = skipWhileTryFoldTryFold
         self.skipWhileSizeHintSizeHint = skipWhileSizeHintSizeHint
@@ -939,13 +990,11 @@ public struct IteratorsLocations: Sendable {
         self.mapWhileSizeHintSizeHint = mapWhileSizeHintSizeHint
         self.skipNextNth = skipNextNth
         self.skipNextNext = skipNextNext
-        self.skipNthNth = skipNthNth
-        self.skipAdvanceByAdvanceBy = skipAdvanceByAdvanceBy
+        self.skipNthNthIter1 = skipNthNthIter1
+        self.skipAdvanceByAdvanceByIter1 = skipAdvanceByAdvanceByIter1
         self.skipSizeHintSizeHint = skipSizeHintSizeHint
         self.skipCountNth = skipCountNth
-        self.skipCountCount = skipCountCount
         self.skipLastNth = skipLastNth
-        self.skipLastLast = skipLastLast
         self.skipFoldNth = skipFoldNth
         self.skipFoldFold = skipFoldFold
         self.skipTryFoldNth = skipTryFoldNth
@@ -978,7 +1027,7 @@ public struct IteratorsLocations: Sendable {
         self.takeTryRfoldTryRfold = takeTryRfoldTryRfold
         self.stepByImplNextNth = stepByImplNextNth
         self.stepByImplNthNext = stepByImplNthNext
-        self.stepByImplNthNth = stepByImplNthNth
+        self.stepByImplNthNthIter1 = stepByImplNthNthIter1
         self.stepByImplTryFoldNext = stepByImplTryFoldNext
         self.stepByImplTryFoldNth = stepByImplTryFoldNth
         self.stepByImplSizeHintSizeHint = stepByImplSizeHintSizeHint
@@ -1000,12 +1049,11 @@ public struct IteratorsLocations: Sendable {
         self.inspectTryRfoldTryRfold = inspectTryRfoldTryRfold
         self.inspectRfoldRfold = inspectRfoldRfold
         self.inspectLenLen = inspectLenLen
+        self.inspectIsEmptyIsEmpty = inspectIsEmptyIsEmpty
         self.fnShimNext = fnShimNext
         self.fuseImplNthNth = fuseImplNthNth
         self.fuseImplAdvanceByAdvanceBy = fuseImplAdvanceByAdvanceBy
         self.fuseSizeHintSizeHint = fuseSizeHintSizeHint
-        self.fuseCountCount = fuseCountCount
-        self.fuseLastLast = fuseLastLast
         self.fuseFoldFold = fuseFoldFold
         self.fuseImplTryFoldTryFold = fuseImplTryFoldTryFold
         self.fuseImplFindFind = fuseImplFindFind
@@ -1015,6 +1063,7 @@ public struct IteratorsLocations: Sendable {
         self.fuseRfoldRfold = fuseRfoldRfold
         self.fuseImplRfindRfind = fuseImplRfindRfind
         self.fuseLenLen = fuseLenLen
+        self.fuseIsEmptyIsEmpty = fuseIsEmptyIsEmpty
         self.revNextNextBack = revNextNextBack
         self.revNthNthBack = revNthNthBack
         self.revAdvanceByAdvanceBackBy = revAdvanceByAdvanceBackBy
@@ -1029,6 +1078,7 @@ public struct IteratorsLocations: Sendable {
         self.revTryRfoldTryFold = revTryRfoldTryFold
         self.revRfindFind = revRfindFind
         self.revLenLen = revLenLen
+        self.revIsEmptyIsEmpty = revIsEmptyIsEmpty
         self.chainNextNext = chainNextNext
         self.chainNthAdvanceBy = chainNthAdvanceBy
         self.chainNthNth = chainNthNth
@@ -1036,9 +1086,6 @@ public struct IteratorsLocations: Sendable {
         self.chainAdvanceByAdvanceByB2 = chainAdvanceByAdvanceByB2
         self.chainSizeHintSizeHintA1 = chainSizeHintSizeHintA1
         self.chainSizeHintSizeHintB2 = chainSizeHintSizeHintB2
-        self.chainCountCountA1 = chainCountCountA1
-        self.chainCountCountB2 = chainCountCountB2
-        self.fnShimLast = fnShimLast
         self.chainNthNext = chainNthNext
         self.chainFoldFoldA1 = chainFoldFoldA1
         self.chainFoldFoldB2 = chainFoldFoldB2
@@ -1046,7 +1093,7 @@ public struct IteratorsLocations: Sendable {
         self.chainTryFoldTryFoldB2 = chainTryFoldTryFoldB2
         self.chainFindFindA1 = chainFindFindA1
         self.chainFindFindInner2 = chainFindFindInner2
-        self.chainNextBackNextBack = chainNextBackNextBack
+        self.chainNextBackNextBackB1 = chainNextBackNextBackB1
         self.chainNthBackAdvanceBackBy = chainNthBackAdvanceBackBy
         self.chainNthBackNthBack = chainNthBackNthBack
         self.chainAdvanceBackByAdvanceBackByB1 = chainAdvanceBackByAdvanceBackByB1
@@ -1065,18 +1112,16 @@ public struct IteratorsLocations: Sendable {
         self.zipImplSizeHintSizeHintB2 = zipImplSizeHintSizeHintB2
         self.zipGetUncheckedLen = zipGetUncheckedLen
         self.zipGetUncheckedNextBack = zipGetUncheckedNextBack
-        self.cycleNextNext = cycleNextNext
+        self.cycleNextNextIter1 = cycleNextNextIter1
         self.cycleAdvanceByAdvanceByIter1 = cycleAdvanceByAdvanceByIter1
         self.cycleSizeHintSizeHint = cycleSizeHintSizeHint
         self.cycleAdvanceByAdvanceByIter2 = cycleAdvanceByAdvanceByIter2
         self.cycleTryFoldTryFoldIter1 = cycleTryFoldTryFoldIter1
         self.cycleTryFoldTryFoldIter2 = cycleTryFoldTryFoldIter2
         self.flattenCompatAdvanceByAdvanceBy = flattenCompatAdvanceByAdvanceBy
-        self.flattenCompatCountCount = flattenCompatCountCount
-        self.flattenCompatLastLast = flattenCompatLastLast
         self.flattenCompatFoldFold = flattenCompatFoldFold
         self.flattenCompatTryFoldTryFold = flattenCompatTryFoldTryFold
-        self.flattenCompatNextBackNextBack = flattenCompatNextBackNextBack
+        self.flattenCompatNextBackNextBackB1 = flattenCompatNextBackNextBackB1
         self.flattenCompatAdvanceBackByAdvanceBackBy = flattenCompatAdvanceBackByAdvanceBackBy
         self.flattenCompatRfoldRfold = flattenCompatRfoldRfold
         self.flattenCompatTryRfoldTryRfold = flattenCompatTryRfoldTryRfold
@@ -1088,8 +1133,6 @@ public struct IteratorsLocations: Sendable {
         self.copiedNthNth = copiedNthNth
         self.copiedAdvanceByAdvanceBy = copiedAdvanceByAdvanceBy
         self.copiedSizeHintSizeHint = copiedSizeHintSizeHint
-        self.copiedCountCount = copiedCountCount
-        self.copiedLastLast = copiedLastLast
         self.copiedFoldFold = copiedFoldFold
         self.copiedTryFoldTryFold = copiedTryFoldTryFold
         self.copiedNextBackNextBack = copiedNextBackNextBack
@@ -1097,18 +1140,53 @@ public struct IteratorsLocations: Sendable {
         self.copiedRfoldRfold = copiedRfoldRfold
         self.copiedTryRfoldTryRfold = copiedTryRfoldTryRfold
         self.copiedLenLen = copiedLenLen
+        self.copiedIsEmptyIsEmpty = copiedIsEmptyIsEmpty
         self.clonedNextNext = clonedNextNext
         self.clonedTryFoldTryFold = clonedTryFoldTryFold
         self.clonedSizeHintSizeHint = clonedSizeHintSizeHint
         self.clonedNextBackNextBack = clonedNextBackNextBack
         self.clonedTryRfoldTryRfold = clonedTryRfoldTryRfold
         self.clonedLenLen = clonedLenLen
+        self.clonedIsEmptyIsEmpty = clonedIsEmptyIsEmpty
         self.mutRefNthNth = mutRefNthNth
         self.mutRefAdvanceByAdvanceBy = mutRefAdvanceByAdvanceBy
         self.mutRefNextBackNextBack = mutRefNextBackNextBack
         self.mutRefNthBackNthBack = mutRefNthBackNthBack
         self.mutRefAdvanceBackByAdvanceBackBy = mutRefAdvanceBackByAdvanceBackBy
         self.mutRefLenLen = mutRefLenLen
+        self.mutRefIsEmptyIsEmpty = mutRefIsEmptyIsEmpty
+        self.boxNextNext = boxNextNext
+        self.boxNthNth = boxNthNth
+        self.boxSizeHintSizeHint = boxSizeHintSizeHint
+        self.boxNextBackNextBack = boxNextBackNextBack
+        self.boxNthBackNthBack = boxNthBackNthBack
+        self.boxLenLen = boxLenLen
+        self.boxIsEmptyIsEmpty = boxIsEmptyIsEmpty
+        self.peekableNthNthIter2 = peekableNthNthIter2
+        self.peekableNextBackNextBackIter2 = peekableNextBackNextBackIter2
+        self.peekableTryRfoldTryRfoldIter2 = peekableTryRfoldTryRfoldIter2
+        self.peekableRfoldRfoldIter2 = peekableRfoldRfoldIter2
+        self.fusedImplNextNext = fusedImplNextNext
+        self.fusedImplNthNth = fusedImplNthNth
+        self.fusedImplAdvanceByAdvanceBy = fusedImplAdvanceByAdvanceBy
+        self.fusedImplTryFoldTryFold = fusedImplTryFoldTryFold
+        self.fusedImplFindFind = fusedImplFindFind
+        self.fusedImplNextBackNextBack = fusedImplNextBackNextBack
+        self.fusedImplNthBackNthBack = fusedImplNthBackNthBack
+        self.fusedImplTryRfoldTryRfold = fusedImplTryRfoldTryRfold
+        self.fusedImplRfindRfind = fusedImplRfindRfind
+        self.skipNthNthIter2 = skipNthNthIter2
+        self.skipNthNthIter3 = skipNthNthIter3
+        self.skipAdvanceByAdvanceByIter2 = skipAdvanceByAdvanceByIter2
+        self.stepByImplNthNthIter2 = stepByImplNthNthIter2
+        self.stepByImplNthNthIter3 = stepByImplNthNthIter3
+        self.chainSizeHintSizeHintB3 = chainSizeHintSizeHintB3
+        self.chainSizeHintSizeHintA4 = chainSizeHintSizeHintA4
+        self.chainNextBackNextBackInner2 = chainNextBackNextBackInner2
+        self.cycleNextNextIter2 = cycleNextNextIter2
+        self.cycleTryFoldTryFoldIter3 = cycleTryFoldTryFoldIter3
+        self.fnShimSizeHint = fnShimSizeHint
+        self.flattenCompatNextBackNextBackF2 = flattenCompatNextBackNextBackF2
         self.peekableCountAdd = peekableCountAdd
         self.chainCountAdd = chainCountAdd
         self.flattenCountIteratorAdd = flattenCountIteratorAdd

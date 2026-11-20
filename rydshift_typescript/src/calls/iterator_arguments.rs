@@ -8,12 +8,21 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
-use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod};
+use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::trait_records::IteratorSupertrait;
 use rydshift_ir::symbol::SpanId;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// What a trait object reaches through its vtable of `records`, the records of its value's
+    /// impls: `Iterator`'s, then the double-ended or exact-size one its trait has.
+    fn object_members(&self, records: Vec<JsExpression<'a>>) -> JsExpression<'a> {
+        self.js.call(
+            self.runtime_member(RuntimeValue::Iter, IteratorMethod::ObjectMembers.as_str()),
+            records,
+        )
+    }
+
     /// The proof of `Iterator` of `ty`, an iterator of the program's, among `impls`.
     pub(super) fn program_iterator<'p>(&self, impls: &'p [Proof], ty: &Type) -> Option<&'p Proof> {
         let held = unboxed(ty.peel_references());
@@ -65,39 +74,30 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js
                     .member(self.js.ident(&object), DynField::Vtable.as_str())
             };
-            let record = self
-                .js
-                .member(vtable(), IteratorSupertrait::Iterator.as_str());
-            // A double-ended or exact-size object's own method is its principal's, by name: the
-            // record the runtime steps it by has it beside `Iterator`'s.
+            // A double-ended or exact-size object's own methods are its principal's record's,
+            // beside `Iterator`'s: of each, what the vtable reaches.
             let principal = if let Type::TraitObject(object) = iterated {
                 Some(object.trait_id)
             } else {
                 None
             };
-            let own = match principal {
-                Some(TraitId::Std(StdTrait::DoubleEndedIterator)) => Some((
-                    IteratorSupertrait::DoubleEnded,
-                    IteratorRecordMethod::NextBack,
-                )),
+            let extension = match principal {
+                Some(TraitId::Std(StdTrait::DoubleEndedIterator)) => {
+                    Some(IteratorSupertrait::DoubleEnded)
+                }
                 Some(TraitId::Std(StdTrait::ExactSizeIterator)) => {
-                    Some((IteratorSupertrait::ExactSize, IteratorRecordMethod::Len))
+                    Some(IteratorSupertrait::ExactSize)
                 }
                 Some(TraitId::Std(_) | TraitId::User(_)) | None => None,
             };
-            let record = match own {
-                Some((principal, method)) => self.js.object_with_spread(
-                    record,
-                    [(
-                        method.as_str().to_string(),
-                        self.js.member(
-                            self.js.member(vtable(), principal.as_str()),
-                            method.as_str(),
-                        ),
-                    )],
-                ),
-                None => record,
-            };
+            let mut records = vec![
+                self.js
+                    .member(vtable(), IteratorSupertrait::Iterator.as_str()),
+            ];
+            records.extend(
+                extension.map(|principal| self.js.member(vtable(), principal.as_str())),
+            );
+            let record = self.object_members(records);
             let data = self
                 .js
                 .member(self.js.ident(&object), DynField::Data.as_str());
@@ -117,9 +117,10 @@ impl<'a> TsCodegen<'_, 'a> {
             let vtable = self
                 .js
                 .member(self.js.ident(&object), DynField::Vtable.as_str());
-            let record = self
-                .js
-                .member(vtable, IteratorSupertrait::Iterator.as_str());
+            let record = self.object_members(vec![
+                self.js
+                    .member(vtable, IteratorSupertrait::Iterator.as_str()),
+            ]);
             let data = self
                 .js
                 .member(self.js.ident(&object), DynField::Data.as_str());
@@ -146,7 +147,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let vtable = self
                 .js
                 .member(self.js.ident(&object), DynField::Vtable.as_str());
-            let record = self.js.member(vtable, &member);
+            let record = self.object_members(vec![self.js.member(vtable, &member)]);
             let data = self
                 .js
                 .member(self.js.ident(&object), DynField::Data.as_str());

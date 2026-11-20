@@ -1,9 +1,7 @@
-// The unstable consumers of whether and how an iterator's items are partitioned, and
-// `ExactSizeIterator::is_empty`, each as Rust's default writes it over the methods an impl may
-// write its own of.
+// The unstable consumers of whether and how an iterator's items are partitioned, each as Rust's
+// default writes it over the methods an impl may write its own of, and `ExactSizeIterator::is_empty`.
 import { stdAt } from "../lang/std-site.ts";
 import {
-	ITERATOR_IS_EMPTY_LEN,
 	ITERATOR_IS_PARTITIONED_ALL,
 	ITERATOR_IS_PARTITIONED_ANY,
 	ITERATOR_PARTITION_IN_PLACE_FIND,
@@ -50,7 +48,7 @@ function swapped<T>(self: Iter<Ref<T>>, predicate: (value: T) => boolean): numbe
 	}
 }
 
-/** `ExactSizeIterator::is_empty`: whether its length is nought. */
+/** `ExactSizeIterator::is_empty`: the iterator's own, or Rust's default over its `len`. */
 export function isEmpty<T>(self: Iter<T>): boolean {
-	return self.len(stdAt(ITERATOR_IS_EMPTY_LEN)) === 0;
+	return self.isEmpty();
 }

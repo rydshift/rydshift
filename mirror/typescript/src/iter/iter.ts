@@ -4,44 +4,92 @@ import type { Location } from "../lang/location.ts";
 import type { Buffer } from "../vec/capacity.ts";
 import { stdAt, StdSite } from "../lang/std-site.ts";
 import {
+	BOX_IS_EMPTY_IS_EMPTY,
+	BOX_LAST_SOURCE,
+	BOX_LEN_LEN,
+	BOX_NEXT_BACK_NEXT_BACK,
+	BOX_NEXT_NEXT,
+	BOX_NTH_BACK_NTH_BACK,
+	BOX_NTH_NTH,
+	BOX_SIZE_HINT_SIZE_HINT,
 	CHAIN_ADVANCE_BACK_BY_ADVANCE_BACK_BY_A2,
 	CHAIN_ADVANCE_BACK_BY_ADVANCE_BACK_BY_B1,
 	CHAIN_ADVANCE_BY_ADVANCE_BY_A1,
 	CHAIN_ADVANCE_BY_ADVANCE_BY_B2,
 	CHAIN_COUNT_FIRST,
 	CHAIN_COUNT_SECOND,
+	CHAIN_FIND_FIND_A1,
+	CHAIN_FIND_FIND_INNER2,
+	CHAIN_FOLD_FOLD_A1,
+	CHAIN_FOLD_FOLD_B2,
 	CHAIN_LAST_FIRST,
 	CHAIN_LAST_SECOND,
+	CHAIN_NEXT_BACK_NEXT_BACK_B1,
+	CHAIN_NEXT_BACK_NEXT_BACK_INNER2,
 	CHAIN_NEXT_NEXT,
 	CHAIN_NTH_ADVANCE_BY,
 	CHAIN_NTH_BACK_ADVANCE_BACK_BY,
+	CHAIN_NTH_BACK_NEXT_BACK,
 	CHAIN_NTH_BACK_NTH_BACK,
 	CHAIN_NTH_NEXT,
 	CHAIN_NTH_NTH,
+	CHAIN_RFIND_RFIND_B1,
+	CHAIN_RFIND_RFIND_INNER2,
+	CHAIN_RFOLD_RFOLD_A2,
+	CHAIN_RFOLD_RFOLD_B1,
+	CHAIN_SIZE_HINT_SIZE_HINT_A1,
+	CHAIN_SIZE_HINT_SIZE_HINT_A4,
+	CHAIN_SIZE_HINT_SIZE_HINT_B2,
+	CHAIN_SIZE_HINT_SIZE_HINT_B3,
 	CHAIN_TRY_FOLD_TRY_FOLD_A1,
 	CHAIN_TRY_FOLD_TRY_FOLD_B2,
 	CHAIN_TRY_RFOLD_TRY_RFOLD_A2,
 	CHAIN_TRY_RFOLD_TRY_RFOLD_B1,
 	CLONED_FOLD_CLONE,
+	CLONED_IS_EMPTY_IS_EMPTY,
 	CLONED_ITEM_CLONE,
+	CLONED_LEN_LEN,
+	CLONED_NEXT_BACK_NEXT_BACK,
+	CLONED_NEXT_NEXT,
 	CLONED_OPTION_CLONE,
 	CLONED_RFOLD_CLONE,
+	CLONED_SIZE_HINT_SIZE_HINT,
 	CLONED_TRY_FOLD_CLONE,
+	CLONED_TRY_FOLD_TRY_FOLD,
+	CLONED_TRY_RFOLD_TRY_RFOLD,
+	COPIED_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
+	COPIED_ADVANCE_BY_ADVANCE_BY,
 	COPIED_COUNT_SOURCE,
+	COPIED_FOLD_FOLD,
+	COPIED_IS_EMPTY_IS_EMPTY,
 	COPIED_LAST_SOURCE,
+	COPIED_LEN_LEN,
+	COPIED_NEXT_BACK_NEXT_BACK,
+	COPIED_NEXT_NEXT,
 	COPIED_NTH_NTH,
+	COPIED_RFOLD_RFOLD,
+	COPIED_SIZE_HINT_SIZE_HINT,
+	COPIED_TRY_FOLD_TRY_FOLD,
+	COPIED_TRY_RFOLD_TRY_RFOLD,
 	CYCLE_ADVANCE_BY_ADVANCE_BY_ITER1,
+	CYCLE_ADVANCE_BY_ADVANCE_BY_ITER2,
 	CYCLE_ADVANCE_BY_CLONE,
 	CYCLE_NEXT_CLONE,
-	CYCLE_NEXT_NEXT,
+	CYCLE_NEXT_NEXT_ITER1,
+	CYCLE_NEXT_NEXT_ITER2,
 	CYCLE_SIZE_HINT_SIZE_HINT,
 	CYCLE_TRY_FOLD_CLONE,
+	CYCLE_TRY_FOLD_TRY_FOLD_ITER1,
+	CYCLE_TRY_FOLD_TRY_FOLD_ITER2,
+	CYCLE_TRY_FOLD_TRY_FOLD_ITER3,
 	ENUMERATE_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
 	ENUMERATE_ADVANCE_BY_ADVANCE_BY,
 	ENUMERATE_COUNT_SOURCE,
 	ENUMERATE_FOLD_FOLD,
+	ENUMERATE_IS_EMPTY_IS_EMPTY,
 	ENUMERATE_LEN_LEN,
 	ENUMERATE_NEXT_BACK_LEN,
+	ENUMERATE_NEXT_BACK_NEXT_BACK,
 	ENUMERATE_NEXT_NEXT,
 	ENUMERATE_NTH_BACK_LEN,
 	ENUMERATE_NTH_BACK_NTH_BACK,
@@ -54,30 +102,61 @@ import {
 	ENUMERATE_TRY_RFOLD_TRY_RFOLD,
 	EXACT_SIZE_ADVANCE_BACK_BY,
 	EXACT_SIZE_ITERATOR_LEN,
+	FILTER_COUNT_SIZE_HINT,
 	FILTER_FOLD_FOLD,
 	FILTER_MAP_FOLD_FOLD,
+	FILTER_MAP_NEXT_BACK_TRY_RFOLD,
+	FILTER_MAP_NEXT_FIND_MAP,
 	FILTER_MAP_RFOLD_RFOLD,
 	FILTER_MAP_SIZE_HINT_SIZE_HINT,
 	FILTER_MAP_TRY_FOLD_TRY_FOLD,
 	FILTER_MAP_TRY_RFOLD_TRY_RFOLD,
+	FILTER_NEXT_BACK_RFIND,
+	FILTER_NEXT_FIND,
 	FILTER_RFOLD_RFOLD,
 	FILTER_SIZE_HINT_SIZE_HINT,
 	FILTER_TRY_FOLD_TRY_FOLD,
 	FILTER_TRY_RFOLD_TRY_RFOLD,
+	FLATTEN_COMPAT_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
+	FLATTEN_COMPAT_ADVANCE_BY_ADVANCE_BY,
+	FLATTEN_COMPAT_FOLD_FOLD,
+	FLATTEN_COMPAT_NEXT_BACK_NEXT_BACK_B1,
+	FLATTEN_COMPAT_NEXT_BACK_NEXT_BACK_F2,
+	FLATTEN_COMPAT_RFOLD_RFOLD,
+	FLATTEN_COMPAT_TRY_FOLD_TRY_FOLD,
+	FLATTEN_COMPAT_TRY_RFOLD_TRY_RFOLD,
 	FLATTEN_COUNT_INNER,
 	FLATTEN_LAST_INNER,
 	FN_SHIM_NEXT,
+	FN_SHIM_SIZE_HINT,
+	FUSED_IMPL_ADVANCE_BY_ADVANCE_BY,
+	FUSED_IMPL_FIND_FIND,
+	FUSED_IMPL_NEXT_BACK_NEXT_BACK,
+	FUSED_IMPL_NEXT_NEXT,
+	FUSED_IMPL_NTH_BACK_NTH_BACK,
+	FUSED_IMPL_NTH_NTH,
+	FUSED_IMPL_RFIND_RFIND,
+	FUSED_IMPL_TRY_FOLD_TRY_FOLD,
+	FUSED_IMPL_TRY_RFOLD_TRY_RFOLD,
 	FUSE_COUNT_SOURCE,
 	FUSE_FOLD_FOLD,
 	FUSE_IMPL_ADVANCE_BY_ADVANCE_BY,
+	FUSE_IMPL_FIND_FIND,
+	FUSE_IMPL_NEXT_BACK_NEXT_BACK,
+	FUSE_IMPL_NTH_BACK_NTH_BACK,
+	FUSE_IMPL_NTH_NTH,
+	FUSE_IMPL_RFIND_RFIND,
 	FUSE_IMPL_TRY_FOLD_TRY_FOLD,
 	FUSE_IMPL_TRY_RFOLD_TRY_RFOLD,
+	FUSE_IS_EMPTY_IS_EMPTY,
 	FUSE_LAST_SOURCE,
 	FUSE_LEN_LEN,
 	FUSE_RFOLD_RFOLD,
 	FUSE_SIZE_HINT_SIZE_HINT,
 	INSPECT_FOLD_FOLD,
+	INSPECT_IS_EMPTY_IS_EMPTY,
 	INSPECT_LEN_LEN,
+	INSPECT_NEXT_BACK_NEXT_BACK,
 	INSPECT_NEXT_NEXT,
 	INSPECT_RFOLD_RFOLD,
 	INSPECT_SIZE_HINT_SIZE_HINT,
@@ -86,16 +165,22 @@ import {
 	ITERATOR_ADVANCE_BACK_BY_TRY_RFOLD,
 	ITERATOR_ADVANCE_BY_TRY_FOLD,
 	ITERATOR_COUNT_FOLD,
+	ITERATOR_FIND_MAP_TRY_FOLD,
+	ITERATOR_FIND_TRY_FOLD,
+	ITERATOR_IS_EMPTY_LEN,
 	ITERATOR_LAST_FOLD,
 	ITERATOR_LEN_SIZE_HINT,
 	ITERATOR_NTH_ADVANCE_BY,
 	ITERATOR_NTH_BACK_ADVANCE_BACK_BY,
+	ITERATOR_RFIND_TRY_RFOLD,
 	ITERATOR_TRY_FIND_TRY_FOLD,
 	ITERATOR_TRY_FOR_EACH_TRY_FOLD,
 	ITERATOR_TRY_REDUCE_TRY_FOLD,
 	MAP_CLOSURE_CALL,
 	MAP_FOLD_FOLD,
+	MAP_IS_EMPTY_IS_EMPTY,
 	MAP_LEN_LEN,
+	MAP_NEXT_BACK_NEXT_BACK,
 	MAP_NEXT_NEXT,
 	MAP_RFOLD_RFOLD,
 	MAP_SIZE_HINT_SIZE_HINT,
@@ -103,9 +188,12 @@ import {
 	MAP_TRY_RFOLD_TRY_RFOLD,
 	MAP_WHILE_NEXT_NEXT,
 	MAP_WHILE_SIZE_HINT_SIZE_HINT,
+	MAP_WHILE_TRY_FOLD_TRY_FOLD,
 	MUT_REF_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
 	MUT_REF_ADVANCE_BY_ADVANCE_BY,
+	MUT_REF_IS_EMPTY_IS_EMPTY,
 	MUT_REF_LEN_LEN,
+	MUT_REF_NEXT_BACK_NEXT_BACK,
 	MUT_REF_NEXT_NEXT,
 	MUT_REF_NTH_BACK_NTH_BACK,
 	MUT_REF_NTH_NTH,
@@ -116,72 +204,106 @@ import {
 	PEEKABLE_COUNT_SOURCE,
 	PEEKABLE_FOLD_FOLD,
 	PEEKABLE_LAST_SOURCE,
+	PEEKABLE_NEXT_BACK_NEXT_BACK_ITER1,
+	PEEKABLE_NEXT_BACK_NEXT_BACK_ITER2,
 	PEEKABLE_NEXT_IF_EQ,
 	PEEKABLE_NEXT_NEXT,
-	PEEKABLE_NTH_NTH,
+	PEEKABLE_NTH_NTH_ITER1,
+	PEEKABLE_NTH_NTH_ITER2,
 	PEEKABLE_PEEK_NEXT,
-	PEEKABLE_RFOLD_RFOLD,
+	PEEKABLE_RFOLD_RFOLD_ITER1,
+	PEEKABLE_RFOLD_RFOLD_ITER2,
 	PEEKABLE_SIZE_HINT_SIZE_HINT,
 	PEEKABLE_TRY_FOLD_TRY_FOLD,
-	PEEKABLE_TRY_RFOLD_TRY_RFOLD,
+	PEEKABLE_TRY_RFOLD_TRY_RFOLD_ITER1,
+	PEEKABLE_TRY_RFOLD_TRY_RFOLD_ITER2,
 	REPEAT_NEXT_CLONE,
 	REPEAT_NNEXT_CLONE,
 	REV_ADVANCE_BACK_BY_ADVANCE_BY,
 	REV_ADVANCE_BY_ADVANCE_BACK_BY,
+	REV_FIND_RFIND,
 	REV_FOLD_RFOLD,
+	REV_IS_EMPTY_IS_EMPTY,
 	REV_LEN_LEN,
 	REV_NEXT_BACK_NEXT,
 	REV_NEXT_NEXT_BACK,
 	REV_NTH_BACK_NTH,
 	REV_NTH_NTH_BACK,
+	REV_RFIND_FIND,
 	REV_RFOLD_FOLD,
 	REV_SIZE_HINT_SIZE_HINT,
 	REV_TRY_FOLD_TRY_RFOLD,
 	REV_TRY_RFOLD_TRY_FOLD,
 	SCAN_NEXT_NEXT,
 	SCAN_SIZE_HINT_SIZE_HINT,
+	SCAN_TRY_FOLD_TRY_FOLD,
 	SKIP_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
-	SKIP_ADVANCE_BY_ADVANCE_BY,
+	SKIP_ADVANCE_BY_ADVANCE_BY_ITER1,
+	SKIP_ADVANCE_BY_ADVANCE_BY_ITER2,
+	SKIP_COUNT_NTH,
 	SKIP_COUNT_SOURCE,
 	SKIP_FOLD_FOLD,
+	SKIP_FOLD_NTH,
+	SKIP_LAST_NTH,
 	SKIP_LAST_SOURCE,
+	SKIP_NEXT_BACK_NEXT_BACK,
 	SKIP_NEXT_NEXT,
 	SKIP_NEXT_NTH,
-	SKIP_NTH_NTH,
+	SKIP_NTH_BACK_NTH_BACK_ITER1,
+	SKIP_NTH_BACK_NTH_BACK_ITER2,
+	SKIP_NTH_NTH_ITER1,
+	SKIP_NTH_NTH_ITER2,
+	SKIP_NTH_NTH_ITER3,
 	SKIP_SIZE_HINT_SIZE_HINT,
+	SKIP_TRY_FOLD_NTH,
 	SKIP_TRY_FOLD_TRY_FOLD,
+	SKIP_TRY_RFOLD_TRY_RFOLD,
 	SKIP_WHILE_FOLD_FOLD,
+	SKIP_WHILE_NEXT_FIND,
 	SKIP_WHILE_SIZE_HINT_SIZE_HINT,
 	SKIP_WHILE_TRY_FOLD_TRY_FOLD,
 	STEP_BY_BACK_IMPL_NEXT_BACK_NTH_BACK,
 	STEP_BY_BACK_IMPL_NTH_BACK_NTH_BACK,
+	STEP_BY_BACK_IMPL_RFOLD_NTH_BACK,
+	STEP_BY_BACK_IMPL_TRY_RFOLD_NTH_BACK,
 	STEP_BY_IMPL_FOLD_NEXT,
 	STEP_BY_IMPL_FOLD_NTH,
 	STEP_BY_IMPL_NEXT_NTH,
 	STEP_BY_IMPL_NTH_NEXT,
-	STEP_BY_IMPL_NTH_NTH,
+	STEP_BY_IMPL_NTH_NTH_ITER1,
+	STEP_BY_IMPL_NTH_NTH_ITER2,
+	STEP_BY_IMPL_NTH_NTH_ITER3,
 	STEP_BY_IMPL_SIZE_HINT_SIZE_HINT,
 	STEP_BY_IMPL_TRY_FOLD_NEXT,
 	STEP_BY_IMPL_TRY_FOLD_NTH,
+	STEP_BY_NEXT_BACK_INDEX_LEN,
 	TAKE_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
 	TAKE_ADVANCE_BACK_BY_LEN,
 	TAKE_ADVANCE_BY_ADVANCE_BY,
 	TAKE_COUNT_ADVANCE_BY,
+	TAKE_FOR_EACH_TRY_FOLD,
 	TAKE_NEXT_BACK_LEN,
 	TAKE_NEXT_BACK_NTH_BACK,
 	TAKE_NEXT_NEXT,
 	TAKE_NTH_BACK_LEN,
+	TAKE_NTH_BACK_NTH_BACK_ITER1,
+	TAKE_NTH_BACK_NTH_BACK_ITER2,
+	TAKE_NTH_NTH_ITER1,
+	TAKE_NTH_NTH_ITER2,
 	TAKE_RFOLD_LEN,
 	TAKE_RFOLD_NTH_BACK,
 	TAKE_RFOLD_RFOLD,
 	TAKE_SIZE_HINT_SIZE_HINT,
+	TAKE_TRY_FOLD_TRY_FOLD,
 	TAKE_TRY_RFOLD_LEN,
 	TAKE_TRY_RFOLD_NTH_BACK,
 	TAKE_TRY_RFOLD_TRY_RFOLD,
 	TAKE_WHILE_NEXT_NEXT,
 	TAKE_WHILE_SIZE_HINT_SIZE_HINT,
+	TAKE_WHILE_TRY_FOLD_TRY_FOLD,
 	ZIP_GET_UNCHECKED_LEN,
 	ZIP_GET_UNCHECKED_NEXT,
+	ZIP_GET_UNCHECKED_NEXT_BACK,
 	ZIP_IMPL_SIZE_HINT_SIZE_HINT_A1,
 	ZIP_IMPL_SIZE_HINT_SIZE_HINT_B2,
 	ZIP_NEXT_BACK_MISMATCH,
@@ -226,6 +348,8 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   readonly nextBack?: ((iterator: I, at?: Location) => Option<T>) | undefined;
   /** An exact-size iterator that overrides `len` hands its own. */
   readonly len?: ((iterator: I, at?: Location) => P) | undefined;
+  /** One that overrides `is_empty` hands its own. */
+  readonly isEmpty?: ((iterator: I, at?: Location) => boolean) | undefined;
   /** An iterator whose impl writes its own `count`, `last` or `nth` hands it. */
   readonly count?: ((iterator: I, at?: Location) => P) | undefined;
   readonly last?: ((iterator: I, at?: Location) => Option<T>) | undefined;
@@ -348,6 +472,7 @@ export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
   readonly sizeHint?: ErasedCall<[unknown, Location?], [P, Option<P>]> | undefined;
   readonly nextBack?: ErasedCall<[unknown, Location?], Option<T>> | undefined;
   readonly len?: ErasedCall<[unknown, Location?], P> | undefined;
+  readonly isEmpty?: ErasedCall<[unknown, Location?], boolean> | undefined;
   readonly count?: ErasedCall<[unknown, Location?], P> | undefined;
   readonly last?: ErasedCall<[unknown, Location?], Option<T>> | undefined;
   readonly nth?: ErasedCall<[unknown, P, Location?], Option<T>> | undefined;
@@ -462,11 +587,16 @@ export function isDoubleEnded<T>(
   return iterator.nextBack !== Iter.prototype.nextBack;
 }
 
-export function pullBack<T>(iterator: Iter<T>): Option<T> {
+/** `site` placed, where it is one of the library's, as it is called. */
+function placed(site: StdSite | Location | undefined): Location | undefined {
+  return site instanceof StdSite ? stdAt(site) : site;
+}
+
+export function pullBack<T>(iterator: Iter<T>, site?: StdSite | Location): Option<T> {
   if (!isDoubleEnded(iterator)) {
     throw new TypeError("nextBack requires a DoubleEndedIter");
   }
-  return iterator.nextBack();
+  return iterator.nextBack(site);
 }
 
 /**
@@ -562,6 +692,11 @@ export abstract class Iter<T> implements Iterable<T> {
       panic(`assertion \`left == right\` failed\n  left: ${left}\n right: Some(${lower})`, FORMATTED, "report", stdAt(EXACT_SIZE_ITERATOR_LEN));
     }
     return lower;
+  }
+
+  /** `ExactSizeIterator::is_empty`: whether its `len` is none. `_at` is as `sizeHint`'s. */
+  isEmpty(_at?: Location): boolean {
+    return this.len(stdAt(ITERATOR_IS_EMPTY_LEN)) === 0;
   }
 
   /**
@@ -1030,25 +1165,28 @@ export class BoxedIter<T> extends Iter<T> {
     super();
   }
   next(): Option<T> {
-    return this.source.next();
+    return this.source.next(BOX_NEXT_NEXT);
   }
   override nextBack(): Option<T> {
-    return pullBack(this.source);
+    return pullBack(this.source, BOX_NEXT_BACK_NEXT_BACK);
   }
   override sizeHint(): [number, Option<number>] {
-    return this.source.sizeHint();
+    return this.source.sizeHint(stdAt(BOX_SIZE_HINT_SIZE_HINT));
   }
   override len(): number {
-    return this.source.len();
+    return this.source.len(stdAt(BOX_LEN_LEN));
+  }
+  override isEmpty(): boolean {
+    return this.source.isEmpty(stdAt(BOX_IS_EMPTY_IS_EMPTY));
   }
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.source.nth(index, dropItem);
+    return this.source.nth(index, dropItem, stdAt(BOX_NTH_NTH));
   }
   override nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.source.nthBack(index, dropItem);
+    return this.source.nthBack(index, dropItem, stdAt(BOX_NTH_BACK_NTH_BACK));
   }
-  override last(dropItem?: (value: T) => void, at?: Location): Option<T> {
-    return this.source.last(dropItem, at);
+  override last(dropItem?: (value: T) => void): Option<T> {
+    return this.source.last(dropItem, stdAt(BOX_LAST_SOURCE));
   }
   override discard(value: T): undefined {
     return this.source.discard(value);
@@ -1071,13 +1209,16 @@ export class ByRefIter<T> extends Iter<T> {
     return this.source.next(MUT_REF_NEXT_NEXT);
   }
   override nextBack(): Option<T> {
-    return pullBack(this.source);
+    return pullBack(this.source, MUT_REF_NEXT_BACK_NEXT_BACK);
   }
   override sizeHint(): [number, Option<number>] {
     return this.source.sizeHint(stdAt(MUT_REF_SIZE_HINT_SIZE_HINT));
   }
   override len(): number {
     return this.source.len(stdAt(MUT_REF_LEN_LEN));
+  }
+  override isEmpty(): boolean {
+    return this.source.isEmpty(stdAt(MUT_REF_IS_EMPTY_IS_EMPTY));
   }
   override get trustedLen(): boolean {
     return this.source.trustedLen;
@@ -1095,10 +1236,10 @@ export class ByRefIter<T> extends Iter<T> {
     return this.source.nthBack(index, dropItem, stdAt(MUT_REF_NTH_BACK_NTH_BACK));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return folded(this.source.tryFold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value))));
+    return folded(this.source.tryFold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value)), undefined, stdAt(MUT_REF_TRY_FOLD_TRY_FOLD)));
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return folded(this.source.tryRfold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value))));
+    return folded(this.source.tryRfold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value)), stdAt(MUT_REF_TRY_RFOLD_TRY_RFOLD)));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     return this.source.tryFold(initial, folder, undefined, stdAt(MUT_REF_TRY_FOLD_TRY_FOLD));
@@ -1114,10 +1255,6 @@ export class ByRefIter<T> extends Iter<T> {
   }
 }
 
-/** Where a site the runtime hands an impl's own `next` is, placed as it is called. */
-function placed(site: StdSite | Location | undefined): Location | undefined {
-  return site instanceof StdSite ? stdAt(site) : site;
-}
 
 export class RecordIter<I, T> extends Iter<T> {
   constructor(
@@ -1143,6 +1280,10 @@ export class RecordIter<I, T> extends Iter<T> {
   /** The iterator's own `len`, or Rust's: the hint, which must be exact. */
   override len(at?: Location): number {
     return this.record.len === undefined ? super.len() : this.record.len(this.iterator, at);
+  }
+  /** The iterator's own `is_empty`, or Rust's: whether its `len` is none. */
+  override isEmpty(at?: Location): boolean {
+    return this.record.isEmpty === undefined ? super.isEmpty() : this.record.isEmpty(this.iterator, at);
   }
   /**
    * The iterator's own `count`, which takes it, or Rust's. One of the runtime's is its own
@@ -1465,6 +1606,21 @@ export class SuccessorsIter<T> extends Iter<T> {
   }
 }
 
+/** The methods of its source a map calls, each of which Rust's calls at a site of its own. */
+type MapCall = "next" | "nextBack" | "sizeHint" | "len" | "isEmpty" | "fold" | "rfold" | "tryFold" | "tryRfold";
+
+const MAP_CALLS: Readonly<Record<MapCall, StdSite>> = {
+  next: MAP_NEXT_NEXT,
+  nextBack: MAP_NEXT_BACK_NEXT_BACK,
+  sizeHint: MAP_SIZE_HINT_SIZE_HINT,
+  len: MAP_LEN_LEN,
+  isEmpty: MAP_IS_EMPTY_IS_EMPTY,
+  fold: MAP_FOLD_FOLD,
+  rfold: MAP_RFOLD_RFOLD,
+  tryFold: MAP_TRY_FOLD_TRY_FOLD,
+  tryRfold: MAP_TRY_RFOLD_TRY_RFOLD,
+};
+
 export class MapIter<T, U> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
   override get inPlace(): Buffer | undefined {
@@ -1486,19 +1642,26 @@ export class MapIter<T, U> extends Iter<U> {
   remapped(source: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
     return new MapIter(source, mapper, this.trackedMapper, this.called);
   }
-  next(): Option<U> {
-    const value = this.source.next(MAP_NEXT_NEXT);
+  /** Where it calls the source's `call`, which it was called for at `_given`: Rust's `Map`'s site. */
+  protected siteOf(call: MapCall, _given: StdSite | Location | undefined): StdSite | Location | undefined {
+    return MAP_CALLS[call];
+  }
+  next(site?: StdSite | Location): Option<U> {
+    const value = this.source.next(this.siteOf("next", site));
     return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdAt(MAP_CLOSURE_CALL))) : null;
   }
-  override nextBack(): Option<U> {
-    const value = pullBack(this.source);
+  override nextBack(site?: StdSite | Location): Option<U> {
+    const value = pullBack(this.source, this.siteOf("nextBack", site));
     return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdAt(MAP_CLOSURE_CALL))) : null;
   }
-  override sizeHint(): [number, Option<number>] {
-    return this.source.sizeHint(stdAt(MAP_SIZE_HINT_SIZE_HINT));
+  override sizeHint(at?: Location): [number, Option<number>] {
+    return this.source.sizeHint(placed(this.siteOf("sizeHint", at)));
   }
-  override len(): number {
-    return this.source.len(stdAt(MAP_LEN_LEN));
+  override len(at?: Location): number {
+    return this.source.len(placed(this.siteOf("len", at)));
+  }
+  override isEmpty(at?: Location): boolean {
+    return this.source.isEmpty(placed(this.siteOf("isEmpty", at)));
   }
   override get trustedLen(): boolean {
     return this.source.trustedLen;
@@ -1509,27 +1672,27 @@ export class MapIter<T, U> extends Iter<U> {
   override itemAt(index: number): U {
     return this.mapped(this.source.itemAt(index), () => stdAt(CLONED_ITEM_CLONE));
   }
-  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A, _codecs?: FoldCodecs, at?: Location): A {
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_FOLD_CLONE))), undefined, stdAt(MAP_FOLD_FOLD)),
+        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_FOLD_CLONE))), undefined, placed(this.siteOf("fold", at))),
       () => dropClosure(this.mapper),
     );
   }
-  override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+  override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A, at?: Location): A {
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_RFOLD_CLONE))), stdAt(MAP_RFOLD_RFOLD)),
+        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_RFOLD_CLONE))), placed(this.siteOf("rfold", at))),
       () => dropClosure(this.mapper),
     );
   }
-  override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
-    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))), undefined, stdAt(MAP_TRY_FOLD_TRY_FOLD));
+  override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>, _codecs?: FoldCodecs, at?: Location): ControlFlow<B, A> {
+    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))), undefined, placed(this.siteOf("tryFold", at)));
   }
-  override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
-    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))), stdAt(MAP_TRY_RFOLD_TRY_RFOLD));
+  override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> {
+    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))), placed(this.siteOf("tryRfold", at)));
   }
   override drop(): undefined {
     return droppedWith(this.source, this.mapper);
@@ -1544,6 +1707,10 @@ export class CrossedIter<T, U> extends MapIter<T, U> {
   override remapped(source: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
     return new CrossedIter(source, mapper);
   }
+  /** It makes no call of its own: the source is called where it was. */
+  protected override siteOf(_call: MapCall, given: StdSite | Location | undefined): StdSite | Location | undefined {
+    return given;
+  }
   private dropping(dropItem?: (value: U) => void): ((value: T) => void) | undefined {
     return dropItem === undefined ? undefined : (value) => dropItem(this.mapper(value));
   }
@@ -1556,19 +1723,44 @@ export class CrossedIter<T, U> extends MapIter<T, U> {
   override last(dropItem?: (value: U) => void, at?: Location): Option<U> {
     return this.converted(this.source.last(this.dropping(dropItem), at));
   }
-  override nth(index: number, dropItem?: (value: U) => void): Option<U> {
-    return this.converted(this.source.nth(index, this.dropping(dropItem)));
+  override nth(index: number, dropItem?: (value: U) => void, at?: Location): Option<U> {
+    return this.converted(this.source.nth(index, this.dropping(dropItem), at));
   }
-  override nthBack(index: number, dropItem?: (value: U) => void): Option<U> {
-    return this.converted(this.source.nthBack(index, this.dropping(dropItem)));
+  override nthBack(index: number, dropItem?: (value: U) => void, at?: Location): Option<U> {
+    return this.converted(this.source.nthBack(index, this.dropping(dropItem), at));
   }
-  override advanceBy(count: number, dropItem?: (value: U) => void): number {
-    return this.source.advanceBy(count, this.dropping(dropItem));
+  override advanceBy(count: number, dropItem?: (value: U) => void, at?: Location): number {
+    return this.source.advanceBy(count, this.dropping(dropItem), at);
   }
-  override advanceBackBy(count: number, dropItem?: (value: U) => void): number {
-    return this.source.advanceBackBy(count, this.dropping(dropItem));
+  override advanceBackBy(count: number, dropItem?: (value: U) => void, at?: Location): number {
+    return this.source.advanceBackBy(count, this.dropping(dropItem), at);
   }
 }
+
+const COPIED_CALLS: Readonly<Record<MapCall, StdSite>> = {
+  next: COPIED_NEXT_NEXT,
+  nextBack: COPIED_NEXT_BACK_NEXT_BACK,
+  sizeHint: COPIED_SIZE_HINT_SIZE_HINT,
+  len: COPIED_LEN_LEN,
+  isEmpty: COPIED_IS_EMPTY_IS_EMPTY,
+  fold: COPIED_FOLD_FOLD,
+  rfold: COPIED_RFOLD_RFOLD,
+  tryFold: COPIED_TRY_FOLD_TRY_FOLD,
+  tryRfold: COPIED_TRY_RFOLD_TRY_RFOLD,
+};
+
+/** Rust's `Cloned` folds through a `map` of what it clones, whose sites its folds are. */
+const CLONED_CALLS: Readonly<Record<MapCall, StdSite>> = {
+  next: CLONED_NEXT_NEXT,
+  nextBack: CLONED_NEXT_BACK_NEXT_BACK,
+  sizeHint: CLONED_SIZE_HINT_SIZE_HINT,
+  len: CLONED_LEN_LEN,
+  isEmpty: CLONED_IS_EMPTY_IS_EMPTY,
+  fold: MAP_FOLD_FOLD,
+  rfold: MAP_RFOLD_RFOLD,
+  tryFold: CLONED_TRY_FOLD_TRY_FOLD,
+  tryRfold: CLONED_TRY_RFOLD_TRY_RFOLD,
+};
 
 /**
  * `copied`: a map that copies each item, which counts and takes the last and the `n`th of what
@@ -1577,6 +1769,16 @@ export class CrossedIter<T, U> extends MapIter<T, U> {
 export class CopiedIter<T> extends MapIter<T, T> {
   override remapped(source: Iter<T>, mapper: (value: T) => T): MapIter<T, T> {
     return new CopiedIter(source, mapper);
+  }
+  protected override siteOf(call: MapCall): StdSite {
+    return COPIED_CALLS[call];
+  }
+  /** As Rust's: the source skips what it copies, which Copy items leave nothing of to drop. */
+  override advanceBy(count: number, dropItem?: (value: T) => void): number {
+    return this.source.advanceBy(count, dropItem, stdAt(COPIED_ADVANCE_BY_ADVANCE_BY));
+  }
+  override advanceBackBy(count: number, dropItem?: (value: T) => void): number {
+    return this.source.advanceBackBy(count, dropItem, stdAt(COPIED_ADVANCE_BACK_BY_ADVANCE_BACK_BY));
   }
   override count(dropItem?: (value: T) => void): number {
     return this.source.count(dropItem, stdAt(COPIED_COUNT_SOURCE));
@@ -1606,6 +1808,9 @@ export class ClonedIter<T> extends MapIter<T, T> {
   override remapped(source: Iter<T>): MapIter<T, T> {
     return new ClonedIter(source, this.cloneRecord);
   }
+  protected override siteOf(call: MapCall): StdSite {
+    return CLONED_CALLS[call];
+  }
 }
 
 /** `filter`: its `next` is the source's `find`. */
@@ -1628,22 +1833,17 @@ export class FilterIter<T> extends Iter<T> {
   override sizeHint(): [number, Option<number>] {
     return [0, this.source.sizeHint(stdAt(FILTER_SIZE_HINT_SIZE_HINT))[1]];
   }
+  /** As Rust's: the source's `find`. */
   next(): Option<T> {
-    return found(this.source.tryFold<undefined, T>(undefined, (_unit, value) => {
-      if (this.passes(value)) return stop(value);
-      this.discard(value);
-      return proceed(undefined);
-    }));
+    return findOf(this.source, this.predicate, stdAt(FILTER_NEXT_FIND), (value) => this.discard(value));
   }
+  /** As Rust's: the source's `rfind`. */
   override nextBack(): Option<T> {
-    return found(this.source.tryRfold<undefined, T>(undefined, (_unit, value) => {
-      if (this.passes(value)) return stop(value);
-      this.discard(value);
-      return proceed(undefined);
-    }));
+    return rfindOf(this.source, this.predicate, stdAt(FILTER_NEXT_BACK_RFIND), (value) => this.discard(value));
   }
-  /** As Rust's: a sum of whether each item passes. */
+  /** As Rust's: a sum of whether each item passes, after it reads the source's bound. */
   override count(): number {
+    this.source.sizeHint(stdAt(FILTER_COUNT_SIZE_HINT));
     return this.source.fold(0, (counted, value) => {
       const passing = this.passes(value);
       this.discard(value);
@@ -1703,6 +1903,31 @@ export function found<T>(flow: ControlFlow<T, undefined>): Option<T> {
   return flow.tag === "Break" ? some(flow[0]) : null;
 }
 
+/**
+ * `find` of `source`: its own, called at `at`, or Rust's default, a `try_fold` that gives each
+ * item that fails the test, or that a panic of the test meets, to `release`.
+ */
+export function findOf<T>(source: Iter<T>, predicate: (value: T) => boolean, at: Location | undefined, release: (value: T) => void): Option<T> {
+  const own = source.ownFind(predicate, at);
+  if (own !== undefined) return own;
+  return found(source.tryFold<undefined, T>(undefined, (_unit, value) => {
+    if (lend(value, release, predicate)) return stop(value);
+    release(value);
+    return proceed(undefined);
+  }, undefined, stdAt(ITERATOR_FIND_TRY_FOLD)));
+}
+
+/** `rfind` of `source`, as `findOf` is its `find`. */
+export function rfindOf<T>(source: Iter<T>, predicate: (value: T) => boolean, at: Location | undefined, release: (value: T) => void): Option<T> {
+  const own = source.ownRfind(predicate, at);
+  if (own !== undefined) return own;
+  return found(source.tryRfold<undefined, T>(undefined, (_unit, value) => {
+    if (lend(value, release, predicate)) return stop(value);
+    release(value);
+    return proceed(undefined);
+  }, stdAt(ITERATOR_RFIND_TRY_RFOLD)));
+}
+
 /** `filter_map`: its `next` is the source's `find_map`. */
 export class FilterMapIter<T, U> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
@@ -1718,17 +1943,20 @@ export class FilterMapIter<T, U> extends Iter<U> {
   override sizeHint(): [number, Option<number>] {
     return [0, this.source.sizeHint(stdAt(FILTER_MAP_SIZE_HINT_SIZE_HINT))[1]];
   }
+  /** As Rust's: the source's `find_map`, its own where it has one. */
   next(): Option<U> {
+    const own = this.source.ownFindMap(this.mapper, stdAt(FILTER_MAP_NEXT_FIND_MAP));
+    if (own !== undefined) return own;
     return found(this.source.tryFold<undefined, U>(undefined, (_unit, value) => {
       const mapped = this.mapper(value);
       return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
-    }));
+    }, undefined, stdAt(ITERATOR_FIND_MAP_TRY_FOLD)));
   }
   override nextBack(): Option<U> {
     return found(this.source.tryRfold<undefined, U>(undefined, (_unit, value) => {
       const mapped = this.mapper(value);
       return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
-    }));
+    }, stdAt(FILTER_MAP_NEXT_BACK_TRY_RFOLD)));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
     // Rust moves the closure into the fold, which drops it once the fold returns.
@@ -1798,7 +2026,7 @@ export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[
   }
   /** As Rust's: the index is what is counted and what is left once the item is taken. */
   override nextBack(): Option<[C, T]> {
-    const value = pullBack(this.source);
+    const value = pullBack(this.source, ENUMERATE_NEXT_BACK_NEXT_BACK);
     if (!isPresent(value)) return null;
     return some<[C, T]>([this.counted(this.index + this.source.len(stdAt(ENUMERATE_NEXT_BACK_LEN))), unwrapSome(value)]);
   }
@@ -1827,6 +2055,9 @@ export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[
   }
   override len(): number {
     return this.source.len(stdAt(ENUMERATE_LEN_LEN));
+  }
+  override isEmpty(): boolean {
+    return this.source.isEmpty(stdAt(ENUMERATE_IS_EMPTY_IS_EMPTY));
   }
   override get trustedLen(): boolean {
     return this.source.trustedLen;
@@ -1994,23 +2225,24 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
     let leftLength = this.left.len(stdAt(ZIP_GET_UNCHECKED_LEN));
     let rightLength = this.right.len(stdAt(ZIP_GET_UNCHECKED_LEN));
     while (leftLength > rightLength) {
-      const extra = pullBack(this.left);
+      const extra = pullBack(this.left, ZIP_GET_UNCHECKED_NEXT_BACK);
       if (isPresent(extra)) this.left.release(unwrapSome(extra), this.dropLeft);
       leftLength -= 1;
     }
     while (rightLength > leftLength) {
-      const extra = pullBack(this.right);
+      const extra = pullBack(this.right, ZIP_GET_UNCHECKED_NEXT_BACK);
       if (isPresent(extra)) this.right.discard(unwrapSome(extra));
       rightLength -= 1;
     }
-    const left = pullBack(this.left);
-    const right = pullBack(this.right);
+    const left = pullBack(this.left, ZIP_GET_UNCHECKED_NEXT_BACK);
+    const right = pullBack(this.right, ZIP_GET_UNCHECKED_NEXT_BACK);
     if (isPresent(left) && isPresent(right)) return some([unwrapSome(left), unwrapSome(right)]);
     if (!isPresent(left) && !isPresent(right)) return null;
     return panic("internal error: entered unreachable code", LITERAL, "report", stdAt(ZIP_NEXT_BACK_MISMATCH));
   }
-  override len(): number {
-    return this.positional ? this.length - this.index : Math.min(this.left.len(), this.right.len());
+  // Rust's `Zip` keeps the default `len`, which reads its `size_hint` and so each side's.
+  override len(at?: Location): number {
+    return this.positional ? this.length - this.index : super.len(at);
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: [T, U]) => A): A {
     if (!reads(this.left.access, "positional") || !reads(this.right.access, "positional")) {
@@ -2051,8 +2283,10 @@ export class ChainIter<T> extends Iter<T> {
     return this.trusted;
   }
   override sizeHint(): [number, Option<number>] {
-    const first = this.first?.sizeHint() ?? null;
-    const second = this.second?.sizeHint() ?? null;
+    // Each side's at the arm of Rust's `match` that reads it: both, or the one left.
+    const both = this.first !== null && this.second !== null;
+    const first = this.first?.sizeHint(stdAt(both ? CHAIN_SIZE_HINT_SIZE_HINT_A1 : CHAIN_SIZE_HINT_SIZE_HINT_A4)) ?? null;
+    const second = this.second?.sizeHint(stdAt(both ? CHAIN_SIZE_HINT_SIZE_HINT_B2 : CHAIN_SIZE_HINT_SIZE_HINT_B3)) ?? null;
     if (first === null) return second ?? [0, some(0)];
     if (second === null) return first;
     const upper = first[1] === null || second[1] === null
@@ -2071,6 +2305,28 @@ export class ChainIter<T> extends Iter<T> {
     this.second = null;
     ended?.drop();
   }
+  /** As Rust's: the first side's `find`, which ends it where it finds nothing, then the second's. */
+  override ownFind(predicate: (value: T) => boolean): Option<T> {
+    const first = this.first;
+    if (first !== null) {
+      const value = findOf(first, predicate, stdAt(CHAIN_FIND_FIND_A1), (item) => first.release(item));
+      if (isPresent(value)) return value;
+      this.endFirst();
+    }
+    const second = this.second;
+    return second === null ? null : findOf(second, predicate, stdAt(CHAIN_FIND_FIND_INNER2), (item) => second.release(item));
+  }
+  /** As Rust's: the second side's `rfind`, which ends it where it finds nothing, then the first's. */
+  override ownRfind(predicate: (value: T) => boolean): Option<T> {
+    const second = this.second;
+    if (second !== null) {
+      const value = rfindOf(second, predicate, stdAt(CHAIN_RFIND_RFIND_B1), (item) => second.release(item));
+      if (isPresent(value)) return value;
+      this.endSecond();
+    }
+    const first = this.first;
+    return first === null ? null : rfindOf(first, predicate, stdAt(CHAIN_RFIND_RFIND_INNER2), (item) => first.release(item));
+  }
   next(): Option<T> {
     if (this.first !== null) {
       const value = this.first.next(FN_SHIM_NEXT);
@@ -2081,11 +2337,11 @@ export class ChainIter<T> extends Iter<T> {
   }
   override nextBack(): Option<T> {
     if (this.second !== null) {
-      const value = pullBack(this.second);
+      const value = pullBack(this.second, CHAIN_NEXT_BACK_NEXT_BACK_B1);
       if (isPresent(value)) return value;
       this.endSecond();
     }
-    return this.first === null ? null : pullBack(this.first);
+    return this.first === null ? null : pullBack(this.first, CHAIN_NEXT_BACK_NEXT_BACK_INNER2);
   }
   override count(dropItem?: (value: T) => void): number {
     const first = this.first;
@@ -2146,7 +2402,7 @@ export class ChainIter<T> extends Iter<T> {
     if (this.second !== null) {
       const left = this.second.advanceBackBy(wanted, dropItem, stdAt(CHAIN_NTH_BACK_ADVANCE_BACK_BY));
       if (left === 0) {
-        const value = pullBack(this.second);
+        const value = pullBack(this.second, CHAIN_NTH_BACK_NEXT_BACK);
         if (isPresent(value)) return value;
         wanted = 0;
       } else {
@@ -2161,16 +2417,16 @@ export class ChainIter<T> extends Iter<T> {
     const second = this.second;
     this.first = null;
     this.second = null;
-    const accumulated = owningRest(second, () => (first === null ? initial : first.fold(initial, folder)));
-    return second === null ? accumulated : second.fold(accumulated, folder);
+    const accumulated = owningRest(second, () => (first === null ? initial : first.fold(initial, folder, undefined, stdAt(CHAIN_FOLD_FOLD_A1))));
+    return second === null ? accumulated : second.fold(accumulated, folder, undefined, stdAt(CHAIN_FOLD_FOLD_B2));
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     const first = this.first;
     const second = this.second;
     this.first = null;
     this.second = null;
-    const accumulated = owningRest(first, () => (second === null ? initial : second.rfold(initial, folder)));
-    return first === null ? accumulated : first.rfold(accumulated, folder);
+    const accumulated = owningRest(first, () => (second === null ? initial : second.rfold(initial, folder, stdAt(CHAIN_RFOLD_RFOLD_B1))));
+    return first === null ? accumulated : first.rfold(accumulated, folder, stdAt(CHAIN_RFOLD_RFOLD_A2));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     let accumulated = initial;
@@ -2191,9 +2447,6 @@ export class ChainIter<T> extends Iter<T> {
       this.endSecond();
     }
     return this.first === null ? proceed(accumulated) : this.first.tryRfold(accumulated, folder, stdAt(CHAIN_TRY_RFOLD_TRY_RFOLD_A2));
-  }
-  override len(): number {
-    return (this.first?.len() ?? 0) + (this.second?.len() ?? 0);
   }
   override discard(value: T): undefined {
     return (this.first ?? this.second)?.discard(value);
@@ -2247,14 +2500,31 @@ export class TakeIter<T> extends Iter<T> {
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
     if (this.remaining > index) {
       this.remaining -= index + 1;
-      return this.source.nth(index, dropItem);
+      return this.source.nth(index, dropItem, stdAt(TAKE_NTH_NTH_ITER2));
     }
     if (this.remaining > 0) {
-      const last = this.source.nth(this.remaining - 1, dropItem);
+      const last = this.source.nth(this.remaining - 1, dropItem, stdAt(TAKE_NTH_NTH_ITER1));
       if (isPresent(last)) this.release(unwrapSome(last), dropItem);
       this.remaining = 0;
     }
     return null;
+  }
+  /**
+   * As Rust's `for_each`, of a source not read by position: one `try_fold` of the source that
+   * counts down what is left to take, and the take dropped after.
+   */
+  override ownForEach(visitor: (value: T) => void): boolean {
+    if (this.source.access === "coercible") return false;
+    const remaining = this.remaining;
+    owning(this, () => {
+      if (remaining === 0) return;
+      this.source.tryFold<number, undefined>(remaining - 1, (more, value) => {
+        visitor(value);
+        return more === 0 ? stop(undefined) : proceed(more - 1);
+      }, undefined, stdAt(TAKE_FOR_EACH_TRY_FOLD));
+    });
+    this.drop();
+    return true;
   }
   override count(dropItem?: (value: T) => void): number {
     if (this.remaining === 0) {
@@ -2278,7 +2548,7 @@ export class TakeIter<T> extends Iter<T> {
       const result = folder(accumulated, value);
       if (this.remaining === 0) return stop(result);
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
-    });
+    }, undefined, stdAt(TAKE_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   /** Over an iterator read by position, the items before the end it takes to are read so. */
@@ -2313,10 +2583,10 @@ export class TakeIter<T> extends Iter<T> {
     if (this.remaining > index) {
       const skipped = saturatingSub(length, this.remaining) + index;
       this.remaining -= index + 1;
-      return this.source.nthBack(skipped, dropItem);
+      return this.source.nthBack(skipped, dropItem, stdAt(TAKE_NTH_BACK_NTH_BACK_ITER2));
     }
     if (length > 0) {
-      const last = this.source.nthBack(length - 1, dropItem);
+      const last = this.source.nthBack(length - 1, dropItem, stdAt(TAKE_NTH_BACK_NTH_BACK_ITER1));
       if (isPresent(last)) this.release(unwrapSome(last), dropItem);
     }
     return null;
@@ -2410,48 +2680,48 @@ export class SkipIter<T> extends Iter<T> {
     return this.source.nth(skipped, this.glue, stdAt(SKIP_NEXT_NTH));
   }
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
-    if (this.skipping <= 0) return this.source.nth(index, dropItem, stdAt(SKIP_NTH_NTH));
+    if (this.skipping <= 0) return this.source.nth(index, dropItem, stdAt(SKIP_NTH_NTH_ITER2));
     const skipped = this.skipping;
     this.skipping = 0;
     const reached = skipped + index;
     if (reached >= USIZE_MAX) {
-      const passed = this.source.nth(skipped - 1, this.glue, stdAt(SKIP_NTH_NTH));
+      const passed = this.source.nth(skipped - 1, this.glue, stdAt(SKIP_NTH_NTH_ITER3));
       if (!isPresent(passed)) return null;
       this.discard(unwrapSome(passed));
-      return this.source.nth(index, dropItem, stdAt(SKIP_NTH_NTH));
+      return this.source.nth(index, dropItem, stdAt(SKIP_NTH_NTH_ITER1));
     }
-    return this.source.nth(reached, this.glue, stdAt(SKIP_NTH_NTH));
+    return this.source.nth(reached, this.glue, stdAt(SKIP_NTH_NTH_ITER1));
   }
-  /** Steps past what it skips, as `nth(n - 1)` does: whether the source had that many. */
-  private skipped(): boolean {
+  /** Steps past what it skips, as `nth(n - 1)` does at `site`: whether the source had that many. */
+  private skipped(site: StdSite): boolean {
     if (this.skipping <= 0) return true;
-    const passed = this.source.nth(this.skipping - 1, this.glue);
+    const passed = this.source.nth(this.skipping - 1, this.glue, stdAt(site));
     if (!isPresent(passed)) return false;
     this.discard(unwrapSome(passed));
     return true;
   }
   override count(dropItem?: (value: T) => void): number {
-    if (!owning(this, () => this.skipped())) {
+    if (!owning(this, () => this.skipped(SKIP_COUNT_NTH))) {
       this.drop();
       return 0;
     }
     return this.source.count(dropItem, stdAt(SKIP_COUNT_SOURCE));
   }
   override last(dropItem?: (value: T) => void): Option<T> {
-    if (!owning(this, () => this.skipped())) {
+    if (!owning(this, () => this.skipped(SKIP_LAST_NTH))) {
       this.drop();
       return null;
     }
     return this.source.last(dropItem, stdAt(SKIP_LAST_SOURCE));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
-    const passing = this.skipped();
+    const passing = this.skipped(SKIP_TRY_FOLD_NTH);
     this.skipping = 0;
     if (!passing) return proceed(initial);
     return this.source.tryFold(initial, folder, undefined, stdAt(SKIP_TRY_FOLD_TRY_FOLD));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    if (!owning(this, () => this.skipped())) {
+    if (!owning(this, () => this.skipped(SKIP_FOLD_NTH))) {
       this.drop();
       return initial;
     }
@@ -2461,21 +2731,21 @@ export class SkipIter<T> extends Iter<T> {
     if (this.skipping > 0 && count === 0) return 0;
     const skipped = this.skipping;
     const wanted = saturatingAdd(skipped, count);
-    const left = this.source.advanceBy(wanted, dropItem ?? this.glue, stdAt(SKIP_ADVANCE_BY_ADVANCE_BY));
+    const left = this.source.advanceBy(wanted, dropItem ?? this.glue, stdAt(SKIP_ADVANCE_BY_ADVANCE_BY_ITER1));
     const advanced = wanted - left;
     let unmet = count - saturatingSub(advanced, skipped);
     this.skipping = saturatingSub(this.skipping, advanced);
-    if (left === 0 && unmet > 0) unmet = this.source.advanceBy(unmet, dropItem, stdAt(SKIP_ADVANCE_BY_ADVANCE_BY));
+    if (left === 0 && unmet > 0) unmet = this.source.advanceBy(unmet, dropItem, stdAt(SKIP_ADVANCE_BY_ADVANCE_BY_ITER2));
     return unmet;
   }
   override nextBack(): Option<T> {
-    return this.len() > 0 ? pullBack(this.source) : null;
+    return this.len() > 0 ? pullBack(this.source, SKIP_NEXT_BACK_NEXT_BACK) : null;
   }
   override nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
     const length = this.len();
-    if (index < length) return this.source.nthBack(index, dropItem);
+    if (index < length) return this.source.nthBack(index, dropItem, stdAt(SKIP_NTH_BACK_NTH_BACK_ITER2));
     if (length > 0) {
-      const last = this.source.nthBack(length - 1, dropItem);
+      const last = this.source.nthBack(length - 1, dropItem, stdAt(SKIP_NTH_BACK_NTH_BACK_ITER1));
       if (isPresent(last)) this.release(unwrapSome(last), dropItem);
     }
     return null;
@@ -2488,7 +2758,7 @@ export class SkipIter<T> extends Iter<T> {
       const result = folder(accumulated, value);
       if (left === 0) return stop(result);
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
-    });
+    }, stdAt(SKIP_TRY_RFOLD_TRY_RFOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
@@ -2549,7 +2819,7 @@ export class TakeWhileIter<T> extends Iter<T> {
       }
       const result = folder(accumulated, value);
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
-    });
+    }, undefined, stdAt(TAKE_WHILE_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   override discard(value: T): undefined {
@@ -2579,15 +2849,14 @@ export class SkipWhileIter<T> extends Iter<T> {
   override sizeHint(): [number, Option<number>] {
     return [0, this.source.sizeHint(stdAt(SKIP_WHILE_SIZE_HINT_SIZE_HINT))[1]];
   }
+  /** As Rust's: the source's `find` of the first item not skipped. */
   next(): Option<T> {
-    return found(this.source.tryFold<undefined, T>(undefined, (_unit, value) => {
-      if (!this.skipping || !lend(value, (held) => this.discard(held), this.predicate)) {
-        this.skipping = false;
-        return stop(value);
-      }
-      this.discard(value);
-      return proceed(undefined);
-    }));
+    const first = (value: T): boolean => {
+      if (this.skipping && this.predicate(value)) return false;
+      this.skipping = false;
+      return true;
+    };
+    return findOf(this.source, first, stdAt(SKIP_WHILE_NEXT_FIND), (value) => this.discard(value));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     let accumulated = initial;
@@ -2653,7 +2922,7 @@ export class MapWhileIter<T, U> extends Iter<U> {
       if (!isPresent(mapped)) return stop(proceed(accumulated));
       const result = folder(accumulated, unwrapSome(mapped));
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
-    });
+    }, undefined, stdAt(MAP_WHILE_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   override drop(): undefined {
@@ -2686,7 +2955,10 @@ export class StepByIter<T> extends Iter<T> {
     this.first = false;
     return this.source.nth(skipped, this.dropItem, stdAt(STEP_BY_IMPL_NEXT_NTH));
   }
-  /** As Rust's: the first item, then one `nth` of the source as far as a `usize` reaches. */
+  /**
+   * As Rust's: the first item, then one `nth` of the source where the items it passes fit a
+   * `usize`, and where they do not, as many as Rust's splits them into.
+   */
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
     let wanted = index;
     if (this.first) {
@@ -2697,8 +2969,39 @@ export class StepByIter<T> extends Iter<T> {
       this.release(unwrapSome(first), dropItem);
       wanted -= 1;
     }
+    const glue = this.dropItem ?? dropItem;
     const reached = (wanted + 1) * this.step - 1;
-    return this.source.nth(reached, this.dropItem ?? dropItem, stdAt(STEP_BY_IMPL_NTH_NTH));
+    if (wanted < USIZE_MAX && reached < 2 ** 53) return this.source.nth(reached, glue, stdAt(STEP_BY_IMPL_NTH_NTH_ITER1));
+    const most = (1n << 64n) - 1n;
+    const held = (value: bigint) => (value === most ? USIZE_MAX : Number(value));
+    let count = wanted >= USIZE_MAX ? most : BigInt(wanted);
+    let step = BigInt(this.step);
+    if (count === most) {
+      const passed = this.source.nth(this.step - 1, glue, stdAt(STEP_BY_IMPL_NTH_NTH_ITER2));
+      if (!isPresent(passed)) return null;
+      this.release(unwrapSome(passed), glue);
+    } else {
+      count += 1n;
+    }
+    for (;;) {
+      const product = count * step;
+      if (product <= most) return this.source.nth(held(product - 1n), glue, stdAt(STEP_BY_IMPL_NTH_NTH_ITER1));
+      const countParts = most / count;
+      const stepParts = most / step;
+      const byCount = countParts * count;
+      const byStep = stepParts * step;
+      let passing: bigint;
+      if (byCount > byStep) {
+        step -= countParts;
+        passing = byCount;
+      } else {
+        count -= stepParts;
+        passing = byStep;
+      }
+      const passed = this.source.nth(held(passing - 1n), glue, stdAt(STEP_BY_IMPL_NTH_NTH_ITER3));
+      if (!isPresent(passed)) return null;
+      this.release(unwrapSome(passed), glue);
+    }
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     let accumulated = initial;
@@ -2730,7 +3033,7 @@ export class StepByIter<T> extends Iter<T> {
   }
   /** Where the source's last item it gives is, from the back. */
   private backIndex(): number {
-    const remainder = this.source.len() % this.step;
+    const remainder = this.source.len(stdAt(STEP_BY_NEXT_BACK_INDEX_LEN)) % this.step;
     if (this.first) return remainder === 0 ? this.step - 1 : remainder - 1;
     return remainder;
   }
@@ -2746,7 +3049,7 @@ export class StepByIter<T> extends Iter<T> {
     if (!isPresent(last)) return proceed(initial);
     const flow = folder(initial, unwrapSome(last));
     if (flow.tag === "Break") return flow;
-    return new FromFnIter(() => this.source.nthBack(this.step - 1, this.dropItem)).tryFold(flow[0], folder);
+    return new FromFnIter(() => this.source.nthBack(this.step - 1, this.dropItem, stdAt(STEP_BY_BACK_IMPL_TRY_RFOLD_NTH_BACK))).tryFold(flow[0], folder);
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     const last = owning(this, () => this.nextBack());
@@ -2756,7 +3059,7 @@ export class StepByIter<T> extends Iter<T> {
     }
     const item = unwrapSome(last);
     const accumulated = owning(this, () => folder(initial, item));
-    const result = owning(this, () => new FromFnIter(() => this.source.nthBack(this.step - 1, this.dropItem)).fold(accumulated, folder));
+    const result = owning(this, () => new FromFnIter(() => this.source.nthBack(this.step - 1, this.dropItem, stdAt(STEP_BY_BACK_IMPL_RFOLD_NTH_BACK))).fold(accumulated, folder));
     this.drop();
     return result;
   }
@@ -2767,9 +3070,6 @@ export class StepByIter<T> extends Iter<T> {
   }
   override drop(): undefined {
     return this.source.drop();
-  }
-  override len(): number {
-    return this.sizeHint()[0];
   }
 }
 
@@ -2789,6 +3089,17 @@ export class RevIter<T> extends Iter<T> {
   }
   override len(): number {
     return this.source.len(stdAt(REV_LEN_LEN));
+  }
+  override isEmpty(): boolean {
+    return this.source.isEmpty(stdAt(REV_IS_EMPTY_IS_EMPTY));
+  }
+  /** As Rust's: `find` is the source's `rfind`, which Rust's `Rev` overrides its own with. */
+  override ownFind(predicate: (value: T) => boolean): Option<T> {
+    return rfindOf(this.source, predicate, stdAt(REV_FIND_RFIND), (value) => this.source.release(value));
+  }
+  /** As Rust's: `rfind` is the source's `find`. */
+  override ownRfind(predicate: (value: T) => boolean): Option<T> {
+    return findOf(this.source, predicate, stdAt(REV_RFIND_FIND), (value) => this.source.release(value));
   }
   override get trustedLen(): boolean {
     return this.source.trustedLen;
@@ -2847,6 +3158,13 @@ export class Flattening<S, T> extends Iter<T> {
   private get oneShot(): boolean {
     return this.holds.kind === "atMostOne";
   }
+  /**
+   * Where Rust's `Fuse` calls the source: of its impl for a source Rust knows to be fused, or the
+   * other. A `flat_map`'s source is its `Map`, which hands its own sites to what it maps.
+   */
+  private fuseSite(fused: StdSite, other: StdSite): StdSite {
+    return this.end === "keeps" ? fused : other;
+  }
   /** An item of the source made an iterator. */
   private inner(value: S): Iter<T> {
     return from(this.into(value), this.dropInner);
@@ -2861,7 +3179,9 @@ export class Flattening<S, T> extends Iter<T> {
   /** The source's next item, through its fuse. */
   private pull(back: boolean): Option<S> {
     if (this.source === null) return null;
-    const value = back ? pullBack(this.source) : this.source.next();
+    const value = back
+      ? pullBack(this.source, this.fuseSite(FUSED_IMPL_NEXT_BACK_NEXT_BACK, FUSE_IMPL_NEXT_BACK_NEXT_BACK))
+      : this.source.next(this.fuseSite(FUSED_IMPL_NEXT_NEXT, FN_SHIM_NEXT));
     if (isPresent(value) || this.end === "keeps") return value;
     const ended = this.source;
     this.source = null;
@@ -2869,25 +3189,30 @@ export class Flattening<S, T> extends Iter<T> {
     droppedWith(ended, this.into);
     return value;
   }
-  /** The next item of the inner iterator at the front or the back, from its front or its back; it is dropped once it ends. */
+  /**
+   * The next item of the inner iterator at the front or the back, from its front or its back; it
+   * is dropped once it ends. Rust steps one from the front through `Iterator::next`'s shim.
+   */
   private stepInner(slot: "front" | "back", fromBack: boolean): Option<T> {
     const iterator = this[slot];
     if (iterator === null) return null;
-    const value = fromBack ? pullBack(iterator) : iterator.next();
+    const back = slot === "back" ? FLATTEN_COMPAT_NEXT_BACK_NEXT_BACK_B1 : FLATTEN_COMPAT_NEXT_BACK_NEXT_BACK_F2;
+    const value = fromBack ? pullBack(iterator, back) : iterator.next(FN_SHIM_NEXT);
     if (isPresent(value)) return value;
     this[slot] = null;
     iterator.drop();
     return value;
   }
   override sizeHint(): [number, Option<number>] {
-    const [sourceLower, sourceUpper] = this.source?.sizeHint() ?? [0, some(0)];
+    const [sourceLower, sourceUpper] = this.source?.sizeHint(stdAt(FUSE_SIZE_HINT_SIZE_HINT)) ?? [0, some(0)];
     if (this.holds.kind === "atMostOne") {
       if (this.holds.size === 0) return [0, some(0)];
       if (this.holds.size === 1) return [sourceLower, sourceUpper];
       return [0, sourceUpper];
     }
-    const [frontLower, frontUpper] = this.front?.sizeHint() ?? [0, some(0)];
-    const [backLower, backUpper] = this.back?.sizeHint() ?? [0, some(0)];
+    // Rust reads each through `U::size_hint`, called by its shim.
+    const [frontLower, frontUpper] = this.front?.sizeHint(stdAt(FN_SHIM_SIZE_HINT)) ?? [0, some(0)];
+    const [backLower, backUpper] = this.back?.sizeHint(stdAt(FN_SHIM_SIZE_HINT)) ?? [0, some(0)];
     const lower = saturatingAdd(frontLower, backLower);
     const inner = frontUpper === null || backUpper === null
       ? null
@@ -2954,7 +3279,7 @@ export class Flattening<S, T> extends Iter<T> {
         const iterator = this.inner(value);
         this.front = iterator;
         return step(folding, iterator);
-      });
+      }, undefined, stdAt(this.fuseSite(FUSED_IMPL_TRY_FOLD_TRY_FOLD, FUSE_IMPL_TRY_FOLD_TRY_FOLD)));
       if (flow.tag === "Break") return flow;
       accumulated = flow[0];
     }
@@ -2980,7 +3305,7 @@ export class Flattening<S, T> extends Iter<T> {
         const iterator = this.inner(value);
         this.back = iterator;
         return step(folding, iterator);
-      });
+      }, stdAt(this.fuseSite(FUSED_IMPL_TRY_RFOLD_TRY_RFOLD, FUSE_IMPL_TRY_RFOLD_TRY_RFOLD)));
       if (flow.tag === "Break") return flow;
       accumulated = flow[0];
     }
@@ -3016,7 +3341,7 @@ export class Flattening<S, T> extends Iter<T> {
       const before = accumulated;
       accumulated = owning(this, () =>
         withCleanup(
-          () => source.fold(before, (folding, value) => step(folding, this.inner(value))),
+          () => source.fold(before, (folding, value) => step(folding, this.inner(value)), undefined, stdAt(FUSE_FOLD_FOLD)),
           () => dropClosure(this.into),
         ));
     }
@@ -3036,7 +3361,7 @@ export class Flattening<S, T> extends Iter<T> {
       const before = accumulated;
       accumulated = owning(this, () =>
         withCleanup(
-          () => source.rfold(before, (folding, value) => step(folding, this.inner(value))),
+          () => source.rfold(before, (folding, value) => step(folding, this.inner(value)), stdAt(FUSE_RFOLD_RFOLD)),
           () => dropClosure(this.into),
         ));
     }
@@ -3051,9 +3376,9 @@ export class Flattening<S, T> extends Iter<T> {
       return this.source.tryFold(initial, (accumulated, value) => {
         const item = this.only(value);
         return isPresent(item) ? folder(accumulated, unwrapSome(item)) : proceed(accumulated);
-      }, undefined, stdAt(FUSE_IMPL_TRY_FOLD_TRY_FOLD));
+      }, undefined, stdAt(this.fuseSite(FUSED_IMPL_TRY_FOLD_TRY_FOLD, FUSE_IMPL_TRY_FOLD_TRY_FOLD)));
     }
-    return this.innerTryFold(initial, (accumulated, iterator) => iterator.tryFold(accumulated, folder));
+    return this.innerTryFold(initial, (accumulated, iterator) => iterator.tryFold(accumulated, folder, undefined, stdAt(FLATTEN_COMPAT_TRY_FOLD_TRY_FOLD)));
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     if (this.oneShot) {
@@ -3061,9 +3386,9 @@ export class Flattening<S, T> extends Iter<T> {
       return this.source.tryRfold(initial, (accumulated, value) => {
         const item = this.only(value);
         return isPresent(item) ? folder(accumulated, unwrapSome(item)) : proceed(accumulated);
-      }, stdAt(FUSE_IMPL_TRY_RFOLD_TRY_RFOLD));
+      }, stdAt(this.fuseSite(FUSED_IMPL_TRY_RFOLD_TRY_RFOLD, FUSE_IMPL_TRY_RFOLD_TRY_RFOLD)));
     }
-    return this.innerTryRfold(initial, (accumulated, iterator) => iterator.tryRfold(accumulated, folder));
+    return this.innerTryRfold(initial, (accumulated, iterator) => iterator.tryRfold(accumulated, folder, stdAt(FLATTEN_COMPAT_TRY_RFOLD_TRY_RFOLD)));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     if (this.oneShot) {
@@ -3075,11 +3400,11 @@ export class Flattening<S, T> extends Iter<T> {
           source.fold(initial, (accumulated, value) => {
             const item = this.only(value);
             return isPresent(item) ? folder(accumulated, unwrapSome(item)) : accumulated;
-          }),
+          }, undefined, stdAt(FUSE_FOLD_FOLD)),
         () => dropClosure(this.into),
       );
     }
-    return this.innerFold(initial, (accumulated, iterator) => iterator.fold(accumulated, folder));
+    return this.innerFold(initial, (accumulated, iterator) => iterator.fold(accumulated, folder, undefined, stdAt(FLATTEN_COMPAT_FOLD_FOLD)));
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     if (this.oneShot) {
@@ -3091,42 +3416,46 @@ export class Flattening<S, T> extends Iter<T> {
           source.rfold(initial, (accumulated, value) => {
             const item = this.only(value);
             return isPresent(item) ? folder(accumulated, unwrapSome(item)) : accumulated;
-          }),
+          }, stdAt(FUSE_RFOLD_RFOLD)),
         () => dropClosure(this.into),
       );
     }
-    return this.innerRfold(initial, (accumulated, iterator) => iterator.rfold(accumulated, folder));
+    return this.innerRfold(initial, (accumulated, iterator) => iterator.rfold(accumulated, folder, stdAt(FLATTEN_COMPAT_RFOLD_RFOLD)));
   }
   override advanceBy(count: number, dropItem?: (value: T) => void): number {
     if (this.oneShot) {
-      if (count === 0 || this.source === null) return count;
+      if (this.source === null) return count;
+      // As Rust's: advancing by none advances the source by none.
+      if (count === 0) return this.source.advanceBy(0, undefined, stdAt(this.fuseSite(FUSED_IMPL_ADVANCE_BY_ADVANCE_BY, FUSE_IMPL_ADVANCE_BY_ADVANCE_BY)));
       const flow = this.source.tryFold<number, undefined>(count, (left, value) => {
         const item = this.only(value);
         if (!isPresent(item)) return proceed(left);
         this.release(unwrapSome(item), dropItem);
         return left === 1 ? stop(undefined) : proceed(left - 1);
-      });
+      }, undefined, stdAt(this.fuseSite(FUSED_IMPL_TRY_FOLD_TRY_FOLD, FUSE_IMPL_TRY_FOLD_TRY_FOLD)));
       return flow.tag === "Break" ? 0 : flow[0];
     }
     const flow = this.innerTryFold<number, undefined>(count, (left, iterator) => {
-      const remaining = iterator.advanceBy(left, dropItem);
+      const remaining = iterator.advanceBy(left, dropItem, stdAt(FLATTEN_COMPAT_ADVANCE_BY_ADVANCE_BY));
       return remaining === 0 ? stop(undefined) : proceed(remaining);
     });
     return flow.tag === "Break" ? 0 : flow[0];
   }
   override advanceBackBy(count: number, dropItem?: (value: T) => void): number {
     if (this.oneShot) {
-      if (count === 0 || this.source === null) return count;
+      if (this.source === null) return count;
+      // Rust advances the source by none, which `Fuse`'s default `advance_back_by` does at once.
+      if (count === 0) return 0;
       const flow = this.source.tryRfold<number, undefined>(count, (left, value) => {
         const item = this.only(value);
         if (!isPresent(item)) return proceed(left);
         this.release(unwrapSome(item), dropItem);
         return left === 1 ? stop(undefined) : proceed(left - 1);
-      });
+      }, stdAt(this.fuseSite(FUSED_IMPL_TRY_RFOLD_TRY_RFOLD, FUSE_IMPL_TRY_RFOLD_TRY_RFOLD)));
       return flow.tag === "Break" ? 0 : flow[0];
     }
     const flow = this.innerTryRfold<number, undefined>(count, (left, iterator) => {
-      const remaining = iterator.advanceBackBy(left, dropItem);
+      const remaining = iterator.advanceBackBy(left, dropItem, stdAt(FLATTEN_COMPAT_ADVANCE_BACK_BY_ADVANCE_BACK_BY));
       return remaining === 0 ? stop(undefined) : proceed(remaining);
     });
     return flow.tag === "Break" ? 0 : flow[0];
@@ -3141,7 +3470,7 @@ export class Flattening<S, T> extends Iter<T> {
         if (!isPresent(item)) return counted;
         this.release(unwrapSome(item), dropItem);
         return counted + 1;
-      });
+      }, undefined, stdAt(FUSE_FOLD_FOLD));
     }
     return this.innerFold(0, (counted, iterator) => counted + iterator.count(dropItem, stdAt(FLATTEN_COUNT_INNER)));
   }
@@ -3155,7 +3484,7 @@ export class Flattening<S, T> extends Iter<T> {
       const source = this.source;
       this.source = null;
       if (source === null) return null;
-      return source.fold<Option<T>>(null, (previous, value) => keep(previous, this.only(value)));
+      return source.fold<Option<T>>(null, (previous, value) => keep(previous, this.only(value)), undefined, stdAt(FUSE_FOLD_FOLD));
     }
     return this.innerFold<Option<T>>(null, (previous, iterator) => keep(previous, iterator.last(dropItem, stdAt(FLATTEN_LAST_INNER))));
   }
@@ -3221,7 +3550,7 @@ export class ScanIter<T, S, U, B> extends Iter<U> {
       if (!isPresent(mapped)) return stop(proceed(accumulated));
       const result = folder(accumulated, unwrapSome(mapped));
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
-    });
+    }, undefined, stdAt(SCAN_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   override drop(): undefined {
@@ -3254,7 +3583,7 @@ export class InspectIter<T> extends Iter<T> {
     return value;
   }
   override nextBack(): Option<T> {
-    const value = pullBack(this.source);
+    const value = pullBack(this.source, INSPECT_NEXT_BACK_NEXT_BACK);
     if (isPresent(value)) this.inspected(unwrapSome(value));
     return value;
   }
@@ -3263,6 +3592,9 @@ export class InspectIter<T> extends Iter<T> {
   }
   override len(): number {
     return this.source.len(stdAt(INSPECT_LEN_LEN));
+  }
+  override isEmpty(): boolean {
+    return this.source.isEmpty(stdAt(INSPECT_IS_EMPTY_IS_EMPTY));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     // Rust moves the closure into the fold, which drops it once the fold returns.
@@ -3329,21 +3661,36 @@ export class FuseIter<T> extends Iter<T> {
     if (!isPresent(value)) this.ended();
     return value;
   }
+  /** Of Rust's two impls, the one for a source Rust knows to be fused, or the other. */
+  private site(fused: StdSite, other: StdSite): StdSite {
+    return this.end === "keeps" ? fused : other;
+  }
   next(): Option<T> {
-    return this.stepped((source) => source.next());
+    // The other impl hands `Iterator::next` to `and_then_or_clear`, which calls it through its shim.
+    return this.stepped((source) => source.next(this.site(FUSED_IMPL_NEXT_NEXT, FN_SHIM_NEXT)));
   }
   override nextBack(): Option<T> {
-    return this.stepped((source) => pullBack(source));
+    return this.stepped((source) => pullBack(source, this.site(FUSED_IMPL_NEXT_BACK_NEXT_BACK, FUSE_IMPL_NEXT_BACK_NEXT_BACK)));
   }
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.stepped((source) => source.nth(index, dropItem));
+    return this.stepped((source) => source.nth(index, dropItem, stdAt(this.site(FUSED_IMPL_NTH_NTH, FUSE_IMPL_NTH_NTH))));
   }
   override nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
-    return this.stepped((source) => source.nthBack(index, dropItem));
+    return this.stepped((source) => source.nthBack(index, dropItem, stdAt(this.site(FUSED_IMPL_NTH_BACK_NTH_BACK, FUSE_IMPL_NTH_BACK_NTH_BACK))));
+  }
+  /** As Rust's: the source's `find`, which Rust's `Fuse` overrides its own with. */
+  override ownFind(predicate: (value: T) => boolean): Option<T> {
+    return this.stepped((source) =>
+      findOf(source, predicate, stdAt(this.site(FUSED_IMPL_FIND_FIND, FUSE_IMPL_FIND_FIND)), (value) => source.release(value)));
+  }
+  /** As Rust's: the source's `rfind`, the same. */
+  override ownRfind(predicate: (value: T) => boolean): Option<T> {
+    return this.stepped((source) =>
+      rfindOf(source, predicate, stdAt(this.site(FUSED_IMPL_RFIND_RFIND, FUSE_IMPL_RFIND_RFIND)), (value) => source.release(value)));
   }
   override advanceBy(count: number, dropItem?: (value: T) => void): number {
     if (this.source === null) return count;
-    const left = this.source.advanceBy(count, dropItem, stdAt(FUSE_IMPL_ADVANCE_BY_ADVANCE_BY));
+    const left = this.source.advanceBy(count, dropItem, stdAt(this.site(FUSED_IMPL_ADVANCE_BY_ADVANCE_BY, FUSE_IMPL_ADVANCE_BY_ADVANCE_BY)));
     if (left !== 0) this.ended();
     return left;
   }
@@ -3352,6 +3699,9 @@ export class FuseIter<T> extends Iter<T> {
   }
   override len(): number {
     return this.source === null ? 0 : this.source.len(stdAt(FUSE_LEN_LEN));
+  }
+  override isEmpty(): boolean {
+    return this.source === null ? true : this.source.isEmpty(stdAt(FUSE_IS_EMPTY_IS_EMPTY));
   }
   override get trustedLen(): boolean {
     return this.trusted;
@@ -3380,13 +3730,13 @@ export class FuseIter<T> extends Iter<T> {
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     if (this.source === null) return proceed(initial);
-    const flow = this.source.tryFold(initial, folder, undefined, stdAt(FUSE_IMPL_TRY_FOLD_TRY_FOLD));
+    const flow = this.source.tryFold(initial, folder, undefined, stdAt(this.site(FUSED_IMPL_TRY_FOLD_TRY_FOLD, FUSE_IMPL_TRY_FOLD_TRY_FOLD)));
     if (flow.tag === "Continue") this.ended();
     return flow;
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     if (this.source === null) return proceed(initial);
-    const flow = this.source.tryRfold(initial, folder, stdAt(FUSE_IMPL_TRY_RFOLD_TRY_RFOLD));
+    const flow = this.source.tryRfold(initial, folder, stdAt(this.site(FUSED_IMPL_TRY_RFOLD_TRY_RFOLD, FUSE_IMPL_TRY_RFOLD_TRY_RFOLD)));
     if (flow.tag === "Continue") this.ended();
     return flow;
   }
@@ -3422,24 +3772,24 @@ export class CycleIter<T> extends Iter<T> {
     ended.drop();
   }
   next(): Option<T> {
-    const value = this.running.next(CYCLE_NEXT_NEXT);
+    const value = this.running.next(CYCLE_NEXT_NEXT_ITER1);
     if (isPresent(value)) return value;
     this.restart(stdAt(CYCLE_NEXT_CLONE));
-    return this.running.next(CYCLE_NEXT_NEXT);
+    return this.running.next(CYCLE_NEXT_NEXT_ITER2);
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
-    let flow = this.running.tryFold(initial, folder);
+    let flow = this.running.tryFold(initial, folder, undefined, stdAt(CYCLE_TRY_FOLD_TRY_FOLD_ITER1));
     if (flow.tag === "Break") return flow;
     this.restart(stdAt(CYCLE_TRY_FOLD_CLONE));
     let empty = true;
     flow = this.running.tryFold(flow[0], (accumulated, value) => {
       empty = false;
       return folder(accumulated, value);
-    });
+    }, undefined, stdAt(CYCLE_TRY_FOLD_TRY_FOLD_ITER2));
     if (flow.tag === "Break" || empty) return flow;
     for (;;) {
       this.restart(stdAt(CYCLE_TRY_FOLD_CLONE));
-      flow = this.running.tryFold(flow[0], folder);
+      flow = this.running.tryFold(flow[0], folder, undefined, stdAt(CYCLE_TRY_FOLD_TRY_FOLD_ITER3));
       if (flow.tag === "Break") return flow;
     }
   }
@@ -3447,7 +3797,7 @@ export class CycleIter<T> extends Iter<T> {
     let left = this.running.advanceBy(count, dropItem, stdAt(CYCLE_ADVANCE_BY_ADVANCE_BY_ITER1));
     while (left > 0) {
       this.restart(stdAt(CYCLE_ADVANCE_BY_CLONE));
-      const rest = this.running.advanceBy(left, dropItem, stdAt(CYCLE_ADVANCE_BY_ADVANCE_BY_ITER1));
+      const rest = this.running.advanceBy(left, dropItem, stdAt(CYCLE_ADVANCE_BY_ADVANCE_BY_ITER2));
       if (rest === 0 || rest === left) return rest;
       left = rest;
     }
@@ -3513,11 +3863,11 @@ export class Peekable<T> extends Iter<T> {
   }
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
     const held = this.taken();
-    if (held === undefined) return this.source.nth(index, dropItem, stdAt(PEEKABLE_NTH_NTH));
+    if (held === undefined) return this.source.nth(index, dropItem, stdAt(PEEKABLE_NTH_NTH_ITER1));
     if (!isPresent(held.value)) return null;
     if (index === 0) return held.value;
     this.release(unwrapSome(held.value), dropItem);
-    return this.source.nth(index - 1, dropItem, stdAt(PEEKABLE_NTH_NTH));
+    return this.source.nth(index - 1, dropItem, stdAt(PEEKABLE_NTH_NTH_ITER2));
   }
   override last(dropItem?: (value: T) => void): Option<T> {
     const held = this.taken();
@@ -3561,7 +3911,7 @@ export class Peekable<T> extends Iter<T> {
   /** As Rust's: the peeked item comes last from the back, and once it is given the end it stands for stays. */
   override nextBack(): Option<T> {
     if (this.hasCached && !isPresent(this.cached)) return null;
-    const value = pullBack(this.source);
+    const value = pullBack(this.source, this.hasCached ? PEEKABLE_NEXT_BACK_NEXT_BACK_ITER2 : PEEKABLE_NEXT_BACK_NEXT_BACK_ITER1);
     if (isPresent(value) || !this.hasCached) return value;
     const held = this.cached;
     this.cached = null;
@@ -3569,9 +3919,9 @@ export class Peekable<T> extends Iter<T> {
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     const held = this.taken();
-    if (held === undefined) return this.source.tryRfold(initial, folder, stdAt(PEEKABLE_TRY_RFOLD_TRY_RFOLD));
+    if (held === undefined) return this.source.tryRfold(initial, folder, stdAt(PEEKABLE_TRY_RFOLD_TRY_RFOLD_ITER1));
     if (!isPresent(held.value)) return proceed(initial);
-    const flow = this.source.tryRfold(initial, folder, stdAt(PEEKABLE_TRY_RFOLD_TRY_RFOLD));
+    const flow = this.source.tryRfold(initial, folder, stdAt(PEEKABLE_TRY_RFOLD_TRY_RFOLD_ITER2));
     if (flow.tag === "Break") {
       this.cached = held.value;
       this.hasCached = true;
@@ -3581,13 +3931,13 @@ export class Peekable<T> extends Iter<T> {
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     const held = this.taken();
-    if (held === undefined) return this.source.rfold(initial, folder, stdAt(PEEKABLE_RFOLD_RFOLD));
+    if (held === undefined) return this.source.rfold(initial, folder, stdAt(PEEKABLE_RFOLD_RFOLD_ITER1));
     if (!isPresent(held.value)) {
       this.drop();
       return initial;
     }
     const item = unwrapSome(held.value);
-    const accumulated = lend(item, (value) => this.discard(value), () => this.source.rfold(initial, folder, stdAt(PEEKABLE_RFOLD_RFOLD)));
+    const accumulated = lend(item, (value) => this.discard(value), () => this.source.rfold(initial, folder, stdAt(PEEKABLE_RFOLD_RFOLD_ITER2)));
     return folder(accumulated, item);
   }
   override sizeHint(): [number, Option<number>] {
@@ -3601,10 +3951,6 @@ export class Peekable<T> extends Iter<T> {
   }
   override get trustedLen(): boolean {
     return this.source.trustedLen;
-  }
-  override len(): number {
-    return this.source.len() +
-      (this.hasCached && isPresent(this.cached) ? 1 : 0);
   }
   override discard(value: T): undefined {
     if (this.dropItem === undefined) return this.source.discard(value);

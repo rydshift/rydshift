@@ -1,4 +1,26 @@
 import type { Location } from "../lang/location.ts";
+import { stdAt } from "../lang/std-site.ts";
+import {
+	BOX_IS_EMPTY_IS_EMPTY,
+	BOX_LAST_SOURCE,
+	BOX_LEN_LEN,
+	BOX_NEXT_BACK_NEXT_BACK,
+	BOX_NEXT_NEXT,
+	BOX_NTH_BACK_NTH_BACK,
+	BOX_NTH_NTH,
+	BOX_SIZE_HINT_SIZE_HINT,
+	MUT_REF_ADVANCE_BACK_BY_ADVANCE_BACK_BY,
+	MUT_REF_ADVANCE_BY_ADVANCE_BY,
+	MUT_REF_IS_EMPTY_IS_EMPTY,
+	MUT_REF_LEN_LEN,
+	MUT_REF_NEXT_BACK_NEXT_BACK,
+	MUT_REF_NEXT_NEXT,
+	MUT_REF_NTH_BACK_NTH_BACK,
+	MUT_REF_NTH_NTH,
+	MUT_REF_SIZE_HINT_SIZE_HINT,
+	MUT_REF_TRY_FOLD_TRY_FOLD,
+	MUT_REF_TRY_RFOLD_TRY_RFOLD,
+} from "../lang/std-locations.ts";
 import { narrow } from "../num/integer/crossing.ts";
 import type { Clone, Default } from "../lang/traits.ts";
 import type { Dyn } from "../lang/index.ts";
@@ -63,42 +85,93 @@ export function fromFn<T>(next: () => Option<T>): FromFnIter<T> {
 
 /**
  * The record of `impl Iterator for Box<I>`, of `record`, `I`'s: a box is the value it holds, and
- * Rust's impl hands `next`, `size_hint`, `nth` and `last` to `I`'s, its other methods its
- * defaults over them, which never reach an override of `count` or `fold` of `I`'s.
+ * Rust's impls hand `next`, `size_hint`, `nth`, `next_back`, `nth_back`, `len` and `is_empty` to
+ * `I`'s, each where Rust's calls it, and `last` where `I` is `sized`; Rust's defaults over them
+ * stand for the rest, which never reach an override of `count` or `fold` of `I`'s.
  */
-export function boxedRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>): IteratorRecord<I, T, P> {
+export function boxedRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>, sized: boolean): IteratorRecord<I, T, P> {
+  const { sizeHint, nextBack, len, isEmpty, last, nth, nthBack } = record;
   return {
-    next: (iterator) => record.next(iterator),
-    sizeHint: record.sizeHint,
-    nextBack: record.nextBack,
-    len: record.len,
-    last: record.last,
-    nth: record.nth,
+    next: (iterator) => record.next(iterator, stdAt(BOX_NEXT_NEXT)),
+    sizeHint: sizeHint === undefined ? undefined : (iterator) => sizeHint(iterator, stdAt(BOX_SIZE_HINT_SIZE_HINT)),
+    nextBack: nextBack === undefined ? undefined : (iterator) => nextBack(iterator, stdAt(BOX_NEXT_BACK_NEXT_BACK)),
+    len: len === undefined ? undefined : (iterator) => len(iterator, stdAt(BOX_LEN_LEN)),
+    isEmpty: isEmpty === undefined ? undefined : (iterator) => isEmpty(iterator, stdAt(BOX_IS_EMPTY_IS_EMPTY)),
+    last: last === undefined || !sized ? undefined : (iterator) => last(iterator, stdAt(BOX_LAST_SOURCE)),
+    nth: nth === undefined ? undefined : (iterator, index) => nth(iterator, index, stdAt(BOX_NTH_NTH)),
+    ...(nthBack === undefined ? {} : { nthBack: (iterator: I, index: P) => nthBack(iterator, index, stdAt(BOX_NTH_BACK_NTH_BACK)) }),
     Item_drop: record.Item_drop,
   };
 }
 
 /**
- * The record of `impl Iterator for &mut I`, of `record`, `I`'s: Rust's forwards `next`, `size_hint`, `nth` and
- * `try_fold`, which its `fold` runs through, and its double-ended and exact-size impls forward `next_back` and `len`;
- * Rust's defaults stand for the rest, which never reach an override of `count`, `last` or `fold` of `I`'s.
+ * The record of `impl Iterator for &mut I`, of `record`, `I`'s: Rust's impls hand `next`,
+ * `size_hint`, `nth`, `advance_by`, `next_back`, `nth_back`, `advance_back_by`, `len` and
+ * `is_empty` to `I`'s, each where Rust's calls it, and where `I` is `sized` its `try_fold` and
+ * `try_rfold`, which its folds run through; Rust's defaults stand for the rest, which never reach
+ * an override of `count`, `last` or `fold` of `I`'s.
  */
-export function mutRefRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>): IteratorRecord<I, T, P> {
-  const { tryFold } = record;
+export function mutRefRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>, sized: boolean): IteratorRecord<I, T, P> {
+  const { sizeHint, nextBack, len, isEmpty, nth, nthBack, advanceBy, advanceBackBy } = record;
+  const tryFold = sized ? record.tryFold : undefined;
+  const tryRfold = sized ? record.tryRfold : undefined;
   return {
-    next: (iterator) => record.next(iterator),
-    sizeHint: record.sizeHint,
-    nextBack: record.nextBack,
-    len: record.len,
-    nth: record.nth,
-    tryFold,
+    next: (iterator) => record.next(iterator, stdAt(MUT_REF_NEXT_NEXT)),
+    sizeHint: sizeHint === undefined ? undefined : (iterator) => sizeHint(iterator, stdAt(MUT_REF_SIZE_HINT_SIZE_HINT)),
+    nextBack: nextBack === undefined ? undefined : (iterator) => nextBack(iterator, stdAt(MUT_REF_NEXT_BACK_NEXT_BACK)),
+    len: len === undefined ? undefined : (iterator) => len(iterator, stdAt(MUT_REF_LEN_LEN)),
+    isEmpty: isEmpty === undefined ? undefined : (iterator) => isEmpty(iterator, stdAt(MUT_REF_IS_EMPTY_IS_EMPTY)),
+    nth: nth === undefined ? undefined : (iterator, index) => nth(iterator, index, stdAt(MUT_REF_NTH_NTH)),
+    ...(nthBack === undefined ? {} : { nthBack: (iterator: I, index: P) => nthBack(iterator, index, stdAt(MUT_REF_NTH_BACK_NTH_BACK)) }),
+    ...(advanceBy === undefined ? {} : { advanceBy: (iterator: I, count: P) => advanceBy(iterator, count, stdAt(MUT_REF_ADVANCE_BY_ADVANCE_BY)) }),
+    ...(advanceBackBy === undefined
+      ? {}
+      : { advanceBackBy: (iterator: I, count: P) => advanceBackBy(iterator, count, stdAt(MUT_REF_ADVANCE_BACK_BY_ADVANCE_BACK_BY)) }),
     ...(tryFold === undefined
       ? {}
       : {
+        tryFold: <A, B>(iterator: I, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, codecs?: FoldCodecs): ControlFlow<B, A> =>
+          tryFold(iterator, initial, folder, codecs, stdAt(MUT_REF_TRY_FOLD_TRY_FOLD)),
         fold: <A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs): A =>
-          tryFold<A, never>(iterator, initial, (accumulated, value) => proceed(folder(accumulated, value)), codecs)["0"],
+          tryFold<A, never>(iterator, initial, (accumulated, value) => proceed(folder(accumulated, value)), codecs, stdAt(MUT_REF_TRY_FOLD_TRY_FOLD))["0"],
+      }),
+    ...(tryRfold === undefined
+      ? {}
+      : {
+        tryRfold: <A, B>(iterator: I, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
+          tryRfold(iterator, initial, folder, stdAt(MUT_REF_TRY_RFOLD_TRY_RFOLD)),
+        rfold: <A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A =>
+          tryRfold<A, never>(iterator, initial, (accumulated, value) => proceed(folder(accumulated, value)), stdAt(MUT_REF_TRY_RFOLD_TRY_RFOLD))["0"],
       }),
     Item_drop: record.Item_drop,
+  };
+}
+
+/** What a vtable holds of a double-ended or exact-size value's impl that Rust reaches through it. */
+export type ObjectExtension<T, P extends number | bigint> = Pick<ErasedIteratorRecord<T, P>, "nextBack" | "nthBack" | "advanceBackBy" | "len" | "isEmpty">;
+
+/**
+ * The record a trait object steps its value by: of the records of the value's impls its vtable
+ * holds, `iterator`'s and the double-ended or exact-size one (`extension`) where its trait has
+ * one, only the methods Rust reaches through a vtable, those that do not need `Self: Sized`.
+ * Rust's defaults over them stand for the rest, an override of `count` or `fold` among them.
+ */
+export function objectMembers<T, P extends number | bigint>(
+  iterator: ErasedIteratorRecord<T, P>,
+  extension?: ObjectExtension<T, P>,
+): ErasedIteratorRecord<T, P> {
+  const extended = extension ?? iterator;
+  return {
+    next: (target, at) => iterator.next(target, at),
+    sizeHint: iterator.sizeHint,
+    nth: iterator.nth,
+    advanceBy: iterator.advanceBy,
+    nextBack: extended.nextBack ?? iterator.nextBack,
+    nthBack: extended.nthBack ?? iterator.nthBack,
+    advanceBackBy: extended.advanceBackBy ?? iterator.advanceBackBy,
+    len: extended.len ?? iterator.len,
+    isEmpty: extended.isEmpty ?? iterator.isEmpty,
+    Item_drop: iterator.Item_drop,
   };
 }
 
@@ -106,9 +179,9 @@ export function mutRefRecord<I, T, P extends number | bigint>(record: IteratorRe
 export type IteratorObject<T, P extends number | bigint> = Dyn<{ readonly Iterator: ErasedIteratorRecord<T, P> }>;
 
 /**
- * The record of `dyn Iterator`: each method of the value the object holds, through the record its vtable holds, as
- * Rust's calls of an object reach each through its vtable, an override among them, and Rust's default over `next`
- * where the value's impl writes none. `widen` and `narrow` cross a count out of the runtime and into it, as the
+ * The record of `dyn Iterator`: the methods Rust reaches through a vtable, those that do not need `Self: Sized`, each
+ * the value's own where its impl writes one and Rust's default over `next` where it does not. Only `?Sized` code
+ * names `dyn Iterator`, and it can call no other. `widen` and `narrow` cross a count out of the runtime and into it, as the
  * program holds a `usize`; `dropItem` is the glue of an item it passes over.
  */
 export function objectRecord<O extends IteratorObject<T, P>, T, P extends number | bigint>(
@@ -116,7 +189,8 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
   narrow: (count: P) => number,
   dropItem?: (value: T) => void,
 ): IteratorRecord<O, T, P> {
-  const stepped = (object: O) => fromRecordHybrid(object.data, object.vtable.Iterator);
+  const stepped = (object: O) => fromRecordHybrid(object.data, objectMembers(object.vtable.Iterator));
+  const left = (unmet: number): Result<undefined, P> => (unmet === 0 ? { ok: true, value: undefined } : { ok: false, error: widen(unmet) });
   return {
     next: (object, at) => object.vtable.Iterator.next(object.data, at),
     sizeHint: (object, at) => {
@@ -125,22 +199,11 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
     },
     nextBack: (object, at) => stepped(object).nextBack(at),
     len: (object, at) => widen(stepped(object).len(at)),
-    last: (object, at) => stepped(object).last(dropItem, at),
+    isEmpty: (object, at) => stepped(object).isEmpty(at),
     nth: (object, index, at) => stepped(object).nth(narrow(index), dropItem, at),
-    // The value's own `fold`, `rfold` and `try_fold`, as its vtable reaches them, or Rust's.
-    fold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A =>
-      stepped(object).fold(initial, folder, codecs, at),
-    rfold: <A>(object: O, initial: A, folder: (accumulated: A, value: T) => A, at?: Location): A =>
-      stepped(object).rfold(initial, folder, at),
-    tryRfold: <A, B>(object: O, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> =>
-      stepped(object).tryRfold(initial, folder, at),
-    tryFold: <A, B>(
-      object: O,
-      initial: A,
-      folder: (accumulated: A, value: T) => ControlFlow<B, A>,
-      codecs?: FoldCodecs,
-      at?: Location,
-    ): ControlFlow<B, A> => stepped(object).tryFold(initial, folder, codecs, at),
+    nthBack: (object, index, at) => stepped(object).nthBack(narrow(index), dropItem, at),
+    advanceBy: (object, count, at) => left(stepped(object).advanceBy(narrow(count), dropItem, at)),
+    advanceBackBy: (object, count, at) => left(stepped(object).advanceBackBy(narrow(count), dropItem, at)),
     Item_drop: dropItem,
   };
 }
@@ -255,6 +318,7 @@ export function fromRecordHybrid<I, T>(
         return [hybridCount(lower), upper === null ? null : hybridCount(upper)];
       },
     len: len === undefined ? undefined : (target, at) => hybridCount(len(target, at)),
+    isEmpty: record.isEmpty,
     ...ownConsumers<I, T, number | bigint>(record, hybridCount, (index) => index),
   };
   return new RecordIter(iterator, counted, dropIterator);
@@ -334,6 +398,7 @@ export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T
         return [narrow(lower), upper === null ? null : narrow(upper)];
       },
     len: len === undefined ? undefined : (target, at) => narrow(len(target, at)),
+    isEmpty: record.isEmpty,
     ...ownConsumers<I, T, bigint>(record, narrow, (index) => BigInt(index)),
   };
   return new RecordIter(iterator, counted, dropIterator);

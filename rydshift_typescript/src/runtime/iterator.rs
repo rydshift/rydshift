@@ -11,6 +11,8 @@ pub enum IteratorMethod {
     BoxedRecord,
     /// The record of `dyn Iterator`, which steps what the object holds through its vtable.
     ObjectRecord,
+    /// What a trait object reaches through its vtable of the records of its value's impls.
+    ObjectMembers,
     /// The record of `impl Iterator for &mut I`, made of `I`'s.
     MutRefRecord,
     /// An iterator record called through a `RefMut` of its iterator.
@@ -33,6 +35,7 @@ impl IteratorMethod {
             Self::FromRecordWide => "fromRecordWide",
             Self::BoxedRecord => "boxedRecord",
             Self::ObjectRecord => "objectRecord",
+            Self::ObjectMembers => "objectMembers",
             Self::MutRefRecord => "mutRefRecord",
             Self::BorrowedRecord => "borrowedRecord",
             Self::BorrowedDoubleEndedRecord => "borrowedDoubleEndedRecord",

@@ -7,12 +7,10 @@ import {
 	ITERATOR_ALL_TRY_FOLD,
 	ITERATOR_ANY_TRY_FOLD,
 	ITERATOR_FIND_MAP_TRY_FOLD,
-	ITERATOR_FIND_TRY_FOLD,
 	ITERATOR_FOR_EACH_FOLD,
 	ITERATOR_PARTITION_FOLD,
 	ITERATOR_POSITION_TRY_FOLD,
 	ITERATOR_REDUCE_FOLD,
-	ITERATOR_RFIND_TRY_RFOLD,
 	ITERATOR_RPOSITION_LEN,
 	ITERATOR_RPOSITION_TRY_RFOLD,
 } from "../lang/std-locations.ts";
@@ -30,11 +28,13 @@ import { cell, deref, type Ref } from "../lang/ref.ts";
 import {
   Iter,
   Peekable,
+  findOf,
   found,
   isPresent,
   lend,
   proceed,
   pullBack,
+  rfindOf,
   stop,
   type ControlFlow,
   type FoldCodecs,
@@ -190,23 +190,11 @@ export function any<T>(self: Iter<T>, predicate: (value: T) => boolean, at?: Loc
 }
 
 export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void, at?: Location): Option<T> {
-  const own = self.ownFind(predicate, at);
-  if (own !== undefined) return own;
-  return found(self.tryFold<undefined, T>(undefined, (_unit, value) => {
-    if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
-    self.release(value, dropItem);
-    return proceed(undefined);
-  }, undefined, stdAt(ITERATOR_FIND_TRY_FOLD)));
+  return findOf(self, predicate, at, (value) => self.release(value, dropItem));
 }
 
 export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void, at?: Location): Option<T> {
-  const own = self.ownRfind(predicate, at);
-  if (own !== undefined) return own;
-  return found(self.tryRfold<undefined, T>(undefined, (_unit, value) => {
-    if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
-    self.release(value, dropItem);
-    return proceed(undefined);
-  }, stdAt(ITERATOR_RFIND_TRY_RFOLD)));
+  return rfindOf(self, predicate, at, (value) => self.release(value, dropItem));
 }
 
 export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Option<U> {

@@ -1016,6 +1016,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             175,
             19,
         ),
+        StdPanicSite::Iterators(IteratorsSite::MapIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/map.rs"),
+            179,
+            19,
+        ),
         StdPanicSite::Iterators(IteratorsSite::FilterNextFind) => (
             SiteFile::Library("library/core/src/iter/adapters/filter.rs"),
             98,
@@ -1111,11 +1116,6 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             88,
             19,
         ),
-        StdPanicSite::Iterators(IteratorsSite::EnumerateCountCount) => (
-            SiteFile::Library("library/core/src/iter/adapters/enumerate.rs"),
-            102,
-            19,
-        ),
         StdPanicSite::Iterators(IteratorsSite::EnumerateFoldFold) => (
             SiteFile::Library("library/core/src/iter/adapters/enumerate.rs"),
             146,
@@ -1176,12 +1176,17 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             255,
             19,
         ),
+        StdPanicSite::Iterators(IteratorsSite::EnumerateIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/enumerate.rs"),
+            259,
+            19,
+        ),
         StdPanicSite::Iterators(IteratorsSite::PeekableNextNext) => (
             SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
             41,
             31,
         ),
-        StdPanicSite::Iterators(IteratorsSite::PeekableNthNth) => (
+        StdPanicSite::Iterators(IteratorsSite::PeekableNthNthIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
             61,
             31,
@@ -1196,32 +1201,22 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             82,
             34,
         ),
-        StdPanicSite::Iterators(IteratorsSite::PeekableCountCount) => (
-            SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
-            51,
-            31,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::PeekableLastLast) => (
-            SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
-            72,
-            19,
-        ),
         StdPanicSite::Iterators(IteratorsSite::PeekableFoldFold) => (
             SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
             116,
             19,
         ),
-        StdPanicSite::Iterators(IteratorsSite::PeekableNextBackNextBack) => (
+        StdPanicSite::Iterators(IteratorsSite::PeekableNextBackNextBackIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
             130,
             31,
         ),
-        StdPanicSite::Iterators(IteratorsSite::PeekableTryRfoldTryRfold) => (
+        StdPanicSite::Iterators(IteratorsSite::PeekableTryRfoldTryRfoldIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
             150,
             31,
         ),
-        StdPanicSite::Iterators(IteratorsSite::PeekableRfoldRfold) => (
+        StdPanicSite::Iterators(IteratorsSite::PeekableRfoldRfoldIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
             165,
             31,
@@ -1286,12 +1281,12 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             44,
             23,
         ),
-        StdPanicSite::Iterators(IteratorsSite::SkipNthNth) => (
+        StdPanicSite::Iterators(IteratorsSite::SkipNthNthIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
             64,
             23,
         ),
-        StdPanicSite::Iterators(IteratorsSite::SkipAdvanceByAdvanceBy) => (
+        StdPanicSite::Iterators(IteratorsSite::SkipAdvanceByAdvanceByIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
             149,
             41,
@@ -1306,20 +1301,10 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             74,
             26,
         ),
-        StdPanicSite::Iterators(IteratorsSite::SkipCountCount) => (
-            SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
-            78,
-            19,
-        ),
         StdPanicSite::Iterators(IteratorsSite::SkipLastNth) => (
             SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
             85,
             23,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::SkipLastLast) => (
-            SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
-            87,
-            19,
         ),
         StdPanicSite::Iterators(IteratorsSite::SkipFoldNth) => (
             SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
@@ -1481,7 +1466,7 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             262,
             35,
         ),
-        StdPanicSite::Iterators(IteratorsSite::StepByImplNthNth) => (
+        StdPanicSite::Iterators(IteratorsSite::StepByImplNthNthIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/step_by.rs"),
             284,
             38,
@@ -1591,6 +1576,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             142,
             19,
         ),
+        StdPanicSite::Iterators(IteratorsSite::InspectIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/inspect.rs"),
+            146,
+            19,
+        ),
         StdPanicSite::Iterators(IteratorsSite::FnShimNext) => (
             SiteFile::Library("library/core/src/ops/function.rs"),
             250,
@@ -1610,16 +1600,6 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
             82,
             36,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::FuseCountCount) => (
-            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
-            74,
-            32,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::FuseLastLast) => (
-            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
-            66,
-            32,
         ),
         StdPanicSite::Iterators(IteratorsSite::FuseFoldFold) => (
             SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
@@ -1664,6 +1644,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Iterators(IteratorsSite::FuseLenLen) => (
             SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
             183,
+            36,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FuseIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            190,
             36,
         ),
         StdPanicSite::Iterators(IteratorsSite::RevNextNextBack) => (
@@ -1736,6 +1721,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             145,
             19,
         ),
+        StdPanicSite::Iterators(IteratorsSite::RevIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/rev.rs"),
+            149,
+            19,
+        ),
         StdPanicSite::Iterators(IteratorsSite::ChainNextNext) => (
             SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
             82,
@@ -1770,21 +1760,6 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
             186,
             44,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::ChainCountCountA1) => (
-            SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
-            89,
-            26,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::ChainCountCountB2) => (
-            SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
-            93,
-            26,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::FnShimLast) => (
-            SiteFile::Library("library/core/src/ops/function.rs"),
-            250,
-            5,
         ),
         StdPanicSite::Iterators(IteratorsSite::ChainNthNext) => (
             SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
@@ -1821,7 +1796,7 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             170,
             42,
         ),
-        StdPanicSite::Iterators(IteratorsSite::ChainNextBackNextBack) => (
+        StdPanicSite::Iterators(IteratorsSite::ChainNextBackNextBackB1) => (
             SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
             212,
             46,
@@ -1916,7 +1891,7 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             213,
             5,
         ),
-        StdPanicSite::Iterators(IteratorsSite::CycleNextNext) => (
+        StdPanicSite::Iterators(IteratorsSite::CycleNextNextIter1) => (
             SiteFile::Library("library/core/src/iter/adapters/cycle.rs"),
             36,
             25,
@@ -1951,16 +1926,6 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             593,
             24,
         ),
-        StdPanicSite::Iterators(IteratorsSite::FlattenCompatCountCount) => (
-            SiteFile::Library("library/core/src/iter/adapters/flatten.rs"),
-            610,
-            24,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::FlattenCompatLastLast) => (
-            SiteFile::Library("library/core/src/iter/adapters/flatten.rs"),
-            620,
-            18,
-        ),
         StdPanicSite::Iterators(IteratorsSite::FlattenCompatFoldFold) => (
             SiteFile::Library("library/core/src/iter/adapters/flatten.rs"),
             581,
@@ -1971,7 +1936,7 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             566,
             35,
         ),
-        StdPanicSite::Iterators(IteratorsSite::FlattenCompatNextBackNextBack) => (
+        StdPanicSite::Iterators(IteratorsSite::FlattenCompatNextBackNextBackB1) => (
             SiteFile::Library("library/core/src/iter/adapters/flatten.rs"),
             636,
             80,
@@ -2031,16 +1996,6 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             65,
             17,
         ),
-        StdPanicSite::Iterators(IteratorsSite::CopiedCountCount) => (
-            SiteFile::Library("library/core/src/iter/adapters/copied.rs"),
-            93,
-            17,
-        ),
-        StdPanicSite::Iterators(IteratorsSite::CopiedLastLast) => (
-            SiteFile::Library("library/core/src/iter/adapters/copied.rs"),
-            89,
-            17,
-        ),
         StdPanicSite::Iterators(IteratorsSite::CopiedFoldFold) => (
             SiteFile::Library("library/core/src/iter/adapters/copied.rs"),
             81,
@@ -2076,6 +2031,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             150,
             17,
         ),
+        StdPanicSite::Iterators(IteratorsSite::CopiedIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/copied.rs"),
+            154,
+            17,
+        ),
         StdPanicSite::Iterators(IteratorsSite::ClonedNextNext) => (
             SiteFile::Library("library/core/src/iter/adapters/cloned.rs"),
             41,
@@ -2104,6 +2064,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Iterators(IteratorsSite::ClonedLenLen) => (
             SiteFile::Library("library/core/src/iter/adapters/cloned.rs"),
             108,
+            17,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ClonedIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/adapters/cloned.rs"),
+            112,
             17,
         ),
         StdPanicSite::Iterators(IteratorsSite::MutRefNthNth) => (
@@ -2135,6 +2100,157 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             SiteFile::Library("library/core/src/iter/traits/exact_size.rs"),
             156,
             18,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::MutRefIsEmptyIsEmpty) => (
+            SiteFile::Library("library/core/src/iter/traits/exact_size.rs"),
+            159,
+            18,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::BoxNextNext) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 22, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::BoxNthNth) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 28, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::BoxSizeHintSizeHint) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 25, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::BoxNextBackNextBack) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 64, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::BoxNthBackNthBack) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 67, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::BoxLenLen) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 73, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::BoxIsEmptyIsEmpty) => {
+            (SiteFile::Library("library/alloc/src/boxed/iter.rs"), 76, 18)
+        }
+        StdPanicSite::Iterators(IteratorsSite::PeekableNthNthIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
+            60,
+            40,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::PeekableNextBackNextBackIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
+            128,
+            44,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::PeekableTryRfoldTryRfoldIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
+            143,
+            46,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::PeekableRfoldRfoldIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/peekable.rs"),
+            162,
+            37,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplNextNext) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            403,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplNthNth) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            419,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplAdvanceByAdvanceBy) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            409,
+            32,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplTryFoldTryFold) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            430,
+            24,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplFindFind) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            440,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplNextBackNextBack) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            448,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplNthBackNthBack) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            456,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplTryRfoldTryRfold) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            468,
+            24,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FusedImplRfindRfind) => (
+            SiteFile::Library("library/core/src/iter/adapters/fuse.rs"),
+            479,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SkipNthNthIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
+            66,
+            23,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SkipNthNthIter3) => (
+            SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
+            59,
+            31,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SkipAdvanceByAdvanceByIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/skip.rs"),
+            159,
+            33,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::StepByImplNthNthIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/step_by.rs"),
+            274,
+            23,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::StepByImplNthNthIter3) => (
+            SiteFile::Library("library/core/src/iter/adapters/step_by.rs"),
+            299,
+            23,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ChainSizeHintSizeHintB3) => (
+            SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
+            198,
+            48,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ChainSizeHintSizeHintA4) => (
+            SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
+            197,
+            48,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ChainNextBackNextBackInner2) => (
+            SiteFile::Library("library/core/src/iter/adapters/chain.rs"),
+            212,
+            87,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::CycleNextNextIter2) => (
+            SiteFile::Library("library/core/src/iter/adapters/cycle.rs"),
+            39,
+            27,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::CycleTryFoldTryFoldIter3) => (
+            SiteFile::Library("library/core/src/iter/adapters/cycle.rs"),
+            81,
+            29,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FnShimSizeHint) => (
+            SiteFile::Library("library/core/src/ops/function.rs"),
+            250,
+            5,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FlattenCompatNextBackNextBackF2) => (
+            SiteFile::Library("library/core/src/iter/adapters/flatten.rs"),
+            640,
+            77,
         ),
         StdPanicSite::Iterators(IteratorsSite::MapClosureCall) => (
             SiteFile::Library("library/core/src/ops/function.rs"),

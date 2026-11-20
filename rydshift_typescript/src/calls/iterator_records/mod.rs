@@ -47,9 +47,11 @@ impl<'a> TsCodegen<'_, 'a> {
             })
         {
             let record = self.iterator_record(inner, span)?;
+            // Of an unsized iterator, Rust's folds of the borrow run over its `next`.
+            let sized = self.js.bool(!matches!(**pointee, Type::TraitObject(_)));
             return Some(self.js.call(
                 self.runtime_member(RuntimeValue::Iter, IteratorMethod::MutRefRecord.as_str()),
-                [record],
+                [record, sized],
             ));
         }
         if let Type::Std(StdType::Box, held) = bound.trait_ref.self_ty.peel_references()
@@ -59,9 +61,11 @@ impl<'a> TsCodegen<'_, 'a> {
             })
         {
             let record = self.iterator_record(inner, span)?;
+            // Of an unsized iterator, Rust's `last` of the box runs over its `next`.
+            let sized = self.js.bool(!matches!(held.first(), Some(Type::TraitObject(_))));
             return Some(self.js.call(
                 self.runtime_member(RuntimeValue::Iter, IteratorMethod::BoxedRecord.as_str()),
-                [record],
+                [record, sized],
             ));
         }
         // A `dyn Iterator` steps what it holds through its vtable.
@@ -312,7 +316,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             record = self.js.call(
                 self.runtime_member(RuntimeValue::Iter, IteratorMethod::MutRefRecord.as_str()),
-                [record],
+                [record, self.js.bool(true)],
             );
             borrowed = pointee;
         }

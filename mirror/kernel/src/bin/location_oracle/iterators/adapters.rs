@@ -3,6 +3,8 @@
 //! where each of its methods is called, and each site is the call a method of an adapter makes.
 
 mod sites;
+mod states;
+mod wrappers;
 
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -13,6 +15,8 @@ use std::rc::Rc;
 
 use super::super::record;
 use sites::SITES;
+use states::called_in_state;
+use wrappers::Fused;
 
 type Log = Rc<RefCell<Vec<(String, &'static Location<'static>)>>>;
 
@@ -57,6 +61,7 @@ impl DoubleEndedIterator for Rec {
 }
 impl ExactSizeIterator for Rec {
     #[track_caller] fn len(&self) -> usize { tracked!(self, "len"); self.items.len() }
+    #[track_caller] fn is_empty(&self) -> bool { tracked!(self, "is_empty"); self.items.len() == 0 }
 }
 
 /// Items lent from what it holds, for `copied` and `cloned`, each method forwarded to the record.
@@ -80,7 +85,10 @@ impl DoubleEndedIterator for Lent {
     #[track_caller] fn rfold<B, F: FnMut(B, &'static u32) -> B>(self, init: B, mut f: F) -> B { self.0.rfold(init, |a, v| f(a, &HELD[v as usize - 1])) }
     #[track_caller] fn try_rfold<B, F: FnMut(B, &'static u32) -> R, R: Try<Output = B>>(&mut self, init: B, mut f: F) -> R { self.0.try_rfold(init, |a, v| f(a, &HELD[v as usize - 1])) }
 }
-impl ExactSizeIterator for Lent { #[track_caller] fn len(&self) -> usize { self.0.len() } }
+impl ExactSizeIterator for Lent {
+    #[track_caller] fn len(&self) -> usize { self.0.len() }
+    #[track_caller] fn is_empty(&self) -> bool { self.0.is_empty() }
+}
 
 /// An iterator of recording iterators, for `flatten` and `flat_map`, which notes where each of its
 /// own methods is called, tagged `o.`; what it yields notes its calls tagged `i.`.
@@ -236,6 +244,9 @@ macro_rules! exact {
             "len" => {
                 let _answer = $make.len();
             }
+            "is_empty" => {
+                let _answer = $make.is_empty();
+            }
             _ => back!($method, $make),
         }
     };
@@ -249,6 +260,9 @@ fn through_bound<I: DoubleEndedIterator<Item = u32> + ExactSizeIterator>(method:
 
 /// Calls `method` of a fresh `adapter` over iterators that note into `log`: whether it knows them.
 fn called(adapter: &str, method: &str, log: &Log) -> bool {
+    if called_in_state(adapter, method, log) {
+        return true;
+    }
     match adapter {
         "map" => exact!(method, rec(log).map(|x| x + 1)),
         "filter" => back!(method, rec(log).filter(|x| *x > 0)),
@@ -291,6 +305,14 @@ fn called(adapter: &str, method: &str, log: &Log) -> bool {
         "flat_map" => back!(method, outer(log).flat_map(|inner| inner)),
         "flatten" => back!(method, outer(log).flatten()),
         "mut_ref" => return through_bound(method, Box::leak(Box::new(rec(log)))),
+        "box" => exact!(method, Box::new(rec(log))),
+        "peekable_peeked" => exact!(method, {
+            let mut peekable = rec(log).peekable();
+            let _peeked = peekable.peek();
+            log.borrow_mut().clear();
+            peekable
+        }),
+        "fuse_fused" => exact!(method, Fused(rec(log)).fuse()),
         _ => return false,
     }
     true
