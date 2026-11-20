@@ -4,11 +4,13 @@
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
+use rydshift_ir::types::Type;
 
 use super::{Access, IndexSite};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::types::lends_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// What the object `base` gives at `index` by `proof`, its `Index` or `IndexMut`: the value
@@ -37,7 +39,10 @@ impl<'ir> Lowering<'ir, '_> {
                     at,
                 ])
                 .tried(),
-            Access::Write => Self::object_lending(witness, object, position, at).member("value"),
+            Access::Write => {
+                let object = Self::object_place(object, &base.ty);
+                Self::object_lending(witness, object, position, at).member("value")
+            }
         })
     }
 
@@ -53,7 +58,19 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let (witness, object, position, at) =
             self.object_index_parts(base, index, caller, proof, span, out)?;
+        let object = Self::object_place(object, &base.ty);
         Some(Self::object_lending(witness, object, position, at))
+    }
+
+    /// The `MutRef` of `object`, of `ty`, its witness lends through: a `&mut` of a trait object is
+    /// its `MutRef` already, and anything else, the object or a `&mut` that is the object, is
+    /// handed a `MutRef` of it.
+    fn object_place(object: SwiftExpression, ty: &Type) -> SwiftExpression {
+        if matches!(ty, Type::Reference { mutable: true, .. }) && !lends_object(ty) {
+            object
+        } else {
+            Runtime::MutRef.value().member("of").call(vec![object])
+        }
     }
 
     /// The witness of `proof`, the object and the position evaluated, and where the index is.
@@ -90,7 +107,7 @@ impl<'ir> Lowering<'ir, '_> {
         Some((witness, object, position, at))
     }
 
-    /// The `MutRef` the object's `indexMut` lends, handed a `MutRef` of the object.
+    /// The `MutRef` the object's `indexMut` lends, handed the object's `MutRef`.
     fn object_lending(
         witness: SwiftExpression,
         object: SwiftExpression,
@@ -100,7 +117,7 @@ impl<'ir> Lowering<'ir, '_> {
         witness
             .member("indexMut")
             .call_with(vec![
-                Argument::unlabelled(Runtime::MutRef.value().member("of").call(vec![object])),
+                Argument::unlabelled(object),
                 Argument::unlabelled(position),
                 at,
             ])

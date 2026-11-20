@@ -482,3 +482,8 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
 pub(crate) fn mutable_reference_is_object(ty: &Type) -> bool {
     changed_in_place(ty) && (replaceable(ty) || matches!(ty, Type::TraitObject(_)))
 }
+
+/// Whether `reference`, a `&mut`, is the object it refers to rather than its `MutRef`.
+pub(crate) fn lends_object(reference: &Type) -> bool {
+    matches!(reference, Type::Reference { mutable: true, pointee } if mutable_reference_is_object(pointee))
+}

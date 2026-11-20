@@ -290,16 +290,12 @@ impl<'ir> Lowering<'ir, '_> {
                 StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve
             ))
             && call.type_arguments.first().is_some_and(changed_in_place);
-        // A `&mut` of a trait object is the object, as one of an object of the runtime's that
-        // changes in place is.
+        // A `&mut` of an object of the runtime's that changes in place is the object, which the
+        // witness takes a `MutRef` of; a `&mut` of a trait object is its `MutRef` already.
         let in_place_view = (matches!(method, StdTraitMethodName::View(view) if view.mutable())
             || method == StdTraitMethodName::DerefMut
                 && matches!(proof.source, ProofSource::Vtable { .. }))
-            && (changed_in_place(&proof.trait_ref.self_ty)
-                || matches!(
-                    proof.trait_ref.self_ty,
-                    rydshift_ir::types::Type::TraitObject(_)
-                ));
+            && changed_in_place(&proof.trait_ref.self_ty);
         let mut values = self.operands(arguments.iter(), out)?;
         if in_place_view && let Some(viewed) = values.first_mut() {
             *viewed = Runtime::MutRef

@@ -16,7 +16,7 @@ use crate::body::operators::{BinaryOperation, assign_method, by_witness, operato
 use crate::items::DISCRIMINANT;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::timed;
+use crate::types::{lends_object, timed};
 use rydshift_ir::located::handed_location;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -89,14 +89,16 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 // A trait object assigns through its own witness, by the impl its vtable holds,
-                // handed a `MutRef` of the object a `&mut` of it is.
+                // handed the `MutRef` a `&mut` of it is, or one of the object a `&mut` of it is.
                 if let Some(proof) = call.proofs.iter().find(|proof| {
                     proof.trait_ref.trait_id == TraitId::Std(StdTrait::Assign(op))
                         && matches!(proof.source, ProofSource::Vtable { .. })
                 }) {
                     let witness = self.witness(proof, span)?;
                     let mut values = self.operands(arguments.iter(), out)?;
-                    if let Some(object) = values.first_mut() {
+                    if lends_object(&target.ty)
+                        && let Some(object) = values.first_mut()
+                    {
                         *object = Runtime::MutRef
                             .value()
                             .member("of")
