@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, ref, RefRecord, deref, Ordering, Discriminant, Iter, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, ArrayIter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, ArrayIter, Location } from "@rydshift/mirror";
 function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: Hasher): undefined;
 }, drop0?: (value: T) => void): bigint {
@@ -965,8 +965,24 @@ function built(): undefined {
 	>(iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<string>;
-			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly next: (iterator: Made, caller0?: Location) => Option<string>;
+			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: Location) => Option<string>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<string>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -1020,8 +1036,24 @@ function built(): undefined {
 	>(value: number[], iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<string>;
-			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly next: (iterator: Made, caller0?: Location) => Option<string>;
+			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: Location) => Option<string>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<string>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;

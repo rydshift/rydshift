@@ -946,7 +946,7 @@ function reads(): Result<undefined, IoError> {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_231090)] satisfies [Result<number[], IoError>];
+	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_234322)] satisfies [Result<number[], IoError>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U8.Debug), Io.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1470,7 +1470,7 @@ export const impl1 = {
 		return false;
 	}
 };
-const pointed$[crate]_231090: {
+const pointed$[crate]_234322: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[] | SliceMut<number>): number[] => {
 	return Vec.made(Vec.toVec(argument0_, U8.Clone), {
@@ -1483,4 +1483,4 @@ const pointed$[crate]_231090: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:231090", pointed$[crate]_231090);
+Island.registerValue("[crate]:234322", pointed$[crate]_234322);

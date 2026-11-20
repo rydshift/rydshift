@@ -171,7 +171,7 @@ export function drop_2(self: Tagged): undefined {
 	return;
 }
 function tagged(pairs: [number, number][] | SliceMut<[number, number]>): MapIter<[number, number], Tagged> {
-	return Iter.map(Vec.iter(pairs), closureOf$[crate]_124882());
+	return Iter.map(Vec.iter(pairs), closureOf$[crate]_126283());
 }
 export function main(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
@@ -2161,10 +2161,10 @@ export const impl9 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 export const impl10 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const closureOf$[crate]_124882 = (): {
+const closureOf$[crate]_126283 = (): {
 	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Tagged;
 }["call"] => {
-	return Island.closureMade("[crate]:124882", [], (parameter: [number, number]): Tagged => {
+	return Island.closureMade("[crate]:126283", [], (parameter: [number, number]): Tagged => {
 		let value!: number;
 		let tag!: number;
 		const patternValue = parameter;
@@ -2175,9 +2175,9 @@ const closureOf$[crate]_124882 = (): {
 		} satisfies Tagged;
 	});
 };
-Island.registerClosure("[crate]:124882", Island.of<[]>({
+Island.registerClosure("[crate]:126283", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_124882);
+}), closureOf$[crate]_126283);

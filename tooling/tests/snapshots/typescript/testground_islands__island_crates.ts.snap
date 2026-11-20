@@ -121,24 +121,24 @@ function shown<
 >(values: Parameter1, dictionary2: {
 	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary3: {
-	readonly next: (iterator: Parameter1) => Option<T>;
-	readonly sizeHint?: ((iterator: Parameter1) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Parameter1) => number | bigint) | undefined;
-	readonly last?: ((iterator: Parameter1) => Option<T>) | undefined;
-	readonly nth?: ((iterator: Parameter1, index: number | bigint) => Option<T>) | undefined;
+	readonly next: (iterator: Parameter1, caller0?: Location) => Option<T>;
+	readonly sizeHint?: ((iterator: Parameter1, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter1, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter1, caller0?: Location) => Option<T>) | undefined;
+	readonly nth?: ((iterator: Parameter1, index: number | bigint, caller0?: Location) => Option<T>) | undefined;
 	"fold"?<Folded>(iterator: Parameter1, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
-	"any"?(iterator: Parameter1, value: unknown): boolean;
-	"all"?(iterator: Parameter1, value: unknown): boolean;
-	"find"?(iterator: Parameter1, value: unknown): Option<T>;
-	"rfind"?(iterator: Parameter1, value: unknown): Option<T>;
-	"position"?(iterator: Parameter1, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: Parameter1, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: Parameter1, value: unknown): undefined;
-	"reduce"?(iterator: Parameter1, value: unknown): Option<T>;
-	"maxBy"?(iterator: Parameter1, value: unknown): Option<T>;
-	"minBy"?(iterator: Parameter1, value: unknown): Option<T>;
-	"nthBack"?(iterator: Parameter1, index: number | bigint): Option<T>;
-	"findMap"?<Mapped>(iterator: Parameter1, value: unknown): Option<Mapped>;
+	"any"?(iterator: Parameter1, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: Parameter1, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"rfind"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"position"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: Parameter1, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"maxBy"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"minBy"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"nthBack"?(iterator: Parameter1, index: number | bigint, caller0?: Location): Option<T>;
+	"findMap"?<Mapped>(iterator: Parameter1, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): string {

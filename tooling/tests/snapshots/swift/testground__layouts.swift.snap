@@ -1686,6 +1686,8 @@ extension crate {
 
             func borrowedIterator() -> RydshiftMirror.Iter<Item>
 
+            func heldIterator() -> RydshiftMirror.Iter<Item>
+
             func owningIterator() -> RydshiftMirror.Iter<Item>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
@@ -1710,17 +1712,25 @@ extension crate {
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
                 public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
-                    return RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound1.Value in
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound1.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Bound1.Value) -> () in
                         self.value.value = newValue
-                    }))
+                    })))
+                }
+
+                public func heldIterator() -> RydshiftMirror.Iter<Item> {
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound1.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Bound1.Value) -> () in
+                        self.value.value = newValue
+                    }), reachesOwn: true))
                 }
 
                 public func owningIterator() -> RydshiftMirror.Iter<Item> {
-                    return RydshiftMirror.SteppedOwning<ObjectImplWitness.Bound1>(self.value.value, { (dropped: ObjectImplWitness.Bound1.Value) throws(RydshiftMirror.Panic) -> () in
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.SteppedOwning<ObjectImplWitness.Bound1>(self.value.value, { (dropped: ObjectImplWitness.Bound1.Value) throws(RydshiftMirror.Panic) -> () in
                         try ObjectImplWitness.Bound1._dropValue(dropped)
-                    })
+                    }))
                 }
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -1748,7 +1758,11 @@ extension crate {
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
                 public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
-                    return RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(self.value)
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(self.value))
+                }
+
+                public func heldIterator() -> RydshiftMirror.Iter<Item> {
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(self.value, reachesOwn: true))
                 }
 
                 public func owningIterator() -> RydshiftMirror.Iter<Item> {
@@ -1780,6 +1794,10 @@ extension crate {
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
                 public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
+                    Swift.fatalError("an iterator object used through a pointer that cannot provide its receiver")
+                }
+
+                public func heldIterator() -> RydshiftMirror.Iter<Item> {
                     Swift.fatalError("an iterator object used through a pointer that cannot provide its receiver")
                 }
 

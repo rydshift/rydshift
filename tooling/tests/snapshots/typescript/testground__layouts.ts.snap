@@ -2068,24 +2068,24 @@ export function sortedItems<
 	Self,
 	Associated0
 >(self: Self, dictionary1: {
-	readonly next: (iterator: Self) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Self) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Self) => number | bigint) | undefined;
-	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Self, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: Self, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Self, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: Self, value: unknown): boolean;
-	"all"?(iterator: Self, value: unknown): boolean;
-	"find"?(iterator: Self, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
-	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: Self, value: unknown): undefined;
-	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
+	"any"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -2108,24 +2108,24 @@ export function sortedItems<
 		readonly isEq?: boolean | undefined;
 	}): [number | bigint, Associated0][];
 	readonly Iterator: {
-		readonly next: (iterator: Self) => Option<Associated0>;
-		readonly sizeHint?: ((iterator: Self) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Self) => number | bigint) | undefined;
-		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
-		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
+		readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: Location) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: Self, value: unknown): boolean;
-		"all"?(iterator: Self, value: unknown): boolean;
-		"find"?(iterator: Self, value: unknown): Option<Associated0>;
-		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
-		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
-		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
-		"forEach"?(iterator: Self, value: unknown): undefined;
-		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
-		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
-		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
-		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
-		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
+		"any"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: Location): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: Location): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -2153,8 +2153,24 @@ export function sortedItems<
 				>(iterator: Taken, takenRecord: {
 					readonly intoIter: (value: Taken) => Made;
 					readonly intoIter_0: {
-						readonly next: (iterator: Made) => Option<Associated0>;
-						readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+						readonly next: (iterator: Made, caller0?: Location) => Option<Associated0>;
+						readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+						readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+						readonly last?: ((iterator: Made, caller0?: Location) => Option<Associated0>) | undefined;
+						readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+						"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+						"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+						"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+						"find"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated0>;
+						"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated0>;
+						"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+						"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+						"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+						"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated0>;
+						"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated0>;
+						"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated0>;
+						"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<Associated0>;
+						"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
 						readonly Item_drop?: ((value: Associated0) => void) | undefined;
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -2218,24 +2234,24 @@ export function sortedPositions<
 	Self,
 	Associated0
 >(self: Self, dictionary1: {
-	readonly next: (iterator: Self) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Self) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Self) => number | bigint) | undefined;
-	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Self, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: Self, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Self, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: Self, value: unknown): boolean;
-	"all"?(iterator: Self, value: unknown): boolean;
-	"find"?(iterator: Self, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
-	"position"?(iterator: Self, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: Self, value: unknown): undefined;
-	"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
+	"any"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -2258,24 +2274,24 @@ export function sortedPositions<
 		readonly isEq?: boolean | undefined;
 	}): [number | bigint, Associated0][];
 	readonly Iterator: {
-		readonly next: (iterator: Self) => Option<Associated0>;
-		readonly sizeHint?: ((iterator: Self) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Self) => number | bigint) | undefined;
-		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
-		readonly nth?: ((iterator: Self, index: number | bigint) => Option<Associated0>) | undefined;
+		readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: Location) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: Self, value: unknown): boolean;
-		"all"?(iterator: Self, value: unknown): boolean;
-		"find"?(iterator: Self, value: unknown): Option<Associated0>;
-		"rfind"?(iterator: Self, value: unknown): Option<Associated0>;
-		"position"?(iterator: Self, value: unknown): Option<number | bigint>;
-		"rposition"?(iterator: Self, value: unknown): Option<number | bigint>;
-		"forEach"?(iterator: Self, value: unknown): undefined;
-		"reduce"?(iterator: Self, value: unknown): Option<Associated0>;
-		"maxBy"?(iterator: Self, value: unknown): Option<Associated0>;
-		"minBy"?(iterator: Self, value: unknown): Option<Associated0>;
-		"nthBack"?(iterator: Self, index: number | bigint): Option<Associated0>;
-		"findMap"?<Mapped>(iterator: Self, value: unknown): Option<Mapped>;
+		"any"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: Location): Option<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: Location): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: Location): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -2811,7 +2827,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>(pointed$[crate]_123884, {
+	}["call"]>(pointed$[crate]_125285, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -3350,45 +3366,45 @@ export function impl39<
 	I,
 	Associated0
 >(dictionary1: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, supertrait0: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): {
@@ -3411,24 +3427,24 @@ export function impl39<
 		readonly isEq?: boolean | undefined;
 	}): [number | bigint, Associated0][];
 	readonly Iterator: {
-		readonly next: (iterator: I) => Option<Associated0>;
-		readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: I) => number | bigint) | undefined;
-		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-		readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+		readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: I, value: unknown): boolean;
-		"all"?(iterator: I, value: unknown): boolean;
-		"find"?(iterator: I, value: unknown): Option<Associated0>;
-		"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-		"position"?(iterator: I, value: unknown): Option<number | bigint>;
-		"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-		"forEach"?(iterator: I, value: unknown): undefined;
-		"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-		"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-		"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-		"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-		"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+		"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+		"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+		"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+		"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+		"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+		"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
@@ -3460,9 +3476,9 @@ export function impl39<
 	};
 	return record13;
 }
-const pointed$[crate]_123884: {
+const pointed$[crate]_125285: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("[crate]:123884", pointed$[crate]_123884);
+Island.registerValue("[crate]:125285", pointed$[crate]_125285);

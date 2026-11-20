@@ -4119,7 +4119,7 @@ function locked(): undefined {
 					...vt3,
 					Speak: vt3,
 					[Dyn.DROP_GLUE]: dropGlue10,
-					[Dyn.COPY_KEY]: "[crate]:87559"
+					[Dyn.COPY_KEY]: "[crate]:88960"
 				}
 			};
 			{
@@ -4946,7 +4946,7 @@ function poisoned(): undefined {
 			...vt2,
 			Speak: vt2,
 			[Dyn.DROP_GLUE]: dropGlue10,
-			[Dyn.COPY_KEY]: "[crate]:87683"
+			[Dyn.COPY_KEY]: "[crate]:89084"
 		}
 	};
 	{
@@ -6021,7 +6021,7 @@ function poisoned(): undefined {
 									...vt4,
 									Speak: vt4,
 									[Dyn.DROP_GLUE]: dropGlue10,
-									[Dyn.COPY_KEY]: "[crate]:87915"
+									[Dyn.COPY_KEY]: "[crate]:89316"
 								}
 							};
 							{
@@ -6730,7 +6730,7 @@ function iterators(): undefined {
 						layout: fat2.layout,
 						vtable: fat2.vtable
 					});
-					v2 = Iter.next(Iter.fromRecordHybrid(dyn.data, dyn.vtable.Iterator));
+					v2 = Iter.next(Iter.fromRecordHybrid(dyn.data, Iter.objectMembers(dyn.vtable.Iterator)));
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -6837,7 +6837,7 @@ function iterators(): undefined {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 					}> = deref(stepped);
-					v3 = Iter.collectVec(Iter.map(Iter.byRef(Iter.fromRecordHybrid(dyn2.data, dyn2.vtable.Iterator)), (value: number): number => {
+					v3 = Iter.collectVec(Iter.map(Iter.byRef(Iter.fromRecordHybrid(dyn2.data, Iter.objectMembers(dyn2.vtable.Iterator))), (value: number): number => {
 						return U8.mul(value, 10, panicSite21);
 					}), void 0, {
 						size: 1,
@@ -6952,7 +6952,7 @@ function iterators(): undefined {
 						vtable: fat6.vtable
 					});
 					const args: [Option<number>, Option<number>, number[]] = [
-						Iter.next(Iter.fromRecordHybrid(dyn3.data, dyn3.vtable.Iterator)),
+						Iter.next(Iter.fromRecordHybrid(dyn3.data, Iter.objectMembers(dyn3.vtable.Iterator))),
 						first,
 						rest
 					] satisfies [Option<number>, Option<number>, number[]];
@@ -7038,7 +7038,7 @@ function iterators(): undefined {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 			}, Rc<Mutex<unknown>>> = {
-				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_88130()))),
+				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_89531()))),
 				layout: {
 					size: 2,
 					align: 1,
@@ -7051,7 +7051,7 @@ function iterators(): undefined {
 				vtable: {
 					...vt3,
 					Iterator: vt3,
-					[Dyn.COPY_KEY]: "[crate]:88141"
+					[Dyn.COPY_KEY]: "[crate]:89542"
 				}
 			};
 			{
@@ -7176,7 +7176,7 @@ function iterators(): undefined {
 										layout: fat10.layout,
 										vtable: fat10.vtable
 									});
-									v8 = Iter.next(Iter.fromRecordHybrid(dyn4.data, dyn4.vtable.Iterator));
+									v8 = Iter.next(Iter.fromRecordHybrid(dyn4.data, Iter.objectMembers(dyn4.vtable.Iterator)));
 								} catch (thrown8) {
 									unwound8 = true;
 									unwinding(thrown8, () => {
@@ -7294,7 +7294,7 @@ function iterators(): undefined {
 										layout: fat13.layout,
 										vtable: fat13.vtable
 									});
-									v10 = Iter.next(Iter.fromRecordHybrid(dyn5.data, dyn5.vtable.Iterator));
+									v10 = Iter.next(Iter.fromRecordHybrid(dyn5.data, Iter.objectMembers(dyn5.vtable.Iterator)));
 								} catch (thrown10) {
 									unwound10 = true;
 									unwinding(thrown10, () => {
@@ -7441,7 +7441,7 @@ function iterators(): undefined {
 										layout: fat16.layout,
 										vtable: fat16.vtable
 									});
-									const args5: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn6.data, dyn6.vtable.Iterator)), (crossed10) => {
+									const args5: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn6.data, Iter.objectMembers(dyn6.vtable.Iterator))), (crossed10) => {
 										return IntegerCrossing.wideHybrid(crossed10);
 									}, (crossed11) => {
 										return Option.map(crossed11, (crossed12) => {
@@ -7659,10 +7659,7 @@ function iterators(): undefined {
 												layout: fat18.layout,
 												vtable: fat18.vtable
 											});
-											v15 = Iter.nextBack(Iter.fromRecordHybrid(dyn7.data, {
-												...dyn7.vtable.Iterator,
-												nextBack: dyn7.vtable.DoubleEndedIterator.nextBack
-											}));
+											v15 = Iter.nextBack(Iter.fromRecordHybrid(dyn7.data, Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator)));
 										} catch (thrown14) {
 											unwound14 = true;
 											unwinding(thrown14, () => {
@@ -7810,10 +7807,7 @@ function iterators(): undefined {
 												layout: fat20.layout,
 												vtable: fat20.vtable
 											});
-											v17 = Iter.next(Iter.fromRecordHybrid(dyn8.data, {
-												...dyn8.vtable.Iterator,
-												nextBack: dyn8.vtable.DoubleEndedIterator.nextBack
-											}));
+											v17 = Iter.next(Iter.fromRecordHybrid(dyn8.data, Iter.objectMembers(dyn8.vtable.Iterator, dyn8.vtable.DoubleEndedIterator)));
 										} catch (thrown16) {
 											unwound16 = true;
 											unwinding(thrown16, () => {
@@ -7961,10 +7955,7 @@ function iterators(): undefined {
 												layout: fat22.layout,
 												vtable: fat22.vtable
 											});
-											v19 = Iter.next(Iter.fromRecordHybrid(dyn9.data, {
-												...dyn9.vtable.Iterator,
-												nextBack: dyn9.vtable.DoubleEndedIterator.nextBack
-											}));
+											v19 = Iter.next(Iter.fromRecordHybrid(dyn9.data, Iter.objectMembers(dyn9.vtable.Iterator, dyn9.vtable.DoubleEndedIterator)));
 										} catch (thrown18) {
 											unwound18 = true;
 											unwinding(thrown18, () => {
@@ -8185,7 +8176,7 @@ function undropped(): undefined {
 		vtable: {
 			...vt3,
 			Speak: vt3,
-			[Dyn.COPY_KEY]: "[crate]:88359"
+			[Dyn.COPY_KEY]: "[crate]:89760"
 		}
 	};
 	let live = true;
@@ -8328,7 +8319,7 @@ function undropped(): undefined {
 					}>) => {
 						iterated2 = value2;
 					}));
-					const s: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn3.data, dyn3.vtable.Iterator));
+					const s: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn3.data, Iter.objectMembers(dyn3.vtable.Iterator)));
 					const dyn4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
@@ -8344,7 +8335,7 @@ function undropped(): undefined {
 					}>) => {
 						iterated2 = value3;
 					}));
-					const args5: [Option<number>, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(dyn4.data, dyn4.vtable.Iterator))] satisfies [Option<number>, Option<number>];
+					const args5: [Option<number>, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(dyn4.data, Iter.objectMembers(dyn4.vtable.Iterator)))] satisfies [Option<number>, Option<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 					v3 = Fmt.compose([
 						"",
@@ -9354,7 +9345,7 @@ function borrowed(): undefined {
 														layout: fat12.layout,
 														vtable: fat12.vtable
 													});
-													const s5: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn9.data, dyn9.vtable.Iterator));
+													const s5: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn9.data, Iter.objectMembers(dyn9.vtable.Iterator)));
 													const fat13: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
@@ -9371,7 +9362,7 @@ function borrowed(): undefined {
 														layout: fat13.layout,
 														vtable: fat13.vtable
 													});
-													const args15: [Option<number>, [number | bigint, Option<number | bigint>]] = [s5, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn10.data, dyn10.vtable.Iterator)), (crossed4) => {
+													const args15: [Option<number>, [number | bigint, Option<number | bigint>]] = [s5, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn10.data, Iter.objectMembers(dyn10.vtable.Iterator))), (crossed4) => {
 														return IntegerCrossing.wideHybrid(crossed4);
 													}, (crossed5) => {
 														return Option.map(crossed5, (crossed6) => {
@@ -9551,7 +9542,7 @@ export const impl8 = {
 		return rename(deref(arg0), arg1);
 	}
 };
-Island.registerObject("[crate]:87559", Island.of<Dog>({
+Island.registerObject("[crate]:88960", Island.of<Dog>({
 	encode: (writer, value2) => {
 		Island.text.encode(writer, value2.name);
 		Island.u8.encode(writer, value2.barks);
@@ -9568,7 +9559,7 @@ Island.registerObject("[crate]:87559", Island.of<Dog>({
 		...vt2,
 		Speak: vt2,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:87559"
+		[Dyn.COPY_KEY]: "[crate]:88960"
 	};
 }, {
 	size: 24,
@@ -9585,7 +9576,7 @@ Island.registerObject("[crate]:87559", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:87683", Island.of<Dog>({
+Island.registerObject("[crate]:89084", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -9602,7 +9593,7 @@ Island.registerObject("[crate]:87683", Island.of<Dog>({
 		...vt,
 		Speak: vt,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:87683"
+		[Dyn.COPY_KEY]: "[crate]:89084"
 	};
 }, {
 	size: 24,
@@ -9619,7 +9610,7 @@ Island.registerObject("[crate]:87683", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:87915", Island.of<Dog>({
+Island.registerObject("[crate]:89316", Island.of<Dog>({
 	encode: (writer2, value2) => {
 		Island.text.encode(writer2, value2.name);
 		Island.u8.encode(writer2, value2.barks);
@@ -9636,7 +9627,7 @@ Island.registerObject("[crate]:87915", Island.of<Dog>({
 		...vt3,
 		Speak: vt3,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:87915"
+		[Dyn.COPY_KEY]: "[crate]:89316"
 	};
 }, {
 	size: 24,
@@ -9653,20 +9644,20 @@ Island.registerObject("[crate]:87915", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const closureOf$[crate]_88130 = (): {
+const closureOf$[crate]_89531 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:88130", [], (value2: number): boolean => {
+	return Island.closureMade("[crate]:89531", [], (value2: number): boolean => {
 		return U8.rem(value2, 2, panicSite23) === 1;
 	});
 };
-Island.registerClosure("[crate]:88130", Island.of<[]>({
+Island.registerClosure("[crate]:89531", Island.of<[]>({
 	encode: (writer, value3) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_88130);
-Island.registerObject("[crate]:88141", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
+}), closureOf$[crate]_89531);
+Island.registerObject("[crate]:89542", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]>(), void 0)])) as Wire<FilterIter<number>>, () => {
 	const vt2 = {
@@ -9686,7 +9677,7 @@ Island.registerObject("[crate]:88141", Island.steppedIter(Island.items(Island.u8
 	return {
 		...vt2,
 		Iterator: vt2,
-		[Dyn.COPY_KEY]: "[crate]:88141"
+		[Dyn.COPY_KEY]: "[crate]:89542"
 	};
 }, {
 	size: 2,
@@ -9697,7 +9688,7 @@ Island.registerObject("[crate]:88141", Island.steppedIter(Island.items(Island.u8
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:88359", Island.of<Dog>({
+Island.registerObject("[crate]:89760", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -9713,7 +9704,7 @@ Island.registerObject("[crate]:88359", Island.of<Dog>({
 	return {
 		...vt2,
 		Speak: vt2,
-		[Dyn.COPY_KEY]: "[crate]:88359"
+		[Dyn.COPY_KEY]: "[crate]:89760"
 	};
 }, {
 	size: 24,

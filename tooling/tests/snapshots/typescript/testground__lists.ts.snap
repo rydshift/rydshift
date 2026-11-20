@@ -362,7 +362,7 @@ function methods(): undefined {
 		5,
 		6
 	] satisfies number[]);
-	LinkedList.extend(list, [7] satisfies number[]);
+	LinkedList.extend(list, Iter.cloned(Iter.from([7] satisfies number[]), U32.Clone));
 	let v7!: Arguments;
 	const args13: [LinkedList<number>] = [list] satisfies [LinkedList<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];

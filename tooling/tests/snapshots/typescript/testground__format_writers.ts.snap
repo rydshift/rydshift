@@ -685,7 +685,7 @@ type Tags = {
 	0: string[];
 };
 export function fmt7(self: Tags, formatter: Formatter): Result<undefined, FmtError> {
-	return DebugList.finish(DebugList.entries(Formatter.debugSet(formatter), Vec.iter(self[0]), Char.Debug));
+	return DebugList.finish(DebugList.setEntries(Formatter.debugSet(formatter), Vec.iter(self[0]), Char.Debug));
 }
 type Secret = {
 	shown: number;

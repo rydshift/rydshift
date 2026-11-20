@@ -1216,7 +1216,7 @@ export function main(): undefined {
 		"+5",
 		"2147483648",
 		"-2147483649"
-	] satisfies string[], pointed$[crate]_228640)] satisfies [Result<number, ParseIntError>[]];
+	] satisfies string[], pointed$[crate]_231872)] satisfies [Result<number, ParseIntError>[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -1318,9 +1318,9 @@ export const impl5 = { fmt: (arg0: Code, arg1: Formatter) => {
 export const impl6 = { from: (arg0: number, _at?: Location) => {
 	return from2(arg0);
 } };
-const pointed$[crate]_228640: {
+const pointed$[crate]_231872: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, ParseIntError>;
 }["call"] = (argument0_: string): Result<number, ParseIntError> => {
 	return I32.fromStr(argument0_);
 };
-Island.registerValue("[crate]:228640", pointed$[crate]_228640);
+Island.registerValue("[crate]:231872", pointed$[crate]_231872);

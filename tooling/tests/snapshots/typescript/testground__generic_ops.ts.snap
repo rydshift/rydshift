@@ -2029,7 +2029,7 @@ function references(): undefined {
 	});
 	twice<Counter, {
 		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"]>(held2, pointed$[crate]_76643);
+	}["call"]>(held2, pointed$[crate]_78044);
 	let selected: number[] = Vec.made([
 		1,
 		2,
@@ -2266,9 +2266,9 @@ export const impl36 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<nu
 export const impl37 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
 	return value(deref(arg0));
 } };
-const pointed$[crate]_76643: {
+const pointed$[crate]_78044: {
 	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Counter): undefined => {
 	return impl33.bump(argument0);
 };
-Island.registerValue("[crate]:76643", pointed$[crate]_76643);
+Island.registerValue("[crate]:78044", pointed$[crate]_78044);
