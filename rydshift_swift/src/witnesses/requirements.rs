@@ -10,7 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::associated::bound_member;
-use super::conversions::Library;
+use super::conversions::{Lending, Library};
 use super::places::LENT;
 use crate::SwiftCodegen;
 use crate::swift::{Relation, Requirement, Type as SwiftType};
@@ -59,6 +59,13 @@ impl SwiftCodegen<'_> {
         // What `DerefMut` and `IndexMut` lend is a `&mut` of what the bound fixes them to borrow.
         if let Some(place) = self.lent_place(bound, projections, span)? {
             requirements.push(same(LENT, &place)?);
+        }
+        // A `SliceIndex` lends what it indexes as well as borrowing it: its protocol names that
+        // `&mut` as `Lending`.
+        if bound.trait_id == TraitId::Std(StdTrait::SliceIndex)
+            && let Some(indexed) = bound.arguments.first()
+        {
+            requirements.push(same("Lending", &Lending::Mutable.of(indexed))?);
         }
         // A mutable borrow's impl of `Borrow` borrows the same type.
         if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::BorrowMut))
@@ -152,7 +159,7 @@ impl SwiftCodegen<'_> {
                     AssociatedTypeId::Std(StdAssociatedType::Owned),
                 )
                 | (
-                    TraitId::Std(StdTrait::Index),
+                    TraitId::Std(StdTrait::Index | StdTrait::SliceIndex),
                     AssociatedTypeId::Std(StdAssociatedType::Output),
                 )
                 | (
