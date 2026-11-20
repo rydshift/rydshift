@@ -7,7 +7,11 @@ import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builder
 import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { BORROWED_CURSOR_APPEND, IO_READ_BUF_ADVANCE } from "../lang/std-locations.ts";
+import {
+	BORROWED_CURSOR_APPEND,
+	BORROWED_CURSOR_UNFILLED_BUF_REPLACED,
+	IO_READ_BUF_ADVANCE,
+} from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import type { Result } from "../result/index.ts";
@@ -105,16 +109,16 @@ export function cursorAsMut<T>(cursor: BorrowedCursor<T>): MutSlice<T> {
 	return sliceMut(cursor.buf.buf, cursor.buf.filled, length(cursor.buf.buf));
 }
 
-/** `advance_checked`: `n` more filled, of what is known to be initialized. */
-export function cursorAdvanceChecked<T>(cursor: BorrowedCursor<T>, n: number): BorrowedCursor<T> {
+/** `advance_checked`: `count` more filled, of what is known to be initialized. */
+export function cursorAdvanceChecked<T>(cursor: BorrowedCursor<T>, count: number): BorrowedCursor<T> {
 	const initUnfilled = cursor.buf.init ? cursorCapacity(cursor) : 0;
-	if (n > initUnfilled) panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdAt(IO_READ_BUF_ADVANCE));
-	cursor.buf.filled += n;
+	if (count > initUnfilled) panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdAt(IO_READ_BUF_ADVANCE));
+	cursor.buf.filled += count;
 	return cursor;
 }
 
-export function cursorAdvance<T>(cursor: BorrowedCursor<T>, n: number): BorrowedCursor<T> {
-	cursor.buf.filled += n;
+export function cursorAdvance<T>(cursor: BorrowedCursor<T>, count: number): BorrowedCursor<T> {
+	cursor.buf.filled += count;
 	return cursor;
 }
 
@@ -129,11 +133,21 @@ export function cursorAppend<T>(cursor: BorrowedCursor<T>, values: Slice<T>): un
 	return undefined;
 }
 
-/** `with_unfilled_buf`: what `f` makes of the part not filled as a buffer of its own, whose
- * filling and initializing the cursor's buffer then takes on. */
-export function cursorWithUnfilledBuf<T, R>(cursor: BorrowedCursor<T>, f: (buffer: BorrowedBuf<T>) => R): R {
+/** `with_unfilled_buf`: what `make` makes of the part not filled as a buffer of its own, whose
+ * filling and initializing the cursor's buffer then takes on. A buffer of other elements put in
+ * its place is a panic. */
+export function cursorWithUnfilledBuf<T, R>(cursor: BorrowedCursor<T>, make: (buffer: BorrowedBuf<T>) => R): R {
 	const buffer = fromCursor(cursor);
-	const made = f(buffer);
+	const lent = buffer.buf;
+	const made = make(buffer);
+	if (buffer.buf !== lent) {
+		panic(
+			"assertion failed: core::ptr::eq(prev_ptr, buf.buf)",
+			LITERAL,
+			"report",
+			stdAt(BORROWED_CURSOR_UNFILLED_BUF_REPLACED),
+		);
+	}
 	cursor.buf.init = buffer.init;
 	cursor.buf.filled += buffer.filled;
 	return made;

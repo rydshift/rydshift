@@ -24,6 +24,7 @@ public struct TextLocations: Sendable {
     public let ioReadProbe: Location
     public let ioReadBufAdvance: Location
     public let borrowedCursorAppend: Location
+    public let borrowedCursorUnfilledBufReplaced: Location
     public let ioReadExactSlice: Location
     public let bufWriterFlushConsumed: Location
     public let lineWriterShimTail: Location
@@ -58,6 +59,7 @@ public struct TextLocations: Sendable {
         ioReadProbe: Location,
         ioReadBufAdvance: Location,
         borrowedCursorAppend: Location,
+        borrowedCursorUnfilledBufReplaced: Location,
         ioReadExactSlice: Location,
         bufWriterFlushConsumed: Location,
         lineWriterShimTail: Location,
@@ -91,6 +93,7 @@ public struct TextLocations: Sendable {
         self.ioReadProbe = ioReadProbe
         self.ioReadBufAdvance = ioReadBufAdvance
         self.borrowedCursorAppend = borrowedCursorAppend
+        self.borrowedCursorUnfilledBufReplaced = borrowedCursorUnfilledBufReplaced
         self.ioReadExactSlice = ioReadExactSlice
         self.bufWriterFlushConsumed = bufWriterFlushConsumed
         self.lineWriterShimTail = lineWriterShimTail

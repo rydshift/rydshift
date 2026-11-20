@@ -544,6 +544,7 @@ export const IO_SLICES_MUT_ADVANCE: StdSite = /* @__PURE__ */ librarySite("libra
 export const IO_READ_PROBE: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/io/read.rs", 888, 57);
 export const IO_READ_BUF_ADVANCE: StdSite = /* @__PURE__ */ librarySite("library/core/src/io/borrowed_buf.rs", 380, 9);
 export const BORROWED_CURSOR_APPEND: StdSite = /* @__PURE__ */ librarySite("library/core/src/io/borrowed_buf.rs", 410, 9);
+export const BORROWED_CURSOR_UNFILLED_BUF_REPLACED: StdSite = /* @__PURE__ */ librarySite("library/core/src/io/borrowed_buf.rs", 438, 9);
 export const IO_READ_EXACT_SLICE: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/io/read.rs", 1042, 31);
 export const BUF_WRITER_FLUSH_CONSUMED: StdSite = /* @__PURE__ */ compiledSite("/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/alloc/src/io/buffered/bufwriter.rs", 251, 48);
 export const LINE_WRITER_SHIM_TAIL: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/io/buffered/linewritershim.rs", 195, 28);

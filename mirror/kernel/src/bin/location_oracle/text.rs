@@ -33,6 +33,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "ioReadProbe" => Some("text.ioReadProbe"),
         "ioReadBufAdvance" => Some("text.ioReadBufAdvance"),
         "borrowedCursorAppend" => Some("text.borrowedCursorAppend"),
+        "borrowedCursorUnfilledBufReplaced" => Some("text.borrowedCursorUnfilledBufReplaced"),
         "ioReadExactSlice" => Some("text.ioReadExactSlice"),
         "bufWriterFlushConsumed" => Some("text.bufWriterFlushConsumed"),
         "lineWriterShimTail" => Some("text.lineWriterShimTail"),
@@ -132,6 +133,13 @@ pub(super) fn record_io_sites() -> io::Result<()> {
         let mut storage = [0_u8; 1];
         let mut buffer = BorrowedBuf::from(&mut storage[..]);
         buffer.unfilled().append(std::hint::black_box(b"ab"));
+    })?;
+    record_caught("borrowedCursorUnfilledBufReplaced", || {
+        let mut storage = [0_u8; 1];
+        let mut buffer = BorrowedBuf::from(&mut storage[..]);
+        buffer.unfilled().with_unfilled_buf(|inner| {
+            *inner = BorrowedBuf::from(vec![0_u8; 1].leak());
+        });
     })?;
     record_caught("ioReadExactSlice", || {
         let mut buffer = [0_u8; 4];

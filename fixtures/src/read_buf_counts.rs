@@ -1,7 +1,8 @@
 //! Reading into a `BorrowedBuf` through every kind of reader, what its cursor appends, advances
-//! and initializes, what `read_to_end` reads of its spare room, and the panics of a reader of the
-//! crate's whose counts pass what it was handed: through `read_to_end`, `read_exact`, a
-//! `BufReader`, and `consume` past a slice.
+//! and initializes, what `read_to_end` reads of its spare room, the panic of a buffer replaced in
+//! the place `with_unfilled_buf` lent, and the panics of a reader of the crate's whose counts pass
+//! what it was handed: through `read_to_end`, `read_exact`, a `BufReader`, and `consume` past a
+//! slice.
 
 use std::io::{self, BorrowedBuf, BufRead, BufReader, Cursor, Read};
 use std::mem::MaybeUninit;
@@ -118,6 +119,15 @@ pub fn panic_case_cursor_append_past_room() {
     let mut storage = [0_u8; 2];
     let mut buffer: BorrowedBuf<'_, u8> = BorrowedBuf::from(&mut storage[..]);
     buffer.unfilled().append(b"abc");
+}
+
+/// A buffer put in the place of the one `with_unfilled_buf` lent.
+pub fn panic_case_unfilled_buf_replaced() {
+    let mut storage = [0_u8; 2];
+    let mut buffer: BorrowedBuf<'_, u8> = BorrowedBuf::from(&mut storage[..]);
+    buffer.unfilled().with_unfilled_buf(|inner| {
+        *inner = BorrowedBuf::from(vec![0_u8; 1].leak());
+    });
 }
 
 /// An advance past what is known to be initialized.

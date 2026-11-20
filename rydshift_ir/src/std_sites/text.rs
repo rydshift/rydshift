@@ -31,6 +31,8 @@ sites! {
         IoReadBufAdvance,
         /// `BorrowedCursor::append` of more than the cursor has room for.
         BorrowedCursorAppend,
+        /// `BorrowedCursor::with_unfilled_buf` whose closure replaced the buffer it was lent.
+        BorrowedCursorUnfilledBufReplaced,
         IoReadExactSlice,
         /// A writer's write past its buffer: `BufWriter`'s flush and `LineWriter`'s write.
         BufWriterFlushConsumed,

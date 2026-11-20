@@ -392,6 +392,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             410,
             9,
         ),
+        StdPanicSite::Text(TextSite::BorrowedCursorUnfilledBufReplaced) => (
+            SiteFile::Library("library/core/src/io/borrowed_buf.rs"),
+            438,
+            9,
+        ),
         StdPanicSite::Text(TextSite::IoReadExactSlice) => {
             (SiteFile::Library("library/alloc/src/io/read.rs"), 1042, 31)
         }
