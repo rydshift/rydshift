@@ -130,6 +130,7 @@ impl<'ir> Lowering<'ir, '_> {
             params: function.parameter_types(),
             output: &function.output,
             folds: None,
+            proofs: &call.proofs,
         };
         let argument_types: Vec<&Type> = instantiated.iter().collect();
         let handed = self.handed_callables(
@@ -145,7 +146,13 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(std::iter::once(&function.generics))
             .flat_map(owning_params)
             .collect();
-        values.extend(self.module.call_witnesses(bounds(), &owning, call, span)?);
+        values.extend(self.module.call_witnesses(
+            bounds(),
+            &owning,
+            call,
+            &handed.programs,
+            span,
+        )?);
         values.extend(
             self.module
                 .const_argument_values(&call.const_arguments, span)?,
@@ -325,6 +332,7 @@ impl<'ir> Lowering<'ir, '_> {
             params: declared.params.iter().map(Cow::Borrowed).collect(),
             output: &declared.output,
             folds: None,
+            proofs: &own.proofs,
         };
         let argument_types: Vec<&Type> = params.iter().collect();
         let handed = self.handed_callables(
@@ -339,6 +347,7 @@ impl<'ir> Lowering<'ir, '_> {
             declared.generics.bounds.iter(),
             &owning_params(&declared.generics),
             &own.proofs,
+            &handed.programs,
             span,
         )?);
         arguments.extend(self.module.handed_layouts(

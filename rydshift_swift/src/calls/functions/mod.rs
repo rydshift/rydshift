@@ -153,6 +153,13 @@ impl<'ir> Lowering<'ir, '_> {
                 )?
             }
         };
+        let programs = self.module.program_callables(
+            parent,
+            &function.generics,
+            &call.type_arguments,
+            &call.proofs,
+            span,
+        )?;
         let (callee, witnesses) = match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let qualified = context
@@ -194,7 +201,8 @@ impl<'ir> Lowering<'ir, '_> {
                 owning.extend(owning_params(&function.generics));
                 (
                     callee,
-                    self.module.call_witnesses(bounds, &owning, call, span)?,
+                    self.module
+                        .call_witnesses(bounds, &owning, call, &programs, span)?,
                 )
             }
             Owner::TraitImpl(implementation) => {
@@ -233,6 +241,7 @@ impl<'ir> Lowering<'ir, '_> {
                         function.generics.bounds.iter(),
                         &owning_params(&function.generics),
                         own,
+                        &programs,
                         span,
                     )?,
                 )
@@ -270,6 +279,7 @@ impl<'ir> Lowering<'ir, '_> {
                         function.generics.bounds.iter(),
                         &owning_params(&function.generics),
                         own,
+                        &programs,
                         span,
                     )?,
                 )
@@ -308,6 +318,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .and_then(|trait_ref| folds::overridden(trait_ref.trait_id, &name)),
                 Owner::Module | Owner::Inherent(_) | Owner::Trait(_) => None,
             },
+            proofs: &call.proofs,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(

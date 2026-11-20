@@ -200,6 +200,7 @@ impl<'ir> Lowering<'ir, '_> {
             params: site.params.iter().map(Cow::Borrowed).collect(),
             output: site.output,
             folds: None,
+            proofs: site.proofs,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(
@@ -216,6 +217,7 @@ impl<'ir> Lowering<'ir, '_> {
             site.generics.bounds.iter(),
             &owning_params(site.generics),
             site.proofs,
+            &handed.programs,
             span,
         )?);
         // What the method's own type parameters build that the impl meeting it sorts by, then

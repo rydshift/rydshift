@@ -30,6 +30,24 @@ pub(crate) enum ErasedOf {
     Function,
 }
 
+/// Which function trait a call of a function value is by.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Called {
+    Fn,
+    FnMut,
+    FnOnce,
+}
+
+impl Called {
+    pub(crate) const fn trait_of(self) -> StdTrait {
+        match self {
+            Called::Fn => StdTrait::Fn,
+            Called::FnMut => StdTrait::FnMut,
+            Called::FnOnce => StdTrait::FnOnce,
+        }
+    }
+}
+
 /// What a value of a type parameter generic code takes as a function is.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum ErasedAs {
@@ -44,6 +62,9 @@ pub(crate) enum ErasedAs {
 #[derive(Clone)]
 pub(crate) struct Erased {
     pub(crate) param: GenericParamId,
+    /// The function trait whose bound erases it, which a value of the program's that implements
+    /// it is called by.
+    pub(crate) called: Called,
     pub(crate) params: Vec<Type>,
     pub(crate) output: Type,
     pub(crate) held: ErasedAs,
@@ -68,7 +89,13 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
         let Type::Parameter(param) = &bound.self_ty else {
             continue;
         };
-        if !callable(bound.trait_id) || erased.iter().any(|known| known.param == *param) {
+        let called = match bound.trait_id {
+            TraitId::Std(StdTrait::Fn) => Called::Fn,
+            TraitId::Std(StdTrait::FnMut) => Called::FnMut,
+            TraitId::Std(StdTrait::FnOnce) => Called::FnOnce,
+            TraitId::Std(_) | TraitId::User(_) => continue,
+        };
+        if erased.iter().any(|known| known.param == *param) {
             continue;
         }
         let params = match bound.arguments.first() {
@@ -96,6 +123,7 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
         };
         erased.push(Erased {
             param: param.clone(),
+            called,
             params,
             output,
             held,

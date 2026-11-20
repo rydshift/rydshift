@@ -45,6 +45,7 @@ extension Owning {
         _ adapt: @escaping (Owning<repeat each Argument, Output>) -> (repeat each Taken) throws(Panic) -> Given
     ) -> Owning<repeat each Taken, Given> {
         let made = Owning<repeat each Taken, Given>(adapt(self), drop: { () throws(Panic) in try self.drop() })
+        made.program = program
         if let remaking {
             made.remaking = Remaking(
                 cloned: { () throws(Panic) in try remaking.cloned().adapted(adapt) },
@@ -63,6 +64,7 @@ extension Owning {
     ) {
         function = adapt(other)
         glue = { () throws(Panic) in try other.drop() }
+        program = other.program
         remaking = other.remaking.map { remade in
             Remaking(
                 cloned: { () throws(Panic) in try remade.cloned().adapted(adapt) },
@@ -89,6 +91,6 @@ public struct OwningClone<each Argument, Output>: CloneWitness {
     public static func clone(
         _ value: Owning<repeat each Argument, Output>
     , at location: Location) throws(Panic) -> Owning<repeat each Argument, Output> {
-        try value.cloned()
+        try value.cloned(at: location)
     }
 }

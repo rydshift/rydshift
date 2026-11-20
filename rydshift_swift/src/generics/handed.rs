@@ -7,7 +7,7 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -18,6 +18,7 @@ mod owning;
 
 use super::callables::{ErasedAs, ErasedOf, erased};
 use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
+use super::programs::ProgramCallable;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
@@ -31,6 +32,9 @@ use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 pub(crate) struct Handed {
     pub(crate) given: Option<GivenBack>,
     pub(crate) deferred: Vec<Deferred>,
+    /// The values of the program's the call hands as functions, whose other bounds' witnesses
+    /// read them.
+    pub(crate) programs: Vec<ProgramCallable>,
 }
 
 /// A function of the crate's a call hands values to.
@@ -44,6 +48,9 @@ pub(crate) struct Callee<'callee> {
     /// The fold of the iterator traits it is an impl's own of, whose folder it takes as the
     /// runtime's witnesses hand it.
     pub(crate) folds: Option<Fold>,
+    /// The proofs of the call's bounds, which say which values of the program's it hands as
+    /// functions are of which impls.
+    pub(crate) proofs: &'callee [Proof],
 }
 
 /// The parameter of `owning` that `ty` is, where it is one.
@@ -272,20 +279,35 @@ impl<'ir> Lowering<'ir, '_> {
                 | Type::Projection { .. } => None,
             })
             .collect();
+        let programs = self.module.program_callables(
+            callee.parent,
+            callee.own,
+            type_arguments,
+            callee.proofs,
+            span,
+        )?;
         let instantiation = Instantiation {
             owning,
             erased: functions,
             asserted,
             params,
             arguments: type_arguments.to_vec(),
+            programs,
         };
         let mut deferred = Vec::new();
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
         {
             if let Type::Reference { mutable, pointee } = &**declared
-                && owning_param(pointee, &instantiation.owning).is_some()
+                && let Some(param) = owning_param(pointee, &instantiation.owning)
             {
+                // A value of the program's is lent as its `Owning`, which drops nothing the
+                // callee only borrows.
+                if !*mutable && let Some(program) = instantiation.program(param) {
+                    let program = program.clone();
+                    *value = self.program_owned(value.clone(), &program, span)?;
+                    continue;
+                }
                 let Type::Reference {
                     mutable: borrowed,
                     pointee: held,
@@ -336,6 +358,7 @@ impl<'ir> Lowering<'ir, '_> {
                 )?,
             };
         }
+        let programs = instantiation.programs.clone();
         let given = self
             .module
             .held_otherwise(callee.output, &instantiation)
@@ -343,7 +366,11 @@ impl<'ir> Lowering<'ir, '_> {
                 declared: callee.output.clone(),
                 instantiation,
             });
-        Some(Handed { given, deferred })
+        Some(Handed {
+            given,
+            deferred,
+            programs,
+        })
     }
 }
 

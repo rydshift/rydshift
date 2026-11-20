@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::callables::callable;
+use super::programs::ProgramCallable;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Expression;
@@ -21,18 +22,21 @@ impl SwiftCodegen<'_> {
         bounds: impl Iterator<Item = &'bound TraitRef>,
         owning: &[GenericParamId],
         call: &Call,
+        programs: &[ProgramCallable],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        self.proof_witnesses(bounds, owning, &call.proofs, span)
+        self.proof_witnesses(bounds, owning, &call.proofs, programs, span)
     }
 
     /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound; the
-    /// callee holds each of `owning` as the runtime's `Owning`, which a closure crosses to.
+    /// callee holds each of `owning` as the runtime's `Owning`, which a closure crosses to, and a
+    /// value of the program's of `programs` as the `Owning` of it, whose other traits are its own.
     pub(crate) fn proof_witnesses<'bound>(
         &self,
         bounds: impl Iterator<Item = &'bound TraitRef>,
         owning: &[GenericParamId],
         proofs: &[Proof],
+        programs: &[ProgramCallable],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
         let all_bounds: Vec<&TraitRef> = bounds.collect();
@@ -81,18 +85,26 @@ impl SwiftCodegen<'_> {
                 }
                 rydshift_ir::call::TraitId::Std(_) | rydshift_ir::call::TraitId::User(_) => None,
             };
-            let witness =
-                if let (Some(function), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
-                    self.located_callable_wrapper_type(wrapper, function, Some(span))?
-                } else if located_callable && let Some(kind) = callable_clone {
-                    let held = match &bound.self_ty {
-                        Type::Parameter(param) if owning.contains(param) => Held::Owning,
-                        _ => Held::AsItself,
-                    };
-                    self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, held, span)?
-                } else {
-                    self.witness_type(proof, span)?
+            let program = if let Type::Parameter(param) = &bound.self_ty {
+                programs.iter().find(|program| {
+                    program.param == *param && program.program == proof.trait_ref.self_ty
+                })
+            } else {
+                None
+            };
+            let witness = if let Some(program) = program {
+                self.program_witness(program, proof, span)?
+            } else if let (Some(function), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
+                self.located_callable_wrapper_type(wrapper, function, Some(span))?
+            } else if located_callable && let Some(kind) = callable_clone {
+                let held = match &bound.self_ty {
+                    Type::Parameter(param) if owning.contains(param) => Held::Owning,
+                    _ => Held::AsItself,
                 };
+                self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, held, span)?
+            } else {
+                self.witness_type(proof, span)?
+            };
             witnesses.push(Expression::Metatype(witness));
         }
         Some(witnesses)

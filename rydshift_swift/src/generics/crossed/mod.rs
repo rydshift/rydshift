@@ -18,7 +18,8 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
-use super::callables::Erased;
+use super::callables::{Erased, ErasedAs};
+use super::programs::ProgramCallable;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::runtime::Runtime;
@@ -35,9 +36,16 @@ pub(crate) struct Instantiation {
     pub(super) asserted: Vec<GenericParamId>,
     pub(super) params: Vec<GenericParam>,
     pub(super) arguments: Vec<Type>,
+    /// The parameters taken as functions the call instantiates at types of the program's.
+    pub(super) programs: Vec<ProgramCallable>,
 }
 
 impl Instantiation {
+    /// The value of the program's the call hands as `param`, where it hands one.
+    pub(super) fn program(&self, param: &GenericParamId) -> Option<&ProgramCallable> {
+        self.programs.iter().find(|program| program.param == *param)
+    }
+
     pub(super) fn instantiated(&self, declared: &Type) -> Type {
         substituted(declared, &self.params, &self.arguments)
     }
@@ -193,6 +201,24 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let instantiated = instantiation.instantiated(declared);
         match declared {
+            // A value of the program's the callee takes as a function is the `Owning` of it toward
+            // the callee, and the value again toward the caller.
+            Type::Parameter(param) if let Some(program) = instantiation.program(param) => {
+                let program = program.clone();
+                match (toward, program.erased.held) {
+                    (Toward::Callee, ErasedAs::Owning) => self.program_owned(value, &program, span),
+                    (Toward::Callee, ErasedAs::Function) => {
+                        Some(self.program_owned(value, &program, span)?.member("function"))
+                    }
+                    (Toward::Caller, ErasedAs::Owning) => {
+                        self.program_given_back(value, &program, span)
+                    }
+                    (Toward::Caller, ErasedAs::Function) => self.module.unsupported(
+                        Some(span),
+                        "a value of the program's given back by generic code that holds it as a function that owns nothing",
+                    ),
+                }
+            }
             // The callee's `Owning` of a function value the caller holds as a Swift function.
             Type::Parameter(param)
                 if toward == Toward::Callee
@@ -417,6 +443,18 @@ impl<'ir> Lowering<'ir, '_> {
                 mutable: false,
                 pointee,
             } => self.crossed(value, pointee, instantiation, toward, span, out),
+            // A `&mut` of a value of the program's is one `Owning` lent over the caller's place,
+            // which a call changes the value in, and which a write through it writes the value of.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if toward == Toward::Callee
+                && let Type::Parameter(param) = &**pointee
+                && let Some(program) = instantiation.program(param) =>
+            {
+                let program = program.clone();
+                self.program_lent_place(value, &program, span, out)
+            }
             Type::Reference {
                 mutable: true,
                 pointee,
