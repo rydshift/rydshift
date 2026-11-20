@@ -11,10 +11,12 @@ mod platform;
 mod run;
 mod toolchain;
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use rydshift_ir::capacity::StringCapacity;
+use rydshift_ir::facility::Facility;
 use rydshift_ir::plugin::conformance::{
     Arguments, CheckReport, Conformance, Description, EntryNames, Layout, PanicLocations, Strategy,
     StrategyRun, answer,
@@ -74,6 +76,7 @@ fn description() -> Description {
             .collect(),
         reaches: crate::capabilities::hosts(),
         expresses: crate::capabilities::expressed(),
+        facilities: BTreeSet::from([Facility::FileLocks]),
     }
 }
 

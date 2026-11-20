@@ -11,6 +11,7 @@ use std::process::ExitCode;
 
 use serde::{Deserialize, Serialize};
 
+use crate::facility::Facility;
 use crate::host::HostPlatform;
 use crate::need::Need;
 
@@ -37,6 +38,9 @@ pub struct Description {
     pub reaches: BTreeSet<HostPlatform>,
     /// The needs it expresses: a suite of what only those that express it can build is not built.
     pub expresses: BTreeSet<Need>,
+    /// The facilities of the system its output reaches: a suite of one it has none of is not
+    /// built.
+    pub facilities: BTreeSet<Facility>,
 }
 
 /// Whether a back end reports the source location of a panic.

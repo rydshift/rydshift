@@ -10,6 +10,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use fixture_modules::{fixture_modules, invalid_data, is_identifier};
+use rydshift_ir::facility::Facility;
 use suites::{Run, SUITES, Suite};
 
 /// Whether an entry is an `async fn`, whose future the probe runs to its end.
@@ -137,6 +138,13 @@ fn suite_dispatch(
     Ok(generated)
 }
 
+/// Whether the host the probe runs on has `facility`, as Rust's library reaches it there.
+fn host_has(facility: Facility) -> bool {
+    match facility {
+        Facility::FileLocks => cfg!(any(unix, windows)),
+    }
+}
+
 fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()> {
     let mut generated = String::from("const ENTRIES: &[Entry] = &[\n");
     let mut owners = BTreeMap::new();
@@ -169,6 +177,20 @@ fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()
                 io::ErrorKind::InvalidInput,
                 format!(
                     "`{}` names needs a back end must express, and opts in to islands",
+                    suite.package
+                ),
+            ));
+        }
+        // The native run is the reference, which calls each facility of a suite on the host.
+        if let Some(facility) = suite
+            .facilities
+            .iter()
+            .find(|facility| !host_has(**facility))
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                format!(
+                    "`{}` calls {facility:?}, which the host its native run is compared on has none of",
                     suite.package
                 ),
             ));

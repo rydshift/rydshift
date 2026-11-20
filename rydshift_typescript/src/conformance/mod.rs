@@ -8,6 +8,7 @@ mod identity;
 mod packages;
 mod run;
 
+use std::collections::BTreeSet;
 use std::path::Path;
 use std::process::ExitCode;
 
@@ -69,6 +70,8 @@ fn description() -> Description {
             .collect(),
         reaches: crate::capabilities::hosts(),
         expresses: crate::capabilities::expressed(),
+        // Node's file system, which it reaches, locks no file.
+        facilities: BTreeSet::new(),
     }
 }
 

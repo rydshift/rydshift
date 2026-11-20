@@ -42,6 +42,7 @@ pub mod constructor;
 pub mod crossing;
 pub mod decisions;
 pub mod expression;
+pub mod facility;
 pub mod format;
 pub mod generics;
 pub mod host;

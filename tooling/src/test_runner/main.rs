@@ -140,8 +140,9 @@ fn run_back_end(
     let mut ran = Ran::default();
     for suite in SUITES {
         // A suite of a platform's bindings is built only by a back end that reaches it, one of a
-        // back end's own decisions only by a back end that declares them, and one of needs only
-        // by a back end that expresses them.
+        // back end's own decisions only by a back end that declares them, one of needs only by a
+        // back end that expresses them, and one of the system's facilities only by a back end
+        // whose output reaches them.
         let built = suite
             .platform
             .is_none_or(|platform| tools.back_end.description.reaches.contains(&platform))
@@ -152,7 +153,11 @@ fn run_back_end(
             && suite
                 .needs
                 .iter()
-                .all(|need| tools.back_end.description.expresses.contains(need));
+                .all(|need| tools.back_end.description.expresses.contains(need))
+            && suite
+                .facilities
+                .iter()
+                .all(|facility| tools.back_end.description.facilities.contains(facility));
         let (modules, unrun): (Vec<String>, Vec<String>) = select_modules(config, suite, entries)
             .into_iter()
             .partition(|module| built && tools.back_end.landed.module(suite.package, module));
