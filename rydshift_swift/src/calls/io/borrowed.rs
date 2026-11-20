@@ -1,15 +1,17 @@
 //! A call of a method of `BorrowedBuf` or `BorrowedCursor`: the runtime's method of the buffer or
-//! the cursor, each an object a `&mut` of which is itself.
+//! the cursor, read out of the `MutRef` a `&mut` of one is.
 
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::borrowed_buf::BorrowedBufFunction;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::library::called::{Called, Panics};
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::lends_object;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn borrowed_buf_call(
@@ -62,6 +64,7 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let witness = self.module.witness_type(made, span)?;
                 let mut values = self.operands(arguments.iter(), out)?;
+                held_receiver(&mut values, arguments);
                 values.push(SwiftExpression::Metatype(witness));
                 return self.runtime_call_values(
                     Called::Method("ensureInit"),
@@ -71,6 +74,18 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
         };
-        self.runtime_call(Called::Method(member), panics, arguments, span, out)
+        let mut values = self.operands(arguments.iter(), out)?;
+        held_receiver(&mut values, arguments);
+        self.runtime_call_values(Called::Method(member), panics, values, span)
+    }
+}
+
+/// The buffer or the cursor a method is called on, of the `MutRef` a `&mut` of one is.
+fn held_receiver(values: &mut [SwiftExpression], arguments: &[Expression]) {
+    if let (Some(receiver), Some(argument)) = (values.first_mut(), arguments.first())
+        && matches!(argument.ty, Type::Reference { mutable: true, .. })
+        && !lends_object(&argument.ty)
+    {
+        *receiver = receiver.clone().member("value");
     }
 }

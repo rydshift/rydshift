@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::{Instantiation, Toward, tried_where};
 use crate::body::Lowering;
-use crate::swift::Expression as SwiftExpression;
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::stepped;
 
 impl Lowering<'_, '_> {
@@ -24,6 +24,7 @@ impl Lowering<'_, '_> {
         instantiation: &Instantiation,
         toward: Toward,
         span: SpanId,
+        out: &mut Vec<Statement>,
     ) -> Option<Option<SwiftExpression>> {
         if toward == Toward::Callee
             && let Type::Reference {
@@ -38,6 +39,19 @@ impl Lowering<'_, '_> {
         let Type::Std(standard, parts) = declared else {
             return None;
         };
+        // A box of a function the caller calls without the locations a call hands, which the
+        // callee's box, the same `Owning`, takes.
+        if *standard == StdType::Box
+            && let Some(held @ Type::Parameter(param)) = parts.first()
+            && instantiation.owning.contains(param)
+            && instantiation.program(param).is_none()
+        {
+            let function = instantiation.instantiated(held);
+            return Some(match toward {
+                Toward::Callee => self.located_callable(value.clone(), &function, span, out),
+                Toward::Caller => self.unlocated_callable(value.clone(), &function, span, out),
+            });
+        }
         // An entry given back is of the copy of the caller's table it was lent.
         if toward == Toward::Caller
             && let StdType::HashEntry(_) = standard

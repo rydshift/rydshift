@@ -100,7 +100,14 @@ impl<'ir> Lowering<'ir, '_> {
         let lowered = self.inside(&taken, false, |lowering| {
             lowering.closure_body(params, body, output, tracked, span)
         });
-        let function = lowered?;
+        // One that captures is bound to a constant before it is handed on: Swift's optimizer fails
+        // on a literal of a typed-throws closure that captures a constant handed to a generic
+        // parameter.
+        let function = if captures.is_empty() && lent.is_empty() {
+            lowered?
+        } else {
+            self.spill(lowered?, out)
+        };
         if !self.module.owns(owned_types) {
             return Some(function);
         }

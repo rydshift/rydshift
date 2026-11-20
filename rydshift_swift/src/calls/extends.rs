@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
     /// The iterator an `extend` of a standard collection takes, made of `value`, what it is
@@ -169,7 +169,15 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             // `()` extends by units, each of which its `for_each` takes and drops.
-            Some(Type::Unit) => Some(iterator.member("extendUnit").call(Vec::new()).tried()),
+            Some(Type::Unit) => Some(
+                iterator
+                    .member("extendUnit")
+                    .call_with(vec![Argument {
+                        label: Some("into".to_owned()),
+                        value: extended,
+                    }])
+                    .tried(),
+            ),
             // The standard library extends nothing else the driver models.
             Some(_) | None => {
                 self.module.error(

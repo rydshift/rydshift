@@ -282,6 +282,13 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             return Some(None);
         };
+        // Whether vectored io is written or read in one call is asked of the value, which throws
+        // nothing.
+        let asked = matches!(
+            method,
+            StdTraitMethodName::IoWrite(IoWriteMethod::IsWriteVectored)
+                | StdTraitMethodName::IoRead(IoReadMethod::IsReadVectored)
+        );
         // A witness takes its reader or writer as a `MutRef`, and a `&mut` of an object of the
         // runtime's is the object.
         let in_place_writer = (reads_or_writes(method)
@@ -289,6 +296,7 @@ impl<'ir> Lowering<'ir, '_> {
                 method,
                 StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve
             ))
+            && !asked
             && call.type_arguments.first().is_some_and(changed_in_place);
         // A `&mut` of an object of the runtime's that changes in place is the object, which the
         // witness takes a `MutRef` of; a `&mut` of a trait object is its `MutRef` already.
@@ -356,7 +364,8 @@ impl<'ir> Lowering<'ir, '_> {
                 values.extend(self.module.contains_comparison(compared, span)?);
             }
         }
-        let called = self.witness(proof, span)?.member(name).call(values).tried();
+        let called = self.witness(proof, span)?.member(name).call(values);
+        let called = if asked { called } else { called.tried() };
         Some(Some(match library_site {
             Some(site) => self.hand_runtime_caller(called, CallerLocation::Std(site), span)?,
             None => called,

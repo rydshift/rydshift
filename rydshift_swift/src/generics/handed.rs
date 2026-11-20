@@ -85,12 +85,15 @@ impl SwiftCodegen<'_> {
             }
             // A box of a function is its `Owning` on both sides, but for a box of a value of the
             // program's, which the callee holds as the `Owning` made of it.
+            // A box of a function is its `Owning` on both sides, which crosses only where the
+            // callee calls it with the locations a call hands and the caller's takes none, or where
+            // it is a box of a value of the program's, which the callee holds as its function.
             Type::Std(StdType::Box, parts)
-                if let Some(param) = parts
-                    .first()
-                    .and_then(|held| owning_param(held, &instantiation.owning)) =>
+                if let Some(held) = parts.first()
+                    && let Some(param) = owning_param(held, &instantiation.owning) =>
             {
                 instantiation.program(param).is_some()
+                    || !self.takes_locations(&instantiation.instantiated(held))
             }
             Type::Function {
                 params,

@@ -160,18 +160,18 @@ public final class BorrowedCursor<T> {
     /// `as_mut`: the part not yet filled, as `MaybeUninit`s.
     public func asMut() -> MutSlice<T?> { buf.slots(from: buf.filled) }
 
-    /// `advance_checked`: `n` more filled, of what is known to be initialized.
-    public func advanceChecked(_ n: Swift.UInt) -> BorrowedCursor<T> {
+    /// `advance_checked`: `count` more filled, of what is known to be initialized.
+    public func advanceChecked(_ count: Swift.UInt) -> BorrowedCursor<T> {
         let initUnfilled = buf.initialized ? capacity() : 0
-        guard n <= initUnfilled else {
+        guard count <= initUnfilled else {
             Panics.raise("assertion failed: n <= init_unfilled", at: StdLocations.current.text.ioReadBufAdvance)
         }
-        buf.filled += Swift.Int(n)
+        buf.filled += Swift.Int(count)
         return self
     }
 
-    public func advance(_ n: Swift.UInt) -> BorrowedCursor<T> {
-        buf.filled += Swift.Int(n)
+    public func advance(_ count: Swift.UInt) -> BorrowedCursor<T> {
+        buf.filled += Swift.Int(count)
         return self
     }
 
@@ -187,11 +187,18 @@ public final class BorrowedCursor<T> {
         buf.filled += values.count
     }
 
-    /// `with_unfilled_buf`: what `f` makes of the part not filled as a buffer of its own, whose
-    /// filling and initializing the cursor's buffer then takes on.
-    public func withUnfilledBuf<Made>(_ f: (BorrowedBuf<T>) -> Made) -> Made {
-        let inner = BorrowedBuf.fromCursor(self)
-        let made = f(inner)
+    /// `with_unfilled_buf`: what `make` makes of a `&mut` of the part not filled as a buffer of
+    /// its own, whose filling and initializing the cursor's buffer then takes on. A buffer it put
+    /// in the place of that one is a panic.
+    public func withUnfilledBuf<Made>(_ make: (MutRef<BorrowedBuf<T>>) -> Made) -> Made {
+        let lent = BorrowedBuf.fromCursor(self)
+        var inner = lent
+        let made = make(MutRef(get: { inner }, set: { replaced in inner = replaced }))
+        guard inner === lent else {
+            Panics.raise(
+                "assertion failed: core::ptr::eq(prev_ptr, buf.buf)",
+                at: StdLocations.current.text.borrowedCursorUnfilledBufReplaced)
+        }
         buf.initialized = inner.initialized
         buf.filled += inner.filled
         return made

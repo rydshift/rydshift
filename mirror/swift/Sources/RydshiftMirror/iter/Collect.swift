@@ -180,8 +180,9 @@ extension Iter {
         try forEach({ (_: Item) throws(Panic) in }, at: StdLocations.current.iterators.unitFromIterForEach)
     }
 
-    /// `()`'s `Extend`: every item taken by a `for_each` of its own.
-    public func extendUnit() throws(Panic) {
+    /// `()`'s `Extend` of the unit at `place`, which it leaves as it is: every item taken by a
+    /// `for_each` of its own.
+    public func extendUnit(into place: MutRef<()>) throws(Panic) {
         try forEach({ (_: Item) throws(Panic) in }, at: StdLocations.current.iterators.unitExtendForEach)
     }
 

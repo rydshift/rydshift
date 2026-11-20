@@ -553,6 +553,7 @@ func testStdLocationsTable() -> StdLocations {
             ioReadProbe: testPanicLocation,
             ioReadBufAdvance: testPanicLocation,
             borrowedCursorAppend: testPanicLocation,
+            borrowedCursorUnfilledBufReplaced: testPanicLocation,
             ioReadExactSlice: testPanicLocation,
             bufWriterFlushConsumed: testPanicLocation,
             lineWriterShimTail: testPanicLocation,

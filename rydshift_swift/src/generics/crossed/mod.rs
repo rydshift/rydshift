@@ -202,7 +202,9 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(value);
         }
         let instantiated = instantiation.instantiated(declared);
-        if let Some(crossed) = self.crossed_adapter(&value, declared, instantiation, toward, span) {
+        if let Some(crossed) =
+            self.crossed_adapter(&value, declared, instantiation, toward, span, out)
+        {
             return crossed;
         }
         match declared {
