@@ -102,10 +102,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // An asserted callable is already its `Owning`; calling it must keep ownership attached.
         let mut arguments: Vec<SwiftExpression> = values.collect();
-        // A `#[track_caller]` closure is handed where it is called.
-        let located = matches!(called.ty.peel_references(), Type::Function { caller, .. } if caller.tracks())
-            || matches!(called.ty.peel_references(), Type::Parameter(param) if self.module.located_erased(param));
-        if located {
+        // A `#[track_caller]` closure is handed where it is called, and so is a parameter taken as
+        // a located function, behind a borrow or in a box, as its type says.
+        if self.module.takes_locations(&called.ty) {
             let Some(caller) = *caller else {
                 self.module.error(
                     span,
