@@ -145,6 +145,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "hashTableCapacityOverflow" => Some("collections.hashTableCapacityOverflow"),
         "btreeRangeEqualExcluded" => Some("collections.btreeRangeEqualExcluded"),
         "btreeRangeReversed" => Some("collections.btreeRangeReversed"),
+        "btreeMapMergeUnreachable" => Some("collections.btreeMapMergeUnreachable"),
         "btreeRangeEqualCompare" => Some("collections.btreeRangeEqualCompare"),
         "btreeRangeGreaterCompare" => Some("collections.btreeRangeGreaterCompare"),
         "binaryHeapSiftUpLe" => Some("collections.binaryHeapSiftUpLe"),
@@ -198,6 +199,11 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
 
 /// Records the tracked-trait calls made inside collection algorithms.
 pub(super) fn record() -> io::Result<()> {
+    // A merge whose keys' order says the first key it merges is past the one its cursor rests on.
+    super::record_caught("btreeMapMergeUnreachable", || {
+        let mut map = BTreeMap::from([(AlwaysLess, 0_u8)]);
+        map.merge(BTreeMap::from([(AlwaysLess, 1_u8)]), |_, kept, _| kept);
+    })?;
     super::record_caught("btreeRangeEqualCompare", || {
         let map = BTreeMap::from([(OracleValue(0), ())]);
         panicking(1, || {
@@ -439,4 +445,20 @@ pub(super) fn record_capacities() -> io::Result<()> {
         }),
     )?;
     Ok(())
+}
+
+/// A key less than every other, itself included, whose order no search can trust.
+#[derive(PartialEq, Eq)]
+struct AlwaysLess;
+
+impl PartialOrd for AlwaysLess {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for AlwaysLess {
+    fn cmp(&self, _other: &Self) -> std::cmp::Ordering {
+        std::cmp::Ordering::Less
+    }
 }

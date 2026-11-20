@@ -1,6 +1,7 @@
 //! The locations of panics raised inside Rust's standard library rather than at a tracked caller.
 #![feature(
     async_fn_track_caller,
+    btree_merge,
     btree_set_entry,
     bufreader_peek,
     closure_track_caller,

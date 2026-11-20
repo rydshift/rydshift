@@ -123,11 +123,13 @@ describe("RustString capacity", () => {
 		expect([text.text, text.len, text.cap]).toEqual(["café", 5, 9]);
 	});
 
-	it("keeps split buffers and dispatches Extend through fold", () => {
+	it("keeps split buffers and extends through the for_each that folds", () => {
 		const source = pushStr(withCapacity(20), "abc");
 		const [head, tail] = splitOff(source, 0);
 		expect([head.cap, tail.cap]).toEqual([20, 20]);
-		expect(extendStrs(newString(), new FoldOnlyStrings()).text).toBe("abc");
+		const extended = cell(newString());
+		extendStrs(extended, new FoldOnlyStrings());
+		expect(extended.v.text).toBe("abc");
 		const target = cell(source);
 		lentStr(target).v = "xyz";
 		expect([target.v.text, target.v.len, target.v.cap]).toEqual(["xyz", 3, 20]);

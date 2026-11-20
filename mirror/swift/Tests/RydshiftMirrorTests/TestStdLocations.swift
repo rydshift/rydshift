@@ -10,6 +10,7 @@ func testStdLocationsTable() -> StdLocations {
             hashTableCapacityOverflow: testPanicLocation,
             btreeRangeEqualExcluded: testPanicLocation,
             btreeRangeReversed: testPanicLocation,
+            btreeMapMergeUnreachable: testPanicLocation,
             btreeRangeEqualCompare: testPanicLocation,
             btreeRangeGreaterCompare: testPanicLocation,
             binaryHeapSiftUpLe: testPanicLocation,

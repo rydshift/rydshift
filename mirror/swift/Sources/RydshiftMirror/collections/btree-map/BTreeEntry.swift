@@ -274,7 +274,9 @@ final class Appending<K, V> {
                 }
                 if first {
                     try comparing { () throws(Panic) in
-                        fatalError("rydshift: a B-tree merge cursor found a next pair after its end")
+                        try Panics.raise(
+                            displayed: Str("internal error: entered unreachable code: Cursor's peek_next should return None."),
+                            at: StdLocations.current.collections.btreeMapMergeUnreachable)
                     }
                 }
                 cursor = next.nextLeafEdge()

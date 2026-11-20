@@ -657,6 +657,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             1568,
             14,
         ),
+        StdPanicSite::Collections(CollectionsSite::BtreeMapMergeUnreachable) => (
+            SiteFile::Library("library/alloc/src/collections/btree/map.rs"),
+            1344,
+            21,
+        ),
         StdPanicSite::Collections(CollectionsSite::BtreeRangeEqualCompare) => {
             (SiteFile::Library("library/core/src/cmp.rs"), 2431, 13)
         }

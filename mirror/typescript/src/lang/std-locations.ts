@@ -5,6 +5,7 @@ export const CAPACITY_OVERFLOW: StdSite = /* @__PURE__ */ compiledSite("/rustc/7
 export const HASH_TABLE_CAPACITY_OVERFLOW: StdSite = /* @__PURE__ */ compiledSite("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/raw.rs", 36, 40);
 export const BTREE_RANGE_EQUAL_EXCLUDED: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/collections/btree/search.rs", 112, 21);
 export const BTREE_RANGE_REVERSED: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/collections/btree/search.rs", 121, 21);
+export const BTREE_MAP_MERGE_UNREACHABLE: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/collections/btree/map.rs", 1344, 21);
 export const BTREE_RANGE_EQUAL_COMPARE: StdSite = /* @__PURE__ */ librarySite("library/core/src/cmp.rs", 2431, 13);
 export const BTREE_RANGE_GREATER_COMPARE: StdSite = /* @__PURE__ */ librarySite("library/core/src/cmp.rs", 2458, 13);
 export const BINARY_HEAP_SIFT_UP_LE: StdSite = /* @__PURE__ */ librarySite("library/core/src/cmp.rs", 2454, 13);

@@ -6,6 +6,7 @@ public struct CollectionsLocations: Sendable {
     public let hashTableCapacityOverflow: Location
     public let btreeRangeEqualExcluded: Location
     public let btreeRangeReversed: Location
+    public let btreeMapMergeUnreachable: Location
     public let btreeRangeEqualCompare: Location
     public let btreeRangeGreaterCompare: Location
     public let binaryHeapSiftUpLe: Location
@@ -57,6 +58,7 @@ public struct CollectionsLocations: Sendable {
         hashTableCapacityOverflow: Location,
         btreeRangeEqualExcluded: Location,
         btreeRangeReversed: Location,
+        btreeMapMergeUnreachable: Location,
         btreeRangeEqualCompare: Location,
         btreeRangeGreaterCompare: Location,
         binaryHeapSiftUpLe: Location,
@@ -107,6 +109,7 @@ public struct CollectionsLocations: Sendable {
         self.hashTableCapacityOverflow = hashTableCapacityOverflow
         self.btreeRangeEqualExcluded = btreeRangeEqualExcluded
         self.btreeRangeReversed = btreeRangeReversed
+        self.btreeMapMergeUnreachable = btreeMapMergeUnreachable
         self.btreeRangeEqualCompare = btreeRangeEqualCompare
         self.btreeRangeGreaterCompare = btreeRangeGreaterCompare
         self.binaryHeapSiftUpLe = binaryHeapSiftUpLe

@@ -13,6 +13,7 @@ public func oracleStdLocationsTable() -> StdLocations {
             hashTableCapacityOverflow: oraclePanicLocation,
             btreeRangeEqualExcluded: oraclePanicLocation,
             btreeRangeReversed: oraclePanicLocation,
+            btreeMapMergeUnreachable: oraclePanicLocation,
             btreeRangeEqualCompare: oraclePanicLocation,
             btreeRangeGreaterCompare: oraclePanicLocation,
             binaryHeapSiftUpLe: oraclePanicLocation,

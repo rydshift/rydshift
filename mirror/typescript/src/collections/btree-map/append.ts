@@ -1,4 +1,6 @@
-import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import { FORMATTED, panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { BTREE_MAP_MERGE_UNREACHABLE } from "../../lang/std-locations.ts";
 import { dropEach } from "../../vec/element.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { type BTreeMap, compareOf, dropPair, insertAtEdge, pairs, removeAt } from "./btree-map.ts";
@@ -105,7 +107,12 @@ export function append<K, V>(self: BTreeMap<K, V>, other: BTreeMap<K, V>, drops?
         break;
       }
       if (first) {
-        comparing(() => panic("internal error: entered unreachable code: Cursor's peek_next should return None."));
+        comparing(() => panic(
+          "internal error: entered unreachable code: Cursor's peek_next should return None.",
+          FORMATTED,
+          "report",
+          stdAt(BTREE_MAP_MERGE_UNREACHABLE),
+        ));
       }
       cursor = nextLeafEdge(next);
     }

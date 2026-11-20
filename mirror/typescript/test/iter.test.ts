@@ -10,10 +10,10 @@ import { cloneRemade, remade, type Remade } from "../src/lang/closure.ts";
 import { byRef, chain, cycle, filter, flatMap, flatten, inspect, map, mapWhile, peekable, rev, scan, scanRef, skip, take, zip } from "../src/iter/adapters.ts";
 import { collectBTreeSet, collectOption, collectResult, collectVec } from "../src/iter/collect.ts";
 import { isSorted, partialLt } from "../src/iter/compare.ts";
+import { extendTuple } from "../src/iter/extended.ts";
 import {
   any,
   count,
-  extendTuple,
   fold,
   last,
   nthBack,

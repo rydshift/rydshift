@@ -12,6 +12,8 @@
 import OracleSupport
 import RydshiftMirror
 
+StdLocations.set(oracleStdLocationsTable())
+
 /// What a value's drop adds to its id, as `keys.rs` has it.
 let valueOffset = 500_000
 /// The id of a key a case searches with.

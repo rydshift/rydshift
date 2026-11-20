@@ -5,6 +5,7 @@ sites! {
         HashTableCapacityOverflow,
         BtreeRangeEqualExcluded,
         BtreeRangeReversed,
+        BtreeMapMergeUnreachable,
         BtreeRangeEqualCompare,
         BtreeRangeGreaterCompare,
         BinaryHeapSiftUpLe,

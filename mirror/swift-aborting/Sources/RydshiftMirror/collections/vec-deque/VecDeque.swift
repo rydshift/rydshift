@@ -85,7 +85,7 @@ public final class VecDeque<T> {
                 elements.front = elements.back
                 let deque = VecDeque(elements: held, head: 0, growth: buffer.growth, cap: buffer.cap)
                 if deque.zeroSized {
-                    deque.zeroHead = deque.zeroWrapAdd(elements.dequeHead, Swift.UInt(consumed))
+                    deque.zeroHead = deque.zeroPopped(elements.dequeHead, Swift.UInt(consumed))
                     return deque
                 }
                 let size = deque.ring.count
@@ -284,6 +284,16 @@ public final class VecDeque<T> {
     /// `wrap_add` and `wrap_sub` of zero-sized elements, in Rust's capacity of `usize::MAX`.
     func zeroWrapAdd(_ index: Swift.UInt, _ amount: Swift.UInt) -> Swift.UInt {
         let moved = index &+ amount
+        return moved >= Swift.UInt.max ? moved - Swift.UInt.max : moved
+    }
+
+    /// Where a zero-sized deque's head is after `count` pops from `index`, each moving it one
+    /// along the ring of `usize::MAX` slots, which one wrapping add of them all would wrap at
+    /// 2 ** 64 instead.
+    func zeroPopped(_ index: Swift.UInt, _ count: Swift.UInt) -> Swift.UInt {
+        let (sum, overflowed) = index.addingReportingOverflow(count)
+        // 2 ** 64 is one more than the ring's `usize::MAX` slots.
+        let moved = overflowed ? sum &+ 1 : sum
         return moved >= Swift.UInt.max ? moved - Swift.UInt.max : moved
     }
 
