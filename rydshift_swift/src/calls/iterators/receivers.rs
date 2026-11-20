@@ -110,7 +110,8 @@ impl<'ir> Lowering<'ir, '_> {
         if let Type::Std(StdType::Box, parts) = iterator
             && let Some(held) = parts.first()
         {
-            let (inner, held_value) = if borrowed {
+            // A trait object is stepped in the box that holds it, as the value itself.
+            let (inner, held_value) = if borrowed && !matches!(held, Type::TraitObject(_)) {
                 let reference = Type::Reference {
                     mutable: true,
                     pointee: Box::new(held.clone()),
@@ -141,7 +142,14 @@ impl<'ir> Lowering<'ir, '_> {
         };
         if matches!(proof.source, ProofSource::Vtable { .. }) || has_vtable_proof(proofs) {
             let base = self.object_base(Some(ty), value, span)?;
-            let made = base.member("borrowedIterator").call(Vec::new());
+            // Behind a `&mut`, the object is stepped as Rust's `&mut` impl steps it; held directly,
+            // as a box holds one, its own methods are reached where they are called.
+            let member = if matches!(ty, Type::Reference { mutable: true, .. }) {
+                "borrowedIterator"
+            } else {
+                "heldIterator"
+            };
+            let made = base.member(member).call(Vec::new());
             let projected = bound_item(proof);
             let item = self.fixed_projection(&projected).unwrap_or(projected);
             return self.module.items_dropped(made, &item, span);

@@ -204,14 +204,50 @@ pub(super) fn iterator_requirement(name: &str, item: &str) -> SwiftFunction {
     }
 }
 
+/// Which iterator of the value an object holds a member makes.
+#[derive(Clone, Copy)]
+pub(super) enum ObjectIterator {
+    /// The value behind a `&mut`, which hands it what Rust's `&mut` impl hands it.
+    Borrowed,
+    /// The value itself, borrowed in place, whose own methods are reached where they are called.
+    Held,
+    /// The value, taken by value and dropped once it ends.
+    Owning,
+}
+
+impl ObjectIterator {
+    pub(super) const ALL: [ObjectIterator; 3] =
+        [ObjectIterator::Borrowed, ObjectIterator::Held, ObjectIterator::Owning];
+
+    /// The member that makes it.
+    pub(super) const fn member(self) -> &'static str {
+        match self {
+            ObjectIterator::Borrowed => "borrowedIterator",
+            ObjectIterator::Held => "heldIterator",
+            ObjectIterator::Owning => "owningIterator",
+        }
+    }
+}
+
 pub(super) fn iterator_implementation(
-    name: &str,
+    made_iterator: ObjectIterator,
     holder: Holder,
     witness: SwiftType,
     item: &str,
-    owning: bool,
 ) -> SwiftFunction {
     let value = Expression::SelfValue.member(VALUE_FIELD);
+    // A borrow that is the value itself reaches its own methods where they are called.
+    let borrowed = |place: Expression| {
+        let witnessed = Expression::TypeName(Runtime::Borrowed.ty(vec![witness.clone()]));
+        match made_iterator {
+            ObjectIterator::Held => witnessed.call_with(vec![
+                Argument::unlabelled(place),
+                Argument { label: Some("reachesOwn".to_owned()), value: Expression::Literal(crate::swift::Literal::Bool(true)) },
+            ]),
+            ObjectIterator::Borrowed | ObjectIterator::Owning => witnessed.call(vec![place]),
+        }
+    };
+    let owning = matches!(made_iterator, ObjectIterator::Owning);
     let made = match (holder, owning) {
         (Holder::Boxed, true) => {
             let dropped = "dropped".to_owned();
@@ -231,13 +267,8 @@ pub(super) fn iterator_implementation(
                     .call(vec![value.member(VALUE_FIELD), drop]),
             )
         }
-        (Holder::Boxed, false) => Some(
-            Expression::TypeName(Runtime::Borrowed.ty(vec![witness.clone()]))
-                .call(vec![mutable_box_reference(witness_value(&witness))]),
-        ),
-        (Holder::Placed, false) => {
-            Some(Expression::TypeName(Runtime::Borrowed.ty(vec![witness])).call(vec![value]))
-        }
+        (Holder::Boxed, false) => Some(borrowed(mutable_box_reference(witness_value(&witness)))),
+        (Holder::Placed, false) => Some(borrowed(value)),
         (Holder::Placed | Holder::Lent, true) | (Holder::Lent, false) => None,
     };
     // Through its vtable a trait object reaches only the methods that do not need `Self: Sized`.
@@ -255,7 +286,7 @@ pub(super) fn iterator_implementation(
         },
         |made| vec![Statement::Return(Some(made))],
     );
-    let mut function = iterator_requirement(name, item);
+    let mut function = iterator_requirement(made_iterator.member(), item);
     function.body = Some(body);
     function
 }

@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 use super::Holder;
-use super::support::iterator_implementation;
+use super::support::{ObjectIterator, iterator_implementation};
 use crate::items::objects::shape::{ObjectAssociated, ObjectMember, ObjectShape};
 use crate::swift::{Declaration, Type as SwiftType};
 
@@ -29,19 +29,13 @@ pub(super) fn conformer_members(
         return Some(());
     }
     let item = item(shape)?;
-    members.push(Declaration::Function(iterator_implementation(
-        "borrowedIterator",
-        holder,
-        witness.clone(),
-        &item.name,
-        false,
-    )));
-    members.push(Declaration::Function(iterator_implementation(
-        "owningIterator",
-        holder,
-        witness,
-        &item.name,
-        true,
-    )));
+    for made_iterator in ObjectIterator::ALL {
+        members.push(Declaration::Function(iterator_implementation(
+            made_iterator,
+            holder,
+            witness.clone(),
+            &item.name,
+        )));
+    }
     Some(())
 }

@@ -16,8 +16,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use self::support::{
-    any_requirement, counted_receiver, drop_implementation, drop_requirement, format_requirement,
-    format_witness, glue_type, iterator_requirement,
+    ObjectIterator, any_requirement, counted_receiver, drop_implementation, drop_requirement,
+    format_requirement, format_witness, glue_type, iterator_requirement,
 };
 use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
 use super::shape::{
@@ -252,14 +252,12 @@ impl<'ir> SwiftCodegen<'ir> {
             members.push(Declaration::Function(any_requirement()));
         }
         if let Some(item) = iterator::item(shape) {
-            members.push(Declaration::Function(iterator_requirement(
-                "borrowedIterator",
-                &item.name,
-            )));
-            members.push(Declaration::Function(iterator_requirement(
-                "owningIterator",
-                &item.name,
-            )));
+            for made_iterator in ObjectIterator::ALL {
+                members.push(Declaration::Function(iterator_requirement(
+                    made_iterator.member(),
+                    &item.name,
+                )));
+            }
         }
         members.push(Declaration::Function(drop_requirement()));
         members.push(Declaration::Function(layout_requirement()));
