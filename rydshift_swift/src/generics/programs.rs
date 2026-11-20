@@ -21,7 +21,7 @@ use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
 use crate::types::substituted;
-use crate::witnesses::Witnessed;
+use crate::witnesses::{Instantiated, Witnessed};
 
 /// A type parameter generic code takes as a function, which a call instantiates at a type of the
 /// program's that implements the function trait it is erased by.
@@ -98,10 +98,15 @@ impl SwiftCodegen<'_> {
             if !matches!(program, Type::Adt(..)) {
                 continue;
             }
-            let Some(proof) = program_proof(proofs, function.called.trait_of(), &program) else {
-                continue;
+            let called = match program_proof(proofs, function.called.trait_of(), &program) {
+                Some(proof) => self.witness_type(proof, span)?,
+                // A construction hands no proof: the witness is the type's own impl, which it
+                // takes nothing to name where it is generic at nothing.
+                None => match self.own_callable_impl(function.called, &program, span) {
+                    Some(called) => called?,
+                    None => continue,
+                },
             };
-            let called = self.witness_type(proof, span)?;
             let cloned = match program_proof(proofs, StdTrait::Clone, &program) {
                 Some(clone) => Some(self.witness_type(clone, span)?),
                 None => None,
@@ -205,6 +210,44 @@ impl SwiftCodegen<'_> {
                     )
                 })
             })
+    }
+
+    /// The witness of `program`'s own impl of `called`'s trait, of the crate's, where it is generic
+    /// at nothing: nothing where it has none, and a refusal where it is generic, which only a
+    /// call's proofs can name.
+    fn own_callable_impl(
+        &self,
+        called: Called,
+        program: &Type,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let implementation = self
+            .context
+            .index
+            .implementations()
+            .find(|implementation| {
+                implementation.trait_ref.as_ref().is_some_and(|trait_ref| {
+                    trait_ref.trait_id == TraitId::Std(called.trait_of())
+                        && implementation.self_ty == *program
+                })
+            })?;
+        if !implementation.generics.params.is_empty() {
+            return Some(self.unsupported(
+                Some(span),
+                "a value of the program's whose function trait's impl is generic, written into a type that holds it as a function",
+            ));
+        }
+        Some(self.laid_witness(
+            implementation,
+            Instantiated {
+                types: &[],
+                proofs: &[],
+                consts: &[],
+                self_type: Some(program),
+            },
+            Vec::new(),
+            span,
+        ))
     }
 
     /// The `Owning` type generic code holds `program` as.
