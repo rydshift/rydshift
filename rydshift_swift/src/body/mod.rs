@@ -31,6 +31,7 @@ mod returns;
 mod suspend;
 mod temporaries;
 
+use crate::generics::crossed::adts::StructCrossing;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::body::{Body, PartStep};
@@ -129,6 +130,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The variables a call hands `inout` an object of the runtime's in, which the call may hand
     /// a temporary of its own in their place instead.
     pub(crate) passed_objects: BTreeSet<String>,
+    /// The structs being crossed to a side of a generic call, innermost last: one met again
+    /// inside itself crosses through a local function of its own.
+    pub(crate) struct_crossings: Vec<StructCrossing>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -158,6 +162,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             caller: locations::CALLER.to_owned(),
             machine_scope: None,
             passed_objects: BTreeSet::new(),
+            struct_crossings: Vec::new(),
         }
     }
 

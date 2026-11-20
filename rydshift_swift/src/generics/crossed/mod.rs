@@ -5,7 +5,7 @@
 //! struct `adts.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, and
 //! what Swift writes alike on both sides `alike.rs`.
 
-mod adts;
+pub(crate) mod adts;
 mod alike;
 mod functions;
 mod inout;
