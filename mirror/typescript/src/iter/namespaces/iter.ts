@@ -193,6 +193,8 @@ export {
 	borrowedDoubleEndedRecord,
 	borrowedExactSizeRecord,
 	repeatN,
+	own,
+	objectMembers,
 } from "../sources.ts";
 export { shuntedSome, shuntedOk } from "../shunt.ts";
 export { tryFindOption, tryFindResult, tryReduceOption, tryReduceResult } from "../try-consumers.ts";

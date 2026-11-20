@@ -4,15 +4,13 @@
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::{Param as JsParam, TypeParam};
-use super::super::super::runtime::iterator::IteratorRecordMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::TraitMethod;
-use super::super::super::types::size_hint_type;
 use super::{MADE, TAKEN, TAKEN_RECORD};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -74,12 +72,41 @@ impl<'a> TsCodegen<'_, 'a> {
             taken_record,
             self.taken_glue(),
         ]);
-        self.js.ty_literal(vec![self.js.method_signature(
+        let mut members = vec![self.js.method_signature(
             method.as_str(),
             type_params,
             params,
             self.compile_type(&output),
-        )])
+        )];
+        // `extend_one` and `extend_reserve`, where the impl writes its own.
+        if method == TraitMethod::Extend {
+            let target = || JsParam {
+                name: RecordParameter::Value.as_str().to_string(),
+                ty: Some(self.compile_type(&Type::Reference {
+                    mutable: true,
+                    pointee: Box::new(self_ty.clone()),
+                })),
+                optional: false,
+            };
+            let taken = |name: &str, ty: &Type| JsParam {
+                name: name.to_string(),
+                ty: Some(self.compile_type(ty)),
+                optional: false,
+            };
+            members.push(self.js.optional_method_signature(
+                "extendOne",
+                Vec::new(),
+                vec![target(), taken("item", argument)],
+                self.compile_type(&Type::Unit),
+            ));
+            members.push(self.js.optional_method_signature(
+                "extendReserve",
+                Vec::new(),
+                vec![target(), taken("additional", &Type::Int(IntType::Usize))],
+                self.compile_type(&Type::Unit),
+            ));
+        }
+        self.js.ty_literal(members)
     }
 
     /// `takenRecord`, the record of `Iterator` of `Taken`, which yields `item`.
@@ -94,27 +121,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The record of `Iterator` of the type `iterator` names, which yields `item`, as a bound's
     /// is: its `next`, its hint where it has one, and the glue of its items.
     pub(super) fn iterator_dictionary(&self, iterator: &str, item: &Type) -> TSType<'a> {
-        let taking = |output: TSType<'a>| {
-            self.js.ty_function(
-                vec![JsParam {
-                    name: RecordParameter::Iterator.as_str().to_string(),
-                    ty: Some(self.js.ty_ref(iterator, Vec::new())),
-                    optional: false,
-                }],
-                output,
-            )
-        };
-        let mut members = vec![
-            self.js.property_signature(
-                IteratorRecordMethod::Next.as_str(),
-                taking(self.compile_type(&Type::Std(StdType::Option, vec![item.clone()]))),
-                true,
-            ),
-            self.js.optional_property_signature(
-                IteratorRecordMethod::SizeHint.as_str(),
-                taking(self.compile_type(&size_hint_type())),
-            ),
-        ];
+        // Its `next`, its hint, and each of the impl's own methods the runtime reaches.
+        let mut members =
+            self.iterator_record_members_of(&|| self.js.ty_ref(iterator, Vec::new()), item.clone());
         members.extend(
             self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item))
                 .map(|glue| {

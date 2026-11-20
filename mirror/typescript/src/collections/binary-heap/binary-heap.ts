@@ -439,6 +439,6 @@ export function DefaultBinaryHeap<T>(order: PartialOrd<T>, layout?: SortLayout):
 }
 
 /** `extend_reserve`: `reserve`, of a heap that keeps its elements' layout. */
-export function extendReserve<T>(heap: BinaryHeap<T>, additional: number): undefined {
+export function extendReserve<T>(heap: BinaryHeap<T>, additional: Count): undefined {
   return reserve(heap, additional, undefined);
 }

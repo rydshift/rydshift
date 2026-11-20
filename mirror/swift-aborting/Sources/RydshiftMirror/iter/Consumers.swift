@@ -288,15 +288,15 @@ extension Iter {
     {
         let left = Vec<Left>(growth: leftGrowth)
         let right = Vec<Right>(growth: rightGrowth)
-        let (lower, _) = sizeHint()
+        let (lower, _) = sizeHint(at: StdLocations.current.iterators.tupleExtendSizeHint)
         if lower > 0 {
             left.reserve(lower)
             right.reserve(lower)
         }
-        forEach { (pair: (Left, Right)) in
+        forEach({ (pair: (Left, Right)) in
             left.push(pair.0)
             right.push(pair.1)
-        }
+        }, at: StdLocations.current.iterators.tupleExtendForEach)
         return (left, right)
     }
 

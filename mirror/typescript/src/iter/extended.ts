@@ -8,7 +8,7 @@ import { stdAt } from "../lang/std-site.ts";
 import { ITERATOR_PARTITION_FOLD, TUPLE_EXTEND_FOR_EACH, TUPLE_EXTEND_SIZE_HINT } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
-import { grownByOne, made, reserved } from "../vec/capacity.ts";
+import { type Count, grownByOne, made, reserved } from "../vec/capacity.ts";
 import { forEach } from "./consumers.ts";
 import { type Iter, lend, owning } from "./iter.ts";
 import { of } from "./sources.ts";
@@ -25,7 +25,7 @@ interface Singleton<T> {
 interface ExtendRecord {
   extend<T>(value: unknown, iterable: T[], record: Singleton<T>): undefined;
   extendOne?: (value: unknown, item: unknown) => undefined;
-  extendReserve?: (value: unknown, additional: number) => undefined;
+  extendReserve?: (value: unknown, additional: Count) => undefined;
 }
 
 function isExtendRecord(value: unknown): value is ExtendRecord {
@@ -52,7 +52,7 @@ export function extendOne<T>(record: unknown, place: unknown, item: T, dropItem?
 }
 
 /** `Extend::extend_reserve`: the impl's own, or Rust's default, which reserves nothing. */
-export function extendReserve(record: unknown, place: unknown, additional: number): undefined {
+export function extendReserve(record: unknown, place: unknown, additional: Count): undefined {
   extendRecord(record).extendReserve?.(place, additional);
   return undefined;
 }
@@ -83,7 +83,7 @@ export function extendOneTuple(target: unknown[] | Ref<unknown[]>, item: readonl
 }
 
 /** A tuple's `extend_reserve`: each field's. */
-export function extendReserveTuple(target: unknown[] | Ref<unknown[]>, records: readonly unknown[], additional: number): undefined {
+export function extendReserveTuple(target: unknown[] | Ref<unknown[]>, records: readonly unknown[], additional: Count): undefined {
   const fields = deref(target);
   for (let index = 0; index < records.length; index += 1) {
     const place = cell(fields[index]);

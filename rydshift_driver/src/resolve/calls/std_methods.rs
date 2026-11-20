@@ -104,6 +104,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.unsupported_call(site, "a standard trait call without Self"),
             ));
         };
+        // `collect` is `Iterator`'s, generic over what it makes: the `FromIterator` it calls
+        // takes the iterator's items.
+        let collected_item = (method.method == StdTraitMethodName::FromIterator
+            && self.resolver.tcx.trait_of_assoc(def_id)
+                == self.resolver.tcx.get_diagnostic_item(sym::Iterator))
+        .then(|| self.iterator_item(self_ty, self.typing_env))
+        .flatten();
         let self_ty = match method.method {
             StdTraitMethodName::From | StdTraitMethodName::FromIterator => {
                 self.ty(site.output, span)
@@ -141,7 +148,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let trait_ref = TraitRef {
             trait_id: TraitId::Std(method.trait_id),
             self_ty,
-            arguments: types.map(|ty| self.ty(ty, span)).collect(),
+            arguments: match collected_item {
+                Some(item) => vec![self.ty(item, span)],
+                None => types.map(|ty| self.ty(ty, span)).collect(),
+            },
         };
         let Some(trait_def) = self.resolver.tcx.trait_of_assoc(def_id) else {
             return Err(Box::new(

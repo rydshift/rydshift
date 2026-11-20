@@ -24,11 +24,15 @@ impl ReferencedItems {
         };
         match extended {
             Type::Std(
-                StdType::Vec | StdType::BinaryHeap | StdType::LinkedList | StdType::BTreeSet,
+                StdType::Vec
+                | StdType::BinaryHeap
+                | StdType::LinkedList
+                | StdType::BTreeSet
+                | StdType::HashSet,
                 parts,
             ) if referenced(parts.first()) => Some(Self::Cloned),
             Type::Std(StdType::String, _) if referenced(Some(&Type::Char)) => Some(Self::Cloned),
-            Type::Std(StdType::VecDeque | StdType::HashSet, parts) if referenced(parts.first()) => {
+            Type::Std(StdType::VecDeque, parts) if referenced(parts.first()) => {
                 Some(Self::Copied)
             }
             Type::Std(StdType::HashMap | StdType::BTreeMap, parts) => {

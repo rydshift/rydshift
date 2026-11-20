@@ -278,7 +278,7 @@ impl<'ir> Lowering<'ir, '_> {
                 called("retain", handed).tried()
             }
             (Ordered::Map | Ordered::Set | Ordered::Heap, CollectionOperation::Extend) => {
-                let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
+                let Some(value) = values.next() else {
                     self.module
                         .error(span, "rydshift: an `extend` without what it extends by");
                     return None;

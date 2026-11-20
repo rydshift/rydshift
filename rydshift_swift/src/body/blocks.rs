@@ -211,7 +211,12 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
             ) => self.destructure(pattern, initializer, None, scope, out),
             (Pattern::Binding { .. }, _, None) => self.binding(pattern, initializer, out),
+            // `()` binds nothing, as `_` does.
             (Pattern::Wildcard, Some(initializer), None) => {
+                self.ignored(initializer, out)?;
+                Some(Vec::new())
+            }
+            (Pattern::Tuple(fields), Some(initializer), None) if fields.is_empty() => {
                 self.ignored(initializer, out)?;
                 Some(Vec::new())
             }

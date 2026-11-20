@@ -5,6 +5,7 @@ use rydshift_ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
@@ -395,10 +396,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
             );
         }
-        // What the impl is bound by, then what the call itself needs.
-        let implementations: Vec<Proof> = proof
-            .nested
-            .iter()
+        // What the impl is bound by, then what the call itself needs. A string is collected by the
+        // `FromIterator` of what its items are, which only the impl's proof names of an iterator
+        // of the program's.
+        let collects_text = matches!(
+            item,
+            StdItem::Iter(
+                IterFunction::CollectString
+                    | IterFunction::CollectOptionString
+                    | IterFunction::CollectResultString
+            )
+        );
+        let implementations: Vec<Proof> = collects_text
+            .then_some(proof)
+            .into_iter()
+            .chain(proof.nested.iter())
             .chain(proofs.get(1..).unwrap_or_default())
             .cloned()
             .collect();

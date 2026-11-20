@@ -29,17 +29,29 @@ func pushedEach<A, Viewed: AsRefWitness, Glue: DropGlue>(
     try items.drop()
 }
 
-/// Where each `Extend` of an `OsString` steps its `for` loop, by what it takes: buffers, cows of
-/// them, or borrows.
-func osStringExtendSite<Item>(_ item: Item.Type) -> Location {
-    if Item.self == Vec<UInt8>.self { return StdLocations.current.iterators.osStringExtendStringsNext }
-    if Item.self == Cow<Vec<UInt8>, Vec<UInt8>>.self { return StdLocations.current.iterators.osStringExtendCowsNext }
-    return StdLocations.current.iterators.osStringExtendStrsNext
+/// Where an `Extend` of an `OsString` steps its `for` loop, which each impl, of buffers, of
+/// borrows and of cows, does at a line of its own.
+public protocol OsStringExtendSite {
+    static var site: Location { get }
+}
+
+extension OsStrs {
+    public enum Buffers: OsStringExtendSite {
+        public static var site: Location { StdLocations.current.iterators.osStringExtendStringsNext }
+    }
+
+    public enum Borrows: OsStringExtendSite {
+        public static var site: Location { StdLocations.current.iterators.osStringExtendStrsNext }
+    }
+
+    public enum Cows: OsStringExtendSite {
+        public static var site: Location { StdLocations.current.iterators.osStringExtendCowsNext }
+    }
 }
 
 extension OsStrs {
     /// `Extend` of an `OsString` by text it views.
-    public enum Extend<Item, Viewed: AsRefWitness, Glue: DropGlue>: ExtendWitness
+    public enum Extend<Item, Viewed: AsRefWitness, Glue: DropGlue, Site: OsStringExtendSite>: ExtendWitness
     where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
         public typealias Value = Vec<UInt8>
         public typealias A = Item
@@ -49,7 +61,7 @@ extension OsStrs {
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
             try pushedEach(
-                try madeIterator(iterable, witness0), Viewed.self, Glue.self, .next(osStringExtendSite(Item.self))
+                try madeIterator(iterable, witness0), Viewed.self, Glue.self, .next(Site.site)
             ) { (bytes) throws(Panic) in
                 try OsStrs.push(target, bytes)
             }

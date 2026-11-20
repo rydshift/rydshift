@@ -279,7 +279,15 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::IsPartitioned => call_method("isPartitioned", rest, Panics::May),
             IterFunction::PartitionInPlace => call_method("partitionInPlace", rest, Panics::May),
             IterFunction::Peek => call_method("peek", rest, Panics::May),
-            IterFunction::PeekMut => call_method("peekMut", rest, Panics::May),
+            // A `&mut` of an object that changes in place is the object, which `peek` hands.
+            IterFunction::PeekMut => {
+                let lends_object = matches!(
+                    output,
+                    Type::Std(StdType::Option, parts)
+                        if matches!(parts.first(), Some(Type::Reference { pointee, .. }) if crate::types::changed_in_place(pointee))
+                );
+                call_method(if lends_object { "peek" } else { "peekMut" }, rest, Panics::May)
+            }
             IterFunction::NextIf => call_method("nextIf", rest, Panics::May),
             IterFunction::NextIfEq => {
                 let mut handed = rest;

@@ -342,10 +342,19 @@ impl SwiftCodegen<'_> {
                 Runtime::OsStrs
             };
             let name = if extends { "Extend" } else { "FromIterator" };
-            return Some(
-                runtime_type(runtime, Vec::new())
-                    .member(name, vec![swift_item, viewed()?, glue()?]),
-            );
+            let mut arguments = vec![swift_item, viewed()?, glue()?];
+            // Each of `OsString`'s impls steps its `for` loop at a line of its own.
+            if extends && !paths {
+                let site = if matches!(item, Type::Std(StdType::Path(PathType::OsString), _)) {
+                    "Buffers"
+                } else if matches!(item, Type::Std(StdType::Cow, _)) {
+                    "Cows"
+                } else {
+                    "Borrows"
+                };
+                arguments.push(runtime_type(Runtime::OsStrs, Vec::new()).member(site, Vec::new()));
+            }
+            return Some(runtime_type(runtime, Vec::new()).member(name, arguments));
         }
         let os = runtime_type(Runtime::OsStrs, Vec::new());
         Some(

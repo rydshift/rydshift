@@ -486,6 +486,6 @@ export function rangeMut<T>(self: VecDeque<T>, bounds: RangeBounds<number>): Arr
 }
 
 /** `extend_reserve`: `reserve`, of a deque that keeps its elements' layout. */
-export function extendReserve<T>(deque: VecDeque<T>, additional: number): undefined {
+export function extendReserve<T>(deque: VecDeque<T>, additional: Count): undefined {
   return reserve(deque, additional, undefined);
 }

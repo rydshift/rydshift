@@ -26,10 +26,24 @@ impl<'a> TsCodegen<'_, 'a> {
         iterator: &Type,
         item: Type,
     ) -> Vec<TSSignature<'a>> {
+        self.iterator_record_members_of(&|| self.compile_type(iterator), item)
+    }
+
+    /// The members of the record of `Iterator` of the iterator of the type `iterator` makes.
+    pub(crate) fn iterator_record_members_of(
+        &self,
+        iterator: &dyn Fn() -> TSType<'a>,
+        item: Type,
+    ) -> Vec<TSSignature<'a>> {
         let iterator_param = || JsParam {
             name: RecordParameter::Iterator.as_str().to_string(),
-            ty: Some(self.compile_type(iterator)),
+            ty: Some(iterator()),
             optional: false,
+        };
+        // Where the library calls it, which an impl's own that tracks its caller is handed.
+        let at = || JsParam {
+            optional: true,
+            ..self.caller_param()
         };
         // Where the vtable erases the iterator's type, each member is a method, which checks
         // its iterator bivariantly and so holds the record of whatever type the object was made
@@ -57,26 +71,26 @@ impl<'a> TsCodegen<'_, 'a> {
         vec![
             member(
                 IteratorRecordMethod::Next.as_str(),
-                vec![iterator_param()],
+                vec![iterator_param(), at()],
                 self.compile_type(&optional_item),
                 false,
             ),
             member(
                 IteratorRecordMethod::SizeHint.as_str(),
-                vec![iterator_param()],
+                vec![iterator_param(), at()],
                 self.compile_type(&size_hint_type()),
                 true,
             ),
             // What the impl writes its own of, which generic code calls in place of Rust's.
             member(
                 IteratorOverride::Count.as_str(),
-                vec![iterator_param()],
+                vec![iterator_param(), at()],
                 self.compile_type(&usize_type),
                 true,
             ),
             member(
                 IteratorOverride::Last.as_str(),
-                vec![iterator_param()],
+                vec![iterator_param(), at()],
                 self.compile_type(&optional_item),
                 true,
             ),
@@ -89,6 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         ty: Some(self.compile_type(&usize_type)),
                         optional: false,
                     },
+                    at(),
                 ],
                 self.compile_type(&optional_item),
                 true,
@@ -159,7 +174,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.optional_method_signature(
                 consumer.as_str(),
                 generics,
-                vec![iterator_param(), handed],
+                vec![iterator_param(), handed, at()],
                 output,
             )
         }))
@@ -168,7 +183,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `fold?<A>(iterator, initial: A, folder: (accumulated: A, value: Item) => A): A`: the
     /// iterator's own `fold`, where its impl writes one.
-    fn fold_signature(&self, iterator: &Type, item: &Type) -> TSSignature<'a> {
+    fn fold_signature(&self, iterator: &dyn Fn() -> TSType<'a>, item: &Type) -> TSSignature<'a> {
         let accumulated = || self.js.ty_ref(FOLDED, Vec::new());
         let folder = self.js.ty_function(
             vec![
@@ -194,7 +209,7 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![
                 JsParam {
                     name: RecordParameter::Iterator.as_str().to_string(),
-                    ty: Some(self.compile_type(iterator)),
+                    ty: Some(iterator()),
                     optional: false,
                 },
                 JsParam {

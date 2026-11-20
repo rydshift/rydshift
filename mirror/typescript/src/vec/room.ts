@@ -90,6 +90,6 @@ export function reserveRing(length: number, additional: Count, layout: SortLayou
 }
 
 /** `extend_reserve`: `reserve`, of a vector that keeps its elements' layout. */
-export function extendReserve<T>(values: readonly T[], additional: number): undefined {
+export function extendReserve<T>(values: readonly T[], additional: Count): undefined {
   return reserve(values, additional, undefined);
 }

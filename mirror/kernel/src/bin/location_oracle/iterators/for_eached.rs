@@ -53,7 +53,7 @@ fn called(run: &str, log: &Log) -> bool {
             let _answer = pairs().unzip::<u32, u32, Vec<u32>, Vec<u32>>();
         }
         "collect_unit" => {
-            of(vec![(), ()], log).collect::<()>();
+            let () = of(vec![(), ()], log).collect();
         }
         "extend_unit" => {
             let mut held = ();

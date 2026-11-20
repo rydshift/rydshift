@@ -72,7 +72,7 @@ const SET_EXTEND: ExtendSites = {
 };
 
 /** `extend_reserve`: its map's. */
-export function extendReserve<T, S>(self: HashSet<T, S>, additional: number): undefined {
+export function extendReserve<T, S>(self: HashSet<T, S>, additional: Count): undefined {
   return extendReserveHashMap(self.map, additional);
 }
 

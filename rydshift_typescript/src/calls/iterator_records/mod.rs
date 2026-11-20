@@ -149,23 +149,47 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             None
         };
+        // The factory's record holds each method the impl writes, which its type, shared by every
+        // impl, marks optional.
         let callee = |function: &Function| match &factory_record {
             Some(record) => self.krate.symbols.get(function.symbol).map_or_else(
                 || self.symbol(function.symbol, span),
                 |symbol| {
-                    self.js
-                        .member(self.js.ident(record), &value_case(&symbol.name))
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Iter, "own"),
+                        [self
+                            .js
+                            .member(self.js.ident(record), &value_case(&symbol.name))],
+                    )
                 },
             ),
             None => self.symbol(function.symbol, span),
         };
-        let next = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
-            self.js.call(callee(function), [iterator])
-        });
+        // A generic impl's factory holds the layouts its functions are handed.
+        let layouts = |function: &Function| {
+            if factory_record.is_some() {
+                0
+            } else {
+                self.needed_layouts(function.symbol).len()
+            }
+        };
+        let next = self.located_member(
+            &bound.trait_ref.self_ty,
+            callee(function),
+            function,
+            layouts(function),
+            span,
+        );
         // An iterator that does not override `size_hint` has the default, which the runtime
         // gives where the record has none.
         let size_hint = method("size_hint").map(|function| {
-            self.size_hint_member(&bound.trait_ref.self_ty, callee(function), function)
+            self.located_member(
+                &bound.trait_ref.self_ty,
+                callee(function),
+                function,
+                layouts(function),
+                span,
+            )
         });
         // Each of `count`, `last` and `nth` the impl writes its own of, which Rust's defaults
         // never stand for.
@@ -267,9 +291,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         ..self.caller_param()
                     };
                     arguments.extend(
-                        (0..self.needed_layouts(function.symbol).len()).map(|_| self.js.undefined()),
+                        (0..layouts(function)).map(|_| self.js.undefined()),
                     );
-                    arguments.push(self.js.ident(&at.name));
+                    // Or, where none is handed, the method's definition, as Rust's shim hands.
+                    arguments.push(
+                        self.forwarded_caller(function, true, span)
+                            .unwrap_or_else(|| self.js.ident(&at.name)),
+                    );
                     params.push(at);
                 }
                 let mut call = self.js.call(callee(function), arguments);

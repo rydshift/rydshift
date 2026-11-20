@@ -26,6 +26,7 @@ import type { Result } from "../result/index.ts";
 import { newString, push, pushStr, reserve } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
 import { textLength } from "../str/utf8.ts";
+import type { Count } from "../vec/capacity.ts";
 
 type StrView = string | { tag: "Borrowed"; 0: string } | { tag: "Owned"; 0: RustString };
 
@@ -45,7 +46,7 @@ export function extendChars(place: Ref<RustString>, items: Iterable<string>): un
 }
 
 /** `extend_reserve` of characters: the string's `reserve`. */
-export function extendReserveChars(place: Ref<RustString>, additional: number): undefined {
+export function extendReserveChars(place: Ref<RustString>, additional: Count): undefined {
 	place.v = reserve(place.v, additional);
 	return undefined;
 }

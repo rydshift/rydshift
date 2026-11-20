@@ -223,7 +223,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // The runtime drops the iterator it is handed once it is done.
             (Hashed::Map | Hashed::Set, CollectionOperation::Extend) => {
-                let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
+                let Some(value) = values.next() else {
                     self.module
                         .error(span, "rydshift: an `extend` without what it extends by");
                     return None;

@@ -409,3 +409,12 @@ export function repeatN<T>(value: T, amount: number, cloneRecord: Clone<T>, drop
   if (amount === 0) dropValue?.(value);
   return new RepeatNIter(amount === 0 ? null : { value, remaining: amount }, cloneRecord, dropValue);
 }
+
+/**
+ * A method of an impl's record that the impl writes, which the record's type, shared by every
+ * impl of its trait, marks optional: generated code reaches it only where the impl has it.
+ */
+export function own<F>(member: F | undefined): F {
+  if (member === undefined) throw new Error("rydshift: a record without the impl's own method");
+  return member;
+}

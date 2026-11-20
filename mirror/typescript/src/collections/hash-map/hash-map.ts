@@ -438,8 +438,9 @@ const MAP_EXTEND: ExtendSites = {
  * `extend_reserve`, as `hashbrown`'s: all of what is asked for into an empty map, half of it, rounded
  * up, into one that holds entries.
  */
-export function extendReserve<K, V, S>(self: HashMap<K, V, S>, additional: number): undefined {
-  return reserveFor(self, len(self) === 0 ? additional : Math.ceil(additional / 2), undefined);
+export function extendReserve<K, V, S>(self: HashMap<K, V, S>, additional: Count): undefined {
+  const asked = exactCount(additional);
+  return reserveFor(self, len(self) === 0 ? asked : (asked + 1n) / 2n, undefined);
 }
 
 export function extend<K, V, S>(self: HashMap<K, V, S>, entries: Iterable<[K, V]>, drops?: EntryDrops<K, V>): undefined {

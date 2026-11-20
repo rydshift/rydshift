@@ -241,7 +241,7 @@ impl<'ir> Lowering<'ir, '_> {
                 called("contains", handed).tried()
             }
             CollectionOperation::Extend => {
-                let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
+                let Some(value) = values.next() else {
                     self.module
                         .error(span, "rydshift: an `extend` without what it extends by");
                     return None;

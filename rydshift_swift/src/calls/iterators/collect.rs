@@ -83,7 +83,13 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let (stops, collection) = Stops::of(output);
-        let item = iterable_item(iterable);
+        // What an iterator of the program's gives is what its `FromIterator` takes.
+        let item = iterable_item(iterable).or_else(|| {
+            built
+                .and_then(|call| call.proofs.first())
+                .and_then(|proof| proof.trait_ref.arguments.first())
+                .cloned()
+        });
         // What is gathered is each item, or what each holds where an item may stop it.
         let gathered_item = match stops {
             Stops::Never => item.as_ref(),

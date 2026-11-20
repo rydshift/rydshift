@@ -7,6 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
@@ -208,8 +209,19 @@ impl<'ir> Lowering<'ir, '_> {
         } else if matches!(
             method,
             StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve
-        ) {
-            // Every impl's witness has its `extend_one` and `extend_reserve`, or Rust's defaults.
+        ) || method == StdTraitMethodName::Extend
+            && matches!(
+                proof.trait_ref.self_ty,
+                rydshift_ir::types::Type::Tuple(_)
+                    | rydshift_ir::types::Type::Std(
+                        rydshift_ir::std_item::StdType::Path(PathType::PathBuf | PathType::OsString),
+                        _
+                    )
+            )
+        {
+            // Every impl's witness has its `extend_one` and `extend_reserve`, or Rust's defaults;
+            // a tuple's `extend` is its witness's, each field's impl in turn, and a buffer of a
+            // path's or of platform text pushes each item its witness views.
             (proof, name)
         } else if matches!(proof.source, ProofSource::Vtable { .. })
             && matches!(
