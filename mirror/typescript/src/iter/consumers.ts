@@ -11,6 +11,7 @@ import {
 	ITERATOR_PARTITION_FOLD,
 	ITERATOR_POSITION_TRY_FOLD,
 	ITERATOR_REDUCE_FOLD,
+	ITERATOR_REDUCE_NEXT,
 	ITERATOR_RPOSITION_LEN,
 	ITERATOR_RPOSITION_TRY_RFOLD,
 } from "../lang/std-locations.ts";
@@ -156,7 +157,7 @@ export function rfold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, 
 export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => T, at?: Location): Option<T> {
   const own = self.ownReduce(reducer, at);
   if (own !== undefined) return own;
-  const first = self.next();
+  const first = self.next(ITERATOR_REDUCE_NEXT);
   if (!isPresent(first)) {
     self.drop();
     return null;

@@ -16,6 +16,7 @@ import {
 	ITERATOR_MIN_BY_KEY_COMPARE,
 	ITERATOR_MIN_BY_REDUCE,
 	ITERATOR_MIN_REDUCE,
+	MAP_NEXT_NEXT,
 } from "../lang/std-locations.ts";
 import { Iter, isPresent, lend } from "./iter.ts";
 import { of } from "./sources.ts";
@@ -78,7 +79,8 @@ function byKey<T, K>(
   const drop = (lent: T) => self.release(lent, dropItem);
   const dropPair = (pair: { readonly key: K; readonly value: T }) =>
     withCleanup(() => dropKey?.(pair.key), () => drop(pair.value));
-  const first = self.next();
+  // Rust's maps the source by the key and takes the greatest: its first item is the map's `next`.
+  const first = self.next(MAP_NEXT_NEXT);
   if (!isPresent(first)) {
     self.drop();
     return null;

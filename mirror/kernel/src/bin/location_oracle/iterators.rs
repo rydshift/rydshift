@@ -6,6 +6,7 @@ use std::rc::Rc;
 use super::record_caught;
 
 mod adapters;
+mod consumed;
 mod consumers;
 mod folds;
 mod tracked;
@@ -54,7 +55,14 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "iteratorTryFindTryFold", "iteratorPositionTryFold", "iteratorAdvanceBackByTryRfold", "iteratorRfindTryRfold", "iteratorRpositionTryRfold",
         "iteratorMaxReduce", "iteratorMinReduce", "iteratorMaxByReduce", "iteratorMinByReduce",
         "iteratorIsSortedByAll", "iteratorRpositionLen", "iteratorLenSizeHint", "iteratorIsEmptyLen",
-        "iteratorPartitionInPlaceFind", "iteratorPartitionInPlaceRfind", "iteratorIsPartitionedAll", "iteratorIsPartitionedAny",
+        "iteratorPartitionInPlaceFind", "iteratorPartitionInPlaceRfind",
+        "iteratorFoldNext", "iteratorTryFoldNext", "iteratorNthNext", "iteratorReduceNext",
+        "iteratorTryReduceNext", "iteratorIsSortedByNext", "iteratorCompareOtherNext", "iteratorCompareRestNext",
+        "iteratorRfoldNextBack", "iteratorTryRfoldNextBack", "iteratorNthBackNextBack", "vecFromIterNext",
+        "vecFromIterSizeHint", "vecExtendNext", "vecExtendSizeHint", "vecDequeExtendNext",
+        "vecDequeExtendSizeHint", "vecDequeExtendHeldNext", "stringExtendSizeHint", "hashMapExtendSizeHint", "iteratorUnzipSizeHint",
+        "genericShuntSizeHint", "genericShuntTryFoldTryFold",
+        "iteratorIsPartitionedAll", "iteratorIsPartitionedAny",
         "mapNextNext", "mapTryFoldTryFold", "mapSizeHintSizeHint", "mapFoldFold",
         "mapNextBackNextBack", "mapTryRfoldTryRfold", "mapRfoldRfold", "mapLenLen",
         "mapIsEmptyIsEmpty", "filterNextFind", "filterTryFoldTryFold", "filterSizeHintSizeHint",
@@ -452,6 +460,7 @@ pub(super) fn record_cases() -> io::Result<()> {
     record_reached_sites()?;
     folds::record_fold_sites()?;
     consumers::record_consumer_sites()?;
+    consumed::record_consumed_sites()?;
     adapters::record_adapter_sites()?;
     record_clone_sites()?;
     record_cycle_sites()?;

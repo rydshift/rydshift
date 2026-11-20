@@ -167,15 +167,22 @@ import {
 	ITERATOR_COUNT_FOLD,
 	ITERATOR_FIND_MAP_TRY_FOLD,
 	ITERATOR_FIND_TRY_FOLD,
+	ITERATOR_FOLD_NEXT,
 	ITERATOR_IS_EMPTY_LEN,
 	ITERATOR_LAST_FOLD,
 	ITERATOR_LEN_SIZE_HINT,
 	ITERATOR_NTH_ADVANCE_BY,
 	ITERATOR_NTH_BACK_ADVANCE_BACK_BY,
+	ITERATOR_NTH_BACK_NEXT_BACK,
+	ITERATOR_NTH_NEXT,
 	ITERATOR_RFIND_TRY_RFOLD,
+	ITERATOR_RFOLD_NEXT_BACK,
 	ITERATOR_TRY_FIND_TRY_FOLD,
+	ITERATOR_TRY_FOLD_NEXT,
 	ITERATOR_TRY_FOR_EACH_TRY_FOLD,
+	ITERATOR_TRY_REDUCE_NEXT,
 	ITERATOR_TRY_REDUCE_TRY_FOLD,
+	ITERATOR_TRY_RFOLD_NEXT_BACK,
 	MAP_CLOSURE_CALL,
 	MAP_FOLD_FOLD,
 	MAP_IS_EMPTY_IS_EMPTY,
@@ -543,7 +550,7 @@ export function branched<B, C>(flow: ControlFlow<B, C>): Result<C, B> {
 }
 
 /** What a fold that cannot stop ends with. */
-function folded<A>(flow: ControlFlow<never, A>): A {
+export function folded<A>(flow: ControlFlow<never, A>): A {
   return flow[0];
 }
 
@@ -754,13 +761,13 @@ export abstract class Iter<T> implements Iterable<T> {
 
   /** The item `index` places on, each one before it dropped with `dropItem` or as the source would. */
   nth(index: number, dropItem?: (value: T) => void, _at?: Location): Option<T> {
-    return this.advanceBy(index, dropItem, stdAt(ITERATOR_NTH_ADVANCE_BY)) === 0 ? this.next() : null;
+    return this.advanceBy(index, dropItem, stdAt(ITERATOR_NTH_ADVANCE_BY)) === 0 ? this.next(ITERATOR_NTH_NEXT) : null;
   }
 
   /** As `nth`, from the back. */
   nthBack(index: number, dropItem?: (value: T) => void, _at?: Location): Option<T> {
     return this.advanceBackBy(index, dropItem, stdAt(ITERATOR_NTH_BACK_ADVANCE_BACK_BY)) === 0
-      ? pullBack(this)
+      ? pullBack(this, ITERATOR_NTH_BACK_NEXT_BACK)
       : null;
   }
 
@@ -827,7 +834,7 @@ export abstract class Iter<T> implements Iterable<T> {
   fold<A>(initial: A, folder: (accumulated: A, value: T) => A, _codecs?: FoldCodecs, _at?: Location): A {
     let accumulated = initial;
     while (true) {
-      const value = owning(this, () => this.next());
+      const value = owning(this, () => this.next(ITERATOR_FOLD_NEXT));
       if (!isPresent(value)) {
         this.drop();
         return accumulated;
@@ -840,7 +847,7 @@ export abstract class Iter<T> implements Iterable<T> {
   rfold<A>(initial: A, folder: (accumulated: A, value: T) => A, _at?: Location): A {
     let accumulated = initial;
     while (true) {
-      const value = owning(this, () => pullBack(this));
+      const value = owning(this, () => pullBack(this, ITERATOR_RFOLD_NEXT_BACK));
       if (!isPresent(value)) {
         this.drop();
         return accumulated;
@@ -873,7 +880,7 @@ export abstract class Iter<T> implements Iterable<T> {
 
   /** Rust's default `try_reduce`: `next`, then `try_fold` of the rest from it. */
   tryReduce<B>(reducer: (accumulated: T, value: T) => ControlFlow<B, T>): ControlFlow<B, Option<T>> {
-    const first = this.next();
+    const first = this.next(ITERATOR_TRY_REDUCE_NEXT);
     if (!isPresent(first)) return proceed(null);
     const flow = this.tryFold<T, B>(unwrapSome(first), reducer, undefined, stdAt(ITERATOR_TRY_REDUCE_TRY_FOLD));
     return flow.tag === "Continue" ? proceed(some(flow[0])) : stop(flow[0]);
@@ -887,7 +894,7 @@ export abstract class Iter<T> implements Iterable<T> {
   ): ControlFlow<B, A> {
     let accumulated = initial;
     while (true) {
-      const value = this.next();
+      const value = this.next(ITERATOR_TRY_FOLD_NEXT);
       if (!isPresent(value)) return proceed(accumulated);
       const flow = folder(accumulated, unwrapSome(value));
       if (flow.tag === "Break") return flow;
@@ -898,7 +905,7 @@ export abstract class Iter<T> implements Iterable<T> {
   tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, _at?: Location): ControlFlow<B, A> {
     let accumulated = initial;
     while (true) {
-      const value = pullBack(this);
+      const value = pullBack(this, ITERATOR_TRY_RFOLD_NEXT_BACK);
       if (!isPresent(value)) return proceed(accumulated);
       const flow = folder(accumulated, unwrapSome(value));
       if (flow.tag === "Break") return flow;

@@ -17,6 +17,7 @@ import {
   clear as clearHashMap,
   containsKey as containsKeyHashMap,
   extendFrom,
+  type ExtendSites,
   guarded,
   hasher as hasherHashMap,
   insert as insertHashMap,
@@ -51,7 +52,7 @@ import { chain, filter } from "../../iter/adapters.ts";
 import { all } from "../../iter/consumers.ts";
 import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
 import { stdAt } from "../../lang/std-site.ts";
-import { HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
+import { HASH_MAP_EQUIVALENT_KEY, MAP_FOLD_FOLD, MAP_SIZE_HINT_SIZE_HINT } from "../../lang/std-locations.ts";
 import { cloneShared } from "../../lang/closure.ts";
 import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 
@@ -61,6 +62,9 @@ export class HashSet<T, S> implements Iterable<T> {
     return keysHashMap(this.map)[Symbol.iterator]();
   }
 }
+
+/** Where a set's `extend` calls the iterator's methods: through the `map` it extends its map by. */
+const SET_EXTEND: ExtendSites = { sizeHint: MAP_SIZE_HINT_SIZE_HINT, fold: MAP_FOLD_FOLD };
 
 export function newHashSet<T>(hash: Hash<T>, eq: PartialEq<T>, layout: SortLayout | undefined, group: Group): HashSet<T, RandomState> {
   return new HashSet(newHashMap(hash, eq, layout, group));
@@ -240,7 +244,8 @@ export function retain<T, S>(self: HashSet<T, S>, predicate: (value: T) => boole
 }
 
 export function extend<T, S>(self: HashSet<T, S>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {
-  extendFrom(self.map, values, (value): [T, true] => [value, true], dropValue, dropValue === undefined ? undefined : { key: dropValue });
+  // A set extends its map with a `map` of the values, whose hint and fold reach theirs.
+  extendFrom(self.map, values, (value): [T, true] => [value, true], dropValue, dropValue === undefined ? undefined : { key: dropValue }, SET_EXTEND);
 }
 
 /** The larger set's elements, then those of the smaller it does not have. */

@@ -16,8 +16,12 @@ import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { entriesByValue, keysByValue, type MapHalf, valuesByValue } from "../map-half.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
-import { stdAt } from "../../lang/std-site.ts";
-import { HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
+import { stdAt, type StdSite } from "../../lang/std-site.ts";
+import {
+	HASH_MAP_EQUIVALENT_KEY,
+	HASH_MAP_EXTEND_SIZE_HINT,
+	ITERATOR_FOR_EACH_FOLD,
+} from "../../lang/std-locations.ts";
 import { BuildHasherRandomState, type RandomState, newRandomState } from "../../hash/random.ts";
 import { type HashDrain, drainStore } from "./drain.ts";
 import type { Group } from "./raw/group.ts";
@@ -390,11 +394,12 @@ export function extendFrom<K, V, S, T>(
   items: Iterable<T>,
   entryOf: (item: T) => [K, V],
   dropItem: ((item: T) => void) | undefined,
-  drops?: EntryDrops<K, V>,
+  drops: EntryDrops<K, V> | undefined,
+  sites: ExtendSites,
 ): undefined {
   const iterator = intoIterator(items, dropItem);
   owning(iterator, () => {
-    const hint = iterator.sizeHint()[0];
+    const hint = iterator.sizeHint(stdAt(sites.sizeHint))[0];
     reserveFor(self, len(self) === 0 ? hint : Math.ceil(hint / 2), drops);
   });
   iterator.fold(undefined, (_unit, item) => {
@@ -402,12 +407,21 @@ export function extendFrom<K, V, S, T>(
     const previous = insert(self, key, value, drops);
     if (previous !== null) drops?.value?.(unwrapSome<V>(previous));
     return undefined;
-  });
+  }, undefined, stdAt(sites.fold));
   return undefined;
 }
 
+/** Where an `extend` of a map calls the iterator's `size_hint` and `fold`. */
+export interface ExtendSites {
+  readonly sizeHint: StdSite;
+  readonly fold: StdSite;
+}
+
+/** `hashbrown`'s: the hint, then a `for_each`, which folds. */
+const MAP_EXTEND: ExtendSites = { sizeHint: HASH_MAP_EXTEND_SIZE_HINT, fold: ITERATOR_FOR_EACH_FOLD };
+
 export function extend<K, V, S>(self: HashMap<K, V, S>, entries: Iterable<[K, V]>, drops?: EntryDrops<K, V>): undefined {
-  extendFrom(self, entries, (entry) => entry, dropPair(drops), drops);
+  extendFrom(self, entries, (entry) => entry, dropPair(drops), drops, MAP_EXTEND);
 }
 
 export function from<K, V>(

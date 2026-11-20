@@ -9,7 +9,14 @@ import { map } from "./adapters.ts";
 import { lessOrEqual } from "../cmp/cmp.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { ITERATOR_EQ_ITEM, ITERATOR_IS_SORTED_BY_ALL, ITERATOR_PARTIAL_CMP_ITEM } from "../lang/std-locations.ts";
+import {
+	ITERATOR_COMPARE_OTHER_NEXT,
+	ITERATOR_COMPARE_REST_NEXT,
+	ITERATOR_EQ_ITEM,
+	ITERATOR_IS_SORTED_BY_ALL,
+	ITERATOR_IS_SORTED_BY_NEXT,
+	ITERATOR_PARTIAL_CMP_ITEM,
+} from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 
 /** A collection handed over by value is iterated as its owner. */
@@ -32,7 +39,7 @@ function walk<T, U, R>(self: Iter<T>, other: Iter<U>, decide: (left: T, right: U
     const flow = self.tryFold<undefined, { readonly verdict: R }>(undefined, (_unit, leftValue) => {
       let right: Option<U>;
       try {
-        right = other.next();
+        right = other.next(ITERATOR_COMPARE_OTHER_NEXT);
       } catch (error) {
         unwinding(error, () => dropItem?.(leftValue));
         throw error;
@@ -49,7 +56,7 @@ function walk<T, U, R>(self: Iter<T>, other: Iter<U>, decide: (left: T, right: U
       return verdict === undefined ? proceed(undefined) : stop({ verdict });
     });
     if (flow.tag === "Break") return flow[0].verdict;
-    const right = other.next();
+    const right = other.next(ITERATOR_COMPARE_REST_NEXT);
     if (!isPresent(right)) return ended("Equal");
     dropOther?.(unwrapSome(right));
     return ended("Less");
@@ -149,7 +156,7 @@ export function partialGe<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partia
  * which is dropped. One that is out of order is dropped before the one before it.
  */
 export function isSortedBy<T>(self: Iter<T>, compare: (left: T, right: T) => boolean, dropItem?: (value: T) => void): boolean {
-  const first = self.next();
+  const first = self.next(ITERATOR_IS_SORTED_BY_NEXT);
   if (!isPresent(first)) {
     self.drop();
     return true;

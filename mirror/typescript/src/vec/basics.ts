@@ -12,6 +12,8 @@ import {
 	VEC_DEDUP_BY_KEY_EQ,
 	VEC_DEDUP_EQ,
 	VEC_DRAIN_RANGE,
+	VEC_EXTEND_NEXT,
+	VEC_EXTEND_SIZE_HINT,
 	VEC_EXTEND_WITH_CLONE,
 	VEC_SWAP_REMOVE,
 } from "../lang/std-locations.ts";
@@ -141,9 +143,9 @@ export function extend<T>(values: T[], iterable: Iterable<T>): undefined {
     return consume(iterable, (value) => values.push(value));
   }
   return consume(iterable, (value) => {
-    if (full(values)) reserved(values, iterable.sizeHint()[0] + 1);
+    if (full(values)) reserved(values, iterable.sizeHint(stdAt(VEC_EXTEND_SIZE_HINT))[0] + 1);
     values.push(value);
-  });
+  }, undefined, VEC_EXTEND_NEXT);
 }
 
 export function extendFromSlice<T>(

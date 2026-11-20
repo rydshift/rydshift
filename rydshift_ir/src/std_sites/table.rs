@@ -976,6 +976,115 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             2374,
             38,
         ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorFoldNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2680,
+            34,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorTryFoldNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2503,
+            34,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorNthNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            404,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorReduceNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2716,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorTryReduceNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2790,
+            32,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorIsSortedByNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            4120,
+            35,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorCompareOtherNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            4231,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorCompareRestNext) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            4238,
+            68,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorRfoldNextBack) => (
+            SiteFile::Library("library/core/src/iter/traits/double_ended.rs"),
+            397,
+            34,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorTryRfoldNextBack) => (
+            SiteFile::Library("library/core/src/iter/traits/double_ended.rs"),
+            327,
+            34,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorNthBackNextBack) => (
+            SiteFile::Library("library/core/src/iter/traits/double_ended.rs"),
+            285,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::VecFromIterNext) => (
+            SiteFile::Library("library/alloc/src/vec/spec_from_iter_nested.rs"),
+            24,
+            41,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::VecFromIterSizeHint) => (
+            SiteFile::Library("library/alloc/src/vec/spec_from_iter_nested.rs"),
+            27,
+            43,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::VecExtendNext) => {
+            (SiteFile::Library("library/alloc/src/vec/mod.rs"), 4214, 44)
+        }
+        StdPanicSite::Iterators(IteratorsSite::VecExtendSizeHint) => {
+            (SiteFile::Library("library/alloc/src/vec/mod.rs"), 4217, 43)
+        }
+        StdPanicSite::Iterators(IteratorsSite::VecDequeExtendNext) => (
+            SiteFile::Library("library/alloc/src/collections/vec_deque/spec_extend.rs"),
+            25,
+            40,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::VecDequeExtendSizeHint) => (
+            SiteFile::Library("library/alloc/src/collections/vec_deque/spec_extend.rs"),
+            26,
+            35,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::VecDequeExtendHeldNext) => (
+            SiteFile::Library("library/alloc/src/collections/vec_deque/spec_extend.rs"),
+            34,
+            42,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::StringExtendSizeHint) => {
+            (SiteFile::Library("library/alloc/src/string.rs"), 2553, 41)
+        }
+        StdPanicSite::Iterators(IteratorsSite::HashMapExtendSizeHint) => (
+            SiteFile::Compiled("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/map.rs"),
+            4874,
+            18,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::IteratorUnzipSizeHint) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            580,
+            41,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::GenericShuntSizeHint) => (
+            SiteFile::Library("library/core/src/iter/adapters/mod.rs"),
+            184,
+            40,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::GenericShuntTryFoldTryFold) => (
+            SiteFile::Library("library/core/src/iter/adapters/mod.rs"),
+            195,
+            14,
+        ),
         StdPanicSite::Iterators(IteratorsSite::MapNextNext) => (
             SiteFile::Library("library/core/src/iter/adapters/map.rs"),
             107,

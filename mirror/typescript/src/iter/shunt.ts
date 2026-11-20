@@ -1,48 +1,91 @@
-// Rust's `GenericShunt`, which `try_process` hands what makes a sum or a product of the payloads
-// of an iterator of options or results: each payload, until an item is a `None` or an `Err`, which
-// it keeps. The shunt owns the iterator, so whatever drops it drops what the iterator still holds.
+// Rust's `GenericShunt`: what `try_process` hands what collects, sums or multiplies the payloads of
+// an iterator of options or results, each payload until an item is a `None` or an `Err`, which it
+// keeps. The shunt owns the iterator, so whatever drops it drops what the iterator still holds.
+
+import { stdAt } from "../lang/std-site.ts";
+import { GENERIC_SHUNT_SIZE_HINT, GENERIC_SHUNT_TRY_FOLD_TRY_FOLD } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
-import { isPresent, Iter } from "./iter.ts";
+import type { Buffer } from "../vec/capacity.ts";
+import { type ControlFlow, Iter, folded, isPresent, owning, proceed, stop } from "./iter.ts";
 
-/** What an item gives the shunt: its payload, or the residual that stops it. */
-type Branch<U, R> = { readonly stops: false; readonly value: U } | { readonly stops: true; readonly residual: R };
+/** An item's payload, or the residual that stops the collection: a `None`, an error. */
+export type Step<U, R> = { readonly stops: false; readonly value: U } | { readonly stops: true; readonly residual: R };
 
-const optionBranch = <U>(item: Option<U>): Branch<U, null> =>
+export const optionStep = <U>(item: Option<U>): Step<U, null> =>
   isPresent(item) ? { stops: false, value: unwrapSome(item) } : { stops: true, residual: null };
 
-const resultBranch = <U, E>(item: Result<U, E>): Branch<U, E> =>
-  item.ok ? { stops: false, value: item.value } : { stops: true, residual: item.error };
+export const resultStep = <U, E>(item: Result<U, E>): Step<U, Result<never, E>> =>
+  item.ok ? { stops: false, value: item.value } : { stops: true, residual: item };
 
+/**
+ * The payloads of the source's items until one stops them, whose residual it keeps. Each step of
+ * it is a `try_fold` of the source, which the payload it gives stops.
+ */
 export class ShuntIter<T, U, R> extends Iter<U> {
-  residual: { readonly value: R } | undefined = undefined;
-
+  residual: { readonly value: R } | undefined;
   constructor(
     readonly source: Iter<T>,
-    readonly branch: (item: T) => Branch<U, R>,
+    readonly step: (item: T) => Step<U, R>,
+    readonly dropPayload?: (value: U) => void,
   ) {
     super();
   }
-
+  /** `InPlaceIterable`: a vector of the payloads may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
+  /** `try_for_each(ControlFlow::Break)`: the first payload a `try_fold` of the source stops at. */
   next(): Option<U> {
-    if (this.residual !== undefined) return null;
-    const item = this.source.next();
-    if (!isPresent(item)) return null;
-    const branched = this.branch(unwrapSome(item));
-    if (!branched.stops) return some(branched.value);
-    this.residual = { value: branched.residual };
-    return null;
+    const flow = this.tryFold<undefined, U>(undefined, (_unit, value) => stop(value));
+    return flow.tag === "Break" ? some(flow[0]) : null;
   }
-
-  /** Rust's: nothing below, and no more than the iterator says, until an item stops it. */
   override sizeHint(): [number, Option<number>] {
-    return this.residual === undefined ? [0, this.source.sizeHint()[1]] : [0, 0];
+    if (this.residual !== undefined) return [0, some(0)];
+    return [0, this.source.sizeHint(stdAt(GENERIC_SHUNT_SIZE_HINT))[1]];
   }
-
+  override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const flow = this.source.tryFold<A, ControlFlow<B, A>>(initial, (accumulated, item) => {
+      const stepped = this.step(item);
+      if (stepped.stops) {
+        this.residual = { value: stepped.residual };
+        return stop(proceed(accumulated));
+      }
+      const result = folder(accumulated, stepped.value);
+      return result.tag === "Break" ? stop(result) : proceed(result[0]);
+    }, undefined, stdAt(GENERIC_SHUNT_TRY_FOLD_TRY_FOLD));
+    return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
+  }
+  /** As Rust's: a `try_fold` that cannot stop, which takes it. */
+  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+    const result = owning(this, () => folded(this.tryFold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value)))));
+    this.drop();
+    return result;
+  }
+  override discard(value: U): undefined {
+    this.dropPayload?.(value);
+    return undefined;
+  }
   override drop(): undefined {
     return this.source.drop();
   }
+}
+
+/**
+ * `try_process`: what `gather` makes of `shunt`'s payloads, then the residual that stopped it, what
+ * it made then dropped with `dropBuilt`, or what it made.
+ */
+export function shunted<T, U, R, C>(
+  shunt: ShuntIter<T, U, R>,
+  gather: (payloads: ShuntIter<T, U, R>) => C,
+  dropBuilt?: (built: C) => void,
+): { readonly stopped: false; readonly built: C } | { readonly stopped: true; readonly residual: R } {
+  const built = gather(shunt);
+  const stopped = shunt.residual;
+  if (stopped === undefined) return { stopped: false, built };
+  dropBuilt?.(built);
+  return { stopped: true, residual: stopped.value };
 }
 
 /**
@@ -50,11 +93,8 @@ export class ShuntIter<T, U, R> extends Iter<U> {
  * one is, the total it made then dropped by `abandon`.
  */
 export function shuntedSome<U, S>(self: Iter<Option<U>>, gather: (payloads: Iter<U>) => S, abandon?: (total: S) => void): Option<S> {
-  const shunt = new ShuntIter(self, optionBranch);
-  const total = gather(shunt);
-  if (shunt.residual === undefined) return some(total);
-  abandon?.(total);
-  return null;
+  const made = shunted(new ShuntIter(self, optionStep<U>), gather, abandon);
+  return made.stopped ? null : some(made.built);
 }
 
 /**
@@ -62,9 +102,6 @@ export function shuntedSome<U, S>(self: Iter<Option<U>>, gather: (payloads: Iter
  * error, the total it made then dropped by `abandon`.
  */
 export function shuntedOk<U, E, S>(self: Iter<Result<U, E>>, gather: (payloads: Iter<U>) => S, abandon?: (total: S) => void): Result<S, E> {
-  const shunt = new ShuntIter(self, resultBranch<U, E>);
-  const total = gather(shunt);
-  if (shunt.residual === undefined) return { ok: true, value: total };
-  abandon?.(total);
-  return { ok: false, error: shunt.residual.value };
+  const made = shunted(new ShuntIter(self, resultStep<U, E>), gather, abandon);
+  return made.stopped ? made.residual : { ok: true, value: made.built };
 }

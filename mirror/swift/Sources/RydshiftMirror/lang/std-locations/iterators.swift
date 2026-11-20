@@ -118,6 +118,29 @@ public struct IteratorsLocations: Sendable {
     public let iteratorIsEmptyLen: Location
     public let iteratorPartitionInPlaceFind: Location
     public let iteratorPartitionInPlaceRfind: Location
+    public let iteratorFoldNext: Location
+    public let iteratorTryFoldNext: Location
+    public let iteratorNthNext: Location
+    public let iteratorReduceNext: Location
+    public let iteratorTryReduceNext: Location
+    public let iteratorIsSortedByNext: Location
+    public let iteratorCompareOtherNext: Location
+    public let iteratorCompareRestNext: Location
+    public let iteratorRfoldNextBack: Location
+    public let iteratorTryRfoldNextBack: Location
+    public let iteratorNthBackNextBack: Location
+    public let vecFromIterNext: Location
+    public let vecFromIterSizeHint: Location
+    public let vecExtendNext: Location
+    public let vecExtendSizeHint: Location
+    public let vecDequeExtendNext: Location
+    public let vecDequeExtendSizeHint: Location
+    public let vecDequeExtendHeldNext: Location
+    public let stringExtendSizeHint: Location
+    public let hashMapExtendSizeHint: Location
+    public let iteratorUnzipSizeHint: Location
+    public let genericShuntSizeHint: Location
+    public let genericShuntTryFoldTryFold: Location
     public let iteratorIsPartitionedAll: Location
     public let iteratorIsPartitionedAny: Location
     public let mapNextNext: Location
@@ -523,6 +546,29 @@ public struct IteratorsLocations: Sendable {
         iteratorIsEmptyLen: Location,
         iteratorPartitionInPlaceFind: Location,
         iteratorPartitionInPlaceRfind: Location,
+        iteratorFoldNext: Location,
+        iteratorTryFoldNext: Location,
+        iteratorNthNext: Location,
+        iteratorReduceNext: Location,
+        iteratorTryReduceNext: Location,
+        iteratorIsSortedByNext: Location,
+        iteratorCompareOtherNext: Location,
+        iteratorCompareRestNext: Location,
+        iteratorRfoldNextBack: Location,
+        iteratorTryRfoldNextBack: Location,
+        iteratorNthBackNextBack: Location,
+        vecFromIterNext: Location,
+        vecFromIterSizeHint: Location,
+        vecExtendNext: Location,
+        vecExtendSizeHint: Location,
+        vecDequeExtendNext: Location,
+        vecDequeExtendSizeHint: Location,
+        vecDequeExtendHeldNext: Location,
+        stringExtendSizeHint: Location,
+        hashMapExtendSizeHint: Location,
+        iteratorUnzipSizeHint: Location,
+        genericShuntSizeHint: Location,
+        genericShuntTryFoldTryFold: Location,
         iteratorIsPartitionedAll: Location,
         iteratorIsPartitionedAny: Location,
         mapNextNext: Location,
@@ -927,6 +973,29 @@ public struct IteratorsLocations: Sendable {
         self.iteratorIsEmptyLen = iteratorIsEmptyLen
         self.iteratorPartitionInPlaceFind = iteratorPartitionInPlaceFind
         self.iteratorPartitionInPlaceRfind = iteratorPartitionInPlaceRfind
+        self.iteratorFoldNext = iteratorFoldNext
+        self.iteratorTryFoldNext = iteratorTryFoldNext
+        self.iteratorNthNext = iteratorNthNext
+        self.iteratorReduceNext = iteratorReduceNext
+        self.iteratorTryReduceNext = iteratorTryReduceNext
+        self.iteratorIsSortedByNext = iteratorIsSortedByNext
+        self.iteratorCompareOtherNext = iteratorCompareOtherNext
+        self.iteratorCompareRestNext = iteratorCompareRestNext
+        self.iteratorRfoldNextBack = iteratorRfoldNextBack
+        self.iteratorTryRfoldNextBack = iteratorTryRfoldNextBack
+        self.iteratorNthBackNextBack = iteratorNthBackNextBack
+        self.vecFromIterNext = vecFromIterNext
+        self.vecFromIterSizeHint = vecFromIterSizeHint
+        self.vecExtendNext = vecExtendNext
+        self.vecExtendSizeHint = vecExtendSizeHint
+        self.vecDequeExtendNext = vecDequeExtendNext
+        self.vecDequeExtendSizeHint = vecDequeExtendSizeHint
+        self.vecDequeExtendHeldNext = vecDequeExtendHeldNext
+        self.stringExtendSizeHint = stringExtendSizeHint
+        self.hashMapExtendSizeHint = hashMapExtendSizeHint
+        self.iteratorUnzipSizeHint = iteratorUnzipSizeHint
+        self.genericShuntSizeHint = genericShuntSizeHint
+        self.genericShuntTryFoldTryFold = genericShuntTryFoldTryFold
         self.iteratorIsPartitionedAll = iteratorIsPartitionedAll
         self.iteratorIsPartitionedAny = iteratorIsPartitionedAny
         self.mapNextNext = mapNextNext
