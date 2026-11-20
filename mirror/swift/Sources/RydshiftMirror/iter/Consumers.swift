@@ -57,7 +57,7 @@ extension Iter {
     /// reports.
     public func find(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item? {
         if case .some(let own) = try ownFind(predicate, at: location) { return own }
-        return try find(predicate)
+        return try defaultFind(predicate)
     }
 
     /// `rfind` where the standard library calls it: the impl's own where it writes one.
@@ -69,7 +69,12 @@ extension Iter {
     /// `find`: each item the predicate rejects dropped.
     public func find(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item? {
         if case .some(let own) = try ownFind(predicate) { return own }
-        return stopped(try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Item> in
+        return try defaultFind(predicate)
+    }
+
+    /// Rust's default `find`, a `try_fold`.
+    func defaultFind(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item? {
+        stopped(try tryFold((), at: StdLocations.current.iterators.iteratorFindTryFold) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Item> in
             try kept(item, predicate) ? .stop(item) : .proceed(())
         })
     }
@@ -82,7 +87,18 @@ extension Iter {
 
     public func findMap<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped? {
         if case .some(let own) = try ownFindMap(mapper) { return own }
-        return stopped(try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Mapped> in
+        return try defaultFindMap(mapper)
+    }
+
+    /// `find_map` where the standard library calls it: the impl's own where it writes one.
+    public func findMap<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?, at location: Location) throws(Panic) -> Mapped? {
+        if case .some(let own) = try ownFindMap(mapper, at: location) { return own }
+        return try defaultFindMap(mapper)
+    }
+
+    /// Rust's default `find_map`, a `try_fold`.
+    func defaultFindMap<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped? {
+        stopped(try tryFold((), at: StdLocations.current.iterators.iteratorFindMapTryFold) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Mapped> in
             guard let mapped = try mapper(item) else { return .proceed(()) }
             return .stop(mapped)
         })

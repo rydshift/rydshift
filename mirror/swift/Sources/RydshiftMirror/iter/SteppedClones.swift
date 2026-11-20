@@ -6,41 +6,10 @@
 protocol HoldingIterator<Held>: AnyObject {
     associatedtype Held
     var iterator: Held { get }
-    func holdingClone(_ iterator: Held) -> Self
+    func holdingClone(_ iterator: Held) -> AnyObject
 }
 
-extension Stepped: HoldingIterator {
-    func holdingClone(_ iterator: Witness.Value) -> Stepped<Witness> {
-        Stepped(iterator)
-    }
-}
-
-extension SteppedOwning: HoldingIterator {
-    func holdingClone(_ iterator: Witness.Value) -> SteppedOwning<Witness> {
-        SteppedOwning(iterator, dropIterator)
-    }
-}
-
-extension SteppedBack: HoldingIterator {
-    func holdingClone(_ iterator: Witness.Value) -> SteppedBack<Witness> {
-        SteppedBack(iterator, dropIterator)
-    }
-}
-
-extension SteppedExact: HoldingIterator {
-    func holdingClone(_ iterator: Witness.Value) -> SteppedExact<Witness> {
-        guard let dropIterator else { return SteppedExact(iterator) }
-        return SteppedExact(iterator, dropIterator)
-    }
-}
-
-extension SteppedBackExact: HoldingIterator {
-    var iterator: Back.Value { base.iterator }
-
-    func holdingClone(_ iterator: Back.Value) -> SteppedBackExact<Back, Exact> {
-        SteppedBackExact(iterator, base.dropIterator)
-    }
-}
+extension SteppedOwning: HoldingIterator {}
 
 /// `Clone` of an iterator of the program's, or one a bound hands in, that the standard library
 /// holds as an `Iter` of its items: its value cloned by `Cloning`, its impl of `Clone`.

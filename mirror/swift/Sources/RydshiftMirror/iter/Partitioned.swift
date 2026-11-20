@@ -31,9 +31,4 @@ extension Iter {
             held &+= 1
         }
     }
-
-    /// `ExactSizeIterator::is_empty`: whether its length is nought.
-    public func isEmpty() throws(Panic) -> Swift.Bool {
-        try len(at: StdLocations.current.iterators.iteratorIsEmptyLen) == 0
-    }
 }

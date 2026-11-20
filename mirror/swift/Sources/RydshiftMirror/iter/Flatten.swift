@@ -93,7 +93,8 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             }
             return nil
         }
-        let forward = { (iterator: Iter<Item>) throws(Panic) -> Item? in try iterator.next() }
+        // Rust steps each inner iterator from the front through `Iterator::next`'s shim.
+        let forward = { (iterator: Iter<Item>) throws(Panic) -> Item? in try iterator.next(at: StdLocations.current.iterators.fnShimNext) }
         while true {
             if let value = try inner(.front, forward) { return value }
             guard let item = try source.next() else { return try inner(.back, forward) }
@@ -108,10 +109,15 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             }
             return nil
         }
-        let backward = { (iterator: Iter<Item>) throws(Panic) -> Item? in try iterator.nextBack() }
+        let ofBack = { (iterator: Iter<Item>) throws(Panic) -> Item? in
+            try iterator.nextBack(at: StdLocations.current.iterators.flattenCompatNextBackNextBackB1)
+        }
+        let ofFront = { (iterator: Iter<Item>) throws(Panic) -> Item? in
+            try iterator.nextBack(at: StdLocations.current.iterators.flattenCompatNextBackNextBackF2)
+        }
         while true {
-            if let value = try inner(.back, backward) { return value }
-            guard let item = try source.nextBack() else { return try inner(.front, backward) }
+            if let value = try inner(.back, ofBack) { return value }
+            guard let item = try source.nextBack() else { return try inner(.front, ofFront) }
             back = try into(item)
         }
     }
@@ -124,8 +130,9 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         case .atMostOne: return (0, sourceUpper)
         case .many, .fixed: break
         }
-        let (frontLower, frontUpper) = try front?.sizeHint() ?? (0, 0)
-        let (backLower, backUpper) = try back?.sizeHint() ?? (0, 0)
+        // Rust reads each through `U::size_hint`, called by its shim.
+        let (frontLower, frontUpper) = try front?.sizeHint(at: StdLocations.current.iterators.fnShimSizeHint) ?? (0, 0)
+        let (backLower, backUpper) = try back?.sizeHint(at: StdLocations.current.iterators.fnShimSizeHint) ?? (0, 0)
         let lower = saturatingAdd(frontLower, backLower)
         if case .fixed(let size) = holds {
             let (spread, overflow) = sourceLower.multipliedReportingOverflow(by: size)
@@ -257,7 +264,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             }
         }
         return try innerTryFold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
-            try iterator.tryFold(accumulated, folder)
+            try iterator.tryFold(accumulated, at: StdLocations.current.iterators.flattenCompatTryFoldTryFold, folder)
         }
     }
 
@@ -271,7 +278,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             }
         }
         return try innerTryRfold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
-            try iterator.tryRfold(accumulated, folder)
+            try iterator.tryRfold(accumulated, at: StdLocations.current.iterators.flattenCompatTryRfoldTryRfold, folder)
         }
     }
 
@@ -285,7 +292,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             }
         }
         return try innerFold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
-            try iterator.fold(accumulated, folder)
+            try iterator.fold(accumulated, at: StdLocations.current.iterators.flattenCompatFoldFold, folder)
         }
     }
 
@@ -299,7 +306,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             }
         }
         return try innerRfold(initial) { (accumulated: Accumulated, iterator: Iter<Item>) throws(Panic) in
-            try iterator.rfold(accumulated, folder)
+            try iterator.rfold(accumulated, at: StdLocations.current.iterators.flattenCompatRfoldRfold, folder)
         }
     }
 
@@ -314,7 +321,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             return left
         }
         let flow: Flow<Swift.UInt, Void> = try innerTryFold(count) { (left: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
-            let remaining = try iterator.advanceBy(left)
+            let remaining = try iterator.advanceBy(left, at: StdLocations.current.iterators.flattenCompatAdvanceByAdvanceBy)
             return remaining == 0 ? .stop(()) : .proceed(remaining)
         }
         guard case .proceed(let left) = flow else { return 0 }
@@ -332,7 +339,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             return left
         }
         let flow: Flow<Swift.UInt, Void> = try innerTryRfold(count) { (left: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
-            let remaining = try iterator.advanceBackBy(left)
+            let remaining = try iterator.advanceBackBy(left, at: StdLocations.current.iterators.flattenCompatAdvanceBackByAdvanceBackBy)
             return remaining == 0 ? .stop(()) : .proceed(remaining)
         }
         guard case .proceed(let left) = flow else { return 0 }

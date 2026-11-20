@@ -57,8 +57,13 @@ public protocol IteratorWitness: IteratorProvidedWitness {
     static func findMap<Mapped>(_ iterator: MutRef<Value>, _ mapper: (Item) throws(Panic) -> Mapped?)
         throws(Panic) -> Mapped?
     static func reduce(_ iterator: Value, _ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?
-    // `size_hint`, `any`, `all`, `find` and `reduce` where the standard library calls them, which
-    // an impl's own that tracks its caller reports.
+    // `next`, `nth`, `size_hint`, `any`, `all`, `find`, `find_map` and `reduce` where the standard
+    // library calls them, which an impl's own that tracks its caller reports.
+    static func next(_ iterator: MutRef<Value>, at location: Location) throws(Panic) -> Item?
+    static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location) throws(Panic) -> Item?
+    static func findMap<Mapped>(
+        _ iterator: MutRef<Value>, _ mapper: (Item) throws(Panic) -> Mapped?, at location: Location
+    ) throws(Panic) -> Mapped?
     static func sizeHint(_ iterator: Value, at location: Location) throws(Panic) -> SizeHint
     static func any(
         _ iterator: MutRef<Value>, _ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location
@@ -116,6 +121,23 @@ extension IteratorWitness {
     /// An impl whose own `size_hint` tracks no caller is handed no location.
     public static func sizeHint(_ iterator: Value, at location: Location) throws(Panic) -> SizeHint {
         try sizeHint(iterator)
+    }
+
+    /// An impl whose own `next` tracks no caller is handed no location.
+    public static func next(_ iterator: MutRef<Value>, at location: Location) throws(Panic) -> Item? {
+        try next(iterator)
+    }
+
+    /// An impl whose own `nth` tracks no caller is handed no location.
+    public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location) throws(Panic) -> Item? {
+        try nth(iterator, index)
+    }
+
+    /// An impl whose own `find_map` tracks no caller is handed no location.
+    public static func findMap<Mapped>(
+        _ iterator: MutRef<Value>, _ mapper: (Item) throws(Panic) -> Mapped?, at location: Location
+    ) throws(Panic) -> Mapped? {
+        try findMap(iterator, mapper)
     }
 
     /// An impl whose own `any` tracks no caller is handed no location.
@@ -253,121 +275,6 @@ extension IteratorImplWitness {
         }
         try _dropValue(held)
         return accumulated
-    }
-}
-
-/// An iterator of the program's, stepped by its impl, as the standard library's adapters hold
-/// one that has nothing to drop. `count` and `last` are its impl's, which take it.
-public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
-    var iterator: Witness.Value
-
-    public init(_ iterator: Witness.Value) {
-        self.iterator = iterator
-    }
-
-    override var programIterator: Any? { iterator }
-
-    var place: MutRef<Witness.Value> {
-        MutRef(get: { self.iterator }, set: { written in self.iterator = written })
-    }
-
-    override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
-    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint { try Witness.sizeHint(iterator, at: location) }
-    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
-    override func countImpl() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
-    // The impl's own provided consumers, which its witness gives Rust's defaults of.
-    override func ownTryForEachImpl<Stop>(_ visitor: (Witness.Item) throws(Panic) -> Flow<Void, Stop>)
-        throws(Panic) -> Flow<Void, Stop>?
-    {
-        try Witness.tryForEach(place, visitor)
-    }
-    override func ownTryFindImpl<Stop>(_ predicate: (Witness.Item) throws(Panic) -> Flow<Swift.Bool, Stop>)
-        throws(Panic) -> Flow<Witness.Item?, Stop>?
-    {
-        try Witness.tryFind(place, predicate)
-    }
-    override func ownTryReduceImpl<Stop>(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Flow<Witness.Item, Stop>)
-        throws(Panic) -> Flow<Witness.Item?, Stop>?
-    {
-        try Witness.tryReduce(place, reducer)
-    }
-    override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
-        try Witness.any(place, predicate)
-    }
-    override func ownAnyImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
-        try Witness.any(place, predicate, at: location)
-    }
-    override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
-        try Witness.all(place, predicate)
-    }
-    override func ownAllImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
-        try Witness.all(place, predicate, at: location)
-    }
-    override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Witness.Item?? {
-        .some(try Witness.find(place, predicate))
-    }
-    override func ownFindImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Witness.Item?? {
-        .some(try Witness.find(place, predicate, at: location))
-    }
-    override func ownPositionImpl(_ predicate: (Witness.Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
-        .some(try Witness.position(place, predicate))
-    }
-    override func ownFindMapImpl<Mapped>(_ mapper: (Witness.Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? {
-        .some(try Witness.findMap(place, mapper))
-    }
-    override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item) throws(Panic) -> Witness.Item?? {
-        .some(try Witness.reduce(iterator, reducer))
-    }
-    override func ownReduceImpl(_ reducer: (Witness.Item, Witness.Item) throws(Panic) -> Witness.Item, at location: Location) throws(Panic) -> Witness.Item?? {
-        .some(try Witness.reduce(iterator, reducer, at: location))
-    }
-    override func ownMaxByImpl(_ compare: (Witness.Item, Witness.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Item?? {
-        .some(try Witness.maxBy(iterator, compare))
-    }
-    override func ownMinByImpl(_ compare: (Witness.Item, Witness.Item) throws(Panic) -> Ordering) throws(Panic) -> Witness.Item?? {
-        .some(try Witness.minBy(iterator, compare))
-    }
-    override func lastImpl() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
-    override func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
-        try Witness.count(iterator, at: location)
-    }
-    override func lastImpl(at location: Location) throws(Panic) -> Witness.Item? {
-        try Witness.last(iterator, at: location)
-    }
-    override func foldImpl<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        try withoutActuallyEscaping(folder) {
-            (escaped: @escaping (Accumulated, Witness.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
-            try Witness.fold(iterator, initial, Owning(escaped, drop: nil))
-        }
-    }
-    override func tryFoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try Witness.tryFold(place, initial, folder)
-    }
-    override func tryFoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, at location: Location,
-        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try Witness.tryFold(place, initial, folder, at: location)
-    }
-    override func foldImpl<Accumulated>(
-        _ initial: Accumulated, at location: Location,
-        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        try withoutActuallyEscaping(folder) {
-            (escaped: @escaping (Accumulated, Witness.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
-            try Witness.fold(iterator, initial, Owning(escaped, drop: nil), at: location)
-        }
-    }
-    override func forEachImpl(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
-        try withoutActuallyEscaping(visitor) {
-            (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
-            try Witness.forEach(iterator, Owning(escaped, drop: nil))
-        }
     }
 }
 

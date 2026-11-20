@@ -1,5 +1,13 @@
-/// An adapter whose operation is represented by `source`, while its own type and `Debug` remain
-/// distinct from that source's.
+// `copied` and `cloned`: a copy of a value Swift holds is the value, so each steps what it adapts
+// as Rust's does, from where Rust's calls it, while its own type and `Debug` stay distinct.
+
+/// The methods of its source an adapter of these calls, each of which Rust's calls at a site of
+/// its own.
+enum CopyingCall {
+    case next, nextBack, sizeHint, len, isEmpty, fold, rfold, tryFold, tryRfold
+}
+
+/// An adapter whose items are what `source` gives.
 public class CopyingIter<Item>: Iter<Item> {
     var source: Iter<Item>
 
@@ -7,15 +15,31 @@ public class CopyingIter<Item>: Iter<Item> {
         self.source = source
     }
 
+    /// Where it calls the source's `call`, where it calls it itself.
+    func site(_ call: CopyingCall) -> Location? { nil }
+
     override func discardImpl(_ item: Item) throws(Panic) { try source.discard(item) }
-    override func nextImpl() throws(Panic) -> Item? { try source.next() }
-    override func nextBackImpl() throws(Panic) -> Item? { try source.nextBack() }
-    override func nextBackImpl(at location: Location) throws(Panic) -> Item? {
-        try source.nextBack(at: location)
+    override func nextImpl() throws(Panic) -> Item? {
+        guard let at = site(.next) else { return try source.next() }
+        return try source.next(at: at)
     }
-    override func sizeHintImpl() throws(Panic) -> SizeHint { try source.sizeHint() }
+    override func nextBackImpl() throws(Panic) -> Item? {
+        guard let at = site(.nextBack) else { return try source.nextBack() }
+        return try source.nextBack(at: at)
+    }
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
+        guard let at = site(.sizeHint) else { return try source.sizeHint() }
+        return try source.sizeHint(at: at)
+    }
     override func dropImpl() throws(Panic) { try source.drop() }
-    override func lenImpl() throws(Panic) -> Swift.UInt { try source.len() }
+    override func lenImpl() throws(Panic) -> Swift.UInt {
+        guard let at = site(.len) else { return try source.len() }
+        return try source.len(at: at)
+    }
+    override func isEmptyImpl() throws(Panic) -> Swift.Bool {
+        guard let at = site(.isEmpty) else { return try source.isEmpty() }
+        return try source.isEmpty(at: at)
+    }
     override var trustedLenImpl: Swift.Bool { source.trustedLen }
     override var accessImpl: Access { source.access }
     override var sideEffectsImpl: Swift.Bool { source.sideEffects }
@@ -24,58 +48,75 @@ public class CopyingIter<Item>: Iter<Item> {
     override func itemImpl(at index: Swift.UInt) throws(Panic) -> Item {
         try source.item(at: index)
     }
-    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
-        try source.advanceBy(count)
-    }
-    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
-        try source.advanceBackBy(count)
-    }
-    override func advanceBackByImpl(_ count: Swift.UInt, at location: Location) throws(Panic)
-        -> Swift.UInt
-    {
-        try source.advanceBackBy(count, at: location)
-    }
-    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nth(index) }
-    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
-        try source.nthBack(index)
-    }
-    override func countImpl() throws(Panic) -> Swift.UInt { try source.count() }
-    override func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
-        try source.count(at: location)
-    }
-    override func lastImpl() throws(Panic) -> Item? { try source.last() }
-    override func lastImpl(at location: Location) throws(Panic) -> Item? {
-        try source.last(at: location)
-    }
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        try source.fold(initial, folder)
+        guard let at = site(.fold) else { return try source.fold(initial, folder) }
+        return try source.fold(initial, at: at, folder)
     }
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        try source.rfold(initial, folder)
+        guard let at = site(.rfold) else { return try source.rfold(initial, folder) }
+        return try source.rfold(initial, at: at, folder)
     }
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try source.tryFold(initial, folder)
+        guard let at = site(.tryFold) else { return try source.tryFold(initial, folder) }
+        return try source.tryFold(initial, at: at, folder)
     }
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try source.tryRfold(initial, folder)
+        guard let at = site(.tryRfold) else { return try source.tryRfold(initial, folder) }
+        return try source.tryRfold(initial, at: at, folder)
     }
 }
 
-public final class CopiedIter<Item>: CopyingIter<Item> {}
+/// Rust's `Copied`, which also hands its source `count`, `last`, `nth`, `advance_by` and
+/// `advance_back_by`.
+public final class CopiedIter<Item>: CopyingIter<Item> {
+    override func site(_ call: CopyingCall) -> Location? {
+        let sites = StdLocations.current.iterators
+        switch call {
+        case .next: return sites.copiedNextNext
+        case .nextBack: return sites.copiedNextBackNextBack
+        case .sizeHint: return sites.copiedSizeHintSizeHint
+        case .len: return sites.copiedLenLen
+        case .isEmpty: return sites.copiedIsEmptyIsEmpty
+        case .fold: return sites.copiedFoldFold
+        case .rfold: return sites.copiedRfoldRfold
+        case .tryFold: return sites.copiedTryFoldTryFold
+        case .tryRfold: return sites.copiedTryRfoldTryRfold
+        }
+    }
 
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        try source.advanceBy(count, at: StdLocations.current.iterators.copiedAdvanceByAdvanceBy)
+    }
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        try source.advanceBackBy(count, at: StdLocations.current.iterators.copiedAdvanceBackByAdvanceBackBy)
+    }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
+        try source.nth(index, at: StdLocations.current.iterators.copiedNthNth)
+    }
+    override func countImpl() throws(Panic) -> Swift.UInt {
+        try source.count(at: StdLocations.current.iterators.copiedCountSource)
+    }
+    override func lastImpl() throws(Panic) -> Item? {
+        try source.last(at: StdLocations.current.iterators.copiedLastSource)
+    }
+}
+
+/// Rust's `Cloned`: a map of what it adapts by `Clone`, which calls the source where Rust's
+/// `Cloned` does; Rust's defaults stand for the methods it does not hand on.
 public final class ClonedIter<Item>: CopyingIter<Item> {
     var mapped: MapIter<Item, Item>
 
+    /// The map, which calls the source at `Cloned`'s sites itself.
     init(_ mapped: MapIter<Item, Item>) {
         self.mapped = mapped
         super.init(mapped)

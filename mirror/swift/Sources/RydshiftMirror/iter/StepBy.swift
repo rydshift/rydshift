@@ -34,14 +34,14 @@ public final class StepByIter<Item>: Iter<Item> {
     override func nextImpl() throws(Panic) -> Item? {
         let skipped = firstTake ? 0 : stepMinusOne
         firstTake = false
-        return try source.nth(skipped)
+        return try source.nth(skipped, at: StdLocations.current.iterators.stepByImplNextNth)
     }
 
     override func sizeHintImpl() throws(Panic) -> SizeHint {
         let counted = { (length: Swift.UInt) -> Swift.UInt in
             self.firstTake ? (length == 0 ? 0 : 1 + (length - 1) / self.step) : length / self.step
         }
-        let (lower, upper) = try source.sizeHint()
+        let (lower, upper) = try source.sizeHint(at: StdLocations.current.iterators.stepByImplSizeHintSizeHint)
         return (counted(lower), upper.map(counted))
     }
 
@@ -52,19 +52,19 @@ public final class StepByIter<Item>: Iter<Item> {
         var wanted = index
         if firstTake {
             firstTake = false
-            guard let first = try source.next() else { return nil }
+            guard let first = try source.next(at: StdLocations.current.iterators.stepByImplNthNext) else { return nil }
             if wanted == 0 { return first }
             wanted -= 1
         }
         var stride = step
         if wanted == Swift.UInt.max {
-            guard try source.passed(try source.nth(stride - 1)) else { return nil }
+            guard try source.passed(try source.nth(stride - 1, at: StdLocations.current.iterators.stepByImplNthNthIter2)) else { return nil }
         } else {
             wanted += 1
         }
         while true {
             let (product, overflow) = wanted.multipliedReportingOverflow(by: stride)
-            if !overflow { return try source.nth(product - 1) }
+            if !overflow { return try source.nth(product - 1, at: StdLocations.current.iterators.stepByImplNthNthIter1) }
             let reachN = Swift.UInt.max / wanted
             let reachStep = Swift.UInt.max / stride
             let byN = reachN * wanted
@@ -77,7 +77,7 @@ public final class StepByIter<Item>: Iter<Item> {
                 wanted -= reachStep
                 reached = byStep
             }
-            guard try source.passed(try source.nth(reached - 1)) else { return nil }
+            guard try source.passed(try source.nth(reached - 1, at: StdLocations.current.iterators.stepByImplNthNthIter3)) else { return nil }
         }
     }
 
@@ -87,14 +87,14 @@ public final class StepByIter<Item>: Iter<Item> {
         var accumulated = initial
         if firstTake {
             firstTake = false
-            guard let first = try source.next() else { return .proceed(accumulated) }
+            guard let first = try source.next(at: StdLocations.current.iterators.stepByImplTryFoldNext) else { return .proceed(accumulated) }
             switch try folder(accumulated, first) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
             }
         }
         let skipped = stepMinusOne
-        return try FromFn { () throws(Panic) in try self.source.nth(skipped) }.tryFold(accumulated, folder)
+        return try FromFn { () throws(Panic) in try self.source.nth(skipped, at: StdLocations.current.iterators.stepByImplTryFoldNth) }.tryFold(accumulated, folder)
     }
 
     override func foldImpl<Accumulated>(
@@ -103,28 +103,28 @@ public final class StepByIter<Item>: Iter<Item> {
         var accumulated = initial
         if firstTake {
             firstTake = false
-            guard let first = try source.next() else { return accumulated }
+            guard let first = try source.next(at: StdLocations.current.iterators.stepByImplFoldNext) else { return accumulated }
             accumulated = try folder(accumulated, first)
         }
         let skipped = stepMinusOne
-        return try FromFn { () throws(Panic) in try self.source.nth(skipped) }.fold(accumulated, folder)
+        return try FromFn { () throws(Panic) in try self.source.nth(skipped, at: StdLocations.current.iterators.stepByImplFoldNth) }.fold(accumulated, folder)
     }
 
     /// Where the source's last item it gives is, from the back.
     private func backIndex() throws(Panic) -> Swift.UInt {
-        let remainder = try source.len() % step
+        let remainder = try source.len(at: StdLocations.current.iterators.stepByNextBackIndexLen) % step
         if firstTake { return remainder == 0 ? stepMinusOne : remainder - 1 }
         return remainder
     }
 
     override func nextBackImpl() throws(Panic) -> Item? {
-        try source.nthBack(try backIndex())
+        try source.nthBack(try backIndex(), at: StdLocations.current.iterators.stepByBackImplNextBackNthBack)
     }
 
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         let (stretched, overflow) = index.multipliedReportingOverflow(by: step)
         let skipped = saturatingAdd(overflow ? Swift.UInt.max : stretched, try backIndex())
-        return try source.nthBack(skipped)
+        return try source.nthBack(skipped, at: StdLocations.current.iterators.stepByBackImplNthBackNthBack)
     }
 
     override func tryRfoldImpl<Accumulated, Stop>(
@@ -134,7 +134,7 @@ public final class StepByIter<Item>: Iter<Item> {
         switch try folder(initial, last) {
         case .proceed(let accumulated):
             let skipped = stepMinusOne
-            return try FromFn { () throws(Panic) in try self.source.nthBack(skipped) }.tryFold(accumulated, folder)
+            return try FromFn { () throws(Panic) in try self.source.nthBack(skipped, at: StdLocations.current.iterators.stepByBackImplTryRfoldNthBack) }.tryFold(accumulated, folder)
         case .stop(let stop):
             return .stop(stop)
         }
@@ -146,6 +146,6 @@ public final class StepByIter<Item>: Iter<Item> {
         guard let last = try nextBack() else { return initial }
         let accumulated = try folder(initial, last)
         let skipped = stepMinusOne
-        return try FromFn { () throws(Panic) in try self.source.nthBack(skipped) }.fold(accumulated, folder)
+        return try FromFn { () throws(Panic) in try self.source.nthBack(skipped, at: StdLocations.current.iterators.stepByBackImplRfoldNthBack) }.fold(accumulated, folder)
     }
 }

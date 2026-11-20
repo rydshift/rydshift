@@ -19,7 +19,7 @@ public final class Peekable<Item>: Iter<Item> {
 
     public func peek() throws(Panic) -> Item? {
         if let held = peeked { return held }
-        let value = try source.next()
+        let value = try source.next(at: StdLocations.current.iterators.peekablePeekNext)
         peeked = .some(value)
         return value
     }
@@ -32,7 +32,7 @@ public final class Peekable<Item>: Iter<Item> {
     }
 
     override func nextImpl() throws(Panic) -> Item? {
-        guard let held = taken() else { return try source.next() }
+        guard let held = taken() else { return try source.next(at: StdLocations.current.iterators.peekableNextNext) }
         return held
     }
 
@@ -72,8 +72,8 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.none): return nil
         case .some(.some(let held)):
             if index == 0 { return held }
-            return try discarding(held) { () throws(Panic) in try source.nth(index - 1) }
-        case .none: return try source.nth(index)
+            return try discarding(held) { () throws(Panic) in try source.nth(index - 1, at: StdLocations.current.iterators.peekableNthNthIter2) }
+        case .none: return try source.nth(index, at: StdLocations.current.iterators.peekableNthNthIter1)
         }
     }
 
@@ -105,7 +105,7 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.some): held = 1
         case .none: held = 0
         }
-        let (lower, upper) = try source.sizeHint()
+        let (lower, upper) = try source.sizeHint(at: StdLocations.current.iterators.peekableSizeHintSizeHint)
         return (saturatingAdd(lower, held), upper.flatMap { (bound: Swift.UInt) in checkedAdd(bound, held) })
     }
 
@@ -124,7 +124,7 @@ public final class Peekable<Item>: Iter<Item> {
             }
         case .none: break
         }
-        return try source.tryFold(accumulated, folder)
+        return try source.tryFold(accumulated, at: StdLocations.current.iterators.peekableTryFoldTryFold, folder)
     }
 
     override func foldImpl<Accumulated>(
@@ -136,7 +136,7 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.some(let held)): accumulated = try folder(accumulated, held)
         case .none: break
         }
-        return try source.fold(accumulated, folder)
+        return try source.fold(accumulated, at: StdLocations.current.iterators.peekableFoldFold, folder)
     }
 
     /// As Rust's: the peeked item comes last from the back, and once it is given the end it
@@ -144,11 +144,11 @@ public final class Peekable<Item>: Iter<Item> {
     override func nextBackImpl() throws(Panic) -> Item? {
         switch peeked {
         case .some(.some(let held)):
-            if let value = try source.nextBack() { return value }
+            if let value = try source.nextBack(at: StdLocations.current.iterators.peekableNextBackNextBackIter2) { return value }
             peeked = .some(nil)
             return held
         case .some(.none): return nil
-        case .none: return try source.nextBack()
+        case .none: return try source.nextBack(at: StdLocations.current.iterators.peekableNextBackNextBackIter1)
         }
     }
 
@@ -158,13 +158,13 @@ public final class Peekable<Item>: Iter<Item> {
         switch taken() {
         case .some(.none): return .proceed(initial)
         case .some(.some(let held)):
-            switch try source.tryRfold(initial, folder) {
+            switch try source.tryRfold(initial, at: StdLocations.current.iterators.peekableTryRfoldTryRfoldIter2, folder) {
             case .proceed(let accumulated): return try folder(accumulated, held)
             case .stop(let stop):
                 peeked = .some(held)
                 return .stop(stop)
             }
-        case .none: return try source.tryRfold(initial, folder)
+        case .none: return try source.tryRfold(initial, at: StdLocations.current.iterators.peekableTryRfoldTryRfoldIter1, folder)
         }
     }
 
@@ -173,8 +173,8 @@ public final class Peekable<Item>: Iter<Item> {
     ) throws(Panic) -> Accumulated {
         switch peeked {
         case .some(.none): return initial
-        case .some(.some(let held)): return try folder(try source.rfold(initial, folder), held)
-        case .none: return try source.rfold(initial, folder)
+        case .some(.some(let held)): return try folder(try source.rfold(initial, at: StdLocations.current.iterators.peekableRfoldRfoldIter2, folder), held)
+        case .none: return try source.rfold(initial, at: StdLocations.current.iterators.peekableRfoldRfoldIter1, folder)
         }
     }
 }

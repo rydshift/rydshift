@@ -20,6 +20,12 @@ extension Iter {
         return try nextImpl()
     }
 
+    /// `next` where the standard library calls it, as is each `at` below.
+    public func next(at location: Location) throws(Panic) -> Item? {
+        if let exchange { return try exchange.next(at: location) }
+        return try nextImpl(at: location)
+    }
+
     public func nextBack() throws(Panic) -> Item? {
         if let exchange { return try exchange.nextBack() }
         return try nextBackImpl()
@@ -65,6 +71,16 @@ extension Iter {
         return try lenImpl(at: location)
     }
 
+    public func isEmpty() throws(Panic) -> Swift.Bool {
+        if let exchange { return try exchange.isEmpty() }
+        return try isEmptyImpl()
+    }
+
+    public func isEmpty(at location: Location) throws(Panic) -> Swift.Bool {
+        if let exchange { return try exchange.isEmpty(at: location) }
+        return try isEmptyImpl(at: location)
+    }
+
     public var trustedLen: Swift.Bool { exchange?.trustedLen ?? trustedLenImpl }
     var inPlace: VecBuffer? {
         if let exchange { return exchange.inPlace }
@@ -83,6 +99,11 @@ extension Iter {
         return try advanceByImpl(count)
     }
 
+    public func advanceBy(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
+        if let exchange { return try exchange.advanceBy(count, at: location) }
+        return try advanceByImpl(count, at: location)
+    }
+
     public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         if let exchange { return try exchange.advanceBackBy(count) }
         return try advanceBackByImpl(count)
@@ -98,9 +119,19 @@ extension Iter {
         return try nthImpl(index)
     }
 
+    public func nth(_ index: Swift.UInt, at location: Location) throws(Panic) -> Item? {
+        if let exchange { return try exchange.nth(index, at: location) }
+        return try nthImpl(index, at: location)
+    }
+
     public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? {
         if let exchange { return try exchange.nthBack(index) }
         return try nthBackImpl(index)
+    }
+
+    public func nthBack(_ index: Swift.UInt, at location: Location) throws(Panic) -> Item? {
+        if let exchange { return try exchange.nthBack(index, at: location) }
+        return try nthBackImpl(index, at: location)
     }
 
     public func count() throws(Panic) -> Swift.UInt {
@@ -185,9 +216,18 @@ extension Iter {
         if let exchange { return try exchange.tryRfold(initial, at: location, folder) }
         return try tryRfoldImpl(initial, at: location, folder)
     }
+
+    /// `rfold` where the standard library calls it.
+    public func rfold<Accumulated>(
+        _ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        if let exchange { return try exchange.rfold(initial, at: location, folder) }
+        return try rfoldImpl(initial, at: location, folder)
+    }
 }
 
-/// The old contents of an iterator whose stable object now holds another iterator.
+/// The old contents of an iterator whose stable object now holds another iterator: every method
+/// its contents answer, as they answered it.
 private final class ExchangedIter<Item>: Iter<Item> {
     let source: Iter<Item>
 
@@ -209,69 +249,162 @@ private final class ExchangedIter<Item>: Iter<Item> {
         return try body()
     }
 
-    override func nextImpl() throws(Panic) -> Item? { try originalThrowing { () throws(Panic) in try source.nextImpl() } }
-    override func nextBackImpl() throws(Panic) -> Item? { try originalThrowing { () throws(Panic) in try source.nextBackImpl() } }
-    override func nextBackImpl(at location: Location) throws(Panic) -> Item? {
-        try originalThrowing { () throws(Panic) in try source.nextBackImpl(at: location) }
-    }
-    override func sizeHintImpl() throws(Panic) -> SizeHint { try originalThrowing { () throws(Panic) in try source.sizeHintImpl() } }
     override func dropImpl() throws(Panic) { try originalThrowing { () throws(Panic) in try source.dropImpl() } }
     override func discardImpl(_ item: Item) throws(Panic) {
         try originalThrowing { () throws(Panic) in try source.discardImpl(item) }
     }
-    override func lenImpl() throws(Panic) -> Swift.UInt { try originalThrowing { () throws(Panic) in try source.lenImpl() } }
     override var trustedLenImpl: Swift.Bool { original { source.trustedLenImpl } }
+    override var programIterator: Any? { original { source.programIterator } }
+    override var heldItems: [Item]? { original { source.heldItems } }
     override var inPlaceImpl: VecBuffer? { original { source.inPlaceImpl } }
     override var accessImpl: Access { original { source.accessImpl } }
     override var sideEffectsImpl: Swift.Bool { original { source.sideEffectsImpl } }
+    override func copiedImpl() -> CopiedIter<Item> { original { source.copiedImpl() } }
+    override func nextImpl() throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.nextImpl() }
+    }
+    override func nextImpl(at location: Location) throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.nextImpl(at: location) }
+    }
+    override func nextBackImpl() throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.nextBackImpl() }
+    }
+    override func nextBackImpl(at location: Location) throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.nextBackImpl(at: location) }
+    }
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
+        try originalThrowing { () throws(Panic) -> SizeHint in try source.sizeHintImpl() }
+    }
+    override func sizeHintImpl(at location: Location) throws(Panic) -> SizeHint {
+        try originalThrowing { () throws(Panic) -> SizeHint in try source.sizeHintImpl(at: location) }
+    }
+    override func lenImpl() throws(Panic) -> Swift.UInt {
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.lenImpl() }
+    }
+    override func lenImpl(at location: Location) throws(Panic) -> Swift.UInt {
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.lenImpl(at: location) }
+    }
+    override func isEmptyImpl() throws(Panic) -> Swift.Bool {
+        try originalThrowing { () throws(Panic) -> Swift.Bool in try source.isEmptyImpl() }
+    }
+    override func isEmptyImpl(at location: Location) throws(Panic) -> Swift.Bool {
+        try originalThrowing { () throws(Panic) -> Swift.Bool in try source.isEmptyImpl(at: location) }
+    }
     override func itemImpl(at index: Swift.UInt) throws(Panic) -> Item {
-        try originalThrowing { () throws(Panic) in try source.itemImpl(at: index) }
+        try originalThrowing { () throws(Panic) -> Item in try source.itemImpl(at: index) }
     }
     override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
-        try originalThrowing { () throws(Panic) in try source.advanceByImpl(count) }
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.advanceByImpl(count) }
+    }
+    override func advanceByImpl(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.advanceByImpl(count, at: location) }
     }
     override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
-        try originalThrowing { () throws(Panic) in try source.advanceBackByImpl(count) }
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.advanceBackByImpl(count) }
     }
     override func advanceBackByImpl(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
-        try originalThrowing { () throws(Panic) in try source.advanceBackByImpl(count, at: location) }
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.advanceBackByImpl(count, at: location) }
     }
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
-        try originalThrowing { () throws(Panic) in try source.nthImpl(index) }
+        try originalThrowing { () throws(Panic) -> Item? in try source.nthImpl(index) }
+    }
+    override func nthImpl(_ index: Swift.UInt, at location: Location) throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.nthImpl(index, at: location) }
     }
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
-        try originalThrowing { () throws(Panic) in try source.nthBackImpl(index) }
+        try originalThrowing { () throws(Panic) -> Item? in try source.nthBackImpl(index) }
     }
-    override func countImpl() throws(Panic) -> Swift.UInt { try originalThrowing { () throws(Panic) in try source.countImpl() } }
+    override func nthBackImpl(_ index: Swift.UInt, at location: Location) throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.nthBackImpl(index, at: location) }
+    }
+    override func countImpl() throws(Panic) -> Swift.UInt {
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.countImpl() }
+    }
     override func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
-        try originalThrowing { () throws(Panic) in try source.countImpl(at: location) }
+        try originalThrowing { () throws(Panic) -> Swift.UInt in try source.countImpl(at: location) }
     }
-    override func lastImpl() throws(Panic) -> Item? { try originalThrowing { () throws(Panic) in try source.lastImpl() } }
+    override func lastImpl() throws(Panic) -> Item? {
+        try originalThrowing { () throws(Panic) -> Item? in try source.lastImpl() }
+    }
     override func lastImpl(at location: Location) throws(Panic) -> Item? {
-        try originalThrowing { () throws(Panic) in try source.lastImpl(at: location) }
-    }
-    override func copiedImpl() -> CopiedIter<Item> { original { source.copiedImpl() } }
-    override func foldImpl<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        try originalThrowing { () throws(Panic) in try source.foldImpl(initial, folder) }
+        try originalThrowing { () throws(Panic) -> Item? in try source.lastImpl(at: location) }
     }
     override func forEachImpl(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
-        try originalThrowing { () throws(Panic) in try source.forEachImpl(visitor) }
+        try originalThrowing { () throws(Panic) -> Void in try source.forEachImpl(visitor) }
     }
-    override func rfoldImpl<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        try originalThrowing { () throws(Panic) in try source.rfoldImpl(initial, folder) }
+    override func foldImpl<Accumulated>(_ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated {
+        try originalThrowing { () throws(Panic) -> Accumulated in try source.foldImpl(initial, folder) }
     }
-    override func tryFoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try originalThrowing { () throws(Panic) in try source.tryFoldImpl(initial, folder) }
+    override func foldImpl<Accumulated>(_ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated {
+        try originalThrowing { () throws(Panic) -> Accumulated in try source.foldImpl(initial, at: location, folder) }
     }
-    override func tryRfoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try originalThrowing { () throws(Panic) in try source.tryRfoldImpl(initial, folder) }
+    override func rfoldImpl<Accumulated>(_ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated {
+        try originalThrowing { () throws(Panic) -> Accumulated in try source.rfoldImpl(initial, folder) }
+    }
+    override func rfoldImpl<Accumulated>(_ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated {
+        try originalThrowing { () throws(Panic) -> Accumulated in try source.rfoldImpl(initial, at: location, folder) }
+    }
+    override func tryFoldImpl<Accumulated, Stop>(_ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>) throws(Panic) -> Flow<Accumulated, Stop> {
+        try originalThrowing { () throws(Panic) -> Flow<Accumulated, Stop> in try source.tryFoldImpl(initial, folder) }
+    }
+    override func tryFoldImpl<Accumulated, Stop>(_ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>) throws(Panic) -> Flow<Accumulated, Stop> {
+        try originalThrowing { () throws(Panic) -> Flow<Accumulated, Stop> in try source.tryFoldImpl(initial, at: location, folder) }
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(_ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>) throws(Panic) -> Flow<Accumulated, Stop> {
+        try originalThrowing { () throws(Panic) -> Flow<Accumulated, Stop> in try source.tryRfoldImpl(initial, folder) }
+    }
+    override func tryRfoldImpl<Accumulated, Stop>(_ initial: Accumulated, at location: Location, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>) throws(Panic) -> Flow<Accumulated, Stop> {
+        try originalThrowing { () throws(Panic) -> Flow<Accumulated, Stop> in try source.tryRfoldImpl(initial, at: location, folder) }
+    }
+    override func ownTryForEachImpl<Stop>(_ visitor: (Item) throws(Panic) -> Flow<Void, Stop>) throws(Panic) -> Flow<Void, Stop>? {
+        try originalThrowing { () throws(Panic) -> Flow<Void, Stop>? in try source.ownTryForEachImpl(visitor) }
+    }
+    override func ownTryFindImpl<Stop>(_ predicate: (Item) throws(Panic) -> Flow<Swift.Bool, Stop>) throws(Panic) -> Flow<Item?, Stop>? {
+        try originalThrowing { () throws(Panic) -> Flow<Item?, Stop>? in try source.ownTryFindImpl(predicate) }
+    }
+    override func ownTryReduceImpl<Stop>(_ reducer: (Item, Item) throws(Panic) -> Flow<Item, Stop>) throws(Panic) -> Flow<Item?, Stop>? {
+        try originalThrowing { () throws(Panic) -> Flow<Item?, Stop>? in try source.ownTryReduceImpl(reducer) }
+    }
+    override func ownAnyImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        try originalThrowing { () throws(Panic) -> Swift.Bool? in try source.ownAnyImpl(predicate) }
+    }
+    override func ownAnyImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try originalThrowing { () throws(Panic) -> Swift.Bool? in try source.ownAnyImpl(predicate, at: location) }
+    }
+    override func ownAllImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool? {
+        try originalThrowing { () throws(Panic) -> Swift.Bool? in try source.ownAllImpl(predicate) }
+    }
+    override func ownAllImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool? {
+        try originalThrowing { () throws(Panic) -> Swift.Bool? in try source.ownAllImpl(predicate, at: location) }
+    }
+    override func ownFindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownFindImpl(predicate) }
+    }
+    override func ownFindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownFindImpl(predicate, at: location) }
+    }
+    override func ownRfindImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool, at location: Location) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownRfindImpl(predicate, at: location) }
+    }
+    override func ownPositionImpl(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt?? {
+        try originalThrowing { () throws(Panic) -> Swift.UInt?? in try source.ownPositionImpl(predicate) }
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?) throws(Panic) -> Mapped?? {
+        try originalThrowing { () throws(Panic) -> Mapped?? in try source.ownFindMapImpl(mapper) }
+    }
+    override func ownFindMapImpl<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?, at location: Location) throws(Panic) -> Mapped?? {
+        try originalThrowing { () throws(Panic) -> Mapped?? in try source.ownFindMapImpl(mapper, at: location) }
+    }
+    override func ownReduceImpl(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownReduceImpl(reducer) }
+    }
+    override func ownReduceImpl(_ reducer: (Item, Item) throws(Panic) -> Item, at location: Location) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownReduceImpl(reducer, at: location) }
+    }
+    override func ownMaxByImpl(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownMaxByImpl(compare) }
+    }
+    override func ownMinByImpl(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item?? {
+        try originalThrowing { () throws(Panic) -> Item?? in try source.ownMinByImpl(compare) }
     }
 }

@@ -239,6 +239,7 @@ impl Runtime {
             Runtime::StringIntoVec => "StringIntoVec",
             Runtime::StringTryFromVec => "StringTryFromVec",
             Runtime::SteppedOwning => "SteppedOwning",
+            Runtime::ObjectSafe => "ObjectSafe",
             Runtime::SteppedBack => "SteppedBack",
             Runtime::SteppedBackExact => "SteppedBackExact",
             Runtime::Reflexive => "Reflexive",

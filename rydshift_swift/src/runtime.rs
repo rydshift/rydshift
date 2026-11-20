@@ -372,6 +372,8 @@ pub(crate) enum Runtime {
     SteppedBack,
     SteppedBackExact,
     SteppedOwning,
+    /// A trait object's iterator, which reaches only what a vtable reaches of the value it holds.
+    ObjectSafe,
     StringFromChar,
     StringIntoVec,
     StringTryFromVec,

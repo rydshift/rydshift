@@ -241,6 +241,12 @@ extension Iter {
         return try ownFindMapImpl(mapper)
     }
 
+    /// The impl's own `find_map` where the standard library calls it.
+    func ownFindMap<Mapped>(_ mapper: (Item) throws(Panic) -> Mapped?, at location: Location) throws(Panic) -> Mapped?? {
+        if let exchange { return try exchange.ownFindMap(mapper, at: location) }
+        return try ownFindMapImpl(mapper, at: location)
+    }
+
     func ownReduce(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item?? {
         if let exchange { return try exchange.ownReduce(reducer) }
         return try ownReduceImpl(reducer)

@@ -240,6 +240,8 @@ pub(super) fn iterator_implementation(
         }
         (Holder::Placed | Holder::Lent, true) | (Holder::Lent, false) => None,
     };
+    // Through its vtable a trait object reaches only the methods that do not need `Self: Sized`.
+    let made = made.map(|made| Expression::TypeName(Runtime::ObjectSafe.ty(Vec::new())).call(vec![made]));
     let body = made.map_or_else(
         || {
             vec![Statement::Expression(

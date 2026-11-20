@@ -120,7 +120,15 @@ impl<'ir> Lowering<'ir, '_> {
                 (held.clone(), value.member("value"))
             };
             let stepped = self.as_iter(held_value, &inner, proofs, asked, reached, span)?;
-            return Some(Runtime::Boxed.value().call(vec![stepped]));
+            // Of a trait object, which is unsized, a box's `last` is Rust's default over its `next`.
+            return Some(if matches!(held, Type::TraitObject(_)) {
+                Runtime::Boxed.value().call_with(vec![Argument {
+                    label: Some("object".to_owned()),
+                    value: stepped,
+                }])
+            } else {
+                Runtime::Boxed.value().call(vec![stepped])
+            });
         }
         // What is no iterator of the runtime's is one of the crate's or a bound's, whose proof the
         // driver hands.
