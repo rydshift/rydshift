@@ -5,11 +5,13 @@ mod conversion;
 pub(crate) mod island;
 mod names;
 pub(crate) mod owning;
+mod programs;
 mod reading;
 pub(crate) mod thrown;
 mod tries;
 
 pub(crate) use conversion::Conversion;
+pub(crate) use programs::ProgramWitness;
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
 
@@ -341,6 +343,7 @@ pub(crate) enum Runtime {
     CharFromByte,
     Conversion(Conversion),
     Reading(Reading),
+    Program(ProgramWitness),
     Tries(Tries),
     VecFromDeque,
     VecFromHeap,
@@ -445,15 +448,6 @@ pub(crate) enum Runtime {
     StrSplit,
     SplitWhitespace,
     OwningClone,
-    ProgramDebug,
-    ProgramPartialEq,
-    ProgramPartialOrd,
-    ProgramOrd,
-    ProgramOrdOwn,
-    ProgramHash,
-    ProgramIoWrite,
-    ProgramIoRead,
-    ProgramIoBufRead,
     OwningCopy,
     ConstValue,
     GluedIterable,

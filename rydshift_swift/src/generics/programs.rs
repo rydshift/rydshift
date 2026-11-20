@@ -15,8 +15,8 @@ use super::callables::{Called, Erased, ErasedAs, ErasedOf, erased};
 use super::crossed::Toward;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
+use crate::runtime::{ProgramWitness, Runtime};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
@@ -142,33 +142,43 @@ impl SwiftCodegen<'_> {
                 "a bound of a value of the program's that generic code holds as a function that owns nothing",
             );
         };
-        let forwarded = |runtime: Runtime| -> Option<SwiftType> {
+        let forwarded = |witness: ProgramWitness| -> Option<SwiftType> {
             let own = self.witness_type(proof, span)?;
             Some(
-                runtime.ty(std::iter::once(own)
+                Runtime::Program(witness).ty(std::iter::once(own)
                     .chain(arguments.iter().cloned())
                     .collect()),
             )
         };
         // A reader or a writer reads and writes the place the function holds the value in.
         match proof.trait_ref.trait_id {
-            TraitId::Std(StdTrait::IoWrite) => return forwarded(Runtime::ProgramIoWrite),
-            TraitId::Std(StdTrait::IoRead) => return forwarded(Runtime::ProgramIoRead),
-            TraitId::Std(StdTrait::BufRead) => return forwarded(Runtime::ProgramIoBufRead),
+            TraitId::Std(StdTrait::IoWrite) => return forwarded(ProgramWitness::IoWrite),
+            TraitId::Std(StdTrait::IoRead) => return forwarded(ProgramWitness::IoRead),
+            TraitId::Std(StdTrait::BufRead) => return forwarded(ProgramWitness::IoBufRead),
             TraitId::Std(_) | TraitId::User(_) => {}
         }
         match Witnessed::of(proof.trait_ref.trait_id) {
-            Some(Witnessed::Format(FmtTrait::Debug)) => forwarded(Runtime::ProgramDebug),
-            Some(Witnessed::PartialEq) => forwarded(Runtime::ProgramPartialEq),
-            Some(Witnessed::PartialOrd) => forwarded(Runtime::ProgramPartialOrd),
+            Some(Witnessed::Format(format)) => forwarded(match format {
+                FmtTrait::Debug => ProgramWitness::Debug,
+                FmtTrait::Display => ProgramWitness::Display,
+                FmtTrait::Octal => ProgramWitness::Octal,
+                FmtTrait::LowerHex => ProgramWitness::LowerHex,
+                FmtTrait::UpperHex => ProgramWitness::UpperHex,
+                FmtTrait::Binary => ProgramWitness::Binary,
+                FmtTrait::LowerExp => ProgramWitness::LowerExp,
+                FmtTrait::UpperExp => ProgramWitness::UpperExp,
+                FmtTrait::Pointer => ProgramWitness::Pointer,
+            }),
+            Some(Witnessed::PartialEq) => forwarded(ProgramWitness::PartialEq),
+            Some(Witnessed::PartialOrd) => forwarded(ProgramWitness::PartialOrd),
             Some(Witnessed::Ord) if self.writes_own_choice(proof) => {
-                forwarded(Runtime::ProgramOrdOwn)
+                forwarded(ProgramWitness::OrdOwn)
             }
-            Some(Witnessed::Ord) => forwarded(Runtime::ProgramOrd),
-            Some(Witnessed::Hash) => forwarded(Runtime::ProgramHash),
+            Some(Witnessed::Ord) => forwarded(ProgramWitness::Ord),
+            Some(Witnessed::Hash) => forwarded(ProgramWitness::Hash),
             Some(Witnessed::Clone) => Some(Runtime::OwningClone.ty(arguments.clone())),
             Some(Witnessed::Copy) => Some(Runtime::OwningCopy.ty(arguments.clone())),
-            Some(Witnessed::Format(_) | Witnessed::Hasher) | None => self.unsupported(
+            Some(Witnessed::Hasher) | None => self.unsupported(
                 Some(span),
                 "this trait of a value of the program's that generic code takes as a function",
             ),
