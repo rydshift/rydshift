@@ -52,12 +52,21 @@ public enum TryLockError<T> {
 
     public var isWouldBlock: Swift.Bool { !isPoisoned }
 
-    /// What a `Poisoned` holds, which a pattern reads once it matched one.
+    /// What a `Poisoned` holds, which a pattern reads once it matched one, and writes through a
+    /// `ref mut` binding.
     public var poisonedValue: PoisonError<T> {
-        guard case .poisoned(let error) = self else {
-            fatalError("rydshift: the value of a `Poisoned` read from a `WouldBlock`")
+        get {
+            guard case .poisoned(let error) = self else {
+                fatalError("rydshift: the value of a `Poisoned` read from a `WouldBlock`")
+            }
+            return error
         }
-        return error
+        set {
+            guard case .poisoned = self else {
+                fatalError("rydshift: the value of a `Poisoned` written to a `WouldBlock`")
+            }
+            self = .poisoned(newValue)
+        }
     }
 
     /// Rust's writes the variant's name as a `str`'s `Debug` does.
