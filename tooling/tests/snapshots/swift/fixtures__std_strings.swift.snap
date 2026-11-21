@@ -22,7 +22,7 @@ extension crate {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: (Swift.Optional<Swift.Unicode.Scalar>, Swift.Unicode.Scalar) = (text.pop(), try text.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/std_strings.rs", line: (5 as Swift.UInt32), column: (44 as Swift.UInt32))))
                 let value_3: Swift.Optional<Swift.Unicode.Scalar> = args_2.0
-                let value_5 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.Unicode.Scalar>.Debug<RydshiftMirror.Char.Debug>.fmt(value_3, formatter_1)
                 })
                 let value_4: Swift.Unicode.Scalar = args_2.1
@@ -50,7 +50,7 @@ extension crate {
                 var value_8: RydshiftMirror.Arguments
                 let args_6: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (text, tail)
                 let value_9: RydshiftMirror.RustString = args_6.0
-                let value_11 = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_9, formatter_4)
                 })
                 let value_10: RydshiftMirror.RustString = args_6.1
@@ -66,7 +66,7 @@ extension crate {
                 var value_12: RydshiftMirror.Arguments
                 let args_8: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (drained, source)
                 let value_13: RydshiftMirror.RustString = args_8.0
-                let value_15 = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_13, formatter_6)
                 })
                 let value_14: RydshiftMirror.RustString = args_8.1
@@ -102,7 +102,7 @@ extension crate {
                 var value_20: RydshiftMirror.Arguments
                 let args_14: (RydshiftMirror.Str, RydshiftMirror.Str) = (try RydshiftMirror.Str("xxabcxx").trimStartMatches(.char(("x" as Swift.Unicode.Scalar))), try RydshiftMirror.Str("xxabcxx").trimEndMatches(.text(RydshiftMirror.Str("xx"))))
                 let value_21: RydshiftMirror.Str = args_14.0
-                let value_23 = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_23: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_21, formatter_10)
                 })
                 let value_22: RydshiftMirror.Str = args_14.1
@@ -120,7 +120,7 @@ extension crate {
                     return RydshiftMirror.Char.isAsciiDigit(character_1)
                 })))
                 let value_25: RydshiftMirror.Str = args_16.0
-                let value_27 = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_27: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_25, formatter_12)
                 })
                 let value_26: RydshiftMirror.Str = args_16.1
@@ -134,11 +134,11 @@ extension crate {
                 var value_28: RydshiftMirror.Arguments
                 let args_18: (Swift.Optional<Swift.Unicode.Scalar>, Swift.Optional<Swift.Unicode.Scalar>, Swift.Optional<Swift.Unicode.Scalar>) = (RydshiftMirror.Char.fromU32((65 as Swift.UInt32)), RydshiftMirror.Char.fromU32((55296 as Swift.UInt32)), RydshiftMirror.Char.fromU32((128512 as Swift.UInt32)))
                 let value_29: Swift.Optional<Swift.Unicode.Scalar> = args_18.0
-                let value_31 = RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_31: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.Unicode.Scalar>.Debug<RydshiftMirror.Char.Debug>.fmt(value_29, formatter_14)
                 })
                 let value_30: Swift.Optional<Swift.Unicode.Scalar> = args_18.1
-                let value_33 = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_33: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.Unicode.Scalar>.Debug<RydshiftMirror.Char.Debug>.fmt(value_30, formatter_15)
                 })
                 let value_32: Swift.Optional<Swift.Unicode.Scalar> = args_18.2
@@ -152,7 +152,7 @@ extension crate {
                 var value_34: RydshiftMirror.Arguments
                 let args_20: (Swift.Optional<Swift.Unicode.Scalar>, Swift.Optional<Swift.Unicode.Scalar>) = (try RydshiftMirror.Char.fromDigit((7 as Swift.UInt32), (10 as Swift.UInt32)), try RydshiftMirror.Char.fromDigit((11 as Swift.UInt32), (16 as Swift.UInt32)))
                 let value_35: Swift.Optional<Swift.Unicode.Scalar> = args_20.0
-                let value_37 = RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let value_37: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.Unicode.Scalar>.Debug<RydshiftMirror.Char.Debug>.fmt(value_35, formatter_17)
                 })
                 let value_36: Swift.Optional<Swift.Unicode.Scalar> = args_20.1

@@ -127,6 +127,16 @@ extension crate {
         public enum impl5: RydshiftMirror.CloneWitness {
             public typealias Value = crate.std_choices.Holder
 
+            public static func cloneFrom(_ value: inout crate.std_choices.Holder, _ source: crate.std_choices.Holder, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.std_choices.Holder) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_choices.Holder._drop(dropped)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.std_choices.Holder, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_choices.Holder {
                 return try Self.clone(this)
             }

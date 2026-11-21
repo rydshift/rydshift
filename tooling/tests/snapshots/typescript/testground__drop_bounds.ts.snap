@@ -1435,7 +1435,7 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_49366), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_49430), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2206,7 +2206,7 @@ export const impl8 = { describe: (arg0: number) => {
 	return describe(arg0);
 } };
 Island.registerValue("[crate]:1095", LOCAL());
-const pointed$[crate]_49366: {
+const pointed$[crate]_49430: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2214,4 +2214,4 @@ const pointed$[crate]_49366: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:49366", pointed$[crate]_49366);
+Island.registerValue("[crate]:49430", pointed$[crate]_49430);

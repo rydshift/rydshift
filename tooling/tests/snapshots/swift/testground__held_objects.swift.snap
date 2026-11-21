@@ -953,27 +953,27 @@ extension crate {
 
             associatedtype K
 
-            associatedtype _Associated2056_Value
+            associatedtype _Associated2179_Value
 
-            static func _drop_Associated2056_Value(_ param0: _Associated2056_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2179_Value(_ param0: _Associated2179_Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func get(_ param0: Value, _ param1: K) throws(RydshiftMirror.Panic) -> Self._Associated2056_Value
+            static func get(_ param0: Value, _ param1: K) throws(RydshiftMirror.Panic) -> Self._Associated2179_Value
         }
 
-        public enum Keyed__Associated2056_Value_Glue<Witness: Keyed>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2056_Value
+        public enum Keyed__Associated2179_Value_Glue<Witness: Keyed>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2179_Value
 
-            public static func drop(_ value: Witness._Associated2056_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2056_Value(value)
+            public static func drop(_ value: Witness._Associated2179_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2179_Value(value)
             }
         }
 
-        public protocol Object_Keyed<K, _Associated2056_Value> {
+        public protocol Object_Keyed<K, _Associated2179_Value> {
             associatedtype K
 
-            associatedtype _Associated2056_Value
+            associatedtype _Associated2179_Value
 
-            func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2056_Value
+            func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2179_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -996,9 +996,9 @@ extension crate {
 
                 public typealias K = ObjectImplWitness.K
 
-                public typealias _Associated2056_Value = ObjectImplWitness._Associated2056_Value
+                public typealias _Associated2179_Value = ObjectImplWitness._Associated2179_Value
 
-                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2056_Value {
+                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2179_Value {
                     return try ObjectImplWitness.get(self.value.value, param0)
                 }
 
@@ -1026,9 +1026,9 @@ extension crate {
 
                 public typealias K = ObjectImplWitness.K
 
-                public typealias _Associated2056_Value = ObjectImplWitness._Associated2056_Value
+                public typealias _Associated2179_Value = ObjectImplWitness._Associated2179_Value
 
-                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2056_Value {
+                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2179_Value {
                     return try ObjectImplWitness.get(self.value.value, param0)
                 }
 
@@ -1056,9 +1056,9 @@ extension crate {
 
                 public typealias K = ObjectImplWitness.K
 
-                public typealias _Associated2056_Value = ObjectImplWitness._Associated2056_Value
+                public typealias _Associated2179_Value = ObjectImplWitness._Associated2179_Value
 
-                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2056_Value {
+                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated2179_Value {
                     return try ObjectImplWitness.get(self.value, param0)
                 }
 
@@ -1076,9 +1076,9 @@ extension crate {
 
                 public typealias K = ObjectAssociated0
 
-                public typealias _Associated2056_Value = ObjectAssociated1
+                public typealias _Associated2179_Value = ObjectAssociated1
 
-                public static func _drop_Associated2056_Value(_ param0: _Associated2056_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2179_Value(_ param0: _Associated2179_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop1.drop(param0)
                 }
 
@@ -1168,9 +1168,9 @@ extension crate {
 
             public typealias K = Swift.UInt32
 
-            public typealias _Associated2056_Value = RydshiftMirror.RustString
+            public typealias _Associated2179_Value = RydshiftMirror.RustString
 
-            public static func _drop_Associated2056_Value(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2179_Value(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func get(_ this: crate.held_objects.Table, _ key: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -1214,7 +1214,7 @@ extension crate {
             return try RydshiftMirror.Integer<Swift.UInt64>.add(try Witness1.convert(value), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/testground/src/held_objects.rs", line: (224 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
-        public static func lookup<K, T, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, Witness4: crate.held_objects.Keyed, DropT: RydshiftMirror.DropGlue>(_ table: T, _ key: K, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness4._Associated2056_Value where Witness2.Value == K, Witness3.Value == K, Witness4.Value == T, Witness4.K == K, DropT.Value == T {
+        public static func lookup<K, T, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, Witness4: crate.held_objects.Keyed, DropT: RydshiftMirror.DropGlue>(_ table: T, _ key: K, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness4._Associated2179_Value where Witness2.Value == K, Witness3.Value == K, Witness4.Value == T, Witness4.K == K, DropT.Value == T {
             return try Witness4.get(table, Witness2.copy(key))
         }
 

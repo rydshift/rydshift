@@ -2,22 +2,23 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, SliceMut, Cursor, IoChain } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/read_buffers.rs", 23, 73);
-const panicSite1 = Location.at("tooling/testground/src/read_buffers.rs", 38, 64);
-const panicSite2 = Location.at("tooling/testground/src/read_buffers.rs", 41, 29);
-const panicSite3 = Location.at("tooling/testground/src/read_buffers.rs", 41, 47);
-const panicSite4 = Location.at("tooling/testground/src/read_buffers.rs", 43, 70);
-const panicSite5 = Location.at("tooling/testground/src/read_buffers.rs", 47, 71);
-const panicSite6 = Location.at("tooling/testground/src/read_buffers.rs", 50, 15);
-const panicSite7 = Location.at("tooling/testground/src/read_buffers.rs", 57, 70);
-const panicSite8 = Location.at("tooling/testground/src/read_buffers.rs", 65, 73);
-const panicSite9 = Location.at("tooling/testground/src/read_buffers.rs", 90, 72);
-const panicSite10 = Location.at("tooling/testground/src/read_buffers.rs", 100, 37);
-const panicSite11 = Location.at("tooling/testground/src/read_buffers.rs", 107, 30);
-const panicSite12 = Location.at("tooling/testground/src/read_buffers.rs", 120, 73);
-const panicSite13 = Location.at("tooling/testground/src/read_buffers.rs", 127, 73);
+const panicSite0 = Location.at("tooling/testground/src/read_buffers.rs", 24, 73);
+const panicSite1 = Location.at("tooling/testground/src/read_buffers.rs", 39, 64);
+const panicSite2 = Location.at("tooling/testground/src/read_buffers.rs", 42, 29);
+const panicSite3 = Location.at("tooling/testground/src/read_buffers.rs", 42, 47);
+const panicSite4 = Location.at("tooling/testground/src/read_buffers.rs", 44, 70);
+const panicSite5 = Location.at("tooling/testground/src/read_buffers.rs", 48, 71);
+const panicSite6 = Location.at("tooling/testground/src/read_buffers.rs", 51, 15);
+const panicSite7 = Location.at("tooling/testground/src/read_buffers.rs", 58, 70);
+const panicSite8 = Location.at("tooling/testground/src/read_buffers.rs", 66, 73);
+const panicSite9 = Location.at("tooling/testground/src/read_buffers.rs", 91, 72);
+const panicSite10 = Location.at("tooling/testground/src/read_buffers.rs", 101, 37);
+const panicSite11 = Location.at("tooling/testground/src/read_buffers.rs", 108, 30);
+const panicSite12 = Location.at("tooling/testground/src/read_buffers.rs", 121, 73);
+const panicSite13 = Location.at("tooling/testground/src/read_buffers.rs", 128, 73);
+const panicSite14 = Location.at("tooling/testground/src/read_buffers.rs", 137, 73);
 type Lying = {
 	claimed: number | bigint;
 };
@@ -876,12 +877,33 @@ export function panicCaseCursorAppendPastRoom(): undefined {
 	]);
 	return;
 }
+export function panicCaseUnfilledBufReplaced(): undefined {
+	const repeat: number = 0;
+	let storage: number[] = Array.from({ length: 2 }, () => {
+		return repeat;
+	});
+	let buffer: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
+	BorrowedCursor.withUnfilledBuf(BorrowedBuf.unfilled(buffer), (inner: BorrowedBuf<number>): undefined => {
+		const value: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(1), U8.Clone), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}));
+		Mem.replaceObject(inner, value);
+		return;
+	});
+	return;
+}
 export function panicCaseCursorAdvancePastInit(): undefined {
 	const repeat: number = ((void 0 as unknown) as number) satisfies number;
 	let storage: number[] = Array.from({ length: 2 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
+	let buffer: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite14));
 	BorrowedCursor.advanceChecked(BorrowedBuf.unfilled(buffer), IntegerCrossing.narrowHybrid(1));
 	return;
 }

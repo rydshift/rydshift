@@ -2,22 +2,23 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Cmp, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, SliceMut, Cursor, IoChain } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/read_buf_counts.rs", 22, 73);
-const panicSite1 = Location.at("fixtures/src/read_buf_counts.rs", 32, 64);
-const panicSite2 = Location.at("fixtures/src/read_buf_counts.rs", 35, 29);
-const panicSite3 = Location.at("fixtures/src/read_buf_counts.rs", 35, 47);
-const panicSite4 = Location.at("fixtures/src/read_buf_counts.rs", 37, 70);
-const panicSite5 = Location.at("fixtures/src/read_buf_counts.rs", 41, 71);
-const panicSite6 = Location.at("fixtures/src/read_buf_counts.rs", 44, 15);
-const panicSite7 = Location.at("fixtures/src/read_buf_counts.rs", 49, 70);
-const panicSite8 = Location.at("fixtures/src/read_buf_counts.rs", 57, 73);
-const panicSite9 = Location.at("fixtures/src/read_buf_counts.rs", 73, 72);
-const panicSite10 = Location.at("fixtures/src/read_buf_counts.rs", 83, 37);
-const panicSite11 = Location.at("fixtures/src/read_buf_counts.rs", 86, 30);
-const panicSite12 = Location.at("fixtures/src/read_buf_counts.rs", 99, 73);
-const panicSite13 = Location.at("fixtures/src/read_buf_counts.rs", 106, 73);
+const panicSite0 = Location.at("fixtures/src/read_buf_counts.rs", 23, 73);
+const panicSite1 = Location.at("fixtures/src/read_buf_counts.rs", 38, 64);
+const panicSite2 = Location.at("fixtures/src/read_buf_counts.rs", 41, 29);
+const panicSite3 = Location.at("fixtures/src/read_buf_counts.rs", 41, 47);
+const panicSite4 = Location.at("fixtures/src/read_buf_counts.rs", 43, 70);
+const panicSite5 = Location.at("fixtures/src/read_buf_counts.rs", 47, 71);
+const panicSite6 = Location.at("fixtures/src/read_buf_counts.rs", 50, 15);
+const panicSite7 = Location.at("fixtures/src/read_buf_counts.rs", 57, 70);
+const panicSite8 = Location.at("fixtures/src/read_buf_counts.rs", 65, 73);
+const panicSite9 = Location.at("fixtures/src/read_buf_counts.rs", 90, 72);
+const panicSite10 = Location.at("fixtures/src/read_buf_counts.rs", 100, 37);
+const panicSite11 = Location.at("fixtures/src/read_buf_counts.rs", 107, 30);
+const panicSite12 = Location.at("fixtures/src/read_buf_counts.rs", 120, 73);
+const panicSite13 = Location.at("fixtures/src/read_buf_counts.rs", 127, 73);
+const panicSite14 = Location.at("fixtures/src/read_buf_counts.rs", 136, 73);
 type Lying = {
 	claimed: number | bigint;
 };
@@ -722,21 +723,21 @@ function toEnd(): Result<undefined, IoError> {
 	}
 	const count: number | bigint = try_.value;
 	let v!: Arguments;
-	const args: [Cow<string, RustString>, boolean, number | bigint] = [
-		RustString.fromUtf8Lossy(read2),
-		Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.capacity(read2)), count),
+	const args: [Cow<string, string>, boolean, number | bigint] = [
+		Str.fromUtf8Lossy(read2),
+		IntegerCrossing.wideHybrid(Vec.capacity(read2)) >= count,
 		count
-	] satisfies [Cow<string, RustString>, boolean, number | bigint];
+	] satisfies [Cow<string, string>, boolean, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Usize.Display.fmt),
 		Fmt.arg(args[0], Cow.Debug(Str.Debug, {
 			toOwned: (value: string) => {
-				return RustString.from(value);
+				return value;
 			},
-			owned_0: { borrow: (value: RustString) => {
-				return value.text;
+			owned_0: { borrow: (value: string) => {
+				return value;
 			} }
-		}, RustString.Debug).fmt),
+		}, Str.Debug).fmt),
 		Fmt.arg(args[1], Bool.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
@@ -780,7 +781,7 @@ function toEnd(): Result<undefined, IoError> {
 		}
 	]);
 	print(v);
-	let text: RustString = RustString.new();
+	let text: string = "";
 	let borrow2: number[] | SliceMut<number> = Vec.indexRange([
 		116,
 		101,
@@ -793,14 +794,14 @@ function toEnd(): Result<undefined, IoError> {
 		borrow2 = value2;
 	}), ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: string) => {
 		text = value3;
 	})), (crossed2) => {
 		return IntegerCrossing.wideHybrid(crossed2);
 	});
 	let v2!: Arguments;
-	const args3: [Result<number | bigint, IoError>, RustString] = [readText, text] satisfies [Result<number | bigint, IoError>, RustString];
-	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
+	const args3: [Result<number | bigint, IoError>, string] = [readText, text] satisfies [Result<number | bigint, IoError>, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], Str.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -876,12 +877,33 @@ export function panicCaseCursorAppendPastRoom(): undefined {
 	]);
 	return;
 }
+export function panicCaseUnfilledBufReplaced(): undefined {
+	const repeat: number = 0;
+	let storage: number[] = Array.from({ length: 2 }, () => {
+		return repeat;
+	});
+	let buffer: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
+	BorrowedCursor.withUnfilledBuf(BorrowedBuf.unfilled(buffer), (inner: BorrowedBuf<number>): undefined => {
+		const value: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(1), U8.Clone), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}));
+		Mem.replaceObject(inner, value);
+		return;
+	});
+	return;
+}
 export function panicCaseCursorAdvancePastInit(): undefined {
 	const repeat: number = ((void 0 as unknown) as number) satisfies number;
 	let storage: number[] = Array.from({ length: 2 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
+	let buffer: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite14));
 	BorrowedCursor.advanceChecked(BorrowedBuf.unfilled(buffer), IntegerCrossing.narrowHybrid(1));
 	return;
 }
@@ -938,7 +960,7 @@ export const impl0 = {
 	readToEnd: (reader: Lying, buf: number[]) => {
 		return Io.defaultReadToEnd(impl0, reader, buf);
 	},
-	readToString: (reader: Lying, buf: Ref<RustString>) => {
+	readToString: (reader: Lying, buf: Ref<string>) => {
 		return Io.defaultReadToString(impl0, reader, buf);
 	},
 	isReadVectored: (reader: Lying) => {

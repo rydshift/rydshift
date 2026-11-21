@@ -774,15 +774,17 @@ extension crate {
         public static func items(_ stop_at: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<(Swift.UInt, RydshiftMirror.Str), Swift.Optional<crate.kit.Brittle>> {
             let operand_1: Swift.Optional<RydshiftMirror.EnumerateIter<RydshiftMirror.Str>> = .`some`(RydshiftMirror.Elements(crate.std_sequences.NAMES, .positional).enumerate())
             let stop_at_1: Swift.UInt = stop_at
-            return operand_1!.map({ (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Brittle> in
+            let value_2 = { (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Brittle> in
                 let index: Swift.UInt = parameter.0
                 let name: RydshiftMirror.Str = parameter.1
-                let value: Swift.Bool = index != stop_at_1
+                let value_1: Swift.Bool = index != stop_at_1
                 let name_1: RydshiftMirror.Str = name
-                return try value.then({ () throws(RydshiftMirror.Panic) -> crate.kit.Brittle in
+                let value = { () throws(RydshiftMirror.Panic) -> crate.kit.Brittle in
                     return try crate.std_sequences.quiet(name_1)
-                })
-            }).dropping({ (dropped: Swift.Optional<crate.kit.Brittle>) throws(RydshiftMirror.Panic) -> () in
+                }
+                return try value_1.then(value)
+            }
+            return operand_1!.map(value_2).dropping({ (dropped: Swift.Optional<crate.kit.Brittle>) throws(RydshiftMirror.Panic) -> () in
                 if case .`some`(let payload) = dropped {
                     try crate.kit.Brittle._drop(payload)
                 }
@@ -792,7 +794,7 @@ extension crate {
         public static func results(_ stop_at: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<(Swift.UInt, RydshiftMirror.Str), RydshiftMirror.RustResult<crate.kit.Brittle, crate.kit.Brittle>> {
             let operand_1: Swift.Optional<RydshiftMirror.EnumerateIter<RydshiftMirror.Str>> = .`some`(RydshiftMirror.Elements(crate.std_sequences.NAMES, .positional).enumerate())
             let stop_at_1: Swift.UInt = stop_at
-            return operand_1!.map({ (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.kit.Brittle, crate.kit.Brittle> in
+            let value = { (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.kit.Brittle, crate.kit.Brittle> in
                 let index: Swift.UInt = parameter.0
                 let name: RydshiftMirror.Str = parameter.1
                 if index == stop_at_1 {
@@ -800,7 +802,8 @@ extension crate {
                 } else {
                     return RydshiftMirror.RustResult<crate.kit.Brittle, crate.kit.Brittle>.ok(try crate.std_sequences.quiet(name))
                 }
-            }).dropping({ (dropped: RydshiftMirror.RustResult<crate.kit.Brittle, crate.kit.Brittle>) throws(RydshiftMirror.Panic) -> () in
+            }
+            return operand_1!.map(value).dropping({ (dropped: RydshiftMirror.RustResult<crate.kit.Brittle, crate.kit.Brittle>) throws(RydshiftMirror.Panic) -> () in
                 if case .ok(let payload) = dropped {
                     try crate.kit.Brittle._drop(payload)
                 }
@@ -813,15 +816,17 @@ extension crate {
         public static func keyed(_ stop_at: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<(Swift.UInt, RydshiftMirror.Str), Swift.Optional<(Swift.UInt, crate.kit.Brittle)>> {
             let operand_1: Swift.Optional<RydshiftMirror.EnumerateIter<RydshiftMirror.Str>> = .`some`(RydshiftMirror.Elements(crate.std_sequences.NAMES, .positional).enumerate())
             let stop_at_1: Swift.UInt = stop_at
-            return operand_1!.map({ (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, crate.kit.Brittle)> in
+            let value_2 = { (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, crate.kit.Brittle)> in
                 let index: Swift.UInt = parameter.0
                 let name: RydshiftMirror.Str = parameter.1
-                let value: Swift.Bool = index != stop_at_1
+                let value_1: Swift.Bool = index != stop_at_1
                 let name_1: RydshiftMirror.Str = name
-                return try value.then({ () throws(RydshiftMirror.Panic) -> (Swift.UInt, crate.kit.Brittle) in
+                let value = { () throws(RydshiftMirror.Panic) -> (Swift.UInt, crate.kit.Brittle) in
                     return (index, try crate.std_sequences.quiet(name_1))
-                })
-            }).dropping({ (dropped: Swift.Optional<(Swift.UInt, crate.kit.Brittle)>) throws(RydshiftMirror.Panic) -> () in
+                }
+                return try value_1.then(value)
+            }
+            return operand_1!.map(value_2).dropping({ (dropped: Swift.Optional<(Swift.UInt, crate.kit.Brittle)>) throws(RydshiftMirror.Panic) -> () in
                 if case .`some`(let payload) = dropped {
                     try crate.kit.Brittle._drop(payload.1)
                 }

@@ -265,7 +265,7 @@ function errors(): undefined {
 	const args3: [IoError, IoError, Option<RustString>] = [
 		other,
 		other,
-		Option.map(Io.getRef(other), pointed$[crate]_105697)
+		Option.map(Io.getRef(other), pointed$[crate]_105761)
 	] satisfies [IoError, IoError, Option<RustString>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Io.Debug.fmt),
@@ -323,7 +323,7 @@ function errors(): undefined {
 				Error: vt2,
 				Debug: impl3,
 				Display: impl4,
-				[Dyn.COPY_KEY]: "[crate]:105733"
+				[Dyn.COPY_KEY]: "[crate]:105797"
 			}
 		};
 	} }.from({} satisfies Outer));
@@ -357,9 +357,9 @@ function errors(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), pointed$[crate]_105770), Option.map({ source: (value: IoError) => {
+	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), pointed$[crate]_105834), Option.map({ source: (value: IoError) => {
 		return Io.source(value);
-	} }.source(custom), pointed$[crate]_105780)] satisfies [Option<RustString>, Option<RustString>];
+	} }.source(custom), pointed$[crate]_105844)] satisfies [Option<RustString>, Option<RustString>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"inner ",
@@ -1762,15 +1762,15 @@ export const impl4 = { fmt: (arg0: Outer, arg1: Formatter) => {
 export const impl5 = { source: (arg0: Outer) => {
 	return source(arg0);
 } };
-const pointed$[crate]_105697: {
+const pointed$[crate]_105761: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:105697", pointed$[crate]_105697);
-Island.registerObject("[crate]:105733", Island.of<Outer>({
+Island.registerValue("[crate]:105761", pointed$[crate]_105761);
+Island.registerObject("[crate]:105797", Island.of<Outer>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return {};
@@ -1782,22 +1782,22 @@ Island.registerObject("[crate]:105733", Island.of<Outer>({
 		Error: vt,
 		Debug: impl3,
 		Display: impl4,
-		[Dyn.COPY_KEY]: "[crate]:105733"
+		[Dyn.COPY_KEY]: "[crate]:105797"
 	};
 }, void 0);
-const pointed$[crate]_105770: {
+const pointed$[crate]_105834: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:105770", pointed$[crate]_105770);
-const pointed$[crate]_105780: {
+Island.registerValue("[crate]:105834", pointed$[crate]_105834);
+const pointed$[crate]_105844: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_3, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:105780", pointed$[crate]_105780);
+Island.registerValue("[crate]:105844", pointed$[crate]_105844);

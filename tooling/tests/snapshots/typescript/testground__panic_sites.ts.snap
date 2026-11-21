@@ -242,7 +242,7 @@ export function panicCaseTrackCallerFunctionPointer(): undefined {
 export function panicCaseTrackCallerHeldFunction(): undefined {
 	const called: {
 		"call"(caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$[crate]_156174;
+	}["call"] = pointed$[crate]_156238;
 	trackedLeaf(panicSite10);
 	return;
 }
@@ -253,7 +253,7 @@ export function trackedValue(self: Counter, caller0: Location): undefined {
 export function panicCaseTrackCallerTraitMethodValue(): undefined {
 	const called: {
 		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$[crate]_156183;
+	}["call"] = pointed$[crate]_156247;
 	trackedValue({} satisfies Counter, panicSite11);
 	return;
 }
@@ -973,15 +973,15 @@ export const impl7 = { tryFrom: (arg0: number, caller0?: Location) => {
 	return tryFrom(arg0, caller0 ?? panicSite49);
 } };
 Island.registerValue("[crate]:3778", trackedLeaf);
-const pointed$[crate]_156174: {
+const pointed$[crate]_156238: {
 	"call"(caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (callSite: Location, caller0: Location): undefined => {
 	return trackedLeaf(caller0);
 };
-Island.registerValue("[crate]:156174", pointed$[crate]_156174);
-const pointed$[crate]_156183: {
+Island.registerValue("[crate]:156238", pointed$[crate]_156238);
+const pointed$[crate]_156247: {
 	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Counter, callSite: Location, caller0: Location): undefined => {
 	return impl0.trackedValue(argument0, caller0);
 };
-Island.registerValue("[crate]:156183", pointed$[crate]_156183);
+Island.registerValue("[crate]:156247", pointed$[crate]_156247);

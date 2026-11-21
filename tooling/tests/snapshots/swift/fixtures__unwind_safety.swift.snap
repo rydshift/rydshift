@@ -537,7 +537,7 @@ extension crate {
                 live_marker = false
                 let marker_1: crate.unwind_safety.PrintedDrop = marker
                 var owned_marker_1: Swift.Bool = true
-                var owning: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning({ (input_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                let value_31 = { (input_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     do {
                         var value_29: RydshiftMirror.Arguments
                         let args_14: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(marker_1._0)
@@ -549,7 +549,8 @@ extension crate {
                         try RydshiftMirror.Io.print(value_29)
                     }
                     return try RydshiftMirror.Integer<Swift.UInt8>.add(input_1, (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/unwind_safety.rs", line: (157 as Swift.UInt32), column: (13 as Swift.UInt32)))
-                }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                }
+                var owning: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(value_31, drop: { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_marker_1) {
                         owned_marker_1 = false
                         try crate.unwind_safety.PrintedDrop._drop(marker_1)
@@ -558,48 +559,48 @@ extension crate {
                 var live_owning: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
-                        var value_31: RydshiftMirror.Arguments
-                        let value_32 = owning
-                        let args_16: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.unwind_safety.call_deref(value_32.adapted({ (adapted: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        var value_32: RydshiftMirror.Arguments
+                        let value_33 = owning
+                        let args_16: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.unwind_safety.call_deref(value_33.adapted({ (adapted: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                             return { (argument: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                 return try adapted.call(argument)
                             }
                         }), (1 as Swift.UInt8), RydshiftMirror.AssertUnwindSafeFunctionDeref<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self, RydshiftMirror.OwningGlue<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self))
-                        let value_33: Swift.UInt8 = args_16._0
+                        let value_34: Swift.UInt8 = args_16._0
                         let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_33, formatter_9)
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_34, formatter_9)
                         })]
-                        value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("owning deref "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
-                        try RydshiftMirror.Io.print(value_31)
+                        value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("owning deref "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                        try RydshiftMirror.Io.print(value_32)
                     }
                     do {
-                        var value_34: RydshiftMirror.Arguments
-                        let value_35 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> in
+                        var value_35: RydshiftMirror.Arguments
+                        let value_36 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> in
                             return owning
                         }, set: { (written_1: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> () in
                             owning = written_1
                         })
                         let args_18: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.unwind_safety.call_deref_mut(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
-                            let value_36 = value_35.value
-                            return value_36.adapted({ (adapted_1: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            let value_37 = value_36.value
+                            return value_37.adapted({ (adapted_1: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                 return { (argument_1: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                     return try adapted_1.call(argument_1)
                                 }
                             })
                         }, set: { (written_2: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> () in
-                            let value_37 = written_2
-                            value_35.value = value_37.adapted({ (adapted_2: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            let value_38 = written_2
+                            value_36.value = value_38.adapted({ (adapted_2: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                 return { (argument_2: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                     return try adapted_2.call(argument_2, RydshiftMirror.Location.libraryCall, RydshiftMirror.Location.libraryCall)
                                 }
                             })
                         }), (2 as Swift.UInt8), RydshiftMirror.AssertUnwindSafeFunctionDerefMut<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self, RydshiftMirror.AssertUnwindSafeFunctionDeref<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self, RydshiftMirror.OwningGlue<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self))
-                        let value_38: Swift.UInt8 = args_18._0
+                        let value_39: Swift.UInt8 = args_18._0
                         let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_38, formatter_10)
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_39, formatter_10)
                         })]
-                        value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("owning deref mut "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
-                        try RydshiftMirror.Io.print(value_34)
+                        value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("owning deref mut "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                        try RydshiftMirror.Io.print(value_35)
                     }
                     if RydshiftMirror.Live.holds(live_owning) {
                         live_owning = false

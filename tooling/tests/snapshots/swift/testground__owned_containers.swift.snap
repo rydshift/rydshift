@@ -1294,12 +1294,12 @@ extension crate {
                         })
                     }
                     let value_1 = make(normal)
-                    let value_2 = crate.owned_containers.Holder(value_1.adapted({ (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    let crossing: crate.owned_containers.Holder = crate.owned_containers.Holder(value_1.adapted({ (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                         return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                             return try adapted.call()
                         }
                     }))
-                    try crate.owned_containers.Holder.run(crate.owned_containers.Holder(value_2._0))
+                    try crate.owned_containers.Holder.run(crate.owned_containers.Holder(crossing._0))
                 }
                 let ignored: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("callable ignored"))
                 var live_ignored: Swift.Bool = true
@@ -1311,8 +1311,8 @@ extension crate {
                             var owned_ignored_1: Swift.Bool = true
                             return RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
                                 owned_ignored_1 = false
-                                let value_3: crate.kit.Loud = ignored_1
-                                try crate.kit.Loud._drop(value_3)
+                                let value_2: crate.kit.Loud = ignored_1
+                                try crate.kit.Loud._drop(value_2)
                                 return
                             }, drop: { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(owned_ignored_1) {
@@ -1326,13 +1326,13 @@ extension crate {
                                 return make_1(ignored_1)
                             })
                         }
-                        let value_4 = make_1(ignored)
-                        let value_5 = crate.owned_containers.Holder(value_4.adapted({ (adapted_1: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        let value_3 = make_1(ignored)
+                        let crossing_1: crate.owned_containers.Holder = crate.owned_containers.Holder(value_3.adapted({ (adapted_1: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                             return { (caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                                 return try adapted_1.call()
                             }
                         }))
-                        try crate.owned_containers.Holder.ignore(crate.owned_containers.Holder(value_5._0))
+                        try crate.owned_containers.Holder.ignore(crate.owned_containers.Holder(crossing_1._0))
                     }
                     let dropped: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("callable destructor"))
                     var live_dropped: Swift.Bool = true
@@ -1344,8 +1344,8 @@ extension crate {
                                 var owned_dropped_1: Swift.Bool = true
                                 return RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
                                     owned_dropped_1 = false
-                                    let value_6: crate.kit.Loud = dropped_1
-                                    try crate.kit.Loud._drop(value_6)
+                                    let value_4: crate.kit.Loud = dropped_1
+                                    try crate.kit.Loud._drop(value_4)
                                     return
                                 }, drop: { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(owned_dropped_1) {
@@ -1359,16 +1359,16 @@ extension crate {
                                     return make_2(dropped_1)
                                 })
                             }
-                            let value_8: crate.owned_containers.DroppingHolder = crate.owned_containers.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(make_2(dropped)).map({ (crossing: RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
-                                let value_7 = crossing
-                                let crossed: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_7.adapted({ (adapted_2: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            let value_6: crate.owned_containers.DroppingHolder = crate.owned_containers.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(make_2(dropped)).map({ (crossing_2: RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
+                                let value_5 = crossing_2
+                                let crossed_2: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_5.adapted({ (adapted_2: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                                     return { (caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                                         return try adapted_2.call()
                                     }
                                 })
-                                return crossed
+                                return crossed_2
                             }))
-                            try crate.owned_containers.DroppingHolder._drop(value_8)
+                            try crate.owned_containers.DroppingHolder._drop(value_6)
                         }
                         do {
                             let operand_9: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("default normal")))
@@ -1455,12 +1455,12 @@ extension crate {
                         })
                     }
                     let value = make(loud)
-                    let value_1 = crate.owned_containers.Holder(value.adapted({ (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    let crossing: crate.owned_containers.Holder = crate.owned_containers.Holder(value.adapted({ (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                         return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
                             return try adapted.call()
                         }
                     }))
-                    try crate.owned_containers.Holder.run(crate.owned_containers.Holder(value_1._0))
+                    try crate.owned_containers.Holder.run(crate.owned_containers.Holder(crossing._0))
                 }
                 if RydshiftMirror.Live.holds(live_loud) {
                     live_loud = false

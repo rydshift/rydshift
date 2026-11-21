@@ -84,7 +84,7 @@ extension crate.bound_overrides {
                             temporary! = written
                         })))
                         let `self`: Swift.UInt32 = this._0
-                        let result_1: Swift.Bool = try operand!.isSomeAnd({ (first: Witness2.Item) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        let value_1 = { (first: Witness2.Item) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             var live_first: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Witness2.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>> = .`some`(eq)
@@ -104,7 +104,8 @@ extension crate.bound_overrides {
                                 })
                                 throw panic
                             }
-                        })
+                        }
+                        let result_1: Swift.Bool = try operand!.isSomeAnd(value_1)
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
                             try DropIntoIter2.drop(dropped)
@@ -150,7 +151,7 @@ extension crate.bound_overrides {
                             temporary! = written
                         })))
                         let `self`: Swift.UInt32 = this._0
-                        let result_1: Swift.Optional<RydshiftMirror.Ordering> = try operand!.andThen({ (first: Witness2.Item) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> in
+                        let value_1 = { (first: Witness2.Item) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> in
                             var live_first: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Witness2.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Optional<RydshiftMirror.Ordering>>> = .`some`(partial_cmp)
@@ -170,7 +171,8 @@ extension crate.bound_overrides {
                                 })
                                 throw panic
                             }
-                        })
+                        }
+                        let result_1: Swift.Optional<RydshiftMirror.Ordering> = try operand!.andThen(value_1)
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
                             try DropIntoIter2.drop(dropped)
@@ -217,7 +219,7 @@ extension crate.bound_overrides {
                         })))
                         let value: RydshiftMirror.Ordering = RydshiftMirror.Ordering.Greater
                         let `self`: Swift.UInt32 = this._0
-                        let result_1: RydshiftMirror.Ordering = try operand!.mapOr(value, { (first: Witness2.Item) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                        let value_2 = { (first: Witness2.Item) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                             var live_first: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Witness2.Item, RydshiftMirror.Location, RydshiftMirror.Location, RydshiftMirror.Ordering>> = .`some`(cmp)
@@ -237,7 +239,8 @@ extension crate.bound_overrides {
                                 })
                                 throw panic
                             }
-                        })
+                        }
+                        let result_1: RydshiftMirror.Ordering = try operand!.mapOr(value, value_2)
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
                             try DropIntoIter2.drop(dropped)

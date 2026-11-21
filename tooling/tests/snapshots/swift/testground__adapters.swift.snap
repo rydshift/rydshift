@@ -1715,9 +1715,10 @@ extension crate {
         public static func held(_ threshold: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.adapters.Held<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool> {
             let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`(RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32), (10 as Swift.UInt32), (15 as Swift.UInt32), (20 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional))
             let threshold_1: Swift.UInt32 = threshold
-            return crate.adapters.Held<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool>(filtered: operand!.filter({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let value_1 = { (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return value > threshold_1
-            }))
+            }
+            return crate.adapters.Held<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool>(filtered: operand!.filter(value_1))
         }
 
         public static func held_adapters() throws(RydshiftMirror.Panic) -> () {

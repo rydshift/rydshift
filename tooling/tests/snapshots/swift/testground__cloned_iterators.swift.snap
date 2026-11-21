@@ -71,6 +71,16 @@ extension crate {
         public enum impl4: RydshiftMirror.CloneWitness {
             public typealias Value = crate.cloned_iterators.Countdown
 
+            public static func cloneFrom(_ value: inout crate.cloned_iterators.Countdown, _ source: crate.cloned_iterators.Countdown, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.cloned_iterators.Countdown) throws(RydshiftMirror.Panic) -> () in
+                    try crate.cloned_iterators.Countdown._drop(dropped)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.cloned_iterators.Countdown, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.cloned_iterators.Countdown {
                 return try Self.clone(this)
             }

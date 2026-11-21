@@ -21,6 +21,16 @@ extension crate {
         public enum impl0: RydshiftMirror.CloneWitness {
             public typealias Value = crate.kit.Loud
 
+            public static func cloneFrom(_ value: inout crate.kit.Loud, _ source: crate.kit.Loud, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
+                    try crate.kit.Loud._drop(dropped)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.kit.Loud, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.kit.Loud {
                 return try Self.clone(this)
             }
@@ -234,6 +244,16 @@ extension crate {
         public enum impl19: RydshiftMirror.CloneWitness {
             public typealias Value = crate.kit.Brittle
 
+            public static func cloneFrom(_ value: inout crate.kit.Brittle, _ source: crate.kit.Brittle, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                    try crate.kit.Brittle._drop(dropped)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.kit.Brittle, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.kit.Brittle {
                 return try Self.clone(this)
             }
@@ -377,6 +397,16 @@ extension crate {
 
         public enum impl28: RydshiftMirror.CloneWitness {
             public typealias Value = crate.kit.Cloned
+
+            public static func cloneFrom(_ value: inout crate.kit.Cloned, _ source: crate.kit.Cloned, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.kit.Cloned) throws(RydshiftMirror.Panic) -> () in
+                    try crate.kit.Cloned._drop(dropped)
+                }
+                try dropping(held)
+            }
 
             public static func clone(_ this: crate.kit.Cloned, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.kit.Cloned {
                 return try Self.clone(this)

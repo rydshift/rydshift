@@ -440,10 +440,14 @@ extension crate {
                 value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("pair "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_6)
             }
-            let _: () = ()
+            var unit: () = ()
             try RydshiftMirror.SteppedOwning<crate.reached_for_each.impl0<(), RydshiftMirror.NoGlue<()>>>(try crate.reached_for_each.visited(RydshiftMirror.Vec<()>(elements: [(), ()], growth: RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.NoGlue<()>.self), { (dropped: crate.reached_for_each.Visited<()>) throws(RydshiftMirror.Panic) -> () in
                 try crate.reached_for_each.Visited<()>._drop(dropped, RydshiftMirror.NoGlue<()>.self)
-            }).extendUnit()
+            }).extendUnit(into: RydshiftMirror.MutRef(get: { () -> () in
+                return unit
+            }, set: { (written_1: ()) -> () in
+                unit = written_1
+            }))
             try RydshiftMirror.SteppedOwning<crate.reached_for_each.impl0<(), RydshiftMirror.NoGlue<()>>>(try crate.reached_for_each.visited(RydshiftMirror.Vec<()>(elements: [()], growth: RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.NoGlue<()>.self), { (dropped: crate.reached_for_each.Visited<()>) throws(RydshiftMirror.Panic) -> () in
                 try crate.reached_for_each.Visited<()>._drop(dropped, RydshiftMirror.NoGlue<()>.self)
             }).collectUnit()
@@ -645,8 +649,12 @@ extension crate {
         }
 
         public static func panic_case_unit_extend_for_each() throws(RydshiftMirror.Panic) -> () {
-            let _: () = ()
-            try RydshiftMirror.Stepped<crate.reached_for_each.impl1<(), RydshiftMirror.NoGlue<()>>>(crate.reached_for_each.ForEachPanics<()>(RydshiftMirror.Vec<()>(elements: [()], growth: RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int))))).extendUnit()
+            var unit: () = ()
+            try RydshiftMirror.Stepped<crate.reached_for_each.impl1<(), RydshiftMirror.NoGlue<()>>>(crate.reached_for_each.ForEachPanics<()>(RydshiftMirror.Vec<()>(elements: [()], growth: RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int))))).extendUnit(into: RydshiftMirror.MutRef(get: { () -> () in
+                return unit
+            }, set: { (written: ()) -> () in
+                unit = written
+            }))
             return
         }
 

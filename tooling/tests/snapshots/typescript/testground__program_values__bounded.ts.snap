@@ -1,0 +1,747 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, U16, U32, Str, Fmt, Closure, format, print, unwinding, ref, deref, assignThrough, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+import { impl1 as impl1_2, callMut as callMut2, call as call2 } from "../program_values.ts";
+import type { Adder } from "../program_values.ts";
+const panicSite0 = Location.at("tooling/testground/src/program_values/bounded.rs", 11, 10);
+const panicSite1 = Location.at("tooling/testground/src/program_values/bounded.rs", 32, 48);
+const panicSite2 = Location.at("tooling/testground/src/program_values/bounded.rs", 44, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite3 = Location.at("tooling/testground/src/program_values/bounded.rs", 74, 6);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite4 = Location.at("tooling/testground/src/program_values/bounded.rs", 78, 18);
+const panicSite5 = Location.at("tooling/testground/src/program_values/bounded.rs", 80, 27);
+const panicSite6 = Location.at("tooling/testground/src/program_values/bounded.rs", 84, 32);
+type Scaled<T> = {
+	factor: T;
+};
+export function clone<T>(self: Scaled<T>, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): Scaled<T> {
+	return { factor: dictionary1.clone(self.factor, panicSite0) } satisfies Scaled<T>;
+}
+export function fmt<T>(self: Scaled<T>, f: Formatter, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Scaled", ["factor"], [self.factor], [dictionary1]);
+}
+export function callOnce<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary3: {
+	readonly into: (value: T, at?: Location) => number;
+}): number {
+	return call<T>(self, arguments_, dictionary1, dictionary2, dictionary3);
+}
+export function callMut<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary3: {
+	readonly into: (value: T, at?: Location) => number;
+}): number {
+	return call<T>(self, arguments_, dictionary1, dictionary2, dictionary3);
+}
+export function call<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary3: {
+	readonly into: (value: T, at?: Location) => number;
+}): number {
+	return U32.saturatingMul(arguments_[0], dictionary3.into(dictionary1.clone(self.factor), panicSite1));
+}
+type Bounded<F> = {
+	label: string;
+	step: F;
+};
+const Bounded = { applied: function<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Bounded<F>, value: number, drop0?: (value: F) => void): number {
+	const place: Bounded<F> = self;
+	return deref(ref(() => {
+		return place.step;
+	}, (value2: F) => {
+		place.step = value2;
+	}))(value, panicSite2, Location.stdAt(stdSite0));
+} };
+export function heldByBounded(): undefined {
+	let bounded: Bounded<Adder> = {
+		label: "bounded",
+		step: {
+			step: 4,
+			calls: 0
+		} satisfies Adder
+	} satisfies Bounded<Adder>;
+	let v!: Arguments;
+	const lent: Bounded<Adder> = bounded;
+	const held: Adder = lent.step;
+	const callable = Closure.callable((argument0: number) => {
+		return callMut2(held, [argument0]);
+	}, held);
+	lent.step = (callable as unknown) as Adder;
+	let given!: number;
+	{
+		let unwound = false;
+		try {
+			given = (((Bounded.applied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent, 1) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				lent.step = ((Closure.heldBy(lent.step) as Adder) as unknown) as Adder;
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				lent.step = ((Closure.heldBy(lent.step) as Adder) as unknown) as Adder;
+			}
+		}
+	}
+	const s: number = given;
+	const lent2: Bounded<Adder> = bounded;
+	const held2: Adder = lent2.step;
+	const callable2 = Closure.callable((argument0: number) => {
+		return callMut2(held2, [argument0]);
+	}, held2);
+	lent2.step = (callable2 as unknown) as Adder;
+	let given2!: number;
+	{
+		let unwound2 = false;
+		try {
+			given2 = (((Bounded.applied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent2, 2) as unknown) as number;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				lent2.step = ((Closure.heldBy(lent2.step) as Adder) as unknown) as Adder;
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				lent2.step = ((Closure.heldBy(lent2.step) as Adder) as unknown) as Adder;
+			}
+		}
+	}
+	const args: [number, number] = [s, given2] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string, number, Adder] = [
+		bounded.label,
+		bounded.step.calls,
+		bounded.step
+	] satisfies [string, number, Adder];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Str.Display.fmt),
+		Fmt.arg(args3[1], U32.Display.fmt),
+		Fmt.arg(args3[2], impl1_2.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	bounded.step.step = 40;
+	bounded.step.calls = 0;
+	let v3!: Arguments;
+	const s2: number = call2(bounded.step, [1] satisfies [number]);
+	const lent3: Bounded<Adder> = bounded;
+	const held3: Adder = lent3.step;
+	const callable3 = Closure.callable((argument0: number) => {
+		return callMut2(held3, [argument0]);
+	}, held3);
+	lent3.step = (callable3 as unknown) as Adder;
+	let given3!: number;
+	{
+		let unwound3 = false;
+		try {
+			given3 = (((Bounded.applied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent3, 1) as unknown) as number;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				lent3.step = ((Closure.heldBy(lent3.step) as Adder) as unknown) as Adder;
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				lent3.step = ((Closure.heldBy(lent3.step) as Adder) as unknown) as Adder;
+			}
+		}
+	}
+	const args5: [number, number] = [s2, given3] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [bounded.step.calls] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let step!: Adder;
+	let label!: string;
+	const patternValue = bounded;
+	true && (step = patternValue.step, true) && (label = patternValue.label, true);
+	let v5!: Arguments;
+	const args9: [number, number, string] = [
+		step.step,
+		call2(step, [2] satisfies [number]),
+		label
+	] satisfies [number, number, string];
+	const args10: Argument[] = [
+		Fmt.arg(args9[2], Str.Display.fmt),
+		Fmt.arg(args9[0], U32.Display.fmt),
+		Fmt.arg(args9[1], U32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let scaled: Bounded<Scaled<number>> = {
+		label: "scaled",
+		step: { factor: 3 } satisfies Scaled<number>
+	} satisfies Bounded<Scaled<number>>;
+	let v6!: Arguments;
+	const lent4: Bounded<Scaled<number>> = scaled;
+	const held4: Scaled<number> = lent4.step;
+	const callable4 = Closure.callable((argument0: number) => {
+		return callMut(held4, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return U32.cast(value, "u8");
+		} });
+	}, held4);
+	lent4.step = (callable4 as unknown) as Scaled<number>;
+	let given4!: number;
+	{
+		let unwound4 = false;
+		try {
+			given4 = (((Bounded.applied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent4, 5) as unknown) as number;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				lent4.step = ((Closure.heldBy(lent4.step) as Scaled<number>) as unknown) as Scaled<number>;
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				lent4.step = ((Closure.heldBy(lent4.step) as Scaled<number>) as unknown) as Scaled<number>;
+			}
+		}
+	}
+	const args11: [number, number] = [given4, scaled.step.factor] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U8.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	scaled.step.factor = 7;
+	let v7!: Arguments;
+	const lent5: Bounded<Scaled<number>> = scaled;
+	const held5: Scaled<number> = lent5.step;
+	const callable5 = Closure.callable((argument0: number) => {
+		return callMut(held5, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return U32.cast(value, "u8");
+		} });
+	}, held5);
+	lent5.step = (callable5 as unknown) as Scaled<number>;
+	let given5!: number;
+	{
+		let unwound5 = false;
+		try {
+			given5 = (((Bounded.applied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent5, 5) as unknown) as number;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				lent5.step = ((Closure.heldBy(lent5.step) as Scaled<number>) as unknown) as Scaled<number>;
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				lent5.step = ((Closure.heldBy(lent5.step) as Scaled<number>) as unknown) as Scaled<number>;
+			}
+		}
+	}
+	const args13: [number, Scaled<number>] = [given5, scaled.step] satisfies [number, Scaled<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], impl2<number>(U8.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+function copiedBack<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, dictionary2: {
+	readonly clone: (value: F) => F;
+}, dictionary3: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}): [number, F] {
+	return [function_(2, panicSite3, Location.stdAt(stdSite1)), dictionary2.clone(function_)] satisfies [number, F];
+}
+function replaced<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(place: F | Ref<F>, other: F, dictionary2: {
+	readonly clone: (value: F) => F;
+}, dictionary3: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}): number {
+	const before: number = deref(place)(1, panicSite4, Location.stdAt(stdSite1));
+	const value: F = dictionary2.clone(other);
+	assignThrough(place, value);
+	return U32.saturatingAdd(before, deref(place)(1, panicSite5, Location.stdAt(stdSite1)));
+}
+function writtenByDebug<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, dictionary2: {
+	readonly clone: (value: F) => F;
+}, dictionary3: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, dictionary4: {
+	"fmt"(value: F, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number, F] = [function_(3, panicSite6, Location.stdAt(stdSite1)), function_] satisfies [number, F];
+	const args2: Argument[] = [Fmt.arg(args[1], dictionary4.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function copiedThroughGenericCode(): undefined {
+	let applied!: number;
+	let back!: Scaled<number>;
+	const held: Scaled<number> = { factor: 4 } satisfies Scaled<number>;
+	const callable = Closure.callable((argument0: number) => {
+		return call(held, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return U32.cast(value, "u8");
+		} });
+	}, held);
+	const given: [number, Scaled<number>] = (((copiedBack as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable, Closure.heldRecord(impl1<number>(U8.Clone, U8.Clone), (value: unknown) => {
+		const held2: Scaled<number> = value as Scaled<number>;
+		const callable2 = Closure.callable((argument0: number) => {
+			return call(held2, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u8");
+			} });
+		}, held2);
+		return callable2;
+	}, []) as never, Closure.heldRecord(impl0<number>(U8.Clone), (value2: unknown) => {
+		const held3: Scaled<number> = value2 as Scaled<number>;
+		const callable3 = Closure.callable((argument0: number) => {
+			return call(held3, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u8");
+			} });
+		}, held3);
+		return callable3;
+	}, ["clone"]) as never) as unknown) as [number, Scaled<number>];
+	let patternValue: [number, Scaled<number>] = [given[0], Closure.heldBy(given[1]) as Scaled<number>] as [number, Scaled<number>];
+	true && (applied = patternValue[0], true) && (back = function(): Scaled<number> {
+		const copy2: Scaled<number> = patternValue[1];
+		return { factor: copy2.factor } satisfies Scaled<number>;
+	}(), true);
+	let v!: Arguments;
+	const args: [number, number] = [back.factor, applied] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[1], U32.Display.fmt), Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let place: Scaled<number> = { factor: 2 } satisfies Scaled<number>;
+	let v2!: Arguments;
+	const lent: Scaled<number> = place;
+	const held5: Scaled<number> = { factor: 5 } satisfies Scaled<number>;
+	const callable5 = Closure.callable((argument0: number) => {
+		return call(held5, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+			return U32.cast(value, "u16");
+		} });
+	}, held5);
+	const args3: [number, number] = [(((replaced as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown) => unknown)(ref(() => {
+		return ((current: Scaled<number>) => {
+			const held4: Scaled<number> = current;
+			const callable4 = Closure.callable((argument0: number) => {
+				return call(held4, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+					return U32.cast(value, "u16");
+				} });
+			}, held4);
+			return callable4;
+		})(deref(lent));
+	}, (written) => {
+		return assignThrough(lent, Closure.heldBy(written));
+	}), callable5, Closure.heldRecord(impl1<number>(U16.Clone, U16.Clone), (value3: unknown) => {
+		const held6: Scaled<number> = value3 as Scaled<number>;
+		const callable6 = Closure.callable((argument0: number) => {
+			return call(held6, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u16");
+			} });
+		}, held6);
+		return callable6;
+	}, []) as never, Closure.heldRecord(impl0<number>(U16.Clone), (value4: unknown) => {
+		const held7: Scaled<number> = value4 as Scaled<number>;
+		const callable7 = Closure.callable((argument0: number) => {
+			return call(held7, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u16");
+			} });
+		}, held7);
+		return callable7;
+	}, ["clone"]) as never) as unknown) as number, place.factor] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U16.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const held8: Scaled<number> = { factor: 6 } satisfies Scaled<number>;
+	const callable8 = Closure.callable((argument0: number) => {
+		return call(held8, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return U32.cast(value, "u8");
+		} });
+	}, held8);
+	const args5: [string] = [(((writtenByDebug as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown) => unknown)(callable8, Closure.heldRecord(impl1<number>(U8.Clone, U8.Clone), (value5: unknown) => {
+		const held9: Scaled<number> = value5 as Scaled<number>;
+		const callable9 = Closure.callable((argument0: number) => {
+			return call(held9, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u8");
+			} });
+		}, held9);
+		return callable9;
+	}, []) as never, Closure.heldRecord(impl0<number>(U8.Clone), (value6: unknown) => {
+		const held10: Scaled<number> = value6 as Scaled<number>;
+		const callable10 = Closure.callable((argument0: number) => {
+			return call(held10, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u8");
+			} });
+		}, held10);
+		return callable10;
+	}, ["clone"]) as never, Closure.heldRecord(impl2<number>(U8.Debug), (value7: unknown) => {
+		const held11: Scaled<number> = value7 as Scaled<number>;
+		const callable11 = Closure.callable((argument0: number) => {
+			return call(held11, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+				return U32.cast(value, "u8");
+			} });
+		}, held11);
+		return callable11;
+	}, []) as never) as unknown) as string] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function impl0<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Scaled<T>, at?: Location) => Scaled<T>;
+} & {
+	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: Location): undefined;
+} {
+	const record = { clone: (arg0: Scaled<T>, _at?: Location) => {
+		return clone<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl1<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): {
+	readonly clone: (value: Scaled<T>, at?: Location) => Scaled<T>;
+} & {
+	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: Location): undefined;
+} {
+	const record2 = { clone: (value: Scaled<T>): Scaled<T> => {
+		const copy3: Scaled<T> = value;
+		return { factor: dictionary1.clone(copy3.factor) } satisfies Scaled<T>;
+	} };
+	return record2;
+}
+export function impl2<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Scaled<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record3 = { fmt: (arg0: Scaled<T>, arg1: Formatter) => {
+		return fmt<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}

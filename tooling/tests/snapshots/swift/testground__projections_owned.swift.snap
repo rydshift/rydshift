@@ -21,6 +21,16 @@ extension crate {
         public enum impl0: RydshiftMirror.CloneWitness {
             public typealias Value = crate.projections_owned.Owned
 
+            public static func cloneFrom(_ value: inout crate.projections_owned.Owned, _ source: crate.projections_owned.Owned, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () in
+                    try crate.projections_owned.Owned._drop(dropped)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.projections_owned.Owned, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.projections_owned.Owned {
                 return try Self.clone(this)
             }
@@ -641,35 +651,35 @@ extension crate {
         public protocol AssociatedSource {
             associatedtype Value
 
-            associatedtype _Associated4510_Iter
+            associatedtype _Associated4900_Iter
 
-            associatedtype _Associated4510_IterBound0: RydshiftMirror.IteratorWitness where _Associated4510_IterBound0.Value == Self._Associated4510_Iter
+            associatedtype _Associated4900_IterBound0: RydshiftMirror.IteratorWitness where _Associated4900_IterBound0.Value == Self._Associated4900_Iter
 
-            static func _drop_Associated4510_Iter(_ param0: _Associated4510_Iter) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4900_Iter(_ param0: _Associated4900_Iter) throws(RydshiftMirror.Panic) -> ()
 
-            static func _drop_Associated4510_IterBound0Item(_ param0: _Associated4510_IterBound0.Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4900_IterBound0Item(_ param0: _Associated4900_IterBound0.Item) throws(RydshiftMirror.Panic) -> ()
 
-            static func iter(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4510_Iter
+            static func iter(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4900_Iter
         }
 
-        public enum AssociatedSource__Associated4510_Iter_Glue<Witness: AssociatedSource>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4510_Iter
+        public enum AssociatedSource__Associated4900_Iter_Glue<Witness: AssociatedSource>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4900_Iter
 
-            public static func drop(_ value: Witness._Associated4510_Iter) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4510_Iter(value)
+            public static func drop(_ value: Witness._Associated4900_Iter) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4900_Iter(value)
             }
         }
 
-        public enum AssociatedSource__Associated4510_IterBound0Item_Glue<Witness: AssociatedSource>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4510_IterBound0.Item
+        public enum AssociatedSource__Associated4900_IterBound0Item_Glue<Witness: AssociatedSource>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4900_IterBound0.Item
 
-            public static func drop(_ value: Witness._Associated4510_IterBound0.Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4510_IterBound0Item(value)
+            public static func drop(_ value: Witness._Associated4900_IterBound0.Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4900_IterBound0Item(value)
             }
         }
 
-        public protocol Object_AssociatedSource<_Associated4510_Iter> {
-            associatedtype _Associated4510_Iter
+        public protocol Object_AssociatedSource<_Associated4900_Iter> {
+            associatedtype _Associated4900_Iter
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -690,7 +700,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4510_Iter = ObjectImplWitness._Associated4510_Iter
+                public typealias _Associated4900_Iter = ObjectImplWitness._Associated4900_Iter
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -714,7 +724,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4510_Iter = ObjectImplWitness._Associated4510_Iter
+                public typealias _Associated4900_Iter = ObjectImplWitness._Associated4900_Iter
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -738,7 +748,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4510_Iter = ObjectImplWitness._Associated4510_Iter
+                public typealias _Associated4900_Iter = ObjectImplWitness._Associated4900_Iter
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -753,15 +763,15 @@ extension crate {
         public enum impl6: crate.projections_owned.AssociatedSource {
             public typealias Value = RydshiftMirror.Vec<crate.projections_owned.Owned>
 
-            public typealias _Associated4510_Iter = RydshiftMirror.Elements<crate.projections_owned.Owned>
+            public typealias _Associated4900_Iter = RydshiftMirror.Elements<crate.projections_owned.Owned>
 
-            public typealias _Associated4510_IterBound0 = RydshiftMirror.IteratingAs<crate.projections_owned.Owned, RydshiftMirror.Elements<crate.projections_owned.Owned>>
+            public typealias _Associated4900_IterBound0 = RydshiftMirror.IteratingAs<crate.projections_owned.Owned, RydshiftMirror.Elements<crate.projections_owned.Owned>>
 
-            public static func _drop_Associated4510_Iter(_ dropped: RydshiftMirror.Elements<crate.projections_owned.Owned>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4900_Iter(_ dropped: RydshiftMirror.Elements<crate.projections_owned.Owned>) throws(RydshiftMirror.Panic) -> () {
                 try dropped.drop()
             }
 
-            public static func _drop_Associated4510_IterBound0Item(_ dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4900_IterBound0Item(_ dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () {
                 try crate.projections_owned.Owned._drop(dropped)
             }
 
@@ -795,35 +805,35 @@ extension crate {
         public protocol AssociatedMoreSource {
             associatedtype Value
 
-            associatedtype _Associated4516_Iter
+            associatedtype _Associated4906_Iter
 
-            associatedtype _Associated4516_IterBound0: crate.projections_owned.More where _Associated4516_IterBound0.Value == Self._Associated4516_Iter
+            associatedtype _Associated4906_IterBound0: crate.projections_owned.More where _Associated4906_IterBound0.Value == Self._Associated4906_Iter
 
-            static func _drop_Associated4516_Iter(_ param0: _Associated4516_Iter) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4906_Iter(_ param0: _Associated4906_Iter) throws(RydshiftMirror.Panic) -> ()
 
-            static func _drop_Associated4516_IterBound0Item(_ param0: _Associated4516_IterBound0.Bound1.Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4906_IterBound0Item(_ param0: _Associated4906_IterBound0.Bound1.Item) throws(RydshiftMirror.Panic) -> ()
 
-            static func more(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4516_Iter
+            static func more(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4906_Iter
         }
 
-        public enum AssociatedMoreSource__Associated4516_Iter_Glue<Witness: AssociatedMoreSource>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4516_Iter
+        public enum AssociatedMoreSource__Associated4906_Iter_Glue<Witness: AssociatedMoreSource>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4906_Iter
 
-            public static func drop(_ value: Witness._Associated4516_Iter) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4516_Iter(value)
+            public static func drop(_ value: Witness._Associated4906_Iter) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4906_Iter(value)
             }
         }
 
-        public enum AssociatedMoreSource__Associated4516_IterBound0Item_Glue<Witness: AssociatedMoreSource>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4516_IterBound0.Bound1.Item
+        public enum AssociatedMoreSource__Associated4906_IterBound0Item_Glue<Witness: AssociatedMoreSource>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4906_IterBound0.Bound1.Item
 
-            public static func drop(_ value: Witness._Associated4516_IterBound0.Bound1.Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4516_IterBound0Item(value)
+            public static func drop(_ value: Witness._Associated4906_IterBound0.Bound1.Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4906_IterBound0Item(value)
             }
         }
 
-        public protocol Object_AssociatedMoreSource<_Associated4516_Iter> {
-            associatedtype _Associated4516_Iter
+        public protocol Object_AssociatedMoreSource<_Associated4906_Iter> {
+            associatedtype _Associated4906_Iter
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -844,7 +854,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4516_Iter = ObjectImplWitness._Associated4516_Iter
+                public typealias _Associated4906_Iter = ObjectImplWitness._Associated4906_Iter
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -868,7 +878,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4516_Iter = ObjectImplWitness._Associated4516_Iter
+                public typealias _Associated4906_Iter = ObjectImplWitness._Associated4906_Iter
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -892,7 +902,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4516_Iter = ObjectImplWitness._Associated4516_Iter
+                public typealias _Associated4906_Iter = ObjectImplWitness._Associated4906_Iter
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -907,15 +917,15 @@ extension crate {
         public enum impl7: crate.projections_owned.AssociatedMoreSource {
             public typealias Value = RydshiftMirror.Vec<crate.projections_owned.Owned>
 
-            public typealias _Associated4516_Iter = RydshiftMirror.Elements<crate.projections_owned.Owned>
+            public typealias _Associated4906_Iter = RydshiftMirror.Elements<crate.projections_owned.Owned>
 
-            public typealias _Associated4516_IterBound0 = crate.projections_owned.impl5<RydshiftMirror.Elements<crate.projections_owned.Owned>, RydshiftMirror.IteratingAs<crate.projections_owned.Owned, RydshiftMirror.Elements<crate.projections_owned.Owned>>, crate.projections_owned.drop_glue_0, crate.projections_owned.drop_glue_1>
+            public typealias _Associated4906_IterBound0 = crate.projections_owned.impl5<RydshiftMirror.Elements<crate.projections_owned.Owned>, RydshiftMirror.IteratingAs<crate.projections_owned.Owned, RydshiftMirror.Elements<crate.projections_owned.Owned>>, crate.projections_owned.drop_glue_0, crate.projections_owned.drop_glue_1>
 
-            public static func _drop_Associated4516_Iter(_ dropped: RydshiftMirror.Elements<crate.projections_owned.Owned>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4906_Iter(_ dropped: RydshiftMirror.Elements<crate.projections_owned.Owned>) throws(RydshiftMirror.Panic) -> () {
                 try dropped.drop()
             }
 
-            public static func _drop_Associated4516_IterBound0Item(_ dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4906_IterBound0Item(_ dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () {
                 try crate.projections_owned.Owned._drop(dropped)
             }
 
@@ -951,8 +961,8 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     live_source = false
-                    let operand_1: Swift.Optional<Witness1._Associated4510_Iter> = .`some`(try Witness1.iter(source))
-                    try crate.projections_owned.through_iterator(operand_1!, panic_first, Witness1._Associated4510_IterBound0.self, crate.projections_owned.AssociatedSource__Associated4510_Iter_Glue<Witness1>.self, crate.projections_owned.AssociatedSource__Associated4510_IterBound0Item_Glue<Witness1>.self)
+                    let operand_1: Swift.Optional<Witness1._Associated4900_Iter> = .`some`(try Witness1.iter(source))
+                    try crate.projections_owned.through_iterator(operand_1!, panic_first, Witness1._Associated4900_IterBound0.self, crate.projections_owned.AssociatedSource__Associated4900_Iter_Glue<Witness1>.self, crate.projections_owned.AssociatedSource__Associated4900_IterBound0Item_Glue<Witness1>.self)
                 }
                 if RydshiftMirror.Live.holds(live_source) {
                     live_source = false
@@ -974,8 +984,8 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     live_source = false
-                    let operand_1: Swift.Optional<Witness1._Associated4516_Iter> = .`some`(try Witness1.more(source))
-                    try crate.projections_owned.through_iterator(operand_1!, panic_first, Witness1._Associated4516_IterBound0.Bound1.self, crate.projections_owned.AssociatedMoreSource__Associated4516_Iter_Glue<Witness1>.self, crate.projections_owned.AssociatedMoreSource__Associated4516_IterBound0Item_Glue<Witness1>.self)
+                    let operand_1: Swift.Optional<Witness1._Associated4906_Iter> = .`some`(try Witness1.more(source))
+                    try crate.projections_owned.through_iterator(operand_1!, panic_first, Witness1._Associated4906_IterBound0.Bound1.self, crate.projections_owned.AssociatedMoreSource__Associated4906_Iter_Glue<Witness1>.self, crate.projections_owned.AssociatedMoreSource__Associated4906_IterBound0Item_Glue<Witness1>.self)
                 }
                 if RydshiftMirror.Live.holds(live_source) {
                     live_source = false
@@ -1036,25 +1046,25 @@ extension crate {
         public protocol Source {
             associatedtype Value
 
-            associatedtype _Associated4534_Out
+            associatedtype _Associated4924_Out
 
-            static func _drop_Associated4534_Out(_ param0: _Associated4534_Out) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4924_Out(_ param0: _Associated4924_Out) throws(RydshiftMirror.Panic) -> ()
 
-            static func out(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated4534_Out>
+            static func out(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated4924_Out>
         }
 
-        public enum Source__Associated4534_Out_Glue<Witness: Source>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4534_Out
+        public enum Source__Associated4924_Out_Glue<Witness: Source>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4924_Out
 
-            public static func drop(_ value: Witness._Associated4534_Out) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4534_Out(value)
+            public static func drop(_ value: Witness._Associated4924_Out) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4924_Out(value)
             }
         }
 
-        public protocol Object_Source<_Associated4534_Out> {
-            associatedtype _Associated4534_Out
+        public protocol Object_Source<_Associated4924_Out> {
+            associatedtype _Associated4924_Out
 
-            func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4534_Out>
+            func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4924_Out>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1075,9 +1085,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4534_Out = ObjectImplWitness._Associated4534_Out
+                public typealias _Associated4924_Out = ObjectImplWitness._Associated4924_Out
 
-                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4534_Out> {
+                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4924_Out> {
                     return try ObjectImplWitness.out(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -1107,9 +1117,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4534_Out = ObjectImplWitness._Associated4534_Out
+                public typealias _Associated4924_Out = ObjectImplWitness._Associated4924_Out
 
-                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4534_Out> {
+                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4924_Out> {
                     return try ObjectImplWitness.out(self.value)
                 }
 
@@ -1135,9 +1145,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4534_Out = ObjectImplWitness._Associated4534_Out
+                public typealias _Associated4924_Out = ObjectImplWitness._Associated4924_Out
 
-                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4534_Out> {
+                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4924_Out> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
@@ -1153,9 +1163,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.projections_owned.Source where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.projections_owned.Object_Source<ObjectAssociated0>
 
-                public typealias _Associated4534_Out = ObjectAssociated0
+                public typealias _Associated4924_Out = ObjectAssociated0
 
-                public static func _drop_Associated4534_Out(_ param0: _Associated4534_Out) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated4924_Out(_ param0: _Associated4924_Out) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -1176,9 +1186,9 @@ extension crate {
         public enum impl11: crate.projections_owned.Source {
             public typealias Value = crate.projections_owned.Counter
 
-            public typealias _Associated4534_Out = crate.projections_owned.Owned
+            public typealias _Associated4924_Out = crate.projections_owned.Owned
 
-            public static func _drop_Associated4534_Out(_ dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4924_Out(_ dropped: crate.projections_owned.Owned) throws(RydshiftMirror.Panic) -> () {
                 try crate.projections_owned.Owned._drop(dropped)
             }
 
@@ -1720,7 +1730,7 @@ extension crate.projections_owned.Bare {
 }
 
 extension crate.projections_owned.Pulled {
-    public static func pull<Witness1: crate.projections_owned.Source, DropS: RydshiftMirror.DropGlue>(_ this_place: inout crate.projections_owned.Pulled<S, _Projected0>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, Witness1._Associated4534_Out == _Projected0, DropS.Value == S {
+    public static func pull<Witness1: crate.projections_owned.Source, DropS: RydshiftMirror.DropGlue>(_ this_place: inout crate.projections_owned.Pulled<S, _Projected0>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, Witness1._Associated4924_Out == _Projected0, DropS.Value == S {
         var this_held: crate.projections_owned.Pulled<S, _Projected0> = this_place
         defer {
             this_place = this_held
@@ -1740,7 +1750,7 @@ extension crate.projections_owned.Pulled {
             let value_2 = this
             do throws(RydshiftMirror.Panic) {
                 if case .`some`(let payload) = value_2.value.last {
-                    try Witness1._drop_Associated4534_Out(payload)
+                    try Witness1._drop_Associated4924_Out(payload)
                 }
             } catch let panic {
                 value_2.value.last = value_1

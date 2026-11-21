@@ -1256,13 +1256,13 @@ extension crate {
         public protocol Supply {
             associatedtype Value
 
-            associatedtype _Associated3240_Item
+            associatedtype _Associated3398_Item
 
-            static func _drop_Associated3240_Item(_ param0: _Associated3240_Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3398_Item(_ param0: _Associated3398_Item) throws(RydshiftMirror.Panic) -> ()
 
             static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func get(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3240_Item
+            static func get(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3398_Item
 
             static func count(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt
         }
@@ -1275,18 +1275,18 @@ extension crate {
             }
         }
 
-        public enum Supply__Associated3240_Item_Glue<Witness: Supply>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3240_Item
+        public enum Supply__Associated3398_Item_Glue<Witness: Supply>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3398_Item
 
-            public static func drop(_ value: Witness._Associated3240_Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3240_Item(value)
+            public static func drop(_ value: Witness._Associated3398_Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3398_Item(value)
             }
         }
 
-        public protocol Object_Supply<_Associated3240_Item> {
-            associatedtype _Associated3240_Item
+        public protocol Object_Supply<_Associated3398_Item> {
+            associatedtype _Associated3398_Item
 
-            func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3240_Item
+            func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3398_Item
 
             func Supply_count() throws(RydshiftMirror.Panic) -> Swift.UInt
 
@@ -1309,9 +1309,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3240_Item = ObjectImplWitness._Associated3240_Item
+                public typealias _Associated3398_Item = ObjectImplWitness._Associated3398_Item
 
-                public func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3240_Item {
+                public func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3398_Item {
                     return try ObjectImplWitness.get(self.value.value)
                 }
 
@@ -1341,9 +1341,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3240_Item = ObjectImplWitness._Associated3240_Item
+                public typealias _Associated3398_Item = ObjectImplWitness._Associated3398_Item
 
-                public func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3240_Item {
+                public func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3398_Item {
                     return try ObjectImplWitness.get(self.value.value)
                 }
 
@@ -1373,9 +1373,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3240_Item = ObjectImplWitness._Associated3240_Item
+                public typealias _Associated3398_Item = ObjectImplWitness._Associated3398_Item
 
-                public func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3240_Item {
+                public func Supply_get() throws(RydshiftMirror.Panic) -> _Associated3398_Item {
                     return try ObjectImplWitness.get(self.value)
                 }
 
@@ -1395,9 +1395,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.objects.Supply where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.objects.Object_Supply<ObjectAssociated0>
 
-                public typealias _Associated3240_Item = ObjectAssociated0
+                public typealias _Associated3398_Item = ObjectAssociated0
 
-                public static func _drop_Associated3240_Item(_ param0: _Associated3240_Item) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3398_Item(_ param0: _Associated3398_Item) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -1423,9 +1423,9 @@ extension crate {
         public enum impl13: crate.objects.Supply {
             public typealias Value = crate.objects.One
 
-            public typealias _Associated3240_Item = Swift.UInt8
+            public typealias _Associated3398_Item = Swift.UInt8
 
-            public static func _drop_Associated3240_Item(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3398_Item(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func _dropValue(_ dropped: crate.objects.One) throws(RydshiftMirror.Panic) -> () {
@@ -1447,9 +1447,9 @@ extension crate {
         public enum impl14: crate.objects.Supply {
             public typealias Value = crate.objects.Words
 
-            public typealias _Associated3240_Item = RydshiftMirror.RustString
+            public typealias _Associated3398_Item = RydshiftMirror.RustString
 
-            public static func _drop_Associated3240_Item(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3398_Item(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func _dropValue(_ dropped: crate.objects.Words) throws(RydshiftMirror.Panic) -> () {
@@ -1657,27 +1657,27 @@ extension crate {
 
             associatedtype _TraitParam1_0
 
-            associatedtype _Associated3265_Answer
+            associatedtype _Associated3423_Answer
 
-            static func _drop_Associated3265_Answer(_ param0: _Associated3265_Answer) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3423_Answer(_ param0: _Associated3423_Answer) throws(RydshiftMirror.Panic) -> ()
 
-            static func parent(_ param0: Value, _ param1: _TraitParam1_0) throws(RydshiftMirror.Panic) -> Self._Associated3265_Answer
+            static func parent(_ param0: Value, _ param1: _TraitParam1_0) throws(RydshiftMirror.Panic) -> Self._Associated3423_Answer
         }
 
-        public enum Parent__Associated3265_Answer_Glue<Witness: Parent>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3265_Answer
+        public enum Parent__Associated3423_Answer_Glue<Witness: Parent>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3423_Answer
 
-            public static func drop(_ value: Witness._Associated3265_Answer) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3265_Answer(value)
+            public static func drop(_ value: Witness._Associated3423_Answer) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3423_Answer(value)
             }
         }
 
-        public protocol Object_Parent<_TraitParam1_0, _Associated3265_Answer> {
+        public protocol Object_Parent<_TraitParam1_0, _Associated3423_Answer> {
             associatedtype _TraitParam1_0
 
-            associatedtype _Associated3265_Answer
+            associatedtype _Associated3423_Answer
 
-            func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3265_Answer
+            func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3423_Answer
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1700,9 +1700,9 @@ extension crate {
 
                 public typealias _TraitParam1_0 = ObjectImplWitness._TraitParam1_0
 
-                public typealias _Associated3265_Answer = ObjectImplWitness._Associated3265_Answer
+                public typealias _Associated3423_Answer = ObjectImplWitness._Associated3423_Answer
 
-                public func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3265_Answer {
+                public func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3423_Answer {
                     return try ObjectImplWitness.parent(self.value.value, param0)
                 }
 
@@ -1730,9 +1730,9 @@ extension crate {
 
                 public typealias _TraitParam1_0 = ObjectImplWitness._TraitParam1_0
 
-                public typealias _Associated3265_Answer = ObjectImplWitness._Associated3265_Answer
+                public typealias _Associated3423_Answer = ObjectImplWitness._Associated3423_Answer
 
-                public func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3265_Answer {
+                public func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3423_Answer {
                     return try ObjectImplWitness.parent(self.value.value, param0)
                 }
 
@@ -1760,9 +1760,9 @@ extension crate {
 
                 public typealias _TraitParam1_0 = ObjectImplWitness._TraitParam1_0
 
-                public typealias _Associated3265_Answer = ObjectImplWitness._Associated3265_Answer
+                public typealias _Associated3423_Answer = ObjectImplWitness._Associated3423_Answer
 
-                public func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3265_Answer {
+                public func Parent_parent(_ param0: _TraitParam1_0) throws(RydshiftMirror.Panic) -> _Associated3423_Answer {
                     return try ObjectImplWitness.parent(self.value, param0)
                 }
 
@@ -1780,9 +1780,9 @@ extension crate {
 
                 public typealias _TraitParam1_0 = ObjectAssociated0
 
-                public typealias _Associated3265_Answer = ObjectAssociated1
+                public typealias _Associated3423_Answer = ObjectAssociated1
 
-                public static func _drop_Associated3265_Answer(_ param0: _Associated3265_Answer) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3423_Answer(_ param0: _Associated3423_Answer) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop1.drop(param0)
                 }
 
@@ -1795,7 +1795,7 @@ extension crate {
         public protocol Child {
             associatedtype Value
 
-            associatedtype Bound1: crate.objects.Parent where Bound1.Value == Value, Bound1._TraitParam1_0 == Swift.UInt32, Bound1._Associated3265_Answer == RydshiftMirror.RustString
+            associatedtype Bound1: crate.objects.Parent where Bound1.Value == Value, Bound1._TraitParam1_0 == Swift.UInt32, Bound1._Associated3423_Answer == RydshiftMirror.RustString
 
             static func child(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str
         }
@@ -1914,9 +1914,9 @@ extension crate {
 
                 public typealias _TraitParam1_0 = Swift.UInt32
 
-                public typealias _Associated3265_Answer = RydshiftMirror.RustString
+                public typealias _Associated3423_Answer = RydshiftMirror.RustString
 
-                public static func _drop_Associated3265_Answer(_ param0: _Associated3265_Answer) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3423_Answer(_ param0: _Associated3423_Answer) throws(RydshiftMirror.Panic) -> () {
                     try RydshiftMirror.NoGlue<RydshiftMirror.RustString>.drop(param0)
                 }
 
@@ -1936,9 +1936,9 @@ extension crate {
 
             public typealias _TraitParam1_0 = Swift.UInt32
 
-            public typealias _Associated3265_Answer = RydshiftMirror.RustString
+            public typealias _Associated3423_Answer = RydshiftMirror.RustString
 
-            public static func _drop_Associated3265_Answer(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3423_Answer(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func parent(_ this: crate.objects.Family, _ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {

@@ -1053,9 +1053,10 @@ extension crate.generic_values {
 
         public static func make_adder(_ amount: Swift.Int32) throws(RydshiftMirror.Panic) -> (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let amount_1: Swift.Int32 = amount
-            return { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+            let value_1 = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 return try RydshiftMirror.Integer<Swift.Int32>.add(value, amount_1, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values/basics.rs", line: (204 as Swift.UInt32), column: (18 as Swift.UInt32)))
             }
+            return value_1
         }
 
         public static func more_basics() throws(RydshiftMirror.Panic) -> () {

@@ -105,9 +105,10 @@ extension crate {
                 live_value = false
                 let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
                 let fallback_1: T = fallback
-                let result: T = try operand!.unwrapOrElse({ () throws(RydshiftMirror.Panic) -> T in
+                let value_1 = { () throws(RydshiftMirror.Panic) -> T in
                     return try Witness1.clone(fallback_1, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (26 as Swift.UInt32), column: (38 as Swift.UInt32)))
-                })
+                }
+                let result: T = try operand!.unwrapOrElse(value_1)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -192,17 +193,19 @@ extension crate {
         }
 
         public static func first_if_last<T, Witness1: RydshiftMirror.CloneWitness, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ values: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<T> where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
-            let value_1: Swift.Optional<T> = values.first
+            let value_3: Swift.Optional<T> = values.first
             let values_1: Swift.ArraySlice<T> = values
-            return try value_1.andThen({ (first: T) throws(RydshiftMirror.Panic) -> Swift.Optional<T> in
-                let value: Swift.Optional<T> = try values_1.last.filter({ (last: T) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let value_2 = { (first: T) throws(RydshiftMirror.Panic) -> Swift.Optional<T> in
+                let value_1: Swift.Optional<T> = try values_1.last.filter({ (last: T) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialEq<Witness2>.eq(last, first, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (54 as Swift.UInt32), column: (28 as Swift.UInt32)))
                 })
                 let first_1: T = first
-                return try value.map({ (ignored: T) throws(RydshiftMirror.Panic) -> T in
+                let value = { (ignored: T) throws(RydshiftMirror.Panic) -> T in
                     return try Witness1.clone(first_1, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (55 as Swift.UInt32), column: (28 as Swift.UInt32)))
-                })
-            })
+                }
+                return try value_1.map(value)
+            }
+            return try value_3.andThen(value_2)
         }
 
         public static func by_match<T, DropT: RydshiftMirror.DropGlue>(_ value: Swift.Optional<T>, _ fallback: T, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where DropT.Value == T {

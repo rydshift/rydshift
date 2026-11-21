@@ -138,7 +138,7 @@ function tokenize(expression: string): RustString[] {
 			}
 			let token: RustString = RustString.fromChar(character);
 			loop2: while (true) {
-				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_179796)) {
+				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_180888)) {
 					const extended: Ref<RustString> = ref(() => {
 						return token;
 					}, (value: RustString) => {
@@ -2765,9 +2765,9 @@ export const impl5 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next2(deref(arg0));
 } };
-const pointed$[crate]_179796: {
+const pointed$[crate]_180888: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:179796", pointed$[crate]_179796);
+Island.registerValue("[crate]:180888", pointed$[crate]_180888);

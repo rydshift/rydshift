@@ -431,21 +431,21 @@ extension crate {
         public protocol Slot {
             associatedtype Value
 
-            associatedtype _Associated3793_Value
+            associatedtype _Associated3989_Value
 
-            static func _drop_Associated3793_Value(_ param0: _Associated3793_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3989_Value(_ param0: _Associated3989_Value) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Slot__Associated3793_Value_Glue<Witness: Slot>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3793_Value
+        public enum Slot__Associated3989_Value_Glue<Witness: Slot>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3989_Value
 
-            public static func drop(_ value: Witness._Associated3793_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3793_Value(value)
+            public static func drop(_ value: Witness._Associated3989_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3989_Value(value)
             }
         }
 
-        public protocol Object_Slot<_Associated3793_Value> {
-            associatedtype _Associated3793_Value
+        public protocol Object_Slot<_Associated3989_Value> {
+            associatedtype _Associated3989_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -466,7 +466,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3793_Value = ObjectImplWitness._Associated3793_Value
+                public typealias _Associated3989_Value = ObjectImplWitness._Associated3989_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -490,7 +490,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3793_Value = ObjectImplWitness._Associated3793_Value
+                public typealias _Associated3989_Value = ObjectImplWitness._Associated3989_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -514,7 +514,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3793_Value = ObjectImplWitness._Associated3793_Value
+                public typealias _Associated3989_Value = ObjectImplWitness._Associated3989_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -528,9 +528,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.places_written.Slot where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.places_written.Object_Slot<ObjectAssociated0>
 
-                public typealias _Associated3793_Value = ObjectAssociated0
+                public typealias _Associated3989_Value = ObjectAssociated0
 
-                public static func _drop_Associated3793_Value(_ param0: _Associated3793_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3989_Value(_ param0: _Associated3989_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
             }
@@ -544,26 +544,26 @@ extension crate {
         public enum impl0: crate.places_written.Slot {
             public typealias Value = crate.places_written.NumberSlot
 
-            public typealias _Associated3793_Value = Swift.Int32
+            public typealias _Associated3989_Value = Swift.Int32
 
-            public static func _drop_Associated3793_Value(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3989_Value(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
-        public static func replace_projected<S, Witness1: crate.places_written.Slot, DropS: RydshiftMirror.DropGlue>(_ ignored: S, _ value: inout Witness1._Associated3793_Value, _ replacement: Witness1._Associated3793_Value, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated3793_Value where Witness1.Value == S, DropS.Value == S {
+        public static func replace_projected<S, Witness1: crate.places_written.Slot, DropS: RydshiftMirror.DropGlue>(_ ignored: S, _ value: inout Witness1._Associated3989_Value, _ replacement: Witness1._Associated3989_Value, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated3989_Value where Witness1.Value == S, DropS.Value == S {
             var live_replacement: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_replacement = false
-                let result: Witness1._Associated3793_Value = RydshiftMirror.Memory.replace(&value, replacement)
+                let result: Witness1._Associated3989_Value = RydshiftMirror.Memory.replace(&value, replacement)
                 if RydshiftMirror.Live.holds(live_replacement) {
                     live_replacement = false
-                    try Witness1._drop_Associated3793_Value(replacement)
+                    try Witness1._drop_Associated3989_Value(replacement)
                 }
                 return result
             } catch let panic {
                 RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_replacement) {
-                        try Witness1._drop_Associated3793_Value(replacement)
+                        try Witness1._drop_Associated3989_Value(replacement)
                     }
                 })
                 throw panic

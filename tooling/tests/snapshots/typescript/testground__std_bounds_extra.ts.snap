@@ -2545,7 +2545,7 @@ function errors(): undefined {
 	const args: [RustString[], RustString[], Option<RustString>] = [
 		chain<Failure>(chained, impl12, impl11, impl10),
 		chain<Plain>({} satisfies Plain, impl15, impl14, impl13),
-		Option.map(source(chained), pointed$[crate]_202477)
+		Option.map(source(chained), pointed$[crate]_203599)
 	] satisfies [RustString[], RustString[], Option<RustString>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt),
@@ -2663,7 +2663,7 @@ function errors(): undefined {
 	let v3!: Arguments;
 	const args5: [Option<RustString>] = [Option.map({ source: (value: Failure) => {
 		return impl12.source(value);
-	} }.source(boxedSource), pointed$[crate]_202563)] satisfies [Option<RustString>];
+	} }.source(boxedSource), pointed$[crate]_203685)] satisfies [Option<RustString>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["forwarded ", "\n"], args6, [{
 		arg: 0,
@@ -2704,7 +2704,7 @@ function errors(): undefined {
 				return { source: (value: Dyn<ErrorVtable>) => {
 					return value.vtable.Error.source(value.data);
 				} }.source(Dyn.unwrapRc(value));
-			} }.source(sharedSource), pointed$[crate]_202601)] satisfies [Option<RustString>];
+			} }.source(sharedSource), pointed$[crate]_203723)] satisfies [Option<RustString>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["shared ", "\n"], args8, [{
 				arg: 0,
@@ -3334,27 +3334,27 @@ export const impl14 = { fmt: (arg0: Plain, arg1: Formatter) => {
 export const impl15 = { source: (value: Plain) => {
 	return null;
 } };
-const pointed$[crate]_202477: {
+const pointed$[crate]_203599: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:202477", pointed$[crate]_202477);
-const pointed$[crate]_202563: {
+Island.registerValue("[crate]:203599", pointed$[crate]_203599);
+const pointed$[crate]_203685: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:202563", pointed$[crate]_202563);
-const pointed$[crate]_202601: {
+Island.registerValue("[crate]:203685", pointed$[crate]_203685);
+const pointed$[crate]_203723: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_3, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:202601", pointed$[crate]_202601);
+Island.registerValue("[crate]:203723", pointed$[crate]_203723);

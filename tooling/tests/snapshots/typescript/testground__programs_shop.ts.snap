@@ -1971,7 +1971,7 @@ function place(inventory: Inventory, source2: string): Result<bigint, Dyn<ErrorV
 		return err(try_.error);
 	}
 	const lines: [RustString, number][] = try_.value;
-	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_184758);
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_185850);
 	const vt = impl16;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
@@ -2057,12 +2057,12 @@ function shop(): undefined {
 			try {
 				let v2!: Arguments;
 				const args3: [Result<bigint, RustString>, Option<RustString>, string] = [
-					Result.mapErr(Result.asRef(placed), pointed$[crate]_184877),
+					Result.mapErr(Result.asRef(placed), pointed$[crate]_185969),
 					Option.map(Option.andThen(Result.err(Result.asRef(placed)), (error2: Dyn<ErrorVtable>): Option<Dyn<ErrorVtable>> => {
 						return { source: (value: Dyn<ErrorVtable>) => {
 							return value.vtable.Error.source(value.data);
 						} }.source(error2);
-					}), pointed$[crate]_184896),
+					}), pointed$[crate]_185988),
 					source2
 				] satisfies [Result<bigint, RustString>, Option<RustString>, string];
 				const args4: Argument[] = [
@@ -2482,25 +2482,25 @@ export const impl17 = { from: (arg0: InventoryError, _at?: Location) => {
 export const impl18 = { default: () => {
 	return default_();
 } };
-const pointed$[crate]_184758: {
+const pointed$[crate]_185850: {
 	"call"(arg0: InventoryError, caller0?: Location, traitCaller?: Location): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:184758", pointed$[crate]_184758);
-const pointed$[crate]_184877: {
+Island.registerValue("[crate]:185850", pointed$[crate]_185850);
+const pointed$[crate]_185969: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:184877", pointed$[crate]_184877);
-const pointed$[crate]_184896: {
+Island.registerValue("[crate]:185969", pointed$[crate]_185969);
+const pointed$[crate]_185988: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:184896", pointed$[crate]_184896);
+Island.registerValue("[crate]:185988", pointed$[crate]_185988);

@@ -153,7 +153,7 @@ extension crate {
                     live_first = false
                     let operand: Swift.Optional<Swift.Optional<Witness1.Item>> = .`some`(first)
                     let `self`: Swift.UInt32 = this._0
-                    let result_1: Swift.Optional<RydshiftMirror.Ordering> = try operand!.andThen({ (first_1: Witness1.Item) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> in
+                    let value_2 = { (first_1: Witness1.Item) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> in
                         var live_first_1: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let result: Swift.Optional<RydshiftMirror.Ordering> = try Witness2.partialCmp(`self`, first_1, at: RydshiftMirror.Location(file: "tooling/testground/src/bound_overrides.rs", line: (60 as Swift.UInt32), column: (39 as Swift.UInt32)))
@@ -170,7 +170,8 @@ extension crate {
                             })
                             throw panic_1
                         }
-                    })
+                    }
+                    let result_1: Swift.Optional<RydshiftMirror.Ordering> = try operand!.andThen(value_2)
                     if RydshiftMirror.Live.holds(live_first) {
                         live_first = false
                         if case .`some`(let payload) = first {
@@ -205,7 +206,7 @@ extension crate {
                         temporary! = written
                     })))
                     let `self`: Swift.UInt32 = this._0
-                    let result_1: Swift.Bool = try operand!.isSomeAnd({ (first: Witness1.Item) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    let value = { (first: Witness1.Item) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         var live_first: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let result: Swift.Bool = try RydshiftMirror.EqPartialEq<Witness2>.eq(`self`, first, at: RydshiftMirror.Location(file: "tooling/testground/src/bound_overrides.rs", line: (72 as Swift.UInt32), column: (34 as Swift.UInt32)))
@@ -222,7 +223,8 @@ extension crate {
                             })
                             throw panic
                         }
-                    })
+                    }
+                    let result_1: Swift.Bool = try operand!.isSomeAnd(value)
                     if case .`some`(let dropped) = temporary {
                         temporary = nil
                         try DropIntoIter1.drop(dropped)

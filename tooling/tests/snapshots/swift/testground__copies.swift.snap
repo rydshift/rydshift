@@ -146,6 +146,16 @@ extension crate {
         public enum impl10<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == T, DropT.Value == T {
             public typealias Value = crate.copies.Tally<T>
 
+            public static func cloneFrom(_ value: inout crate.copies.Tally<T>, _ source: crate.copies.Tally<T>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.copies.Tally<T>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.copies.Tally<T>._drop(dropped, DropT.self)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.copies.Tally<T>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Tally<T> {
                 return try Self.clone(this)
             }
@@ -227,6 +237,16 @@ extension crate {
 
         public enum impl13<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == T, DropT.Value == T {
             public typealias Value = crate.copies.Wrapper<T>
+
+            public static func cloneFrom(_ value: inout crate.copies.Wrapper<T>, _ source: crate.copies.Wrapper<T>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.copies.Wrapper<T>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.copies.Wrapper<T>._drop(dropped, DropT.self)
+                }
+                try dropping(held)
+            }
 
             public static func clone(_ this: crate.copies.Wrapper<T>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Wrapper<T> {
                 return try Self.clone(this)
@@ -402,6 +422,16 @@ extension crate {
 
         public enum impl16<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == T, DropT.Value == T {
             public typealias Value = crate.copies.Slot<T>
+
+            public static func cloneFrom(_ value: inout crate.copies.Slot<T>, _ source: crate.copies.Slot<T>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.copies.Slot<T>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.copies.Slot<T>._drop(dropped, DropT.self)
+                }
+                try dropping(held)
+            }
 
             public static func clone(_ this: crate.copies.Slot<T>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Slot<T> {
                 return try Self.clone(this)
@@ -1532,6 +1562,16 @@ extension crate {
 
         public enum impl23<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == T, DropT.Value == T {
             public typealias Value = crate.copies.Tagged<T>
+
+            public static func cloneFrom(_ value: inout crate.copies.Tagged<T>, _ source: crate.copies.Tagged<T>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.copies.Tagged<T>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.copies.Tagged<T>._drop(dropped, DropT.self)
+                }
+                try dropping(held)
+            }
 
             public static func clone(_ this: crate.copies.Tagged<T>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Tagged<T> {
                 return try Self.clone(this)

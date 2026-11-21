@@ -123,35 +123,37 @@ extension crate {
         }
 
         public static func parse(_ label: RydshiftMirror.Str, _ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.held_in_island.Cell, RydshiftMirror.RustString> {
-            let value_1: RydshiftMirror.RustResult<Swift.Int64, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int64>.fromStr(text)
+            let value_2: RydshiftMirror.RustResult<Swift.Int64, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int64>.fromStr(text)
             let label_1: RydshiftMirror.Str = label
-            let operand: Swift.Optional<RydshiftMirror.RustResult<crate.held_in_island.Cell, RydshiftMirror.ParseIntError>> = .`some`(try value_1.map({ (value: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
+            let value_1 = { (value: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
                 return try crate.held_in_island.Cell.new(label_1, value)
-            }))
+            }
+            let operand: Swift.Optional<RydshiftMirror.RustResult<crate.held_in_island.Cell, RydshiftMirror.ParseIntError>> = .`some`(try value_2.map(value_1))
             return try operand!.mapErr({ (error: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                var value_2: RydshiftMirror.RustString
-                var value_3: RydshiftMirror.Arguments
+                var value_3: RydshiftMirror.RustString
+                var value_4: RydshiftMirror.Arguments
                 let args: (RydshiftMirror.Str, RydshiftMirror.ParseIntError) = (text, error)
-                let value_4: RydshiftMirror.Str = args.0
-                let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Str.Display.fmt(value_4, formatter)
+                let value_5: RydshiftMirror.Str = args.0
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_5, formatter)
                 })
-                let value_5: RydshiftMirror.ParseIntError = args.1
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_6, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.ParseIntError.Display.fmt(value_5, formatter_1)
+                let value_6: RydshiftMirror.ParseIntError = args.1
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.ParseIntError.Display.fmt(value_6, formatter_1)
                 })]
-                value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("`"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("` is no number: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                value_2 = try RydshiftMirror.RustString.format(value_3)
-                return value_2
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("`"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("` is no number: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value_3 = try RydshiftMirror.RustString.format(value_4)
+                return value_3
             })
         }
 
         public static func holding(_ label: RydshiftMirror.Str, _ value: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.held_in_island.Cell> {
-            let value_1: Swift.Bool = value != (0 as Swift.Int64)
+            let value_2: Swift.Bool = value != (0 as Swift.Int64)
             let label_1: RydshiftMirror.Str = label
-            return try value_1.then({ () throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
+            let value_1 = { () throws(RydshiftMirror.Panic) -> crate.held_in_island.Cell in
                 return try crate.held_in_island.Cell.new(label_1, value)
-            })
+            }
+            return try value_2.then(value_1)
         }
 
         public static func total(_ cells: Swift.ArraySlice<crate.held_in_island.Cell>) throws(RydshiftMirror.Panic) -> Swift.Int64 {
@@ -247,6 +249,16 @@ extension crate {
 
         public enum impl7: RydshiftMirror.CloneWitness {
             public typealias Value = crate.held_in_island.Text
+
+            public static func cloneFrom(_ value: inout crate.held_in_island.Text, _ source: crate.held_in_island.Text, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.held_in_island.Text) throws(RydshiftMirror.Panic) -> () in
+                    try crate.held_in_island.Text._drop(dropped)
+                }
+                try dropping(held)
+            }
 
             public static func clone(_ this: crate.held_in_island.Text, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.held_in_island.Text {
                 return try Self.clone(this)

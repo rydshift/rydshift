@@ -34,6 +34,16 @@ extension crate {
         public enum impl0<I, J, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.CloneWitness, DropI: RydshiftMirror.DropGlue, DropJ: RydshiftMirror.DropGlue, _Projected0, _Projected1, _DropProjected0: RydshiftMirror.DropGlue, _DropProjected1: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness2.Value == I, Witness3.Value == J, DropI.Value == I, DropJ.Value == J, _DropProjected0.Value == _Projected0, _DropProjected1.Value == _Projected1 {
             public typealias Value = crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1>
 
+            public static func cloneFrom(_ value: inout crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1>, _ source: crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1>._drop(dropped, DropI.self, DropJ.self, _DropProjected0.self, _DropProjected1.self)
+                }
+                try dropping(held)
+            }
+
             public static func clone(_ this: crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.fields_and_names.Interleave<I, J, _Projected0, _Projected1> {
                 return try Self.clone(this)
             }
@@ -1091,15 +1101,16 @@ extension crate {
             let err: RydshiftMirror.Str = RydshiftMirror.Str("no digits")
             let `some`: Swift.Optional<Swift.UInt> = Swift.Optional<Swift.UInt>.`some`(ok)
             let panic: Swift.Int32 = (2 as Swift.Int32)
-            let value: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int32>.fromStr(input)
+            let value_1: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int32>.fromStr(input)
             let err_1: RydshiftMirror.Str = err
-            let value_1: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> = try value.mapErr({ (ignored: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+            let value = { (ignored: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                 return RydshiftMirror.RustString(err_1)
-            })
-            if !value_1.isOk {
-                return .err(value_1.errValue)
             }
-            let parsed: Swift.Int32 = value_1.okValue
+            let value_2: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> = try value_1.mapErr(value)
+            if !value_2.isOk {
+                return .err(value_2.errValue)
+            }
+            let parsed: Swift.Int32 = value_2.okValue
             let total: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(parsed, panic, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (213 as Swift.UInt32), column: (17 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.tryFrom(`some`.unwrapOr((0 as Swift.UInt))).unwrapOr((0 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (213 as Swift.UInt32), column: (17 as Swift.UInt32)))
             return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(total)
         }

@@ -583,7 +583,7 @@ function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustString[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustString[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_29556), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_29620), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -1851,7 +1851,7 @@ function sources(): undefined {
 					] satisfies number[];
 					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite15);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_30666, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_30730, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -2687,15 +2687,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_29556: {
+const pointed$[crate]_29620: {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: RustString): string => {
 	return argument0_.text;
 };
-Island.registerValue("[crate]:29556", pointed$[crate]_29556);
-const pointed$[crate]_30666: {
+Island.registerValue("[crate]:29620", pointed$[crate]_29620);
+const pointed$[crate]_30730: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:30666", pointed$[crate]_30666);
+Island.registerValue("[crate]:30730", pointed$[crate]_30730);

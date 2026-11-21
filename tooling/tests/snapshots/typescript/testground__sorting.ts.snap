@@ -331,7 +331,7 @@ function scrambled(count: number, modulus: number): number[] {
 	});
 }
 function compared(count: number, modulus: number): Compared[] {
-	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$[crate]_198691), void 0, {
+	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$[crate]_199813), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -630,7 +630,7 @@ function orders(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$[crate]_199061), void 0, {
+	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$[crate]_200183), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -933,7 +933,7 @@ function orders(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_199353), void 0, {
+	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_200475), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2681,7 +2681,7 @@ function generic(): undefined {
 			print(v11);
 			const sort: {
 				"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
-			}["call"] = pointed$[crate]_200427;
+			}["call"] = pointed$[crate]_201549;
 			let v12!: Arguments;
 			const args23: [[Compared, number][]] = [sort(Vec.made([
 				[{ 0: 2 } satisfies Compared, 1] satisfies [Compared, number],
@@ -2710,7 +2710,7 @@ function generic(): undefined {
 			}]);
 			print(v12);
 			let v13!: Arguments;
-			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$[crate]_200479), void 0, {
+			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$[crate]_201601), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -3166,25 +3166,25 @@ export function impl22<T>(dictionary1: {
 	};
 	return record4;
 }
-const pointed$[crate]_198691: {
+const pointed$[crate]_199813: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Compared;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:198691", pointed$[crate]_198691);
-const pointed$[crate]_199061: {
+Island.registerValue("[crate]:199813", pointed$[crate]_199813);
+const pointed$[crate]_200183: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Cell<number>;
 }["call"] = (argument0_: number): Cell<number> => {
 	return Cell.new(argument0_);
 };
-Island.registerValue("[crate]:199061", pointed$[crate]_199061);
-const pointed$[crate]_199353: {
+Island.registerValue("[crate]:200183", pointed$[crate]_200183);
+const pointed$[crate]_200475: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Compared;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:199353", pointed$[crate]_199353);
-const pointed$[crate]_200427: {
+Island.registerValue("[crate]:200475", pointed$[crate]_200475);
+const pointed$[crate]_201549: {
 	"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
 }["call"] = (argument0: [Compared, number][]): [Compared, number][] => {
 	return sorted<[Compared, number]>(argument0, Tuple.Ord<[Compared, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Compared, number]>([impl4, U8.PartialOrd]), {
@@ -3206,8 +3206,8 @@ const pointed$[crate]_200427: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:200427", pointed$[crate]_200427);
-const pointed$[crate]_200479: {
+Island.registerValue("[crate]:201549", pointed$[crate]_201549);
+const pointed$[crate]_201601: {
 	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0: number[]): number[] => {
 	return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
@@ -3223,4 +3223,4 @@ const pointed$[crate]_200479: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:200479", pointed$[crate]_200479);
+Island.registerValue("[crate]:201601", pointed$[crate]_201601);

@@ -12,36 +12,38 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         let atomic_1: RydshiftMirror.RustAtomic<T> = atomic
-                        try RydshiftMirror.Threads.scope({ (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> () in
+                        let value_4 = { (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> () in
                             let value = (0 as Swift.UInt32)
                             let value_1 = threads
                             var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value, value_1)
                             block: while let ignored: Swift.UInt32 = next {
                                 next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(ignored, value_1)
                                 do {
-                                    let value_2: RydshiftMirror.ThreadScope = scope
+                                    let value_3: RydshiftMirror.ThreadScope = scope
                                     let atomic_2: RydshiftMirror.RustAtomic<T> = atomic_1
-                                    let discarded: RydshiftMirror.ScopedJoinHandle<()> = try value_2.spawn({ () throws(RydshiftMirror.Panic) -> () in
+                                    let value_2 = { () throws(RydshiftMirror.Panic) -> () in
                                         let operand: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.RustAtomic<T>, RydshiftMirror.Location, RydshiftMirror.Location, ()>> = .`some`(bump)
                                         try operand!.call(atomic_2, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (129 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                                         return
-                                    }, drop: nil)
+                                    }
+                                    let discarded: RydshiftMirror.ScopedJoinHandle<()> = try value_3.spawn(value_2, drop: nil)
                                     discarded.drop()
                                 }
                             }
                             return
-                        }, drop: nil, at: RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        }
+                        try RydshiftMirror.Threads.scope(value_4, drop: nil, at: RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                     do {
-                        var value_3: RydshiftMirror.Arguments
+                        var value_5: RydshiftMirror.Arguments
                         let operand_1: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.RustAtomic<T>, RydshiftMirror.Location, RydshiftMirror.Location, T>> = .`some`(load)
                         let args: RydshiftMirror.Tuple1<T> = RydshiftMirror.Tuple1(try operand_1!.call(atomic, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (132 as Swift.UInt32), column: (29 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        let value_4: T = Witness4.copy(args._0)
+                        let value_6: T = Witness4.copy(args._0)
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try Witness6.fmt(value_4, formatter)
+                            return try Witness6.fmt(value_6, formatter)
                         })]
-                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("bumped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                        try RydshiftMirror.Io.print(value_3)
+                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("bumped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_5)
                     }
                     if RydshiftMirror.Live.holds(live_load) {
                         live_load = false
@@ -268,18 +270,18 @@ extension crate {
                         let counter_1: crate.wide_atomic_ops.Counter<Witness3._Associated4_Held> = counter
                         let first_1: RydshiftMirror.RustAtomic<Witness3._Associated4_Held> = first
                         let second_1: RydshiftMirror.RustAtomic<Witness3._Associated4_Held> = second
-                        try RydshiftMirror.Threads.scope({ (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> () in
+                        let value_5 = { (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> () in
                             let value_1 = (0 as Swift.UInt32)
                             let value_2 = threads
                             var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_1, value_2)
                             block: while let ignored: Swift.UInt32 = next {
                                 next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(ignored, value_2)
                                 do {
-                                    let value_3: RydshiftMirror.ThreadScope = scope
+                                    let value_4: RydshiftMirror.ThreadScope = scope
                                     let counter_2: crate.wide_atomic_ops.Counter<Witness3._Associated4_Held> = counter_1
                                     let first_2: RydshiftMirror.RustAtomic<Witness3._Associated4_Held> = first_1
                                     let second_2: RydshiftMirror.RustAtomic<Witness3._Associated4_Held> = second_1
-                                    let discarded: RydshiftMirror.ScopedJoinHandle<()> = try value_3.spawn({ () throws(RydshiftMirror.Panic) -> () in
+                                    let value_3 = { () throws(RydshiftMirror.Panic) -> () in
                                         do {
                                             let operand: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.RustAtomic<Witness3._Associated4_Held>, RydshiftMirror.Location, RydshiftMirror.Location, ()>> = .`some`(bump)
                                             try operand!.call(counter_2.value, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
@@ -293,35 +295,37 @@ extension crate {
                                             try operand_2!.call(second_2, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (172 as Swift.UInt32), column: (17 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                                         }
                                         return
-                                    }, drop: nil)
+                                    }
+                                    let discarded: RydshiftMirror.ScopedJoinHandle<()> = try value_4.spawn(value_3, drop: nil)
                                     discarded.drop()
                                 }
                             }
                             return
-                        }, drop: nil, at: RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (167 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        }
+                        try RydshiftMirror.Threads.scope(value_5, drop: nil, at: RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (167 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                     do {
-                        var value_4: RydshiftMirror.Arguments
+                        var value_6: RydshiftMirror.Arguments
                         let operand_3: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.RustAtomic<Witness3._Associated4_Held>, RydshiftMirror.Location, RydshiftMirror.Location, Witness3._Associated4_Held>> = .`some`(load)
-                        let value_5: Witness3._Associated4_Held = try operand_3!.call(counter.value, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (178 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let value_7: Witness3._Associated4_Held = try operand_3!.call(counter.value, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (178 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                         let operand_4: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.RustAtomic<Witness3._Associated4_Held>, RydshiftMirror.Location, RydshiftMirror.Location, Witness3._Associated4_Held>> = .`some`(load)
-                        let value_6: Witness3._Associated4_Held = try operand_4!.call(first, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (179 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let value_8: Witness3._Associated4_Held = try operand_4!.call(first, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (179 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                         let operand_5: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.RustAtomic<Witness3._Associated4_Held>, RydshiftMirror.Location, RydshiftMirror.Location, Witness3._Associated4_Held>> = .`some`(load)
-                        let args: (Witness3._Associated4_Held, Witness3._Associated4_Held, Witness3._Associated4_Held) = (value_5, value_6, try operand_5!.call(second, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (180 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        let value_7: Witness3._Associated4_Held = Witness3._Associated4_HeldBound0.copy(args.0)
-                        let value_9: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try Witness3._Associated4_HeldBound2.fmt(value_7, formatter)
+                        let args: (Witness3._Associated4_Held, Witness3._Associated4_Held, Witness3._Associated4_Held) = (value_7, value_8, try operand_5!.call(second, RydshiftMirror.Location(file: "tooling/testground/wide_atomics/src/wide_atomic_ops.rs", line: (180 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        let value_9: Witness3._Associated4_Held = Witness3._Associated4_HeldBound0.copy(args.0)
+                        let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness3._Associated4_HeldBound2.fmt(value_9, formatter)
                         })
-                        let value_8: Witness3._Associated4_Held = Witness3._Associated4_HeldBound0.copy(args.1)
-                        let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try Witness3._Associated4_HeldBound2.fmt(value_8, formatter_1)
+                        let value_10: Witness3._Associated4_Held = Witness3._Associated4_HeldBound0.copy(args.1)
+                        let value_13: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness3._Associated4_HeldBound2.fmt(value_10, formatter_1)
                         })
-                        let value_10: Witness3._Associated4_Held = Witness3._Associated4_HeldBound0.copy(args.2)
-                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_9, value_11, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try Witness3._Associated4_HeldBound2.fmt(value_10, formatter_2)
+                        let value_12: Witness3._Associated4_Held = Witness3._Associated4_HeldBound0.copy(args.2)
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_11, value_13, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness3._Associated4_HeldBound2.fmt(value_12, formatter_2)
                         })]
-                        value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("holder "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                        try RydshiftMirror.Io.print(value_4)
+                        value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("holder "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_6)
                     }
                     if RydshiftMirror.Live.holds(live_load) {
                         live_load = false

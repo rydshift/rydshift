@@ -276,7 +276,9 @@ extension crate {
                     try RydshiftMirror.VecDeque<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.VecDeque<Swift.Int32> in
                         return value_45
                     }, set: { (written_2: RydshiftMirror.VecDeque<Swift.Int32>) -> () in
-                        _ = value_45.replace(with: written_2)
+                        if written_2 !== value_45 {
+                            _ = value_45.replace(with: written_2)
+                        }
                     }), temporary_4, at: RydshiftMirror.Location(file: "tooling/testground/src/collect_sources.rs", line: (103 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = try RydshiftMirror.BinaryHeap<Swift.Int32>.withCapacity((16 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
@@ -287,14 +289,18 @@ extension crate {
                     try RydshiftMirror.BinaryHeap<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.BinaryHeap<Swift.Int32> in
                         return value_46
                     }, set: { (written_3: RydshiftMirror.BinaryHeap<Swift.Int32>) -> () in
-                        _ = value_46.replace(with: written_3)
+                        if written_3 !== value_46 {
+                            _ = value_46.replace(with: written_3)
+                        }
                     }), temporary_5, at: RydshiftMirror.Location(file: "tooling/testground/src/collect_sources.rs", line: (106 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 }
                 let cell: RydshiftMirror.RefCell<crate.collect_sources.CloneCounter> = RydshiftMirror.RefCell<crate.collect_sources.CloneCounter>(crate.collect_sources.CloneCounter((1 as Swift.UInt8)))
                 try RydshiftMirror.RefCell<crate.collect_sources.CloneCounter>.Clone<crate.collect_sources.impl2>.cloneFrom(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefCell<crate.collect_sources.CloneCounter> in
                     return cell
                 }, set: { (written_4: RydshiftMirror.RefCell<crate.collect_sources.CloneCounter>) -> () in
-                    _ = cell.replace(with: written_4)
+                    if written_4 !== cell {
+                        _ = cell.replace(with: written_4)
+                    }
                 }), RydshiftMirror.RefCell<crate.collect_sources.CloneCounter>(crate.collect_sources.CloneCounter((4 as Swift.UInt8))), at: RydshiftMirror.Location(file: "tooling/testground/src/collect_sources.rs", line: (108 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 do {
                     var value_47: RydshiftMirror.Arguments
@@ -479,13 +485,14 @@ extension crate {
             let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`(RydshiftMirror.Elements([(5 as Swift.UInt32), (2 as Swift.UInt32), (7 as Swift.UInt32), (2 as Swift.UInt32), (9 as Swift.UInt32), (4 as Swift.UInt32)], .positional))
             let operand_1: Swift.Optional<RydshiftMirror.ZipIter<Swift.UInt32, Swift.UInt8>> = .`some`(try operand!.zip(RydshiftMirror.RustRangeFrom<Swift.UInt8>((0 as Swift.UInt8), RydshiftMirror.OverflowChecks.checked)))
             let stop_1: Swift.UInt8 = stop
-            return operand_1!.map({ (parameter: (Swift.UInt32, Swift.UInt8)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt32, crate.kit.Tick)> in
+            let value_1 = { (parameter: (Swift.UInt32, Swift.UInt8)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt32, crate.kit.Tick)> in
                 let key: Swift.UInt32 = parameter.0
                 let value: Swift.UInt8 = parameter.1
                 return try (value != stop_1).then({ () throws(RydshiftMirror.Panic) -> (Swift.UInt32, crate.kit.Tick) in
                     return (key, crate.kit.Tick(value))
                 })
-            }).dropping({ (dropped: Swift.Optional<(Swift.UInt32, crate.kit.Tick)>) throws(RydshiftMirror.Panic) -> () in
+            }
+            return operand_1!.map(value_1).dropping({ (dropped: Swift.Optional<(Swift.UInt32, crate.kit.Tick)>) throws(RydshiftMirror.Panic) -> () in
                 if case .`some`(let payload) = dropped {
                     try crate.kit.Tick._drop(payload.1)
                 }
