@@ -67,6 +67,13 @@ fn bound_sides(trait_item: &Trait, bound: &TraitRef) -> Sides {
     }
 }
 
+/// A forwarder the module declares: its index, its declaration, and whether it makes new values.
+pub(crate) struct Forwarder {
+    index: usize,
+    declaration: Declaration,
+    makes: bool,
+}
+
 /// The name of the module's forwarder it declared `index`th.
 fn forwarder_name(index: usize) -> String {
     format!("ProgramForwarded{index}")
@@ -365,7 +372,9 @@ impl<'ir> SwiftCodegen<'ir> {
             .iter()
             .find(|(forwarded, _)| *forwarded == symbol)
         {
-            return known.as_ref().map(|(index, _, makes)| (*index, *makes));
+            return known
+                .as_ref()
+                .map(|forwarder| (forwarder.index, forwarder.makes));
         }
         let trait_item = self.context.index.trait_item(symbol)?;
         let own = own_bound(trait_item)?;
@@ -384,8 +393,15 @@ impl<'ir> SwiftCodegen<'ir> {
         let entry = forwarders
             .iter_mut()
             .find(|(forwarded, _)| *forwarded == symbol)?;
-        entry.1 = made.map(|(declaration, makes)| (index, declaration, makes));
-        entry.1.as_ref().map(|(index, _, makes)| (*index, *makes))
+        entry.1 = made.map(|(declaration, makes)| Forwarder {
+            index,
+            declaration,
+            makes,
+        });
+        entry
+            .1
+            .as_ref()
+            .map(|forwarder| (forwarder.index, forwarder.makes))
     }
 
     /// The forwarders the module declares.
@@ -393,7 +409,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.program_forwarders
             .take()
             .into_iter()
-            .filter_map(|(_, made)| made.map(|(_, declaration, _)| declaration))
+            .filter_map(|(_, made)| made.map(|forwarder| forwarder.declaration))
             .collect()
     }
 }

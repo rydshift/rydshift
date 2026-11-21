@@ -22,6 +22,8 @@ use crate::swift::{
     Requirement, Statement, Type,
 };
 
+mod cloning;
+
 /// The methods of `Ord` an impl may write, each with the parameters generic code hands it beside
 /// its receiver, and the form generic code of values with glue asks.
 const CHOICES: [(&str, &[&str], &str); 3] = [
@@ -157,76 +159,6 @@ impl SwiftCodegen<'_> {
             TraitId::Std(_) | TraitId::User(_) => {}
         }
         Some(members)
-    }
-
-    /// `CloneWitness.cloneFrom` of an impl that writes none, of a type with glue: the clone of the
-    /// source in the place, and what the place held dropped.
-    fn clone_from_member(&self, implementation: &Impl, place: SpanId) -> Option<Declaration> {
-        let value_type = self.swift_type(&implementation.self_ty, Some(place))?;
-        let glue = self.dropping_closure(&implementation.self_ty, place)?;
-        let param = |name: &str, label: Option<&str>, ty: Type, inout: bool| Param {
-            escaping: true,
-            label: label.map(str::to_owned),
-            name: name.to_owned(),
-            ty,
-            inout,
-        };
-        let made = Expression::name("Self")
-            .member("clone")
-            .call_with(vec![
-                Argument::unlabelled(Expression::name("source")),
-                Argument {
-                    label: Some("at".to_owned()),
-                    value: Expression::name("location"),
-                },
-            ])
-            .tried();
-        Some(Declaration::Function(SwiftFunction {
-            name: "cloneFrom".to_owned(),
-            is_static: true,
-            generics: Vec::new(),
-            params: vec![
-                param("value", None, value_type.clone(), true),
-                param("source", None, value_type.clone(), false),
-                param(
-                    "location",
-                    Some("at"),
-                    Runtime::Location.ty(Vec::new()),
-                    false,
-                ),
-            ],
-            throws: Some(panics()),
-            output: Type::unit(),
-            requirements: Vec::new(),
-            body: Some(vec![
-                Statement::Let {
-                    name: "made".to_owned(),
-                    ty: None,
-                    value: Some(made),
-                },
-                Statement::Let {
-                    name: "held".to_owned(),
-                    ty: None,
-                    value: Some(Expression::name("value")),
-                },
-                Statement::Assign {
-                    target: Expression::name("value"),
-                    value: Expression::name("made"),
-                },
-                // Bound first: a closure on a line of its own is a trailing closure of the line
-                // before.
-                Statement::Let {
-                    name: "dropping".to_owned(),
-                    ty: None,
-                    value: Some(glue),
-                },
-                Statement::Expression(
-                    Expression::name("dropping")
-                        .call(vec![Expression::name("held")])
-                        .tried(),
-                ),
-            ]),
-        }))
     }
 
     /// `CopyWitness.copy` for a derived impl, rebuilding every field whose bound's witness may

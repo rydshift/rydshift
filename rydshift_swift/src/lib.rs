@@ -236,7 +236,7 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) program_forwarders: RefCell<
         Vec<(
             rydshift_ir::symbol::SymbolId,
-            Option<(usize, Declaration, bool)>,
+            Option<items::traits::forwarder::Forwarder>,
         )>,
     >,
     /// Async state-machine declarations made while lowering functions of this module.
