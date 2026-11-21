@@ -4,8 +4,8 @@
 // what it changes stays with the value (`OwningProgram.swift`).
 
 /// The `io::Write` of the program's value a function generic code holds was made of.
-public struct ProgramIoWrite<Written: IoWriteWitness, each Argument, Output>: IoWriteWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramIoWrite<Written: IoWriteWitness, Held: ProgramHolder>: IoWriteWitness {
+    public typealias Value = Held
 
     static func held(_ writer: MutRef<Value>) -> MutRef<Written.Value> {
         writer.value.programPlace(Written.Value.self)
@@ -51,8 +51,8 @@ public struct ProgramIoWrite<Written: IoWriteWitness, each Argument, Output>: Io
 }
 
 /// The `io::Read` of the program's value a function generic code holds was made of.
-public struct ProgramIoRead<Read: IoReadWitness, each Argument, Output>: IoReadWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramIoRead<Read: IoReadWitness, Held: ProgramHolder>: IoReadWitness {
+    public typealias Value = Held
 
     static func held(_ reader: MutRef<Value>) -> MutRef<Read.Value> {
         reader.value.programPlace(Read.Value.self)
@@ -100,9 +100,9 @@ public struct ProgramIoRead<Read: IoReadWitness, each Argument, Output>: IoReadW
 }
 
 /// The `io::BufRead` of the program's value a function generic code holds was made of.
-public struct ProgramIoBufRead<Buffered: IoBufReadWitness, each Argument, Output>: IoBufReadWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
-    public typealias Bound0 = ProgramIoRead<Buffered.Bound0, repeat each Argument, Output>
+public struct ProgramIoBufRead<Buffered: IoBufReadWitness, Held: ProgramHolder>: IoBufReadWitness {
+    public typealias Value = Held
+    public typealias Bound0 = ProgramIoRead<Buffered.Bound0, Held>
 
     static func held(_ reader: MutRef<Value>) -> MutRef<Buffered.Value> {
         reader.value.programPlace(Buffered.Value.self)
