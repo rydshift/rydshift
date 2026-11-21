@@ -8,7 +8,7 @@ use oxc_span::SPAN;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::names::value_case;
@@ -48,7 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let remake = self.callable_remake(held, call, span);
         let remaking = self
-            .remaking_members(proof.trait_ref.trait_id)
+            .remaking_members(proof, held)
             .into_iter()
             .map(|member| js.string(&member));
         // The record reads what the function holds, so it is the function's record, which its
@@ -64,23 +64,50 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// The members of the record of `trait_id` that make a value of its `Self`.
-    fn remaking_members(&self, trait_id: TraitId) -> Vec<String> {
-        match trait_id {
-            TraitId::Std(StdTrait::Clone) => vec![TraitMethod::Clone.as_str().to_owned()],
-            TraitId::Std(StdTrait::Default) => vec![TraitMethod::Default.as_str().to_owned()],
-            TraitId::Std(_) => Vec::new(),
-            TraitId::User(_) => self
-                .index
-                .user_trait(trait_id)
-                .into_iter()
-                .flat_map(|trait_item| &trait_item.methods)
-                .filter(|method| {
-                    matches!(&method.output, Type::Parameter(parameter) if parameter.is_self)
+    /// The members of the record `proof` proves for `held`, a type of the program's, that make a
+    /// value of it: a clone, a default, a conversion into it, a sum or a product of it, and an
+    /// operator whose impl gives it as its output.
+    fn remaking_members(&self, proof: &Proof, held: &Type) -> Vec<String> {
+        let trait_id = proof.trait_ref.trait_id;
+        let gives_held = || {
+            let ProofSource::Local(symbol) = proof.source else {
+                return false;
+            };
+            self.index
+                .implementation_of(symbol)
+                .is_some_and(|implementation| {
+                    implementation.associated_types.iter().any(|associated| {
+                        associated.id == AssociatedTypeId::Std(StdAssociatedType::Output)
+                            && associated.ty == *held
+                    })
                 })
-                .filter_map(|method| self.krate.symbols.get(method.symbol))
-                .map(|symbol| value_case(&symbol.name))
-                .collect(),
-        }
+        };
+        let made = match trait_id {
+            TraitId::Std(StdTrait::Clone) => Some(TraitMethod::Clone),
+            TraitId::Std(StdTrait::Default) => Some(TraitMethod::Default),
+            TraitId::Std(StdTrait::From) => Some(TraitMethod::From),
+            TraitId::Std(StdTrait::FromIterator) => Some(TraitMethod::FromIter),
+            TraitId::Std(StdTrait::Sum) => Some(TraitMethod::Sum),
+            TraitId::Std(StdTrait::Product) => Some(TraitMethod::Product),
+            TraitId::Std(StdTrait::Binary(op)) if gives_held() => TraitMethod::of_binary(op),
+            TraitId::Std(StdTrait::Unary(op)) if gives_held() => Some(TraitMethod::of_unary(op)),
+            TraitId::Std(_) => None,
+            TraitId::User(_) => {
+                return self
+                    .index
+                    .user_trait(trait_id)
+                    .into_iter()
+                    .flat_map(|trait_item| &trait_item.methods)
+                    .filter(|method| {
+                        matches!(&method.output, Type::Parameter(parameter) if parameter.is_self)
+                    })
+                    .filter_map(|method| self.krate.symbols.get(method.symbol))
+                    .map(|symbol| value_case(&symbol.name))
+                    .collect();
+            }
+        };
+        made.map(|method| method.as_str().to_owned())
+            .into_iter()
+            .collect()
     }
 }

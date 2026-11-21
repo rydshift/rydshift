@@ -26,6 +26,7 @@ use super::super::names::Positional;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::option_result::OptionResultMethod;
+use crate::calls::records::members::runtime_dictionary;
 use crate::index_number;
 
 /// A call of generic code, and the generics that declare what it takes.
@@ -92,9 +93,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             })
             .collect();
-        let handed = self
-            .js
-            .array((0..taken.len()).map(|index| self.js.ident(&Positional::Argument.name(index))));
+        // What it is called with is Rust's tuple of it, and the unit where it takes nothing.
+        let handed = if taken.is_empty() {
+            self.js.undefined()
+        } else {
+            self.js.array(
+                (0..taken.len()).map(|index| self.js.ident(&Positional::Argument.name(index))),
+            )
+        };
         let made = self.temp("callable");
         // A call by `FnOnce` takes the value, which the function holds no more after it.
         let receiver = if method == "call_once" {
@@ -105,9 +111,17 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.js.ident(&held_value)
         };
-        let called = self
-            .js
-            .call(self.symbol(function.symbol, span), [receiver, handed]);
+        // A generic impl's method is handed the record of each of its bounds, which the proof
+        // that selected it proves.
+        let mut values = vec![receiver, handed];
+        values.extend(
+            proof
+                .nested
+                .iter()
+                .filter(|nested| runtime_dictionary(nested.trait_ref.trait_id))
+                .filter_map(|nested| self.trait_record(nested, span)),
+        );
+        let called = self.js.call(self.symbol(function.symbol, span), values);
         // What generic code gives back of it is the value again, and what it drops of it the
         // value, by the value's own glue.
         let mut made_of = vec![
@@ -221,6 +235,9 @@ impl<'a> TsCodegen<'_, 'a> {
         ) = (declared, actual)
         {
             if self.callable_parameter_type(pointee, parent, own).is_some() {
+                if *mutable {
+                    return self.lent_program_callable(value, actual, made, call, span);
+                }
                 return self.program_callable(value, actual, call, span);
             }
             return self.lent_callables(

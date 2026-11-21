@@ -5,6 +5,7 @@
 //! between.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
+use rydshift_ir::call::Call;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -107,6 +108,62 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         self.lent_restores.borrow_mut().extend(back);
         js.ident(&lent)
+    }
+
+    /// `value`, a mutable borrow of type `borrow` of a value of the program's of type `made`,
+    /// which the callee takes as a function: a reference that reads the function of what the
+    /// caller's place holds as it is read, and writes the value a function written through it was
+    /// made of to that place.
+    pub(super) fn lent_program_callable(
+        &self,
+        value: JsExpression<'a>,
+        borrow: &Type,
+        made: &Type,
+        call: &Call,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let lent = self.spill("lent", value, borrow);
+        let current = self.temp("current");
+        let making = self.collect(|| {
+            let function = self.program_callable(js.ident(&current), made, call, span);
+            self.push(js.ret(Some(function)));
+        });
+        let make = js.arrow(
+            vec![JsParam {
+                name: current,
+                ty: Some(self.compile_type(made)),
+                optional: false,
+            }],
+            None,
+            making,
+        );
+        let read = js.arrow_expr(
+            Vec::new(),
+            js.call(
+                make,
+                [js.call(self.runtime(RuntimeValue::Deref), [js.ident(&lent)])],
+            ),
+        );
+        let written = self.temp("written");
+        let write = js.arrow_expr(
+            vec![JsParam {
+                name: written.clone(),
+                ty: None,
+                optional: false,
+            }],
+            js.call(
+                self.runtime(RuntimeValue::AssignThrough),
+                [
+                    js.ident(&lent),
+                    js.call(
+                        self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldBy.as_str()),
+                        [js.ident(&written)],
+                    ),
+                ],
+            ),
+        );
+        js.call(self.runtime(RuntimeValue::Ref), [read, write])
     }
 
     /// `called`, a call of type `output` whose arguments lent `restores` turned: what they lent
