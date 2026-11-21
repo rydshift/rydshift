@@ -85,6 +85,11 @@ extension LinkedList {
             throws(Panic)
         {
             let list = value
+            // What it holds past the source's length is split off first and dropped front to
+            // back, as the list Rust splits off is.
+            if list.len > source.len {
+                try list.splitOff(source.len).drop(Glue.drop)
+            }
             var node = list.head
             var from = source.head
             while let held = node, let opposite = from {
@@ -92,9 +97,6 @@ extension LinkedList {
                     &held.element, opposite.element, at: StdLocations.current.collections.linkedListCloneFromElement)
                 node = held.next
                 from = opposite.next
-            }
-            while list.len > source.len {
-                if let popped = list.popBack() { try Glue.drop(popped) }
             }
             var rest: [T] = []
             while let opposite = from {

@@ -30,3 +30,10 @@ import Testing
     #expect(string.capacity == 3)
     #expect(string.intoBytes().capacity == 3)
 }
+
+@Test func anArrayOfStrsReservesForAllOfThemAtOnce() throws {
+    let pieces = try RustString.withCapacity(3)
+    try pieces.extendStrArray([Str("abcd"), Str("efghijklm"), Str("n")])
+    #expect(pieces.capacity == 14)
+    #expect(pieces.bytes == Array("abcdefghijklmn".utf8))
+}

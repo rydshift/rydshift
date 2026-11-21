@@ -91,6 +91,18 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
         let mut members = Vec::new();
+        // A `clone_from` the impl leaves to the trait is `*self = source.clone()`, which drops
+        // what the place held: the witness's own where the type has glue, as code generic over
+        // the bound, a collection's `clone_from` among it, calls it.
+        let clones_from_by_default = trait_id == TraitId::Std(StdTrait::Clone)
+            && !implementation
+                .functions
+                .iter()
+                .any(|function| self.symbol_name(function.symbol).as_deref() == Some("clone_from"))
+            && self.has_glue(&implementation.self_ty, place)?;
+        if clones_from_by_default {
+            members.push(self.clone_from_member(implementation, place)?);
+        }
         match trait_id {
             TraitId::Std(StdTrait::Copy) => {
                 members.push(self.copy_member(implementation, place)?);
@@ -145,6 +157,76 @@ impl SwiftCodegen<'_> {
             TraitId::Std(_) | TraitId::User(_) => {}
         }
         Some(members)
+    }
+
+    /// `CloneWitness.cloneFrom` of an impl that writes none, of a type with glue: the clone of the
+    /// source in the place, and what the place held dropped.
+    fn clone_from_member(&self, implementation: &Impl, place: SpanId) -> Option<Declaration> {
+        let value_type = self.swift_type(&implementation.self_ty, Some(place))?;
+        let glue = self.dropping_closure(&implementation.self_ty, place)?;
+        let param = |name: &str, label: Option<&str>, ty: Type, inout: bool| Param {
+            escaping: true,
+            label: label.map(str::to_owned),
+            name: name.to_owned(),
+            ty,
+            inout,
+        };
+        let made = Expression::name("Self")
+            .member("clone")
+            .call_with(vec![
+                Argument::unlabelled(Expression::name("source")),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: Expression::name("location"),
+                },
+            ])
+            .tried();
+        Some(Declaration::Function(SwiftFunction {
+            name: "cloneFrom".to_owned(),
+            is_static: true,
+            generics: Vec::new(),
+            params: vec![
+                param("value", None, value_type.clone(), true),
+                param("source", None, value_type.clone(), false),
+                param(
+                    "location",
+                    Some("at"),
+                    Runtime::Location.ty(Vec::new()),
+                    false,
+                ),
+            ],
+            throws: Some(panics()),
+            output: Type::unit(),
+            requirements: Vec::new(),
+            body: Some(vec![
+                Statement::Let {
+                    name: "made".to_owned(),
+                    ty: None,
+                    value: Some(made),
+                },
+                Statement::Let {
+                    name: "held".to_owned(),
+                    ty: None,
+                    value: Some(Expression::name("value")),
+                },
+                Statement::Assign {
+                    target: Expression::name("value"),
+                    value: Expression::name("made"),
+                },
+                // Bound first: a closure on a line of its own is a trailing closure of the line
+                // before.
+                Statement::Let {
+                    name: "dropping".to_owned(),
+                    ty: None,
+                    value: Some(glue),
+                },
+                Statement::Expression(
+                    Expression::name("dropping")
+                        .call(vec![Expression::name("held")])
+                        .tried(),
+                ),
+            ]),
+        }))
     }
 
     /// `CopyWitness.copy` for a derived impl, rebuilding every field whose bound's witness may

@@ -126,9 +126,20 @@ impl<'ir> Lowering<'ir, '_> {
             (arguments.first().map(|first| &first.ty), reference, all)
         };
         let values = std::mem::take(&mut passed_arguments.values).into_iter();
-        let counted = match held.receiver {
-            Receiver::Counted => Some(reference.clone()),
-            Receiver::Shared | Receiver::Mutable | Receiver::Passed | Receiver::Boxed => None,
+        // The `Rc` a method taking it is handed is the one the object is reached through, made
+        // once.
+        let (reference, counted) = match held.receiver {
+            Receiver::Counted => {
+                let made = if self.settled(&reference) {
+                    reference
+                } else {
+                    self.spill(reference, out)
+                };
+                (made.clone(), Some(made))
+            }
+            Receiver::Shared | Receiver::Mutable | Receiver::Passed | Receiver::Boxed => {
+                (reference, None)
+            }
         };
         let base = self.object_base(receiver, reference, span)?;
         let reached = self.supertrait_object(base, object, steps, None, span)?;

@@ -4,7 +4,7 @@
 //! one may leave early, each such operand is held from there on in an optional, which a jump's
 //! drop and a panic's empty, so neither drops it twice.
 
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::translation::Panics;
 use rydshift_ir::types::Type;
@@ -122,8 +122,10 @@ impl<'ir> Lowering<'ir, '_> {
                 out.extend(needed);
             }
             // An operand of a trait object's type is a borrow of one, which the resolver makes
-            // the object itself, and owns nothing.
+            // the object itself, and owns nothing; nor does a temporary place, which its
+            // temporary scope drops.
             if !matches!(operand.ty, Type::TraitObject(_))
+                && !matches!(operand.kind, ExpressionKind::Temporary { .. })
                 && self.module.has_glue(&operand.ty, operand.span)?
             {
                 let holder = self.fresh("operand");

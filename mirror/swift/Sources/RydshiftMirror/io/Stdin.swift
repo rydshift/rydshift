@@ -73,7 +73,7 @@ extension Io {
 
     /// `Stdin::lines`: the lines of its lock, which they hold until they are dropped.
     public static func stdinLines(_ handle: Stdin) -> IoLines<StdinLock> {
-        IoLines(StdinLock(), StdinLockBufRead.self)
+        IoLines(StdinLock(), StdinLockBufRead.self).droppingReader { (lock: StdinLock) throws(Panic) in lock.drop() }
     }
 }
 

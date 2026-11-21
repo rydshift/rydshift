@@ -325,7 +325,8 @@ pub(crate) fn mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -
     }
 }
 
-/// The `MutRef` of an object whose complete state is replaced without changing its identity.
+/// The `MutRef` of an object whose complete state is replaced without changing its identity, by
+/// another object.
 fn object_mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -> SwiftExpression {
     SwiftExpression::Call {
         callee: Box::new(Runtime::MutRef.value()),
@@ -345,11 +346,21 @@ fn object_mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -> Sw
                     params: vec![(written.clone(), ty)],
                     throws: None,
                     output: SwiftType::unit(),
-                    body: vec![Statement::Assign {
-                        target: SwiftExpression::name("_"),
-                        value: target
-                            .member("replace")
-                            .call_labelled("with", SwiftExpression::name(&written)),
+                    // What changed the object in place writes back the object itself, which it
+                    // holds already.
+                    body: vec![Statement::If {
+                        condition: SwiftExpression::Binary {
+                            operator: "!==",
+                            lhs: Box::new(SwiftExpression::name(&written)),
+                            rhs: Box::new(target.clone()),
+                        },
+                        then: vec![Statement::Assign {
+                            target: SwiftExpression::name("_"),
+                            value: target
+                                .member("replace")
+                                .call_labelled("with", SwiftExpression::name(&written)),
+                        }],
+                        otherwise: None,
                     }],
                 },
             },

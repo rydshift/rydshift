@@ -122,6 +122,18 @@ extension RustString {
         try items.drop()
     }
 
+    /// `Extend<&str>` of an array of them handed by value, which reserves for all of them at once,
+    /// their lengths summed short of overflowing.
+    public func extendStrArray(_ items: [Str]) throws(Panic) {
+        var additional: Swift.UInt = 0
+        for item in items {
+            let (sum, overflowed) = additional.addingReportingOverflow(Swift.UInt(item.bytes.count))
+            additional = overflowed ? Swift.UInt.max : sum
+        }
+        try reserve(additional)
+        for item in items { try pushStr(item) }
+    }
+
     public func extendStrings(_ items: Iter<RustString>) throws(Panic) {
         try items.owning { () throws(Panic) in
             try items.forEach({ (part: RustString) throws(Panic) in try pushStr(part.str) },

@@ -105,13 +105,23 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: an `extend` without what it extends by");
             return None;
         };
-        let iterator = self.extended_iterator(value, call, arguments, span)?;
+        let iterator = self.extended_iterator(value.clone(), call, arguments, span)?;
         match arguments
             .first()
             .map(|receiver| receiver.ty.peel_references())
         {
             Some(Type::Std(StdType::Vec, _)) => {
                 Some(extended.member("extend").call(vec![iterator]).tried())
+            }
+            // An array of `&str` handed by value reserves for all of its items at once.
+            Some(Type::Std(StdType::String, _))
+                if matches!(
+                    &iterable.ty,
+                    Type::Array { element, .. }
+                        if matches!(element.as_ref(), Type::Reference { pointee, .. } if **pointee == Type::Str)
+                ) =>
+            {
+                Some(extended.member("extendStrArray").call(vec![value]).tried())
             }
             Some(Type::Std(StdType::String, _)) => {
                 let item = super::iterators::iterable_item(&iterable.ty)?;
