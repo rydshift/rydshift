@@ -124,9 +124,13 @@ and `iter/Gatherings.swift`. `partition` and `unzip` likewise make crate-defined
 through their selected `Default` witnesses and add each item through the matching `Extend`
 witness, retaining cleanup for both partially built outputs. `CloneWitness` dispatches both
 `clone` and `clone_from`, so a bound calls an impl's override while its protocol extension
-performs Rust's default replacement. Its `MutRef` overload copies the target into an `inout`
-temporary and writes it back with `defer`, preserving changes made before a panic. Runtime
-objects use a `MutRef` setter that transfers replacement state into the borrowed identity.
+performs Rust's default replacement; the witness of an impl of the crate's that writes no
+`clone_from`, of a type with glue, meets it itself, dropping the old value after the clone takes
+its place (`items/standard.rs`), as a collection's `clone_from` calls it element by element. Its
+`MutRef` overload copies the target into an `inout` temporary and writes it back with `defer`,
+preserving changes made before a panic. Runtime objects use a `MutRef` setter that transfers
+replacement state into the borrowed identity, and writes nothing back where the object changed in
+place is what is written.
 Runtime deques, heaps, and reference cells override `cloneFrom` to preserve their allocation or
 dispatch to the value they hold, matching their standard-library impls.
 Each panicking `RefCell` operation receives the location of its own call before closure cleanup
@@ -675,7 +679,13 @@ coerced to `Rc<dyn Fn…>` keeps the allocation and its counts, mapping its plac
 the function object holds. A pinned box keeps the same `Owning` as its box. Dereferencing a box of a non-owning function
 reads or writes its `Owning.function`; moving an owning closure from its box transfers the
 whole `Owning` (`body/references.rs`). A type parameter bound by `Fn…` that may need
-drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops. A generic
+drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops, and so is one
+whose item may observe a value of it as itself (`GenericParam::value_observed`, decided by the
+driver): a parameter of a type, a trait or an impl, and a function's that it may give back to its
+caller, through what it returns or anything else it is handed that names the parameter, or that it
+bounds by a trait beside the function traits and the markers, as a value of the program's
+instantiating it is read through the `Owning` and given back as itself. A method of an impl of a
+trait decides as its trait's method does. A generic
 type erases such a parameter from its Swift generic arguments and stores the located `Owning`
 spelled by the bound, so its fields, methods, drop glue and witnesses all use one type. A call hands
 a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
@@ -702,13 +712,28 @@ is a copy the original takes back as the call ends, and an entry given back of a
 entry of the same bucket of the caller's table (`crossed/lent.rs`, `HashMapLent.swift`).
 A value of a type of the program's that implements the function trait a parameter is erased by
 crosses as the `Owning` that calls the impl's `call`, `call_mut` or `call_once` on the place
-that holds the value, by the proofs the call hands (`generics/programs.rs`,
-`lang/OwningProgram.swift`): moved in, it owns and drops the value unless a call by `FnOnce`
+that holds the value, by the proofs the call hands, or a construction of a type that declares the
+bound, which carries the proofs of its type's bounds (`generics/programs.rs`,
+`lang/OwningProgram.swift`); a read of its field gives back the value, and a write of a part of it
+writes the value's place. Moved in, it owns and drops the value unless a call by `FnOnce`
 took it; lent, it calls through the caller's place; given back, it is the value again. Each other
-bound of the parameter is the value's own impl read through the function: its formatting traits,
-`PartialEq`, `PartialOrd`, `Ord`, as its impl writes `max`, `min` and `clamp` or not, `Hash`,
-`io::Write`, `Read` and `BufRead` (`ProgramWitness`), and a clone is the function of a clone of
-the value, cloned at the location generic code clones at.
+bound of the parameter is the value's own impl read through what holds it, the `Owning`, which
+conforms to the runtime's `ProgramHolder` (`generics/program_witnesses.rs`,
+`lang/OwningProgram*.swift`): a value of `Self` is read as the value, a `&mut` of one is the place
+the holder holds it in, and a `Self` given back is the function made of it as the holder was. The
+runtime has such a witness of each trait of the standard library's a bound names beside a function
+trait: the formatting traits, the comparisons, `Ord` as its impl writes `max`, `min` and `clamp` or
+not, `Hash` and `Hasher`, the io traits, the iterator traits, the conversions, the views, the
+operators, `Error`, `ToString`, `Any` and the rest (`ProgramName`). An operator takes its right-hand
+side and gives its output by a side (`ProgramSide`), the type as its impl has it or the value's
+own type held as the function. A trait that makes a new value, `Default`, `From`, `TryFrom`,
+`FromStr`, `FromIterator`, `Sum` and `Product`, makes the function of it by a maker the module
+declares for the type (`ProgramMade…`), which can name only a type that names no parameter of the
+code that hands it. A trait of the crate's is read by a forwarder the module declares the first
+time it needs one, generic at the impl's witness and the holder, its requirements those of the
+trait's protocol (`items/traits/forwarder.rs`), and a clone is the function of a clone of the
+value, cloned at the location generic code clones at. A trait whose arguments or associated types
+name the value's type other than as the comparisons and the operators take it is refused.
 Where both are `Owning`, the new one is the old one's `adapted`, which drops it and whose clone
 or copy is made of the old one's. A value that takes the locations a call hands, handed to the
 standard library, is handed the line of the method of the function trait the library calls it

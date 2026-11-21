@@ -3,15 +3,12 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, TyKind};
-use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
+use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof};
 use rydshift_ir::expression::Destructor;
-use rydshift_ir::host::swift::conformance::ConformanceKind;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
 use crate::resolve::body::BodyResolver;
 use crate::resolve::layouts::DemandKind;
-use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// A function of the crate at `generic_args`, with the proof of each of its bounds.
@@ -176,13 +173,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
-        let identity = GenericArgs::identity_for_item(self.resolver.tcx, def_id);
-        self.proofs_of(
-            self.resolver
-                .elaborated_trait_refs(def_id, generic_args, span),
-            self.resolver.elaborated_trait_refs(def_id, identity, span),
-            span,
-        )
+        self.resolver
+            .bound_proofs_in(self.typing_env, self.owner, def_id, generic_args, span)
     }
 
     /// The proof of each of `trait_refs` that an item is handed a record or a marker for.
@@ -192,36 +184,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         declared: Vec<RustTraitRef<'tcx>>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
-        let tcx = self.resolver.tcx;
-        trait_refs
-            .into_iter()
-            .zip(declared)
-            .filter(|(trait_ref, _)| {
-                self.resolver.is_user(trait_ref.def_id)
-                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
-            })
-            // A bound by a protocol Swift's own types conform to bounds Swift's generic code as
-            // itself, and nothing is handed for it.
-            .filter(|(trait_ref, _)| {
-                !matches!(
-                    self.resolver.conformance_of(trait_ref.def_id),
-                    Some((_, ConformanceKind::Direct))
-                )
-            })
-            .filter(|(trait_ref, _)| {
-                let Some(trait_ref) = self.resolver.resolve_trait_ref(*trait_ref, span) else {
-                    return false;
-                };
-                !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
-            })
-            .map(|(trait_ref, declared)| {
-                let mut proof = self.selected_proof(trait_ref, span);
-                proof.declared_trait_ref = self
-                    .resolver
-                    .resolve_trait_ref(declared, span)
-                    .map(Box::new);
-                proof
-            })
-            .collect()
+        self.resolver
+            .proofs_in(self.typing_env, self.owner, trait_refs, declared, span)
     }
 }

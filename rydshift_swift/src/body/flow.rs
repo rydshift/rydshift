@@ -7,6 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
+use super::adts::VariantOf;
 use super::expressions::{holds_value, single, tuple_field};
 use super::{Dest, Lowering, Target};
 use crate::calls::indexing::{Access, IndexSite};
@@ -332,7 +333,17 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let member = self.field_member(*symbol, *variant, *field, span)?;
-                Some(self.place(base, out)?.member(&member))
+                let read = self.place(base, out)?.member(&member);
+                self.field_place(
+                    read,
+                    VariantOf {
+                        symbol: *symbol,
+                        variant: *variant,
+                    },
+                    *field,
+                    &base.ty,
+                    span,
+                )
             }
             Some(PlaceStep::StdField(_)) => self.std_field_place(expression, out),
             Some(PlaceStep::Index { base, index }) => {

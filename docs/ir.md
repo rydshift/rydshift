@@ -32,7 +32,10 @@ the text of `mirror/island`'s sources.
     associated types it fixes, so `dyn Convert<u64>` and `dyn Convert<u8>` are two types. An ADT
     type also carries its const arguments, including parameters and structural constants, so
     drop glue and witness selection preserve the instantiation being handled. An `ExpressionKind::Adt` or `Constructor` with a destructor carries
-    the proofs of its `Drop` impl's bounds and the layout site captured where the value is built.
+    the proofs of its `Drop` impl's bounds and the layout site captured where the value is built,
+    and every `ExpressionKind::Adt` the proofs of the bounds its type declares, at the arguments it
+    is built at. A `GenericParam` says whether a value of it may need drop glue and whether its
+    item may observe one as itself (`value_observed`) rather than only call it.
     `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own. A host character conversion carries

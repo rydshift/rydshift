@@ -51,7 +51,7 @@ impl Called {
 /// What a value of a type parameter generic code takes as a function is.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum ErasedAs {
-    /// A Swift function.
+    /// A Swift function: of a parameter its item may neither drop nor observe as itself.
     Function,
     /// The runtime's `Owning`, which drops what the closure it was made of owns.
     Owning,
@@ -113,11 +113,12 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
                 )
             })
             .map_or(Type::Unit, |equality| equality.value.clone());
-        let droppable = generics
-            .params
-            .iter()
-            .any(|declared| declared.id == *param && declared.may_need_drop);
-        let held = match (of, droppable) {
+        // A function the item may drop, or whose value it may observe as itself, as a value of
+        // the program's that implements the function trait would be given back, is an `Owning`.
+        let owned = generics.params.iter().any(|declared| {
+            declared.id == *param && (declared.may_need_drop || declared.value_observed)
+        });
+        let held = match (of, owned) {
             (ErasedOf::Function | ErasedOf::Parent, true) => ErasedAs::Owning,
             (ErasedOf::Function | ErasedOf::Parent, false) => ErasedAs::Function,
         };

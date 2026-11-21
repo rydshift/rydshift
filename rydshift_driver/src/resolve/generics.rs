@@ -17,6 +17,8 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use super::Resolver;
 use super::selection::type_key;
 
+mod observed;
+
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn generics(&self, def_id: DefId) -> Generics {
         let short_circuiting_fold = self.short_circuiting_fold(def_id);
@@ -43,6 +45,8 @@ impl<'tcx> Resolver<'tcx> {
                 let may_need_drop = matches!(param.kind, GenericParamDefKind::Type { .. })
                     && ty::Ty::new_param(self.tcx, param.index, param.name)
                         .needs_drop(self.tcx, TypingEnv::post_analysis(self.tcx, def_id));
+                let value_observed = matches!(param.kind, GenericParamDefKind::Type { .. })
+                    && self.value_observed(def_id, param.index);
                 Some(GenericParam {
                     id: GenericParamId {
                         index: param.index,
@@ -51,6 +55,7 @@ impl<'tcx> Resolver<'tcx> {
                     },
                     kind,
                     may_need_drop,
+                    value_observed,
                 })
             })
             .collect();

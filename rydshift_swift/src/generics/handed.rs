@@ -308,7 +308,7 @@ impl<'ir> Lowering<'ir, '_> {
                 // callee only borrows.
                 if !*mutable && let Some(program) = instantiation.program(param) {
                     let program = program.clone();
-                    *value = self.program_owned(value.clone(), &program, span)?;
+                    *value = self.module.program_owned(value.clone(), &program, span)?;
                     continue;
                 }
                 let Type::Reference {

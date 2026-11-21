@@ -1,7 +1,8 @@
 //! Covers: fixtures::program_callables.
 //! A type of the program's that implements the function traits: called as itself, which runs the
 //! impl's method, and handed to generic code that calls it as a function, inside what holds it,
-//! a range or an io adapter among them, or lent, and dropped by that code as itself.
+//! a range or an io adapter among them, or lent, held by a type that declares the bound itself,
+//! bound beside it by a trait of the crate's, and dropped by that code as itself.
 
 use std::cell::RefCell;
 use std::cmp::Reverse;
@@ -12,9 +13,13 @@ use std::mem::ManuallyDrop;
 use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex};
 
+mod bounded;
+mod described;
 mod guards;
 mod io;
 
+use bounded::{copied_through_generic_code, held_by_bounded};
+use described::{bound_by_crate_traits, bound_by_operators};
 use guards::{Loud, held_in_entries, held_in_guards};
 use io::{held_in_ranges_and_readers, held_in_writers};
 
@@ -456,5 +461,9 @@ pub fn main() {
     held_in_guards();
     held_in_ranges_and_readers();
     held_in_writers();
+    held_by_bounded();
+    copied_through_generic_code();
+    bound_by_crate_traits();
+    bound_by_operators();
     dropped_by_generic_code();
 }

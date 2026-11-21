@@ -388,6 +388,9 @@ pub enum ExpressionKind {
         copied_base_fields: Vec<usize>,
         /// Parts of the copied base fields that are `Copy` through a bound in scope.
         bound_parts: Vec<super::call::Proof>,
+        /// The proof of each bound the type declares, at the arguments it is built at: what a
+        /// type that holds a parameter in the form its bounds erase it to builds that form by.
+        proofs: Vec<super::call::Proof>,
     },
     StdAdt {
         constructor: StdConstructor,

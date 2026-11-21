@@ -1,6 +1,7 @@
 //! A type of the program's that implements the function traits: called as itself, which runs the
 //! impl's method, and handed to generic code that calls it as a function, inside what holds it,
-//! a range or an io adapter among them, or lent, and dropped by that code as itself.
+//! a range or an io adapter among them, or lent, held by a type that declares the bound itself,
+//! bound beside it by a trait of the crate's, and dropped by that code as itself.
 
 use std::cell::RefCell;
 use std::cmp::Reverse;
@@ -8,6 +9,7 @@ use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, LinkedL
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::mem::ManuallyDrop;
+use std::ops::{Add, AddAssign};
 use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex};
 
@@ -759,6 +761,246 @@ pub fn held_in_writers() {
     println!("pieces {}", counted_pieces(pieces));
 }
 
+/// What scales what it is handed by its factor, by impls generic at the factor's type.
+#[derive(Clone, Copy, Debug)]
+pub struct Scaled<T> {
+    pub factor: T,
+}
+
+impl<T: Copy + Into<u32>> FnOnce<(u32,)> for Scaled<T> {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        self.call(arguments)
+    }
+}
+
+impl<T: Copy + Into<u32>> FnMut<(u32,)> for Scaled<T> {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        self.call(arguments)
+    }
+}
+
+impl<T: Copy + Into<u32>> Fn<(u32,)> for Scaled<T> {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_mul(self.factor.into())
+    }
+}
+
+/// What holds a function it applies, bounded by the trait it calls it by.
+pub struct Bounded<F: FnMut(u32) -> u32> {
+    pub label: &'static str,
+    pub step: F,
+}
+
+impl<F: FnMut(u32) -> u32> Bounded<F> {
+    fn applied(&mut self, value: u32) -> u32 {
+        (self.step)(value)
+    }
+}
+
+/// Each held by a type that declares the bound itself, its impls plain or generic: built, called
+/// through the holder's method and as itself, its fields read and written in place, and moved
+/// out of the holder.
+pub fn held_by_bounded() {
+    let mut bounded = Bounded {
+        label: "bounded",
+        step: Adder { step: 4, calls: 0 },
+    };
+    println!("{} {}", bounded.applied(1), bounded.applied(2));
+    println!(
+        "{} {} {:?}",
+        bounded.label, bounded.step.calls, bounded.step
+    );
+    bounded.step.step = 40;
+    bounded.step.calls = 0;
+    println!("{} {}", (bounded.step)(1), bounded.applied(1));
+    println!("{}", bounded.step.calls);
+    let Bounded { step, label } = bounded;
+    println!("{label} {} {}", step.step, step(2));
+    let mut scaled = Bounded {
+        label: "scaled",
+        step: Scaled { factor: 3_u8 },
+    };
+    println!("{} {}", scaled.applied(5), scaled.step.factor);
+    scaled.step.factor = 7;
+    println!("{} {:?}", scaled.applied(5), scaled.step);
+}
+
+fn copied_back<F: Fn(u32) -> u32 + Copy>(function: F) -> (u32, F) {
+    (function(2), function)
+}
+
+fn replaced<F: Fn(u32) -> u32 + Copy>(place: &mut F, other: F) -> u32 {
+    let before = place(1);
+    *place = other;
+    before.saturating_add(place(1))
+}
+
+fn written_by_debug<F: Fn(u32) -> u32 + Copy + Debug>(function: F) -> String {
+    format!("{function:?} {}", function(3))
+}
+
+/// Each `Copy`, handed to generic code bounded by `Copy` that gives it back, writes another in
+/// its place, and writes it by its `Debug`.
+pub fn copied_through_generic_code() {
+    let (applied, back) = copied_back(Scaled { factor: 4_u8 });
+    println!("{applied} {}", back.factor);
+    let mut place = Scaled { factor: 2_u16 };
+    println!(
+        "{} {}",
+        replaced(&mut place, Scaled { factor: 5 }),
+        place.factor
+    );
+    println!("{}", written_by_debug(Scaled { factor: 6_u8 }));
+}
+
+/// What says what it is.
+pub trait Described: Debug {
+    const KIND: &'static str;
+    type Part: Debug;
+
+    fn described(&self) -> String;
+    fn part(&self) -> Self::Part;
+    fn bumped(&mut self);
+    fn doubled(self) -> Self;
+    fn fresh() -> Self;
+
+    fn labelled(&self) -> String {
+        format!("{} {self:?}", Self::KIND)
+    }
+}
+
+impl Described for Adder {
+    const KIND: &'static str = "adder";
+    type Part = u32;
+
+    fn described(&self) -> String {
+        format!("adds {} after {} calls", self.step, self.calls)
+    }
+
+    fn part(&self) -> u32 {
+        self.step
+    }
+
+    fn bumped(&mut self) {
+        self.step = self.step.saturating_add(1);
+    }
+
+    fn doubled(self) -> Self {
+        Adder {
+            step: self.step.saturating_mul(2),
+            calls: self.calls,
+        }
+    }
+
+    fn fresh() -> Self {
+        Adder { step: 5, calls: 0 }
+    }
+}
+
+/// What counts up, called or stepped, from its default of none.
+#[derive(Debug, Default)]
+pub struct Counter {
+    pub count: u32,
+}
+
+impl FnOnce<()> for Counter {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(mut self, arguments: ()) -> u32 {
+        self.call_mut(arguments)
+    }
+}
+
+impl FnMut<()> for Counter {
+    extern "rust-call" fn call_mut(&mut self, _arguments: ()) -> u32 {
+        self.count = self.count.saturating_add(1);
+        self.count
+    }
+}
+
+impl Iterator for Counter {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        (self.count < 4).then(|| {
+            self.count = self.count.saturating_add(1);
+            self.count
+        })
+    }
+}
+
+impl Add for Adder {
+    type Output = Adder;
+
+    fn add(self, other: Adder) -> Adder {
+        Adder {
+            step: self.step.saturating_add(other.step),
+            calls: self.calls.saturating_add(other.calls),
+        }
+    }
+}
+
+impl AddAssign<u32> for Adder {
+    fn add_assign(&mut self, step: u32) {
+        self.step = self.step.saturating_add(step);
+    }
+}
+
+fn combined<F: Fn(u32) -> u32 + Add<Output = F>>(first: F, second: F) -> (u32, F) {
+    let both = first + second;
+    (both(1), both)
+}
+
+fn grown<F: Fn(u32) -> u32 + AddAssign<u32>>(mut function: F) -> u32 {
+    function += 3;
+    function(1)
+}
+
+fn counted<F: FnMut() -> u32 + Iterator<Item = u32> + Default>() -> (u32, Vec<u32>) {
+    let mut made = F::default();
+    let called = made();
+    (called, made.collect())
+}
+
+fn made_fresh<F: Fn(u32) -> u32 + Described>() -> u32 {
+    F::fresh()(2)
+}
+
+fn described_and_applied<F: Fn(u32) -> u32 + Described>(mut function: F) -> (String, u32, F) {
+    function.bumped();
+    let text = format!(
+        "{} {} {:?} {}",
+        F::KIND,
+        function.described(),
+        function.part(),
+        function.labelled()
+    );
+    let applied = function(1);
+    (text, applied, function.doubled())
+}
+
+/// Each bound beside its function trait by a trait of the crate's: its constant, its associated
+/// type, its methods by reference, by mutable reference and by value giving back another, one
+/// that makes a new value, and a default method that reads a supertrait of it; and one that is an
+/// iterator too, made by its `Default` in generic code.
+pub fn bound_by_crate_traits() {
+    let (text, applied, back) = described_and_applied(Adder { step: 2, calls: 0 });
+    println!("{text}");
+    println!("{applied} {back:?} {}", back(1));
+    println!("{}", made_fresh::<Adder>());
+    println!("{:?}", counted::<Counter>());
+}
+
+/// Each bound by an operator's trait beside its function trait: one whose right-hand side and
+/// output are its own type, and one that changes it in place.
+pub fn bound_by_operators() {
+    let (applied, both) = combined(Adder { step: 1, calls: 0 }, Adder { step: 10, calls: 2 });
+    println!("{applied} {both:?}");
+    println!("{}", grown(Adder { step: 2, calls: 0 }));
+}
+
 /// Each dropped by generic code as itself, once: after a call by `FnOnce` took it, and as the
 /// callee lets go of one it called by `Fn`.
 pub fn dropped_by_generic_code() {
@@ -779,5 +1021,9 @@ pub fn main() {
     held_in_guards();
     held_in_ranges_and_readers();
     held_in_writers();
+    held_by_bounded();
+    copied_through_generic_code();
+    bound_by_crate_traits();
+    bound_by_operators();
     dropped_by_generic_code();
 }

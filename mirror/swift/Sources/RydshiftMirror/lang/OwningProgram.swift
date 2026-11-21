@@ -106,7 +106,7 @@ extension Owning {
     }
 
     /// The function of `value`, another value of the program's type, made as this one was.
-    func remade<Program>(_ value: Program) -> Owning<repeat each Argument, Output> {
+    public func remade<Program>(_ value: Program) -> Owning<repeat each Argument, Output> {
         guard let held = program as? ProgramPlace<Program>,
               let made = held.remake?(value) as? Owning<repeat each Argument, Output>
         else {
@@ -160,8 +160,8 @@ func programCopied<Program, Made>(
 }
 
 /// The `Debug` of the program's value a function generic code holds was made of.
-public struct ProgramDebug<Shown: DebugWitness, each Argument, Output>: DebugWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramDebug<Shown: DebugWitness, Held: ProgramHolder>: DebugWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -169,11 +169,11 @@ public struct ProgramDebug<Shown: DebugWitness, each Argument, Output>: DebugWit
 }
 
 /// The `PartialEq` of the program's values two functions generic code holds were made of.
-public struct ProgramPartialEq<Compared: PartialEqWitness, each Argument, Output>: PartialEqWitness
+public struct ProgramPartialEq<Compared: PartialEqWitness, Held: ProgramHolder>: PartialEqWitness
     where Compared.Other == Compared.Value
 {
-    public typealias Value = Owning<repeat each Argument, Output>
-    public typealias Other = Owning<repeat each Argument, Output>
+    public typealias Value = Held
+    public typealias Other = Held
 
     public static var isEq: Swift.Bool { Compared.isEq }
 
@@ -188,11 +188,11 @@ public struct ProgramPartialEq<Compared: PartialEqWitness, each Argument, Output
 }
 
 /// The `PartialOrd` of the program's values two functions generic code holds were made of.
-public struct ProgramPartialOrd<Compared: PartialOrdWitness, each Argument, Output>: PartialOrdWitness
+public struct ProgramPartialOrd<Compared: PartialOrdWitness, Held: ProgramHolder>: PartialOrdWitness
     where Compared.Other == Compared.Value
 {
-    public typealias Value = Owning<repeat each Argument, Output>
-    public typealias Other = Owning<repeat each Argument, Output>
+    public typealias Value = Held
+    public typealias Other = Held
 
     static func held(_ value: Value) -> Compared.Value { value.programValue(Compared.Value.self) }
 
@@ -228,9 +228,9 @@ public struct ProgramPartialOrd<Compared: PartialOrdWitness, each Argument, Outp
 /// The `Ord` of the program's values two functions generic code holds were made of, whose impl
 /// writes no `max`, `min` or `clamp` of its own: Rust's defaults, which choose one of the two
 /// by `cmp`, and drop the other where generic code asks it to.
-public struct ProgramOrd<Ordered: OrdWitness, each Argument, Output>: OrdWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
-    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, repeat each Argument, Output>
+public struct ProgramOrd<Ordered: OrdWitness, Held: ProgramHolder>: OrdWitness {
+    public typealias Value = Held
+    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, Held>
 
     static func held(_ value: Value) -> Ordered.Value { value.programValue(Ordered.Value.self) }
 
@@ -278,8 +278,8 @@ public struct ProgramOrd<Ordered: OrdWitness, each Argument, Output>: OrdWitness
 }
 
 /// The `Hash` of the program's value a function generic code holds was made of.
-public struct ProgramHash<Hashed: HashWitness, each Argument, Output>: HashWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramHash<Hashed: HashWitness, Held: ProgramHolder>: HashWitness {
+    public typealias Value = Held
 
     public static func hash<State, Hashing: HasherWitness>(
         _ value: Value, _ state: MutRef<State>, _ hashing: Hashing.Type
@@ -299,9 +299,9 @@ public struct ProgramHash<Hashed: HashWitness, each Argument, Output>: HashWitne
 /// The `Ord` of the program's values two functions generic code holds were made of, whose impl
 /// writes its own `max`, `min` or `clamp`: each the impl's, of the values, and what it gives the
 /// function of that value. The impl's own drops what it does not give back.
-public struct ProgramOrdOwn<Ordered: OrdWitness, each Argument, Output>: OrdWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
-    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, repeat each Argument, Output>
+public struct ProgramOrdOwn<Ordered: OrdWitness, Held: ProgramHolder>: OrdWitness {
+    public typealias Value = Held
+    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, Held>
 
     static func held(_ value: Value) -> Ordered.Value { value.programValue(Ordered.Value.self) }
 

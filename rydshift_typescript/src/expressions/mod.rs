@@ -420,6 +420,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 base,
                 copied_base_fields,
                 bound_parts,
+                // A field holds its value as itself, whatever bounds its type declares.
+                proofs: _,
             } => self.adt_literal(
                 AdtParts {
                     symbol,

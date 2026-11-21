@@ -2,8 +2,8 @@
 // code holds was made of: each the value's own (`OwningProgram.swift`).
 
 /// The `Display` of the program's value a function generic code holds was made of.
-public struct ProgramDisplay<Shown: DisplayWitness, each Argument, Output>: DisplayWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramDisplay<Shown: DisplayWitness, Held: ProgramHolder>: DisplayWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -15,8 +15,8 @@ public struct ProgramDisplay<Shown: DisplayWitness, each Argument, Output>: Disp
 }
 
 /// The `Octal` of the program's value a function generic code holds was made of.
-public struct ProgramOctal<Shown: OctalWitness, each Argument, Output>: OctalWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramOctal<Shown: OctalWitness, Held: ProgramHolder>: OctalWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -24,8 +24,8 @@ public struct ProgramOctal<Shown: OctalWitness, each Argument, Output>: OctalWit
 }
 
 /// The `LowerHex` of the program's value a function generic code holds was made of.
-public struct ProgramLowerHex<Shown: LowerHexWitness, each Argument, Output>: LowerHexWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramLowerHex<Shown: LowerHexWitness, Held: ProgramHolder>: LowerHexWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -33,8 +33,8 @@ public struct ProgramLowerHex<Shown: LowerHexWitness, each Argument, Output>: Lo
 }
 
 /// The `UpperHex` of the program's value a function generic code holds was made of.
-public struct ProgramUpperHex<Shown: UpperHexWitness, each Argument, Output>: UpperHexWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramUpperHex<Shown: UpperHexWitness, Held: ProgramHolder>: UpperHexWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -42,8 +42,8 @@ public struct ProgramUpperHex<Shown: UpperHexWitness, each Argument, Output>: Up
 }
 
 /// The `Binary` of the program's value a function generic code holds was made of.
-public struct ProgramBinary<Shown: BinaryWitness, each Argument, Output>: BinaryWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramBinary<Shown: BinaryWitness, Held: ProgramHolder>: BinaryWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -51,8 +51,8 @@ public struct ProgramBinary<Shown: BinaryWitness, each Argument, Output>: Binary
 }
 
 /// The `LowerExp` of the program's value a function generic code holds was made of.
-public struct ProgramLowerExp<Shown: LowerExpWitness, each Argument, Output>: LowerExpWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramLowerExp<Shown: LowerExpWitness, Held: ProgramHolder>: LowerExpWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -60,8 +60,8 @@ public struct ProgramLowerExp<Shown: LowerExpWitness, each Argument, Output>: Lo
 }
 
 /// The `UpperExp` of the program's value a function generic code holds was made of.
-public struct ProgramUpperExp<Shown: UpperExpWitness, each Argument, Output>: UpperExpWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramUpperExp<Shown: UpperExpWitness, Held: ProgramHolder>: UpperExpWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)
@@ -69,8 +69,8 @@ public struct ProgramUpperExp<Shown: UpperExpWitness, each Argument, Output>: Up
 }
 
 /// The `Pointer` of the program's value a function generic code holds was made of.
-public struct ProgramPointer<Shown: PointerWitness, each Argument, Output>: PointerWitness {
-    public typealias Value = Owning<repeat each Argument, Output>
+public struct ProgramPointer<Shown: PointerWitness, Held: ProgramHolder>: PointerWitness {
+    public typealias Value = Held
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
         try Shown.fmt(value.programValue(Shown.Value.self), formatter)

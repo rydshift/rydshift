@@ -183,6 +183,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     base,
                     copied_base_fields,
                     bound_parts,
+                    proofs: self.call_proofs(adt.adt_def.did(), adt.args, span),
                 }
             }
             ExprKind::Adt(adt)

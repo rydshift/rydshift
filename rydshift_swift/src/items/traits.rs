@@ -30,6 +30,7 @@ use crate::witnesses::associated::{
 };
 
 mod declarations;
+pub(crate) mod forwarder;
 mod names;
 mod requirements;
 
@@ -121,12 +122,9 @@ impl<'ir> SwiftCodegen<'ir> {
         own: usize,
         place: SpanId,
     ) -> Option<Vec<Placed>> {
-        let mut members = self.associated_declarations(trait_item, own, place)?;
+        let members = self.protocol_requirements(trait_item, own, place)?;
         let mut defaults = Vec::new();
         for constant in &trait_item.associated_constants {
-            if let Some(requirement) = self.constant_requirement(constant, place) {
-                members.push(requirement);
-            }
             if let Some(default) = &constant.default
                 && let Some(function) = self.associated_constant(default)
             {
@@ -134,13 +132,6 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         for method in &trait_item.methods {
-            if let Some(requirement) = self.requirement(method, trait_item) {
-                // A trait object calls a method only some impl tracks without a location.
-                if method.caller == RequirementCaller::ImplTracked {
-                    members.extend(requirement_shim(&requirement));
-                }
-                members.push(requirement);
-            }
             if let Some(default) = &method.default
                 && let Some(function) = self.function(default, Member::TraitDefault(trait_item))
             {
@@ -184,6 +175,7 @@ impl<'ir> SwiftCodegen<'ir> {
             conforms: Vec::new(),
             members,
         })];
+
         placed.extend(glue.map(Placed::Member));
         placed.extend(parameter_glues.into_iter().map(Placed::Member));
         placed.extend(associated_glues.into_iter().map(Placed::Member));
@@ -206,6 +198,33 @@ impl<'ir> SwiftCodegen<'ir> {
             }));
         }
         Some(placed)
+    }
+
+    /// The members of the protocol of `trait_item`, whose own bound is at `own`: its associated
+    /// types, the requirement that makes each associated constant, and each method's, beside the
+    /// entry of one some impl tracks without a location.
+    pub(super) fn protocol_requirements(
+        &self,
+        trait_item: &'ir Trait,
+        own: usize,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let mut members = self.associated_declarations(trait_item, own, place)?;
+        for constant in &trait_item.associated_constants {
+            if let Some(requirement) = self.constant_requirement(constant, place) {
+                members.push(requirement);
+            }
+        }
+        for method in &trait_item.methods {
+            if let Some(requirement) = self.requirement(method, trait_item) {
+                // A trait object calls a method only some impl tracks without a location.
+                if method.caller == RequirementCaller::ImplTracked {
+                    members.extend(requirement_shim(&requirement));
+                }
+                members.push(requirement);
+            }
+        }
+        Some(members)
     }
 
     /// The associated types of the protocol of `trait_item`: `Value`, which the trait's bounds by

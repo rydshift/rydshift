@@ -8,7 +8,7 @@ mod standard_names;
 use std::borrow::Cow;
 
 use rydshift_ir::adt::{AdtKind, Variant};
-use rydshift_ir::expression::{Destructor, Expression};
+use rydshift_ir::expression::{Destructor, Expression, ExpressionKind};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -89,18 +89,31 @@ impl<'ir> Lowering<'ir, '_> {
         found
     }
 
-    /// `made`, a value of the variant `variant` of the type `symbol`, its fields evaluated in
-    /// Rust's order; with `base`, the rest of it taken from that value.
+    /// `made`, a value of a variant of a type of the crate, its fields evaluated in Rust's order;
+    /// with a base, the rest of it taken from that value.
     pub(crate) fn construct(
         &mut self,
-        VariantOf { symbol, variant }: VariantOf,
-        fields: &'ir [(usize, Expression)],
-        base: Option<&'ir Expression>,
-        destructor: &'ir Option<Destructor>,
         made: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = made.span;
+        let ExpressionKind::Adt {
+            symbol,
+            variant,
+            destructor,
+            fields,
+            base,
+            proofs,
+            ..
+        } = &made.kind
+        else {
+            self.module.error(
+                span,
+                "rydshift: a construction of what is no type of the crate",
+            );
+            return None;
+        };
+        let (symbol, variant, base) = (*symbol, *variant, base.as_deref());
         let (kind, declared) = self.declared_variant(VariantOf { symbol, variant }, span)?;
         let kept = self.module.kept_destructor(&made.ty, destructor, span)?;
         let swift_type = self.ty(&made.ty, span)?;
@@ -126,8 +139,7 @@ impl<'ir> Lowering<'ir, '_> {
                 params: declared_fields,
                 output: &made.ty,
                 folds: None,
-                // A construction hands its type's fields, no bound of a call.
-                proofs: &[],
+                proofs,
             };
             self.handed_callables(
                 &mut values,
@@ -274,6 +286,44 @@ impl<'ir> Lowering<'ir, '_> {
         declared
     }
 
+    /// `place`, the field `field` of the variant `variant` of a value of `base`, as the place of
+    /// what it holds: where the type declares the field as a parameter it takes as a function and
+    /// `base` instantiates at a type of the program's, the place the `Owning` it holds holds that
+    /// value in.
+    pub(crate) fn field_place(
+        &self,
+        place: SwiftExpression,
+        variant: VariantOf,
+        field: usize,
+        base: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let (Some(adt), Type::Adt(_, type_arguments, _)) = (
+            self.module.context.index.adt(variant.symbol),
+            base.peel_references(),
+        ) else {
+            return Some(place);
+        };
+        let (_, declared) = self.declared_variant(variant, span)?;
+        let Some(Type::Parameter(param)) = declared.fields.get(field).map(|declared| &declared.ty)
+        else {
+            return Some(place);
+        };
+        let programs =
+            self.module
+                .program_callables(None, &adt.generics, type_arguments, &[], span)?;
+        let Some(program) = programs.iter().find(|program| program.param == *param) else {
+            return Some(place);
+        };
+        let ty = self.ty(&program.program, span)?;
+        Some(
+            place
+                .member("programPlace")
+                .call(vec![SwiftExpression::Metatype(ty)])
+                .member("value"),
+        )
+    }
+
     /// What a pattern of a struct or an enum of the crate's asks of `place`, a value of `ty`.
     pub(crate) fn adt_pattern(
         &mut self,
@@ -331,13 +381,14 @@ impl<'ir> Lowering<'ir, '_> {
                 AdtKind::Enum => accessor(declared, *index),
             };
             let field_type = adt.field_type(&field.ty, arguments);
-            self.pattern(
-                pattern,
+            let held = self.field_place(
                 place.clone().member(&member),
-                &field_type,
+                VariantOf { symbol, variant },
+                *index,
+                ty,
                 span,
-                matched,
             )?;
+            self.pattern(pattern, held, &field_type, span, matched)?;
         }
         Some(())
     }

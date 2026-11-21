@@ -224,7 +224,7 @@ impl<'tcx> Resolver<'tcx> {
             _ if let Some(leaf) = value.try_to_leaf() => {
                 ExpressionKind::Literal(scalar_literal(leaf, value.ty)?)
             }
-            TyKind::Adt(adt, _)
+            TyKind::Adt(adt, arguments)
                 if (self.is_user(adt.did())
                     || rydshift_ir::std_item::StdType::parse(
                         &crate::resolve::paths::std_path(self.tcx, adt.did()),
@@ -246,6 +246,14 @@ impl<'tcx> Resolver<'tcx> {
                         base: None,
                         copied_base_fields: Vec::new(),
                         bound_parts: Vec::new(),
+                        // A constant's value is of types that name no parameter.
+                        proofs: self.bound_proofs_in(
+                            ty::TypingEnv::fully_monomorphized(),
+                            adt.did(),
+                            adt.did(),
+                            arguments,
+                            span,
+                        ),
                     }
                 } else {
                     ExpressionKind::Tuple(fields)

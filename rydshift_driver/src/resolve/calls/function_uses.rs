@@ -209,6 +209,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     base: None,
                     copied_base_fields: Vec::new(),
                     bound_parts: Vec::new(),
+                    proofs: self.call_proofs(adt.did(), arguments, span),
                 }
             }
             _ => self.unresolved(id, "this zero-sized value").kind,

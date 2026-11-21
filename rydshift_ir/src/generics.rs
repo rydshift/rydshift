@@ -17,6 +17,11 @@ pub struct GenericParam {
     /// Whether a value of the parameter may have drop glue: false for a const parameter, and
     /// for a type the bounds of its item make `Copy`.
     pub may_need_drop: bool,
+    /// Whether its item may observe a value of the parameter as itself rather than only call
+    /// it: always for a parameter of a type, a trait or an impl, and for a function's where it
+    /// may give one back to its caller or bounds it by a trait beside the function traits and
+    /// the markers. False for a const parameter.
+    pub value_observed: bool,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

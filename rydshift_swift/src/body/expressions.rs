@@ -297,24 +297,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let ends = self.operands([start.as_ref(), end.as_ref()].into_iter(), out)?;
                 Some(SwiftExpression::TypeName(self.ty(&expression.ty, span)?).call(ends))
             }
-            ExpressionKind::Adt {
-                symbol,
-                variant,
-                fields,
-                base,
-                destructor,
-                ..
-            } => self.construct(
-                VariantOf {
-                    symbol: *symbol,
-                    variant: *variant,
-                },
-                fields,
-                base.as_deref(),
-                destructor,
-                expression,
-                out,
-            ),
+            ExpressionKind::Adt { .. } => self.construct(expression, out),
             ExpressionKind::StdAdt {
                 constructor,
                 fields,

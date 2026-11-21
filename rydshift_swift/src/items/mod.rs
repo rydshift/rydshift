@@ -16,7 +16,7 @@ pub(crate) mod projected;
 mod scope;
 mod shims;
 mod standard;
-mod traits;
+pub(crate) mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;

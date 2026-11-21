@@ -9,6 +9,7 @@ pub(crate) mod crossed;
 mod glues;
 pub(crate) mod handed;
 mod methods;
+pub(crate) mod program_witnesses;
 pub(crate) mod programs;
 mod proofs;
 pub(crate) mod values;

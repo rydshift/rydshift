@@ -11,7 +11,7 @@ pub(crate) mod thrown;
 mod tries;
 
 pub(crate) use conversion::Conversion;
-pub(crate) use programs::ProgramWitness;
+pub(crate) use programs::{Arithmetic, Form, ProgramName};
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
 
@@ -343,7 +343,7 @@ pub(crate) enum Runtime {
     CharFromByte,
     Conversion(Conversion),
     Reading(Reading),
-    Program(ProgramWitness),
+    Program(ProgramName),
     Tries(Tries),
     VecFromDeque,
     VecFromHeap,

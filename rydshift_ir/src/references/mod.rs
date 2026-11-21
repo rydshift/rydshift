@@ -398,6 +398,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             base,
             bound_parts,
             destructor,
+            proofs,
             ..
         } => {
             symbols.symbol(*symbol);
@@ -408,6 +409,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
                 expression_symbols(base, symbols);
             }
             proofs_symbols(bound_parts, symbols);
+            proofs_symbols(proofs, symbols);
             if let Some(destructor) = destructor {
                 proofs_symbols(&destructor.proofs, symbols);
             }
