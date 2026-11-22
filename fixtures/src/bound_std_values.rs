@@ -182,13 +182,23 @@ fn swapped_in<T: AsMut<U>, U>(mut value: T, other: &mut U) {
 fn written_objects() {
     let mut items = vec![1_u8, 2, 3].into_iter();
     let _first = items.next();
-    println!("{}", cleared::<&mut std::vec::IntoIter<u8>, std::vec::IntoIter<u8>>(&mut items));
+    println!(
+        "{}",
+        cleared::<&mut std::vec::IntoIter<u8>, std::vec::IntoIter<u8>>(&mut items)
+    );
     println!("{:?} {}", items.next(), items.len());
     let mut more = vec![4_u8, 5].into_iter();
     let old = exchanged::<&mut std::vec::IntoIter<u8>, _>(&mut more, vec![6_u8].into_iter());
-    println!("{:?} {:?}", old.collect::<Vec<u8>>(), more.collect::<Vec<u8>>());
+    println!(
+        "{:?} {:?}",
+        old.collect::<Vec<u8>>(),
+        more.collect::<Vec<u8>>()
+    );
     let mut deque = VecDeque::from([1, 2]);
-    println!("{}", cleared::<&mut VecDeque<i32>, VecDeque<i32>>(&mut deque));
+    println!(
+        "{}",
+        cleared::<&mut VecDeque<i32>, VecDeque<i32>>(&mut deque)
+    );
     println!("{deque:?}");
     let mut left = vec![7, 8];
     let mut right = vec![9];
