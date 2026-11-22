@@ -189,11 +189,13 @@ fn declaration(declaration: Declaration) -> Declaration {
             name,
             primary_associated,
             conforms,
+            requirements: required,
             members,
         } => Declaration::Protocol {
             name,
             primary_associated,
             conforms: types(conforms),
+            requirements: requirements(required),
             members: declarations(members),
         },
         Declaration::AssociatedType {

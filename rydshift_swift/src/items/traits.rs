@@ -173,6 +173,7 @@ impl<'ir> SwiftCodegen<'ir> {
             name,
             primary_associated: Vec::new(),
             conforms: Vec::new(),
+            requirements: Vec::new(),
             members,
         })];
 

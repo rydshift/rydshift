@@ -107,6 +107,8 @@ pub enum Declaration {
         name: String,
         primary_associated: Vec<String>,
         conforms: Vec<Type>,
+        /// What its `where` clause asks of the associated types of what it refines.
+        requirements: Vec<Requirement>,
         members: Vec<Declaration>,
     },
     /// `associatedtype name: conforms where ..` of a protocol.

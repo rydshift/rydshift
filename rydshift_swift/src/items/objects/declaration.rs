@@ -194,6 +194,7 @@ impl<'ir> SwiftCodegen<'ir> {
         place: SpanId,
     ) -> Option<Declaration> {
         let mut conforms = Vec::new();
+        let mut requirements = Vec::new();
         for supertrait in &shape.supertraits {
             if let Inherited::User(symbol) = supertrait.inherited {
                 let inherited_shape = self.object_shape_at(symbol, Some(place))?;
@@ -213,13 +214,24 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 let (mut path, protocol) = self.object_protocol_name(symbol, Some(place))?;
                 path.push(protocol);
+                // A protocol's inheritance names none of its own associated types: what the
+                // refined protocol's are is its `where` clause, and one of the same name is the
+                // same associated type already.
+                let arguments =
+                    self.object_arguments(&inherited_shape, &inherited_object, Some(place))?;
+                for (associated, argument) in inherited_shape.associated.iter().zip(arguments) {
+                    let named = SwiftType::named(&associated.name, &[]);
+                    if argument != named {
+                        requirements.push(Requirement {
+                            left: named,
+                            relation: Relation::Same,
+                            right: argument,
+                        });
+                    }
+                }
                 conforms.push(SwiftType::Named {
                     path,
-                    arguments: self.object_arguments(
-                        &inherited_shape,
-                        &inherited_object,
-                        Some(place),
-                    )?,
+                    arguments: Vec::new(),
                 });
             }
         }
@@ -323,6 +335,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .map(|associated| associated.name.clone())
                 .collect(),
             conforms,
+            requirements,
             members,
         })
     }

@@ -237,6 +237,7 @@ impl Printer {
                 name,
                 primary_associated,
                 conforms,
+                requirements,
                 members,
             } => {
                 let inherited = conforms
@@ -250,9 +251,10 @@ impl Printer {
                     format!(": {inherited}")
                 };
                 self.line(&format!(
-                    "public protocol {}{}{inherited} {{",
+                    "public protocol {}{}{inherited}{} {{",
                     identifier(name),
-                    generics_text(primary_associated)
+                    generics_text(primary_associated),
+                    requirements_text(requirements)
                 ));
                 self.members(members);
                 self.line("}");
