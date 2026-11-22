@@ -371,6 +371,7 @@ pub mod specialized_inherent;
 pub mod adapted_iterators;
 pub mod array_from_fn;
 pub mod assignment_order;
+pub mod associated_generic_defaults;
 pub mod associated_name_collision;
 pub mod associated_type_defaults;
 pub mod borrowed_collection_keys;

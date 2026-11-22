@@ -3,12 +3,14 @@
 //! fixtures::std_error_witnesses, fixtures::trait_combined_layouts,
 //! fixtures::associated_name_collision, fixtures::owned_dyn_debug, fixtures::track_caller_boxed,
 //! fixtures::trait_object_sized_associated, fixtures::from_owned_witnesses,
-//! fixtures::trait_impl_sibling_layouts.
+//! fixtures::trait_impl_sibling_layouts, fixtures::associated_generic_defaults.
 //! Corners of traits and witnesses: standard `From`, `AsMut` and `Error` impls handed to generic
-//! code; a default associated type; an impl parameter named like an associated type; a concrete
-//! bound that needs no witness; a vtable without a `Self: Sized` associated type; a projection of
-//! a type its trait never holds; layouts of a GAT built from two parameters and of a sibling
-//! method; an owning `dyn Debug`; and a `#[track_caller]` closure called through `dyn Fn`.
+//! code; a default associated type, and one generic over a parameter of its own that an impl of
+//! more parameters takes, its layout read through generic code and an impl's method; an impl
+//! parameter named like an associated type; a concrete bound that needs no witness; a vtable
+//! without a `Self: Sized` associated type; a projection of a type its trait never holds; layouts
+//! of a GAT built from two parameters and of a sibling method; an owning `dyn Debug`; and a
+//! `#[track_caller]` closure called through `dyn Fn`.
 
 use std::collections::{BinaryHeap, VecDeque};
 use std::error::Error;
@@ -130,6 +132,28 @@ impl<T: Ord> Values<T> for Sorter<T> {
     }
 }
 
+trait Pairing<Tag> {
+    type Pair<Other> = (Tag, Other);
+
+    fn pair_layout<Value>(&self) -> usize;
+}
+
+struct Triple<Left, Middle, Other>(Left, Middle, Other);
+
+impl<Left, Middle, Other> Pairing<Left> for Triple<Left, Middle, Other> {
+    fn pair_layout<Value>(&self) -> usize {
+        std::mem::size_of::<Self::Pair<Value>>()
+    }
+}
+
+fn pair_size<Paired: Pairing<Tag>, Tag>() -> usize {
+    std::mem::size_of::<Paired::Pair<u64>>()
+}
+
+fn layout_through<Paired: Pairing<Tag>, Tag>(paired: &Paired) -> usize {
+    paired.pair_layout::<u16>()
+}
+
 fn label<T: Ord>() -> &'static str {
     Sorter::<T>::label()
 }
@@ -193,6 +217,16 @@ fn traits() {
         none.is_some()
     );
     println!("combined layout {}", Holder(3_u32).combined_layout::<u64>());
+    let triple = Triple(1_u8, 2_u16, 3_u32);
+    let pair: <Triple<u8, u16, u32> as Pairing<u8>>::Pair<char> = (triple.0, 'x');
+    println!(
+        "{pair:?} {} {} {} {} {}",
+        triple.1,
+        triple.2,
+        pair_size::<Triple<u8, u16, u32>, u8>(),
+        layout_through(&triple),
+        triple.pair_layout::<u32>()
+    );
     println!(
         "{} {:?}",
         label::<u8>(),
