@@ -48,6 +48,8 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         if associated.is_impl_trait_in_trait() {
             continue;
         }
+        // Its types name its own parameters as well as the trait's.
+        let _member = resolver.enter(associated.def_id);
         match tcx.def_kind(local) {
             DefKind::AssocFn => {
                 let signature = tcx.instantiate_bound_regions_with_erased(
@@ -164,6 +166,8 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                 }
             }
             DefKind::AssocTy => {
+                // Its type names its own parameters as well as the impl's.
+                let _member = resolver.enter(*associated_id);
                 let item = tcx.associated_item(*associated_id);
                 let declaration = item.trait_item_def_id().unwrap_or(*associated_id);
                 if let Some(id) = associated_type_id(resolver, declaration) {

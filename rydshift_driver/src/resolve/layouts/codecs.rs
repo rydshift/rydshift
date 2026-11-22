@@ -248,6 +248,7 @@ impl<'tcx> Resolver<'tcx> {
         ty: Ty<'tcx>,
         span: rustc_span::Span,
     ) -> Option<CodecArgument> {
+        let _declaration = self.declaring(owner);
         let messages = MessageCx {
             resolver: self,
             typing_env: TypingEnv::fully_monomorphized(),
@@ -322,8 +323,11 @@ impl<'tcx> Resolver<'tcx> {
                 continue;
             };
             let template = self.marked_template(owner, ty, atoms, false, true);
+            let declaration = self.declaring(owner);
+            let resolved = self.resolve_type(ty, span);
+            drop(declaration);
             layouts.tabled_codecs.entry(symbol).or_default().push((
-                self.resolve_type(ty, span),
+                resolved,
                 rydshift_ir::layout::ComposedIdentity {
                     template,
                     atoms: keyed,
@@ -344,6 +348,7 @@ impl<'tcx> Resolver<'tcx> {
             let Some(symbol) = self.symbol_of(*owner) else {
                 continue;
             };
+            let declaration = self.declaring(*owner);
             layouts.codecs.insert(
                 symbol,
                 types
@@ -351,6 +356,7 @@ impl<'tcx> Resolver<'tcx> {
                     .map(|ty| self.resolve_type(*ty, span))
                     .collect(),
             );
+            drop(declaration);
             portable.push((
                 symbol,
                 types
@@ -397,10 +403,12 @@ impl<'tcx> Resolver<'tcx> {
                     .extend(KEPT.iter().filter_map(|kept| {
                         self.try_prove_in(demand.owner, *kept, ty, demand.span)
                     }));
+                let declaration = self.declaring(demand.owner);
                 handed.push(CodecArgument {
                     ty: self.resolve_type(ty, demand.span),
                     proofs,
                 });
+                drop(declaration);
             }
             layouts.codec_sites.insert(index, handed);
         }

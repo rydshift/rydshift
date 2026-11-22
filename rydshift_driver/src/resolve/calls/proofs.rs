@@ -8,6 +8,7 @@ use rydshift_ir::expression::Destructor;
 use rydshift_ir::symbol::SymbolId;
 
 use crate::resolve::body::BodyResolver;
+use crate::resolve::body::proofs::entry::Declared;
 use crate::resolve::layouts::DemandKind;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -105,7 +106,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .collect();
         self.proofs_of(
             instantiated,
-            self.resolver.provided_trait_refs(def_id, identity, span),
+            Declared {
+                trait_refs: self.resolver.provided_trait_refs(def_id, identity, span),
+                by: def_id,
+            },
             span,
         )
     }
@@ -121,8 +125,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.proofs_of(
             self.resolver
                 .own_elaborated_trait_refs(def_id, generic_args, span),
-            self.resolver
-                .own_elaborated_trait_refs(def_id, identity, span),
+            Declared {
+                trait_refs: self
+                    .resolver
+                    .own_elaborated_trait_refs(def_id, identity, span),
+                by: def_id,
+            },
             span,
         )
     }
@@ -181,7 +189,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     fn proofs_of(
         &self,
         trait_refs: Vec<RustTraitRef<'tcx>>,
-        declared: Vec<RustTraitRef<'tcx>>,
+        declared: Declared<'tcx>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
         self.resolver

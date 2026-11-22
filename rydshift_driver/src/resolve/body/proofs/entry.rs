@@ -64,6 +64,13 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
     }
 }
 
+/// The bounds an item declares, at its own parameters, as its callers' proofs keep them.
+pub(in crate::resolve) struct Declared<'tcx> {
+    pub(in crate::resolve) trait_refs: Vec<RustTraitRef<'tcx>>,
+    /// The item that declares them, whose parameters they name.
+    pub(in crate::resolve) by: DefId,
+}
+
 impl<'tcx> Resolver<'tcx> {
     /// The proof of each bound `def_id` declares, at `arguments`, that an item is handed a record
     /// or a marker for, where `owner`, a body or an item, sees it in `typing_env`.
@@ -80,7 +87,10 @@ impl<'tcx> Resolver<'tcx> {
             typing_env,
             owner,
             self.elaborated_trait_refs(def_id, arguments, span),
-            self.elaborated_trait_refs(def_id, identity, span),
+            Declared {
+                trait_refs: self.elaborated_trait_refs(def_id, identity, span),
+                by: def_id,
+            },
             span,
         )
     }
@@ -92,14 +102,14 @@ impl<'tcx> Resolver<'tcx> {
         typing_env: TypingEnv<'tcx>,
         owner: DefId,
         trait_refs: Vec<RustTraitRef<'tcx>>,
-        declared: Vec<RustTraitRef<'tcx>>,
+        declared: Declared<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
         let tcx = self.tcx;
         let proving = ProofCx::of(self, typing_env, owner);
         trait_refs
             .into_iter()
-            .zip(declared)
+            .zip(declared.trait_refs)
             .filter(|(trait_ref, _)| {
                 self.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
@@ -118,9 +128,13 @@ impl<'tcx> Resolver<'tcx> {
                 };
                 !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
             })
-            .map(|(trait_ref, declared)| {
+            .map(|(trait_ref, declared_trait_ref)| {
                 let mut proof = proving.selected_proof(trait_ref, span);
-                proof.declared_trait_ref = self.resolve_trait_ref(declared, span).map(Box::new);
+                // The bound as the callee declares it names the callee's parameters.
+                let _declaration = self.declaring(declared.by);
+                proof.declared_trait_ref = self
+                    .resolve_trait_ref(declared_trait_ref, span)
+                    .map(Box::new);
                 proof
             })
             .collect()
@@ -135,6 +149,7 @@ impl<'tcx> Resolver<'tcx> {
         self_ty: Ty<'tcx>,
         span: Span,
     ) -> Option<Proof> {
+        let _declaration = self.declaring(owner);
         ProofCx::of(self, TypingEnv::post_analysis(self.tcx, owner), owner).try_prove(
             trait_id,
             self_ty,

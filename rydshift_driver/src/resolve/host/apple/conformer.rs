@@ -27,6 +27,8 @@ impl<'tcx> Resolver<'tcx> {
         }
         let typing_env = TypingEnv::post_analysis(tcx, impl_id);
         let self_ty = self.with_conformers_met(impl_id);
+        // The impl's type and generics are its own, whichever item asks.
+        let _declaration = self.declaring(impl_id.to_def_id());
         let generics = self.generics(impl_id.to_def_id());
         let resolved = self.resolve_type(
             tcx.type_of(impl_id)

@@ -5,7 +5,7 @@ mod collections;
 mod copies;
 pub(in crate::resolve) mod copy_parts;
 mod defaults;
-mod entry;
+pub(in crate::resolve) mod entry;
 mod specialized;
 mod standard;
 mod vtables;

@@ -95,6 +95,7 @@ pub(in crate::resolve) fn uncopied_message<'tcx>(
 
 impl<'tcx> MessageCx<'_, 'tcx> {
     fn ty(&self, ty: Ty<'tcx>, span: Span) -> Type {
+        let _declaration = self.resolver.declaring(self.owner);
         self.resolver.resolve_type(ty, span)
     }
 
