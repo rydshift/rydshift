@@ -175,6 +175,31 @@ export function objectMembers<T, P extends number | bigint>(
   };
 }
 
+/** The names a vtable holds the records of a double-ended and an exact-size impl by. */
+const EXTENSIONS = ["DoubleEndedIterator", "ExactSizeIterator"] as const;
+
+function hasMember<Key extends PropertyKey>(value: object, key: Key): value is Record<Key, unknown> {
+  return key in value;
+}
+
+function isExtension<T, P extends number | bigint>(value: unknown): value is ObjectExtension<T, P> {
+  return typeof value === "object" && value !== null;
+}
+
+/**
+ * What a vtable holds of the double-ended and exact-size impls of the value it was made of, where
+ * the object's trait has those as supertraits: one record of both where it has both.
+ */
+function extensionOf<T, P extends number | bigint>(vtable: object): ObjectExtension<T, P> | undefined {
+  let extension: ObjectExtension<T, P> | undefined;
+  for (const name of EXTENSIONS) {
+    if (!hasMember(vtable, name)) continue;
+    const record = vtable[name];
+    if (isExtension<T, P>(record)) extension = extension === undefined ? record : { ...extension, ...record };
+  }
+  return extension;
+}
+
 /** A `dyn Iterator`: the value it was made of, and the record of that value's impl its vtable holds. */
 export type IteratorObject<T, P extends number | bigint> = Dyn<{ readonly Iterator: ErasedIteratorRecord<T, P> }>;
 
@@ -189,7 +214,7 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
   narrow: (count: P) => number,
   dropItem?: (value: T) => void,
 ): IteratorRecord<O, T, P> {
-  const stepped = (object: O) => fromRecordHybrid(object.data, objectMembers(object.vtable.Iterator));
+  const stepped = (object: O) => fromRecordHybrid(object.data, objectMembers(object.vtable.Iterator, extensionOf<T, P>(object.vtable)));
   const left = (unmet: number): Result<undefined, P> => (unmet === 0 ? { ok: true, value: undefined } : { ok: false, error: widen(unmet) });
   return {
     next: (object, at) => object.vtable.Iterator.next(object.data, at),

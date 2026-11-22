@@ -6,6 +6,7 @@ use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -68,8 +69,8 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `record`, of the supertrait `supertrait` of the object `proof` proves: where the object's
     /// trait takes its value by `&mut` and the value is one a mutable borrow holds as a reference
-    /// object, the object holds that place, and the record of `Deref` or `Index`, which takes the
-    /// value by `&self`, reads the value out of it.
+    /// object, the object holds that place, and the record of `Deref`, `Index` or `Borrow`, which
+    /// takes the value by `&self`, reads the value out of it.
     fn through_place(
         &self,
         proof: &Proof,
@@ -91,6 +92,13 @@ impl<'a> TsCodegen<'_, 'a> {
             )
         {
             "index"
+        } else if pair
+            == (
+                TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)),
+                TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
+            )
+        {
+            "borrow"
         } else {
             return record;
         };
