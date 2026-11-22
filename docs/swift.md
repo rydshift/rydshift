@@ -907,10 +907,23 @@ otherwise, and each supertrait's witness the runtime names as the runtime's enum
 requirement opening the impl's witness and calling its own, values read back part by part, a
 function through a closure, and each witness the protocol names, of a supertrait or of a bound of
 an associated type, is an enum beside it, generic as it is, that opens the impl's witness and
-reaches the one that names (`forwarded.rs`). A method whose where-clause names the trait's
-associated types, and a value of the type inside an object or a type of the crate's, are not
-translated there; nor is a bound by an iterator trait, `Extend`, `FromIterator`, `Sum` or
-`Product`, whose impls the runtime erases no witness of yet. An impl's member that meets a requirement reads such a value back as the impl's
+reaches the one that names (`forwarded/`). A requirement whose where-clause fixes what a witness
+it is handed gives by the protocol's associated types hands the impl's an adapter of that witness
+beside the enum, generic at the witness and at the opened witness's types: the runtime's erased
+witness of a trait of the standard library's, whose `erased` is the witness handed, or an enum of
+the crate's trait's protocol that forwards to it, and the runtime's `RecastGlue` of glue
+(`forwarded/adapters.rs`). A struct or an enum of the crate's a requirement takes or gives is made
+again of each field recast, of the variant it is (`forwarded/adts.rs`); one that keeps a
+destructor or holds itself, and a trait object, is not translated there. A bound by an iterator
+trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness, which
+forwards only where the bound fixes the items, as the impl's are then the same type, and a bound
+that leaves them open is not translated; every bound of one type by an iterator trait whose
+witness names its impl of `Iterator` names one erased iterator, the enum of its bound by
+`Iterator` or one beside the protocol that reaches the impl's through the first such bound's
+witness, as generic code bound by two of them asks that they agree. An associated type of such a
+bound the bound leaves open, `<C::Span<V> as Described>::Part`, is `Any` too, and its glue and
+witnesses are read through the enum the body's proof of the bound gives (`Body::erased`,
+`witnesses/associated/projections.rs`). An impl's member that meets a requirement reads such a value back as the impl's
 type, inside an option, an array, a tuple, a vector, a deque, a box, a result or a `&mut` too,
 and a place the requirement takes `inout` as a variable of the impl's type written back however
 the call ends (`items/recast.rs`); a place an impl's method takes is its requirement's at the

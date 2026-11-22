@@ -97,6 +97,10 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     method declares of its own, or none where one does not hold and the method's entry in the
     vtable is vacant (`body/objects.rs`): a back end that crosses an object to code holding its
     trait's parameters otherwise hands them to the original's methods.
+    Each body records, too, the proof of each bound of an associated type generic over
+    parameters of its own whose own associated type its values are of, as
+    `<C::Span<V> as Described>::Part` (`body/erased.rs`): a back end that holds such a value as
+    the witness of the bound gives it reads that witness through the proof.
     A call of `RangeBounds::contains` hands the `PartialOrd` of the end with the item and of
     the item with the end, then the `PartialEq` each is bound by: an impl's own `contains` takes
     every record the trait's declares.

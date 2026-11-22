@@ -5,7 +5,14 @@ of an associated type generic over parameters of its own, which generic code hol
 dropped, cloned, compared, hashed, converted and operated on by the glue and witnesses of
 `lang/erased/`, `Erased<Trait>` of each `<Trait>Witness`, which open the impl's of the value's own
 type and read each value back as the type the impl's takes, a place through `MutRef.recast`, and
-the glue a requirement is handed through `RecastGlue`. Layout
+the glue a requirement is handed through `RecastGlue`. The iterator traits are erased in
+`ErasedIterators.swift`, which `pixi run generate:erased-iterators` writes from the requirements
+of `IteratorWitness` and `IteratorProvidedWitness` as they are, and a gate fails while it is
+stale, and in `ErasedIterables.swift`: each opens the impl's witness, whose items are the
+bound's, through the protocol's primary associated type, and calls its own, a provided method the
+impl writes included, and hands a requirement that asks a witness of the iterator itself the
+impl's own of `Iterator` or a recasting witness that reads the impl's iterator as the erased one
+(`ErasedRecasts.swift`). Layout
 queries construct checked array layouts and return `Err(())` when their size exceeds Rust's
 `isize::MAX` limit.
 `Location` debug output names its source-coordinate field `column`, matching the pinned standard
