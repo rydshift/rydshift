@@ -30,7 +30,8 @@ impl Lowering<'_, '_> {
             pointee,
         } = declared
             && self.module.held_otherwise(pointee, instantiation)
-            && let Some(lent) = self.lent_iterator(value, pointee, instantiation, span, deferred)
+            && let Some(lent) =
+                self.lent_crossed_iterator(value, pointee, instantiation, span, deferred)
         {
             return Some(lent);
         }

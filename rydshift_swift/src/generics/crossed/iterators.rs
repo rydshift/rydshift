@@ -37,7 +37,7 @@ impl Lowering<'_, '_> {
     /// `value`, an iterator of `iterated` lent mutably to the callee, as the crossing of it the
     /// callee steps, which it takes the state of back where the call ends: nothing where
     /// `iterated` is no iterator.
-    pub(super) fn lent_iterator(
+    pub(super) fn lent_crossed_iterator(
         &mut self,
         value: &SwiftExpression,
         iterated: &Type,
