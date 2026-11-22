@@ -159,6 +159,7 @@ pub mod programs_structures;
 pub mod programs_text;
 pub mod programs_types;
 pub mod projections_owned;
+pub mod ranged_loops;
 pub mod ranges;
 pub mod reached_for_each;
 pub mod read_buffers;

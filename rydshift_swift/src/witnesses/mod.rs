@@ -187,6 +187,13 @@ impl SwiftCodegen<'_> {
                     span,
                 )
             }
+            // A range of what the runtime steps, handed to generic code that holds it as its ends.
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                    && let Some(valued) = self.valued_range_iterator(proof, span) =>
+            {
+                valued
+            }
             // A standard iterator is stepped by its own `next`.
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)

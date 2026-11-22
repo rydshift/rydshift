@@ -334,6 +334,7 @@ pub(crate) enum Runtime {
     DebugMap,
     AsMutThrough,
     AsRefThrough,
+    IteratingValue,
     IterDefault,
     AsMutWitness,
     AsRefWitness,

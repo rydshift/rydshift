@@ -411,7 +411,7 @@ impl SwiftCodegen<'_> {
     /// Whether an integer's operator handed on as a witness checks for overflow: as the crate
     /// does, where every item of the module does alike, since a witness is chosen without the
     /// item it is in.
-    fn witness_checks(&self, selected: Option<Overflow>, span: SpanId) -> Option<bool> {
+    pub(super) fn witness_checks(&self, selected: Option<Overflow>, span: SpanId) -> Option<bool> {
         if let Some(overflow) = selected {
             return Some(overflow.checks());
         }

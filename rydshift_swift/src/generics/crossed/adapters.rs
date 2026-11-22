@@ -4,6 +4,7 @@
 //! guard keeping the borrow or the lock it is of. A writer lent mutably crosses as a view of the
 //! caller's own, which shares its buffer.
 
+use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::symbol::SpanId;
@@ -11,8 +12,75 @@ use rydshift_ir::types::Type;
 
 use super::{Instantiation, Toward, tried_where};
 use crate::body::Lowering;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::stepped;
+
+/// A range the runtime steps as an iterator of its own where it is of integers or `char`s.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(in crate::generics) enum SteppedRange {
+    /// `start..end`.
+    Exclusive,
+    /// `start..=end`.
+    Inclusive,
+    /// `start..`.
+    From,
+}
+
+impl SteppedRange {
+    /// The runtime's range of ends of this kind, which generic code holds.
+    pub(super) fn valued(self) -> Runtime {
+        match self {
+            Self::Exclusive => Runtime::ValueRange,
+            Self::Inclusive => Runtime::ValueRangeInclusive,
+            Self::From => Runtime::ValueRangeFrom,
+        }
+    }
+
+    /// The runtime's iterator of this kind, which the caller holds.
+    fn iterator(self) -> Runtime {
+        match self {
+            Self::Exclusive => Runtime::RustRange,
+            Self::Inclusive => Runtime::RustRangeInclusive,
+            Self::From => Runtime::RustRangeFrom,
+        }
+    }
+}
+
+/// The kind of range `declared` is and the type it is of, where it is a range of a type the callee
+/// does not step that the call instantiates at one the runtime steps: the caller holds the
+/// runtime's iterator of it, and the callee its ends.
+pub(in crate::generics) fn stepped_range(
+    declared: &Type,
+    instantiation: &Instantiation,
+) -> Option<(SteppedRange, Type)> {
+    let (kind, parts) = match declared {
+        Type::Std(StdType::Range, parts) => (SteppedRange::Exclusive, parts),
+        Type::Std(StdType::RangeInclusive, parts) => (SteppedRange::Inclusive, parts),
+        Type::Std(StdType::RangeFrom, parts) => (SteppedRange::From, parts),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => return None,
+    };
+    let bound = parts.first()?;
+    let instantiated = instantiation.instantiated(bound);
+    (!stepped(bound) && stepped(&instantiated)).then_some((kind, instantiated))
+}
 
 impl Lowering<'_, '_> {
     /// `value`, of `declared`, as the side `toward` holds it, where `declared` is one of these:
@@ -35,6 +103,11 @@ impl Lowering<'_, '_> {
             && let Some(written) = parts.first()
         {
             return Some(self.viewed_writer(value, written, instantiation, span));
+        }
+        // A range of what the runtime steps is its ends toward the callee, and the runtime's
+        // iterator of them again toward the caller.
+        if let Some((kind, bound)) = stepped_range(declared, instantiation) {
+            return Some(self.crossed_range(value, kind, &bound, toward, span));
         }
         let Type::Std(standard, parts) = declared else {
             return None;
@@ -110,6 +183,39 @@ impl Lowering<'_, '_> {
             return Some(self.crossed_reaching(value, held, instantiation, toward, span));
         }
         None
+    }
+
+    /// `value`, a range of `kind` of `bound`, which the runtime steps, as the side `toward` holds
+    /// it: its ends, or the runtime's iterator of them, which steps on as this code checks
+    /// overflow where it is unbounded.
+    fn crossed_range(
+        &self,
+        value: &SwiftExpression,
+        kind: SteppedRange,
+        bound: &Type,
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if toward == Toward::Callee {
+            return Some(value.clone().member("valued").call(Vec::new()));
+        }
+        let mut arguments = vec![Argument {
+            label: Some("valued".to_owned()),
+            value: value.clone(),
+        }];
+        if kind == SteppedRange::From {
+            let checks = match self.overflow() {
+                Overflow::Checked => "checked",
+                Overflow::Wrapping | Overflow::Unchecked => "wrapping",
+            };
+            arguments.push(Argument::unlabelled(
+                Runtime::OverflowChecks.value().member(checks),
+            ));
+        }
+        Some(
+            SwiftExpression::TypeName(kind.iterator().ty(vec![self.ty(bound, span)?]))
+                .call_with(arguments),
+        )
     }
 
     /// `value` made again of each of `held`, what it holds, crossed toward `toward`.

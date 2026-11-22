@@ -1,8 +1,10 @@
 //! Trait implementations required by iterator calls.
 
-use rustc_middle::ty::{GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypingEnv, Unnormalized};
+use rustc_middle::ty::{
+    GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv, Unnormalized,
+};
 use rustc_span::{Span, sym};
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
@@ -224,7 +226,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             while let Some(boxed) = receiver.boxed_ty() {
                 receiver = boxed;
             }
-            if self.program_iterable(receiver) {
+            if self.program_iterable(receiver) || self.bound_iterated(receiver, span) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
                 impls.extend(self.iterator_extensions(receiver, span));
             }
@@ -406,6 +408,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             tcx.try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(projection))
                 .unwrap_or(projection),
         )
+    }
+
+    /// Whether `ty`, a standard iterator generic code holds, is stepped by the impl a bound of
+    /// the item proves, as a `Range<T>` is where `Range<T>: Iterator`.
+    pub(in crate::resolve) fn bound_iterated(&self, ty: Ty<'tcx>, span: Span) -> bool {
+        ty.has_param()
+            && self
+                .try_prove(StdTrait::Iterator, ty, &[], span)
+                .is_some_and(|proof| {
+                    matches!(
+                        proof.source,
+                        ProofSource::EnclosingBound { .. }
+                            | ProofSource::AssociatedTypeBound { .. }
+                    )
+                })
     }
 
     pub(super) fn program_iterable(&self, ty: Ty<'tcx>) -> bool {

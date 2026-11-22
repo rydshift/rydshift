@@ -230,7 +230,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             TyKind::Param(_) | TyKind::Alias(..) => true,
             _ => false,
         };
-        let (iterable, iterator) = if own {
+        // So is a standard iterator whose impl of `Iterator` a bound of the item proves.
+        let (iterable, iterator) = if own || self.bound_iterated(iterator_ty, span) {
             (
                 self.expr(iterable.iterator),
                 Some(self.prove(StdTrait::Iterator, iterator_ty, &[], span)),

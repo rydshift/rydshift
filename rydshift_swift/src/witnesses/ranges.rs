@@ -10,6 +10,7 @@ use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
+use crate::types::stepped;
 
 /// Whether `part` is a `Bound` of `bounded`, or of a borrow of it, which Swift holds as it.
 fn bound_of(part: &Type, bounded: &Type) -> bool {
@@ -45,5 +46,53 @@ impl SwiftCodegen<'_> {
                 vec![self.swift_type(bounded.peel_references(), Some(span))?],
             ))
         })
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// The witness of `Iterator` of a range of what the runtime steps, where `proof` hands it to
+    /// generic code that declares the bound of a range of its own parameter, which holds the range
+    /// as its ends: those ends stepped as the runtime's iterator of them. `None` where it is no
+    /// such range.
+    pub(super) fn valued_range_iterator(
+        &self,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let declared = &proof.declared_trait_ref.as_ref()?.self_ty;
+        let (Type::Std(declared_kind, declared_parts), Type::Std(kind, parts)) =
+            (declared, &proof.trait_ref.self_ty)
+        else {
+            return None;
+        };
+        let (Some(declared_bound), Some(bound)) = (declared_parts.first(), parts.first()) else {
+            return None;
+        };
+        if declared_kind != kind || stepped(declared_bound) || !stepped(bound) {
+            return None;
+        }
+        let (valued, holder) = if *kind == StdType::Range {
+            (Runtime::ValueRange, "Steps")
+        } else if *kind == StdType::RangeInclusive {
+            (Runtime::ValueRangeInclusive, "Steps")
+        } else if *kind == StdType::RangeFrom {
+            let Some(checks) = self.witness_checks(proof.overflow, span) else {
+                return Some(None);
+            };
+            let holder = if checks {
+                "StepsChecked"
+            } else {
+                "StepsWrapping"
+            };
+            (Runtime::ValueRangeFrom, holder)
+        } else {
+            return None;
+        };
+        Some(self.swift_type(bound, Some(span)).map(|ends| {
+            runtime_type(
+                Runtime::IteratingValue,
+                vec![runtime_type(valued, vec![ends]).member(holder, Vec::new())],
+            )
+        }))
     }
 }

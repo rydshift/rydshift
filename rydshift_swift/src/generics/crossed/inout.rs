@@ -4,6 +4,7 @@
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::adapters::stepped_range;
 use super::{Instantiation, Toward};
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
@@ -42,6 +43,31 @@ impl Lowering<'_, '_> {
         span: SpanId,
         (out, deferred): (&mut [Statement], &mut Vec<Deferred>),
     ) -> Option<SwiftExpression> {
+        // A range of what the runtime steps is lent as its ends, which the caller's iterator, an
+        // object it changes in place, takes back as the call ends.
+        if stepped_range(declared, instantiation).is_some() {
+            if let SwiftExpression::Name(name) = &place
+                && self.passed_objects.contains(name)
+            {
+                constant(name, out);
+            }
+            let temporary = self.fresh("crossed");
+            deferred.push(Deferred {
+                made: vec![Statement::Var {
+                    name: temporary.clone(),
+                    ty: None,
+                    value: Some(place.clone().member("valued").call(Vec::new())),
+                }],
+                written: vec![Statement::Expression(
+                    place
+                        .member("assignValued")
+                        .call(vec![SwiftExpression::name(&temporary)]),
+                )],
+            });
+            return Some(SwiftExpression::InOut(Box::new(SwiftExpression::name(
+                &temporary,
+            ))));
+        }
         // A mutable slice is a view of the caller's elements, which writes through to them.
         if let Type::Slice(element) = declared {
             // The variable the slice was to be handed in is read, never written, where the view

@@ -433,7 +433,13 @@ object. A `&mut` of a replaceable iterator is the object; one of a nonreplaceabl
 `MutRef`, whose value an iterator call reads so assignment can still replace its place. A range of anything else is a value of the
 runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeFrom`), and
 generic code uses that value form because a type parameter supplies no concrete stepping
-operation. `MaybeUninit<T>` is an optional storage slot, while `Box::new_uninit` and
+operation. A range of integers or `char`s handed to generic code that holds a range of its
+parameter crosses the call as its ends, an inclusive one with what stepping it left, and back as
+the runtime's iterator of them; a `&mut` of one crosses as a place of its ends
+(`crossed/adapters.rs`, `ops/RangeCrossings.swift`). Where a bound makes the range an iterator,
+as `Range<T>: Iterator`, a `for` loop over it and its iterator methods step it through that bound,
+whose witness steps the ends as the runtime's iterator does (`IteratingValue`,
+`iter/IteratingValues.swift`). `MaybeUninit<T>` is an optional storage slot, while `Box::new_uninit` and
 `Box::write` make and initialize the runtime's box without observing the empty slot.
 `Box::leak` borrows the box itself for good: a `MutRef` of its `value`, the object where a `&mut`
 is one, a `MutSlice` of a boxed slice and the `Owning` of a boxed function.

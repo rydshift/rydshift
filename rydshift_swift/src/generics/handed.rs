@@ -17,6 +17,7 @@ mod located;
 mod owning;
 
 use super::callables::{ErasedAs, ErasedOf, erased};
+use super::crossed::adapters::stepped_range;
 use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
 use super::program_witnesses::makers::names_parameters;
 use super::programs::ProgramCallable;
@@ -72,6 +73,12 @@ impl SwiftCodegen<'_> {
         let otherwise = |part: &Type| self.held_otherwise(part, instantiation);
         let instantiated = |part: &Type| instantiation.instantiated(part);
         match declared {
+            // A range of what the runtime steps, which the callee holds as its ends.
+            Type::Std(StdType::Range | StdType::RangeInclusive | StdType::RangeFrom, _)
+                if stepped_range(declared, instantiation).is_some() =>
+            {
+                true
+            }
             // The callee takes it with the locations a call hands, as `Owning` where it may drop
             // it, and the caller holds it with them only where it tracks its caller.
             Type::Parameter(_) if instantiation.asserted_callable(declared).is_some() => true,
@@ -241,9 +248,6 @@ impl<'ir> Lowering<'ir, '_> {
             .filter(|function| function.held == ErasedAs::Owning)
             .map(|function| function.param.clone())
             .collect();
-        if functions.is_empty() {
-            return Some(Handed::default());
-        }
         let params: Vec<GenericParam> = callee
             .parent
             .into_iter()
@@ -251,6 +255,27 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(&callee.own.params)
             .cloned()
             .collect();
+        // A callee that takes no function crosses only the ranges of what the runtime steps.
+        if functions.is_empty() {
+            let ranges = Instantiation {
+                owning: Vec::new(),
+                erased: Vec::new(),
+                asserted: Vec::new(),
+                params,
+                arguments: type_arguments.to_vec(),
+                programs: Vec::new(),
+            };
+            let crosses = callee
+                .params
+                .iter()
+                .map(|declared| &**declared)
+                .chain(std::iter::once(callee.output))
+                .any(|declared| self.module.held_otherwise(declared, &ranges));
+            if !crosses {
+                return Some(Handed::default());
+            }
+            return self.crossed_arguments(values, argument_types, callee, ranges, span, out);
+        }
         let asserted = callee
             .parent
             .into_iter()
@@ -305,6 +330,20 @@ impl<'ir> Lowering<'ir, '_> {
             arguments: type_arguments.to_vec(),
             programs,
         };
+        self.crossed_arguments(values, argument_types, callee, instantiation, span, out)
+    }
+
+    /// `values`, of `argument_types`, crossed to `callee` as `instantiation` makes them, and how
+    /// what the call gives back crosses to the caller.
+    fn crossed_arguments(
+        &mut self,
+        values: &mut [SwiftExpression],
+        argument_types: &[&Type],
+        callee: &Callee<'_>,
+        instantiation: Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Handed> {
         let mut deferred = Vec::new();
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
@@ -365,6 +404,20 @@ impl<'ir> Lowering<'ir, '_> {
                         (out.as_mut_slice(), &mut deferred),
                     )?
                 }
+                // A `&mut` of a range of what the runtime steps, the caller's iterator itself.
+                (
+                    _,
+                    Type::Reference {
+                        mutable: true,
+                        pointee,
+                    },
+                ) if stepped_range(pointee, &instantiation).is_some() => self.crossed_inout(
+                    value.clone(),
+                    pointee,
+                    &instantiation,
+                    span,
+                    (out.as_mut_slice(), &mut deferred),
+                )?,
                 (_, _) => self.crossed(
                     value.clone(),
                     declared,

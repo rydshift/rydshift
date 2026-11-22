@@ -5,6 +5,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
+use super::adapters::stepped_range;
 use super::{CROSSING, ERASED_UNBOUND, Instantiation, owns_owning};
 use crate::SwiftCodegen;
 use crate::generics::callables::ErasedAs;
@@ -89,6 +90,12 @@ impl SwiftCodegen<'_> {
                         output: Box::new(output),
                     })
                 }
+            }
+            // A range of what the runtime steps, which the callee holds as its ends.
+            Type::Std(StdType::Range | StdType::RangeInclusive | StdType::RangeFrom, _)
+                if let Some((kind, bound)) = stepped_range(declared, instantiation) =>
+            {
+                Some(kind.valued().ty(vec![self.swift_type(&bound, Some(span))?]))
             }
             Type::Tuple(parts) if parts.len() == 1 => Some(Runtime::Tuple1.ty(each(parts)?)),
             Type::Tuple(parts) => Some(SwiftType::Tuple(each(parts)?)),
