@@ -14,6 +14,7 @@ use super::Callee;
 use super::iterated::Iterated;
 use crate::SwiftCodegen;
 use crate::drops::glues::{glue_shape, projected_parameter};
+use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::parameter;
@@ -240,6 +241,12 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
+        // A value of an associated type generic over parameters of its own is `Any`, dropped by
+        // the glue the impl's witness gives at the arguments the projection gives it.
+        if let Some((_, _, own)) = self.erased_projection(trait_ref, associated) {
+            let glue = self.erased_glue_of(trait_ref.trait_id, associated, witness, &own, span)?;
+            return Some((erased_value(), glue));
+        }
         let held = witness.clone().member(&name, Vec::new());
         let glue = match associated {
             AssociatedTypeId::Std(standard) => self.given_glue(proof, *standard, span)?,

@@ -10,8 +10,8 @@ use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
 use crate::drops::projected::projected_drop_parameter;
 use crate::generics::witness_parameter;
-use crate::items::traits::erased_associated::erased_value;
-use crate::swift::{Argument, Cast, Declaration, Expression, Param, Statement, Type as SwiftType};
+use crate::items::recast::{erased_form, erased_leaf, recast};
+use crate::swift::{Argument, Declaration, Expression, Param, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// The members that meet `met` for `function` of `implementation`, declared as `declared`:
@@ -108,12 +108,12 @@ impl SwiftCodegen<'_> {
             && (met.located || caller_label(&required.params) == caller_label(&implemented.params));
         // A value of an associated type generic over parameters of its own is `Any` where the
         // requirement takes or gives it, and of the impl's type where the method does.
-        let erasing = erases(&required.output, &implemented.output)
+        let erasing = erased_form(&required.output, &implemented.output)
             || required
                 .params
                 .iter()
                 .zip(&implemented.params)
-                .any(|(required, own)| erases(&required.ty, &own.ty));
+                .any(|(required, own)| erased_form(&required.ty, &own.ty));
         if same
             && !erasing
             && bridges.is_empty()
@@ -191,6 +191,9 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let mut arguments = Vec::new();
+        // A place the requirement takes as `Any` is held as the method's type while the call
+        // runs, and written back however it ends.
+        let mut placed = Vec::new();
         for (position, param) in implemented.params.iter().enumerate() {
             let given = if position < values {
                 adapter.params.get(position)
@@ -209,18 +212,39 @@ impl SwiftCodegen<'_> {
                 (Some(_), _) if let Some((_, bridge)) = bridge => {
                     Expression::Metatype(bridge.clone())
                 }
-                (Some(given), _) if erases(&given.ty, &param.ty) => {
-                    if given.inout {
-                        return self.unsupported(
-                            None,
-                            "a place of a value of an associated type generic over parameters of its own, handed `inout` to an impl's method",
+                (Some(given), _) if erased_form(&given.ty, &param.ty) => {
+                    let given_value = Expression::name(&given.name);
+                    let Some(read) =
+                        recast(given_value.clone(), &given.ty, &param.ty, &erased_leaf)
+                    else {
+                        self.error_unplaced(
+                            "rydshift: a value an impl's method takes of another form than its requirement's",
                         );
+                        return None;
+                    };
+                    if given.inout {
+                        let held = format!("held{position}");
+                        let Some(written) =
+                            recast(Expression::name(&held), &param.ty, &given.ty, &erased_leaf)
+                        else {
+                            self.error_unplaced(
+                                "rydshift: a value an impl's method takes of another form than its requirement's",
+                            );
+                            return None;
+                        };
+                        placed.push(Statement::Var {
+                            name: held.clone(),
+                            ty: Some(param.ty.clone()),
+                            value: Some(read),
+                        });
+                        placed.push(Statement::Defer(vec![Statement::Assign {
+                            target: given_value,
+                            value: written,
+                        }]));
+                        Expression::InOut(Box::new(Expression::name(&held)))
+                    } else {
+                        read
                     }
-                    Expression::Forced(Box::new(Expression::Cast {
-                        value: Box::new(passed(given)),
-                        ty: param.ty.clone(),
-                        cast: Cast::Down,
-                    }))
                 }
                 (Some(given), _) => passed(given),
                 (None, CallerKind::Tracked { definition }) if param.name == CALLER => {
@@ -259,19 +283,31 @@ impl SwiftCodegen<'_> {
             call
         };
         // What the method gives at the impl's type is held as that first, so the call is the
-        // method's and not the member's own, which gives it as `Any`.
-        if erases(&adapter.output, &implemented.output) {
-            adapter.body = Some(vec![
-                Statement::Let {
-                    name: "given".to_owned(),
-                    ty: Some(implemented.output.clone()),
-                    value: Some(call),
-                },
-                Statement::Return(Some(Expression::name("given"))),
-            ]);
+        // method's and not the member's own, which gives it as `Any`, and then made the
+        // requirement's.
+        if erased_form(&adapter.output, &implemented.output) {
+            let Some(given) = recast(
+                Expression::name("given"),
+                &implemented.output,
+                &adapter.output,
+                &erased_leaf,
+            ) else {
+                self.error_unplaced(
+                    "rydshift: a value an impl's method gives of another form than its requirement's",
+                );
+                return None;
+            };
+            placed.push(Statement::Let {
+                name: "given".to_owned(),
+                ty: Some(implemented.output.clone()),
+                value: Some(call),
+            });
+            placed.push(Statement::Return(Some(given)));
+            adapter.body = Some(placed);
             return Some(Declaration::Function(adapter));
         }
-        adapter.body = Some(vec![Statement::Return(Some(call))]);
+        placed.push(Statement::Return(Some(call)));
+        adapter.body = Some(placed);
         Some(Declaration::Function(adapter))
     }
 }
@@ -327,13 +363,6 @@ fn caller_label(params: &[Param]) -> Option<Option<&str>> {
         .iter()
         .find(|param| param.name == CALLER)
         .map(|param| param.label.as_deref())
-}
-
-/// Whether `required`, a type a requirement takes or gives, is the `Any` a value of an associated
-/// type generic over parameters of its own is held as, where `own`, the method's, is not.
-fn erases(required: &SwiftType, own: &SwiftType) -> bool {
-    let any = erased_value();
-    *required == any && *own != any
 }
 
 /// What a call hands for `param`: the parameter itself, or its place where it is `inout`.

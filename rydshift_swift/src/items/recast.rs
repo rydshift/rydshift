@@ -1,0 +1,210 @@
+//! A value one side of a call holds as another type than the other side does, where the two are
+//! the same type but for leaves the one holds as another: `Any` where generic code holds a value
+//! of an associated type generic over parameters of its own and an impl's method the impl's type,
+//! or an associated type of an erased witness and of the impl's it forwards to. Each is made of
+//! the other part by part, each leaf by Swift's cast, which holds a value of the other's.
+
+use crate::items::traits::erased_associated::erased_value;
+use crate::runtime::{MODULE, Runtime};
+use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
+
+/// The runtime's types that hold values of their one argument, each made again of them crossed:
+/// a vector and a deque, by `crossed`.
+const CROSSED: [Runtime; 2] = [Runtime::Vec, Runtime::VecDeque];
+
+/// Whether a value of `from` is one of `to` by Swift's cast, where the two are leaves each side
+/// holds as another type.
+pub(crate) type Leaf<'leaf> = &'leaf dyn Fn(&SwiftType, &SwiftType) -> bool;
+
+/// The leaves of a requirement's type that generic code holds as `Any`.
+pub(crate) fn erased_leaf(from: &SwiftType, _: &SwiftType) -> bool {
+    *from == erased_value()
+}
+
+/// Whether `required`, a type a requirement takes or gives, is `own`, the method's, with `Any`
+/// in place of some of what `own` holds.
+pub(crate) fn erased_form(required: &SwiftType, own: &SwiftType) -> bool {
+    required != own && recast(Expression::name("value"), required, own, &erased_leaf).is_some()
+}
+
+/// Whether `ty` is the runtime's `runtime`, and what it is generic at.
+fn runtime_arguments(ty: &SwiftType, runtime: Runtime) -> Option<&[SwiftType]> {
+    match ty {
+        SwiftType::Named { path, arguments } if matches!(path.as_slice(), [module, name] if module == MODULE && name == runtime.as_str()) => {
+            Some(arguments)
+        }
+        SwiftType::Named { .. }
+        | SwiftType::Tuple(_)
+        | SwiftType::Metatype(_)
+        | SwiftType::Function { .. }
+        | SwiftType::Conforming
+        | SwiftType::Existential(_)
+        | SwiftType::Opaque(_)
+        | SwiftType::Member { .. } => None,
+    }
+}
+
+/// Whether `ty` is Swift's `name`, and what it is generic at.
+fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'ty [SwiftType]> {
+    match ty {
+        SwiftType::Named { path, arguments } if matches!(path.as_slice(), [module, named] if module == "Swift" && named == name) => {
+            Some(arguments)
+        }
+        SwiftType::Named { .. }
+        | SwiftType::Tuple(_)
+        | SwiftType::Metatype(_)
+        | SwiftType::Function { .. }
+        | SwiftType::Conforming
+        | SwiftType::Existential(_)
+        | SwiftType::Opaque(_)
+        | SwiftType::Member { .. } => None,
+    }
+}
+
+/// A closure that makes a value of `from` one of `to`, where they differ.
+fn each(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> Option<Expression> {
+    let part = Expression::name("part");
+    Some(Expression::Closure {
+        params: vec![("part".to_owned(), from.clone())],
+        throws: None,
+        output: to.clone(),
+        body: vec![Statement::Return(Some(recast(part, from, to, leaf)?))],
+    })
+}
+
+/// `value`, of `from`, as `to`, where the two are the same type but for leaves `leaf` says Swift
+/// casts: none where they differ otherwise.
+pub(crate) fn recast(
+    value: Expression,
+    from: &SwiftType,
+    to: &SwiftType,
+    leaf: Leaf<'_>,
+) -> Option<Expression> {
+    if from == to {
+        return Some(value);
+    }
+    // Any value is one of `Any`, which holds it.
+    if *to == erased_value() {
+        return Some(value);
+    }
+    if leaf(from, to) {
+        return Some(Expression::Forced(Box::new(Expression::Cast {
+            value: Box::new(value),
+            ty: to.clone(),
+            cast: crate::swift::Cast::Down,
+        })));
+    }
+    if let (SwiftType::Tuple(froms), SwiftType::Tuple(tos)) = (from, to)
+        && froms.len() == tos.len()
+    {
+        let mut parts = Vec::new();
+        for (index, (from, to)) in froms.iter().zip(tos).enumerate() {
+            parts.push(recast(
+                value.clone().member(&index.to_string()),
+                from,
+                to,
+                leaf,
+            )?);
+        }
+        return Some(Expression::Tuple(parts));
+    }
+    // An optional and an array of Swift's map what they hold.
+    for name in ["Optional", "Array"] {
+        if let (Some([from]), Some([to])) = (swift_arguments(from, name), swift_arguments(to, name))
+        {
+            return Some(value.member("map").call(vec![each(from, to, leaf)?]));
+        }
+    }
+    for runtime in CROSSED {
+        if let (Some([from]), Some([to])) = (
+            runtime_arguments(from, runtime),
+            runtime_arguments(to, runtime),
+        ) {
+            return Some(value.member("crossed").call(vec![each(from, to, leaf)?]));
+        }
+    }
+    // A box is made again around what it holds.
+    if let (Some([from]), Some([to])) = (
+        runtime_arguments(from, Runtime::Box),
+        runtime_arguments(to, Runtime::Box),
+    ) {
+        let held = recast(value.member("value"), from, to, leaf)?;
+        return Some(Runtime::Box.value().call(vec![held]));
+    }
+    // A result maps what it holds either way.
+    if let (Some([from_ok, from_err]), Some([to_ok, to_err])) = (
+        runtime_arguments(from, Runtime::RustResult),
+        runtime_arguments(to, Runtime::RustResult),
+    ) {
+        let mapped = if from_ok == to_ok {
+            value
+        } else {
+            value.member("map").call(vec![each(from_ok, to_ok, leaf)?])
+        };
+        return Some(if from_err == to_err {
+            mapped
+        } else {
+            mapped
+                .member("mapErr")
+                .call(vec![each(from_err, to_err, leaf)?])
+        });
+    }
+    // A `&mut` is the same place read as the other type: by Swift's cast where that makes each
+    // value of the one the other's, and otherwise each read made and each write made back.
+    if let (Some([from]), Some([to])) = (
+        runtime_arguments(from, Runtime::MutRef),
+        runtime_arguments(to, Runtime::MutRef),
+    ) {
+        if cast(from, to, leaf) {
+            return Some(
+                value
+                    .member("recast")
+                    .call(vec![Expression::Metatype(to.clone())]),
+            );
+        }
+        let read = recast(value.clone().member("value"), from, to, leaf)?;
+        let written = recast(Expression::name("written"), to, from, leaf)?;
+        return Some(Runtime::MutRef.value().call_with(vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: Expression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: to.clone(),
+                    body: vec![Statement::Return(Some(read))],
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: Expression::Closure {
+                    params: vec![("written".to_owned(), to.clone())],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: vec![Statement::Assign {
+                        target: value.member("value"),
+                        value: written,
+                    }],
+                },
+            },
+        ]));
+    }
+    None
+}
+
+/// Whether Swift's own cast makes each value of `from` one of `to`, where they differ at leaves:
+/// through optionals, arrays and tuples, which it casts part by part.
+fn cast(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> bool {
+    if from == to || *to == erased_value() || leaf(from, to) {
+        return true;
+    }
+    if let (SwiftType::Tuple(froms), SwiftType::Tuple(tos)) = (from, to) {
+        return froms.len() == tos.len()
+            && froms.iter().zip(tos).all(|(from, to)| cast(from, to, leaf));
+    }
+    ["Optional", "Array"].iter().any(|name| {
+        matches!(
+            (swift_arguments(from, name), swift_arguments(to, name)),
+            (Some([from]), Some([to])) if cast(from, to, leaf)
+        )
+    })
+}

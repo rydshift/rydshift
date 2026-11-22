@@ -3,27 +3,28 @@
 //! of its bounds through the impl's witness: a requirement gives each at the type's arguments,
 //! generic at them, their glue and the witnesses of the bounds the type declares of them, and an
 //! enum beside the protocol is the runtime's erased glue or witness that forwards to it
-//! (`lang/ErasedAssociated.swift`). The impl's witness meets each requirement
+//! (`enums.rs`, `lang/erased/`). The impl's witness meets each requirement
 //! (`impls/erased_associated.rs`).
+
+mod enums;
+mod erasures;
+mod forwarded;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{
     GenericParam, GenericParamId, GenericParamKind, Generics, ParamOwner, Placeholder, TraitRef,
 };
-use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::drops::glues::defaults::member_glue_name;
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::{Witnesses, drop_glue_value_name};
 use crate::runtime::Runtime;
-use crate::swift::{
-    Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
-};
+use crate::swift::{Declaration, Function, Param, Statement, Type as SwiftType};
+
+pub(crate) use erasures::erasure;
 
 /// The generic parameter that stands for the own parameter at `position` of an associated type,
 /// in what is written for any arguments of the type.
@@ -45,17 +46,6 @@ pub(crate) fn placed(ty: &Type, own: &[GenericParam]) -> Type {
     })
 }
 
-/// The runtime's erased witness of a bound by `trait_id` of a value held as `Any`, where there is
-/// one.
-pub(crate) fn erased_witness(trait_id: TraitId) -> Option<Runtime> {
-    match trait_id {
-        TraitId::Std(StdTrait::Clone) => Some(Runtime::ErasedClone),
-        TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) => Some(Runtime::ErasedDebug),
-        TraitId::Std(StdTrait::Fmt(FmtTrait::Display)) => Some(Runtime::ErasedDisplay),
-        TraitId::Std(_) | TraitId::User(_) => None,
-    }
-}
-
 /// The requirement of a trait's protocol that gives the glue of its associated type `name`.
 pub(crate) fn erased_glue_requirement(name: &str) -> String {
     format!("_{name}_glue")
@@ -72,9 +62,6 @@ pub(crate) fn erased_bound_requirement(name: &str, position: usize) -> String {
 pub(crate) fn erased_bound_enum(protocol: &str, name: &str, position: usize) -> String {
     format!("{protocol}_{name}_Bound{position}")
 }
-
-/// The member of an erased witness or glue that names the impl's.
-const ERASED: &str = "erased";
 
 /// The `Any` generic code holds a value of such a type as.
 pub(crate) fn erased_value() -> SwiftType {
@@ -124,7 +111,7 @@ impl SwiftCodegen<'_> {
 
     /// What a requirement of such a type is generic at and handed, for `generics`: each own
     /// parameter, its glue, and, where `bounded`, the witness of each bound of them, the first at
-    /// `offset`.
+    /// `offset`. A bound that names the trait's parameters names them as the scope does.
     pub(crate) fn erased_witnesses(
         &self,
         generics: &Generics,
@@ -144,12 +131,6 @@ impl SwiftCodegen<'_> {
             });
         }
         if bounded {
-            if generics.bounds.iter().any(names_others) {
-                return self.unsupported(
-                    Some(place),
-                    "a bound an associated type generic over parameters of its own declares of the trait's parameters, reached through a type parameter",
-                );
-            }
             self.bound_witnesses(generics, offset, place, &mut witnesses)?;
         }
         Some(witnesses)
@@ -207,7 +188,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness protocol of `bound`, a bound of such a type, where generic code is handed a
-    /// witness of it, or an error where the runtime erases no witness of its trait.
+    /// witness of it, or an error where no erased witness of its trait forwards to the impl's.
     pub(crate) fn erased_bound_protocol(
         &self,
         bound: &TraitRef,
@@ -216,120 +197,17 @@ impl SwiftCodegen<'_> {
         if !self.witnessed(bound) {
             return Some(None);
         }
-        if erased_witness(bound.trait_id).is_none() {
+        // A trait of the crate's is met by an enum of its own protocol (`forwarded.rs`).
+        if let TraitId::Std(standard) = bound.trait_id
+            && erasure(bound.trait_id).is_none()
+        {
             return self.unsupported(
                 Some(place),
-                "a bound of an associated type generic over parameters of its own by a trait other than `Clone`, `Debug` or `Display`, reached through a type parameter",
+                &format!(
+                    "a bound of an associated type generic over parameters of its own by `{standard:?}`, reached through a type parameter"
+                ),
             );
         }
         Some(Some(self.witness_protocol(bound.trait_id, place)?))
-    }
-
-    /// The enums beside the protocol of `trait_item`, named `protocol`, that are the glue and the
-    /// witnesses of the bounds of each of its associated types generic over parameters of their
-    /// own.
-    pub(crate) fn erased_associated_enums(
-        &self,
-        protocol: &str,
-        trait_item: &Trait,
-        place: SpanId,
-    ) -> Option<Vec<Declaration>> {
-        let mut enums = Vec::new();
-        for declaration in &trait_item.associated_types {
-            if !declaration.has_own_generics {
-                continue;
-            }
-            let Some(name) = self.associated_name(&declaration.id) else {
-                self.error(
-                    place,
-                    "rydshift: an associated type the symbol table does not name",
-                );
-                return None;
-            };
-            let generics =
-                self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
-            let glue = self.erased_witnesses(&generics, 0, false, place)?;
-            enums.push(erased_enum(
-                protocol,
-                member_glue_name(protocol, &name),
-                glue,
-                (
-                    Runtime::ErasedGlue,
-                    Runtime::DropGlue.ty(Vec::new()),
-                    erased_glue_requirement(&name),
-                ),
-            ));
-            for (position, bound) in declaration.bounds.iter().enumerate() {
-                let Some(witness_protocol) = self.erased_bound_protocol(bound, place)? else {
-                    continue;
-                };
-                let Some(runtime) = erased_witness(bound.trait_id) else {
-                    continue;
-                };
-                enums.push(erased_enum(
-                    protocol,
-                    erased_bound_enum(protocol, &name, position),
-                    self.erased_witnesses(&generics, 0, true, place)?,
-                    (
-                        runtime,
-                        witness_protocol,
-                        erased_bound_requirement(&name, position),
-                    ),
-                ));
-            }
-        }
-        Some(enums)
-    }
-}
-
-/// Whether `bound` names a parameter that is no placeholder of an associated type's own.
-fn names_others(bound: &TraitRef) -> bool {
-    let mut named = Vec::new();
-    bound.self_ty.collect_parameters(&mut named);
-    for argument in &bound.arguments {
-        argument.collect_parameters(&mut named);
-    }
-    named
-        .iter()
-        .any(|param| param.owner != ParamOwner::Placeholder(Placeholder::AssociatedOwn))
-}
-
-/// The enum `name` beside `protocol`, generic at an impl's witness and at what `witnesses`
-/// declare, which is the runtime's `erased` protocol whose `erased` the impl's witness gives by
-/// `requirement`, a value of `witness_protocol`.
-fn erased_enum(
-    protocol: &str,
-    name: String,
-    witnesses: Witnesses,
-    (erased, witness_protocol, requirement): (Runtime, SwiftType, String),
-) -> Declaration {
-    let witness = SwiftType::named("Witness", &[]);
-    let mut generics = vec![Generic {
-        name: "Witness".to_owned(),
-        conforms: Some(SwiftType::named(protocol, &[])),
-    }];
-    let handed = witnesses
-        .params
-        .iter()
-        .map(|param| match &param.ty {
-            SwiftType::Metatype(ty) => Expression::Metatype((**ty).clone()),
-            other => Expression::Metatype(other.clone()),
-        })
-        .collect();
-    generics.extend(witnesses.generics);
-    Declaration::Witness {
-        name,
-        generics,
-        conforms: vec![erased.ty(Vec::new())],
-        requirements: witnesses.requirements,
-        members: vec![Declaration::StaticComputed {
-            name: ERASED.to_owned(),
-            ty: erased_result(witness_protocol),
-            get: vec![Statement::Return(Some(
-                Expression::TypeName(witness)
-                    .member(&requirement)
-                    .call(handed),
-            ))],
-        }],
     }
 }

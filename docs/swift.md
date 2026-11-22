@@ -895,13 +895,26 @@ projection is the associated type of the witness the caller hands,
 of the caller's types, so a value of one is the same on both sides and crosses as itself. A value
 of an associated type generic over parameters of its own, which no protocol declares, is `Any`
 where generic code holds it, in a protocol's requirement and where a bound in scope proves its
-trait: the impl's witness gives its glue and the witness of each of its bounds by `Clone`,
-`Debug` or `Display` at the type's arguments, generic at them, their glue and the witnesses of
-the bounds the type declares of them, and an enum beside the protocol is the runtime's erased
-glue or witness that forwards to it (`traits/erased_associated.rs`, `lang/ErasedAssociated.swift`).
-An impl's member that meets a requirement reads such a value back as the impl's type, and a call
-that knows the impl, by the proof of the callee's bound, hands it as itself and reads back what
-the callee gives (`crossed/erased.rs`). A place the callee takes `inout` is handed a temporary of
+trait: the impl's witness gives its glue and the witness of each of its bounds at the type's
+arguments, generic at them, their glue and the witnesses of the bounds the type declares of
+them, which name the trait's parameters as each side names them (the protocol its associated
+types, the impl what it gives the trait, an enum the impl's witness's), and an enum beside the
+protocol forwards to it (`traits/erased_associated/`). For a trait of the standard library's the
+enum is the runtime's erased witness of it (`Erased<Trait>` of `<Trait>Witness`,
+`lang/erased/`), declaring each associated type of the protocol as the bound fixes it and `Any`
+otherwise, and each supertrait's witness the runtime names as the runtime's enum generic at it
+(`erasures.rs`); for one of the crate's it conforms to the trait's protocol itself, each
+requirement opening the impl's witness and calling its own, values read back part by part
+(`forwarded.rs`). An impl's member that meets a requirement reads such a value back as the impl's
+type, inside an option, an array, a tuple, a vector, a deque, a box, a result or a `&mut` too,
+and a place the requirement takes `inout` as a variable of the impl's type written back however
+the call ends (`items/recast.rs`); a place an impl's method takes is its requirement's at the
+impl's types (`adapted/mod.rs`'s `place_at_impl`). A call that knows the impl, by the proof of
+the callee's bound, hands such a value as itself and reads back what the callee gives
+(`crossed/erased.rs`), and generic code whose type parameter is held as an impl's `Self` holds a
+projection of one as `Any`, dropped by the enum's glue (`handed/selves.rs`). An associated type
+generic over a constant of its own is not translated: a projection does not carry the constants
+it gives. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
 crate's met again inside itself crosses through a local function of its own that calls itself

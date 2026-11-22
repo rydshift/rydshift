@@ -1,5 +1,5 @@
 //! What the witness of an impl gives of a value of an associated type generic over parameters of
-//! its own, which generic code holds as `Any` (`traits/erased_associated.rs`): its glue and the
+//! its own, which generic code holds as `Any` (`traits/erased_associated/`): its glue and the
 //! witness of each of the type's bounds, generic at the type's arguments, of the type the impl
 //! writes or takes by default, read at them.
 
@@ -35,8 +35,24 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        let generics =
-            self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
+        // A bound the type declares of its own parameters that names the trait's names what the
+        // impl gives the trait.
+        let Some(trait_ref) = &implementation.trait_ref else {
+            self.error(place, "rydshift: an associated type of an impl of no trait");
+            return None;
+        };
+        let mut own_bounds = Vec::new();
+        for bound in &declaration.own_bounds {
+            let Some(instantiated) = self.instantiated_trait_ref(trait_ref, bound) else {
+                self.error(
+                    place,
+                    "rydshift: a bound by a trait the crate does not have",
+                );
+                return None;
+            };
+            own_bounds.push(instantiated);
+        }
+        let generics = self.erased_generics(&declaration.own_params, &own_bounds, place)?;
         // The bounds of the type's own parameters are handed past the impl's, as the proofs of
         // its bounds name them.
         let offset = implementation.generics.bounds.len();

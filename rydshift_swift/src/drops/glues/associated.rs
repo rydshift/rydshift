@@ -69,12 +69,13 @@ impl SwiftCodegen<'_> {
             return None;
         };
         // A value of a type generic over parameters of its own is dropped at the arguments a
-        // projection of it gives, which a witness alone does not.
+        // projection of it gives, which its caller hands (`erased_glue_of`).
         if declaration.has_own_generics {
-            return self.unsupported(
-                Some(span),
-                "the glue of an associated type generic over parameters of its own, named by a type an impl of a bound of a parameter holds",
+            self.error(
+                span,
+                "rydshift: the glue of an associated type generic over parameters of its own, asked without the arguments a projection gives it",
             );
+            return None;
         }
         if copied(declaration) {
             return Some(Runtime::NoGlue.ty(vec![witness.member(&name, Vec::new())]));

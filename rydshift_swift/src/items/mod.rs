@@ -13,6 +13,7 @@ mod lent;
 pub(crate) mod names;
 pub(crate) mod objects;
 pub(crate) mod projected;
+pub(crate) mod recast;
 mod scope;
 mod shims;
 mod standard;

@@ -1,7 +1,7 @@
 //! A value of an associated type generic over parameters of its own, reached through a type
 //! parameter: `Any`, its glue the enum beside its trait's protocol that forwards to the impl's at
 //! the arguments the projection gives, and so the witness of each of its bounds
-//! (`items/traits/erased_associated.rs`).
+//! (`items/traits/erased_associated/`).
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
@@ -43,12 +43,21 @@ impl SwiftCodegen<'_> {
             own,
             span,
         )? {
-            // The erased witnesses of the runtime's are of traits of no supertraits.
-            Some(witness) if supertraits.is_empty() => Some(witness),
-            Some(_) => self.unsupported(
-                Some(span),
-                "a supertrait of a bound of an associated type generic over parameters of its own",
-            ),
+            // An erased witness names the witness of each supertrait as the protocol it meets
+            // does.
+            Some(witness) => {
+                let Some(bound) = self
+                    .associated_declaration(source.trait_ref.trait_id, associated)
+                    .and_then(|declaration| declaration.bounds.get(*bound_index))
+                else {
+                    self.error(
+                        span,
+                        "rydshift: a proof by a bound its associated type does not declare",
+                    );
+                    return None;
+                };
+                self.through_supertraits(witness, bound.trait_id, supertraits, span)
+            }
             None => {
                 self.associated_bound_witness(source, associated, *bound_index, supertraits, span)
             }
@@ -147,6 +156,21 @@ impl SwiftCodegen<'_> {
         let Some((_, trait_only, own)) = self.erased_projection(trait_ref, associated) else {
             return Some(None);
         };
+        let witness = self.projection_witness_type(&trait_only, span)?;
+        self.erased_glue_of(trait_ref.trait_id, associated, witness, &own, span)
+            .map(Some)
+    }
+
+    /// The glue of a value of `associated` of `trait_id`, of the impl `witness` is, at `own`, the
+    /// arguments a projection gives its own parameters.
+    pub(crate) fn erased_glue_of(
+        &self,
+        trait_id: TraitId,
+        associated: &AssociatedTypeId,
+        witness: SwiftType,
+        own: &[Type],
+        span: SpanId,
+    ) -> Option<SwiftType> {
         let Some(name) = self.associated_name(associated) else {
             self.error(
                 span,
@@ -154,14 +178,11 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        let path = self.beside_protocol(
-            trait_ref.trait_id,
-            |protocol| member_glue_name(protocol, &name),
-            span,
-        )?;
-        let mut arguments = vec![self.projection_witness_type(&trait_only, span)?];
-        arguments.extend(self.erased_arguments(&own, span)?);
-        Some(Some(SwiftType::Named { path, arguments }))
+        let path =
+            self.beside_protocol(trait_id, |protocol| member_glue_name(protocol, &name), span)?;
+        let mut arguments = vec![witness];
+        arguments.extend(self.erased_arguments(own, span)?);
+        Some(SwiftType::Named { path, arguments })
     }
 
     /// The witness of the bound at `position` of `associated`, of the trait `source` proves, at
