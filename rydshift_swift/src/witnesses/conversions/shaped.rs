@@ -115,6 +115,12 @@ impl SwiftCodegen<'_> {
         if !boxes_error(target) {
             return None;
         }
+        if matches!(source, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str)) {
+            return Some(Some(runtime_type(
+                Runtime::Conversion(Conversion::BoxErrorOfCowText),
+                Vec::new(),
+            )));
+        }
         if let Some(read) = text_read(source) {
             return Some(Some(runtime_type(
                 Runtime::Conversion(Conversion::BoxErrorOfText),

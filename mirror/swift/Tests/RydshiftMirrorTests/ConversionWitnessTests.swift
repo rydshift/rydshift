@@ -175,3 +175,12 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     try owning.drop()
     #expect(left == [2])
 }
+
+@Test(.stdLocations) func aBoxedErrorOfACowOfTextWritesWhatTheCowOwnsOrBorrows() throws {
+    let borrowed = try converted(.Borrowed(Str("lent")), BoxErrorOfCowText.self)
+    #expect(try displayed(borrowed.value, DynError.Display.self) == "lent")
+    let owned = try converted(.Owned(RustString(Str("kept"))), BoxErrorOfCowText.self)
+    #expect(try debugged(owned.value, DynError.Debug.self) == "\"kept\"")
+    try borrowed.value.drop()
+    try owned.value.drop()
+}

@@ -265,9 +265,14 @@ impl<'ir> Lowering<'ir, '_> {
             source,
             Type::Reference { mutable: false, pointee } if **pointee == Type::Str
         );
-        if borrowed || matches!(source, Type::Std(StdType::String, _)) {
+        let cow =
+            matches!(source, Type::Std(StdType::Cow, held) if held.first() == Some(&Type::Str));
+        if borrowed || cow || matches!(source, Type::Std(StdType::String, _)) {
+            // A `Cow` gives up the string it owns, or a copy of the text it borrows.
             let text = if borrowed {
                 Runtime::RustString.value().call(vec![value])
+            } else if cow {
+                value.member("intoString").call(Vec::new())
             } else {
                 value
             };

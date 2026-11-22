@@ -226,3 +226,14 @@ public enum BoxErrorOfText<Read: TextRead>: FromWitness {
         Box(DynError.text(RustString(Read.text(value))))
     }
 }
+
+/// `From<Cow<str>>` of `Box<dyn Error>`: the standard library's error of the string the `Cow`
+/// owns, or of a copy of the text it borrows.
+public enum BoxErrorOfCowText: FromWitness {
+    public typealias Value = Box<DynError>
+    public typealias Source = Cow<Str, RustString>
+
+    public static func from(_ value: Cow<Str, RustString>) throws(Panic) -> Box<DynError> {
+        Box(DynError.text(value.intoString()))
+    }
+}
