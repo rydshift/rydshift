@@ -1,8 +1,10 @@
 //! Closures generic code takes as functions, named by what crosses to it and back: trait objects
 //! of the crate's traits, boxed, lent and lent mutably, whose methods take and give the closure;
 //! a boxed `dyn Future` that gives one; a map's entries and a heap's guard handed to it, whose
-//! writes reach the caller's map and heap; projections that resolve to closures; and boxed objects
-//! of an impl that takes the closure as a function, consumed by a method that takes the box.
+//! writes reach the caller's map and heap; projections that resolve to closures; iterators of
+//! closures handed to the methods of impls and to a trait's default method that bound them as
+//! iterators; and boxed objects of an impl that takes the closure as a function, consumed by a
+//! method that takes the box.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
@@ -260,6 +262,59 @@ fn projections() {
     );
 }
 
+struct Stepper<I>(I, i32);
+
+impl<I: Iterator<Item = F>, F: Fn() -> i32> Stepper<I> {
+    fn total(self) -> i32 {
+        self.0.map(|function| function()).sum::<i32>() + self.1
+    }
+
+    fn first(&mut self) -> Option<i32> {
+        self.0.next().map(|function| function())
+    }
+}
+
+trait Summed {
+    fn summed(self) -> i32;
+}
+
+impl<I: Iterator<Item = F>, F: Fn() -> i32> Summed for Stepper<I> {
+    fn summed(self) -> i32 {
+        self.total() * 2
+    }
+}
+
+trait Steps<F: Fn() -> i32, I: Iterator<Item = F>> {
+    fn base(&self) -> i32;
+
+    fn stepped(&self, items: I) -> i32 {
+        items.map(|function| function()).sum::<i32>() + self.base()
+    }
+}
+
+struct Tally(i32);
+
+impl<F: Fn() -> i32, I: Iterator<Item = F>> Steps<F, I> for Tally {
+    fn base(&self) -> i32 {
+        self.0
+    }
+}
+
+fn iterated_impls() {
+    let base = 80;
+    println!(
+        "{}",
+        Stepper(vec![offset(base, 1), offset(base, 2)].into_iter(), 3).total()
+    );
+    let mut stepper = Stepper(vec![offset(base, 4), offset(base, 5)].into_iter(), 6);
+    println!("{:?} {}", stepper.first(), stepper.total());
+    println!("{}", Stepper(vec![offset(base, 7)].into_iter(), 8).summed());
+    println!(
+        "{}",
+        Tally(9).stepped(vec![offset(base, 10), offset(base, 11)].into_iter())
+    );
+}
+
 trait Run<F: Fn() -> i32> {
     fn run(self: Box<Self>) -> i32;
     fn peek(&self) -> i32;
@@ -317,6 +372,7 @@ pub fn main() {
     entries();
     heaps();
     projections();
+    iterated_impls();
     boxes();
     println!("end");
 }
