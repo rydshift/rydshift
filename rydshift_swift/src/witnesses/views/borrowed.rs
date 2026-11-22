@@ -53,19 +53,46 @@ impl SwiftCodegen<'_> {
                 }
             });
         }
-        // A vector's `IntoIter` and a slice's `Iter` view the elements they have left.
+        // A vector's `IntoIter` and `Drain`, the only iterator of the standard library's Swift
+        // holds as any other that views a slice, and a slice's `Iter` and `IterMut`, view the
+        // elements they have left; an `IterMut` of values the runtime lends by place holds
+        // their places.
         if view == ViewTrait::AsRef
             && let Type::Slice(element) = target
-            && let Type::Std(
-                StdType::Iterated(StdIterator::Owning(Owner::Vec)) | StdType::SliceIter,
-                parts,
-            ) = held
+            && let Type::Std(iterator, parts) = held
             && parts.first() == Some(&**element)
         {
-            return Some(
-                runtime_type(Runtime::Elements, vec![swift(element)?])
-                    .member("AsSlice", Vec::new()),
-            );
+            let lent = Type::Reference {
+                mutable: true,
+                pointee: element.clone(),
+            };
+            let elements = || {
+                Some(
+                    runtime_type(Runtime::Elements, vec![swift(element)?])
+                        .member("AsSlice", Vec::new()),
+                )
+            };
+            let places = Runtime::Viewed(crate::runtime::Viewed::PlacesAsSlice);
+            let any_held = Runtime::Viewed(crate::runtime::Viewed::HeldAsSlice);
+            let viewed = if matches!(
+                iterator,
+                StdType::Iterated(StdIterator::Owning(Owner::Vec)) | StdType::SliceIter
+            ) {
+                Some(elements()?)
+            } else if *iterator == StdType::SliceIterMut {
+                Some(if swift(&lent)? == swift(element)? {
+                    elements()?
+                } else {
+                    places.ty(vec![swift(element)?])
+                })
+            } else if *iterator == StdType::Iterator {
+                Some(any_held.ty(vec![swift(element)?]))
+            } else {
+                None
+            };
+            if let Some(viewed) = viewed {
+                return Some(viewed);
+            }
         }
         // A box of a callable views what it holds through the `Owning` Swift holds it as.
         if let Type::Std(StdType::Box, arguments) = held
