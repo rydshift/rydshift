@@ -357,7 +357,9 @@ impl SwiftCodegen<'_> {
         // fields recast.
         let adts = Adts {
             codegen: self,
-            visiting: RefCell::new(Vec::new()),
+            prefix: beside.name.clone(),
+            declared: RefCell::new(Vec::new()),
+            functions: RefCell::new(Vec::new()),
         };
         for (index, requirement) in requirements.iter().enumerate() {
             let Declaration::Function(function) = requirement else {
@@ -378,11 +380,12 @@ impl SwiftCodegen<'_> {
             ) else {
                 return self.unsupported(
                     Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in a trait object, or in a type of the crate's that keeps a destructor or holds itself, reached through a type parameter",
+                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in a trait object, or in a type of the crate's that keeps a destructor, reached through a type parameter",
                 );
             };
             members.push(Declaration::Function(forwarded));
         }
+        enums.extend(adts.functions.take());
         Some(Forwarding {
             members,
             beside: enums,

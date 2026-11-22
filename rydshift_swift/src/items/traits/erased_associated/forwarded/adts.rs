@@ -1,13 +1,12 @@
 //! A value of a struct or an enum of the crate's that a forwarding enum's requirement takes or
 //! gives, of the protocol's associated types as the enum declares them on one side and as the
 //! opened witness does on the other: made again of each of its fields as the other side's, as a
-//! move of it moves each field, an enum's of the variant it is.
+//! move of it moves each field, an enum's of the variant it is, by a function of the type's.
 
 use std::cell::RefCell;
 
-use rydshift_ir::adt::{Adt, AdtKind, Variant};
+use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
@@ -15,13 +14,78 @@ use crate::body::adts::built;
 use crate::items::adts::{VARIANT, accessor};
 use crate::items::field_name;
 use crate::items::recast::{Leaf, Remade, recast_through};
-use crate::swift::{Expression, Literal, Statement, Type as SwiftType};
+use crate::swift::{
+    Declaration, Expression, Function, Generic, Literal, Param, Statement, Type as SwiftType,
+};
 
-/// What makes a struct or an enum of the crate's of the other side's, each of its fields
-/// recast, where it holds no destructor of its own and does not hold itself.
+/// What makes a struct or an enum of the crate's of the other side's, where it keeps no
+/// destructor: a function of the type's declared beside the enum `prefix`, generic at what each of
+/// the type's parameters is on either side and handed what makes one of the other, which makes
+/// each field again and calls itself where the type holds itself.
 pub(super) struct Adts<'codegen, 'ir> {
     pub(super) codegen: &'codegen SwiftCodegen<'ir>,
-    pub(super) visiting: RefCell<Vec<SymbolId>>,
+    pub(super) prefix: String,
+    /// The function of each type declared so far, by the type's path.
+    pub(super) declared: RefCell<Vec<(Vec<String>, String)>>,
+    pub(super) functions: RefCell<Vec<Declaration>>,
+}
+
+/// The paths and arguments of `from` and `to`, where both are the same named type.
+fn same_named<'ty>(
+    from: &'ty SwiftType,
+    to: &'ty SwiftType,
+) -> Option<(&'ty [String], &'ty [SwiftType], &'ty [SwiftType])> {
+    let (
+        SwiftType::Named {
+            path: from_path,
+            arguments: from_arguments,
+        },
+        SwiftType::Named {
+            path: to_path,
+            arguments: to_arguments,
+        },
+    ) = (from, to)
+    else {
+        return None;
+    };
+    (from_path == to_path && from_arguments.len() == to_arguments.len()).then_some((
+        from_path.as_slice(),
+        from_arguments.as_slice(),
+        to_arguments.as_slice(),
+    ))
+}
+
+/// A call of `function` with `value`, of a type whose parameters are `from` on its side and `to`
+/// on the other, handed for each what makes one of the other, by `recast` through `remade`.
+fn called(
+    function: &str,
+    value: Expression,
+    (from, to): (&[SwiftType], &[SwiftType]),
+    leaf: Leaf<'_>,
+    remade: &dyn Remade,
+) -> Option<Expression> {
+    let mut arguments = vec![value];
+    for (from, to) in from.iter().zip(to) {
+        arguments.push(Expression::Closure {
+            params: vec![("part".to_owned(), from.clone())],
+            throws: None,
+            output: to.clone(),
+            body: vec![Statement::Return(Some(recast_through(
+                Expression::name("part"),
+                from,
+                to,
+                leaf,
+                remade,
+            )?))],
+        });
+    }
+    Some(Expression::name(function).call(arguments))
+}
+
+/// A leaf no value is cast at: what a type's function makes of its parameters it is handed
+/// closures for.
+fn no_leaf(_: &SwiftType, _: &SwiftType) -> bool {
+    false
 }
 
 impl Remade for Adts<'_, '_> {
@@ -32,65 +96,83 @@ impl Remade for Adts<'_, '_> {
         to: &SwiftType,
         leaf: Leaf<'_>,
     ) -> Option<Expression> {
-        let (
-            SwiftType::Named {
-                path: from_path,
-                arguments: from_arguments,
-            },
-            SwiftType::Named {
-                path: to_path,
-                arguments: to_arguments,
-            },
-        ) = (from, to)
-        else {
-            return None;
-        };
-        if from_path != to_path || from_arguments.len() != to_arguments.len() {
-            return None;
-        }
-        let (adt, names) = self.codegen.adt_written(from_path)?;
-        if names.len() != from_arguments.len()
-            || self.codegen.kept_destructor_impl(adt).is_some()
-            || self.visiting.borrow().contains(&adt.symbol)
+        let (path, from_arguments, to_arguments) = same_named(from, to)?;
+        let function = self.function(path)?;
+        called(&function, value, (from_arguments, to_arguments), leaf, self)
+    }
+}
+
+/// Where a type's function is written: its parameters, `From{n}` and `To{n}`, are made one of
+/// the other by the closure `part{n}` it is handed, and any type of the crate's by its function.
+struct Within<'adts, 'codegen, 'ir> {
+    adts: &'adts Adts<'codegen, 'ir>,
+    from: Vec<SwiftType>,
+    to: Vec<SwiftType>,
+}
+
+impl Remade for Within<'_, '_, '_> {
+    fn remade(
+        &self,
+        value: Expression,
+        from: &SwiftType,
+        to: &SwiftType,
+        leaf: Leaf<'_>,
+    ) -> Option<Expression> {
+        if let Some(position) = self.from.iter().position(|known| known == from)
+            && self.to.get(position) == Some(to)
         {
-            return None;
+            return Some(Expression::name(&format!("part{position}")).call(vec![value]));
         }
-        let shape = adt.fields()?;
-        self.visiting.borrow_mut().push(adt.symbol);
-        let made = self.made(
-            value,
-            shape.kind,
-            &shape.variants,
-            (&names, from_arguments, to_arguments),
-            to,
-            leaf,
-        );
-        self.visiting.borrow_mut().pop();
-        made
+        let (path, from_arguments, to_arguments) = same_named(from, to)?;
+        let function = self.adts.function(path)?;
+        called(&function, value, (from_arguments, to_arguments), leaf, self)
     }
 }
 
 impl Adts<'_, '_> {
-    /// `value`, a struct or an enum of `variants`, made again as `to`, each field read as the type
-    /// the type's parameters, `names`, are `from` and made the type they are `to`.
-    fn made(
-        &self,
-        value: Expression,
-        kind: AdtKind,
-        variants: &[Variant],
-        (names, from, to_arguments): (&[String], &[SwiftType], &[SwiftType]),
-        to: &SwiftType,
-        leaf: Leaf<'_>,
-    ) -> Option<Expression> {
-        let mut arms = Vec::new();
+    /// The function that makes the struct or enum of the crate's at `path` of the other side's,
+    /// declared where it is not yet: none for a type that keeps a destructor.
+    fn function(&self, path: &[String]) -> Option<String> {
+        if let Some((_, name)) = self
+            .declared
+            .borrow()
+            .iter()
+            .find(|(known, _)| known.as_slice() == path)
+        {
+            return Some(name.clone());
+        }
+        let (adt, names) = self.codegen.adt_written(path)?;
+        if self.codegen.kept_destructor_impl(adt).is_some() {
+            return None;
+        }
+        let shape = adt.fields()?;
+        let name = format!("{}_recast_{}", self.prefix, path.join("_"));
+        // Declared before its body, which calls it where the type holds itself.
+        self.declared
+            .borrow_mut()
+            .push((path.to_vec(), name.clone()));
+        let from: Vec<SwiftType> = (0..names.len())
+            .map(|position| SwiftType::named(&format!("From{position}"), &[]))
+            .collect();
+        let to: Vec<SwiftType> = (0..names.len())
+            .map(|position| SwiftType::named(&format!("To{position}"), &[]))
+            .collect();
+        let within = Within {
+            adts: self,
+            from: from.clone(),
+            to: to.clone(),
+        };
+        let to_type = SwiftType::Named {
+            path: path.to_vec(),
+            arguments: to.clone(),
+        };
         let held = Expression::name("held");
-        for variant in variants {
+        let mut arms = Vec::new();
+        for variant in &shape.variants {
             let mut fields = Vec::new();
             for (index, field) in variant.fields.iter().enumerate() {
                 let declared = self.codegen.swift_type(&field.ty, None)?;
-                let from_field = substituted(&declared, names, from);
-                let to_field = substituted(&declared, names, to_arguments);
-                let member = match kind {
+                let member = match shape.kind {
                     AdtKind::Struct => field_name(field, index),
                     AdtKind::Enum => accessor(variant, index),
                 };
@@ -98,59 +180,87 @@ impl Adts<'_, '_> {
                     index,
                     recast_through(
                         held.clone().member(&member),
-                        &from_field,
-                        &to_field,
-                        leaf,
-                        self,
+                        &substituted(&declared, &names, &from),
+                        &substituted(&declared, &names, &to),
+                        &no_leaf,
+                        &within,
                     )?,
                 ));
             }
-            arms.push(built(kind, variant, to.clone(), fields, None));
+            arms.push(built(shape.kind, variant, to_type.clone(), fields, None));
         }
-        let last = arms.pop()?;
-        let body = if arms.is_empty() {
-            vec![Statement::Return(Some(last))]
-        } else {
-            vec![Statement::Switch {
-                value: held.member(VARIANT),
-                cases: (0_u128..)
-                    .zip(arms)
-                    .map(|(position, arm)| {
-                        (
-                            Literal::Integer {
-                                magnitude: position,
-                                negative: false,
-                            },
-                            vec![Statement::Return(Some(arm))],
-                        )
-                    })
-                    .collect(),
-                default: vec![Statement::Return(Some(last))],
-            }]
-        };
-        let from_type = SwiftType::Named {
-            path: match to {
-                SwiftType::Named { path, .. } => path.clone(),
-                SwiftType::Member { .. }
-                | SwiftType::Tuple(_)
-                | SwiftType::Metatype(_)
-                | SwiftType::Function { .. }
-                | SwiftType::Conforming
-                | SwiftType::Existential(_)
-                | SwiftType::Opaque(_) => return None,
+        let body = arms_body(held, arms)?;
+        let mut generics = Vec::new();
+        let mut params = vec![Param {
+            label: None,
+            name: "held".to_owned(),
+            ty: SwiftType::Named {
+                path: path.to_vec(),
+                arguments: from.clone(),
             },
-            arguments: from.to_vec(),
-        };
-        Some(
-            Expression::Closure {
-                params: vec![("held".to_owned(), from_type)],
+            inout: false,
+            escaping: false,
+        }];
+        for (position, (from, to)) in from.iter().zip(&to).enumerate() {
+            generics.push(Generic {
+                name: format!("From{position}"),
+                conforms: None,
+            });
+            generics.push(Generic {
+                name: format!("To{position}"),
+                conforms: None,
+            });
+            params.push(Param {
+                label: None,
+                name: format!("part{position}"),
+                ty: SwiftType::Function {
+                    params: vec![from.clone()],
+                    throws: None,
+                    output: Box::new(to.clone()),
+                },
+                inout: false,
+                escaping: true,
+            });
+        }
+        self.functions
+            .borrow_mut()
+            .push(Declaration::Function(Function {
+                name: name.clone(),
+                is_static: false,
+                generics,
+                params,
                 throws: None,
-                output: to.clone(),
-                body,
-            }
-            .call(vec![value]),
-        )
+                output: to_type,
+                requirements: Vec::new(),
+                body: Some(body),
+            }));
+        Some(name)
     }
+}
+
+/// What returns the value of the arm of the variant `held` is, the last one where it is none of
+/// the others.
+fn arms_body(held: Expression, mut arms: Vec<Expression>) -> Option<Vec<Statement>> {
+    let last = arms.pop()?;
+    if arms.is_empty() {
+        return Some(vec![Statement::Return(Some(last))]);
+    }
+    Some(vec![Statement::Switch {
+        value: held.member(VARIANT),
+        cases: (0_u128..)
+            .zip(arms)
+            .map(|(position, arm)| {
+                (
+                    Literal::Integer {
+                        magnitude: position,
+                        negative: false,
+                    },
+                    vec![Statement::Return(Some(arm))],
+                )
+            })
+            .collect(),
+        default: vec![Statement::Return(Some(last))],
+    }])
 }
 
 impl<'ir> SwiftCodegen<'ir> {

@@ -913,8 +913,10 @@ beside the enum, generic at the witness and at the opened witness's types: the r
 witness of a trait of the standard library's, whose `erased` is the witness handed, or an enum of
 the crate's trait's protocol that forwards to it, and the runtime's `RecastGlue` of glue
 (`forwarded/adapters.rs`). A struct or an enum of the crate's a requirement takes or gives is made
-again of each field recast, of the variant it is (`forwarded/adts.rs`); one that keeps a
-destructor or holds itself, and a trait object, is not translated there. A bound by an iterator
+again of each field recast, of the variant it is, by a function of the type's declared beside the
+enum, generic at what each of its parameters is on either side and handed what makes one of the
+other, which calls itself where the type holds itself (`forwarded/adts.rs`); one that keeps a
+destructor, and a trait object, is not translated there. A bound by an iterator
 trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness, which
 forwards only where the bound fixes the items, as the impl's are then the same type, and a bound
 that leaves them open is not translated; every bound of one type by an iterator trait whose
