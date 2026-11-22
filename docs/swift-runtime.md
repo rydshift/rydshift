@@ -37,7 +37,14 @@ made that one's too, in place, however it ends, and which `crossed` and `placed`
 one, so the place each side reaches is one as Rust's is however long its borrow lives; a `&mut`'s
 recaster reads its place so. What a vector, a deque or a box holds is read and changed through
 inlinable members, each change of which tests whether the object is a view as it ends: an object
-that is none pays that test alone. A view made again of what a change made back holds a view of
+that is none pays that test alone. That test is the least a change can pay while every change of
+a view is the source's as it is made: a view is an object of the same class as any other, which
+generated code changes as it changes any, and writing its changes back only where the two sides
+meet would lose one wherever a crossing that should flush it is missed. In release, a vector's
+`push` and `pop`, inlined, run faster than before views were placed, an element assigned and a
+deque's own operations run within a few percent of then, and only a loop that does nothing but
+write a box's value, which the test keeps from staying in a register, runs several times slower.
+A view made again of what a change made back holds a view of
 each object of the runtime's the change put in it, so one its holder puts in it and changes after
 is the other side's too. `RecastingWitnesses.swift`, which the same generator writes from
 the witness protocols as they are (`recasting/`), each with what a protocol it refines declares,
