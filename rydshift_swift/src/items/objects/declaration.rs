@@ -1,47 +1,35 @@
 //! The existential protocol of a trait object and its witness-generic conformers.
+//!
+//! This module declares an object's protocol and namespace from the parts its children give:
+//! `protocol` the protocol, `conformer` each holder's conformer, and the rest what those reach.
 
 mod bounded;
+mod conformer;
 pub(crate) mod crossed;
 mod erased;
 mod formatting;
 mod iterator;
 mod members;
+mod protocol;
 mod std_witnesses;
 mod supertraits;
 mod support;
 mod viewed;
 mod witness;
 
-use std::collections::BTreeSet;
-
-use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use self::std_witnesses::{any_witness, error_witness, format_witness};
-use self::support::{
-    ObjectIterator, any_requirement, counted_receiver, drop_implementation, drop_requirement,
-    error_source_requirement, format_requirement, glue_type, iterator_requirement,
-};
-use super::callables::callable_requirement;
-use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
-use super::shape::{
-    Formatted, Inherited, ObjectMember, ObjectMethod, ObjectShape, fixing, inherited_object,
-    opened_object,
-};
-use super::standard_kinds::Standard;
-use super::viewed::{ReachedStandard, ViewForm};
+use super::shape::{Formatted, ObjectMethod, ObjectShape, opened_object};
+use super::viewed::ReachedStandard;
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::inout::requirement_place;
-use crate::runtime::thrown::panics;
-use crate::runtime::{LayoutName, Runtime};
-use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
-    Statement, Type as SwiftType,
-};
+use crate::runtime::Runtime;
+use crate::swift::{Declaration, Param, Type as SwiftType};
 
 const GLUE: &str = "glue";
 const VALUE_FIELD: &str = "value";
@@ -179,326 +167,5 @@ impl<'ir> SwiftCodegen<'ir> {
                 members: namespace_members,
             },
         ])
-    }
-
-    fn object_protocol_declaration(
-        &self,
-        shape: &ObjectShape<'ir>,
-        name: String,
-        trait_name: &str,
-        opened: &TraitObject,
-        place: SpanId,
-    ) -> Option<Declaration> {
-        let mut conforms = Vec::new();
-        let mut requirements = Vec::new();
-        for supertrait in &shape.supertraits {
-            if let Inherited::User(symbol) = supertrait.inherited {
-                let inherited_shape = self.object_shape_at(symbol, Some(place))?;
-                let trait_item = self.context.index.trait_item(shape.symbol)?;
-                let inherited_object = inherited_object(
-                    shape,
-                    opened,
-                    &inherited_shape,
-                    &supertrait.trait_ref,
-                    &trait_item.generics.projections,
-                    self.context
-                        .index
-                        .trait_item(symbol)
-                        .map_or(&[][..], |inherited_trait| {
-                            &inherited_trait.generics.projections
-                        }),
-                );
-                let (mut path, protocol) = self.object_protocol_name(symbol, Some(place))?;
-                path.push(protocol);
-                // A protocol's inheritance names none of its own associated types: what the
-                // refined protocol's are is its `where` clause, and one of the same name is the
-                // same associated type already.
-                let arguments =
-                    self.object_arguments(&inherited_shape, &inherited_object, Some(place))?;
-                for (associated, argument) in inherited_shape.associated.iter().zip(arguments) {
-                    let named = SwiftType::named(&associated.name, &[]);
-                    if argument != named {
-                        requirements.push(Requirement {
-                            left: named,
-                            relation: Relation::Same,
-                            right: argument,
-                        });
-                    }
-                }
-                conforms.push(SwiftType::Named {
-                    path,
-                    arguments: Vec::new(),
-                });
-            }
-        }
-        let mut members = shape
-            .associated
-            .iter()
-            .map(|associated| Declaration::AssociatedType {
-                name: associated.name.clone(),
-                conforms: None,
-                default: None,
-                requirements: Vec::new(),
-            })
-            .collect::<Vec<_>>();
-        for method in &shape.methods {
-            if method.bounded {
-                let trait_item = self.context.index.trait_item(shape.symbol)?;
-                members.push(Declaration::Function(
-                    self.bounded_object_requirement(method, trait_item, trait_name, place)?,
-                ));
-                continue;
-            }
-            let signature = self.vtable_signature(method, shape, opened, Some(place))?;
-            let (generics, mut params) = counted_receiver(method.receiver);
-            params.extend(
-                signature
-                    .params
-                    .into_iter()
-                    .enumerate()
-                    .map(|(index, (ty, inout))| {
-                        let mut parameter = param(&format!("param{index}"), ty);
-                        parameter.inout = inout;
-                        parameter
-                    }),
-            );
-            let requirement = SwiftFunction {
-                name: object_method_name(trait_name, &method.name),
-                is_static: false,
-                generics,
-                params,
-                throws: Some(panics()),
-                output: signature.output,
-                requirements: Vec::new(),
-                body: None,
-            };
-            // Every holder reaches what it holds through a reference, so no requirement
-            // changes the holder itself.
-            members.push(Declaration::Function(requirement));
-        }
-        for formatted in &shape.formats {
-            members.push(Declaration::Function(format_requirement(*formatted)));
-        }
-        if shape
-            .supertraits
-            .iter()
-            .any(|supertrait| matches!(supertrait.inherited, Inherited::Any))
-        {
-            members.push(Declaration::Function(any_requirement()));
-        }
-        if shape
-            .supertraits
-            .iter()
-            .any(|supertrait| matches!(supertrait.inherited, Inherited::Error))
-        {
-            members.push(Declaration::Function(error_source_requirement()));
-        }
-        for callable in &shape.callables {
-            let function = fixing(&callable.function, shape.symbol, &shape.associated, opened);
-            members.push(Declaration::Function(SwiftFunction {
-                name: callable_requirement(trait_name, &callable.witness),
-                is_static: false,
-                generics: Vec::new(),
-                params: Vec::new(),
-                throws: None,
-                output: self.swift_type(&function, Some(place))?,
-                requirements: Vec::new(),
-                body: None,
-            }));
-        }
-        for supertrait in &shape.supertraits {
-            if let Inherited::Standard(standard) = supertrait.inherited {
-                for form in [ViewForm::Fixed, ViewForm::Erased] {
-                    members.extend(
-                        self.viewed_requirement_declaration(
-                            shape, supertrait, standard, opened, form, place,
-                        )?
-                        .map(Declaration::Function),
-                    );
-                }
-            }
-        }
-        if let Some(item) = iterator::item(shape) {
-            for made_iterator in ObjectIterator::ALL {
-                members.push(Declaration::Function(iterator_requirement(
-                    made_iterator.member(),
-                    &item.name,
-                )));
-            }
-        }
-        members.push(Declaration::Function(drop_requirement()));
-        members.push(Declaration::Function(layout_requirement()));
-        conforms.push(Runtime::Layout(LayoutName::DynamicLayout).ty(Vec::new()));
-        Some(Declaration::Protocol {
-            name,
-            primary_associated: shape
-                .associated
-                .iter()
-                .map(|associated| associated.name.clone())
-                .collect(),
-            conforms,
-            requirements,
-            members,
-        })
-    }
-
-    fn object_conformer(
-        &self,
-        shape: &ObjectShape<'ir>,
-        holder: Holder,
-        opened: &TraitObject,
-        place: SpanId,
-    ) -> Option<Declaration> {
-        let mut witness_name = "ObjectImplWitness".to_owned();
-        while shape
-            .associated
-            .iter()
-            .any(|associated| associated.name == witness_name)
-        {
-            witness_name.insert_str(0, "Object");
-        }
-        let witness = SwiftType::named(&witness_name, &[]);
-        let value = witness_value(&witness);
-        let stored = match holder {
-            Holder::Boxed => Runtime::Box.ty(vec![value.clone()]),
-            Holder::Placed => Runtime::MutRef.ty(vec![value.clone()]),
-            Holder::Lent => value,
-        };
-        let mut members = vec![
-            Declaration::Stored {
-                name: VALUE_FIELD.to_owned(),
-                ty: stored.clone(),
-            },
-            Declaration::Stored {
-                name: GLUE.to_owned(),
-                ty: glue_type(),
-            },
-            Declaration::Stored {
-                name: LAYOUT_FIELD.to_owned(),
-                ty: Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
-            },
-            Declaration::Initializer {
-                params: vec![
-                    param(VALUE_FIELD, stored),
-                    param(
-                        LAYOUT,
-                        Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
-                    ),
-                    param(GLUE, glue_type()),
-                ],
-                body: vec![
-                    Statement::Assign {
-                        target: Expression::SelfValue.member(VALUE_FIELD),
-                        value: Expression::name(VALUE_FIELD),
-                    },
-                    Statement::Assign {
-                        target: Expression::SelfValue.member(LAYOUT_FIELD),
-                        value: Expression::name(LAYOUT),
-                    },
-                    Statement::Assign {
-                        target: Expression::SelfValue.member(GLUE),
-                        value: Expression::name(GLUE),
-                    },
-                ],
-            },
-        ];
-        // The function of each function supertrait, which the object is made with.
-        for callable in self.reached_callables(shape, opened, place)? {
-            let ty = self.swift_type(&callable.function, Some(place))?;
-            members.push(Declaration::Stored {
-                name: callable.field(),
-                ty: ty.clone(),
-            });
-            for member in &mut members {
-                if let Declaration::Initializer { params, body } = member {
-                    params.push(param(&callable.field(), ty.clone()));
-                    body.push(Statement::Assign {
-                        target: Expression::SelfValue.member(&callable.field()),
-                        value: Expression::name(&callable.field()),
-                    });
-                }
-            }
-        }
-        // A parameter the trait takes as a function is what its protocol writes, which the impl's
-        // bounds give of it whatever the impl fixes it at.
-        let erased_parameters = self.erased_trait_parameters(shape);
-        for associated in &shape.associated {
-            let ty = match &associated.id {
-                ObjectMember::Parameter(_, parameter) if erased_parameters.contains(parameter) => {
-                    self.in_trait_scope(shape, || {
-                        self.swift_type(&Type::Parameter(parameter.clone()), Some(place))
-                    })?
-                }
-                ObjectMember::Parameter(..) | ObjectMember::Associated(_) => associated
-                    .witness_path
-                    .iter()
-                    .fold(witness.clone(), |ty, member| ty.member(member, Vec::new())),
-            };
-            members.push(Declaration::TypeAlias {
-                name: associated.name.clone(),
-                ty,
-            });
-        }
-        let implied: Vec<ReachedStandard> = self
-            .reached_standards(shape, opened, place)?
-            .into_iter()
-            .filter(|reached| reached.standard == Standard::PartialOrd)
-            .collect();
-        let mut generics = vec![Generic {
-            name: witness_name.clone(),
-            conforms: Some(self.witness_protocol(TraitId::User(shape.symbol), place)?),
-        }];
-        let mut requirements: Vec<Requirement> = self
-            .exact_iterator_requirement(shape, &witness)
-            .into_iter()
-            .collect();
-        for reached in &implied {
-            let equality = SwiftType::named(&reached.implied_equality(), &[]);
-            generics.push(Generic {
-                name: reached.implied_equality(),
-                conforms: Some(Runtime::PartialEqWitness.ty(Vec::new())),
-            });
-            requirements.push(Requirement {
-                left: equality.clone().member(VALUE, Vec::new()),
-                relation: Relation::Same,
-                right: witness_value(&witness),
-            });
-            let Some(other) = reached.object.arguments.first() else {
-                self.error(
-                    place,
-                    "rydshift: a view's trait object without what it views as",
-                );
-                return None;
-            };
-            requirements.push(Requirement {
-                left: equality.member("Other", Vec::new()),
-                relation: Relation::Same,
-                right: self.swift_type(other, Some(place))?,
-            });
-        }
-        let conformer = Conformer {
-            holder,
-            witness: &witness,
-            opened,
-            place,
-            implied: &implied,
-        };
-        self.conformer_members(shape, &conformer, &mut BTreeSet::new(), &mut members)?;
-        self.iterator_members(shape, holder, &witness, &mut members)?;
-        members.push(Declaration::Function(drop_implementation()));
-        members.push(Declaration::Function(layout_implementation()));
-        let (_, protocol_name) = self.object_protocol_name(shape.symbol, Some(place))?;
-        let name = match holder {
-            Holder::Boxed => "Boxed",
-            Holder::Placed => "Placed",
-            Holder::Lent => "Lent",
-        };
-        Some(Declaration::GenericStruct {
-            name: name.to_owned(),
-            generics,
-            conforms: vec![SwiftType::named(&protocol_name, &[])],
-            requirements,
-            members,
-        })
     }
 }
