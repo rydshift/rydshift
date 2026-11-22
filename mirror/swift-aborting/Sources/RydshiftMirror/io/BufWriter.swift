@@ -7,11 +7,11 @@ public final class BufWriter<W> {
     var buf: Vec<UInt8>
     /// Whether the inner writer panicked in a write, which leaves the buffer to no flush.
     var panicked = false
-    let writeInner: (MutRef<W>, ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError>
-    let writeAllInner: (MutRef<W>, ArraySlice<UInt8>) -> RustResult<(), IoError>
-    let flushInner: (MutRef<W>) -> RustResult<(), IoError>
-    let writeVectoredInner: (MutRef<W>, ArraySlice<ArraySlice<UInt8>>) -> RustResult<Swift.UInt, IoError>
-    let isWriteVectoredInner: (W) -> Swift.Bool
+    var writeInner: (MutRef<W>, ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError>
+    var writeAllInner: (MutRef<W>, ArraySlice<UInt8>) -> RustResult<(), IoError>
+    var flushInner: (MutRef<W>) -> RustResult<(), IoError>
+    var writeVectoredInner: (MutRef<W>, ArraySlice<ArraySlice<UInt8>>) -> RustResult<Swift.UInt, IoError>
+    var isWriteVectoredInner: (W) -> Swift.Bool
 
     init<Writing: IoWriteWitness>(_ inner: W, _ buf: Vec<UInt8>, _ writing: Writing.Type) where Writing.Value == W {
         self.inner = inner
@@ -38,6 +38,26 @@ public final class BufWriter<W> {
     }
 
     var innerPlace: MutRef<W> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
+
+    /// `mem::replace` of the writer a `&mut` is, and an assignment through one: it takes what
+    /// `other` holds, which `other`, given back, holds its old contents in.
+    public func replace(with other: BufWriter<W>) -> BufWriter<W> {
+        swap(with: other)
+        return other
+    }
+
+    /// `mem::swap` of two writers: what each holds, and how each writes the writer it wraps.
+    public func swap(with other: BufWriter<W>) {
+        if self === other { return }
+        Swift.swap(&inner, &other.inner)
+        Swift.swap(&buf, &other.buf)
+        Swift.swap(&panicked, &other.panicked)
+        Swift.swap(&writeInner, &other.writeInner)
+        Swift.swap(&writeAllInner, &other.writeAllInner)
+        Swift.swap(&flushInner, &other.flushInner)
+        Swift.swap(&writeVectoredInner, &other.writeVectoredInner)
+        Swift.swap(&isWriteVectoredInner, &other.isWriteVectoredInner)
+    }
 
     /// A writer of `inner` that writes through what it is handed, with `buf` and its state.
     init(

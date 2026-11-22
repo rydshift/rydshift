@@ -19,6 +19,19 @@ public final class LineWriter<W> {
         withCapacity(1024, inner, writing)
     }
 
+    /// `mem::replace` of the writer a `&mut` is, and an assignment through one: its `BufWriter`
+    /// takes what `other`'s holds.
+    public func replace(with other: LineWriter<W>) -> LineWriter<W> {
+        swap(with: other)
+        return other
+    }
+
+    /// `mem::swap` of two line writers.
+    public func swap(with other: LineWriter<W>) {
+        if self === other { return }
+        inner.swap(with: other.inner)
+    }
+
     public func getRef() -> W { inner.inner }
     public func getMut() -> MutRef<W> { inner.innerPlace }
 

@@ -8,8 +8,11 @@ extension Iter {
         return previous
     }
 
+    /// `mem::swap` of two iterators: what each holds, field by field where both are of a class
+    /// the runtime holds as its own, which its methods read; their erased contents otherwise.
     public func swap(with other: Iter<Item>) {
         if self === other { return }
+        if let precise = self as? PreciselyExchanged, precise.swapPrecisely(with: other) { return }
         let previous = exchange ?? ExchangedIter(self)
         let otherPrevious = other.exchange ?? ExchangedIter(other)
         exchange = otherPrevious
