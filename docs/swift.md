@@ -817,7 +817,14 @@ makes of each object a body's values hold (`Body::objects`): toward the callee w
 method there hands, toward the caller what a call of generic code hands for a bound of the same
 type. Where a bound does not hold at the object, the method's entry in the vtable is vacant and
 the conformer's requirement unreachable, so the module declares a conformer per trait and set of
-vacant methods. A projection is the associated type of the witness the caller hands,
+vacant methods. A trait whose own bound by a function trait erases a parameter takes it, in its
+protocol and its objects' alike, as the `Owning` or function the bound spells out, whatever the
+object fixes it at, and a call through such an object is a call of the object's witness, handed
+what a call through a bound hands (`declaration/erased.rs`). An object made of a value whose impl
+takes a parameter as a function is made at the impl's types, of the value crossed to the impl (a
+copy where it is lent shared, a view of its place where the object owns it or lends it
+mutably), and crosses back to its maker's as an object given back does (`crossed/made.rs`). A
+projection is the associated type of the witness the caller hands,
 of the caller's types, so a value of one is the same on both sides and crosses as itself. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
