@@ -197,4 +197,57 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         };
         Some(self.resolver.growth_layout_site(self.owner, span, entry))
     }
+
+    /// What the error `From<E> for Box<dyn Error>` boxes is laid out as, which the object keeps
+    /// for `size_of_val`: of text, the standard library's error of a `String`, which is laid out
+    /// as the `String` it holds.
+    pub(super) fn boxed_error_layout(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<LayoutSite> {
+        let tcx = self.resolver.tcx;
+        if tcx.get_diagnostic_item(sym::From) != Some(selected.def_id) {
+            return None;
+        }
+        let TyKind::Adt(adt, arguments) = selected.self_ty().kind() else {
+            return None;
+        };
+        if !adt.is_box() {
+            return None;
+        }
+        let TyKind::Dynamic(predicates, ..) = arguments.types().next()?.kind() else {
+            return None;
+        };
+        if predicates.principal_def_id().is_none()
+            || predicates.principal_def_id() != std_trait_def(tcx, StdTrait::Error)
+        {
+            return None;
+        }
+        let source = selected.args.types().nth(1)?;
+        let text = |ty: Ty<'tcx>| match ty.kind() {
+            TyKind::Str => true,
+            TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::String, adt.did()),
+            _ => false,
+        };
+        let textual = match source.kind() {
+            TyKind::Ref(_, pointee, _) => text(*pointee),
+            TyKind::Adt(adt, held) if tcx.is_diagnostic_item(sym::Cow, adt.did()) => {
+                held.types().next().is_some_and(text)
+            }
+            _ => text(source),
+        };
+        let boxed = if textual {
+            let string = tcx.get_diagnostic_item(sym::String)?;
+            tcx.type_of(string)
+                .instantiate_identity()
+                .skip_normalization()
+        } else {
+            source
+        };
+        Some(
+            self.resolver
+                .layout_site(self.owner, span, DemandKind::Standard(vec![boxed])),
+        )
+    }
 }

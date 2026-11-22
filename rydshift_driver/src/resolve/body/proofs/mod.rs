@@ -133,6 +133,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     nested.extend(building);
                     layouts = built;
                 }
+                // A box of an error keeps the layout of the error it boxes.
+                if let Some(boxed) = self.boxed_error_layout(selected, span) {
+                    layouts = Some(boxed);
+                }
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);
                 let cloned = self.cloned_item_proof(selected, &nested, span);

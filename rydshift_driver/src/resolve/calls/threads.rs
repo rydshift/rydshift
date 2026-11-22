@@ -8,6 +8,7 @@ use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
 
 use super::super::body::BodyResolver;
+use super::super::layouts::DemandKind;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// What a function of threads needs of the values it is called at: `take` of a thread's own
@@ -61,7 +62,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// What a function of panics needs of the values it is called at: `panic_any` boxes its
-    /// payload as a `dyn Any`, which is told apart by the identity of its type.
+    /// payload as a `dyn Any`, which is told apart by the identity of its type and keeps the
+    /// layout of the payload, which `size_of_val` of it reads.
     pub(super) fn unwind_impls(
         &self,
         function: UnwindFunction,
@@ -72,7 +74,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             UnwindFunction::PanicAny => generic_args
                 .types()
                 .next()
-                .map(|payload| self.prove(StdTrait::Any, payload, &[], span))
+                .map(|payload| {
+                    let mut proof = self.prove(StdTrait::Any, payload, &[], span);
+                    proof.layouts = Some(self.resolver.layout_site(
+                        self.owner,
+                        span,
+                        DemandKind::Standard(vec![payload]),
+                    ));
+                    proof
+                })
                 .into_iter()
                 .collect(),
             UnwindFunction::CatchUnwind
