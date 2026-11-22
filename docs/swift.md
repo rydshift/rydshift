@@ -798,8 +798,10 @@ a crossing, whose state the original takes back as the call ends (`crossed/itera
 bounds as an iterator of what it holds otherwise (`I: Iterator<Item = F>`) is instead the runtime's
 view of it, which steps the caller's iterator itself, by value, in place or through a view of a
 place, and is given back as the caller's iterator (`Iter.uncrossed`), wherever a value names the
-parameter: the call hands the view's witness of the bound and its glue, an impl's witness is
-instantiated at the view, and an inherent impl's function is named at its type as the callee holds
+parameter: the call hands the view's witness of each of its bounds, `Iterator`,
+`DoubleEndedIterator` and `ExactSizeIterator` through the iterator it crosses, `Clone` and
+`Debug` by that iterator's own impls (`iter/CrossedWitnesses.swift`), and its glue, an impl's
+witness is instantiated at the view, and an inherent impl's function is named at its type as the callee holds
 it (`handed/iterated.rs`, `crossed/stand_ins.rs`). A parameter of generic code instantiated at a
 type whose impl of one of its bounds is instantiated so is held as that impl holds its `Self`,
 handed the glue of that (`handed/selves.rs`), and an object made of such an impl holds its value
