@@ -17,6 +17,7 @@ use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::runtime::{Runtime, Tries};
 use crate::swift::{Declaration, Type as SwiftType};
+use crate::types::substituted;
 use rydshift_ir::symbol::SpanId;
 
 mod forwarding;
@@ -53,7 +54,7 @@ struct AtImpl<'a> {
 
 impl AtImpl<'_> {
     fn ty(&self, ty: &Type) -> Type {
-        let substituted = ty.with_parameters(&|parameter| {
+        let at_parameters = ty.with_parameters(&|parameter| {
             if parameter.is_self {
                 return Some(self.trait_ref.self_ty.clone());
             }
@@ -72,7 +73,7 @@ impl AtImpl<'_> {
                 .get(position)
                 .map(|param| Type::Parameter((*param).clone()))
         });
-        substituted.replaced(&|part| {
+        at_parameters.replaced(&|part| {
             let Type::Projection {
                 trait_ref: projected,
                 associated,
@@ -80,6 +81,23 @@ impl AtImpl<'_> {
             else {
                 return None;
             };
+            // An associated type generic over parameters of its own is what the impl gives it at
+            // the arguments the projection gives them.
+            if projected.trait_id == self.trait_ref.trait_id
+                && projected.self_ty == self.trait_ref.self_ty
+                && let Some((own, arguments)) = projected
+                    .arguments
+                    .split_at_checked(self.trait_ref.arguments.len())
+                && own == self.trait_ref.arguments.as_slice()
+                && !arguments.is_empty()
+            {
+                return self
+                    .implementation
+                    .associated_types
+                    .iter()
+                    .find(|value| value.id == *associated && value.has_own_generics)
+                    .map(|value| substituted(&value.ty, &value.own_params, arguments));
+            }
             if **projected != *self.trait_ref {
                 let item = projected.trait_id == TraitId::Std(StdTrait::Iterator)
                     && *associated == AssociatedTypeId::Std(StdAssociatedType::Item)
@@ -165,6 +183,38 @@ impl<'ir> SwiftCodegen<'ir> {
             bridged: false,
         };
         self.met_members(implementation, function, declared, met)
+    }
+
+    /// `pointee`, the place the requirement `function`, a method of `implementation`, meets takes
+    /// `inout`, a type of the trait's, at the impl: what the impl's method takes the place as,
+    /// which the protocol's requirement takes as the impl's witness names it.
+    pub(crate) fn place_at_impl(
+        &self,
+        implementation: &Impl,
+        function: &Function,
+        pointee: &Type,
+    ) -> Option<Type> {
+        let trait_ref = implementation.trait_ref.as_ref()?;
+        let TraitId::User(symbol) = trait_ref.trait_id else {
+            return None;
+        };
+        let index = &self.context.index;
+        let krate = self.context.krate;
+        let trait_item = index.trait_item(symbol)?;
+        let name = index.item_name(krate, function.symbol);
+        let method = trait_item
+            .methods
+            .iter()
+            .find(|method| index.item_name(krate, method.symbol) == name)?;
+        let at_impl = AtImpl {
+            implementation,
+            trait_ref,
+            trait_params: type_param_ids(&trait_item.generics.params),
+            method_params: type_param_ids(&method.generics.params),
+            own_params: type_param_ids(&function.generics.params),
+            iterator_item: None,
+        };
+        Some(at_impl.ty(pointee))
     }
 
     /// The member that meets the requirement of the runtime's protocol of an iterator trait that

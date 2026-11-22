@@ -23,6 +23,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::item::{Code, Function, Trait};
 use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::types::Type;
 
 use self::inout::{member_place, passed_directly};
 use self::names::{laid_default, method_name};
@@ -295,16 +296,33 @@ impl<'ir> SwiftCodegen<'ir> {
                 | Member::TraitDefault(_) => member_place(self.context, function, position),
                 Member::Platform(_) => None,
             };
+            // An impl's method takes the place its requirement takes, a type of the trait's, as
+            // that type is at the impl.
+            let at_impl =
+                match (member, passed) {
+                    (Member::TraitImpl { implementation, .. }, Some(pointee)) => {
+                        self.context.index.implementation(implementation).and_then(
+                            |implementation| self.place_at_impl(implementation, function, pointee),
+                        )
+                    }
+                    (
+                        Member::Module
+                        | Member::Inherent(_)
+                        | Member::Platform(_)
+                        | Member::TraitDefault(_)
+                        | Member::TraitImpl { .. },
+                        _,
+                    ) => None,
+                };
+            let place_type = |pointee: &Type| {
+                self.swift_inout_type(at_impl.as_ref().unwrap_or(pointee), Some(param.span))
+            };
             let (name, ty, inout) = match passed {
                 // A body that uses it only as its place names the parameter itself.
                 Some(pointee)
                     if param.pattern.is_none() && lowering.declare_inout_place(param.local) =>
                 {
-                    (
-                        bound.name,
-                        self.swift_inout_type(pointee, Some(param.span))?,
-                        true,
-                    )
+                    (bound.name, place_type(pointee)?, true)
                 }
                 // The object or view is the reference itself, which the body changes in place.
                 Some(pointee) if passed_directly(pointee) => {
@@ -314,14 +332,10 @@ impl<'ir> SwiftCodegen<'ir> {
                         ty: Some(ty),
                         value: Some(SwiftExpression::Name(place_name.clone())),
                     });
-                    (
-                        place_name,
-                        self.swift_inout_type(pointee, Some(param.span))?,
-                        true,
-                    )
+                    (place_name, place_type(pointee)?, true)
                 }
                 Some(pointee) => {
-                    let held_type = self.swift_inout_type(pointee, Some(param.span))?;
+                    let held_type = place_type(pointee)?;
                     let place_name = lowering.fresh(&format!("{}_place", bound.name));
                     let held = lowering.fresh(&format!("{}_held", bound.name));
                     let written = lowering.fresh("written");
