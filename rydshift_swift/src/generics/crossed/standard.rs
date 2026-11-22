@@ -8,6 +8,7 @@ use rydshift_ir::types::Type;
 use super::{CROSSING, Instantiation, Toward, tried_where, tried_where_either};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
+use crate::runtime::owning::owning_of;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl Lowering<'_, '_> {
@@ -125,10 +126,46 @@ impl Lowering<'_, '_> {
                     self.crossed(value.member("_0"), held, instantiation, toward, span, out)?;
                 Some(Runtime::Reverse.value().call(vec![held_value]))
             }
+            // An `AssertUnwindSafe` of a closure the caller holds as the closure's `Owning`, the
+            // wrapper erased: the callee's is made around what it holds crossed, and the caller's
+            // is the `Owning` of what the callee's holds crossed back.
             Type::Std(StdType::AssertUnwindSafe, parts)
                 if let Some(held) = parts.first()
-                    && !crate::types::erased_assertion(&instantiation.instantiated(declared)) =>
+                    && crate::types::erased_assertion(&instantiation.instantiated(declared)) =>
             {
+                let caller = instantiation.instantiated(declared);
+                match toward {
+                    Toward::Callee => {
+                        let held_value = self.crossed(
+                            self.module.asserted_field(value, &caller),
+                            held,
+                            instantiation,
+                            toward,
+                            span,
+                            out,
+                        )?;
+                        Some(Runtime::AssertUnwindSafe.value().call(vec![held_value]))
+                    }
+                    Toward::Caller => {
+                        let held_value = self.crossed(
+                            value.member("_0"),
+                            held,
+                            instantiation,
+                            toward,
+                            span,
+                            out,
+                        )?;
+                        Some(
+                            if self.module.is_owning(&instantiation.instantiated(held)) {
+                                held_value
+                            } else {
+                                owning_of(held_value)
+                            },
+                        )
+                    }
+                }
+            }
+            Type::Std(StdType::AssertUnwindSafe, parts) if let Some(held) = parts.first() => {
                 let held_value =
                     self.crossed(value.member("_0"), held, instantiation, toward, span, out)?;
                 Some(Runtime::AssertUnwindSafe.value().call(vec![held_value]))
