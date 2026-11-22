@@ -2,7 +2,7 @@
 //! take or give names a member, the function a function-trait bound gives, crossed, and the
 //! iterators of an `Iterator` subtrait, of items crossed as they are given.
 
-use rydshift_ir::types::TraitObject;
+use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::iterator;
 use super::super::support::{ObjectIterator, iterator_requirement};
@@ -40,6 +40,34 @@ impl<'ir> SwiftCodegen<'ir> {
             return self.unsupported(Some(declared.span), UNCROSSED);
         }
         Some(forwarded(requirement))
+    }
+
+    /// `requirement`, which gives the runtime's object `object` of a supertrait of the standard
+    /// library's: the original's, crossed as any such object crosses where it names a member.
+    pub(super) fn crossed_viewed(
+        &self,
+        requirement: SwiftFunction,
+        object: TraitObject,
+        declared: &mut Declared,
+    ) -> SwiftFunction {
+        let held = requirement.output.renamed(&declared.renames);
+        if held == requirement.output {
+            return forwarded(requirement);
+        }
+        let label = format!("{}_output", requirement.name);
+        declared.store(
+            &label,
+            Type::TraitObject(Box::new(object)),
+            CrossingWay::PlacedBack,
+            (held, requirement.output.clone()),
+        );
+        let called = original().member(&requirement.name).call(Vec::new());
+        SwiftFunction {
+            body: Some(vec![Statement::Return(Some(
+                stored(&label).call(vec![called]),
+            ))]),
+            ..requirement
+        }
     }
 
     /// The requirement `requirement` that gives the function `callable`, a bound of the trait by

@@ -265,6 +265,11 @@ impl SwiftCodegen<'_> {
             Type::TraitObject(_) if let Some(output) = runtime_future_output(declared) => {
                 Some(Runtime::Future.ty(vec![self.callee_type(output, instantiation, span)?]))
             }
+            Type::TraitObject(object)
+                if let Some((runtime, parts)) = self.standard_object_crossing(object, span) =>
+            {
+                Some(runtime.ty(each(&parts)?))
+            }
             Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => self
                 .object_type_with(object, span, |member| {
                     self.callee_type(member, instantiation, span)

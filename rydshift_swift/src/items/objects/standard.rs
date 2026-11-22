@@ -23,14 +23,45 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
-    /// The runtime's type of an object of `standard`, `object`: a view's of what it views as,
-    /// that and the `&mut` of it where it lends one too.
+    /// The runtime's type of an object of `standard`, `object`, generic at what it is made of.
     pub(super) fn standard_object_type(
         &self,
         standard: Standard,
         object: &TraitObject,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
+        let parts = self.standard_object_parts(standard, object, span)?;
+        let mut arguments = Vec::new();
+        for part in &parts {
+            arguments.push(self.swift_type(part, span)?);
+        }
+        Some(standard.runtime().ty(arguments))
+    }
+
+    /// The runtime's object `object` is, where it is one of the standard library's traits that is
+    /// a struct of what it reaches the value through, and what it is generic at: what generic
+    /// code that holds those otherwise crosses it of.
+    pub(crate) fn standard_object_crossing(
+        &self,
+        object: &TraitObject,
+        span: SpanId,
+    ) -> Option<(Runtime, Vec<Type>)> {
+        let TraitId::Std(std_trait) = object.trait_id else {
+            return None;
+        };
+        let standard = Standard::of(std_trait)?;
+        let parts = self.standard_object_parts(standard, object, Some(span))?;
+        Some((standard.runtime(), parts))
+    }
+
+    /// What the runtime's object of `standard`, `object`, is generic at, in order: a view's what
+    /// it views as, that and the `&mut` of it where it lends one too.
+    fn standard_object_parts(
+        &self,
+        standard: Standard,
+        object: &TraitObject,
+        span: Option<SpanId>,
+    ) -> Option<Vec<Type>> {
         let viewed = || match object.arguments.first() {
             Some(viewed) => Some(viewed),
             None => {
@@ -63,41 +94,28 @@ impl SwiftCodegen<'_> {
         };
         let arguments = match standard {
             Standard::View(ViewTrait::AsRef | ViewTrait::Borrow) => {
-                vec![self.swift_type(viewed()?, span)?]
+                vec![viewed()?.clone()]
             }
-            Standard::View(ViewTrait::AsMut) => vec![self.swift_type(&lent(viewed()?), span)?],
+            Standard::View(ViewTrait::AsMut) => vec![lent(viewed()?)],
             Standard::View(ViewTrait::BorrowMut) => {
                 let viewed = viewed()?;
-                vec![
-                    self.swift_type(viewed, span)?,
-                    self.swift_type(&lent(viewed), span)?,
-                ]
+                vec![viewed.clone(), lent(viewed)]
             }
             // What the comparison's right side is, the trait's argument.
-            Standard::PartialEq | Standard::PartialOrd => vec![self.swift_type(viewed()?, span)?],
-            Standard::Deref => vec![self.swift_type(bound(StdAssociatedType::Target)?, span)?],
+            Standard::PartialEq | Standard::PartialOrd => vec![viewed()?.clone()],
+            Standard::Deref => vec![bound(StdAssociatedType::Target)?.clone()],
             // The hasher it makes.
             Standard::BuildHasher => {
-                vec![self.swift_type(bound(StdAssociatedType::Hasher)?, span)?]
+                vec![bound(StdAssociatedType::Hasher)?.clone()]
             }
             Standard::DerefMut => {
                 let target = bound(StdAssociatedType::Target)?;
-                vec![
-                    self.swift_type(target, span)?,
-                    self.swift_type(&lent(target), span)?,
-                ]
+                vec![target.clone(), lent(target)]
             }
-            Standard::Index => vec![
-                self.swift_type(viewed()?, span)?,
-                self.swift_type(bound(StdAssociatedType::Output)?, span)?,
-            ],
+            Standard::Index => vec![viewed()?.clone(), bound(StdAssociatedType::Output)?.clone()],
             Standard::IndexMut => {
                 let output = bound(StdAssociatedType::Output)?;
-                vec![
-                    self.swift_type(viewed()?, span)?,
-                    self.swift_type(output, span)?,
-                    self.swift_type(&lent(output), span)?,
-                ]
+                vec![viewed()?.clone(), output.clone(), lent(output)]
             }
             Standard::Format(_)
             | Standard::Error
@@ -111,9 +129,9 @@ impl SwiftCodegen<'_> {
             | Standard::Any
             | Standard::Auto => Vec::new(),
             // What the assignment's right side is, the trait's argument.
-            Standard::Assign(_) => vec![self.swift_type(viewed()?, span)?],
+            Standard::Assign(_) => vec![viewed()?.clone()],
         };
-        Some(standard.runtime().ty(arguments))
+        Some(arguments)
     }
 }
 

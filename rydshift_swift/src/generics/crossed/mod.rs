@@ -398,6 +398,19 @@ impl<'ir> Lowering<'ir, '_> {
             Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
                 self.crossed_object(value, declared, instantiation, toward, span)
             }
+            // An object of the standard library's that is the runtime's struct of what reaches the
+            // value crosses as one of what it reaches crossed each way.
+            Type::TraitObject(object)
+                if let Some((_, parts)) = self.module.standard_object_crossing(object, span) =>
+            {
+                let mut crossings = Vec::new();
+                for part in &parts {
+                    for side in [toward, toward.back()] {
+                        crossings.push(self.placed_crossing(part, instantiation, side, span)?);
+                    }
+                }
+                Some(value.member("crossed").call(crossings))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool

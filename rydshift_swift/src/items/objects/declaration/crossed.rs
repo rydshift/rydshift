@@ -35,10 +35,11 @@ use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Statement, Type as SwiftType,
 };
 
-/// What no crossed conformer meets: a requirement that names a member of the object which the
-/// conformer has no crossing of, a method with bounds of its own or the runtime's object of a
-/// supertrait of the standard library's, generic at such a member.
-const UNCROSSED: &str = "a trait object handed to or given back by generic code that takes a closure it names as a function, where a method of its trait with bounds of its own, or the object of a supertrait of the standard library's, names that closure";
+/// What no crossed conformer meets yet: a method with bounds of its own on a member the conformer
+/// crosses, whose requirement takes the witnesses of those bounds at the side's types while the
+/// original's takes them at its own, which only proofs at the original's types, which the call that
+/// crosses the object is not handed, would give.
+const UNCROSSED: &str = "a trait object handed to or given back by generic code that takes a closure it names as a function, where a method of its trait with bounds of its own names that closure";
 
 /// The stored original object of a crossed conformer, which its memberwise initializer takes
 /// first.
@@ -284,7 +285,8 @@ impl<'ir> SwiftCodegen<'ir> {
                         shape, supertrait, standard, opened, span,
                     )?;
                     if declared.seen.insert(viewed.name.clone()) {
-                        let function = self.crossed_as_is(viewed, declared)?;
+                        let object = self.standard_supertrait_object(shape, supertrait, opened);
+                        let function = self.crossed_viewed(viewed, object, declared);
                         declared.functions.push(Declaration::Function(function));
                     }
                 }

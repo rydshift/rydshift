@@ -806,7 +806,11 @@ the object fixes on the side it reaches and on the original's, which holds the o
 closure crossing each value a requirement takes or gives that names one of them: each
 requirement, its supertraits' of the crate's and `Iterator`'s too, calls the original's with what
 it takes crossed back and crosses what it gives, a place handed `inout` crossed back as the call
-ends however it ends, and its drop is the original's (`crossed/objects.rs`). A projection is the associated type of the witness the caller hands,
+ends however it ends, and its drop is the original's (`crossed/objects.rs`). The runtime's
+object of a supertrait of the standard library's it gives, and such an object handed on its own,
+crosses as one of what reaches the value crossed each way (`lang/DynCrossed.swift`); a method with
+bounds of its own on a member it crosses is refused, as its requirement takes witnesses at the
+side's types the original's needs at its own. A projection is the associated type of the witness the caller hands,
 of the caller's types, so a value of one is the same on both sides and crosses as itself. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
