@@ -28,7 +28,7 @@ impl Lowering<'_, '_> {
             return Some(None);
         };
         Some(Some(match (held, toward) {
-            (Held::Iterator { item }, Toward::Callee) => {
+            (Held::Iterator { item, .. }, Toward::Callee) => {
                 let there = self.placed_crossing(item, instantiation, Toward::Callee, span)?;
                 let back = self.placed_crossing(item, instantiation, Toward::Caller, span)?;
                 value.member("crossedItems").call(vec![there, back])

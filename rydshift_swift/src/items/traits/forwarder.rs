@@ -25,6 +25,7 @@ use crate::witnesses::associated::{associated_bound_member, bound_member};
 
 mod members;
 pub(crate) mod nested;
+mod viewed;
 
 use members::{forwarded_member, impl_member, makes_value};
 use nested::{Members, impl_type, is_member, member_type};

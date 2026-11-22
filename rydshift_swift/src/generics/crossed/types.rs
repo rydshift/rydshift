@@ -26,7 +26,7 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftType> {
         if let Some(stand_in) = instantiation.stand_in(declared) {
             return match &stand_in.held {
-                Held::Iterator { item } => {
+                Held::Iterator { item, .. } => {
                     Some(Runtime::Iter.ty(vec![self.callee_type(item, instantiation, span)?]))
                 }
                 Held::Impl { declared, within } => self.callee_type(declared, within, span),

@@ -244,6 +244,10 @@ pub(crate) struct SwiftCodegen<'ir> {
             Option<items::traits::forwarder::Forwarder>,
         )>,
     >,
+    /// The forwarder of each trait of the crate's a view of an iterator generic code holds
+    /// crossed meets by the caller's impl, or none where it has none
+    /// (`items/traits/forwarder/viewed.rs`).
+    pub(crate) view_forwarders: RefCell<Vec<(rydshift_ir::symbol::SymbolId, Option<Declaration>)>>,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// The conformer each trait object of the crate's the module crosses a generic call as, by its
@@ -287,6 +291,7 @@ impl<'ir> SwiftCodegen<'ir> {
             program_makers: RefCell::new(Vec::new()),
             program_sides: RefCell::new(Vec::new()),
             program_forwarders: RefCell::new(Vec::new()),
+            view_forwarders: RefCell::new(Vec::new()),
             machines: RefCell::new(Vec::new()),
             crossed_objects: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
@@ -316,6 +321,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.const_value_declarations());
         members.extend(self.called_view_declarations());
         members.extend(self.program_forwarder_declarations());
+        members.extend(self.view_forwarder_declarations());
         members.extend(self.program_maker_declarations());
         members.extend(self.program_side_declarations());
         members.extend(self.crossed_object_declarations());

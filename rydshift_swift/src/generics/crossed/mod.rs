@@ -4,8 +4,8 @@
 //! What the callee holds a type as is `types.rs`, how a function value crosses `functions.rs`, a
 //! struct `adts.rs`, a type of the standard library's `standard.rs`, an iterator `iterators.rs`, a
 //! range, an io adapter or a guard `adapters.rs`, an object of a trait of the crate's
-//! `objects.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, and what
-//! Swift writes alike on both sides `alike.rs`.
+//! `objects.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, what
+//! Swift writes alike on both sides `alike.rs`, and what views a new iterator `views.rs`.
 
 pub(super) mod adapters;
 pub(crate) mod adts;
@@ -21,6 +21,7 @@ mod sides;
 mod stand_ins;
 mod standard;
 mod types;
+pub(super) mod views;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
@@ -35,6 +36,7 @@ use crate::body::expressions::tuple_field;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{mutable_reference_is_object, runtime_future_output, substituted};
+use views::Remade;
 
 /// The type parameters a callee takes as `Owning`, and what a call instantiates its generics at.
 pub(crate) struct Instantiation {
@@ -69,7 +71,7 @@ pub(crate) enum Held {
     /// The runtime's view of the iterator handed for a parameter bound as an iterator of `item`,
     /// which the callee holds otherwise: each item crossed as it is given, every step the
     /// caller's iterator's own, and the caller's iterator again where it is given back.
-    Iterator { item: Type },
+    Iterator { item: Type, remade: Remade },
     /// `declared`, of `within`'s terms: the `Self` of an impl of one of the parameter's bounds
     /// whose witness is instantiated at such a view.
     Impl {

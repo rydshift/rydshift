@@ -2,7 +2,7 @@
 //! through the runtime's object of each supertrait it has of them (`lang/ObjectViews.swift`,
 //! `io/ObjectViewedWriters.swift`, `iter/IteratingObject.swift`), and for the view of an
 //! iterator generic code is handed crossed, through the iterator it crosses
-//! (`iter/CrossedWitnesses.swift`).
+//! (`iter/CrossedWitnesses.swift`, `iter/CrossedViews.swift`).
 
 /// A declaration of the runtime's object views.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -36,6 +36,8 @@ pub(crate) enum Viewed {
     FmtWrite,
     CrossedClone,
     CrossedDebug,
+    CrossedDefault,
+    CrossedViews,
 }
 
 impl Viewed {
@@ -70,6 +72,8 @@ impl Viewed {
             Self::FmtWrite => "ViewedFmtWrite",
             Self::CrossedClone => "CrossedClone",
             Self::CrossedDebug => "CrossedDebug",
+            Self::CrossedDefault => "CrossedDefault",
+            Self::CrossedViews => "CrossedViews",
         }
     }
 }
