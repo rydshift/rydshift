@@ -186,6 +186,16 @@ impl Lowering<'_, '_> {
                 let there = self.placed_crossing(held, instantiation, toward, span)?;
                 Some(value.member("crossed").call(vec![there]))
             }
+            // A heap's guard given back is the guard of the caller's heap where it is of a copy
+            // lent of it, and otherwise a view of the guard, as one handed is.
+            Type::Std(StdType::PeekMut, parts)
+                if toward == Toward::Caller
+                    && let Some(held) = parts.first() =>
+            {
+                let there = self.placed_crossing(held, instantiation, toward, span)?;
+                let back = self.placed_crossing(held, instantiation, toward.back(), span)?;
+                Some(value.member("givenBack").call(vec![there, back]))
+            }
             // A channel's end is a view of the caller's, which sends each message crossed back
             // and receives each crossed, and a heap's guard a view of the caller's guard, which
             // reads its greatest crossed and writes it crossed back.

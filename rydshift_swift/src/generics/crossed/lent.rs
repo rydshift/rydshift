@@ -1,8 +1,8 @@
-//! A map or a vector lent mutably, or an entry of a map handed, to generic code that holds its
-//! values otherwise: a copy of it, each value crossed, which the original takes back, each value
+//! A collection lent mutably, or an entry of a map handed, to generic code that holds its values
+//! otherwise: a copy of it, each value crossed, which the original takes back, each value
 //! crossed back, as the call ends and with it the borrow; and an entry generic code gives back of
 //! a map's copy, which is the entry of the same bucket of the caller's table
-//! (`HashMapLent.swift`, `BTreeEntryLent.swift`). An iterator lent mutably is a crossing of it
+//! (`HashMapLent.swift`, `BTreeEntryLent.swift`, `MapsLent.swift`). An iterator lent mutably is a crossing of it
 //! (`iterators.rs`).
 
 use rydshift_ir::std_item::StdType;
@@ -16,7 +16,7 @@ use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl Lowering<'_, '_> {
     /// `value`, of `declared`, handed to the callee as the copy lent of it, which the call takes
-    /// back where it ends: nothing where `declared` is no map lent mutably and no entry.
+    /// back where it ends: nothing where `declared` is no collection lent mutably and no entry.
     pub(in crate::generics) fn lent_taken_back(
         &mut self,
         value: &SwiftExpression,
@@ -34,35 +34,82 @@ impl Lowering<'_, '_> {
         {
             return Some(lent);
         }
-        let held = if let Type::Reference {
-            mutable: true,
-            pointee,
-        } = declared
-            && let Type::Std(StdType::HashMap, parts) = &**pointee
-        {
-            parts.get(1)
-        } else if let Type::Reference {
-            mutable: true,
-            pointee,
-        } = declared
-            && let Type::Std(StdType::Vec, parts) = &**pointee
-        {
-            parts.first()
-        } else if let Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts) = declared {
-            parts.get(1)
-        } else {
-            None
+        let (held, lent_by) = match declared {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => match &**pointee {
+                // A map's keys cross with it only where they hold nothing either side holds
+                // otherwise; the copy is of its values.
+                Type::Std(StdType::HashMap, parts)
+                    if parts
+                        .first()
+                        .is_some_and(|key| !self.module.held_otherwise(key, instantiation)) =>
+                {
+                    (parts.get(1), LentBy::Toward)
+                }
+                Type::Std(StdType::BTreeMap, parts)
+                    if parts
+                        .first()
+                        .is_some_and(|key| !self.module.held_otherwise(key, instantiation)) =>
+                {
+                    (parts.get(1), LentBy::BothWays)
+                }
+                Type::Std(StdType::Vec, parts) => (parts.first(), LentBy::Toward),
+                // Each of these copies drops, compares or hashes what it holds crossed back.
+                Type::Std(
+                    StdType::VecDeque
+                    | StdType::LinkedList
+                    | StdType::BinaryHeap
+                    | StdType::HashSet
+                    | StdType::BTreeSet,
+                    parts,
+                ) => (parts.first(), LentBy::BothWays),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::TraitObject(_)
+                | Type::Host(_) => return None,
+            },
+            Type::Std(StdType::HashEntry(_), parts) => (parts.get(1), LentBy::Toward),
+            // A tree's copy drops what it drops crossed back, as the tree would.
+            Type::Std(StdType::BTreeEntry(_), parts) => (parts.get(1), LentBy::BothWays),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::TraitObject(_)
+            | Type::Host(_) => return None,
         };
         let held = held?;
         if !self.module.held_otherwise(held, instantiation) {
             return None;
         }
-        // A tree's copy drops what it drops crossed back, as the tree would.
-        let lent_by = if matches!(declared, Type::Std(StdType::BTreeEntry(_), _)) {
-            LentBy::BothWays
-        } else {
-            LentBy::Toward
-        };
         Some(self.lent_copy(value, held, instantiation, lent_by, span, deferred))
     }
 

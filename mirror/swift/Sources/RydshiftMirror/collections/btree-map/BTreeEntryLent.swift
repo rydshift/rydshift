@@ -11,6 +11,7 @@ extension BTreeEntry {
         var copied: [ObjectIdentifier: TreeNode<K, Lent>] = [:]
         copy.root = map.root.map { (tree: TreeNode<K, V>) in tree.lent(each, parent: nil, into: &copied) }
         copy.length = map.length
+        copy.origin = map
         let handle = { (held: TreeHandle<K, V>?) -> TreeHandle<K, Lent>? in
             guard let held, let node = copied[ObjectIdentifier(held.node)] else { return nil }
             return TreeHandle(node: node, index: held.index)
@@ -21,8 +22,23 @@ extension BTreeEntry {
     /// Takes back the tree the copy `lent` reaches once the borrow ends, each value made by
     /// `back`, in the shape the code left it.
     public func takeBack<Lent>(_ lent: BTreeEntry<K, Lent>, _ back: (Lent) -> V) {
-        map.root = lent.map.root.map { (tree: TreeNode<K, Lent>) in tree.crossed(back, parent: nil) }
-        map.length = lent.map.length
+        map.takeBack(lent.map, back)
+    }
+
+    /// The entry of the same pair or edge of the map this one's copy was made of, which generic
+    /// code gives back: pointed at it once the map takes the copy back, as the call ends.
+    public func givenBack<Taken>(_ taken: Taken.Type) -> BTreeEntry<K, Taken> {
+        guard let origin = map.origin as? BTreeMap<K, Taken> else {
+            fatalError("rydshift: an entry given back of a tree that was lent of none")
+        }
+        let entry = BTreeEntry<K, Taken>(origin, given, nil, nil)
+        let pair = kv.map(TreePath.init)
+        let gap = edge.map(TreePath.init)
+        map.repointed.append {
+            entry.kv = pair.flatMap { (path: TreePath) in path.handle(in: origin.root) }
+            entry.edge = gap.flatMap { (path: TreePath) in path.handle(in: origin.root) }
+        }
+        return entry
     }
 }
 

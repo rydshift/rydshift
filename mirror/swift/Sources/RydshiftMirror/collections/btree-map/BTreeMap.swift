@@ -8,6 +8,10 @@ public final class BTreeMap<K, V> {
     /// How a key sought compares with a stored one: Rust's `key.cmp(stored)`.
     let compare: TreeCompare<K>
     let drops: EntryDrops<K, V>
+    /// The map a copy lent to generic code was made of, and what points each entry it gave back
+    /// at the same pair or edge of that map once the map takes the copy back (`MapsLent.swift`).
+    var origin: AnyObject?
+    var repointed: [() -> Void] = []
 
     init(_ compare: @escaping TreeCompare<K>, _ drops: EntryDrops<K, V>) {
         self.compare = compare

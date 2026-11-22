@@ -345,6 +345,7 @@ pub mod iterator_clones;
 pub mod iterator_consumers;
 pub mod iterator_drops;
 pub mod iterator_opaque_adapter;
+pub mod lent_crossings;
 pub mod object_crossings;
 pub mod partial_moves;
 pub mod projected_drops;
