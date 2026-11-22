@@ -109,6 +109,7 @@ pub mod hashing;
 pub mod heaps;
 pub mod held_callables;
 pub mod held_objects;
+pub mod holding_objects;
 pub mod impl_choice;
 pub mod index_bounds;
 pub mod index_objects;
