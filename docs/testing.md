@@ -174,7 +174,9 @@ of 128 bits), `dependent/` (crates from paths,
 crates.io and two sources of one name, also built against a published dependency), `decided/`
 (UTF-16 strings, and TypeScript's `formatting` and `f32` set by module), `numbers/` (the number
 holding with unchecked integers), `wrapping/` (edition 2021 without overflow checks),
-`capacity_binary/` (a capacity only the binary reads) and `abort/` (a workspace whose profile
+`capacity_binary/` (a capacity only the binary reads), `computed_consts/` (constants generic code
+computes, under `generic_const_exprs`, which holds the whole crate to the trait solver it needs)
+and `abort/` (a workspace whose profile
 aborts on a panic).
 
 ## `fixtures/`

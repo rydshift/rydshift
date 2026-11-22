@@ -313,4 +313,18 @@ pub struct Module {
     /// The module's path from the crate root; empty for the root.
     pub path: Vec<String>,
     pub items: Vec<Item>,
+    /// The body of each constant its items' generic code computes, which a const argument names
+    /// by its key (`call::ConstArgument::Built`).
+    pub computed: Vec<ComputedConst>,
+}
+
+/// A constant generic code computes, as `{ dbl(N) }` is under `generic_const_exprs`: the body
+/// rustc keeps of it, resolved in the item it is written in.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct ComputedConst {
+    /// rustc's spelling of it, which the const argument that names it holds.
+    pub key: String,
+    /// The item it is written in, whose generics and translation it is computed with.
+    pub item: symbol::SymbolId,
+    pub body: body::Body,
 }

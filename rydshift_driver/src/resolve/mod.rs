@@ -130,6 +130,8 @@ pub struct Resolver<'tcx> {
     /// Where each standard function called so far has integers of its own that the program
     /// holds otherwise than the runtime.
     integer_sites: RefCell<FxHashMap<StdCallee, IntegerSites>>,
+    /// The constants generic code computes that the module being resolved names.
+    pub(crate) computed: RefCell<Vec<rydshift_ir::ComputedConst>>,
     /// The projections each type's fields name (`types/projected.rs`).
     adt_projections: RefCell<FxHashMap<DefId, Rc<[Ty<'tcx>]>>>,
     /// The projections met while a type's fields are searched for theirs.
@@ -449,6 +451,7 @@ pub fn declare_crate(
         translation,
         attribute_settings: RefCell::default(),
         integer_sites: RefCell::default(),
+        computed: RefCell::default(),
         adt_projections: RefCell::default(),
         recorded_projections: RefCell::default(),
         quiet: Cell::new(false),

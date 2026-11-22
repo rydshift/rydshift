@@ -355,7 +355,13 @@ impl is handed the value of each of its impl's and its own after its witnesses
 (`items/consts.rs`), then the layout of each a sort in it reads (`layouts/`, `layout<index>`),
 which a call passes from its const arguments and its site; a trait's method is handed the value
 of each of its own after what its own type parameters build, by requirement, member and default
-alike, which each call through the trait hands. A layout is a type too, of the
+alike, which each call through the trait hands. A constant generic code computes of its const
+parameters, under `generic_const_exprs`, is a caseless enum of `ConstValue` generic at the kinds
+of those in scope, whose `value` is the operation over theirs or, where rustc keeps the constant's
+body (a call of a `const fn`, an integer's method, a type's size), that body lowered as the item it
+is written in lowers it, the enum generic at the layouts that item is handed too
+(`items/consts/computed.rs`); the driver resolves each such body with the module that names it
+(`Module::computed`). A layout is a type too, of the
 runtime's `TypeLayoutKind`: one the module knows is a caseless enum of it (`_Layout<index>`),
 and one of a type built of parameters (a tuple, an array, a struct or an enum of them) a caseless
 enum generic at the layouts of its atoms, the parameters and projections it holds, which

@@ -8,6 +8,7 @@ rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 # with whatever cargo it has.
 [unstable]
 codegen-backend = true
+profile-rustflags = true
 
 # Faster dev compiles; release stays on LLVM.
 [profile.dev]
@@ -135,6 +136,12 @@ codegen-backend = "llvm"
 
 [profile.dev.package.testground_wrapping]
 codegen-backend = "llvm"
+
+# `generic_const_exprs` runs only on the trait solver that is not the next one, which rustc
+# otherwise falls back to with a warning.
+[profile.dev.package.testground_computed_consts]
+codegen-backend = "llvm"
+rustflags = ["-Znext-solver=coherence"]
 
 [profile.dev.package.tooling]
 codegen-backend = "llvm"

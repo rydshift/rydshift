@@ -125,6 +125,16 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // Constants generic code computes, which `generic_const_exprs` holds the whole crate to.
+    Suite {
+        package: "testground_computed_consts",
+        directory: "tooling/testground/computed_consts",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // A file's locks, which only an output whose system locks files can take.
     Suite {
         package: "testground_file_locks",

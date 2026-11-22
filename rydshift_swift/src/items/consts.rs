@@ -254,7 +254,13 @@ impl SwiftCodegen<'_> {
             ConstArgument::Value { value, ty } => self.const_value_type(value, ty, span),
             ConstArgument::Built { expression, key } if structural(expression) => {
                 let value = self.structural_const_expression(expression, span)?;
-                self.const_expression_type(key, Scoped::default(), value, &expression.ty, span)
+                self.const_expression_type(
+                    key,
+                    Scoped::default(),
+                    vec![Statement::Return(Some(value))],
+                    &expression.ty,
+                    span,
+                )
             }
             ConstArgument::Built { expression, key } => {
                 self.computed_const_type(expression, key, span)
@@ -293,15 +299,21 @@ impl SwiftCodegen<'_> {
             );
             None
         })?;
-        self.const_expression_type(&format!("{value:?}"), Scoped::default(), literal, ty, span)
+        self.const_expression_type(
+            &format!("{value:?}"),
+            Scoped::default(),
+            vec![Statement::Return(Some(literal))],
+            ty,
+            span,
+        )
     }
 
-    /// The enum that gives a scalar or structural const expression to generic Swift code.
+    /// The enum that gives a const expression to generic Swift code, whose `value` runs `body`.
     fn const_expression_type(
         &self,
         key: &str,
         scope: Scoped,
-        value: SwiftExpression,
+        body: Vec<Statement>,
         ty: &Type,
         span: SpanId,
     ) -> Option<SwiftType> {
@@ -342,7 +354,7 @@ impl SwiftCodegen<'_> {
                             throws: None,
                             output: given,
                             requirements: Vec::new(),
-                            body: Some(vec![Statement::Return(Some(value))]),
+                            body: Some(body),
                         }),
                     ],
                 };

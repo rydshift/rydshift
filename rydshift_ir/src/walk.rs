@@ -1,9 +1,10 @@
 //! A walk over every expression of a module's code, to change each in place: what a back end
-//! lowers before it generates. A const argument is a value rustc evaluated, not code, and is
-//! not walked.
+//! lowers before it generates. A const argument a call hands that generic code computes is code
+//! too, as is the body the module keeps of it, and both are walked.
 
 use crate::Module;
 use crate::body::{Block, Statement};
+use crate::call::ConstArgument;
 use crate::expression::{Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Function, Item};
 use crate::pattern::Pattern;
@@ -12,6 +13,9 @@ use crate::pattern::Pattern;
 pub fn module_expressions(module: &mut Module, visit: &mut dyn FnMut(&mut Expression)) {
     for item in &mut module.items {
         item_expressions(item, visit);
+    }
+    for computed in &mut module.computed {
+        expression(&mut computed.body.value, visit);
     }
 }
 
@@ -169,7 +173,17 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
             expression(scrutinee, visit);
             pattern_expressions(pattern, visit);
         }
-        ExpressionKind::Call { arguments, .. } => expressions(arguments, visit),
+        ExpressionKind::Call { call, arguments } => {
+            for constant in &mut call.const_arguments {
+                if let ConstArgument::Built {
+                    expression: built, ..
+                } = constant
+                {
+                    expression(built, visit);
+                }
+            }
+            expressions(arguments, visit);
+        }
         ExpressionKind::CallValue {
             callee, arguments, ..
         } => {

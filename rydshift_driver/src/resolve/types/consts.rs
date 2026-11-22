@@ -95,7 +95,21 @@ impl<'tcx> Resolver<'tcx> {
             };
             let _owner = self.enter(item);
             let mut body = BodyResolver::new(self, &thir, item);
-            return Some(body.expr(root));
+            let value = body.expr(root);
+            let key = constant.to_string();
+            let known = self
+                .computed
+                .borrow()
+                .iter()
+                .any(|computed| computed.key == key);
+            if !known && let Some(symbol) = self.symbol_of(item) {
+                self.computed.borrow_mut().push(rydshift_ir::ComputedConst {
+                    key,
+                    item: symbol,
+                    body: body.finish(&[], value.clone()),
+                });
+            }
+            return Some(value);
         }
         let ty::ConstKind::Expr(expression) = constant.kind() else {
             return match constant.kind() {

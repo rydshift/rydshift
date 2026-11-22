@@ -1,7 +1,9 @@
-//! A constant computed of the const parameters in scope, as `N + 1` is under
+//! A constant computed of the const parameters in scope, as `N + 1` or `dbl(N)` is under
 //! `generic_const_exprs`: an enum generic at the kinds of those parameters, whose value is the
-//! operation over theirs. rustc rejects a computation that overflows, divides by zero or shifts
-//! out of range where it evaluates it, so Swift's own operators give every value one reaches.
+//! operation over theirs, or the body rustc keeps of it, lowered as any body is, generic at the
+//! layouts the code it is written in is handed too. rustc rejects a computation that overflows,
+//! divides by zero, shifts out of range or panics where it evaluates it, which it does for every
+//! instance the program has, so no value the enum gives panics.
 
 use rydshift_ir::body::Block;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
@@ -9,12 +11,18 @@ use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use rydshift_ir::ComputedConst;
+
 use super::{HeldConst, const_kind_name, scalar_literal};
 use crate::SwiftCodegen;
 use crate::body::operators::infix;
+use crate::body::{Dest, Lowering};
 use crate::runtime::Runtime;
+use crate::runtime::thrown::panic_type;
+use crate::swift::throws::may_throw;
 use crate::swift::{
-    Expression as SwiftExpression, Generic, Relation, Requirement, Type as SwiftType,
+    Catch, Expression as SwiftExpression, Generic, Relation, Requirement, Statement,
+    Type as SwiftType,
 };
 
 /// The const parameters in scope an enum that gives a constant is generic at: its own type
@@ -72,7 +80,7 @@ fn operator(op: BinaryOp, ty: &Type) -> &'static str {
     }
 }
 
-impl SwiftCodegen<'_> {
+impl<'ir> SwiftCodegen<'ir> {
     /// The enum that gives `expression`, which rustc spells `key`, computed of the const
     /// parameters in scope: generic at the kind of each, and named at those where it is used.
     pub(super) fn computed_const_type(
@@ -81,9 +89,25 @@ impl SwiftCodegen<'_> {
         key: &str,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let value = self.computed_value(expression, span)?;
-        let held: Vec<_> = self.consts.borrow().clone();
+        let kept = self
+            .module
+            .computed
+            .iter()
+            .find(|computed| computed.key == key);
         let mut scope = Scoped::default();
+        let body = match kept {
+            Some(computed) => {
+                for (generic, kind) in self.handed_layout_generics() {
+                    scope.generics.push(generic);
+                    scope.arguments.push(kind);
+                }
+                self.computed_body(computed)?
+            }
+            None => vec![Statement::Return(Some(
+                self.computed_value(expression, span)?,
+            ))],
+        };
+        let held: Vec<_> = self.consts.borrow().clone();
         for (param, HeldConst::Kind { kind, ty }) in held {
             scope.generics.push(Generic {
                 name: const_kind_name(&param),
@@ -96,7 +120,33 @@ impl SwiftCodegen<'_> {
             });
             scope.arguments.push(kind);
         }
-        self.const_expression_type(key, scope, value, &expression.ty, span)
+        self.const_expression_type(key, scope, body, &expression.ty, span)
+    }
+
+    /// What gives the value of `computed`: its body, lowered as the item it is written
+    /// in lowers it, which panics nowhere rustc evaluated it.
+    fn computed_body(&self, computed: &'ir ComputedConst) -> Option<Vec<Statement>> {
+        let mut lowering = Lowering::new(self, &computed.body, computed.item);
+        let mut body = Vec::new();
+        lowering.lower_into(&computed.body.value, &Dest::Return, &mut body)?;
+        if !may_throw(&body) {
+            return Some(body);
+        }
+        Some(vec![Statement::Do {
+            label: None,
+            body,
+            catch: Some(Catch {
+                name: "panic".to_owned(),
+                thrown: panic_type(),
+                body: vec![Statement::Expression(
+                    SwiftExpression::path("Swift", &["fatalError"]).call(vec![
+                        SwiftExpression::Literal(crate::swift::Literal::String(
+                            "a constant rustc evaluated panicked".to_owned(),
+                        )),
+                    ]),
+                )],
+            }),
+        }])
     }
 
     /// `expression`, an operation over const parameters and literals, as Swift computes it.

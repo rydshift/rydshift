@@ -63,6 +63,7 @@ pub fn resolve_crate<'tcx>(
             id,
             path: module_path(tcx, *module),
             items: items::resolve_items(&resolver, *module),
+            computed: resolver.computed.take(),
         });
     }
     resolver.current.set(resolver.module_of(root));

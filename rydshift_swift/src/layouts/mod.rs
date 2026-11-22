@@ -125,6 +125,27 @@ impl Lowering<'_, '_> {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
+    /// The type parameters that give the layouts the code being generated is handed, each with
+    /// the type that names it: what a constant it computes, generic at them, reads them through.
+    pub(crate) fn handed_layout_generics(&self) -> Vec<(Generic, Type)> {
+        let needs = match self.layouts.borrow().clone() {
+            LayoutScope::Function(needs)
+            | LayoutScope::Witness(needs)
+            | LayoutScope::Member { witness: needs, .. } => needs,
+            LayoutScope::None => Vec::new(),
+        };
+        needs
+            .into_iter()
+            .enumerate()
+            .map(|(index, must)| {
+                (
+                    layout_kind_generic(index, Wanted::from(must)),
+                    layout_kind_parameter(index),
+                )
+            })
+            .collect()
+    }
+
     /// The layouts the function or the impl `symbol` needs: whether each must be handed.
     pub(crate) fn needed_layouts(&self, symbol: SymbolId) -> Vec<bool> {
         self.context
