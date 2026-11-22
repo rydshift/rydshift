@@ -11,17 +11,20 @@
 //! The traits naming the iterator inside another type or bounding what they name, the iterator
 //! inside a function or an object, and the slices iterators view are in `nested`; the trait
 //! objects naming the iterator and the bounds of what a trait names the call hands no witness of
-//! are in `objects`, and the objects whose methods bound it by a trait of the crate's at a type
-//! holding the closure inside another in `gathered`.
+//! are in `objects`, the objects whose methods bound it by a trait of the crate's at a type
+//! holding the closure inside another in `gathered`, and those whose giving impl and the impl
+//! proving such a bound each hold the iterator as a form of its own in `composed`.
 
 use std::any::{Any, TypeId};
 use std::borrow::{Borrow, BorrowMut};
 use std::fmt;
 
+mod composed;
 mod gathered;
 mod nested;
 mod objects;
 
+use composed::composed_objects;
 use gathered::gathered_objects;
 use nested::{nested_bounds, sliced_iterators};
 use objects::{crossed_objects, direct_objects, probed_objects, sliced_objects, unhanded_bounds};
@@ -366,5 +369,6 @@ pub fn main() {
     sliced_objects();
     unhanded_bounds();
     gathered_objects();
+    composed_objects();
     println!("end");
 }

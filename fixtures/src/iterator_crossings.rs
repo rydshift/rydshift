@@ -12,7 +12,9 @@
 //! itself, `IntoIterator`, `ToOwned` and `Any`; trait objects of the crate's naming the iterator,
 //! whose methods have bounds of their own, holding at it or not, through a supertrait, an impl's
 //! bound and a direct call, bounded by a trait of the crate's at a type holding the closure inside
-//! another; and bounds a trait declares on what it names that the call hands no witness of.
+//! another, and where the impl giving the object and the one proving such a bound, over every
+//! iterator and over the standard library's, each hold the iterator as a form of its own; and
+//! bounds a trait declares on what it names that the call hands no witness of.
 
 use std::any::{Any, TypeId};
 use std::borrow::{Borrow, BorrowMut};
@@ -1074,6 +1076,125 @@ fn gathered_objects() {
     );
 }
 
+trait Spends<G> {
+    fn spent(&self, with: G) -> i32;
+}
+
+impl<I: Iterator<Item = F>, F: Fn() -> i32> Spends<Vec<F>> for I {
+    fn spent(&self, with: Vec<F>) -> i32 {
+        let held: i32 = with.iter().map(|function| function()).sum();
+        i32::try_from(self.size_hint().0).unwrap_or(-1) * 1000 + held
+    }
+}
+
+trait Spenders<T, E> {
+    fn spend(&self, with: &T, other: Vec<E>) -> i32
+    where
+        T: Spends<Vec<E>>;
+}
+
+struct Spender;
+
+impl<T, E> Spenders<T, E> for Spender {
+    fn spend(&self, with: &T, other: Vec<E>) -> i32
+    where
+        T: Spends<Vec<E>>,
+    {
+        with.spent(other)
+    }
+}
+
+trait Spent<E>: Sized {
+    fn spender(&self) -> Box<dyn Spenders<Self, E>>;
+}
+
+impl<F: Fn() -> i32 + 'static> Spent<F> for std::vec::IntoIter<F> {
+    fn spender(&self) -> Box<dyn Spenders<Self, F>> {
+        Box::new(Spender)
+    }
+}
+
+fn spent_of<I, F>(items: I, first: F, second: F) -> (i32, i32)
+where
+    I: Iterator<Item = F> + Spent<F> + Spends<Vec<F>> + 'static,
+    F: Fn() -> i32 + 'static,
+{
+    let spender = items.spender();
+    (
+        spender.spend(&items, vec![first, second]),
+        items.map(|function| function()).sum(),
+    )
+}
+
+trait Stores<G> {
+    fn stored(&self, with: G) -> i32;
+}
+
+impl<F: Fn() -> i32> Stores<Vec<F>> for std::vec::IntoIter<F> {
+    fn stored(&self, with: Vec<F>) -> i32 {
+        let held: i32 = with.iter().map(|function| function()).sum();
+        i32::try_from(self.len()).unwrap_or(-1) * 1000 + held
+    }
+}
+
+trait Storers<T, E> {
+    fn store(&self, with: &T, other: Vec<E>) -> i32
+    where
+        T: Stores<Vec<E>>;
+}
+
+struct Storer;
+
+impl<T, E> Storers<T, E> for Storer {
+    fn store(&self, with: &T, other: Vec<E>) -> i32
+    where
+        T: Stores<Vec<E>>,
+    {
+        with.stored(other)
+    }
+}
+
+trait Stored<E>: Sized {
+    fn storer(&self) -> Box<dyn Storers<Self, E>>;
+}
+
+impl<I: Iterator<Item = F> + 'static, F: Fn() -> i32 + 'static> Stored<F> for I {
+    fn storer(&self) -> Box<dyn Storers<Self, F>> {
+        Box::new(Storer)
+    }
+}
+
+fn stored_of<I, F>(items: I, first: F) -> (i32, i32)
+where
+    I: Iterator<Item = F> + Stored<F> + Stores<Vec<F>> + 'static,
+    F: Fn() -> i32 + 'static,
+{
+    let storer = items.storer();
+    (
+        storer.store(&items, vec![first]),
+        items.map(|function| function()).sum(),
+    )
+}
+
+fn composed_objects() {
+    let base = 170;
+    println!(
+        "{:?}",
+        spent_of(
+            vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter(),
+            offset(base, 4),
+            offset(base, 5)
+        )
+    );
+    println!(
+        "{:?}",
+        stored_of(
+            vec![offset(base, 6), offset(base, 7)].into_iter(),
+            offset(base, 8)
+        )
+    );
+}
+
 pub fn main() {
     bounded_views();
     made_views();
@@ -1087,5 +1208,6 @@ pub fn main() {
     sliced_objects();
     unhanded_bounds();
     gathered_objects();
+    composed_objects();
     println!("end");
 }
