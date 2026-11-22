@@ -370,6 +370,7 @@ pub mod btree_order;
 pub mod build_hasher_associated;
 pub mod builtin_copy_witnesses;
 pub mod callable_bound_steps;
+pub mod callable_supertraits;
 pub mod capacity_requests;
 pub mod clone_drops;
 pub mod clone_panics;
