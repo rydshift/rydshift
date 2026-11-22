@@ -118,11 +118,8 @@ impl SwiftCodegen<'_> {
                 ViewTrait::AsRef | ViewTrait::Borrow => {
                     runtime_type(Runtime::Itself, vec![swift(held)?])
                 }
-                ViewTrait::AsMut | ViewTrait::BorrowMut if lends_held => {
-                    runtime_type(Runtime::LentHeld, vec![swift(held)?])
-                }
                 ViewTrait::AsMut | ViewTrait::BorrowMut => {
-                    runtime_type(Runtime::LentPlace, vec![swift(held)?])
+                    runtime_type(lent(lends_held, held), vec![swift(held)?])
                 }
             });
         }
@@ -208,12 +205,7 @@ impl SwiftCodegen<'_> {
                     Some(runtime_type(Runtime::BorrowedThrough, vec![swift(target)?]))
                 }
                 ViewTrait::BorrowMut if *mutable && as_value && **pointee == *target => {
-                    let runtime = if lends_held {
-                        Runtime::LentHeld
-                    } else {
-                        Runtime::LentPlace
-                    };
-                    Some(runtime_type(runtime, vec![swift(held)?]))
+                    Some(runtime_type(lent(lends_held, target), vec![swift(held)?]))
                 }
                 ViewTrait::BorrowMut if *mutable && **pointee == *target => {
                     Some(runtime_type(Runtime::LentThrough, vec![swift(target)?]))
@@ -479,4 +471,24 @@ pub(super) fn viewed_bytes(trait_id: TraitId) -> Proof {
         },
         vec![slice],
     )
+}
+
+/// The runtime's witness of a mutable view of `target` as itself: the object, where the view's
+/// target is the object's type; and where it is generic, so a `MutRef` of it, one that the object
+/// takes what is written into in place, where Swift holds `target` as an object that does, or the
+/// place.
+fn lent(lends_held: bool, target: &Type) -> Runtime {
+    if lends_held {
+        Runtime::LentHeld
+    } else if matches!(
+        target,
+        Type::Std(
+            StdType::String | StdType::Vec | StdType::Waker | StdType::Context,
+            _
+        )
+    ) {
+        Runtime::LentExchanged
+    } else {
+        Runtime::LentPlace
+    }
 }

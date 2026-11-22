@@ -250,6 +250,7 @@ impl Runtime {
             Runtime::NumberProduct => "NumberProduct",
             Runtime::LentThrough => "LentThrough",
             Runtime::LentPlace => "LentPlace",
+            Runtime::LentExchanged => "LentExchanged",
             Runtime::LentHeld => "LentHeld",
             Runtime::IteratingAs => "IteratingAs",
             Runtime::IteratingThrough => "IteratingThrough",
