@@ -203,6 +203,26 @@ impl IterDebugRecord {
     }
 }
 
+impl IterDebugRecord {
+    /// Whether the record is made of the record of the elements the iterator holds, generic at
+    /// the element alone.
+    const fn of_element(self) -> bool {
+        matches!(
+            self,
+            Self::SliceIter
+                | Self::SliceIterMut
+                | Self::VecIntoIter
+                | Self::ArrayIntoIter
+                | Self::OptionIntoIter
+                | Self::OptionIter
+                | Self::OptionIterMut
+                | Self::Once
+                | Self::Repeat
+                | Self::RepeatN
+        )
+    }
+}
+
 /// Which of a proof's nested proofs a record is made of.
 #[derive(Clone, Copy)]
 enum Parts {
@@ -493,6 +513,16 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.call_typed(
                 member,
                 vec![self.compile_type(source), self.compile_type(item)],
+                records,
+            )
+        } else if record.of_element()
+            && let [element] = parts.as_slice()
+        {
+            // A record of the elements it holds is typed by the element, whatever more it writes,
+            // as a vector's record of a slice's elements: the iterator's type is of the element.
+            self.js.call_typed(
+                member,
+                vec![self.compile_type(&element.trait_ref.self_ty)],
                 records,
             )
         } else {
