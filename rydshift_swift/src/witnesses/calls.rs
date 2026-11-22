@@ -236,10 +236,12 @@ impl<'ir> Lowering<'ir, '_> {
                     | StdTraitMethodName::ToString
                     | StdTraitMethodName::Deref
                     | StdTraitMethodName::DerefMut
+                    | StdTraitMethodName::Write(_)
             )
         {
-            // An object of the runtime's views itself, dereferences itself and writes itself as
-            // a string, by its own witness.
+            // An object of the runtime's views itself, dereferences itself, writes itself as a
+            // string and is written to, by its own witness, which takes the `MutRef` a `&mut`
+            // of an object is.
             (proof, name)
         } else if let StdTraitMethodName::View(view) = method
             && (!view.mutable()
