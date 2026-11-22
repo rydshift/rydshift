@@ -4,8 +4,9 @@
 //! writes reach the caller's map and heap; projections that resolve to closures; iterators of
 //! closures handed to the methods of impls, to a trait's default method and to generic code that
 //! bound them as iterators, cloned, written and stepped from the back there as the caller's are,
-//! and values and objects of such impls handed to generic code bound by their traits; and boxed objects of an impl that takes the closure as a function, consumed by a
-//! method that takes the box.
+//! and values and objects of such impls, whose types name what a bound gives, handed to generic
+//! code bound by their traits; and boxed objects of an impl that takes the closure as a function,
+//! consumed by a method that takes the box.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
@@ -427,6 +428,52 @@ fn bounded_views() {
     );
 }
 
+trait Weighing {
+    type Elem;
+    fn weight(&self, elem: &Self::Elem) -> i32;
+}
+
+struct Labels;
+
+impl Weighing for Labels {
+    type Elem = String;
+
+    fn weight(&self, elem: &String) -> i32 {
+        i32::try_from(elem.len()).unwrap_or(i32::MAX)
+    }
+}
+
+struct Packed<I, C: Weighing>(I, C, C::Elem);
+
+impl<I: Iterator<Item = F>, F: Fn() -> i32, C: Weighing> Advance for Packed<I, C> {
+    fn advance(&mut self) -> Option<i32> {
+        self.0
+            .next()
+            .map(|function| function() + self.1.weight(&self.2))
+    }
+
+    fn remaining(&self) -> usize {
+        self.0.size_hint().0
+    }
+}
+
+fn packed() {
+    let base = 100;
+    let mut packed = Packed(
+        vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter(),
+        Labels,
+        String::from("abc"),
+    );
+    println!("{:?}", advanced(&mut packed));
+    println!("{:?} {}", packed.advance(), packed.remaining());
+    let mut boxed: Box<dyn Advance> = Box::new(Packed(
+        vec![offset(base, 4)].into_iter(),
+        Labels,
+        String::from("de"),
+    ));
+    println!("{:?} {}", boxed.advance(), boxed.remaining());
+}
+
 trait Run<F: Fn() -> i32> {
     fn run(self: Box<Self>) -> i32;
     fn peek(&self) -> i32;
@@ -486,6 +533,7 @@ pub fn main() {
     projections();
     iterated_impls();
     bounded_views();
+    packed();
     boxes();
     println!("end");
 }
