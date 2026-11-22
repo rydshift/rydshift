@@ -198,6 +198,9 @@ pub enum DynRecord {
     ObjectDerefMut,
     ObjectIndex,
     ObjectIndexMut,
+    /// The record of a hasher, or of what makes one, of a trait object of it.
+    ObjectHasher,
+    ObjectBuildHasher,
 }
 
 impl DynRecord {
@@ -213,6 +216,8 @@ impl DynRecord {
             Self::ObjectDerefMut => "objectDerefMut",
             Self::ObjectIndex => "objectIndex",
             Self::ObjectIndexMut => "objectIndexMut",
+            Self::ObjectHasher => "objectHasher",
+            Self::ObjectBuildHasher => "objectBuildHasher",
             Self::Layout => "layout",
         }
     }

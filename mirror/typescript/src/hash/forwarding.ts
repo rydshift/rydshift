@@ -220,3 +220,91 @@ export function dynamicHybrid(value: unknown): Hasher {
 export function dynamicWide(value: unknown): Hasher {
 	return dynamicWith(value, BIGINTS);
 }
+
+/** The hasher a record makes of `target`, whose methods the record leaves out are Rust's defaults over its `write`. */
+class RecordHasher<T, P extends number | bigint> extends Hasher {
+	constructor(readonly target: T, readonly record: HasherRecord<T, P>) {
+		super();
+	}
+
+	write(bytes: Slice<number>): undefined {
+		return this.record.write(this.target, bytes);
+	}
+
+	finish(): bigint {
+		return this.record.finish(this.target);
+	}
+}
+
+/**
+ * The record of `Hasher` of a trait object of it: each method is the object's own, through the
+ * record `held` reaches in its vtable, and one the value's impl leaves out is Rust's default for
+ * that impl.
+ */
+export function objectHasher<Object extends { data: unknown }, P extends number | bigint>(
+	held: (object: Object) => HasherRecord<unknown, P>,
+): HasherRecord<Object, P> {
+	const defaults = (object: Object): Hasher => new RecordHasher(object.data, held(object));
+	return {
+		write: (object, bytes) => held(object).write(object.data, bytes),
+		finish: (object) => held(object).finish(object.data),
+		writeU8(object, value) {
+			const record = held(object);
+			return record.writeU8 ? record.writeU8(object.data, value) : defaults(object).writeU8(value);
+		},
+		writeU16(object, value) {
+			const record = held(object);
+			return record.writeU16 ? record.writeU16(object.data, value) : defaults(object).writeU16(value);
+		},
+		writeU32(object, value) {
+			const record = held(object);
+			return record.writeU32 ? record.writeU32(object.data, value) : defaults(object).writeU32(value);
+		},
+		writeU64(object, value) {
+			const record = held(object);
+			return record.writeU64 ? record.writeU64(object.data, value) : defaults(object).writeU64(value);
+		},
+		writeU128(object, value) {
+			const record = held(object);
+			return record.writeU128 ? record.writeU128(object.data, value) : defaults(object).writeU128(value);
+		},
+		writeUsize(object, value) {
+			const record = held(object);
+			return record.writeUsize ? record.writeUsize(object.data, value) : defaults(object).writeUsize(value);
+		},
+		writeI8(object, value) {
+			const record = held(object);
+			return record.writeI8 ? record.writeI8(object.data, value) : defaults(object).writeI8(value);
+		},
+		writeI16(object, value) {
+			const record = held(object);
+			return record.writeI16 ? record.writeI16(object.data, value) : defaults(object).writeI16(value);
+		},
+		writeI32(object, value) {
+			const record = held(object);
+			return record.writeI32 ? record.writeI32(object.data, value) : defaults(object).writeI32(value);
+		},
+		writeI64(object, value) {
+			const record = held(object);
+			return record.writeI64 ? record.writeI64(object.data, value) : defaults(object).writeI64(value);
+		},
+		writeI128(object, value) {
+			const record = held(object);
+			return record.writeI128 ? record.writeI128(object.data, value) : defaults(object).writeI128(value);
+		},
+		writeIsize(object, value) {
+			const record = held(object);
+			return record.writeIsize ? record.writeIsize(object.data, value) : defaults(object).writeIsize(value);
+		},
+		writeLengthPrefix(object, length) {
+			const record = held(object);
+			return record.writeLengthPrefix
+				? record.writeLengthPrefix(object.data, length)
+				: defaults(object).writeLengthPrefix(Number(length));
+		},
+		writeStr(object, value) {
+			const record = held(object);
+			return record.writeStr ? record.writeStr(object.data, value) : defaults(object).writeStr(value);
+		},
+	};
+}

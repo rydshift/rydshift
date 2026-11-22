@@ -342,6 +342,7 @@ internal: rydshift: a union is translated only where its values stay in an islan
 internal: rydshift: a value of a type the crate does not declare
 internal: rydshift: a value that is not one value of the machine was selected to cross to an island as one
 internal: rydshift: a vtable record cannot be used without its trait-object receiver
+internal: rydshift: a vtable record of a trait no trait object reaches generic code by
 internal: rydshift: a write of other than one value to its writer
 internal: rydshift: a write through a shared reference
 internal: rydshift: a write was handed nothing to write
@@ -1204,3 +1205,6 @@ internal: rydshift: `type_id` without its receiver
 internal: rydshift: a trait's requirement that is no function
 internal: rydshift: an operator applied to a trait object, which Rust cannot move
 internal: rydshift: a trait object of an iterator trait without its item
+internal: rydshift: a trait object's `report`, which Rust cannot call on an unsized value
+internal: rydshift: a trait object's view of a supertrait of the standard library's asked for an impl it does not have
+internal: rydshift: a trait object views its value as a supertrait it has no view of

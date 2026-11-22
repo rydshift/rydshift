@@ -483,7 +483,12 @@ upcast to its runtime iterator. The record of `Any` of a trait object holds the 
 object's type, which the vtable proof carries last, as `typeId`, and `typeIdOf`, which gives the
 identity of the value an object was made of from its vtable: generic code asks `typeIdOf` of the
 value where the record has it. The record of an operator of an operator's object is a method that
-is never called, as Rust applies no operator to an unsized value. Local impl records are declared
+is never called, as Rust applies no operator to an unsized value, and so is `report` of a
+`Termination` object's. The record of `Hasher` of an object calls the object's own methods through
+its vtable, and Rust's default over its `write` where the value's impl leaves one out
+(`hash/forwarding.ts`); `BuildHasher`'s is the object's own (`hash/build.ts`). Every other trait of
+the standard library's has no record of an object, as it is a marker, a callable, or not dyn
+compatible. Local impl records are declared
 after item bodies, in dependency
 order, so an associated-type bound record is initialized before a record that embeds it. A
 standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or

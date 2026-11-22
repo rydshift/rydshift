@@ -45,3 +45,10 @@ export const PartialEqBuildHasherDefault = { eq: (_left: BuildHasherDefault, _ri
 export const DebugBuildHasherDefault = {
 	fmt: (_value: BuildHasherDefault, formatter: Formatter): unknown => finishDebugStruct(debugStruct(formatter, "BuildHasherDefault")),
 };
+
+/** The record of `BuildHasher` of a trait object of it: the object's own, through the record `held` reaches in its vtable. */
+export function objectBuildHasher<Object extends { data: unknown }>(
+	held: (object: Object) => BuildHasher<unknown>,
+): BuildHasher<Object> {
+	return { buildHasher: (object) => held(object).buildHasher(object.data) };
+}

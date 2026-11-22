@@ -28,4 +28,6 @@ export {
   objectPartialEq,
   objectPartialOrd,
 } from "../dyn-records.ts";
+export { objectBuildHasher } from "../../hash/build.ts";
+export { objectHasher } from "../../hash/forwarding.ts";
 export { textError } from "../text-error.ts";

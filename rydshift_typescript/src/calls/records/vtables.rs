@@ -102,10 +102,68 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Unary(op)) => {
                 Some(self.unmoved_record(TraitMethod::of_unary(op)))
             }
-            TraitId::Std(_) => {
+            TraitId::Std(StdTrait::Hasher) => {
+                self.forwarding_object(bound, DynRecord::ObjectHasher, true, steps, span)
+            }
+            TraitId::Std(StdTrait::BuildHasher) => {
+                self.forwarding_object(bound, DynRecord::ObjectBuildHasher, false, steps, span)
+            }
+            // `report` takes the value by value, which Rust never does of an unsized one.
+            TraitId::Std(StdTrait::Termination) => Some(self.never_called_record(
+                TraitMethod::Report,
+                "rydshift: a trait object's `report`, which Rust cannot call on an unsized value",
+            )),
+            // A callable's object is a function, and of every other trait no object reaches
+            // generic code through a vtable: it is a marker, which hands nothing on, or it is not
+            // dyn compatible, as it needs `Self: Sized`, names `Self` or has generic methods.
+            TraitId::Std(
+                StdTrait::Fn
+                | StdTrait::FnMut
+                | StdTrait::FnOnce
+                | StdTrait::Clone
+                | StdTrait::Copy
+                | StdTrait::Eq
+                | StdTrait::Ord
+                | StdTrait::Hash
+                | StdTrait::Default
+                | StdTrait::StructuralPartialEq
+                | StdTrait::TrivialClone
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
+                | StdTrait::Sized
+                | StdTrait::MetaSized
+                | StdTrait::From
+                | StdTrait::FromStr
+                | StdTrait::TryFrom
+                | StdTrait::Into
+                | StdTrait::TryInto
+                | StdTrait::IntoIterator
+                | StdTrait::FromIterator
+                | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
+                | StdTrait::Residual
+                | StdTrait::Destruct
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::UnwindSafe
+                | StdTrait::RefUnwindSafe
+                | StdTrait::Unpin
+                | StdTrait::ConstParamTy
+                | StdTrait::DerefPure
+                | StdTrait::ToOwned
+                | StdTrait::Sum
+                | StdTrait::Product
+                | StdTrait::Extend
+                | StdTrait::RangeBounds
+                | StdTrait::AtomicPrimitive
+                | StdTrait::SliceIndex,
+            ) => {
                 self.error(
                     span,
-                    "rydshift: a vtable record cannot be used without its trait-object receiver",
+                    "rydshift: a vtable record of a trait no trait object reaches generic code by",
                 );
                 None
             }
@@ -115,14 +173,16 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `{ method }` of an operator of a trait object of it, which Rust never calls: an operator
     /// takes its operand by value, and an unsized object is none.
     fn unmoved_record(&self, method: TraitMethod) -> JsExpression<'a> {
+        self.never_called_record(
+            method,
+            "rydshift: an operator applied to a trait object, which Rust cannot move",
+        )
+    }
+
+    /// `{ method }`, which throws `message` where it is called, as Rust never calls it.
+    fn never_called_record(&self, method: TraitMethod, message: &str) -> JsExpression<'a> {
         let js = &self.js;
-        let thrown =
-            js.throw_stmt(js.construct(
-                js.ident("TypeError"),
-                [js.string(
-                    "rydshift: an operator applied to a trait object, which Rust cannot move",
-                )],
-            ));
+        let thrown = js.throw_stmt(js.construct(js.ident("TypeError"), [js.string(message)]));
         js.object([(
             method.as_str().to_string(),
             js.arrow(Vec::new(), Some(js.ty_never()), vec![thrown]),
