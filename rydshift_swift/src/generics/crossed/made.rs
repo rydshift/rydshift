@@ -15,6 +15,8 @@ use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
+mod members;
+
 /// How a trait object made of a value whose impl takes a parameter as a function reaches the
 /// impl: what the impl is instantiated at, the object at the impl's types, and the value's type
 /// as the impl names it.
@@ -76,20 +78,17 @@ impl SwiftCodegen<'_> {
         };
         instantiation.normalized =
             self.impl_normalized(implementation, proof, &instantiation, span)?;
+        let mut associated = Vec::new();
+        for (id, _) in &object.associated {
+            associated.push((
+                id.clone(),
+                self.impl_member(implementation, proof, id, span)?,
+            ));
+        }
         let declared = TraitObject {
             trait_id: object.trait_id,
             arguments: trait_ref.arguments.clone(),
-            associated: object
-                .associated
-                .iter()
-                .filter_map(|(id, _)| {
-                    implementation
-                        .associated_types
-                        .iter()
-                        .find(|value| value.id == *id)
-                        .map(|value| (id.clone(), value.ty.clone()))
-                })
-                .collect(),
+            associated,
         };
         let value_crosses = self.held_otherwise(&implementation.self_ty, &instantiation);
         let members_cross = self.held_otherwise(
