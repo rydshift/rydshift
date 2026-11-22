@@ -1,8 +1,9 @@
 //! The standard library's conversions: `From` and `Into`, and `TryFrom` and `TryInto`.
 
-use rydshift_ir::call::{Call, StdTraitMethodName, TraitId};
+use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -101,6 +102,25 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let (source, target) = self.conversion(target, arguments, span)?;
                 let value = self.one(arguments, span, out)?;
+                // The impl of every type by its `Into`, which never fails, is its witness's,
+                // where no conversion of numbers makes it.
+                if let Some(proof) = call.proofs.first()
+                    && by_into(proof)
+                    && !numeric(source)
+                {
+                    let member = if name == StdTraitMethodName::TryFrom {
+                        "tryFrom"
+                    } else {
+                        "tryInto"
+                    };
+                    let witness = self.module.witness_type(proof, span)?;
+                    return Some(
+                        SwiftExpression::TypeName(witness)
+                            .member(member)
+                            .call(vec![value])
+                            .tried(),
+                    );
+                }
                 self.try_converted(value, source, target, span)
             }
             StdTraitMethodName::Index
@@ -155,4 +175,31 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some((source, target))
     }
+}
+
+/// Whether `proof`, of the standard library's `TryFrom` or `TryInto`, is of the impl of every type
+/// whose `Into` makes it: `TryFrom`'s bound by `Into`, or `TryInto`'s by such a `TryFrom`.
+fn by_into(proof: &Proof) -> bool {
+    let by = |proof: &Proof, trait_id: StdTrait| {
+        matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
+            && proof
+                .nested
+                .iter()
+                .any(|nested| nested.trait_ref.trait_id == TraitId::Std(trait_id))
+    };
+    if proof.trait_ref.trait_id == TraitId::Std(StdTrait::TryFrom) {
+        return by(proof, StdTrait::Into);
+    }
+    proof.trait_ref.trait_id == TraitId::Std(StdTrait::TryInto)
+        && proof.nested.iter().any(|nested| {
+            nested.trait_ref.trait_id == TraitId::Std(StdTrait::TryFrom)
+                && by(nested, StdTrait::Into)
+        })
+}
+
+/// Whether a conversion of numbers makes a value of `source`: an integer, a `char` or a
+/// `NonZero`.
+fn numeric(source: &Type) -> bool {
+    let source = source.peel_references();
+    matches!(source, Type::Int(_) | Type::Char) || held_integer(source).is_some()
 }
