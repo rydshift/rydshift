@@ -133,6 +133,7 @@ pub mod never_patterns;
 pub mod numerics;
 pub mod object_drop_steps;
 pub mod object_reaches;
+pub mod object_sizes;
 pub mod option_result;
 pub mod os_paths;
 pub mod ownership_outside_calls;
