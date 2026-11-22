@@ -101,30 +101,34 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(dropped.log == [1, 1, 4, 3])
 }
 
-@Test(.stdLocations) func aHeapClonePanicDropsTheClonesAlreadyMade() throws {
-    let heap = try BinaryHeap<Int32>.from(
-        Elements([1, 2, 3], .sequential), Ordered<Int32>.self,
-        VecGrowth(size: 4, align: 4))
-    heapCloneDrops = []
-    #expect(
-        panicked {
-            () throws(Panic) in
-            _ = try BinaryHeap<Int32>.Clone<HeapClone, HeapGlue>.clone(
-                heap, at: testPanicLocation)
-        } == "clone of 2")
-    #expect(heapCloneDrops == [-3])
-}
+/// The clones a panicking clone already made, which both tests log into one list: serialized so
+/// that neither reads what the other dropped.
+@Suite(.serialized) struct HeapCloneDropTests {
+    @Test(.stdLocations) func aHeapClonePanicDropsTheClonesAlreadyMade() throws {
+        let heap = try BinaryHeap<Int32>.from(
+            Elements([1, 2, 3], .sequential), Ordered<Int32>.self,
+            VecGrowth(size: 4, align: 4))
+        heapCloneDrops = []
+        #expect(
+            panicked {
+                () throws(Panic) in
+                _ = try BinaryHeap<Int32>.Clone<HeapClone, HeapGlue>.clone(
+                    heap, at: testPanicLocation)
+            } == "clone of 2")
+        #expect(heapCloneDrops == [-3])
+    }
 
-@Test(.stdLocations) func aTupleWitnessClonePanicDropsTheClonesAlreadyMade() throws {
-    typealias Cloning = TupleClone3<
-        HeapClone, HeapClone, HeapClone, HeapGlue, HeapGlue>
-    heapCloneDrops = []
-    #expect(
-        panicked {
-            () throws(Panic) in
-            _ = try Cloning.clone((1, 3, 2), at: testPanicLocation)
-        } == "clone of 2")
-    #expect(heapCloneDrops == [-3, -1])
+    @Test(.stdLocations) func aTupleWitnessClonePanicDropsTheClonesAlreadyMade() throws {
+        typealias Cloning = TupleClone3<
+            HeapClone, HeapClone, HeapClone, HeapGlue, HeapGlue>
+        heapCloneDrops = []
+        #expect(
+            panicked {
+                () throws(Panic) in
+                _ = try Cloning.clone((1, 3, 2), at: testPanicLocation)
+            } == "clone of 2")
+        #expect(heapCloneDrops == [-3, -1])
+    }
 }
 
 @Test(.stdLocations) func aDrainChecksItsRangeAsSliceRangeDoes() throws {
