@@ -1,7 +1,8 @@
 //! Closures generic code takes as functions, named by what crosses to it and back: trait objects
 //! of the crate's traits, boxed, lent and lent mutably, whose methods take and give the closure;
 //! a boxed `dyn Future` that gives one; a map's entries and a heap's guard handed to it, whose
-//! writes reach the caller's map and heap; and projections that resolve to closures.
+//! writes reach the caller's map and heap; projections that resolve to closures; and boxed objects
+//! of an impl that takes the closure as a function, consumed by a method that takes the box.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
@@ -259,11 +260,63 @@ fn projections() {
     );
 }
 
+trait Run<F: Fn() -> i32> {
+    fn run(self: Box<Self>) -> i32;
+    fn peek(&self) -> i32;
+}
+
+struct Runner<F>(F, i32);
+
+impl<F: Fn() -> i32> Run<F> for Runner<F> {
+    fn run(self: Box<Self>) -> i32 {
+        (self.0)() + self.1
+    }
+
+    fn peek(&self) -> i32 {
+        (self.0)()
+    }
+}
+
+struct Noisy(i32);
+
+impl Noisy {
+    fn value(&self) -> i32 {
+        self.0
+    }
+}
+
+impl Drop for Noisy {
+    fn drop(&mut self) {
+        println!("drop noisy {}", self.0);
+    }
+}
+
+fn noisy(value: i32) -> impl Fn() -> i32 + 'static {
+    let held = Noisy(value);
+    move || held.value()
+}
+
+fn run_boxed<F: Fn() -> i32>(runner: Box<dyn Run<F>>) -> i32 {
+    runner.peek() + runner.run()
+}
+
+fn boxes() {
+    let boxed: Box<dyn Run<_>> = Box::new(Runner(offset(70, 1), 2));
+    println!("{}", boxed.run());
+    let held: Box<dyn Run<_>> = Box::new(Runner(noisy(5), 3));
+    println!("{}", held.peek());
+    println!("{}", held.run());
+    println!("{}", run_boxed(Box::new(Runner(noisy(7), 4))));
+    let dropped: Box<dyn Run<_>> = Box::new(Runner(noisy(9), 0));
+    drop(dropped);
+}
+
 pub fn main() {
     objects();
     futures();
     entries();
     heaps();
     projections();
+    boxes();
     println!("end");
 }
