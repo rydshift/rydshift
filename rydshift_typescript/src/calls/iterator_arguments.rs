@@ -16,7 +16,7 @@ use rydshift_ir::symbol::SpanId;
 impl<'a> TsCodegen<'_, 'a> {
     /// What a trait object reaches through its vtable of `records`, the records of its value's
     /// impls: `Iterator`'s, then the double-ended or exact-size one its trait has.
-    fn object_members(&self, records: Vec<JsExpression<'a>>) -> JsExpression<'a> {
+    pub(crate) fn object_members(&self, records: Vec<JsExpression<'a>>) -> JsExpression<'a> {
         self.js.call(
             self.runtime_member(RuntimeValue::Iter, IteratorMethod::ObjectMembers.as_str()),
             records,
@@ -128,11 +128,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js
                     .member(vtable(), IteratorSupertrait::Iterator.as_str()),
             ];
-            records.extend(
-                reached
-                    .into_iter()
-                    .map(|supertrait| self.js.member(vtable(), supertrait.as_str())),
-            );
+            // Its double-ended and exact-size records, one extension of both where it has both.
+            let extensions: Vec<_> = reached
+                .into_iter()
+                .map(|supertrait| self.js.member(vtable(), supertrait.as_str()))
+                .collect();
+            match extensions.len() {
+                0 => {}
+                1 => records.extend(extensions),
+                _ => records.push(self.js.object_of_spreads(extensions)),
+            }
             let record = self.object_members(records);
             let data = self
                 .js

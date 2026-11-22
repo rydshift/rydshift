@@ -6,7 +6,7 @@ mod hints;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -69,9 +69,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 [record, sized],
             ));
         }
-        // A `dyn Iterator` steps what it holds through its vtable.
+        // A `dyn Iterator`, and an object of a trait of the crate's with `Iterator` among its
+        // supertraits, whose `Item` the object names, steps what it holds through its vtable,
+        // which holds the record of `Iterator` by its name.
         if let Type::TraitObject(object) = bound.trait_ref.self_ty.peel_references()
-            && let Some(item) = object.iterator_item()
+            && let Some(item) = object.iterator_item().or_else(|| match object.trait_id {
+                TraitId::User(_) => object
+                    .associated
+                    .iter()
+                    .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
+                    .map(|(_, item)| item),
+                TraitId::Std(_) => None,
+            })
         {
             let [widen, narrow] = self.usize_crossings(span);
             let mut arguments = vec![widen, narrow];

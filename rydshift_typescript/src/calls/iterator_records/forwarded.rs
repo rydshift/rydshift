@@ -86,15 +86,26 @@ impl<'a> TsCodegen<'_, 'a> {
         let stepped = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
             let stepped = match principal {
                 Some(principal) => {
-                    // The member's parameter, the object, read for its vtable and its value.
+                    // The member's parameter, the object, read for its vtable and its value,
+                    // stepped by the records of `Iterator` and of its own trait its vtable
+                    // holds, over which Rust's default stands where the impl writes none.
                     let object = || self.js.ident(RecordParameter::Iterator.as_str());
-                    let record = self.js.member(
-                        self.js.member(object(), DynField::Vtable.as_str()),
-                        principal.as_str(),
+                    let vtable = || self.js.member(object(), DynField::Vtable.as_str());
+                    let record = self.object_members(vec![
+                        self.js
+                            .member(vtable(), IteratorSupertrait::Iterator.as_str()),
+                        self.js.member(vtable(), principal.as_str()),
+                    ]);
+                    let stepped = self.js.call(
+                        self.runtime_member(
+                            RuntimeValue::Iter,
+                            IteratorMethod::from_record(self.program.integers).as_str(),
+                        ),
+                        [self.js.member(object(), DynField::Data.as_str()), record],
                     );
                     self.js.call(
-                        self.js.member(record, member.as_str()),
-                        [self.js.member(object(), DynField::Data.as_str())],
+                        self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                        [stepped],
                     )
                 }
                 None => self.js.call(
