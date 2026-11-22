@@ -16,6 +16,7 @@ pub(crate) mod fields;
 mod given_back;
 mod lent;
 mod records;
+mod shapes;
 mod shared;
 
 use fields::Direction;

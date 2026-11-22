@@ -52,8 +52,8 @@ export function mapTreeValues<K, V>(map: BTreeMap<K, V>, mapping: Mapping<V>): u
 
 /** Each key of a hash map, which hashes and compares them by records that read the value. */
 export function mapHashKeys<K, V, S>(map: HashMap<K, V, S>, mapping: Mapping<K>, remake: Remake): undefined {
-  Reflect.set(map, "keyHash", heldRecord(map.keyHash, remake, []));
-  Reflect.set(map, "keyEq", heldRecord(map.keyEq, remake, []));
+  Reflect.set(map, "keyHash", heldRecord(map.keyHash, remake, {}));
+  Reflect.set(map, "keyEq", heldRecord(map.keyEq, remake, {}));
   for (const { pair } of map.store.entries()) Reflect.set(pair, "key", mapping(pair.key));
 }
 
@@ -63,18 +63,18 @@ export function mapHashSet<T, S>(set: HashSet<T, S>, mapping: Mapping<T>, remake
 
 /** Each key of a tree map, which orders them by a record that reads the value. */
 export function mapTreeKeys<K, V>(map: BTreeMap<K, V>, mapping: Mapping<K>, remake: Remake): undefined {
-  Reflect.set(map, "keyOrd", heldRecord(map.keyOrd, remake, []));
+  Reflect.set(map, "keyOrd", heldRecord(map.keyOrd, remake, {}));
   for (const kv of handles(map)) Reflect.set(kv.node.keys, kv.index, mapping(keyAt(kv)));
 }
 
 export function mapTreeSet<T>(set: BTreeSet<T>, mapping: Mapping<T>, remake: Remake): undefined {
-  Reflect.set(set, "elementOrd", heldRecord(set.elementOrd, remake, []));
+  Reflect.set(set, "elementOrd", heldRecord(set.elementOrd, remake, {}));
   mapTreeKeys(set.map, mapping, remake);
 }
 
 /** Each element of a heap, which orders them by a record that reads the value. */
 export function mapHeap<T>(heap: BinaryHeap<T>, mapping: Mapping<T>, remake: Remake): undefined {
-  Reflect.set(heap, "order", heldRecord(heap.order, remake, []));
+  Reflect.set(heap, "order", heldRecord(heap.order, remake, {}));
   heap.values.forEach((value, index) => {
     Reflect.set(heap.values, index, mapping(value));
   });

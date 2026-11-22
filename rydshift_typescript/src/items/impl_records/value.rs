@@ -6,7 +6,7 @@ use rydshift_ir::call::TraitId;
 
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 use rydshift_ir::types::tried::standard_projections;
@@ -31,16 +31,27 @@ use crate::items::substitutions::{
 /// type parameter.
 fn object_reference(declared: &Type, concrete: &Type, index: &CrateIndex<'_>) -> bool {
     matches!(
-        declared,
+        unpinned(declared),
         Type::Reference { mutable: true, pointee }
             if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
     ) && held_object(concrete, index)
 }
 
-/// Whether `concrete` is a mutable reference to an object, which the reference is.
+/// `ty` without the `Pin` around a mutable reference, which is the reference.
+fn unpinned(ty: &Type) -> &Type {
+    if let Type::Std(StdType::Pin, parts) = ty
+        && let [reference @ Type::Reference { mutable: true, .. }] = parts.as_slice()
+    {
+        return reference;
+    }
+    ty
+}
+
+/// Whether `concrete` is a mutable reference to an object, pinned or not, which the reference
+/// is.
 fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
     matches!(
-        concrete,
+        unpinned(concrete),
         Type::Reference { mutable: true, pointee }
             if !matches!(
                 pointee.as_ref(),
@@ -94,7 +105,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .is_some_and(|declared| object_reference(declared, ty, self.index)),
                     None => {
                         index == 0
-                            && matches!(ty.as_ref(), Type::Reference { mutable: true, pointee }
+                            && matches!(unpinned(ty), Type::Reference { mutable: true, pointee }
                                 if **pointee == implementation.self_ty)
                             && held_object(ty, self.index)
                     }

@@ -1,5 +1,5 @@
 import type { Clone } from "./traits.ts";
-import type { Iter } from "../iter/iter.ts";
+import { Iter } from "../iter/iter.ts";
 import { map } from "../iter/adapters.ts";
 import type { Rc, Weak } from "../rc/rc.ts";
 import { isRef, ref } from "./ref.ts";
@@ -117,28 +117,165 @@ export function heldBy(value: unknown): unknown {
 }
 
 /**
- * `record`, of another trait of a value of the program's that generic code takes as a function:
- * each member reads the value the function made of it holds, through a borrow too, and each
- * member named in `remaking`, which makes a value of that type, gives back the function `remake`
- * makes of what it made.
+ * Where in what a member of a record gives the values of the program's type are, each of which
+ * generic code holds as the function made of it: the value itself, what an `Option`'s `Some`
+ * holds, what a `ControlFlow` goes on with, what a `Result`'s `Ok` and `Err` hold, each element of
+ * an array, each item of an iterator or an iterable generic code hands, or each part of a tuple,
+ * `null` for a part that holds none.
  */
-export function heldRecord<R extends object>(record: R, remake: (value: unknown) => unknown, remaking: readonly string[]): R {
-  const held = (value: unknown): unknown => {
-    // A tuple that holds one is read as the tuple of what each holds.
-    if (Array.isArray(value)) return value.map(held);
-    if (typeof value !== "object" || value === null || !isRef(value)) return heldBy(value);
-    return ref(() => heldBy(value.v), (written: unknown) => {
-      Reflect.set(value, "v", remake(written));
+export type HeldShape =
+  | "held"
+  | { readonly some: HeldShape }
+  | { readonly continued: HeldShape }
+  | { readonly items: HeldShape }
+  | { readonly result: readonly [HeldShape | null, HeldShape | null] }
+  | { readonly each: HeldShape }
+  | { readonly parts: readonly (HeldShape | null)[] };
+
+/** `made`, of `shape`, with each value of the program's type the function `remake` makes of it. */
+function remadeAs(made: unknown, shape: HeldShape, remake: (value: unknown) => unknown): unknown {
+  if (shape === "held") return remake(made);
+  if ("items" in shape) return made;
+  if ("some" in shape) return made === null || made === undefined ? made : remadeAs(made, shape.some, remake);
+  if ("each" in shape) return Array.isArray(made) ? made.map((part: unknown) => remadeAs(part, shape.each, remake)) : made;
+  if ("parts" in shape) {
+    if (!Array.isArray(made)) return made;
+    return made.map((part: unknown, index: number) => {
+      const partShape = shape.parts[index];
+      return partShape === null || partShape === undefined ? part : remadeAs(part, partShape, remake);
     });
+  }
+  if (typeof made !== "object" || made === null) return made;
+  if ("continued" in shape) {
+    return Reflect.get(made, "tag") === "Continue" ? { tag: "Continue", "0": remadeAs(Reflect.get(made, "0"), shape.continued, remake) } : made;
+  }
+  const [okShape, errShape] = shape.result;
+  const ok: unknown = Reflect.get(made, "ok");
+  if (ok === true && okShape !== null) return { ok: true, value: remadeAs(Reflect.get(made, "value"), okShape, remake) };
+  if (ok === false && errShape !== null) return { ok: false, error: remadeAs(Reflect.get(made, "error"), errShape, remake) };
+  return made;
+}
+
+/**
+ * How a closure generic code hands a member crosses: each argument the impl calls it with made
+ * functions where its shape says, and what it gives read back where `result` says.
+ */
+export interface CalledShape {
+  readonly params: readonly (HeldShape | null)[];
+  readonly result: HeldShape | null;
+}
+
+/** `value`, of `shape`, with each function generic code holds the value it was made of. */
+function ownedAs(value: unknown, shape: HeldShape): unknown {
+  if (shape === "held") return heldBy(value);
+  // An iterable is read item by item as the impl steps it.
+  if ("items" in shape) {
+    if (Array.isArray(value)) return value.map((item: unknown) => ownedAs(item, shape.items));
+    return value instanceof Iter ? map(value, (item: unknown) => ownedAs(item, shape.items)) : value;
+  }
+  if ("some" in shape) return value === null || value === undefined ? value : ownedAs(value, shape.some);
+  if ("each" in shape) return Array.isArray(value) ? value.map((part: unknown) => ownedAs(part, shape.each)) : value;
+  if ("parts" in shape) {
+    if (!Array.isArray(value)) return value;
+    return value.map((part: unknown, index: number) => {
+      const partShape = shape.parts[index];
+      return partShape === null || partShape === undefined ? part : ownedAs(part, partShape);
+    });
+  }
+  if (typeof value !== "object" || value === null) return value;
+  if ("continued" in shape) {
+    return Reflect.get(value, "tag") === "Continue" ? { tag: "Continue", "0": ownedAs(Reflect.get(value, "0"), shape.continued) } : value;
+  }
+  const [okShape, errShape] = shape.result;
+  const ok: unknown = Reflect.get(value, "ok");
+  if (ok === true && okShape !== null) return { ok: true, value: ownedAs(Reflect.get(value, "value"), okShape) };
+  if (ok === false && errShape !== null) return { ok: false, error: ownedAs(Reflect.get(value, "error"), errShape) };
+  return value;
+}
+
+/**
+ * `record`, of another trait of a value of the program's that generic code takes as a function:
+ * each member reads the value the function made of it holds, through a borrow, in an array or a
+ * tuple, or in a `Result`, and each member `shapes` names gives back, of what it gives, the
+ * function `remake` makes of each value of that type where its shape says. A borrow `lent` names,
+ * by its member and position, of what holds values of the type, lends what each holds, and what
+ * the impl leaves in it is made functions again however the call ends. A closure `called` names
+ * crosses as its `CalledShape` says.
+ */
+export function heldRecord<R extends object>(
+  record: R,
+  remake: (value: unknown) => unknown,
+  shapes: Readonly<Record<string, HeldShape>>,
+  lent: Readonly<Record<string, readonly (HeldShape | null)[]>> = {},
+  called: Readonly<Record<string, readonly (CalledShape | null)[]>> = {},
+): R {
+  const held = (value: unknown): unknown => {
+    // A tuple or an array that holds one is read as the tuple of what each holds.
+    if (Array.isArray(value)) return value.map(held);
+    if (typeof value !== "object" || value === null) return heldBy(value);
+    if (isRef(value)) {
+      return ref(() => heldBy(value.v), (written: unknown) => {
+        Reflect.set(value, "v", remake(written));
+      });
+    }
+    // A result that holds one is read as the result of what it holds.
+    const ok: unknown = Reflect.get(value, "ok");
+    if (ok === true || ok === false) {
+      const inner: unknown = Reflect.get(value, ok ? "value" : "error");
+      const reached = held(inner);
+      if (reached !== inner) return ok ? { ok: true, value: reached } : { ok: false, error: reached };
+    }
+    return heldBy(value);
   };
   return new Proxy(record, {
     get(target, key, receiver) {
       const member: unknown = Reflect.get(target, key, receiver);
-      if (typeof member === "object" && member !== null) return heldRecord(member, remake, remaking);
+      if (typeof member === "object" && member !== null) return heldRecord(member, remake, shapes, lent, called);
       if (typeof member !== "function") return member;
       return (...handed: unknown[]) => {
-        const made: unknown = Reflect.apply(member, target, handed.map(held));
-        return typeof key === "string" && remaking.includes(key) ? remake(made) : made;
+        const lentShapes = typeof key === "string" ? lent[key] : undefined;
+        const writeBacks: (() => void)[] = [];
+        const calledShapes = typeof key === "string" ? called[key] : undefined;
+        const crossed = handed.map((value: unknown, index: number) => {
+          const calledShape = calledShapes?.[index];
+          if (calledShape !== null && calledShape !== undefined && typeof value === "function") {
+            return (...passed: unknown[]): unknown => {
+              const remadeArguments = passed.map((argument: unknown, position: number) => {
+                const argumentShape = calledShape.params[position];
+                return argumentShape === null || argumentShape === undefined ? argument : remadeAs(argument, argumentShape, remake);
+              });
+              const given: unknown = Reflect.apply(value, undefined, remadeArguments);
+              return calledShape.result === null ? given : ownedAs(given, calledShape.result);
+            };
+          }
+          const shape = lentShapes?.[index];
+          if (shape === null || shape === undefined) return held(value);
+          // An iterable the impl consumes is read through, and nothing is written back.
+          if (typeof shape === "object" && "items" in shape) return ownedAs(value, shape);
+          if (typeof value === "object" && value !== null && isRef(value)) {
+            return ref(() => ownedAs(value.v, shape), (written: unknown) => {
+              Reflect.set(value, "v", remadeAs(written, shape, remake));
+            });
+          }
+          // A vector is the place of its elements, which take back what the impl leaves in it.
+          if (Array.isArray(value)) {
+            const lentElements = ownedAs(value, shape);
+            writeBacks.push(() => {
+              const left = remadeAs(lentElements, shape, remake);
+              if (Array.isArray(left)) value.splice(0, value.length, ...left);
+            });
+            return lentElements;
+          }
+          return held(value);
+        });
+        let made: unknown;
+        try {
+          made = Reflect.apply(member, target, crossed);
+        } finally {
+          for (const writeBack of writeBacks) writeBack();
+        }
+        const shape = typeof key === "string" ? shapes[key] : undefined;
+        return shape === undefined ? made : remadeAs(made, shape, remake);
       };
     },
   });
