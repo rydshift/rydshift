@@ -352,6 +352,7 @@ pub mod keyed_crossings;
 pub mod lent_crossings;
 pub mod object_crossings;
 pub mod object_placed_rows;
+pub mod object_placed_shelves;
 pub mod partial_moves;
 pub mod projected_drops;
 pub mod standard_holders;
