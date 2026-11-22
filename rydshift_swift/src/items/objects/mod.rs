@@ -90,7 +90,27 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error_at(span, "rydshift: a trait the Swift back end cannot name");
             return None;
         };
-        Some((namespace.to_vec(), format!("Object_{name}")))
+        Some((namespace.to_vec(), object_protocol(name)))
+    }
+
+    /// The trait of the crate's, or of a crate it links, whose object protocol Swift writes at
+    /// `path`.
+    pub(crate) fn object_trait_at(&self, path: &[String]) -> Option<SymbolId> {
+        let (protocol, namespace) = path.split_last()?;
+        self.context
+            .index
+            .traits()
+            .map(|trait_item| trait_item.symbol)
+            .find(|symbol| {
+                self.context
+                    .index
+                    .path(self.context.krate, *symbol)
+                    .is_some_and(|named| {
+                        named.split_last().is_some_and(|(name, at)| {
+                            at == namespace && object_protocol(name) == *protocol
+                        })
+                    })
+            })
     }
 
     /// The Swift type of `object`, a trait object of a trait of the crate's: an existential of
@@ -275,6 +295,11 @@ impl<'ir> SwiftCodegen<'ir> {
             .map(|declarations| declarations.into_iter().map(Placed::Member).collect())
             .unwrap_or_default()
     }
+}
+
+/// The name of the object protocol of the trait `name`.
+fn object_protocol(name: &str) -> String {
+    format!("Object_{name}")
 }
 
 /// The trait object behind the boxes, pins, `ManuallyDrop`s, counted pointers, cells, locks and

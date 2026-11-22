@@ -388,6 +388,11 @@ impl<'ir> CrateIndex<'ir> {
         self.impls.get(&symbol).copied()
     }
 
+    /// Each trait of the crate's or of a crate it links.
+    pub(crate) fn traits(&self) -> impl Iterator<Item = &'ir Trait> + '_ {
+        self.traits.values().copied()
+    }
+
     /// The trait `symbol` names, of the crate or a crate it links.
     pub(crate) fn trait_item(&self, symbol: SymbolId) -> Option<&'ir Trait> {
         self.traits.get(&symbol).copied()

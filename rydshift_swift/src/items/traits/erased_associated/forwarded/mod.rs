@@ -357,6 +357,7 @@ impl SwiftCodegen<'_> {
         let adts = Adts {
             codegen: self,
             prefix: beside.name.clone(),
+            place,
             declared: RefCell::new(Vec::new()),
             functions: RefCell::new(Vec::new()),
         };
@@ -379,7 +380,7 @@ impl SwiftCodegen<'_> {
             ) else {
                 return self.unsupported(
                     Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in a trait object, or in a type of the crate's that keeps a destructor, reached through a type parameter",
+                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in an object of a trait whose methods have bounds of their own, or in a type of the crate's generic at a constant or naming a projection, reached through a type parameter",
                 );
             };
             members.push(Declaration::Function(forwarded));

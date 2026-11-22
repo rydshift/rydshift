@@ -922,11 +922,16 @@ the crate's trait's protocol that forwards to it, and the runtime's `RecastGlue`
 (`forwarded/adapters.rs`). A struct or an enum of the crate's a requirement takes or gives is made
 again of each field recast, of the variant it is, by a function of the type's declared beside the
 enum, generic at what each of its parameters is on either side and handed what makes one of the
-other, which calls itself where the type holds itself (`forwarded/adts.rs`); one that keeps a
-destructor, and a trait object, is not translated there. A bound by an iterator
-trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness, which
-forwards only where the bound fixes the items, as the impl's are then the same type, and a bound
-that leaves them open is not translated; every bound of one type by an iterator trait whose
+other, and back where it holds one that keeps its destructor, which calls itself where the type
+holds itself (`forwarded/adts/`); one that keeps its destructor keeps, made again, one that runs
+the original's over a view of itself that makes each field back as it is read and again as it is
+written (`adts/kept.rs`), and a trait object of the crate's crosses as the module's crossed
+conformer of its trait, each value its methods take or give made the other side's as the enum
+makes any (`adts/objects.rs`), where none of the trait's methods has bounds of its own. A bound by
+an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
+which forwards to the impl's where the bound fixes the items, as the impl's are then the same
+type, and, where it leaves them open, to the impl's read at the `Any` that holds them
+(`RecastItems`, `docs/swift-runtime.md`); every bound of one type by an iterator trait whose
 witness names its impl of `Iterator` names one erased iterator, the enum of its bound by
 `Iterator` or one beside the protocol that reaches the impl's through the first such bound's
 witness, as generic code bound by two of them asks that they agree. An associated type of such a
