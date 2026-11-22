@@ -1,6 +1,7 @@
 //! Covers: fixtures::viewed_crossings.
 //! Objects whose supertraits of the standard library's name a closure generic code takes as a
-//! function, reached through those supertraits' objects, and those objects handed on their own.
+//! function, reached through those supertraits' objects, and those objects handed on their own,
+//! and by code that holds the closure as itself through the views, an upcast and generic code.
 
 use std::fmt::{self, Display};
 
@@ -55,6 +56,10 @@ fn standard<F: Fn() -> i32>(
     ((view.as_ref())(), compared == other)
 }
 
+fn through<U, T: AsRef<U> + ?Sized>(value: &T) -> &U {
+    value.as_ref()
+}
+
 pub fn main() {
     let base = 7;
     let holder = Holder(offset(base, 1), 3);
@@ -65,4 +70,13 @@ pub fn main() {
         boxed_viewed(Box::new(Holder(offset(base, 4), 5)), offset(base, 4))
     );
     println!("{:?}", standard(&holder, &holder, &offset(base, 2)));
+    let object: &dyn Viewing<_> = &holder;
+    let view: &dyn AsRef<_> = object;
+    println!(
+        "{} {} {} {}",
+        (object.as_ref())(),
+        object == &offset(base, 2),
+        (view.as_ref())(),
+        (through(object))()
+    );
 }

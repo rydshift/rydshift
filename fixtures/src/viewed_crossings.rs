@@ -1,7 +1,8 @@
 //! Trait objects of the crate's traits whose supertraits of the standard library's, `AsRef`,
 //! `PartialEq` and `Display`, name a closure generic code takes as a function: generic code
-//! reaches the closure through the supertrait's object, crossed as the object is, and objects of
-//! those standard traits handed on their own cross the same way.
+//! reaches the closure through the supertrait's object, crossed as the object is, objects of
+//! those standard traits handed on their own cross the same way, and code that holds the closure
+//! as itself reaches it through the object's views, an upcast and generic code bound by the view.
 
 use std::fmt::{self, Display};
 
@@ -56,6 +57,10 @@ fn standard<F: Fn() -> i32>(
     ((view.as_ref())(), compared == other)
 }
 
+fn through<U, T: AsRef<U> + ?Sized>(value: &T) -> &U {
+    value.as_ref()
+}
+
 pub fn main() {
     let base = 7;
     let holder = Holder(offset(base, 1), 3);
@@ -66,4 +71,13 @@ pub fn main() {
         boxed_viewed(Box::new(Holder(offset(base, 4), 5)), offset(base, 4))
     );
     println!("{:?}", standard(&holder, &holder, &offset(base, 2)));
+    let object: &dyn Viewing<_> = &holder;
+    let view: &dyn AsRef<_> = object;
+    println!(
+        "{} {} {} {}",
+        (object.as_ref())(),
+        object == &offset(base, 2),
+        (view.as_ref())(),
+        (through(object))()
+    );
 }
