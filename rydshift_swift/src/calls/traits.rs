@@ -365,7 +365,15 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let witness = self.witness(hashed, span)?;
                 let hashing = self.module.witness_type(hasher, span)?;
-                let mut values = self.operands(arguments.iter(), out)?;
+                // A hasher that is a `&mut` itself, as a `&mut dyn Hasher` is, comes as that
+                // reference, which the `&mut` the call hands is of.
+                let mut values = match arguments {
+                    [value, state] if state.ty == hasher.trait_ref.self_ty => {
+                        let value = self.value(value, out)?;
+                        vec![value, self.mutable_borrow(state, span, out)?]
+                    }
+                    _ => self.operands(arguments.iter(), out)?,
+                };
                 values.push(SwiftExpression::Metatype(hashing));
                 Some(witness.member("hash").call(values).tried())
             }
