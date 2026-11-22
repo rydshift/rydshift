@@ -45,6 +45,13 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<()> {
         for supertrait in &proof.supertraits {
             let trait_id = supertrait.trait_ref.trait_id;
+            // A supertrait whose methods take the value by value is never called through the
+            // object, whose vtable holds no record of it (`vtables/never_called.rs`).
+            if let TraitId::Std(held) = trait_id
+                && held.object_only_holds()
+            {
+                continue;
+            }
             if !seen.contains(&trait_id) {
                 seen.push(trait_id);
                 let record = self.trait_record(supertrait, span)?;
@@ -370,19 +377,30 @@ impl<'a> TsCodegen<'_, 'a> {
         if !matches!(proof.source, ProofSource::Vtable { .. }) {
             return self.rejected(span, "rydshift: trait-object upcast lacks vtable proof");
         }
-        let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
-            return self.js.undefined();
+        // An object of a trait whose methods take the value by value holds no record, only the
+        // glue its source's vtable holds.
+        let holds =
+            matches!(proof.trait_ref.trait_id, TraitId::Std(held) if held.object_only_holds());
+        let target = if holds {
+            None
+        } else {
+            let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
+                return self.js.undefined();
+            };
+            Some(target)
         };
         let object_name = self.temp("dyn");
         self.push(self.js.let_decl(&object_name, None, Some(value), true));
         let source_vtable = self
             .js
             .member(self.js.ident(&object_name), DynField::Vtable.as_str());
-        let target_record = self.js.member(
-            self.js
-                .member(self.js.ident(&object_name), DynField::Vtable.as_str()),
-            &target,
-        );
+        let target_record = target.map(|target| {
+            self.js.member(
+                self.js
+                    .member(self.js.ident(&object_name), DynField::Vtable.as_str()),
+                &target,
+            )
+        });
         self.js.object([
             (
                 DynField::Data.as_str().to_string(),
@@ -396,8 +414,11 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             (
                 DynField::Vtable.as_str().to_string(),
-                self.js
-                    .object_of_spreads(vec![source_vtable, target_record]),
+                self.js.object_of_spreads(
+                    std::iter::once(source_vtable)
+                        .chain(target_record)
+                        .collect(),
+                ),
             ),
         ])
     }

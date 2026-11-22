@@ -44,7 +44,10 @@ impl<'a> TsCodegen<'_, 'a> {
         keyed: &mut Vec<(String, TSType<'a>, bool)>,
     ) {
         for supertrait in &trait_item.supertraits {
-            if !runtime_bound(supertrait.trait_id) || seen.contains(&supertrait.trait_id) {
+            // A supertrait whose methods take the value by value has no record in the vtable.
+            let holds =
+                matches!(supertrait.trait_id, TraitId::Std(held) if held.object_only_holds());
+            if holds || !runtime_bound(supertrait.trait_id) || seen.contains(&supertrait.trait_id) {
                 continue;
             }
             seen.push(supertrait.trait_id);

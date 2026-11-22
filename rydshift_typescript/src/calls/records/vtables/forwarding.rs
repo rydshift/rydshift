@@ -269,6 +269,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 ));
                 continue;
             }
+            // One whose methods take the value by value is never called through the object.
+            if let TraitId::Std(held) = supertrait.trait_id
+                && held.object_only_holds()
+                && !held.is_marker()
+            {
+                members.push((
+                    self.trait_record_member(supertrait.trait_id, span)?,
+                    self.holding_record(held, &trait_ref.self_ty, span)?,
+                ));
+                continue;
+            }
             if !matches!(supertrait.trait_id, TraitId::User(_)) {
                 continue;
             }

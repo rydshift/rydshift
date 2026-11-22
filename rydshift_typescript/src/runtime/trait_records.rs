@@ -65,6 +65,7 @@ pub enum TraitRecordMember {
     ToString,
     Termination,
     SliceIndex,
+    IntoIterator,
 }
 
 impl TraitRecordMember {
@@ -124,6 +125,7 @@ impl TraitRecordMember {
             Self::ToString => "ToString",
             Self::Termination => "Termination",
             Self::SliceIndex => "SliceIndex",
+            Self::IntoIterator => "IntoIterator",
         }
     }
 }

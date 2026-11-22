@@ -2,32 +2,126 @@
 //! value, and an unsized object is none, so each throws where it is called.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::TsCodegen;
 use crate::runtime::trait_records::TraitMethod;
 
+/// What an operator's record throws, applied to a trait object.
+const UNMOVED: &str = "rydshift: an operator applied to a trait object, which Rust cannot move";
+
 impl<'a> TsCodegen<'_, 'a> {
-    /// `{ method }` of an operator of a trait object of it, which Rust never calls: an operator
-    /// takes its operand by value, and an unsized object is none.
-    pub(super) fn unmoved_record(&self, method: TraitMethod) -> JsExpression<'a> {
-        self.never_called_record(
-            &[method],
-            "rydshift: an operator applied to a trait object, which Rust cannot move",
-        )
+    /// The record of `held`, a trait whose methods take the value by value, of a trait object
+    /// whose type is `object`, of the trait or of a trait it is a supertrait of: each method
+    /// throws where it is called, as Rust calls none on an unsized value.
+    pub(super) fn holding_record(
+        &self,
+        held: StdTrait,
+        object: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let (method, message) = match held {
+            StdTrait::Binary(op) => {
+                let Some(method) = TraitMethod::of_binary(op) else {
+                    self.error(
+                        span,
+                        "rydshift: an operator's object of an operator no trait overloads",
+                    );
+                    return None;
+                };
+                (method, UNMOVED)
+            }
+            StdTrait::Unary(op) => (TraitMethod::of_unary(op), UNMOVED),
+            StdTrait::Termination => (
+                TraitMethod::Report,
+                "rydshift: a trait object's `report`, which Rust cannot call on an unsized value",
+            ),
+            StdTrait::IntoIterator => (
+                TraitMethod::IntoIter,
+                "rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value",
+            ),
+            StdTrait::SliceIndex => return self.slice_index_object_record(object, span),
+            StdTrait::Fmt(_)
+            | StdTrait::Clone
+            | StdTrait::Copy
+            | StdTrait::PartialEq
+            | StdTrait::Eq
+            | StdTrait::PartialOrd
+            | StdTrait::Ord
+            | StdTrait::Hash
+            | StdTrait::Hasher
+            | StdTrait::FmtWrite
+            | StdTrait::IoWrite
+            | StdTrait::IoRead
+            | StdTrait::BufRead
+            | StdTrait::Seek
+            | StdTrait::BuildHasher
+            | StdTrait::Default
+            | StdTrait::StructuralPartialEq
+            | StdTrait::TrivialClone
+            | StdTrait::Iterator
+            | StdTrait::Freeze
+            | StdTrait::Tuple
+            | StdTrait::FusedIterator
+            | StdTrait::TrustedLen
+            | StdTrait::Sized
+            | StdTrait::MetaSized
+            | StdTrait::Assign(_)
+            | StdTrait::Deref
+            | StdTrait::DerefMut
+            | StdTrait::Index
+            | StdTrait::IndexMut
+            | StdTrait::From
+            | StdTrait::FromStr
+            | StdTrait::TryFrom
+            | StdTrait::Into
+            | StdTrait::TryInto
+            | StdTrait::FromIterator
+            | StdTrait::Drop
+            | StdTrait::Future
+            | StdTrait::Try
+            | StdTrait::FromResidual
+            | StdTrait::Residual
+            | StdTrait::Fn
+            | StdTrait::FnMut
+            | StdTrait::FnOnce
+            | StdTrait::Error
+            | StdTrait::Destruct
+            | StdTrait::Send
+            | StdTrait::Sync
+            | StdTrait::UnwindSafe
+            | StdTrait::RefUnwindSafe
+            | StdTrait::Unpin
+            | StdTrait::ConstParamTy
+            | StdTrait::DerefPure
+            | StdTrait::Any
+            | StdTrait::View(_)
+            | StdTrait::ToString
+            | StdTrait::ToOwned
+            | StdTrait::DoubleEndedIterator
+            | StdTrait::ExactSizeIterator
+            | StdTrait::Sum
+            | StdTrait::Product
+            | StdTrait::Extend
+            | StdTrait::RangeBounds
+            | StdTrait::AtomicPrimitive => {
+                self.error(
+                    span,
+                    "rydshift: the impl of a trait object that only holds its value, of a trait whose methods reach into it",
+                );
+                return None;
+            }
+        };
+        Some(self.never_called_record(&[method], message))
     }
 
     /// `{ get, getMut, index, indexMut }` of `SliceIndex` of an object of it, which Rust never
     /// calls, as each takes the index by value; with the glue of what it reaches where that is an
     /// element, as the record of a position carries.
-    pub(super) fn slice_index_object_record(
-        &self,
-        bound: &Proof,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        let output = match &bound.trait_ref.self_ty {
+    fn slice_index_object_record(&self, object: &Type, span: SpanId) -> Option<JsExpression<'a>> {
+        let output = match object {
             Type::TraitObject(object) => object
                 .associated
                 .iter()
@@ -76,11 +170,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `{ method, ... }`, each of which throws `message` where it is called, as Rust never calls
     /// it.
-    pub(super) fn never_called_record(
-        &self,
-        methods: &[TraitMethod],
-        message: &str,
-    ) -> JsExpression<'a> {
+    fn never_called_record(&self, methods: &[TraitMethod], message: &str) -> JsExpression<'a> {
         let js = &self.js;
         js.object(methods.iter().map(|method| {
             let thrown = js.throw_stmt(js.construct(js.ident("TypeError"), [js.string(message)]));

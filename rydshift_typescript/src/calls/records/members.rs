@@ -152,6 +152,18 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
             TraitId::Std(StdTrait::Termination) => TraitRecordMember::Termination.as_str(),
             TraitId::Std(StdTrait::SliceIndex) => TraitRecordMember::SliceIndex.as_str(),
+            TraitId::Std(StdTrait::IntoIterator) => TraitRecordMember::IntoIterator.as_str(),
+            TraitId::Std(StdTrait::Unary(op)) => TraitRecordMember::of_unary(op).as_str(),
+            TraitId::Std(StdTrait::Binary(op)) => match TraitRecordMember::of_binary(op) {
+                Some(member) => member.as_str(),
+                None => {
+                    self.error(
+                        span,
+                        "rydshift: an operator's object of an operator no trait overloads",
+                    );
+                    return None;
+                }
+            },
             TraitId::Std(StdTrait::Iterator) => IteratorSupertrait::Iterator.as_str(),
             TraitId::Std(StdTrait::DoubleEndedIterator) => IteratorSupertrait::DoubleEnded.as_str(),
             TraitId::Std(StdTrait::ExactSizeIterator) => IteratorSupertrait::ExactSize.as_str(),
@@ -173,16 +185,13 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
-                | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
-                | StdTrait::Unary(_)
                 | StdTrait::DerefMut
                 | StdTrait::IndexMut
                 | StdTrait::From
                 | StdTrait::TryFrom
                 | StdTrait::Into
                 | StdTrait::TryInto
-                | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
                 | StdTrait::Try

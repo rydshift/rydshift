@@ -487,7 +487,10 @@ is never called, as Rust applies no operator to an unsized value, and so are `re
 `Termination` object's, `into_iter` of an `IntoIterator` object's, and `get`, `getMut`, `index`
 and `indexMut` of a `SliceIndex` object's, each of which takes its receiver by value; the last
 carries the glue of what the object reaches where that is an element, as a position's record
-does (`calls/records/vtables/never_called.rs`). The record of `Hasher` of an object calls the
+does (`calls/records/vtables/never_called.rs`). A supertrait of those traits of an object of the
+crate's has no record in its vtable: the record of the object's trait holds that never-called
+record by the supertrait's name, as generic code bound by the supertrait is handed, and an upcast
+to the supertrait's object keeps only the source vtable's glue. The record of `Hasher` of an object calls the
 object's own methods through its vtable, and Rust's default over its `write` where the value's
 impl leaves one out (`hash/forwarding.ts`); `BuildHasher`'s is the object's own (`hash/build.ts`). Every other trait of
 the standard library's has no record of an object, as it is a marker, a callable, or not dyn

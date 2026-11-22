@@ -89,36 +89,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             },
             TraitId::Std(StdTrait::Any) => self.any_vtable_record(bound, steps, span),
-            TraitId::Std(StdTrait::Binary(op)) => match TraitMethod::of_binary(op) {
-                Some(method) => Some(self.unmoved_record(method)),
-                None => {
-                    self.error(
-                        span,
-                        "rydshift: an operator's object of an operator no trait overloads",
-                    );
-                    None
-                }
-            },
-            TraitId::Std(StdTrait::Unary(op)) => {
-                Some(self.unmoved_record(TraitMethod::of_unary(op)))
-            }
+            // An operator, `report`, `into_iter` and an index's methods take the value by value,
+            // which Rust never does of an unsized one, an object of the trait or of one it is a
+            // supertrait of.
+            TraitId::Std(
+                held @ (StdTrait::Binary(_)
+                | StdTrait::Unary(_)
+                | StdTrait::Termination
+                | StdTrait::IntoIterator
+                | StdTrait::SliceIndex),
+            ) => self.holding_record(held, &bound.trait_ref.self_ty, span),
             TraitId::Std(StdTrait::Hasher) => {
                 self.forwarding_object(bound, DynRecord::ObjectHasher, true, steps, span)
             }
             TraitId::Std(StdTrait::BuildHasher) => {
                 self.forwarding_object(bound, DynRecord::ObjectBuildHasher, false, steps, span)
             }
-            // `report`, `into_iter` and an index's methods take the value by value, which Rust
-            // never does of an unsized one.
-            TraitId::Std(StdTrait::Termination) => Some(self.never_called_record(
-                &[TraitMethod::Report],
-                "rydshift: a trait object's `report`, which Rust cannot call on an unsized value",
-            )),
-            TraitId::Std(StdTrait::IntoIterator) => Some(self.never_called_record(
-                &[TraitMethod::IntoIter],
-                "rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value",
-            )),
-            TraitId::Std(StdTrait::SliceIndex) => self.slice_index_object_record(bound, span),
             // A callable's object is a function, and of every other trait no object reaches
             // generic code through a vtable: it is a marker, which hands nothing on, or rustc
             // rejects its object (E0038), as it needs `Self: Sized`, names `Self` or has generic

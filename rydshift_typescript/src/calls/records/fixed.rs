@@ -181,7 +181,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::UpperExp
             | TraitRecordMember::UpperHex
             | TraitRecordMember::Pointer
-            | TraitRecordMember::Termination => return None,
+            | TraitRecordMember::Termination
+            | TraitRecordMember::IntoIterator => return None,
         };
         Some(js.object([(method.as_str().to_string(), js.arrow_expr(params, value))]))
     }
