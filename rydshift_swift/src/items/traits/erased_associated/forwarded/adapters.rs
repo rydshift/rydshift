@@ -16,7 +16,7 @@ use super::{Beside, FORWARDED};
 use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{
-    Declaration, Expression, Function, Generic, Relation, Statement, Type as SwiftType,
+    Declaration, Expression, Function, Generic, Relation, Requirement, Statement, Type as SwiftType,
 };
 
 /// The generic parameter of an adapter that is the witness it is handed.
@@ -109,6 +109,21 @@ fn witness_member<'clause>(
         .then_some((generic.as_str(), name.as_str()))
 }
 
+/// The glue generic, the witness generic and the member of it `clause` ties, where it says the
+/// glue is of what one of `function`'s witnesses gives: `G.Value == W.Item`.
+fn adapted_glue<'clause>(
+    clause: &'clause Requirement,
+    function: &Function,
+) -> Option<(&'clause str, &'clause str, &'clause str)> {
+    let (glue, value) = witness_member(&clause.left, function)?;
+    let (witness, member) = witness_member(&clause.right, function)?;
+    let is_glue = function.generics.iter().any(|declared| {
+        declared.name == glue && declared.conforms == Some(Runtime::DropGlue.ty(Vec::new()))
+    });
+    (matches!(clause.relation, Relation::Same) && value == "Value" && is_glue && glue != witness)
+        .then_some((glue, witness, member))
+}
+
 /// The member `name` of an adapter that gives the witness it is handed, of `protocol`.
 fn handed_member(name: &str, protocol: &SwiftType) -> Declaration {
     Declaration::StaticComputed {
@@ -176,8 +191,44 @@ impl SwiftCodegen<'_> {
                 None => by_witness.push((generic.to_owned(), vec![fixed])),
             }
         }
+        // Glue of what an adapted witness gives is the adapter's glue of the same: the glue handed
+        // where the adapter gives what the witness does, and read back at what a clause fixes.
+        let mut glued = Vec::new();
+        for clause in &function.requirements {
+            let Some((glue, witness, member)) = adapted_glue(clause, function) else {
+                continue;
+            };
+            let Some((_, fixed)) = by_witness.iter().find(|(known, _)| known == witness) else {
+                continue;
+            };
+            if by_witness.iter().any(|(known, _)| known == glue) {
+                continue;
+            }
+            let opened = fixed
+                .iter()
+                .find(|fixed| fixed.name == member)
+                .map(|fixed| fixed.opened.clone());
+            glued.push((clause, glue.to_owned(), opened));
+        }
+        for (_, glue, opened) in &glued {
+            if let Some(opened) = opened {
+                by_witness.push((
+                    glue.clone(),
+                    vec![Fixed {
+                        name: "Value".to_owned(),
+                        opened: opened.clone(),
+                    }],
+                ));
+            }
+        }
         // A witness adapted is handed as the adapter, which no other clause can name in its place.
         for clause in &function.requirements {
+            if glued
+                .iter()
+                .any(|(known, _, _)| std::ptr::eq(*known, clause))
+            {
+                continue;
+            }
             let adapted_elsewhere = by_witness.iter().any(|(generic, _)| {
                 names_generic(&clause.right, generic)
                     || (names_generic(&clause.left, generic)

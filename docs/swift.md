@@ -920,7 +920,8 @@ it is handed gives by the protocol's associated types hands the impl's an adapte
 beside the enum, generic at the witness and at the opened witness's types: the runtime's erased
 witness of a trait of the standard library's, whose `erased` is the witness handed, or an enum of
 the crate's trait's protocol that forwards to it, and the runtime's `RecastGlue` of glue
-(`forwarded/adapters.rs`). A struct or an enum of the crate's a requirement takes or gives is made
+(`forwarded/adapters.rs`); glue of what an adapted witness gives is handed as itself where the
+adapter gives what the witness does, and as `RecastGlue` at what a clause fixes. A struct or an enum of the crate's a requirement takes or gives is made
 again of each field recast, of the variant it is, by a function of the type's declared beside the
 enum, generic at what each of its parameters is on either side and handed what makes one of the
 other, and back where it holds one that keeps its destructor, which calls itself where the type
