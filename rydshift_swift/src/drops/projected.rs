@@ -21,8 +21,8 @@ use crate::swift::{
 };
 use crate::witnesses::associated::associated_drop;
 
-mod associated;
-mod defaults;
+pub(crate) mod associated;
+pub(crate) mod defaults;
 mod given;
 mod known;
 mod standard;

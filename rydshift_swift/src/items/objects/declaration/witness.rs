@@ -4,22 +4,26 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 pub(super) mod generics;
 
 use self::generics::{
-    associated_bound_generic, associated_drop_generic, associated_drop_implementation,
-    owner_associated, owner_member, owner_opened,
+    associated_bound_drop_generic, associated_bound_generic, associated_drop_generic,
+    associated_drop_implementation, dropping_implementation, owner_associated, owner_member,
+    owner_opened,
 };
 use super::{object_method_name, param};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drops_self};
+use crate::drops::projected::defaults::{given_name, self_projections};
 use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::holding::held_iterator_generic;
-use crate::items::objects::shape::{Inherited, ObjectShape, Receiver, fixing, formatted_bound};
+use crate::items::objects::shape::{
+    Inherited, ObjectMember, ObjectShape, Receiver, fixing, formatted_bound,
+};
 use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::viewed::ViewForm;
 use crate::items::objects::vtable_witness::iterating_object;
@@ -84,6 +88,9 @@ impl<'ir> SwiftCodegen<'ir> {
         } else {
             Vec::new()
         };
+        // The glue of each type of the object's it drops, which what a bound on `Self` gives
+        // is dropped by too.
+        let mut glues = Vec::new();
         for (index, associated) in shape.associated.iter().enumerate() {
             if own {
                 let member = owner_member(owner, index);
@@ -99,6 +106,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         }
                         (Some(_), None) => self.drop_glue_type(&member, place)?,
                     };
+                    glues.push((associated.id.clone(), glue.clone()));
                     members.push(associated_drop_implementation(&associated.name, glue));
                 }
                 // Each bound's impl is the one the witness is handed.
@@ -106,10 +114,26 @@ impl<'ir> SwiftCodegen<'ir> {
                     .iter()
                     .filter(|bound| bound.associated == index && self.witnessed(bound.bound))
                 {
+                    let member = associated_bound_member(&associated.name, bound.position);
                     members.push(Declaration::TypeAlias {
-                        name: associated_bound_member(&associated.name, bound.position),
+                        name: member.clone(),
                         ty: SwiftType::named(&associated_bound_generic(index, bound.position), &[]),
                     });
+                    // What the bound gives, dropped by the glue the witness is handed of it.
+                    let drops = self.object_bound_drops(
+                        owner,
+                        bound,
+                        &SwiftType::named(&member, &[]),
+                        place,
+                    )?;
+                    for (given, dropped) in drops.into_iter().enumerate() {
+                        let glue = associated_bound_drop_generic(index, bound.position, given);
+                        members.push(dropping_implementation(
+                            &dropped.name,
+                            dropped.value,
+                            Some(SwiftType::named(&glue, &[])),
+                        ));
+                    }
                 }
                 continue;
             }
@@ -130,6 +154,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     Some(index) => SwiftType::named(&associated_drop_generic(index), &[]),
                     None => self.drop_glue_type(fixed, place)?,
                 };
+                glues.push((associated.id.clone(), glue.clone()));
                 members.push(associated_drop_implementation(&associated.name, glue));
             }
         }
@@ -371,6 +396,18 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(omitted.into_iter().flatten());
         if drops_self(trait_item) {
             members.push(self.associated_drop_function(VALUE, &dynamic, place)?);
+        }
+        // What a bound on `Self` gives, as an iterator's item of a trait that extends
+        // `Iterator`, which the protocol's defaults drop: the object's type of it.
+        for (position, _, given) in self_projections(trait_item) {
+            let dropped =
+                SwiftType::named(&bound_member(position), &[]).member(given.as_str(), Vec::new());
+            let name = given_name(position, given);
+            let glue = glues.iter().find_map(|(id, glue)| {
+                (*id == ObjectMember::Associated(AssociatedTypeId::Std(given))).then_some(glue)
+            });
+            // A type the object holds no glue of drops nothing.
+            members.push(dropping_implementation(&name, dropped, glue.cloned()));
         }
         let (generics, requirements) = self.object_witness_generics(owner, place)?;
         Some(Declaration::Witness {

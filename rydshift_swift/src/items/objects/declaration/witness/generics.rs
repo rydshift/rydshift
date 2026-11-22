@@ -48,6 +48,23 @@ impl SwiftCodegen<'_> {
                 &projections,
                 place,
             )?);
+            // The glue of each value the bound gives that the protocol asks the witness to drop.
+            for (index, dropped) in self
+                .object_bound_drops(shape, &bound, &SwiftType::named(&name, &[]), place)?
+                .into_iter()
+                .enumerate()
+            {
+                let glue = associated_bound_drop_generic(bound.associated, bound.position, index);
+                generics.push(Generic {
+                    name: glue.clone(),
+                    conforms: Some(Runtime::DropGlue.ty(Vec::new())),
+                });
+                requirements.push(Requirement {
+                    left: SwiftType::named(&glue, &[]).member(VALUE, Vec::new()),
+                    relation: Relation::Same,
+                    right: dropped.value,
+                });
+            }
         }
         // The impl of `Iterator` of what each held `IntoIterator` supertrait makes.
         for iterable in self.reached_iterables(shape, &opened, place)? {
@@ -129,25 +146,51 @@ pub(super) fn associated_bound_generic(index: usize, position: usize) -> String 
     format!("ObjectAssociatedBound{index}_{position}")
 }
 
+/// The generic of an object's witness that is the glue of the value at `index` among those the
+/// bound at `position` of its associated type at `associated` gives.
+pub(super) fn associated_bound_drop_generic(
+    associated: usize,
+    position: usize,
+    index: usize,
+) -> String {
+    format!("ObjectAssociatedBoundDrop{associated}_{position}_{index}")
+}
+
 pub(super) fn associated_drop_generic(index: usize) -> String {
     format!("ObjectAssociatedDrop{index}")
 }
 
 pub(super) fn associated_drop_implementation(name: &str, glue: SwiftType) -> Declaration {
+    dropping_implementation(name, SwiftType::named(name, &[]), Some(glue))
+}
+
+/// The witness's `_drop{name}`, which drops a value of `dropped` by `glue`, or nothing of a type
+/// with no glue.
+pub(super) fn dropping_implementation(
+    name: &str,
+    dropped: SwiftType,
+    glue: Option<SwiftType>,
+) -> Declaration {
     Declaration::Function(SwiftFunction {
         name: crate::witnesses::associated::associated_drop(name),
         is_static: true,
         generics: Vec::new(),
-        params: vec![param("param0", SwiftType::named(name, &[]))],
+        params: vec![param("param0", dropped)],
         throws: Some(panics()),
         output: SwiftType::unit(),
         requirements: Vec::new(),
-        body: Some(vec![Statement::Expression(
-            Expression::TypeName(glue)
-                .member("drop")
-                .call(vec![Expression::name("param0")])
-                .tried(),
-        )]),
+        body: Some(
+            glue.into_iter()
+                .map(|glue| {
+                    Statement::Expression(
+                        Expression::TypeName(glue)
+                            .member("drop")
+                            .call(vec![Expression::name("param0")])
+                            .tried(),
+                    )
+                })
+                .collect(),
+        ),
     })
 }
 

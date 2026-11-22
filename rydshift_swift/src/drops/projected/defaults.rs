@@ -35,7 +35,7 @@ pub(crate) fn self_projections(trait_item: &Trait) -> Vec<(usize, &TraitRef, Std
 }
 
 /// What names what the bound at `position` gives as `associated`: `Bound1Item`.
-fn given_name(position: usize, associated: StdAssociatedType) -> String {
+pub(crate) fn given_name(position: usize, associated: StdAssociatedType) -> String {
     format!("{}{}", bound_member(position), associated.as_str())
 }
 

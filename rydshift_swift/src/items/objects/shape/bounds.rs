@@ -7,6 +7,9 @@ use rydshift_ir::types::{TraitObject, Type};
 
 use super::{ObjectMember, ObjectShape, fixing};
 use crate::SwiftCodegen;
+use crate::drops::projected::associated::BoundDrop;
+use crate::swift::Type as SwiftType;
+use rydshift_ir::symbol::SpanId;
 
 /// A bound an associated type of a trait object's trait declares, which the impl's witness names.
 pub(crate) struct AssociatedBound<'ir> {
@@ -103,5 +106,33 @@ impl<'ir> SwiftCodegen<'ir> {
             })
             .collect();
         (trait_ref, projections)
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// What `bound`, of an associated type of `shape`'s trait, gives that the trait's protocol
+    /// asks the witness to drop, of the bound's witness `witness`.
+    pub(crate) fn object_bound_drops(
+        &self,
+        shape: &ObjectShape<'_>,
+        bound: &AssociatedBound<'_>,
+        witness: &SwiftType,
+        place: SpanId,
+    ) -> Option<Vec<BoundDrop>> {
+        let Some(associated) = shape.associated.get(bound.associated) else {
+            self.error(
+                place,
+                "rydshift: a bound of an associated type a trait object does not name",
+            );
+            return None;
+        };
+        Some(self.associated_bound_drops(
+            &associated.name,
+            bound.position,
+            bound.bound,
+            bound.projections,
+            witness,
+            place,
+        ))
     }
 }

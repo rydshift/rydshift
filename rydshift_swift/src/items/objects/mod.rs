@@ -213,6 +213,16 @@ impl<'ir> SwiftCodegen<'ir> {
                 return None;
             };
             arguments.push(self.witness_type(bounded, span)?);
+            // The glue of each value the bound gives that the trait's protocol asks the witness
+            // to drop: of what the impl the proof selects gives.
+            for dropped in
+                self.object_bound_drops(shape, &bound, &SwiftType::named("Witness", &[]), span)?
+            {
+                let selected =
+                    self.proof_through_supertraits(bounded, &dropped.supertraits, span)?;
+                let given = self.given_type(selected, dropped.associated, span)?;
+                arguments.push(self.drop_glue_type(&given, span)?);
+            }
         }
         for iterable in self.reached_iterables(shape, object, span)? {
             arguments.push(self.held_iterator_witness(proof, &iterable.types, span)?);

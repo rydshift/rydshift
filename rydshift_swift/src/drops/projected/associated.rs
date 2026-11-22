@@ -33,19 +33,18 @@ impl SwiftCodegen<'_> {
                 continue;
             };
             for (position, bound) in declaration.bounds.iter().enumerate() {
-                for projected in self.expanded_bound(position, bound, &declaration.projections) {
-                    let witness = Type::named(&associated_bound_member(&name, position), &[]);
-                    let Some(witness) = self.through_supertraits(
-                        witness,
-                        bound.trait_id,
-                        &projected.supertraits,
-                        place,
-                    ) else {
-                        continue;
-                    };
-                    let value = witness.member(projected.associated.as_str(), Vec::new());
+                let witness = Type::named(&associated_bound_member(&name, position), &[]);
+                for dropped in self.associated_bound_drops(
+                    &name,
+                    position,
+                    bound,
+                    &declaration.projections,
+                    &witness,
+                    place,
+                ) {
+                    let value = dropped.value;
                     requirements.push(Declaration::Function(Function {
-                        name: associated_drop(&value_name(&name, position, projected.associated)),
+                        name: associated_drop(&dropped.name),
                         is_static: true,
                         generics: Vec::new(),
                         params: vec![Param {
@@ -164,25 +163,8 @@ impl SwiftCodegen<'_> {
                     return None;
                 };
                 for projected in self.expanded_bound(position, bound, &declaration.projections) {
-                    let mut selected = proof;
-                    for supertrait in &projected.supertraits {
-                        // A trait object's impl of a supertrait is its vtable's too.
-                        if let ProofSource::Vtable { .. } = selected.source {
-                            break;
-                        }
-                        let Some(inherited) = selected
-                            .supertraits
-                            .iter()
-                            .find(|candidate| candidate.trait_ref.trait_id == *supertrait)
-                        else {
-                            self.error(
-                                place,
-                                "rydshift: a proof without the proof of a supertrait its bound declares",
-                            );
-                            return None;
-                        };
-                        selected = inherited;
-                    }
+                    let selected =
+                        self.proof_through_supertraits(proof, &projected.supertraits, place)?;
                     let ty = self.given_type(selected, projected.associated, place)?;
                     drops.push(self.associated_drop_function(
                         &value_name(&name, position, projected.associated),
@@ -227,5 +209,79 @@ impl SwiftCodegen<'_> {
             path,
             arguments: vec![self.witness_type(source, span)?],
         })
+    }
+}
+
+/// What a bound an associated type declares gives that the trait's protocol asks each witness to
+/// drop: the drop's name, the type it takes of the witness `witness` of the bound, and the
+/// supertraits of the bound's trait the proof of it reaches it through.
+pub(crate) struct BoundDrop {
+    pub(crate) name: String,
+    pub(crate) value: Type,
+    pub(crate) supertraits: Vec<TraitId>,
+    pub(crate) associated: StdAssociatedType,
+}
+
+impl SwiftCodegen<'_> {
+    /// The drops of what the bound at `position` of the associated type `name`, declared with
+    /// `projections`, gives, as `associated_projection_requirements` asks for them, of the bound's
+    /// witness `witness`.
+    pub(crate) fn associated_bound_drops(
+        &self,
+        name: &str,
+        position: usize,
+        bound: &rydshift_ir::generics::TraitRef,
+        projections: &[rydshift_ir::generics::ProjectionEquality],
+        witness: &Type,
+        place: SpanId,
+    ) -> Vec<BoundDrop> {
+        self.expanded_bound(position, bound, projections)
+            .into_iter()
+            .filter_map(|projected| {
+                let value = self
+                    .through_supertraits(
+                        witness.clone(),
+                        bound.trait_id,
+                        &projected.supertraits,
+                        place,
+                    )?
+                    .member(projected.associated.as_str(), Vec::new());
+                Some(BoundDrop {
+                    name: value_name(name, position, projected.associated),
+                    value,
+                    supertraits: projected.supertraits,
+                    associated: projected.associated,
+                })
+            })
+            .collect()
+    }
+
+    /// The proof `proof` reaches through `supertraits`, which a vtable's proof is of itself.
+    pub(crate) fn proof_through_supertraits<'proof>(
+        &self,
+        proof: &'proof Proof,
+        supertraits: &[TraitId],
+        place: SpanId,
+    ) -> Option<&'proof Proof> {
+        let mut selected = proof;
+        for supertrait in supertraits {
+            // A trait object's impl of a supertrait is its vtable's too.
+            if let ProofSource::Vtable { .. } = selected.source {
+                break;
+            }
+            let Some(inherited) = selected
+                .supertraits
+                .iter()
+                .find(|candidate| candidate.trait_ref.trait_id == *supertrait)
+            else {
+                self.error(
+                    place,
+                    "rydshift: a proof without the proof of a supertrait its bound declares",
+                );
+                return None;
+            };
+            selected = inherited;
+        }
+        Some(selected)
     }
 }
