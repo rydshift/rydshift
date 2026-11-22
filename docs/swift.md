@@ -801,7 +801,9 @@ place, and is given back as the caller's iterator (`Iter.uncrossed`), wherever a
 parameter: the call hands the view's witness of each of its bounds, `Iterator`,
 `DoubleEndedIterator` and `ExactSizeIterator` through the iterator it crosses, `Clone` and
 `Debug` by that iterator's own impls (`iter/CrossedWitnesses.swift`), `Default` as the view of a
-new one the caller's impl makes, `AsRef<[T]>` as the elements the caller's impl views crossed,
+new one the caller's impl makes, `AsRef<[T]>` as the elements the caller's impl views, each
+crossed as the code handing the view registered (a vector's `IntoIter` and `Drain` and a slice's
+`Iter` and `IterMut` view the elements they have left, `iter/ElementsViewed.swift`),
 `ToOwned` by the view's `Clone`, `Any` by the identity of the caller's type, and the conversions
 and borrows of itself and `IntoIterator`, which every type or iterator has, as at any type
 (`handed/iterated/standard.rs`); a marker has no witness, and no standard iterator meets another
@@ -809,10 +811,13 @@ trait. A trait of the crate's is the module's forwarder of views, each requireme
 impl's, handed of a view the view itself where that impl's witness is instantiated at it, the
 caller's iterator where it holds that as the caller does, and that iterator crossed to it
 otherwise, a place of one written back as the call ends, and a `Self` it gives viewed as the view
-it was handed, each inside the types a program value's forwarder crosses its value inside
-(`forwarder/nested.rs`); each type parameter and associated type of the trait with no bound of
-its own is what the callee holds what the bound hands it or fixes it at as, crossed each way
-(`items/traits/forwarder/viewed.rs`). What views a new iterator of the caller's, and crosses one
+it was handed, each inside the types a program value's forwarder crosses its value inside,
+a function or a function object called through one of the other side's, and an iterator object
+viewed (`forwarder/nested.rs`); each type parameter and associated type of the trait is what the
+callee holds what the bound hands it or fixes it at as, a type that names the view held as the
+view, crossed each way through the caller's and the impl's form of it, and the witness of each
+bound the trait declares on one the witness the call hands for that bound at the callee's types,
+or the impl's (`items/traits/forwarder/viewed.rs`, `handed/iterated/forwarded.rs`). What views a new iterator of the caller's, and crosses one
 to such an impl, or a type the bound names otherwise, and back, the code handing the view
 registers by the two types it crosses between (`crossed/views.rs`, `iter/CrossedViews.swift`),
 and its glue, an impl's
