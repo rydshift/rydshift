@@ -39,22 +39,17 @@ impl Lowering<'_, '_> {
                 mutable: true,
                 pointee,
             } => match &**pointee {
-                // A map's keys cross with it only where they hold nothing either side holds
-                // otherwise; the copy is of its values.
-                Type::Std(StdType::HashMap, parts)
-                    if parts
-                        .first()
-                        .is_some_and(|key| !self.module.held_otherwise(key, instantiation)) =>
+                // A map whose keys hold what either side holds otherwise crosses them with its
+                // values, hashing and comparing them crossed back; otherwise the copy is of its
+                // values.
+                Type::Std(StdType::HashMap | StdType::BTreeMap, parts)
+                    if let Some(key) = parts.first()
+                        && self.module.held_otherwise(key, instantiation) =>
                 {
-                    (parts.get(1), LentBy::Toward)
+                    (parts.get(1), LentBy::Keyed(key.clone()))
                 }
-                Type::Std(StdType::BTreeMap, parts)
-                    if parts
-                        .first()
-                        .is_some_and(|key| !self.module.held_otherwise(key, instantiation)) =>
-                {
-                    (parts.get(1), LentBy::BothWays)
-                }
+                Type::Std(StdType::HashMap, parts) => (parts.get(1), LentBy::Toward),
+                Type::Std(StdType::BTreeMap, parts) => (parts.get(1), LentBy::BothWays),
                 Type::Std(StdType::Vec, parts) => (parts.first(), LentBy::Toward),
                 // Each of these copies drops, compares or hashes what it holds crossed back.
                 Type::Std(
@@ -84,6 +79,12 @@ impl Lowering<'_, '_> {
                 | Type::TraitObject(_)
                 | Type::Host(_) => return None,
             },
+            Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts)
+                if let Some(key) = parts.first()
+                    && self.module.held_otherwise(key, instantiation) =>
+            {
+                (parts.get(1), LentBy::Keyed(key.clone()))
+            }
             Type::Std(StdType::HashEntry(_), parts) => (parts.get(1), LentBy::Toward),
             // A tree's copy drops what it drops crossed back, as the tree would.
             Type::Std(StdType::BTreeEntry(_), parts) => (parts.get(1), LentBy::BothWays),
@@ -107,7 +108,8 @@ impl Lowering<'_, '_> {
             | Type::Host(_) => return None,
         };
         let held = held?;
-        if !self.module.held_otherwise(held, instantiation) {
+        if !matches!(lent_by, LentBy::Keyed(_)) && !self.module.held_otherwise(held, instantiation)
+        {
             return None;
         }
         Some(self.lent_copy(value, held, instantiation, lent_by, span, deferred))
@@ -124,9 +126,19 @@ impl Lowering<'_, '_> {
     ) -> Option<SwiftExpression> {
         let there = self.placed_crossing(held, instantiation, Toward::Callee, span)?;
         let back = self.placed_crossing(held, instantiation, Toward::Caller, span)?;
-        let lent_with = match lent_by {
-            LentBy::Toward => vec![there],
-            LentBy::BothWays => vec![there, back.clone()],
+        let (lending, taking, lent_with, taken_with) = match lent_by {
+            LentBy::Toward => ("lent", "takeBack", vec![there], vec![back]),
+            LentBy::BothWays => ("lent", "takeBack", vec![there, back.clone()], vec![back]),
+            LentBy::Keyed(key) => {
+                let key_there = self.placed_crossing(&key, instantiation, Toward::Callee, span)?;
+                let key_back = self.placed_crossing(&key, instantiation, Toward::Caller, span)?;
+                (
+                    "lentKeyed",
+                    "takeBackKeyed",
+                    vec![key_there, key_back.clone(), there, back.clone()],
+                    vec![key_back, back],
+                )
+            }
         };
         let original = self.fresh("original");
         let lent = self.fresh("lent");
@@ -141,43 +153,50 @@ impl Lowering<'_, '_> {
                 ty: None,
                 value: Some(
                     SwiftExpression::name(&original)
-                        .member("lent")
+                        .member(lending)
                         .call(lent_with),
                 ),
             },
         ];
+        let mut taken = vec![SwiftExpression::name(&lent)];
+        taken.extend(taken_with);
         let written = vec![Statement::Expression(
-            SwiftExpression::name(&original)
-                .member("takeBack")
-                .call(vec![SwiftExpression::name(&lent), back]),
+            SwiftExpression::name(&original).member(taking).call(taken),
         )];
         deferred.push(Deferred { made, written });
         Some(SwiftExpression::name(&lent))
     }
 
-    /// `value`, an entry generic code gives back of a copy of the caller's table, as the entry
-    /// of the same bucket of the caller's table, whose values are of `held`.
+    /// `value`, an entry generic code gives back of a copy of the caller's table or tree, as the
+    /// entry of the same bucket, pair or edge of the caller's, whose keys are of `key` and values
+    /// of `held`.
     pub(super) fn entry_given_back(
         &mut self,
         value: &SwiftExpression,
-        held: &Type,
+        (key, held): (&Type, &Type),
         instantiation: &Instantiation,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let taken = self.ty(&instantiation.instantiated(held), span)?;
+        let taken = SwiftExpression::Metatype(self.ty(&instantiation.instantiated(held), span)?);
+        if !self.module.held_otherwise(key, instantiation) {
+            return Some(value.clone().member("givenBack").call(vec![taken]));
+        }
+        let key_back = self.placed_crossing(key, instantiation, Toward::Caller, span)?;
         Some(
             value
                 .clone()
-                .member("givenBack")
-                .call(vec![SwiftExpression::Metatype(taken)]),
+                .member("givenBackKeyed")
+                .call(vec![key_back, taken]),
         )
     }
 }
 
-/// What the copy lent of a map or an entry is made with: the crossing toward the callee, or that
-/// and the crossing back, where the copy drops values as the original would.
-#[derive(Clone, Copy)]
+/// What the copy lent of a collection or an entry is made with: the crossing toward the callee,
+/// or that and the crossing back, where the copy drops values as the original would, or those of
+/// its keys of `Keyed`'s type and of its values both, where its keys hold what either side holds
+/// otherwise.
 enum LentBy {
     Toward,
     BothWays,
+    Keyed(Type),
 }

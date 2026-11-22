@@ -128,9 +128,9 @@ impl Lowering<'_, '_> {
         // An entry given back is of the copy of the caller's table it was lent.
         if toward == Toward::Caller
             && let StdType::HashEntry(_) | StdType::BTreeEntry(_) = standard
-            && let Some(held) = parts.get(1)
+            && let [key, held, ..] = parts.as_slice()
         {
-            return Some(self.entry_given_back(value, held, instantiation, span));
+            return Some(self.entry_given_back(value, (key, held), instantiation, span));
         }
         let one = matches!(
             standard,

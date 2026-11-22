@@ -58,6 +58,30 @@ impl Lowering<'_, '_> {
             }
             // A hash map moves too: each value crosses into the same bucket. A key never holds a
             // closure, which has no `Hash`.
+            // A map whose keys hold what either side holds otherwise moves with them crossed too,
+            // each in the bucket or the place it was in, which its keys' own impls, run on them
+            // crossed back, keep.
+            Type::Std(standard @ (StdType::HashMap | StdType::BTreeMap), parts)
+                if let [key, held, ..] = parts.as_slice()
+                    && self.module.held_otherwise(key, instantiation) =>
+            {
+                let key_there = self.placed_crossing(key, instantiation, toward, span)?;
+                let key_back = self.placed_crossing(key, instantiation, toward.back(), span)?;
+                let keyed = value.member("crossedKeys").call(vec![key_there, key_back]);
+                if !self.module.held_otherwise(held, instantiation) {
+                    Some(keyed)
+                } else if *standard == StdType::HashMap {
+                    let each = self.crossing(held, instantiation, toward, span)?;
+                    Some(tried_where(
+                        &each,
+                        keyed.member("crossed").call(vec![each.clone()]),
+                    ))
+                } else {
+                    let there = self.placed_crossing(held, instantiation, toward, span)?;
+                    let back = self.placed_crossing(held, instantiation, toward.back(), span)?;
+                    Some(keyed.member("crossed").call(vec![there, back]))
+                }
+            }
             Type::Std(StdType::HashMap, parts)
                 if let [key, held, _] = parts.as_slice()
                     && !self.module.held_otherwise(key, instantiation) =>

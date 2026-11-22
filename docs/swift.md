@@ -820,7 +820,11 @@ a writer lent mutably is a view of the caller's that shares its buffer, and a mu
 handed, is a copy the original takes back as the call ends (a tree's entry at the same pair or edge
 of its copy), and an entry or a heap's guard given back of a copy is the entry of the same bucket,
 pair or edge, or the guard, of the caller's (`crossed/lent.rs`, `HashMapLent.swift`,
-`BTreeEntryLent.swift`, `MapsLent.swift`).
+`BTreeEntryLent.swift`, `MapsLent.swift`). A map whose keys hold such a closure, through a type of
+the crate's with its own `Hash`, `Eq` or `Ord`, crosses its keys with its values, lent, handed or
+given back: the copy hashes and compares each key crossed back, so the keys' impls run as often
+and in the order the original's would, and the original takes back keys and values in the layout
+the code left them (`KeyedLent.swift`).
 A value of a type of the program's that implements the function trait a parameter is erased by
 crosses as the `Owning` that calls the impl's `call`, `call_mut` or `call_once` on the place
 that holds the value, by the proofs the call hands, or a construction of a type that declares the
