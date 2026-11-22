@@ -1,8 +1,9 @@
 //! Values of an associated type generic over a parameter of its own used in generic code through
 //! bounds of the standard library's beyond cloning and formatting: compared, ordered, added,
-//! hashed and made by default, and through a bound by a trait of the crate's, its parameter bound
-//! by a conversion from the trait's parameter, and a place of one handed to the impl's method and
-//! an option of one given back.
+//! hashed and made by default, and through a bound by a trait of the crate's with supertraits of
+//! its own and of the standard library's and an associated type bound in turn, handed in a function
+//! too, its parameter bound by a conversion from the trait's parameter, and a place of one handed
+//! to the impl's method and an option of one given back.
 
 use std::cmp::Ordering;
 use std::fmt::Debug;
@@ -45,19 +46,45 @@ impl<V> Add for Pair<V> {
     }
 }
 
-trait Described {
+trait Named {
+    fn name(&self) -> String;
+}
+
+trait Described: Named + Debug {
+    type Part: Debug;
+
     fn describe(&self) -> String;
 
     fn bumped(self, by: u8) -> Self;
+
+    fn part(&self) -> Self::Part;
+
+    fn compared(&self, other: &Self, by: fn(&Self, &Self) -> bool) -> bool;
+}
+
+impl<V: Debug> Named for Pair<V> {
+    fn name(&self) -> String {
+        format!("pair of {:?}", self.0)
+    }
 }
 
 impl<V: Debug> Described for Pair<V> {
+    type Part = u8;
+
     fn describe(&self) -> String {
-        format!("{:?}+{}", self.0, self.1)
+        format!("{:?}+{} {:?}", self.0, self.1, self.part())
     }
 
     fn bumped(self, by: u8) -> Self {
         Pair(self.0, self.1.wrapping_add(by))
+    }
+
+    fn part(&self) -> u8 {
+        self.1
+    }
+
+    fn compared(&self, other: &Self, by: fn(&Self, &Self) -> bool) -> bool {
+        by(self, other)
     }
 }
 
@@ -100,7 +127,12 @@ fn measured<M: Measured<u8>>(ruler: &M) -> String {
     let mut hasher = DefaultHasher::new();
     sum.hash(&mut hasher);
     let ordering: Ordering = small.cmp(&large);
-    let described = small.clone().bumped(3).describe();
+    let described = format!(
+        "{} {} {}",
+        small.clone().bumped(3).describe(),
+        large.name(),
+        small.compared(&large, |one, other| one < other)
+    );
     format!(
         "{sum:?} {} {} {ordering:?} {:?} {:?} {:?} {} {described}",
         small == large,
