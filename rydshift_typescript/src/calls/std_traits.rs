@@ -18,6 +18,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::runtime::dynamic::AnyMember;
+use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::accumulation::records::gathering_type;
 use super::std_trait_items::{
@@ -263,10 +264,12 @@ impl<'a> TsCodegen<'_, 'a> {
             let Some(record) = self.fmt_record_for_bound(proof, span) else {
                 return self.js.undefined();
             };
-            return self.js.call(
+            // A record's formatting method gives what its type leaves open.
+            let called = self.js.call(
                 self.js.member(record, TraitMethod::Fmt.as_str()),
                 self.operands(arguments),
             );
+            return self.fmt_call(FmtMethod::Outcome, vec![called]);
         }
         // What a bound proves is made by the record it is handed.
         if matches!(

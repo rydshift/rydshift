@@ -2,6 +2,7 @@
 export {
 	writeStr,
 	OK_UNIT,
+	outcome,
 } from "../fmt.ts";
 export {
 	arg,

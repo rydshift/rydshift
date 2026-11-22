@@ -102,13 +102,13 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// `$Fmt.method(arguments)`.
     /// Whether `format_args!` is one template literal: as decided, except where a `String` is
     /// held as an object, whose capacity follows each write the formatter makes.
     pub(crate) fn templates(&self) -> bool {
         self.decided().formatting == Formatting::Template && !self.holds_string_objects()
     }
 
+    /// `$Fmt.method(arguments)`.
     pub(crate) fn fmt_call(
         &self,
         method: FmtMethod,

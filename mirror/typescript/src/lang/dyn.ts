@@ -43,7 +43,8 @@ type FormatTrait =
   | "Octal"
   | "Binary"
   | "LowerExp"
-  | "UpperExp";
+  | "UpperExp"
+  | "Pointer";
 
 /** A vtable that carries the formatting record `Trait`. */
 export type DynVtable<Trait extends FormatTrait> = {
@@ -195,6 +196,8 @@ export const Binary = through("Binary");
 export const LowerExp = through("LowerExp");
 
 export const UpperExp = through("UpperExp");
+
+export const Pointer = through("Pointer");
 
 /**
  * The `Clone` of a wrapper of the runtime's that holds a trait object, which is the pair of the wrapper and the

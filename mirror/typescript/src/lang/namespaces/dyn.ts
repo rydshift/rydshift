@@ -15,6 +15,7 @@ export {
   LowerExp,
   LowerHex,
   Octal,
+  Pointer,
   UpperExp,
   UpperHex,
   unwrapRc,

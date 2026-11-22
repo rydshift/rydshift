@@ -28,6 +28,8 @@ pub enum FmtMethod {
     DebugTupleFieldsFinish,
     AssertFailed,
     OkUnit,
+    /// What a record's formatting method gave, which its type leaves open, as a `fmt::Result`.
+    Outcome,
     /// `format!` into a `String` held as an object, of the `RustString` namespace.
     Format,
     /// `to_string`, as the standard library specializes it, of the `RustString` namespace.

@@ -195,6 +195,7 @@ impl FmtMethod {
             Self::DebugTupleFieldsFinish => "debugTupleFieldsFinish",
             Self::AssertFailed => "assertFailed",
             Self::OkUnit => "OK_UNIT",
+            Self::Outcome => "outcome",
             Self::Format => "format",
             Self::ToString => "toString",
         }
