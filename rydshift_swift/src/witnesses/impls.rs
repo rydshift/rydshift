@@ -2,9 +2,11 @@
 
 use super::Instantiated;
 use crate::SwiftCodegen;
-use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::callables::{ErasedAs, ErasedOf, erased};
+use crate::generics::proofs::Taken;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -77,8 +79,27 @@ impl SwiftCodegen<'_> {
                 arguments.push(self.swift_type(ty, Some(span))?);
             }
         }
-        for witness in witnesses {
-            arguments.push(self.witness_type(witness, span)?);
+        // A bound of a parameter the impl takes as a function is proved of what it takes it as,
+        // as a call of generic code hands it.
+        let owning: Vec<GenericParamId> = erased
+            .iter()
+            .filter(|known| known.held == ErasedAs::Owning)
+            .map(|known| known.param.clone())
+            .collect();
+        let witnessed = implementation
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| self.witnessed(bound));
+        for (bound, witness) in witnessed.zip(witnesses) {
+            let taken = Taken {
+                located: matches!(&bound.self_ty, Type::Parameter(param)
+                    if erased.iter().any(|known| known.param == *param)),
+                callables: !erased.is_empty(),
+                owning: &owning,
+                programs: &[],
+            };
+            arguments.push(self.proof_witness(bound, witness, &taken, span)?);
         }
         arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);
