@@ -189,6 +189,8 @@ impl Remade for Within<'_, '_, '_> {
 /// other.
 struct Recast<'ir> {
     shape: &'ir Fields,
+    /// The projections the type holds, each a parameter it is generic at after its own.
+    projections: &'ir [Type],
     path: Vec<String>,
     names: Vec<String>,
     from: Vec<SwiftType>,
@@ -229,6 +231,7 @@ impl Adts<'_, '_> {
             .push((path.to_vec(), recaster.clone()));
         let recast = Recast {
             shape,
+            projections: &adt.projections,
             path: path.to_vec(),
             from: (0..names.len())
                 .map(|position| SwiftType::named(&format!("From{position}"), &[]))
@@ -321,7 +324,9 @@ impl Adts<'_, '_> {
         for variant in &recast.shape.variants {
             let mut fields = Vec::new();
             for (index, field) in variant.fields.iter().enumerate() {
-                let declared = self.codegen.swift_type(&field.ty, None)?;
+                let declared = self.codegen.holding_projections(recast.projections, || {
+                    self.codegen.swift_type(&field.ty, None)
+                })?;
                 let member = match recast.shape.kind {
                     AdtKind::Struct => field_name(field, index),
                     AdtKind::Enum => accessor(variant, index),

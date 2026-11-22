@@ -36,28 +36,31 @@ pub(super) fn arms_body(held: Expression, mut arms: Vec<Expression>) -> Option<V
 
 impl<'ir> SwiftCodegen<'ir> {
     /// The struct or enum of the crate's Swift writes at `path`, and the names of the parameters
-    /// it is generic at, in order: none where it is generic at a constant or names a projection,
-    /// whose Swift type is generic at more than its type parameters.
+    /// it is generic at, in order: each type parameter it keeps, then each projection it holds. A
+    /// value carries nothing of a constant it is generic at.
     pub(super) fn adt_written(&self, path: &[String]) -> Option<(&'ir Adt, Vec<String>)> {
         self.context.index.adts().find_map(|adt| {
-            if !adt.projections.is_empty()
-                || adt
-                    .generics
-                    .params
-                    .iter()
-                    .any(|param| matches!(param.kind, GenericParamKind::Const(_)))
-            {
-                return None;
-            }
-            let parameters: Vec<Type> = adt
+            let mut parameters: Vec<Type> = adt
                 .generics
                 .params
                 .iter()
                 .filter(|param| matches!(param.kind, GenericParamKind::Type))
                 .map(|param| Type::Parameter(param.id.clone()))
                 .collect();
-            let written =
-                self.swift_type(&Type::Adt(adt.symbol, parameters, Box::default()), None)?;
+            let own = Type::Adt(adt.symbol, parameters.clone(), Box::default());
+            if self
+                .context
+                .index
+                .type_path(self.context.krate, &own)
+                .as_deref()
+                != Some(path)
+            {
+                return None;
+            }
+            parameters.extend(adt.projections.iter().cloned());
+            let written = self.holding_projections(&adt.projections, || {
+                self.swift_type(&Type::Adt(adt.symbol, parameters, Box::default()), None)
+            })?;
             let SwiftType::Named {
                 path: at,
                 arguments,

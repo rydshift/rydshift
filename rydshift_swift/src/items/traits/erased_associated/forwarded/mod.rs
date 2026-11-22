@@ -20,7 +20,7 @@ use std::cell::RefCell;
 use adapters::Scope;
 use adts::Adts;
 use functions::{forwarded_function, opening};
-use leaves::renamed_leaves;
+use leaves::{opened_members, renamed_leaves};
 
 use super::enums::ERASED;
 use super::erasures::erasure;
@@ -332,7 +332,9 @@ impl SwiftCodegen<'_> {
             });
         }
         let at_opened = |ty: &SwiftType| {
-            renamed_leaves(ty, &names, &|name: &str| SwiftType::named(OPENED, &[name]))
+            opened_members(&renamed_leaves(ty, &names, &|name: &str| {
+                SwiftType::named(OPENED, &[name])
+            }))
         };
         // The trait of each witness protocol the trait's methods are handed, which a where-clause
         // of one may fix by the protocol's associated types.
@@ -380,7 +382,7 @@ impl SwiftCodegen<'_> {
             ) else {
                 return self.unsupported(
                     Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in an object of a trait whose methods have bounds of their own, or in a type of the crate's generic at a constant or naming a projection, reached through a type parameter",
+                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in an object of a trait whose methods have bounds of their own, reached through a type parameter",
                 );
             };
             members.push(Declaration::Function(forwarded));

@@ -923,7 +923,9 @@ the crate's trait's protocol that forwards to it, and the runtime's `RecastGlue`
 again of each field recast, of the variant it is, by a function of the type's declared beside the
 enum, generic at what each of its parameters is on either side and handed what makes one of the
 other, and back where it holds one that keeps its destructor, which calls itself where the type
-holds itself (`forwarded/adts/`); one that keeps its destructor keeps, made again, one that runs
+holds itself (`forwarded/adts/`), generic at each projection it holds after its parameters and at
+nothing of a constant, a projection of an associated type through the witness of its bound being
+the opened witness's on the impl's side (`leaves.rs`); one that keeps its destructor keeps, made again, one that runs
 the original's over a view of itself that makes each field back as it is read and again as it is
 written (`adts/kept.rs`), and a trait object of the crate's crosses as the module's crossed
 conformer of its trait, each value its methods take or give made the other side's as the enum
