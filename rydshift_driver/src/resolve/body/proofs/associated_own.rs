@@ -5,7 +5,9 @@
 use std::cell::Cell;
 
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{Clause, GenericArgsRef, ParamEnv, TypingEnv, TypingMode};
+use rustc_middle::ty::{
+    Clause, EarlyBinder, GenericArgs, GenericArgsRef, ParamEnv, TypingEnv, TypingMode,
+};
 use rustc_span::Span;
 use rustc_type_ir::elaborate::elaborate;
 use rydshift_ir::call::{Proof, TraitId};
@@ -13,22 +15,30 @@ use rydshift_ir::call::{Proof, TraitId};
 use super::ProofCx;
 use crate::resolve::Resolver;
 
-/// The trait clauses `associated`, an associated type, declares of its own parameters, at `args`,
-/// with the records they imply: those its declaration's `own_bounds` resolves, in that order.
+/// The trait clauses `associated`, an associated type, declares of its own parameters, with the
+/// records they imply, at `args`: one for each of its declaration's `own_bounds`, in that order.
+/// What they imply is decided on the declared clauses, as the declaration decides it
+/// (`Resolver::generics`): at a use's concrete arguments a clause is proved where it is written,
+/// and implies no record of its own there.
 fn own_trait_clauses<'tcx>(
     resolver: &Resolver<'tcx>,
     associated: DefId,
     args: GenericArgsRef<'tcx>,
 ) -> Vec<Clause<'tcx>> {
+    let tcx = resolver.tcx;
     let clauses = resolver
-        .own_clauses(associated, args)
+        .own_clauses(associated, GenericArgs::identity_for_item(tcx, associated))
         .into_iter()
         .filter(|(clause, _span)| clause.as_trait_clause().is_some())
         .collect();
     resolver
         .with_implied_records(clauses, true)
         .into_iter()
-        .map(|(clause, _span)| clause)
+        .map(|(clause, _span)| {
+            EarlyBinder::bind(tcx, clause)
+                .instantiate(tcx, args)
+                .skip_normalization()
+        })
         .collect()
 }
 
@@ -88,17 +98,17 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         span: Span,
     ) -> Vec<Option<Proof>> {
         let tcx = self.resolver.tcx;
+        // One entry for each of the declaration's bounds, which the back ends read by place: a
+        // bound whose trait does not resolve has been reported, and holds its place.
         own_trait_clauses(self.resolver, associated, args)
             .into_iter()
-            .filter_map(|clause| {
+            .map(|clause| {
                 let trait_ref = tcx
                     .instantiate_bound_regions_with_erased(clause.as_trait_clause()?)
                     .trait_ref;
                 let resolved = self.resolver.resolve_trait_ref(trait_ref, span)?;
-                Some(
-                    (!matches!(resolved.trait_id, TraitId::Std(trait_id) if trait_id.is_marker()))
-                        .then(|| self.selected_proof(trait_ref, span)),
-                )
+                (!matches!(resolved.trait_id, TraitId::Std(trait_id) if trait_id.is_marker()))
+                    .then(|| self.selected_proof(trait_ref, span))
             })
             .collect()
     }
