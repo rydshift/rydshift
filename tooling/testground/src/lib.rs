@@ -63,6 +63,7 @@ pub mod bound_impls;
 pub mod bound_overrides;
 pub mod bound_witnesses;
 pub mod bounded_std_impls;
+pub mod bounded_std_values;
 pub mod buffered;
 pub mod callable_values;
 pub mod callables;

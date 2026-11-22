@@ -96,6 +96,7 @@ pub mod ultra_complex;
 // Compiler completion fixtures
 pub mod array_windows;
 pub mod bound_std_impls;
+pub mod bound_std_values;
 pub mod bounded_range_loops;
 pub mod buffered_io;
 pub mod cleanup_temporaries;
