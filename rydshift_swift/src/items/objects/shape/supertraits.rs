@@ -325,12 +325,19 @@ impl SwiftCodegen<'_> {
                     };
                     // A dereference's object names what it dereferences to.
                     if let Standard::Deref | Standard::DerefMut = standard {
+                        // A mutable dereference names it through its `Deref`, its witness's
+                        // first bound.
+                        let through: &[&str] = if standard == Standard::DerefMut {
+                            &["Bound0", "Target"]
+                        } else {
+                            &["Target"]
+                        };
                         let target = StdMember {
                             kind: StdAssociatedType::Target,
                             name: "Target",
                             prefix: "Deref",
                             needs_drop: false,
-                            through: &["Target"],
+                            through,
                         };
                         target.add(associated, trait_item, supertrait, index);
                     }
