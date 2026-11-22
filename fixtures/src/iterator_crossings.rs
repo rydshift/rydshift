@@ -13,8 +13,9 @@
 //! whose methods have bounds of their own, holding at it or not, through a supertrait, an impl's
 //! bound and a direct call, bounded by a trait of the crate's at a type holding the closure inside
 //! another, and where the impl giving the object and the one proving such a bound, over every
-//! iterator and over the standard library's, each hold the iterator as a form of its own; and
-//! bounds a trait declares on what it names that the call hands no witness of.
+//! iterator and over the standard library's, each hold the iterator as a form of its own, also in
+//! two calls of different closures whose forms meet, one inside the other; and bounds a trait
+//! declares on what it names that the call hands no witness of.
 
 use std::any::{Any, TypeId};
 use std::borrow::{Borrow, BorrowMut};
@@ -1195,6 +1196,87 @@ fn composed_objects() {
     );
 }
 
+struct Loud(i32);
+
+impl Drop for Loud {
+    fn drop(&mut self) {
+        println!("dropped {}", self.0);
+    }
+}
+
+trait Consumes {
+    fn consumed(self) -> i32;
+}
+
+impl<I: Iterator<Item = F>, F: Fn() -> i32> Consumes for I {
+    fn consumed(self) -> i32 {
+        self.map(|function| function()).sum()
+    }
+}
+
+trait Consumers<T> {
+    fn consume(&self, with: T) -> i32
+    where
+        T: Consumes;
+}
+
+struct Consumer;
+
+impl<T> Consumers<T> for Consumer {
+    fn consume(&self, with: T) -> i32
+    where
+        T: Consumes,
+    {
+        with.consumed()
+    }
+}
+
+trait Consumed: Sized {
+    fn consumer(&self) -> Box<dyn Consumers<Self>>;
+}
+
+impl<F: Fn() -> i32 + 'static> Consumed for std::vec::IntoIter<F> {
+    fn consumer(&self) -> Box<dyn Consumers<Self>> {
+        Box::new(Consumer)
+    }
+}
+
+fn consumed_of<I, F>(items: I, first: F) -> (i32, i32)
+where
+    I: Iterator<Item = F> + Consumed + Consumes + 'static,
+    F: Fn() -> i32 + 'static,
+{
+    let consumer = items.consumer();
+    let called = first();
+    (called, consumer.consume(items))
+}
+
+/// A closure that owns a `Loud`, and, where it is handed a `nested` base, consumes an iterator of
+/// closures that own nothing by `consumed_of` as it is called.
+fn loud(value: i32, nested: Option<i32>) -> impl Fn() -> i32 + 'static {
+    let held = Loud(value);
+    move || {
+        if let Some(base) = nested {
+            let (called, consumed) = consumed_of(
+                vec![offset(base, 1), offset(base, 2)].into_iter(),
+                offset(base, 3),
+            );
+            println!("nested {called} {consumed}");
+        }
+        held.0
+    }
+}
+
+fn interleaved_crossings() {
+    println!(
+        "{:?}",
+        consumed_of(
+            vec![loud(180, None), loud(181, None)].into_iter(),
+            loud(182, Some(190))
+        )
+    );
+}
+
 pub fn main() {
     bounded_views();
     made_views();
@@ -1209,5 +1291,6 @@ pub fn main() {
     unhanded_bounds();
     gathered_objects();
     composed_objects();
+    interleaved_crossings();
     println!("end");
 }
