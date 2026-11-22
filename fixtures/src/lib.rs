@@ -388,6 +388,7 @@ pub mod associated_name_collision;
 pub mod associated_object_requirements;
 pub mod associated_open_items;
 pub mod associated_open_projections;
+pub mod associated_refixed_objects;
 pub mod associated_shaped_bounds;
 pub mod associated_standard_bounds;
 pub mod associated_through_parameters;
