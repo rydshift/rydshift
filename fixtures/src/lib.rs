@@ -373,6 +373,7 @@ pub mod array_from_fn;
 pub mod assignment_order;
 pub mod associated_bounded_objects;
 pub mod associated_constant_records;
+pub mod associated_contained_objects;
 pub mod associated_crate_bounds;
 pub mod associated_default_bounds;
 pub mod associated_default_records;
