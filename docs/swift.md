@@ -904,7 +904,8 @@ where generic code holds it, in a protocol's requirement and where a bound in sc
 trait: the impl's witness gives its glue and the witness of each of its bounds at the type's
 arguments, generic at them, their glue and the witnesses of the bounds the type declares of
 them, which name the trait's parameters as each side names them (the protocol its associated
-types, the impl what it gives the trait, an enum the impl's witness's), and an enum beside the
+types, the impl what it gives the trait, an enum the impl's witness's), and the kind of each
+layout the impl's proofs need of them, which the use hands (`Required<index>`), and an enum beside the
 protocol forwards to it (`traits/erased_associated/`). For a trait of the standard library's the
 enum is the runtime's erased witness of it (`Erased<Trait>` of `<Trait>Witness`,
 `lang/erased/`), declaring each associated type of the protocol as the bound fixes it and `Any`

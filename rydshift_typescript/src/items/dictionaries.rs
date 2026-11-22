@@ -433,14 +433,21 @@ impl<'a> TsCodegen<'_, 'a> {
                         TraitId::User(symbol) => self.user_dictionary_type(symbol, &selected),
                         TraitId::Std(_) => self.std_dictionary_type(&selected),
                     };
-                    // A type generic over parameters of its own is a record of their records.
-                    let own = self.associated_own_dictionaries(associated, 0, &|own| {
-                        substitute_trait_ref(own, trait_item, bound)
-                    });
-                    let ty = if own.is_empty() {
+                    // A type generic over parameters of its own is a record of their records,
+                    // and of the layouts and codecs its impl's proofs need of them.
+                    let mut params: Vec<_> = self
+                        .associated_own_dictionaries(associated, 0, &|own| {
+                            substitute_trait_ref(own, trait_item, bound)
+                        })
+                        .into_iter()
+                        .map(|(_, parameter)| parameter)
+                        .collect();
+                    params.extend(self.associated_required_parameters(associated, &|written| {
+                        substitute_trait_type(written, trait_item, bound)
+                    }));
+                    let ty = if params.is_empty() {
                         ty
                     } else {
-                        let params = own.into_iter().map(|(_, parameter)| parameter).collect();
                         self.js.ty_function(params, ty)
                     };
                     Some((name, ty, true))

@@ -59,8 +59,12 @@ them, as are any layouts a destructor needs. A hash map reads the size of its en
 as std's does, so where nothing can hand it that need is `Unknown`, as is one composed of atoms
 where any atom's is, and the map grows as for entries of four bytes or more. The proofs of the
 bounds of an associated type generic over parameters of its own, which its impl's record holds,
-are handed nothing of what those parameters build: what only growth reads is `Unknown` there, and
-a layout or codec that must be handed is an error (`layouts/needs.rs`, `layouts/codecs.rs`).
+need what those parameters build as a trait's method needs what its own type parameters build:
+the type's declaration requires it, in its generics, of each use of a bound of the type, whose
+proof hands it to the record's member of the bound, and the impl's proofs compose it with what
+the record holds of the impl's parameters (`layouts/associated.rs`). A part built of both those
+parameters and an impl's parameter that no trait argument names, which neither knows whole, is an
+error.
 
 ## Cleanup aborts as Rust's does
 

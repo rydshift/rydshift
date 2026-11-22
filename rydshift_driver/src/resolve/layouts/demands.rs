@@ -67,11 +67,13 @@ impl<'tcx> Resolver<'tcx> {
     ) -> LayoutSite {
         let mut demands = self.layout_demands.borrow_mut();
         let index = demands.demands.len();
+        let associated = demands.proving;
         demands.demands.push(Demand {
             owner: self.tcx.typeck_root_def_id(owner),
             span,
             kind,
             need,
+            associated,
         });
         LayoutSite {
             krate: local_crate_key(self.tcx),

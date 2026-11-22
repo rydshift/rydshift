@@ -1,20 +1,24 @@
 //! Covers: fixtures::associated_default_records, fixtures::associated_through_parameters,
 //! fixtures::associated_standard_bounds, fixtures::associated_held_projections,
-//! fixtures::associated_iterated_bounds, fixtures::associated_crate_bounds.
+//! fixtures::associated_iterated_bounds, fixtures::associated_crate_bounds,
+//! fixtures::associated_laid_bounds.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
 //! takes the trait's default and of one that writes its own, by the standard library's traits
 //! beyond cloning and formatting too (`standard.rs`), by the iterator traits (`iterated.rs`) and by a
 //! trait of the crate's whose methods fix their bounds by its associated type and take it inside
-//! types of the crate's (`crated.rs`), and one held by a type generic code holds as the impl of a
-//! bound of a parameter holds its `Self` (`held.rs`).
+//! types of the crate's (`crated.rs`), one held by a type generic code holds as the impl of a
+//! bound of a parameter holds its `Self` (`held.rs`), and those whose impls' proofs of their
+//! bounds read the layouts of what the type's own parameters build, which each use of a bound
+//! hands (`laid.rs`).
 
 use std::fmt::Debug;
 
 mod crated;
 mod held;
 mod iterated;
+mod laid;
 mod standard;
 
 trait Labelled<Tag: Clone + Debug> {
@@ -97,6 +101,7 @@ pub fn main() {
     held::held_projections();
     iterated::iterated_bounds();
     crated::crate_bounds();
+    laid::laid_bounds();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];

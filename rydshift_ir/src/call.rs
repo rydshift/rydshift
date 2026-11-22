@@ -234,6 +234,7 @@ impl Proof {
                 bound_index,
                 supertraits,
                 own,
+                layouts,
             } => ProofSource::AssociatedTypeBound {
                 source: Box::new(source.map_types(replace)),
                 associated: associated.clone(),
@@ -243,6 +244,7 @@ impl Proof {
                     .iter()
                     .map(|proof| proof.as_ref().map(|proof| proof.map_types(replace)))
                     .collect(),
+                layouts: *layouts,
             },
             other @ (ProofSource::Local(_)
             | ProofSource::Standard
@@ -352,6 +354,10 @@ pub enum ProofSource {
         /// none for a marker: what the record's member of a type generic over parameters of its
         /// own is handed.
         own: Vec<Option<Proof>>,
+        /// What the use hands the record's member of a type generic over parameters of its own
+        /// of the layouts and the codecs the impl's proofs of the type's bounds need of them, the
+        /// type's requirements (`Layouts::requirements`, `Layouts::codecs`).
+        layouts: Option<super::layout::LayoutSite>,
     },
     Vtable {
         supertraits: Vec<TraitId>,

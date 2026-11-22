@@ -15,7 +15,8 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::ProofCx;
 use crate::resolve::Resolver;
-use crate::resolve::items::associated_type_id;
+use crate::resolve::items::{associated_type_id, generic_over_values};
+use crate::resolve::layouts::DemandKind;
 use crate::resolve::paths::std_key;
 use crate::resolve::selection::type_key;
 
@@ -41,12 +42,27 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             let Some(supertraits) = self.supertrait_steps(clause, selected, span) else {
                 continue;
             };
+            // What the impl's proofs of the type's bounds need of its own parameters, the use
+            // hands the record's member of the bound (`layouts/associated.rs`).
+            let layouts = (self.resolver.is_user(associated_def)
+                && generic_over_values(tcx, associated_def))
+            .then(|| {
+                self.resolver.layout_site(
+                    self.owner,
+                    span,
+                    DemandKind::Requirement {
+                        method: associated_def,
+                        arguments: alias.args,
+                    },
+                )
+            });
             return Some(ProofSource::AssociatedTypeBound {
                 source: Box::new(self.selected_proof(parent, span)),
                 associated,
                 bound_index,
                 supertraits,
                 own: self.associated_own_proofs(associated_def, alias.args, span),
+                layouts,
             });
         }
         None
@@ -325,81 +341,6 @@ pub(in crate::resolve) fn associated_item_projections(
                 projection: resolver.resolve_type(projected, span),
                 value: resolver.resolve_type(value, span),
             })
-        })
-        .collect()
-}
-
-pub(in crate::resolve) fn associated_value_proofs(
-    resolver: &Resolver<'_>,
-    impl_id: LocalDefId,
-    associated_declaration: DefId,
-    impl_associated: LocalDefId,
-    span: Span,
-) -> Vec<Proof> {
-    let tcx = resolver.tcx;
-    let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
-        return Vec::new();
-    };
-    let trait_ref = trait_ref.instantiate_identity().skip_normalization();
-    let concrete = tcx
-        .type_of(impl_associated)
-        .instantiate_identity()
-        .skip_normalization();
-    // The declaration's bounds are of the trait's arguments and, where it is generic, its own:
-    // the impl's item's own parameters, after the trait's.
-    let args = GenericArgs::identity_for_item(tcx, impl_associated).rebase_onto(
-        tcx,
-        impl_id.to_def_id(),
-        trait_ref.args,
-    );
-    associated_concrete_proofs(
-        resolver,
-        impl_id,
-        associated_declaration,
-        args,
-        concrete,
-        span,
-    )
-}
-
-/// Proofs of the bounds on an associated type an impl takes from its trait's default.
-pub(in crate::resolve) fn associated_default_proofs<'tcx>(
-    resolver: &Resolver<'tcx>,
-    impl_id: LocalDefId,
-    associated_declaration: DefId,
-    args: GenericArgsRef<'tcx>,
-    concrete: Ty<'tcx>,
-    span: Span,
-) -> Vec<Proof> {
-    associated_concrete_proofs(
-        resolver,
-        impl_id,
-        associated_declaration,
-        args,
-        concrete,
-        span,
-    )
-}
-
-fn associated_concrete_proofs<'tcx>(
-    resolver: &Resolver<'tcx>,
-    impl_id: LocalDefId,
-    associated_declaration: DefId,
-    args: GenericArgsRef<'tcx>,
-    concrete: Ty<'tcx>,
-    span: Span,
-) -> Vec<Proof> {
-    let tcx = resolver.tcx;
-    let cx = ProofCx::associated_value(resolver, impl_id, associated_declaration, args);
-    cx.associated_runtime_clauses(associated_declaration, args)
-        .into_iter()
-        .map(|(_, bound, bound_span)| {
-            let proof_span = if bound_span.is_dummy() {
-                span
-            } else {
-                bound_span
-            };
-            cx.selected_proof(bound.with_replaced_self_ty(tcx, concrete), proof_span)
         })
         .collect()
 }

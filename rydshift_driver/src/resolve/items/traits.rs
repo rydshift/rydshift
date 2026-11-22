@@ -16,9 +16,12 @@ use rydshift_ir::std_item::traits::supertrait_projection;
 use rydshift_ir::types::StdAssociatedType;
 
 use super::super::Resolver;
+use super::super::body::proofs::associated_own::{
+    associated_default_proofs, associated_value_proofs,
+};
 use super::super::body::proofs::bounds::{
-    associated_default_proofs, associated_item_bounds, associated_item_projections,
-    associated_value_proofs, trait_bound_proofs, trait_record_supertraits,
+    associated_item_bounds, associated_item_projections, trait_bound_proofs,
+    trait_record_supertraits,
 };
 use super::super::body::proofs::copy_parts::copy_impl_parts;
 use super::associated_type_id;
@@ -382,7 +385,7 @@ fn own_params(resolver: &Resolver<'_>, def_id: DefId) -> Vec<GenericParam> {
 
 /// Whether the associated type `def_id` is generic over a type or a constant of its own. One
 /// generic only over lifetimes is one type once they are erased.
-fn generic_over_values(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
+pub(in crate::resolve) fn generic_over_values(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
     tcx.generics_of(def_id)
         .own_params
         .iter()

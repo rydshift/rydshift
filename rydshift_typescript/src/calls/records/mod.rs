@@ -102,6 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 bound_index,
                 ref supertraits,
                 ref own,
+                layouts,
             } => {
                 let declared = match source.trait_ref.trait_id {
                     // What `into_iter` makes is an iterator, whose record the dictionary keeps.
@@ -148,7 +149,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     return None;
                 };
                 let record = self.js.member(self.trait_record(source, span)?, &member);
-                let record = self.own_records_handed(source, associated, own, record, span)?;
+                let record =
+                    self.own_records_handed(source, (associated, own, layouts), record, span)?;
                 return self.supertrait_record(record, supertraits, span);
             }
             ProofSource::Vtable { ref supertraits } => {

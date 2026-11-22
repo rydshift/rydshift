@@ -70,6 +70,21 @@ fn codec_callee<'tcx>(kind: &DemandKind<'tcx>) -> Option<(DefId, GenericArgsRef<
     }
 }
 
+impl<'tcx> Resolver<'tcx> {
+    /// The atom of `ty`, which a site of `demand` hands the codec of, built of the own parameters
+    /// of the associated type a bound of which the site proves and of its impl's that no use of
+    /// the bound can name.
+    fn mixed_codec_atom(&self, demand: &Demand<'tcx>, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        codec_atoms(ty).into_iter().find(|atom| {
+            self.past_owner(demand.owner, *atom)
+                && demand
+                    .associated
+                    .and_then(|proved| self.to_declaration(demand.owner, proved, *atom))
+                    .is_none()
+        })
+    }
+}
+
 /// Whether a call of the standard library's method at `path` from the program hands the codecs
 /// an impl's own needs of what the method's type parameters build; any other standard method's
 /// impl holds handles in their place.
@@ -151,11 +166,21 @@ impl<'tcx> Resolver<'tcx> {
                 for need in callee_needs {
                     let handed = self.codec_at(need, arguments, demand.owner);
                     for atom in codec_atoms(handed) {
-                        // Reported where the codecs settle.
-                        if self.past_owner(demand.owner, atom) {
+                        if !self.past_owner(demand.owner, atom) {
+                            changed |= add_need(&mut needs, demand.owner, atom);
                             continue;
                         }
-                        changed |= add_need(&mut needs, demand.owner, atom);
+                        // Built of an associated type's own parameters, a bound of which the
+                        // site proves: each use of the bound hands it, and one of the impl's too
+                        // is reported where the codecs settle.
+                        let required = demand.associated.and_then(|proved| {
+                            proved.declaration.is_local().then_some(())?;
+                            self.to_declaration(demand.owner, proved, atom)
+                                .map(|moved| (proved.declaration, moved))
+                        });
+                        if let Some((declaration, moved)) = required {
+                            changed |= add_need(&mut needs, declaration, moved);
+                        }
                     }
                 }
             }
@@ -400,12 +425,12 @@ impl<'tcx> Resolver<'tcx> {
             let mut handed = Vec::new();
             for need in callee_needs {
                 let ty = self.codec_at(need, arguments, demand.owner);
-                if self.past_owner(demand.owner, ty) {
+                if let Some(mixed) = self.mixed_codec_atom(demand, ty) {
                     self.error_in(
                         demand.owner,
                         demand.span,
                         format!(
-                            "rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `{ty}`, built of them, which nothing hands the bound's record"
+                            "rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `{mixed}`, built of those parameters and of the impl's own, which neither the impl's record nor a use of the bound knows whole"
                         ),
                     );
                     continue;
@@ -420,12 +445,8 @@ impl<'tcx> Resolver<'tcx> {
                     .extend(KEPT.iter().filter_map(|kept| {
                         self.try_prove_in(demand.owner, *kept, ty, demand.span)
                     }));
-                let declaration = self.declaring(demand.owner);
-                handed.push(CodecArgument {
-                    ty: self.resolve_type(ty, demand.span),
-                    proofs,
-                });
-                drop(declaration);
+                let ty = self.resolving_demand(demand, || self.resolve_type(ty, demand.span));
+                handed.push(CodecArgument { ty, proofs });
             }
             layouts.codec_sites.insert(index, handed);
         }

@@ -3,6 +3,7 @@
 //! declarations, since what the modules call is only there in a browser.
 
 pub mod adapted_workers;
+pub mod associated_workers;
 pub mod callback_dictionaries;
 pub mod canvas;
 pub mod chars;

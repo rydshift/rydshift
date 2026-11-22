@@ -256,7 +256,9 @@ impl<'tcx> Resolver<'tcx> {
         })
     }
 
-    /// The need of `owner` that holds the atom `atom`.
+    /// The need of `owner` that holds the atom `atom`, or, built of the own parameters of an
+    /// associated type a bound of which the site being settled proves, what each use of the bound
+    /// hands of it (`associated.rs`).
     pub(super) fn atom_need(
         &self,
         owner: DefId,
@@ -264,15 +266,21 @@ impl<'tcx> Resolver<'tcx> {
         needs: &Needs<'tcx>,
         span: Span,
     ) -> Option<ArgumentLayout> {
-        let position = needs.get(&owner).and_then(|needed| {
-            needed
-                .iter()
-                .position(|need: &LayoutNeed<'tcx>| need.ty == atom)
-        });
-        if position.is_none() {
+        let held = match self.scoped_requirement(owner, atom) {
+            Some(required) => required.map(ArgumentLayout::Requirement),
+            None => needs
+                .get(&owner)
+                .and_then(|needed| {
+                    needed
+                        .iter()
+                        .position(|need: &LayoutNeed<'tcx>| need.ty == atom)
+                })
+                .map(ArgumentLayout::Need),
+        };
+        if held.is_none() {
             self.error_in(owner, span, "rydshift: a layout its item is not handed");
         }
-        position.map(ArgumentLayout::Need)
+        held
     }
 
     /// Whether `ty` is `Copy`, or `Freeze`: always, never, or where each of the atoms it holds

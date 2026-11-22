@@ -6,7 +6,7 @@ use std::cell::Cell;
 
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
-    Clause, EarlyBinder, GenericArgs, GenericArgsRef, ParamEnv, TypingEnv, TypingMode,
+    Clause, EarlyBinder, GenericArgs, GenericArgsRef, ParamEnv, Ty, TypingEnv, TypingMode,
 };
 use rustc_span::Span;
 use rustc_type_ir::elaborate::elaborate;
@@ -14,6 +14,7 @@ use rydshift_ir::call::{Proof, TraitId};
 
 use super::ProofCx;
 use crate::resolve::Resolver;
+use crate::resolve::layouts::ProvedAssociated;
 
 /// The trait clauses `associated`, an associated type, declares of its own parameters, with the
 /// records they imply, at `args`: one for each of its declaration's `own_bounds`, in that order.
@@ -112,4 +113,87 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             })
             .collect()
     }
+}
+
+/// Proofs of the bounds on an associated type an impl gives its value.
+pub(in crate::resolve) fn associated_value_proofs(
+    resolver: &Resolver<'_>,
+    impl_id: LocalDefId,
+    associated_declaration: DefId,
+    impl_associated: LocalDefId,
+    span: Span,
+) -> Vec<Proof> {
+    let tcx = resolver.tcx;
+    let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
+        return Vec::new();
+    };
+    let trait_ref = trait_ref.instantiate_identity().skip_normalization();
+    let concrete = tcx
+        .type_of(impl_associated)
+        .instantiate_identity()
+        .skip_normalization();
+    // The declaration's bounds are of the trait's arguments and, where it is generic, its own:
+    // the impl's item's own parameters, after the trait's.
+    let args = GenericArgs::identity_for_item(tcx, impl_associated).rebase_onto(
+        tcx,
+        impl_id.to_def_id(),
+        trait_ref.args,
+    );
+    associated_concrete_proofs(
+        resolver,
+        (impl_id, Some(impl_associated.to_def_id())),
+        associated_declaration,
+        args,
+        concrete,
+        span,
+    )
+}
+
+/// Proofs of the bounds on an associated type an impl takes from its trait's default.
+pub(in crate::resolve) fn associated_default_proofs<'tcx>(
+    resolver: &Resolver<'tcx>,
+    impl_id: LocalDefId,
+    associated_declaration: DefId,
+    args: GenericArgsRef<'tcx>,
+    concrete: Ty<'tcx>,
+    span: Span,
+) -> Vec<Proof> {
+    associated_concrete_proofs(
+        resolver,
+        (impl_id, None),
+        associated_declaration,
+        args,
+        concrete,
+        span,
+    )
+}
+
+/// The proofs of the bounds of `associated_declaration` at `concrete`, in the impl `impl_id`,
+/// whose item `value` gives the type its value, or none where the impl takes the default.
+fn associated_concrete_proofs<'tcx>(
+    resolver: &Resolver<'tcx>,
+    (impl_id, value): (LocalDefId, Option<DefId>),
+    associated_declaration: DefId,
+    args: GenericArgsRef<'tcx>,
+    concrete: Ty<'tcx>,
+    span: Span,
+) -> Vec<Proof> {
+    let tcx = resolver.tcx;
+    // What their sites demand of the type's own parameters each use of the bound hands.
+    let _proving = resolver.proving(ProvedAssociated {
+        declaration: associated_declaration,
+        value,
+    });
+    let cx = ProofCx::associated_value(resolver, impl_id, associated_declaration, args);
+    cx.associated_runtime_clauses(associated_declaration, args)
+        .into_iter()
+        .map(|(_, bound, bound_span)| {
+            let proof_span = if bound_span.is_dummy() {
+                span
+            } else {
+                bound_span
+            };
+            cx.selected_proof(bound.with_replaced_self_ty(tcx, concrete), proof_span)
+        })
+        .collect()
 }

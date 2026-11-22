@@ -195,8 +195,19 @@ pub fn keyed(scope: &Global) -> u64 {
 }
 
 // The impl that proves a bound of an associated type generic over a parameter of its own spawns
-// a worker whose messages that parameter chooses: generic code that reads the bound's record
-// knows it, and the record is handed neither its layout nor its codec.
+// a worker whose messages are a projection of a parameter of the impl's, which no trait argument
+// names, at that own parameter: the impl's record knows the one and a use of the bound the other,
+// and neither knows the type whole.
+pub trait Shaped {
+    type Out<Item>;
+}
+
+pub struct Same;
+
+impl Shaped for Same {
+    type Out<Item> = Item;
+}
+
 pub trait Started {
     fn start(&self, scope: &Global);
 }
@@ -211,22 +222,26 @@ impl<Message> Started for Starter<Message> {
 
 pub trait Starting {
     type Start<Message>: Started;
-    //~^ ERROR rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the layout of `Message`, built of them, which nothing hands the bound's record
-    //~^^ ERROR rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `Message`, built of them, which nothing hands the bound's record
+    //~^ ERROR rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the layout of `<Shape as Shaped>::Out<Message>`, built of those parameters and of the impl's own, which neither the impl's record nor a use of the bound knows whole
+    //~^^ ERROR rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `<Shape as Shaped>::Out<Message>`, built of those parameters and of the impl's own, which neither the impl's record nor a use of the bound knows whole
 
     fn starter<Message>(&self) -> Self::Start<Message>;
 }
 
-pub struct Starters;
+pub struct Shaping<Shape>(std::marker::PhantomData<Shape>);
 
-impl Starting for Starters {
-    type Start<Message> = Starter<Message>;
+impl<Shape: Shaped> Starting for Shaping<Shape> {
+    type Start<Message> = Starter<<Shape as Shaped>::Out<Message>>;
 
-    fn starter<Message>(&self) -> Starter<Message> {
+    fn starter<Message>(&self) -> Starter<<Shape as Shaped>::Out<Message>> {
         Starter(std::marker::PhantomData)
     }
 }
 
 pub fn started<Starts: Starting>(starting: &Starts, scope: &Global) {
     starting.starter::<u8>().start(scope);
+}
+
+pub fn shaped(scope: &Global) {
+    started(&Shaping::<Same>(std::marker::PhantomData), scope);
 }

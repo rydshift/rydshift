@@ -3,15 +3,15 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::TraitRef;
-use rydshift_ir::item::Impl;
+use rydshift_ir::generics::{GenericParam, TraitRef};
+use rydshift_ir::item::{AssociatedTypeDeclaration, AssociatedTypeValue, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
-use crate::items::substitutions::substitute_trait_ref;
+use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::records::RecordParameter;
@@ -19,7 +19,7 @@ use crate::runtime::trait_records::TraitMethod;
 use crate::types::held_as_runtime_hasher;
 use crate::{BoundDictionary, TsCodegen};
 
-impl<'a> TsCodegen<'_, 'a> {
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// Adds to `properties` what the record of `implementation` holds beside its methods.
     pub(super) fn record_extras(
         &self,
@@ -94,6 +94,18 @@ impl<'a> TsCodegen<'_, 'a> {
             // are handed past the impl's, to each member of a bound of the type.
             let first = implementation.generics.bounds.len();
             let own = self.associated_own_parameters(trait_ref, &associated.id, first, span)?;
+            // So are the layouts and codecs the impl's proofs of its bounds need of them, which
+            // each use of a bound hands (`Layouts::requirements`, `Layouts::codecs`).
+            let written = |ty: &Type| self.associated_value_type(trait_ref, associated, ty);
+            let codecs = self.associated_value_codecs(&associated.id, &written);
+            let outer_codecs: Vec<_> = codecs
+                .iter()
+                .map(|(ty, name)| {
+                    self.parameter_codecs
+                        .borrow_mut()
+                        .insert(ty.clone(), name.clone())
+                })
+                .collect();
             for (place, parameter) in &own {
                 self.proof_dictionaries.borrow_mut().insert(
                     first.saturating_add(*place),
@@ -130,12 +142,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 if !supertraits.is_empty() {
                     record = self.js.object_with_spread(record, supertraits);
                 }
-                if !own.is_empty() {
-                    let params = self
-                        .associated_own_parameters(trait_ref, &associated.id, first, span)?
-                        .into_iter()
-                        .map(|(_, parameter)| parameter)
-                        .collect();
+                let mut params: Vec<_> = self
+                    .associated_own_parameters(trait_ref, &associated.id, first, span)?
+                    .into_iter()
+                    .map(|(_, parameter)| parameter)
+                    .collect();
+                if let Some(declaration) = self.associated_declaration_of(trait_ref, &associated.id)
+                {
+                    params.extend(self.associated_required_parameters(declaration, &written));
+                }
+                if !params.is_empty() {
                     record = self.js.arrow_expr(params, record);
                 }
                 let member = self.associated_bound_member_name(&associated.id, bound_index)?;
@@ -154,6 +170,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.proof_dictionaries
                     .borrow_mut()
                     .remove(&first.saturating_add(*place));
+            }
+            for ((ty, _), outer) in codecs.into_iter().zip(outer_codecs) {
+                let mut held = self.parameter_codecs.borrow_mut();
+                match outer {
+                    Some(outer) => held.insert(ty, outer),
+                    None => held.remove(&ty),
+                };
             }
         }
         for (index, supertrait) in runtime_supertraits.iter().enumerate() {
@@ -205,5 +228,64 @@ impl<'a> TsCodegen<'_, 'a> {
                 substitute_trait_ref(bound, trait_item, trait_ref)
             }),
         )
+    }
+
+    /// The declaration of the associated type `id` of `trait_ref`'s trait, where it is a trait of
+    /// the crate's.
+    fn associated_declaration_of(
+        &self,
+        trait_ref: &TraitRef,
+        id: &AssociatedTypeId,
+    ) -> Option<&'ir AssociatedTypeDeclaration> {
+        self.index
+            .user_trait(trait_ref.trait_id)?
+            .associated_types
+            .iter()
+            .find(|declared| declared.id == *id)
+    }
+
+    /// `ty`, of the generics of the declaration of `value`'s associated type, as the record of
+    /// the impl of `trait_ref` writes it where it gives the type its value: the trait's parameters
+    /// as the impl gives them, the type's own as the impl's value names them.
+    fn associated_value_type(
+        &self,
+        trait_ref: &TraitRef,
+        value: &AssociatedTypeValue,
+        ty: &Type,
+    ) -> Type {
+        let Some(trait_item) = self.index.user_trait(trait_ref.trait_id) else {
+            return ty.clone();
+        };
+        let Some(declaration) = self.associated_declaration_of(trait_ref, &value.id) else {
+            return ty.clone();
+        };
+        let own = ty.with_arguments(&|parameter| {
+            let position = declaration
+                .own_params
+                .iter()
+                .position(|declared| declared.id == *parameter)?;
+            value.own_params.get(position).map(GenericParam::argument)
+        });
+        substitute_trait_type(&own, trait_item, trait_ref)
+    }
+
+    /// The codec each use of a bound of the associated type `id` hands the record's member of it,
+    /// with the type it is of as `written` writes it and the parameter it is handed as.
+    fn associated_value_codecs(
+        &self,
+        id: &AssociatedTypeId,
+        written: &dyn Fn(&Type) -> Type,
+    ) -> Vec<(Type, String)> {
+        let AssociatedTypeId::User(symbol) = id else {
+            return Vec::new();
+        };
+        self.krate
+            .layouts_of(symbol.krate)
+            .map(|layouts| layouts.codecs(*symbol).to_vec())
+            .unwrap_or_default()
+            .iter()
+            .enumerate()
+            .map(|(index, ty)| (written(ty), Positional::RequiredCodec.name(index)))
+            .collect()
     }
 }

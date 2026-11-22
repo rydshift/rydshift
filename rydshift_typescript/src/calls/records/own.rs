@@ -1,8 +1,10 @@
 //! The record of a bound of an associated type generic over parameters of its own, made of the
-//! records of the bounds the type declares of them, which a use of it hands.
+//! records of the bounds the type declares of them, and of the layouts and codecs its impl's
+//! proofs need of them, which a use of it hands.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::AssociatedTypeId;
 
@@ -11,12 +13,12 @@ use super::super::super::TsCodegen;
 impl<'a> TsCodegen<'_, 'a> {
     /// `member`, the member of the record `source` proves of a bound of `associated`, handed the
     /// record of each of `own`, the proofs of the bounds the type declares of its own
-    /// parameters, that has a dictionary: the member itself where none has.
+    /// parameters, that has a dictionary, then what the site `layouts` hands of the layouts and
+    /// the codecs the impl's proofs need of them: the member itself where it is handed none.
     pub(super) fn own_records_handed(
         &self,
         source: &Proof,
-        associated: &AssociatedTypeId,
-        own: &[Option<Proof>],
+        (associated, own, layouts): (&AssociatedTypeId, &[Option<Proof>], Option<LayoutSite>),
         member: JsExpression<'a>,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
@@ -36,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error(span, "rydshift: this associated type bound is not declared");
             return None;
         };
-        let handed = declaration
+        let mut handed = declaration
             .own_bounds
             .iter()
             .enumerate()
@@ -52,6 +54,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             })
             .collect::<Option<Vec<_>>>()?;
+        handed.extend(self.site_layouts(layouts, span));
+        handed.extend(self.site_codecs(layouts, span));
         if handed.is_empty() {
             return Some(member);
         }

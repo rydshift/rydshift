@@ -1,6 +1,6 @@
 //! Selection of the implementation evidence carried by calls.
 
-mod associated_own;
+pub(in crate::resolve) mod associated_own;
 pub(in crate::resolve) mod bounds;
 mod collections;
 mod copies;

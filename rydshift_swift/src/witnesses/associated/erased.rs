@@ -6,6 +6,7 @@
 use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericArgument, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
@@ -28,6 +29,7 @@ impl SwiftCodegen<'_> {
             bound_index,
             supertraits,
             own,
+            layouts,
         } = &proof.source
         else {
             self.error(
@@ -40,7 +42,7 @@ impl SwiftCodegen<'_> {
             source,
             (associated, *bound_index),
             &proof.trait_ref.self_ty,
-            own,
+            (own, *layouts),
             span,
         )? {
             // An erased witness names the witness of each supertrait as the protocol it meets
@@ -213,14 +215,15 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the bound at `position` of `associated`, of the trait `source` proves, at
-    /// the own arguments `projected` gives it, of which `own` proves the bounds the type declares:
-    /// none where the type is not generic over parameters of its own.
+    /// the own arguments `projected` gives it, of which `own` proves the bounds the type declares,
+    /// handed what the site `layouts` hands of the layouts the impl's proofs need of them: none
+    /// where the type is not generic over parameters of its own.
     pub(crate) fn erased_bound_witness(
         &self,
         source: &Proof,
         (associated, position): (&AssociatedTypeId, usize),
         projected: &Type,
-        own: &[Option<Proof>],
+        (own, layouts): (&[Option<Proof>], Option<LayoutSite>),
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
         let Type::Projection { trait_ref, .. } = projected else {
@@ -258,6 +261,7 @@ impl SwiftCodegen<'_> {
             };
             arguments.push(self.witness_type(proof, span)?);
         }
+        arguments.extend(self.handed_kinds(layouts, &self.erased_required(declaration), span)?);
         Some(Some(SwiftType::Named { path, arguments }))
     }
 }

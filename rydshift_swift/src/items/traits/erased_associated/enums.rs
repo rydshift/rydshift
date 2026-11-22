@@ -72,7 +72,7 @@ impl SwiftCodegen<'_> {
                         member: ERASED,
                         through: None,
                     };
-                    let witnesses = self.erased_witnesses(&generics, 0, false, place)?;
+                    let witnesses = self.erased_witnesses(&generics, 0, None, place)?;
                     Some(erased_enum(
                         protocol,
                         witness,
@@ -95,7 +95,12 @@ impl SwiftCodegen<'_> {
                     };
                     let shape = erasure(bound.trait_id);
                     enums.extend(self.erased_scoped(trait_item, &generics, place, |witness| {
-                        let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
+                        let witnesses = self.erased_witnesses(
+                            &generics,
+                            0,
+                            Some(&self.erased_required(declaration)),
+                            place,
+                        )?;
                         let requirement = erased_bound_requirement(&name, position);
                         let name = erased_bound_enum(protocol, &name, position);
                         // A trait of the standard library's has the runtime's erased witness, and one
@@ -201,7 +206,12 @@ impl SwiftCodegen<'_> {
         let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
         let shared = format!("{protocol}_{name}_Iterated");
         let declared = self.erased_scoped(trait_item, &generics, place, |witness| {
-            let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
+            let witnesses = self.erased_witnesses(
+                &generics,
+                0,
+                Some(&self.erased_required(declaration)),
+                place,
+            )?;
             let item = self
                 .erased_fixed(declaration, bound, place)?
                 .into_iter()

@@ -18,7 +18,7 @@ use rydshift_ir::generics::{
 };
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::glues::drop_glue_parameter;
@@ -154,14 +154,16 @@ impl SwiftCodegen<'_> {
     }
 
     /// What a requirement of such a type is generic at and handed, for `generics`: each own type
-    /// parameter, its glue, the kind of each own constant, and, where `bounded`, the witness of
-    /// each bound of them, the first at `offset`. A bound that names the trait's parameters names
-    /// them as the scope does.
+    /// parameter, its glue, the kind of each own constant, and, where `bounded` is the type's
+    /// requirement of layouts (`Layouts::requirements`), the witness of each bound of them, the
+    /// first at `offset`, then each layout its impl's proofs of its bounds need of them, which a
+    /// use of the bound hands. A bound that names the trait's parameters names them as the scope
+    /// does.
     pub(crate) fn erased_witnesses(
         &self,
         generics: &Generics,
         offset: usize,
-        bounded: bool,
+        bounded: Option<&[bool]>,
         place: SpanId,
     ) -> Option<Witnesses> {
         let mut witnesses = self.type_parameters(generics);
@@ -189,8 +191,11 @@ impl SwiftCodegen<'_> {
                 });
             }
         }
-        if bounded {
+        if let Some(required) = bounded {
             self.bound_witnesses(generics, offset, place, &mut witnesses)?;
+            let (kinds, layouts) = Self::required_params(required);
+            witnesses.generics.extend(kinds);
+            witnesses.params.extend(layouts);
         }
         Some(witnesses)
     }
@@ -239,22 +244,32 @@ impl SwiftCodegen<'_> {
     ) -> Option<Vec<Declaration>> {
         let mut requirements = vec![Self::erased_requirement(
             erased_glue_requirement(name),
-            self.erased_witnesses(generics, 0, false, place)?,
+            self.erased_witnesses(generics, 0, None, place)?,
             Runtime::DropGlue.ty(Vec::new()),
             None,
         )];
+        let required = self.erased_required(declaration);
         for (position, bound) in declaration.bounds.iter().enumerate() {
             let Some(protocol) = self.erased_bound_protocol(bound, place)? else {
                 continue;
             };
             requirements.push(Self::erased_requirement(
                 erased_bound_requirement(name, position),
-                self.erased_witnesses(generics, 0, true, place)?,
+                self.erased_witnesses(generics, 0, Some(&required), place)?,
                 protocol,
                 None,
             ));
         }
         Some(requirements)
+    }
+
+    /// The layouts each use of a bound of `declaration` hands the impl's witness of it, which the
+    /// impl's proofs of the type's bounds need of its own parameters.
+    pub(crate) fn erased_required(&self, declaration: &AssociatedTypeDeclaration) -> Vec<bool> {
+        match declaration.id {
+            AssociatedTypeId::User(symbol) => self.required_layouts(symbol),
+            AssociatedTypeId::Std(_) => Vec::new(),
+        }
     }
 
     /// The witness protocol of `bound`, a bound of such a type, where generic code is handed a

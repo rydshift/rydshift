@@ -59,6 +59,35 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect()
     }
 
+    /// The parameters a record's member of a bound of `declaration`, a type generic over
+    /// parameters of its own, takes past its dictionaries for what each use of the bound hands of
+    /// the layouts and the codecs the impl's proofs of the type's bounds need of those parameters
+    /// (`Layouts::requirements`, `Layouts::codecs`), each codec's type as `at` writes it.
+    pub(crate) fn associated_required_parameters(
+        &self,
+        declaration: &AssociatedTypeDeclaration,
+        at: &dyn Fn(&Type) -> Type,
+    ) -> Vec<JsParam<'a>> {
+        let AssociatedTypeId::User(symbol) = declaration.id else {
+            return Vec::new();
+        };
+        let mut params = self.bind_required(&self.required_layouts(symbol));
+        params.extend(self.required_codecs(symbol, at));
+        params
+    }
+
+    /// Whether a record's member of a bound of `declaration` is a function of what a use of the
+    /// bound hands: the records of the bounds it declares of its own parameters, and the layouts
+    /// and codecs the impl's proofs need of them.
+    pub(crate) fn associated_member_handed(&self, declaration: &AssociatedTypeDeclaration) -> bool {
+        !self
+            .associated_own_dictionaries(declaration, 0, &Clone::clone)
+            .is_empty()
+            || !self
+                .associated_required_parameters(declaration, &Clone::clone)
+                .is_empty()
+    }
+
     pub(crate) fn associated_bound_member_name(
         &self,
         associated: &AssociatedTypeId,

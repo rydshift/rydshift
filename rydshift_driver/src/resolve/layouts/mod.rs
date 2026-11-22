@@ -4,6 +4,7 @@
 //! that its sites demand, and each site hands on what it demands: the layout, where the type is
 //! known, and one of what its item needs otherwise.
 
+mod associated;
 pub(in crate::resolve) mod codecs;
 mod composed;
 mod concrete;
@@ -17,6 +18,7 @@ mod records;
 mod requirements;
 
 use rustc_data_structures::fx::FxHashMap;
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgKind, GenericArgsRef, Ty, TypeVisitableExt};
 use rustc_span::Span;
@@ -25,6 +27,8 @@ use rydshift_ir::link::{NeedKind, PortableNeed};
 use rydshift_ir::symbol::SymbolId;
 
 use super::Resolver;
+pub(in crate::resolve) use associated::ProvedAssociated;
+use associated::RequirementScope;
 pub(in crate::resolve) use identities::{Template, add_entry};
 
 /// How many layouts one item may need. An item that would need more needs ever more, as one
@@ -74,6 +78,10 @@ struct Demand<'tcx> {
     /// the map grows as for entries of four bytes or more, and the vector's capacity is
     /// unknown. A type's identity is handed whole.
     need: NeedKind,
+    /// The associated type generic over parameters of its own a bound of which the site proves,
+    /// in its impl, the owner: what the site demands of the type's own parameters each use of
+    /// the bound hands (`associated.rs`).
+    associated: Option<ProvedAssociated>,
 }
 
 /// A type an item needs the layout of, and how it must be handed it.
@@ -89,6 +97,11 @@ pub(super) struct LayoutDemands<'tcx> {
     /// The types of the messages of each worker a function spawns that its type parameters
     /// choose, by the function (`codecs.rs`).
     codecs: Vec<(DefId, Vec<Ty<'tcx>>)>,
+    /// The associated type whose bounds' proofs in an impl are being made, which each demand
+    /// made meanwhile is of.
+    proving: Option<ProvedAssociated>,
+    /// Where a site of such a proof is settled, what the uses of the bound hand it.
+    scope: Option<RequirementScope<'tcx>>,
 }
 
 /// What the layouts of a crate settle to: the table its IR names sites in, and the types each
@@ -152,11 +165,14 @@ impl<'tcx> Resolver<'tcx> {
                     continue;
                 };
                 for need in demanded {
-                    if self.past_owner(demand.owner, need.ty) {
+                    // What the type's own parameters build is reported where the site settles.
+                    let Ok(split) = self.split_past(demand, need) else {
                         continue;
-                    }
-                    for need in self.needed(demand.owner, need) {
-                        changed |= add_need(&mut needs, &mut overgrown, demand.owner, need);
+                    };
+                    // What another crate's declaration requires its crate settled.
+                    for (holder, need) in split.into_iter().filter(|(holder, _)| holder.is_local())
+                    {
+                        changed |= add_need(&mut needs, &mut overgrown, holder, need);
                     }
                 }
             }
@@ -193,7 +209,7 @@ impl<'tcx> Resolver<'tcx> {
                     .into_iter()
                     .filter_map(|need| {
                         if self.past_owner(demand.owner, need.ty) {
-                            self.handed_past(demand, need)
+                            self.handed_past(demand, need, &needs, &requirements)
                         } else {
                             self.handed(demand.owner, need, &needs, demand.span)
                         }
@@ -219,7 +235,9 @@ impl<'tcx> Resolver<'tcx> {
         let codec_needs = self.settle_codecs(&demands, settled_codecs, &needs, &mut layouts);
         let mut portable = Vec::new();
         for (owner, types) in &needs {
-            if types.is_empty() {
+            // What an associated type's bounds' proofs need of its own parameters each use hands,
+            // among the requirements.
+            if types.is_empty() || self.tcx.def_kind(*owner) == DefKind::AssocTy {
                 continue;
             }
             let Some(symbol) = self.symbol_of(*owner) else {
@@ -285,7 +303,7 @@ impl Resolver<'_> {
 
     /// Whether `ty`, demanded by a site of `owner`, is built of a parameter past `owner`'s: one of
     /// an associated type's own, which the proofs of its bounds in an impl name past the impl's
-    /// (`items/traits.rs`), and which nothing hands the impl's record.
+    /// (`items/traits.rs`), and which each use of the bound hands (`associated.rs`).
     fn past_owner(&self, owner: DefId, ty: Ty<'_>) -> bool {
         !below(ty, self.tcx.generics_of(owner).count())
     }

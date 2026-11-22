@@ -17,6 +17,7 @@ use super::host::{AppleItem, HostItem, WebItem};
 use super::thread_local::ThreadLocalPart;
 use adts::resolve_adt;
 use declarations::{declare_impl_symbol, declare_symbol};
+pub(in crate::resolve) use traits::generic_over_values;
 use traits::{resolve_impl, resolve_trait};
 
 /// The items of `module`. What a `thread_local!` writes in the body of its key is the key's,

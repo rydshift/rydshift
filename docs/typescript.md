@@ -544,7 +544,10 @@ reads and hashes the bytes Rust's `Hash` writes on a little-endian target, and a
 (`net/`).
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
-of the method hands (`layouts/required.rs`). A direct call carries its impl record's layouts
+of the method hands (`layouts/required.rs`). A record's member of a bound of an associated type
+generic over parameters of its own takes, after the records of the bounds the type declares of
+them, the layouts and codecs the impl's proofs need of them, which each use of the bound hands
+(`items/impl_records/value/extras.rs`, `calls/records/own.rs`). A direct call carries its impl record's layouts
 before the selected function's, and passes only the latter to the function itself. It composes
 the layout of a type it builds of
 those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.ts`, held to

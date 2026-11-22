@@ -103,7 +103,7 @@ impl SwiftCodegen<'_> {
         let glue = self.drop_glue_type(ty, place)?;
         let mut members = vec![Self::erased_requirement(
             erased_glue_requirement(name),
-            self.erased_witnesses(generics, offset, false, place)?,
+            self.erased_witnesses(generics, offset, None, place)?,
             Runtime::DropGlue.ty(Vec::new()),
             Some(vec![Statement::Return(Some(Expression::Metatype(glue)))]),
         )];
@@ -119,10 +119,15 @@ impl SwiftCodegen<'_> {
                 return None;
             };
             let proof = proof.map_types(&|part| placed(part, &value.own_params));
-            let witness = self.witness_type(&proof, place)?;
+            // What the proof's layouts need of the type's own parameters the use hands.
+            let required = self.erased_required(declaration);
+            let outer_required = self.required.replace(required.clone());
+            let witness = self.witness_type(&proof, place);
+            self.required.replace(outer_required);
+            let witness = witness?;
             members.push(Self::erased_requirement(
                 erased_bound_requirement(name, position),
-                self.erased_witnesses(generics, offset, true, place)?,
+                self.erased_witnesses(generics, offset, Some(&required), place)?,
                 protocol,
                 Some(vec![Statement::Return(Some(Expression::Metatype(witness)))]),
             ));

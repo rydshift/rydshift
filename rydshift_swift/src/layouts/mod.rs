@@ -273,6 +273,34 @@ impl<'ir> SwiftCodegen<'ir> {
             .collect()
     }
 
+    /// The layouts the site `site` hands what needs `needs`, as the types they are handed as.
+    pub(crate) fn handed_kinds(
+        &self,
+        site: Option<LayoutSite>,
+        needs: &[bool],
+        span: SpanId,
+    ) -> Option<Vec<Type>> {
+        if needs.is_empty() {
+            return Some(Vec::new());
+        }
+        let handed: &[ArgumentLayout] = match site {
+            Some(site) => self.site_layouts(site, span)?,
+            None => &[],
+        };
+        if handed.len() != needs.len() {
+            self.error(
+                span,
+                "rydshift: a use of a bound that hands other than each layout its impl's proofs need",
+            );
+            return None;
+        }
+        handed
+            .iter()
+            .zip(needs)
+            .map(|(layout, must)| self.wanted_kind(layout, Wanted::from(*must), span))
+            .collect()
+    }
+
     /// The layouts a witness of `implementation` is generic at, of what its record needs: none
     /// where it is named plainly (`drops/glues.rs`).
     pub(crate) fn witness_needs(&self, implementation: SymbolId) -> Vec<bool> {

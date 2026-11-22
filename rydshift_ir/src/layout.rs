@@ -49,7 +49,9 @@ pub enum ArgumentLayout {
     Need(usize),
     /// One of the layouts a call of a trait's method hands the member of a record that meets it,
     /// by its position among what the method requires (`Layouts::requirements`): one built from
-    /// the method's own type parameters, which only the call knows.
+    /// the method's own type parameters, which only the call knows. Or one a use of a bound of an
+    /// associated type generic over parameters of its own hands the record's member of the bound,
+    /// among what the type requires: one built from its own parameters, which only the use knows.
     Requirement(usize),
     /// A layout composed of what the item knows and is handed (`recipe.rs`).
     Composed(Box<ComposedLayout>),
@@ -125,11 +127,15 @@ pub struct Layouts {
     pub members: BTreeMap<(SymbolId, SymbolId), usize>,
     /// The layouts each call of a trait's method hands it, by the method: those of the types
     /// built from the method's own type parameters that its default or a local impl's method
-    /// needs, whether each must be handed.
+    /// needs, whether each must be handed. Also, by an associated type generic over parameters of
+    /// its own, those each use of a bound of it hands the record's member of the bound: of the
+    /// types built from its own parameters that the impls' proofs of its bounds need.
     #[serde(with = "pairs")]
     pub requirements: BTreeMap<SymbolId, Vec<bool>>,
     /// The types each function is handed the codec of: each a type parameter, or a projection
-    /// of them, that the messages of a worker it spawns, or of what it calls, name.
+    /// of them, that the messages of a worker it spawns, or of what it calls, name. By an
+    /// associated type generic over parameters of its own, those each use of a bound of it hands
+    /// the record's member of the bound, of its own parameters.
     #[serde(with = "pairs")]
     pub codecs: BTreeMap<SymbolId, Vec<super::types::Type>>,
     /// What each call of a function that is handed codecs hands it, by the call's site.

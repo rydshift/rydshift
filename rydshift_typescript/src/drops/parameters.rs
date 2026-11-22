@@ -217,11 +217,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .find(|declared| declared.id == *associated)?;
         // A record of a type generic over parameters of its own is made of records of theirs,
-        // which only a proof of the use hands.
-        if !self
-            .associated_own_dictionaries(declared, 0, &Clone::clone)
-            .is_empty()
-        {
+        // and of the layouts and codecs its impl's proofs need of them, which only a proof of the
+        // use hands.
+        if self.associated_member_handed(declared) {
             return None;
         }
         let position = declared

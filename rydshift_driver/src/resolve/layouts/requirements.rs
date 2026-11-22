@@ -182,18 +182,18 @@ fn require<'tcx>(requirements: &mut Needs<'tcx>, method: DefId, need: LayoutNeed
     }
 }
 
-/// Rewrites an impl method's trait arguments and own arguments as the declaration's. A parent
+/// Rewrites an impl item's trait arguments and own arguments as the declaration's. A parent
 /// parameter left outside a trait argument cannot be named by a call through the trait.
-struct Rebasing<'tcx> {
+pub(super) struct Rebasing<'tcx> {
     tcx: TyCtxt<'tcx>,
     parent: u32,
     types: Vec<(Ty<'tcx>, Ty<'tcx>)>,
     constants: Vec<(Const<'tcx>, Const<'tcx>)>,
-    unexpressed_parent: bool,
+    pub(super) unexpressed_parent: bool,
 }
 
 impl<'tcx> Rebasing<'tcx> {
-    fn new(tcx: TyCtxt<'tcx>, parent: usize) -> Self {
+    pub(super) fn new(tcx: TyCtxt<'tcx>, parent: usize) -> Self {
         Self {
             tcx,
             parent: u32::try_from(parent).unwrap_or(u32::MAX),
@@ -203,7 +203,7 @@ impl<'tcx> Rebasing<'tcx> {
         }
     }
 
-    fn extend(
+    pub(super) fn extend(
         &mut self,
         sources: impl Iterator<Item = ty::GenericArg<'tcx>>,
         targets: impl Iterator<Item = ty::GenericArg<'tcx>>,
