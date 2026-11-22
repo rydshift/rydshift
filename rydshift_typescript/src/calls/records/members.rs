@@ -167,6 +167,13 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Iterator) => IteratorSupertrait::Iterator.as_str(),
             TraitId::Std(StdTrait::DoubleEndedIterator) => IteratorSupertrait::DoubleEnded.as_str(),
             TraitId::Std(StdTrait::ExactSizeIterator) => IteratorSupertrait::ExactSize.as_str(),
+            // A supertrait whose object a trait object holds is held by an impl's record under
+            // the member its object's vtable holds it by.
+            TraitId::Std(StdTrait::View(view)) => TraitRecordMember::of_view(view).as_str(),
+            TraitId::Std(StdTrait::ToString) => TraitRecordMember::ToString.as_str(),
+            TraitId::Std(StdTrait::DerefMut) => TraitRecordMember::DerefMut.as_str(),
+            TraitId::Std(StdTrait::IndexMut) => TraitRecordMember::IndexMut.as_str(),
+            TraitId::Std(StdTrait::Assign(_)) => return self.vtable_member(trait_id, span),
             TraitId::Std(
                 StdTrait::Eq
                 | StdTrait::StructuralPartialEq
@@ -185,9 +192,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
-                | StdTrait::Assign(_)
-                | StdTrait::DerefMut
-                | StdTrait::IndexMut
                 | StdTrait::From
                 | StdTrait::TryFrom
                 | StdTrait::Into
@@ -201,8 +205,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
                 | StdTrait::Destruct
-                | StdTrait::View(_)
-                | StdTrait::ToString
                 | StdTrait::ToOwned
                 | StdTrait::Sum
                 | StdTrait::Product
