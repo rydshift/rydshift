@@ -52,3 +52,52 @@ private func registered() {
     registered()
     #expect(try ConvertedDefault<TextDefault, [Character]>.default() == Array("7"))
 }
+
+/// A caller's `ToOwned` of a text that tells it ran by what it owns.
+private enum MarkedToOwned: ToOwnedWitness {
+    static func toOwned(_ value: Swift.String) throws(Panic) -> Swift.String { value + "!" }
+
+    static func toOwned(
+        _ value: Swift.String, _ dropping: ((Swift.String) throws(Panic) -> Void)?
+    ) throws(Panic) -> Swift.String {
+        value + "!"
+    }
+
+    static func borrow(_ owned: Swift.String) throws(Panic) -> Swift.String { owned }
+}
+
+/// A caller's `AsRef<[T]>` of a text: its characters.
+private enum TextCharacters: AsRefWitness {
+    static func asRef(_ value: Swift.String) throws(Panic) -> [Character] { Array(value) }
+}
+
+/// A form's `ToOwned` owns by the caller's impl, of the value crossed to the caller's form.
+@Test(.stdLocations) func aConvertedToOwnedOwnsByTheCallersImpl() throws {
+    registered()
+    #expect(try ConvertedToOwned<MarkedToOwned, [Character]>.toOwned(Array("ef")) == Array("ef!"))
+}
+
+/// A caller's `Any` of a text.
+private enum TextAny: AnyWitness {
+    typealias Value = Swift.String
+
+    static func typeId() -> TypeId { TypeId(low: 7, high: 9) }
+}
+
+/// A form's `Any` is the identity of the caller's type.
+@Test(.stdLocations) func aConvertedAnyIsTheCallersIdentity() throws {
+    registered()
+    let identity = ConvertedAny<TextAny, [Character]>.typeId(of: Array("g"))
+    #expect(identity == TypeId(low: 7, high: 9))
+}
+
+/// A form's `AsRef<[T]>` views the caller's elements, each crossed as the code handing the view
+/// registered.
+@Test(.stdLocations) func aConvertedAsRefViewsTheCallersElementsCrossed() throws {
+    registered()
+    CrossedViews.register(Character.self, Swift.String.self) { (character: Character) -> Swift.String in
+        Swift.String(character)
+    }
+    let viewed = try ConvertedAsRef<TextCharacters, [Character], Swift.String>.asRef(Array("hi"))
+    #expect(Array(viewed) == ["h", "i"])
+}
