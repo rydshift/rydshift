@@ -40,7 +40,7 @@ impl SwiftCodegen<'_> {
         ) {
             requirements.push(same(
                 "Other",
-                bound.arguments.first().unwrap_or(&bound.self_ty),
+                bound.types().next().unwrap_or(&bound.self_ty),
             )?);
         }
         // What an operator takes on its right, by default its own type.
@@ -48,10 +48,7 @@ impl SwiftCodegen<'_> {
             bound.trait_id,
             TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_))
         ) {
-            requirements.push(same(
-                "Rhs",
-                bound.arguments.first().unwrap_or(&bound.self_ty),
-            )?);
+            requirements.push(same("Rhs", bound.types().next().unwrap_or(&bound.self_ty))?);
         }
         if let Some((name, argument)) = self.library_parameter(bound, span)? {
             requirements.push(same(name, &argument)?);
@@ -63,13 +60,13 @@ impl SwiftCodegen<'_> {
         // A `SliceIndex` lends what it indexes as well as borrowing it: its protocol names that
         // `&mut` as `Lending`.
         if bound.trait_id == TraitId::Std(StdTrait::SliceIndex)
-            && let Some(indexed) = bound.arguments.first()
+            && let Some(indexed) = bound.types().next()
         {
             requirements.push(same("Lending", &Lending::Mutable.of(indexed))?);
         }
         // A mutable borrow's impl of `Borrow` borrows the same type.
         if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::BorrowMut))
-            && let Some(borrowed) = bound.arguments.first()
+            && let Some(borrowed) = bound.types().next()
         {
             requirements.push(Requirement {
                 left: witness
@@ -89,7 +86,7 @@ impl SwiftCodegen<'_> {
                 trait_item.generics.params.iter().filter(|param| {
                     !param.id.is_self && matches!(param.kind, GenericParamKind::Type)
                 });
-            for (param, argument) in params.zip(&bound.arguments) {
+            for (param, argument) in params.zip(bound.types()) {
                 requirements.push(same(
                     &self.trait_parameter_name(trait_item, &param.id),
                     argument,
@@ -210,7 +207,7 @@ impl SwiftCodegen<'_> {
         let Some((name, lending)) = Library::of(bound.trait_id).and_then(Library::parameter) else {
             return Some(None);
         };
-        let Some(argument) = bound.arguments.first() else {
+        let Some(argument) = bound.types().next() else {
             self.error(
                 span,
                 "rydshift: a bound by a generic trait of the standard library's without its argument",

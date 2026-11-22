@@ -118,7 +118,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         }
         let own = trait_ref.self_ty.peel_references();
-        let other = trait_ref.arguments.first()?.peel_references();
+        let other = trait_ref.types().next()?.peel_references();
         let text_cow = |ty: &Type| matches!(ty, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str));
         let text = |ty: &Type| *ty == Type::Str || matches!(ty, Type::Std(StdType::String, _));
         ((text_cow(own) && text(other)) || (text(own) && text_cow(other)))

@@ -33,7 +33,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Index | StdTrait::IndexMut)
         ) && associated == StdAssociatedType::Output
         {
-            return indexed_type(&proof.trait_ref.self_ty, proof.trait_ref.arguments.first());
+            return indexed_type(&proof.trait_ref.self_ty, proof.trait_ref.types().next());
         }
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
             && associated == StdAssociatedType::Hasher
@@ -53,8 +53,8 @@ impl SwiftCodegen<'_> {
             && matches!(proof.trait_ref.self_ty, Type::Std(StdType::String, _))
             && proof
                 .trait_ref
-                .arguments
-                .first()
+                .types()
+                .next()
                 .is_some_and(|source| is_c_str(source, CStrType::CString))
         {
             return Some(c_str(CStrType::IntoStringError));

@@ -64,7 +64,7 @@ impl SwiftCodegen<'_> {
         object: &TraitObject,
         span: Option<SpanId>,
     ) -> Option<Vec<Type>> {
-        let viewed = || match object.arguments.first() {
+        let viewed = || match object.types().next() {
             Some(viewed) => Some(viewed),
             None => {
                 if let Some(span) = span {

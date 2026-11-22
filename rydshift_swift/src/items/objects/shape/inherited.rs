@@ -14,21 +14,25 @@ pub(crate) fn inherited_object(
     projections: &[ProjectionEquality],
     fixed_by: &[ProjectionEquality],
 ) -> TraitObject {
-    opened_object(inherited.symbol, &inherited.associated, |_, member| {
-        let inherited_ty = match &member.id {
-            ObjectMember::Parameter(position, _) => trait_ref
-                .arguments
-                .get(*position)
-                .cloned()
-                .unwrap_or(Type::Never),
-            ObjectMember::Associated(associated) => {
-                let projection = Type::Projection {
-                    trait_ref: Box::new(trait_ref.clone()),
-                    associated: associated.clone(),
-                };
-                // What the subtrait fixes it at, or the supertrait itself, through the trait
-                // that declares the type, of the same `Self`.
-                projections
+    opened_object(
+        inherited.symbol,
+        &inherited.associated,
+        &trait_ref.arguments,
+        |_, member| {
+            let inherited_ty = match &member.id {
+                ObjectMember::Parameter(position, _) => trait_ref
+                    .types()
+                    .nth(*position)
+                    .cloned()
+                    .unwrap_or(Type::Never),
+                ObjectMember::Associated(associated) => {
+                    let projection = Type::Projection {
+                        trait_ref: Box::new(trait_ref.clone()),
+                        associated: associated.clone(),
+                    };
+                    // What the subtrait fixes it at, or the supertrait itself, through the trait
+                    // that declares the type, of the same `Self`.
+                    projections
                     .iter()
                     .find(|equality| equality.projection == projection)
                     .or_else(|| {
@@ -44,8 +48,9 @@ pub(crate) fn inherited_object(
                         })
                     })
                     .map_or(projection, |equality| equality.value.clone())
-            }
-        };
-        fixing(&inherited_ty, shape.symbol, &shape.associated, object)
-    })
+                }
+            };
+            fixing(&inherited_ty, shape.symbol, &shape.associated, object)
+        },
+    )
 }

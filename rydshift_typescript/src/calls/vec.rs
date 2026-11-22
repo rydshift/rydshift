@@ -384,7 +384,7 @@ fn extend_proof<'proof>(
     proofs.iter().find_map(|proof| {
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend)
             && proof.trait_ref.self_ty == *extended
-            && proof.trait_ref.arguments.first() == Some(item)
+            && proof.trait_ref.types().next() == Some(item)
         {
             Some(proof)
         } else {

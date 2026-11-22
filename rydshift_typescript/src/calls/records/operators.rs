@@ -213,7 +213,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Int(IntType::U32)
             )
             && matches!(
-                bound.trait_ref.arguments.first().map(Type::peel_references),
+                bound.trait_ref.types().next().map(Type::peel_references),
                 Some(Type::Std(StdType::Duration, _))
             )
         {
@@ -271,7 +271,7 @@ impl<'a> TsCodegen<'_, 'a> {
             wrapper_function(held, op).or_else(|| wrapping.then(|| wrapping_function(op)).flatten())
         };
         let self_ty = bound.trait_ref.self_ty.peel_references();
-        let operand_ty = bound.trait_ref.arguments.first().unwrap_or(self_ty);
+        let operand_ty = bound.trait_ref.types().next().unwrap_or(self_ty);
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id
             && let (Some((function, site)), Some(method)) =
                 (wrapper_site(held, op), TraitMethod::of_binary(op))
@@ -356,7 +356,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A `Cow`'s, whose record says what it appends.
         let appended = matches!(operand, Type::Std(StdType::Cow, _))
-            .then(|| cow_add_member(bound.trait_ref.arguments.first().map(Type::peel_references)));
+            .then(|| cow_add_member(bound.trait_ref.types().next().map(Type::peel_references)));
         let record_of = |op: BinaryOp| appended.or_else(|| TraitRecordMember::of_binary(op));
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id {
             let member = record_of(op)?;

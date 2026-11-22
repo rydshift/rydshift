@@ -13,7 +13,7 @@ use super::{Instantiation, Toward};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::swift::{Cast, Expression as SwiftExpression};
-use crate::types::substituted;
+use crate::types::substituted::{substituted, substituted_arguments};
 
 impl SwiftCodegen<'_> {
     /// Each projection of an associated type generic over parameters of its own that `declared`,
@@ -76,7 +76,7 @@ impl SwiftCodegen<'_> {
             &implementation.generics.params,
             &proof.type_arguments,
         );
-        Some(substituted(&at_impl, &value.own_params, &own))
+        Some(substituted_arguments(&at_impl, &value.own_params, &own))
     }
 }
 

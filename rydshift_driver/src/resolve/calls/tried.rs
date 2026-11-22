@@ -49,11 +49,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         if family(&resolved).is_some() && !converted && tried.has_aliases() {
             return vec![Proof::standard(
-                TraitRef {
-                    trait_id: TraitId::Std(trait_id),
-                    self_ty: resolved,
-                    arguments: resolved_arguments,
-                },
+                TraitRef::of_types(TraitId::Std(trait_id), resolved, resolved_arguments),
                 Vec::new(),
             )];
         }

@@ -100,7 +100,7 @@ impl SwiftCodegen<'_> {
             let found = implementation
                 .trait_ref
                 .as_ref()
-                .and_then(|trait_ref| trait_ref.arguments.first());
+                .and_then(|trait_ref| trait_ref.types().next());
             if found.is_none() {
                 self.error(
                     place,

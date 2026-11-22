@@ -21,6 +21,7 @@ mod shared;
 mod sides;
 mod stand_ins;
 mod standard;
+mod tried;
 mod types;
 pub(super) mod views;
 
@@ -36,7 +37,9 @@ use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{mutable_reference_is_object, runtime_future_output, substituted};
+use crate::types::substituted::substituted;
+use crate::types::{mutable_reference_is_object, runtime_future_output};
+use tried::tried_where;
 use views::Remade;
 
 /// The type parameters a callee takes as `Owning`, and what a call instantiates its generics at.
@@ -213,40 +216,6 @@ pub(super) fn is_placed_object(ty: &Type) -> bool {
             _
         )
     )
-}
-
-/// `call`, a call handed `crossing`, a crossing closure, tried where that closure can throw.
-/// `call`, tried where either of the two crossings it is handed throws.
-fn tried_where_either(
-    first: &SwiftExpression,
-    second: &SwiftExpression,
-    call: SwiftExpression,
-) -> SwiftExpression {
-    if throws(first) || throws(second) {
-        call.tried()
-    } else {
-        call
-    }
-}
-
-/// Whether `crossing` is a closure that throws.
-fn throws(crossing: &SwiftExpression) -> bool {
-    matches!(
-        crossing,
-        SwiftExpression::Closure {
-            throws: Some(_),
-            ..
-        }
-    )
-}
-
-pub(super) fn tried_where(crossing: &SwiftExpression, call: SwiftExpression) -> SwiftExpression {
-    match crossing {
-        SwiftExpression::Closure {
-            throws: Some(_), ..
-        } => call.tried(),
-        _ => call,
-    }
 }
 
 impl<'ir> Lowering<'ir, '_> {

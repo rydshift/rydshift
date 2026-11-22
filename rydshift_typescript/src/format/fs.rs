@@ -21,7 +21,7 @@ use super::super::runtime::RuntimeValue;
 fn views(proof: &Proof, ty: &Type, viewed: Viewed) -> bool {
     proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
         && proof.trait_ref.self_ty == *ty
-        && match (viewed, proof.trait_ref.arguments.first()) {
+        && match (viewed, proof.trait_ref.types().next()) {
             (Viewed::Path, Some(Type::Std(StdType::Path(PathType::Path), _))) => true,
             (Viewed::Bytes, Some(Type::Slice(element))) => **element == Type::Int(IntType::U8),
             (Viewed::Path | Viewed::Bytes, _) => false,

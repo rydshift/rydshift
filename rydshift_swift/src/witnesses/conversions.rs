@@ -204,7 +204,7 @@ impl SwiftCodegen<'_> {
         proof: &'proof Proof,
         span: SpanId,
     ) -> Option<&'proof Type> {
-        let argument = proof.trait_ref.arguments.first();
+        let argument = proof.trait_ref.types().next();
         if argument.is_none() {
             self.error(
                 span,

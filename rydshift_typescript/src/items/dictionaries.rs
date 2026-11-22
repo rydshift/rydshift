@@ -295,7 +295,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // The parameters the bound names, which a method's own must not hide.
         let mut outer = Vec::new();
         bound.self_ty.collect_parameters(&mut outer);
-        for argument in &bound.arguments {
+        for argument in bound.types() {
             argument.collect_parameters(&mut outer);
         }
         let methods = trait_item

@@ -34,11 +34,13 @@ pub(super) fn std_member_contract(
         .iter()
         .find(|param| matches!(param.kind, GenericParamKind::Type))?;
     let item = Type::Parameter(item.id.clone());
-    let end = trait_ref.arguments.first()?;
-    let compared = |trait_id: StdTrait, self_ty: &Type, argument: &Type| TraitRef {
-        trait_id: TraitId::Std(trait_id),
-        self_ty: self_ty.clone(),
-        arguments: vec![argument.clone()],
+    let end = trait_ref.types().next()?;
+    let compared = |trait_id: StdTrait, self_ty: &Type, argument: &Type| {
+        TraitRef::of_types(
+            TraitId::Std(trait_id),
+            self_ty.clone(),
+            vec![argument.clone()],
+        )
     };
     Some(Generics {
         params: function.generics.params.clone(),

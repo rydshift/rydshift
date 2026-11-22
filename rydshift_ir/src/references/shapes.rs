@@ -91,7 +91,7 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
             if let TraitId::User(symbol) = object.trait_id {
                 symbols.symbol(symbol);
             }
-            for argument in &object.arguments {
+            for argument in object.types() {
                 type_symbols(argument, symbols);
             }
             for (_, associated) in &object.associated {
@@ -108,7 +108,7 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
             associated,
         } => {
             type_symbols(&trait_ref.self_ty, symbols);
-            for argument in &trait_ref.arguments {
+            for argument in trait_ref.types() {
                 type_symbols(argument, symbols);
             }
             if let AssociatedTypeId::User(symbol) = associated {

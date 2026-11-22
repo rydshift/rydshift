@@ -3,8 +3,8 @@
 //! the arguments the projection gives, and so the witness of each of its bounds
 //! (`items/traits/erased_associated/`).
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
+use rydshift_ir::generics::{GenericArgument, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
@@ -71,7 +71,7 @@ impl SwiftCodegen<'_> {
         &self,
         trait_ref: &TraitRef,
         associated: &AssociatedTypeId,
-    ) -> Option<(&AssociatedTypeDeclaration, TraitRef, Vec<Type>)> {
+    ) -> Option<(&AssociatedTypeDeclaration, TraitRef, Vec<GenericArgument>)> {
         let declaration = self.associated_declaration(trait_ref.trait_id, associated)?;
         if !declaration.has_own_generics {
             return None;
@@ -86,7 +86,7 @@ impl SwiftCodegen<'_> {
             .generics
             .params
             .iter()
-            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+            .filter(|param| !param.id.is_self)
             .count();
         let mut trait_only = trait_ref.clone();
         let own = trait_only
@@ -151,15 +151,24 @@ impl SwiftCodegen<'_> {
     }
 
     /// The own arguments of a projection, as the enums beside its protocol are generic at them:
-    /// each type, then the glue of each.
-    fn erased_arguments(&self, own: &[Type], span: SpanId) -> Option<Vec<SwiftType>> {
+    /// each type, then the glue of each, then the kind of each constant.
+    fn erased_arguments(&self, own: &[GenericArgument], span: SpanId) -> Option<Vec<SwiftType>> {
+        let types: Vec<&Type> = own.iter().filter_map(GenericArgument::as_type).collect();
+        let constants: Vec<ConstArgument> = own
+            .iter()
+            .filter_map(|argument| match argument {
+                GenericArgument::Const(constant) => Some(constant.clone()),
+                GenericArgument::Type(_) => None,
+            })
+            .collect();
         let mut arguments = Vec::new();
-        for argument in own {
+        for argument in &types {
             arguments.push(self.swift_type(argument, Some(span))?);
         }
-        for argument in own {
+        for argument in &types {
             arguments.push(self.drop_glue_type(argument, span)?);
         }
+        arguments.extend(self.const_argument_kinds(&constants, span)?);
         Some(arguments)
     }
 
@@ -186,7 +195,7 @@ impl SwiftCodegen<'_> {
         trait_id: TraitId,
         associated: &AssociatedTypeId,
         witness: SwiftType,
-        own: &[Type],
+        own: &[GenericArgument],
         span: SpanId,
     ) -> Option<SwiftType> {
         let Some(name) = self.associated_name(associated) else {
@@ -233,8 +242,7 @@ impl SwiftCodegen<'_> {
             |protocol| erased_bound_enum(protocol, &name, position),
             span,
         )?;
-        let generics =
-            self.erased_generics(&declaration.own_params, &declaration.own_bounds, span)?;
+        let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
         let mut arguments = vec![self.witness_type(source, span)?];
         arguments.extend(self.erased_arguments(&own_arguments, span)?);
         for (place, bound) in generics.bounds.iter().enumerate() {

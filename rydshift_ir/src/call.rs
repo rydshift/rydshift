@@ -309,11 +309,7 @@ impl Proof {
             _ => Vec::new(),
         };
         Self::standard(
-            TraitRef {
-                trait_id: TraitId::Std(StdTrait::Extend),
-                self_ty: extended,
-                arguments: vec![item],
-            },
+            TraitRef::of_types(TraitId::Std(StdTrait::Extend), extended, vec![item]),
             nested,
         )
     }

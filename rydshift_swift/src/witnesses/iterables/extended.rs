@@ -43,7 +43,7 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let inner = self.library_extend_witness(proof, span)?;
-        let Some(element) = proof.trait_ref.arguments.first() else {
+        let Some(element) = proof.trait_ref.types().next() else {
             return Some(inner);
         };
         Some(

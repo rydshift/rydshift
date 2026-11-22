@@ -426,11 +426,11 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let mut gathering = Proof::standard(
-            TraitRef {
-                trait_id: TraitId::Std(StdTrait::FromIterator),
-                self_ty: target.clone(),
-                arguments: vec![item.clone()],
-            },
+            TraitRef::of_types(
+                TraitId::Std(StdTrait::FromIterator),
+                target.clone(),
+                vec![item.clone()],
+            ),
             proof.nested.to_vec(),
         );
         gathering.layouts = proof.layouts;

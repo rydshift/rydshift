@@ -110,7 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // it is for name is a type parameter of the record's factory, as of a generic function.
         let (before, associated) = self.bind_own_projections(
             &implementation.generics,
-            std::iter::once(&implementation.self_ty).chain(&trait_ref.arguments),
+            std::iter::once(&implementation.self_ty).chain(trait_ref.types()),
         );
         let statement = self.within_item(implementation.symbol, || {
             self.impl_record_statement(implementation, trait_ref, glue_params, &associated)

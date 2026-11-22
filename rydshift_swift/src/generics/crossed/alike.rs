@@ -8,7 +8,7 @@ use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
 
 use super::Instantiation;
 use crate::SwiftCodegen;
-use crate::types::substituted;
+use crate::types::substituted::substituted;
 
 impl SwiftCodegen<'_> {
     /// Whether Swift writes `declared` alike whatever closure the call instantiates each type

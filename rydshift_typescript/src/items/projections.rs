@@ -25,7 +25,7 @@ pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
         Type::Projection { trait_ref, .. } => {
             output.push(ty.clone());
             collect_projections(&trait_ref.self_ty, output);
-            for argument in &trait_ref.arguments {
+            for argument in trait_ref.types() {
                 collect_projections(argument, output);
             }
         }
@@ -309,7 +309,7 @@ impl TsCodegen<'_, '_> {
         depth: usize,
     ) {
         collect_projections(&bound.self_ty, found);
-        for argument in &bound.arguments {
+        for argument in bound.types() {
             collect_projections(argument, found);
         }
         found.extend(self.dictionary_projections(bound));

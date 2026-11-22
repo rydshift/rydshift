@@ -37,7 +37,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             (IterFunction::Product, TraitMethod::Product)
         };
-        let item = bound.trait_ref.arguments.first()?;
+        let item = bound.trait_ref.types().next()?;
         let stepped = self.js.call(
             self.runtime_member(
                 RuntimeValue::Iter,
@@ -95,7 +95,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return record;
         }
         let collected = &bound.trait_ref.self_ty;
-        let element = bound.trait_ref.arguments.first()?;
+        let element = bound.trait_ref.types().next()?;
         if let Type::Tuple(fields) = collected {
             return self.tuple_collection_record(bound, fields, element, span);
         }

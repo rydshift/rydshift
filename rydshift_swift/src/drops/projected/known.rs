@@ -11,7 +11,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::given;
 use crate::SwiftCodegen;
-use crate::types::{runtime_future_output, substituted, yielded};
+use crate::types::substituted::substituted;
+use crate::types::{runtime_future_output, yielded};
 
 impl SwiftCodegen<'_> {
     /// What `projected`, a projection of what a bound by the standard library gives, is where the
@@ -129,7 +130,7 @@ impl SwiftCodegen<'_> {
             .find(|declaration| declaration.id == *associated)?;
         // Its bounds are written of the trait's own parameters, `Self` first.
         let arguments: Vec<Type> = std::iter::once(owner.self_ty.clone())
-            .chain(owner.arguments.iter().cloned())
+            .chain(owner.types().cloned())
             .collect();
         let params = &trait_item.generics.params;
         declaration

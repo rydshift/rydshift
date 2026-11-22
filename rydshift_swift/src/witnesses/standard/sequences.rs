@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 /// or a `String`, either side first, where `proof` is one.
 pub(super) fn cow_text_equality(proof: &Proof) -> Option<&'static str> {
     let own = proof.trait_ref.self_ty.peel_references();
-    let other = proof.trait_ref.arguments.first()?.peel_references();
+    let other = proof.trait_ref.types().next()?.peel_references();
     let text_cow = |ty: &Type| matches!(ty, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str));
     let string = |ty: &Type| matches!(ty, Type::Std(StdType::String, _));
     if text_cow(own) && *other == Type::Str {
@@ -31,7 +31,7 @@ pub(super) fn sequence_witness(witnessed: Witnessed, proof: &Proof) -> &'static 
     if witnessed != Witnessed::PartialEq {
         return witnessed.name();
     }
-    let compared = proof.trait_ref.arguments.first().map(Type::peel_references);
+    let compared = proof.trait_ref.types().next().map(Type::peel_references);
     let own = proof.trait_ref.self_ty.peel_references();
     match compared {
         Some(Type::Array { .. }) if !matches!(own, Type::Array { .. }) => "PartialEqArray",

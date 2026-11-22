@@ -244,12 +244,7 @@ impl<'ir> Lowering<'ir, '_> {
             // of an object is.
             (proof, name)
         } else if let StdTraitMethodName::View(view) = method
-            && (!view.mutable()
-                || !proof
-                    .trait_ref
-                    .arguments
-                    .first()
-                    .is_some_and(changed_in_place))
+            && (!view.mutable() || !proof.trait_ref.types().next().is_some_and(changed_in_place))
         {
             // A view of the standard library's is its runtime witness, which takes a mutable
             // one's place as a `MutRef`: a `&mut` of an object of the runtime's is the object.
@@ -344,7 +339,7 @@ impl<'ir> Lowering<'ir, '_> {
         }
         // Rust's default `extend_one` hands the item to an `extend` that may leave it to drop.
         if method == StdTraitMethodName::ExtendOne {
-            let item = proof.trait_ref.arguments.first();
+            let item = proof.trait_ref.types().next();
             let glued = match item {
                 Some(item) => self.module.has_glue(item, span)?,
                 None => false,

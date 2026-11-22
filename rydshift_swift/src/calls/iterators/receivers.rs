@@ -16,7 +16,8 @@ use crate::index::Owner;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal};
 use crate::types::iterators::Asked;
-use crate::types::{mutable_reference_is_object, substituted, yielded};
+use crate::types::substituted::substituted;
+use crate::types::{mutable_reference_is_object, yielded};
 
 pub(super) use types::trait_proof;
 use types::{bound_item, has_vtable_proof, iterator_proof};

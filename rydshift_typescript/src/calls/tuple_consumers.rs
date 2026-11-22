@@ -74,7 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     "rydshift: this impl of a standard trait is not generated",
                 );
             };
-            parts.extend(extension.trait_ref.arguments.first().cloned());
+            parts.extend(extension.trait_ref.types().next().cloned());
             let (Some(default), Some(extension)) = (
                 self.trait_record(default, span),
                 self.trait_record(extension, span),
@@ -134,7 +134,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 .first()
                                 .is_some_and(|field| proof.trait_ref.self_ty == *field)
                     })
-                    .and_then(|proof| proof.trait_ref.arguments.first())
+                    .and_then(|proof| proof.trait_ref.types().next())
                     .cloned()
             })
         else {

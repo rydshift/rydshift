@@ -34,7 +34,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         let comparison = NetComparison::of(
             trait_ref.self_ty.peel_references(),
-            trait_ref.arguments.first()?.peel_references(),
+            trait_ref.types().next()?.peel_references(),
         )?;
         let (namespace, against) = match comparison {
             NetComparison::IpWithV4 => (RuntimeValue::IpAddr, "Ipv4"),

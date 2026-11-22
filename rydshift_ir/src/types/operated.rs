@@ -24,8 +24,8 @@ pub fn primitive_operator_output(
         matches!(operand, Type::Int(int) if int.is_signed()) || matches!(operand, Type::Float(_));
     let same_right = || {
         trait_ref
-            .arguments
-            .first()
+            .types()
+            .next()
             .is_some_and(|right| right.peel_references() == operand)
     };
     let given = if let TraitId::Std(StdTrait::Unary(op)) = trait_ref.trait_id {
@@ -44,8 +44,8 @@ pub fn primitive_operator_output(
             BinaryOp::Shl | BinaryOp::Shr => {
                 integer
                     && trait_ref
-                        .arguments
-                        .first()
+                        .types()
+                        .next()
                         .is_some_and(|right| matches!(right.peel_references(), Type::Int(_)))
             }
             BinaryOp::Eq

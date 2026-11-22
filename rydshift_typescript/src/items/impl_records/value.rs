@@ -4,7 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 
-use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -313,8 +313,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     continue;
                 }
                 // What the standard library's impls of `Try` give is written as its type.
-                let selected_bound = bound.map_types(|ty| {
-                    standard_projections(&ty.with_parameters(&|parameter| {
+                let selected_bound = bound
+                    .with_arguments(&|parameter| {
                         let position = function
                             .generics
                             .params
@@ -323,9 +323,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         member_generics
                             .params
                             .get(position)
-                            .map(|declared| Type::Parameter(declared.id.clone()))
-                    }))
-                });
+                            .map(GenericParam::argument)
+                    })
+                    .map_types(standard_projections);
                 let Some(record) = self.method_bound_record(
                     member_generics,
                     &selected_bound,

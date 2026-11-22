@@ -29,7 +29,7 @@ impl SwiftCodegen<'_> {
         let declared_target = proof
             .declared_trait_ref
             .as_ref()
-            .and_then(|declared| declared.arguments.first());
+            .and_then(|declared| declared.types().next());
         let generic_target = matches!(
             declared_target,
             Some(Type::Parameter(_) | Type::Projection { .. })

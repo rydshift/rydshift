@@ -383,7 +383,7 @@ fn untranslated_in(ty: &Type) -> Option<Untranslated> {
             .iter()
             .find_map(|(_, associated)| untranslated_in(associated)),
         Type::Projection { trait_ref, .. } => std::iter::once(&trait_ref.self_ty)
-            .chain(&trait_ref.arguments)
+            .chain(trait_ref.types())
             .find_map(untranslated_in),
         Type::Host(host) => host.arguments().iter().find_map(untranslated_in),
         Type::Unit
@@ -447,7 +447,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             implementation
                                 .trait_ref
                                 .iter()
-                                .flat_map(|trait_ref| &trait_ref.arguments),
+                                .flat_map(|trait_ref| trait_ref.types()),
                         )
                         .chain(
                             implementation

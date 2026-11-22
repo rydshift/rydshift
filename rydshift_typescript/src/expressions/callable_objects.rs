@@ -11,7 +11,7 @@ use rydshift_ir::types::{
 };
 
 use super::super::TsCodegen;
-use super::super::items::substitutions::substitute_trait_type;
+use super::super::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 
@@ -95,7 +95,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .find(|bound| is_self(&bound.self_ty) && callable(bound.trait_id))
         {
-            let params = match bound.arguments.first() {
+            let params = match bound.types().next() {
                 Some(Type::Tuple(params)) => params.clone(),
                 Some(Type::Unit) | None => Vec::new(),
                 Some(other) => vec![other.clone()],
@@ -121,8 +121,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(substitute_trait_type(&function, declaration, selected));
         }
         declaration.supertraits.iter().find_map(|supertrait| {
-            let inherited =
-                supertrait.map_types(|ty| substitute_trait_type(ty, declaration, selected));
+            let inherited = substitute_trait_ref(supertrait, declaration, selected);
             self.reached_function(&inherited, seen)
         })
     }

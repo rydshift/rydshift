@@ -262,15 +262,6 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
             });
         }
     }
-    let trait_consts = tcx
-        .impl_opt_trait_ref(impl_id)
-        .map(|trait_ref| {
-            resolver.const_arguments(
-                trait_ref.instantiate_identity().skip_normalization().args,
-                tcx.def_span(impl_id),
-            )
-        })
-        .unwrap_or_default();
     let copy_parts = copy_impl_parts(
         resolver,
         impl_id.to_def_id(),
@@ -293,7 +284,6 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         associated_constants,
         copy_parts,
         trait_bounds: trait_bound_proofs(resolver, impl_id),
-        trait_consts,
     })
 }
 

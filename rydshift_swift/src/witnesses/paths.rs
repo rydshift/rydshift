@@ -125,7 +125,7 @@ impl SwiftCodegen<'_> {
         };
         if trait_id == StdTrait::PartialEq || trait_id == StdTrait::PartialOrd {
             let (own_path, own_side) = side(own)?;
-            let (other_path, other_side) = side(proof.trait_ref.arguments.first()?)?;
+            let (other_path, other_side) = side(proof.trait_ref.types().next()?)?;
             let texts = [Runtime::StrSide, Runtime::StringSide];
             if texts.contains(&own_side) && texts.contains(&other_side) {
                 return None;
@@ -176,7 +176,7 @@ impl SwiftCodegen<'_> {
         let viewed = trait_id == StdTrait::View(ViewTrait::AsRef)
             || trait_id == StdTrait::View(ViewTrait::Borrow);
         if viewed
-            && proof.trait_ref.arguments.first().is_some_and(text)
+            && proof.trait_ref.types().next().is_some_and(text)
             && !matches!(own, Type::Reference { .. })
         {
             return Some(self.path_view_witness(own, span));
@@ -191,8 +191,8 @@ impl SwiftCodegen<'_> {
             && *own.peel_references() == Type::Str
             && proof
                 .trait_ref
-                .arguments
-                .first()
+                .types()
+                .next()
                 .is_some_and(|source| text(source.peel_references()))
         {
             return Some(Some(member(Runtime::OsStrs, "TryIntoStr")));
@@ -204,7 +204,7 @@ impl SwiftCodegen<'_> {
     /// either; `None` for any other.
     fn path_from_witness(&self, proof: &Proof, span: SpanId) -> Option<Option<SwiftType>> {
         let target = &proof.trait_ref.self_ty;
-        let source = proof.trait_ref.arguments.first()?;
+        let source = proof.trait_ref.types().next()?;
         let held = source.peel_references();
         let borrowed = matches!(source, Type::Reference { .. });
         let os = |name: &str| runtime_type(Runtime::OsStrs, Vec::new()).member(name, Vec::new());
@@ -323,7 +323,7 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let own = &proof.trait_ref.self_ty;
-        let item = proof.trait_ref.arguments.first()?;
+        let item = proof.trait_ref.types().next()?;
         let swift_item = self.swift_type(item, Some(span))?;
         let paths = matches!(own, Type::Std(StdType::Path(path), _) if path.is_path());
         let viewed = || -> Option<SwiftType> {

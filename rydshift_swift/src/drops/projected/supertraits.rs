@@ -1,7 +1,7 @@
 //! Projections inherited through a declared bound's supertraits.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{GenericArgument, GenericParam, ProjectionEquality, TraitRef};
 use rydshift_ir::types::{StdAssociatedType, Type};
 
 use super::{given, projection};
@@ -149,37 +149,26 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let trait_item = self.context.index.trait_item(symbol)?;
-        let mut arguments = bound.arguments.iter();
-        let replacements: Vec<_> = trait_item
+        let params: Vec<&GenericParam> = trait_item
             .generics
             .params
             .iter()
-            .filter_map(|param| {
-                let replacement = if param.id.is_self {
-                    Some(bound.self_ty.clone())
-                } else {
-                    arguments.next().cloned()
-                }?;
-                Some((param.id.clone(), replacement))
-            })
+            .filter(|param| !param.id.is_self)
             .collect();
-        let replace = |part: &Type| {
-            let Type::Parameter(param) = part else {
-                return None;
-            };
-            replacements
+        Some(template.with_arguments(&|parameter| {
+            if trait_item
+                .generics
+                .params
                 .iter()
-                .find(|(known, _)| known == param)
-                .map(|(_, replacement)| replacement.clone())
-        };
-        Some(TraitRef {
-            trait_id: template.trait_id,
-            self_ty: template.self_ty.replaced(&replace),
-            arguments: template
-                .arguments
+                .any(|param| param.id.is_self && param.id == *parameter)
+            {
+                return Some(GenericArgument::Type(bound.self_ty.clone()));
+            }
+            params
                 .iter()
-                .map(|argument| argument.replaced(&replace))
-                .collect(),
-        })
+                .position(|param| param.id == *parameter)
+                .and_then(|position| bound.arguments.get(position))
+                .cloned()
+        }))
     }
 }

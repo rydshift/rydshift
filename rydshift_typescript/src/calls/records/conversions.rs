@@ -21,7 +21,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// borrows or owns, or the conversion between standard types a call of it makes.
     pub(super) fn record_of_from(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
-        let Some(source) = bound.trait_ref.arguments.first() else {
+        let Some(source) = bound.trait_ref.types().next() else {
             self.error(
                 span,
                 "rydshift: a `From` proof without the type it converts",
@@ -107,7 +107,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `TryFrom`: the fallible conversion a call of it makes.
     pub(super) fn try_from_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
-        let Some(source) = bound.trait_ref.arguments.first() else {
+        let Some(source) = bound.trait_ref.types().next() else {
             self.error(
                 span,
                 "rydshift: a `TryFrom` proof without the type it converts",
@@ -158,7 +158,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// impl's conversion, the standard library's or the record of the one that is not.
     pub(super) fn try_into_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
-        let Some(target) = bound.trait_ref.arguments.first() else {
+        let Some(target) = bound.trait_ref.types().next() else {
             self.error(
                 span,
                 "rydshift: a `TryInto` proof without the type it converts to",
@@ -221,7 +221,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         };
         let parameter = RecordParameter::Value.as_str();
-        let converted = match (&from.source, from.trait_ref.arguments.first()) {
+        let converted = match (&from.source, from.trait_ref.types().next()) {
             // A `From` of the standard library is a conversion the back end knows.
             (ProofSource::Standard | ProofSource::Builtin, Some(source)) => {
                 self.standard_from(from, source, self.js.ident(parameter), span)?

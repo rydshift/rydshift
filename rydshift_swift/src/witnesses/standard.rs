@@ -115,7 +115,7 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::String, _) => match witnessed {
                 Witnessed::PartialEq => {
-                    let other = proof.trait_ref.arguments.first().map(Type::peel_references);
+                    let other = proof.trait_ref.types().next().map(Type::peel_references);
                     let compared = if other == Some(&Type::Str) {
                         "PartialEqStr"
                     } else {

@@ -77,7 +77,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
                 JsParam {
                     name: RecordParameter::Right.as_str().to_string(),
-                    ty: Some(self.compile_type(bound.arguments.first().unwrap_or(self_ty))),
+                    ty: Some(self.compile_type(bound.types().next().unwrap_or(self_ty))),
                     optional: false,
                 },
                 self.location_param(),

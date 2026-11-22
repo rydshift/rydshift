@@ -418,7 +418,7 @@ impl<'ir> SwiftCodegen<'ir> {
         place: SpanId,
     ) -> Option<SwiftType> {
         let element = if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
-            && let Some(Type::Slice(element)) = bound.arguments.first()
+            && let Some(Type::Slice(element)) = bound.types().next()
         {
             let mut named = Vec::new();
             element.collect_parameters(&mut named);

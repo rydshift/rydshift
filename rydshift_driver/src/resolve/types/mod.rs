@@ -291,11 +291,7 @@ impl<'tcx> Resolver<'tcx> {
                             ))
                         })
                         .collect();
-                    let arguments = principal
-                        .args
-                        .types()
-                        .map(|argument| self.resolve_type(argument, span))
-                        .collect();
+                    let arguments = self.generic_arguments(principal.args.iter(), span);
                     Type::TraitObject(Box::new(TraitObject {
                         trait_id,
                         arguments,
@@ -398,12 +394,7 @@ impl<'tcx> Resolver<'tcx> {
                         .types()
                         .next()
                         .map_or(Type::Never, |self_ty| self.resolve_type(self_ty, span)),
-                    arguments: alias
-                        .args
-                        .types()
-                        .skip(1)
-                        .map(|argument| self.resolve_type(argument, span))
-                        .collect(),
+                    arguments: self.generic_arguments(alias.args.iter().skip(1), span),
                 };
                 // What the standard library's impls of `Try` and `Residual` give a type of their
                 // families, where the item's own bounds hide those impls.

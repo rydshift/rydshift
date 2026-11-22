@@ -91,8 +91,7 @@ fn existential_arguments(ty: &SwiftType) -> &[SwiftType] {
 /// alone a forwarder may hold otherwise than the impl.
 fn names_parameter(object: &TraitObject) -> bool {
     object
-        .arguments
-        .iter()
+        .types()
         .chain(object.associated.iter().map(|(_, ty)| ty))
         .any(|ty| {
             let named = RefCell::new(false);

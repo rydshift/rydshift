@@ -164,7 +164,9 @@ impl SwiftCodegen<'_> {
                 .trait_ref
                 .arguments
                 .iter()
-                .map(|argument| self.object_fixed(shape, argument, object))
+                .map(|argument| {
+                    argument.map_type(|argument| self.object_fixed(shape, argument, object))
+                })
                 .collect(),
             associated,
         };
@@ -219,7 +221,11 @@ impl SwiftCodegen<'_> {
                 .trait_ref
                 .arguments
                 .iter()
-                .map(|argument| fixing(argument, shape.symbol, &shape.associated, object))
+                .map(|argument| {
+                    argument.map_type(|argument| {
+                        fixing(argument, shape.symbol, &shape.associated, object)
+                    })
+                })
                 .collect(),
             associated,
         }

@@ -88,7 +88,7 @@ impl SwiftCodegen<'_> {
         {
             return Some(Runtime::Program(ProgramName::ToOwned).ty(vec![own, maker()?]));
         }
-        let argument_is_program = proof.trait_ref.arguments.first() == Some(&program.program);
+        let argument_is_program = proof.trait_ref.types().next() == Some(&program.program);
         let side_members = match proof.trait_ref.trait_id {
             TraitId::Std(standard) => std_variant(standard, argument_is_program)
                 .and_then(ProgramName::form)
@@ -124,7 +124,6 @@ impl SwiftCodegen<'_> {
             });
             found.get()
         };
-        let arguments = &proof.trait_ref.arguments;
         // A witness that takes a side for each type its trait names crosses each.
         if let TraitId::Std(standard) = proof.trait_ref.trait_id
             && std_program_witness(standard)
@@ -136,8 +135,9 @@ impl SwiftCodegen<'_> {
         // `ToOwned` owns the value's type itself as its owned form, and nothing else naming it.
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned) {
             let owned = self.impl_associated(proof, StdAssociatedType::Owned);
-            return arguments
-                .iter()
+            return proof
+                .trait_ref
+                .types()
                 .chain(owned)
                 .all(|ty| *ty == program.program || !names_program(ty));
         }
@@ -160,7 +160,7 @@ impl SwiftCodegen<'_> {
         if let TraitId::User(_) = proof.trait_ref.trait_id {
             return true;
         }
-        !associated_name && !arguments.iter().any(names_program)
+        !associated_name && !proof.trait_ref.types().any(names_program)
     }
 
     /// The members of the protocol of `proof`'s trait, of the crate's, that hold `program`'s type,
@@ -196,7 +196,7 @@ impl SwiftCodegen<'_> {
             .params
             .iter()
             .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
-            .zip(&proof.trait_ref.arguments)
+            .zip(proof.trait_ref.types())
             .filter(|(_, argument)| names_program(argument))
             .filter_map(|(param, argument)| {
                 Some((
@@ -258,7 +258,7 @@ impl SwiftCodegen<'_> {
     /// type, where `proof` is of `AsRef` or `AsMut` of it, of `Index` or `IndexMut` whose output
     /// it is, of `Index` by it, or of `Deref` or `DerefMut` whose target it is.
     fn lending_itself(&self, program: &ProgramCallable, proof: &Proof) -> Option<ProgramName> {
-        let argument_is_program = proof.trait_ref.arguments.first() == Some(&program.program);
+        let argument_is_program = proof.trait_ref.types().next() == Some(&program.program);
         let gives_program = |proof: &Proof, associated: StdAssociatedType| {
             self.impl_associated(proof, associated)
                 .is_some_and(|given| *given == program.program)

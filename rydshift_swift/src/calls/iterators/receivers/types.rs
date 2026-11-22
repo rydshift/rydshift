@@ -62,7 +62,7 @@ pub(crate) fn trait_proof_for<'proof>(
     proofs.iter().find_map(|proof| {
         if proof.trait_ref.trait_id == TraitId::Std(trait_id)
             && proof.trait_ref.self_ty == *ty
-            && proof.trait_ref.arguments.first() == Some(argument)
+            && proof.trait_ref.types().next() == Some(argument)
         {
             Some(proof)
         } else {

@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
-use crate::items::substitutions::substitute_trait_type;
+use crate::items::substitutions::substitute_trait_ref;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The members of the record of `trait_ref`, a trait of the crate's declared by `declaration`
@@ -49,11 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     continue;
                 }
-                let arguments: Vec<Type> = bound
-                    .arguments
-                    .iter()
-                    .map(|argument| substitute_trait_type(argument, declaration, trait_ref))
-                    .collect();
+                let arguments = substitute_trait_ref(bound, declaration, trait_ref).arguments;
                 let candidates = || {
                     vtable.nested.iter().filter(|proof| {
                         proof.trait_ref.trait_id == bound.trait_id

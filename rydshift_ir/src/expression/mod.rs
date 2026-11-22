@@ -14,6 +14,7 @@ use super::symbol::{CallerLocation, LocalId, ScopeId, SpanId, SymbolId, TargetId
 use super::types::{CallerTracking, Type};
 
 mod places;
+mod structural;
 
 /// An expression, with the type of the value it produces.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

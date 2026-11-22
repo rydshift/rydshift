@@ -84,7 +84,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
         Item::Trait(trait_item) => {
             for supertrait in &trait_item.supertraits {
                 type_symbols(&supertrait.self_ty, symbols);
-                for argument in &supertrait.arguments {
+                for argument in supertrait.types() {
                     type_symbols(argument, symbols);
                 }
             }
@@ -101,7 +101,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
                 if let TraitId::User(symbol) = trait_ref.trait_id {
                     symbols.symbol(symbol);
                 }
-                for argument in &trait_ref.arguments {
+                for argument in trait_ref.types() {
                     type_symbols(argument, symbols);
                 }
             }

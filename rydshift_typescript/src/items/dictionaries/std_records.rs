@@ -34,7 +34,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
                 JsParam {
                     name: RecordParameter::Right.as_str().to_string(),
-                    ty: Some(self.compile_type(bound.arguments.first().unwrap_or(self_ty))),
+                    ty: Some(self.compile_type(bound.types().next().unwrap_or(self_ty))),
                     optional: false,
                 },
             ];
@@ -91,14 +91,14 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             TraitId::Std(StdTrait::From) => self.unary_record(
                 TraitMethod::From,
-                bound.arguments.first().unwrap_or(self_ty),
+                bound.types().next().unwrap_or(self_ty),
                 self_ty,
                 true,
             ),
             TraitId::Std(StdTrait::Into) => self.unary_record(
                 TraitMethod::Into,
                 self_ty,
-                bound.arguments.first().unwrap_or(self_ty),
+                bound.types().next().unwrap_or(self_ty),
                 true,
             ),
             // The conversion gives a `Result` of the converted value or the impl's `Error`.
@@ -109,7 +109,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.unary_record(
                     TraitMethod::TryFrom,
-                    bound.arguments.first().unwrap_or(self_ty),
+                    bound.types().next().unwrap_or(self_ty),
                     &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
                     true,
                 )
@@ -119,7 +119,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     trait_ref: Box::new(bound.clone()),
                     associated: AssociatedTypeId::Std(StdAssociatedType::Error),
                 };
-                let target = bound.arguments.first().unwrap_or(self_ty).clone();
+                let target = bound.types().next().unwrap_or(self_ty).clone();
                 self.unary_record(
                     TraitMethod::TryInto,
                     self_ty,
@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             JsParam {
                                 name: RecordParameter::Right.as_str().to_string(),
                                 ty: Some(
-                                    self.compile_type(bound.arguments.first().unwrap_or(self_ty)),
+                                    self.compile_type(bound.types().next().unwrap_or(self_ty)),
                                 ),
                                 optional: false,
                             },
@@ -248,7 +248,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 RuntimeType::RangeBoundsRecord,
                 vec![
                     self.compile_type(self_ty),
-                    self.compile_type(bound.arguments.first().unwrap_or(self_ty)),
+                    self.compile_type(bound.types().next().unwrap_or(self_ty)),
                 ],
             ),
             // Its three methods, each taking the writer as its `&mut self` is held.
@@ -395,13 +395,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) else {
                     return self.js.ty_never();
                 };
-                let borrowed = TraitRef {
-                    trait_id: TraitId::Std(StdTrait::View(
+                let borrowed = TraitRef::of_types(
+                    TraitId::Std(StdTrait::View(
                         rydshift_ir::std_item::traits::ViewTrait::Borrow,
                     )),
-                    self_ty: owned.clone(),
-                    arguments: vec![self_ty.clone()],
-                };
+                    owned.clone(),
+                    vec![self_ty.clone()],
+                );
                 // The borrow of what it owns is the record of `Owned`'s `Borrow`, at its member.
                 self.js.ty_intersection(vec![
                     self.unary_record(TraitMethod::ToOwned, self_ty, &owned, false),
@@ -435,7 +435,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         ty: Some(borrow(self_ty)),
                         optional: false,
                     }],
-                    borrow(bound.arguments.first().unwrap_or(self_ty)),
+                    borrow(bound.types().next().unwrap_or(self_ty)),
                 )])
             }
             // What generic code makes, takes apart and makes again of a `Try` type.

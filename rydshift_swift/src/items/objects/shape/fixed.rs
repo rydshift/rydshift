@@ -1,6 +1,7 @@
 //! Types fixed by a trait object and its opened protocol.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
@@ -54,22 +55,35 @@ pub(crate) fn fixing(
     })
 }
 
+/// The object of the trait `symbol` that fixes each of `members` at what `fixed` gives it, and
+/// each constant of `template`, the trait's arguments it is opened at, as that names it: no type
+/// keeps a constant, so the object is one type whichever it is of.
 pub(crate) fn opened_object(
     symbol: SymbolId,
     members: &[ObjectAssociated],
+    template: &[GenericArgument],
     fixed: impl Fn(usize, &ObjectAssociated) -> Type,
 ) -> TraitObject {
-    let mut object = TraitObject {
-        trait_id: TraitId::User(symbol),
-        arguments: Vec::new(),
-        associated: Vec::new(),
-    };
+    let mut types = Vec::new();
+    let mut associated = Vec::new();
     for (index, member) in members.iter().enumerate() {
         let ty = fixed(index, member);
         match &member.id {
-            ObjectMember::Parameter(..) => object.arguments.push(ty),
-            ObjectMember::Associated(id) => object.associated.push((id.clone(), ty)),
+            ObjectMember::Parameter(..) => types.push(ty),
+            ObjectMember::Associated(id) => associated.push((id.clone(), ty)),
         }
     }
-    object
+    let mut types = types.into_iter();
+    let arguments = template
+        .iter()
+        .filter_map(|argument| match argument {
+            GenericArgument::Type(_) => types.next().map(GenericArgument::Type),
+            GenericArgument::Const(constant) => Some(GenericArgument::Const(constant.clone())),
+        })
+        .collect();
+    TraitObject {
+        trait_id: TraitId::User(symbol),
+        arguments,
+        associated,
+    }
 }

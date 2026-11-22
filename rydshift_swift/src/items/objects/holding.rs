@@ -39,7 +39,7 @@ impl HeldTypes {
                 .map(|(_, ty)| ty.clone())
         };
         HeldTypes {
-            argument: object.arguments.first().cloned(),
+            argument: object.types().next().cloned(),
             output: fixed(StdAssociatedType::Output),
             item: fixed(StdAssociatedType::Item),
             into_iter: fixed(StdAssociatedType::IntoIter),
@@ -105,7 +105,7 @@ impl SwiftCodegen<'_> {
             }
         };
         Some(HeldTypes {
-            argument: held.trait_ref.arguments.first().map(fixed),
+            argument: held.trait_ref.types().next().map(fixed),
             output: named(StdAssociatedType::Output),
             item: named(StdAssociatedType::Item),
             into_iter: named(StdAssociatedType::IntoIter),

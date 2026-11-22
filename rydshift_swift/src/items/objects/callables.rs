@@ -44,7 +44,7 @@ pub(super) fn object_callable(
     if !callable(supertrait.trait_id) {
         return None;
     }
-    let params = match supertrait.arguments.first() {
+    let params = match supertrait.types().next() {
         Some(Type::Tuple(params)) => params.clone(),
         Some(Type::Unit) | None => Vec::new(),
         Some(other) => vec![other.clone()],

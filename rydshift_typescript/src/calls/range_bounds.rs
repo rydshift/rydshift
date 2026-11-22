@@ -135,7 +135,7 @@ impl<'a> TsCodegen<'_, 'a> {
             [value, record],
         );
         // The standard library reads the ends of a range of `usize`s as numbers.
-        let ends = proof.trait_ref.arguments.first().cloned();
+        let ends = proof.trait_ref.types().next().cloned();
         let ty = Type::Std(StdType::Range, ends.into_iter().collect());
         self.runtime_index(range, &ty)
     }

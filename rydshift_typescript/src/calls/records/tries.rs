@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(from) => self.trait_record(from, span)?,
                     None => self.js.undefined(),
                 };
-                let source = family(bound.trait_ref.arguments.first()?);
+                let source = family(bound.trait_ref.types().next()?);
                 let converted = move |name: &str, output: &Type, error: &Type| {
                     let source_error = match &source {
                         Some(Family::Result(_, source_error)) => *source_error,
@@ -75,7 +75,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
             }
             TraitId::Std(StdTrait::Residual) => {
-                let output = bound.trait_ref.arguments.first()?;
+                let output = bound.trait_ref.types().next()?;
                 match shape {
                     Family::Option(_) => Some(made("residualOption", &[output], Vec::new())),
                     Family::Result(_, error) => {

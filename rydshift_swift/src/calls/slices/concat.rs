@@ -35,7 +35,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         let borrowing = proof_of(&call.proofs, StdTrait::View(ViewTrait::Borrow));
-        let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
+        let borrowed = borrowing.and_then(|proof| proof.trait_ref.types().next());
         if borrowed == Some(&Type::Str) {
             let Some(borrowing) = borrowing else {
                 self.module.error(

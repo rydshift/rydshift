@@ -19,7 +19,7 @@ use crate::runtime::thrown::panics;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
-use crate::types::substituted;
+use crate::types::substituted::substituted;
 
 /// A type parameter generic code takes as a function, which a call instantiates at a type of the
 /// program's that implements the function trait it is erased by.

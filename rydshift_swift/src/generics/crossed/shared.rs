@@ -6,7 +6,8 @@
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{Instantiation, Toward, tried_where};
+use super::tried::tried_where;
+use super::{Instantiation, Toward};
 use crate::body::Lowering;
 use crate::swift::Expression as SwiftExpression;
 

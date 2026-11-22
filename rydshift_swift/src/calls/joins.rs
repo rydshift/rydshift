@@ -40,7 +40,7 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(Runtime::Str.value().member("join").call(values).tried());
         }
         let borrowing = proof_of(&call.proofs, StdTrait::View(ViewTrait::Borrow));
-        let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
+        let borrowed = borrowing.and_then(|proof| proof.trait_ref.types().next());
         if borrowed == Some(&Type::Str) {
             if !is_shared(&separator.ty, &Type::Str) {
                 self.module.error(

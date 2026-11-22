@@ -6,11 +6,12 @@ pub(crate) use copied::holds_remade;
 pub(crate) mod iterators;
 mod passed;
 pub(crate) mod plain;
+pub(crate) mod substituted;
 pub(crate) mod threads;
 mod written;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -61,19 +62,6 @@ pub(crate) fn parameter(id: &GenericParamId) -> String {
     } else {
         format!("T{}", id.index)
     }
-}
-
-/// `ty`, a type written with the parameters `params`, at `arguments`.
-pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]) -> Type {
-    // Arguments are of type parameters only: a const parameter is none of Swift's.
-    ty.with_parameters(&|parameter| {
-        params
-            .iter()
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .position(|param| param.id == *parameter)
-            .and_then(|position| arguments.get(position))
-            .cloned()
-    })
 }
 
 /// Whether `ty` is an `AssertUnwindSafe` of a function or a closure. Swift holds the wrapper as

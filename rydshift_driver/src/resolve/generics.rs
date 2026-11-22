@@ -181,12 +181,11 @@ impl<'tcx> Resolver<'tcx> {
             };
             TraitId::Std(trait_id)
         };
-        let mut types = trait_ref.args.types();
-        let self_ty = self.resolve_type(types.next()?, span);
+        let self_ty = self.resolve_type(trait_ref.args.types().next()?, span);
         Some(TraitRef {
             trait_id,
             self_ty,
-            arguments: types.map(|ty| self.resolve_type(ty, span)).collect(),
+            arguments: self.generic_arguments(trait_ref.args.iter().skip(1), span),
         })
     }
 

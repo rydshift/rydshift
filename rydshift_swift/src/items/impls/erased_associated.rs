@@ -52,7 +52,7 @@ impl SwiftCodegen<'_> {
             };
             own_bounds.push(instantiated);
         }
-        let generics = self.erased_generics(&declaration.own_params, &own_bounds, place)?;
+        let generics = self.erased_generics(&declaration.own_params, &own_bounds);
         // The bounds of the type's own parameters are handed past the impl's, as the proofs of
         // its bounds name them.
         let offset = implementation.generics.bounds.len();
@@ -79,7 +79,10 @@ impl SwiftCodegen<'_> {
             );
             bounds
         });
-        let members = self.erased_values(declaration, &generics, (name, &ty, value), offset, place);
+        let members = self
+            .with_erased_consts(&[&declaration.own_params, &value.own_params], || {
+                self.erased_values(declaration, &generics, (name, &ty, value), offset, place)
+            });
         self.held_glues.replace(outer_glues);
         self.bounds.replace(outer_bounds);
         members

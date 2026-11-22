@@ -2,6 +2,7 @@
 //! a function is read by.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -15,7 +16,7 @@ use crate::witnesses::Witnessed;
 /// type at itself.
 pub(super) fn itself(proof: &Proof, program: &ProgramCallable) -> Option<ProgramName> {
     if !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
-        || proof.trait_ref.arguments.as_slice() != std::slice::from_ref(&program.program)
+        || !matches!(proof.trait_ref.arguments.as_slice(), [GenericArgument::Type(argument)] if *argument == program.program)
     {
         return None;
     }
@@ -31,7 +32,7 @@ pub(super) fn itself(proof: &Proof, program: &ProgramCallable) -> Option<Program
 /// The runtime's witness of `proof`'s trait that gathers values of `program`'s own type, where
 /// `proof` is of `Sum`, `Product`, `FromIterator` or `Extend` of them.
 pub(super) fn gathering_values(proof: &Proof, program: &ProgramCallable) -> Option<ProgramName> {
-    if proof.trait_ref.arguments.first() != Some(&program.program) {
+    if proof.trait_ref.types().next() != Some(&program.program) {
         return None;
     }
     match proof.trait_ref.trait_id {

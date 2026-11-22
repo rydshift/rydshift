@@ -18,7 +18,7 @@ use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Function, Literal, Param, Statement, Type as SwiftType,
 };
-use crate::types::substituted;
+use crate::types::substituted::substituted;
 
 impl Lowering<'_, '_> {
     /// `value`, of `declared`, a struct or an enum of the crate's, as the side `toward` holds it.

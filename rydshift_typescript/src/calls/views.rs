@@ -179,7 +179,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let from = &bound.trait_ref.self_ty;
-        let to = bound.trait_ref.arguments.first()?;
+        let to = bound.trait_ref.types().next()?;
         let mutable = view.mutable();
         if from == to {
             return Some(value);

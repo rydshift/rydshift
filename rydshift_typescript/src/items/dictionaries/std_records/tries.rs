@@ -22,7 +22,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }))
         };
         let argument = || {
-            bound.arguments.first().map_or_else(
+            bound.types().next().map_or_else(
                 || self.js.ty_never(),
                 |argument| self.compile_type(argument),
             )

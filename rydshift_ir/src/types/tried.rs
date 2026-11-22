@@ -84,7 +84,7 @@ pub fn standard_projection(trait_ref: &TraitRef, associated: &AssociatedTypeId) 
             })
         }
         (TraitId::Std(StdTrait::Residual), StdAssociatedType::TryType) => {
-            let output = trait_ref.arguments.first()?.clone();
+            let output = trait_ref.types().next()?.clone();
             if *std_type == StdType::Option {
                 return Some(Type::Std(StdType::Option, vec![output]));
             }

@@ -146,14 +146,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Report
             | StdTraitMethodName::BuildHasher => self.ty(self_ty, span),
         };
-        let trait_ref = TraitRef {
-            trait_id: TraitId::Std(method.trait_id),
+        let trait_ref = TraitRef::of_types(
+            TraitId::Std(method.trait_id),
             self_ty,
-            arguments: match collected_item {
+            match collected_item {
                 Some(item) => vec![self.ty(item, span)],
                 None => types.map(|ty| self.ty(ty, span)).collect(),
             },
-        };
+        );
         let Some(trait_def) = self.resolver.tcx.trait_of_assoc(def_id) else {
             return Err(Box::new(
                 self.unsupported_call(site, "a trait method without its trait"),
@@ -257,7 +257,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     method: TraitMethodId::Std(method),
                 },
                 type_arguments: std::iter::once(trait_ref.self_ty.clone())
-                    .chain(trait_ref.arguments.iter().cloned())
+                    .chain(trait_ref.types().cloned())
                     .collect(),
                 selected_self_ty: None,
                 const_arguments: self.resolver.const_arguments(generic_args, span),

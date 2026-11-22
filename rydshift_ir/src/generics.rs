@@ -1,6 +1,6 @@
 //! Generic parameters and declared trait bounds.
 
-use super::call::TraitId;
+use super::call::{ConstArgument, TraitId};
 use super::link::ItemKey;
 use super::symbol::SymbolId;
 use super::types::Type;
@@ -54,27 +54,98 @@ pub struct GenericParam {
     pub value_observed: bool,
 }
 
+impl GenericParam {
+    /// The argument that names the parameter itself: the type or the constant it stands for.
+    pub fn argument(&self) -> GenericArgument {
+        match self.kind {
+            GenericParamKind::Type => GenericArgument::Type(Type::Parameter(self.id.clone())),
+            GenericParamKind::Const(_) => {
+                GenericArgument::Const(ConstArgument::Parameter(self.id.clone()))
+            }
+        }
+    }
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum GenericParamKind {
     Type,
     Const(Type),
 }
 
+/// An argument a trait or an associated type is named at, in the order the item declares its
+/// parameters: `Packs<4>` and `Packs<8>` are two traits, `Self::Buffer<4>` and `Self::Buffer<8>`
+/// two types.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub enum GenericArgument {
+    Type(Type),
+    Const(ConstArgument),
+}
+
+impl GenericArgument {
+    pub fn as_type(&self) -> Option<&Type> {
+        match self {
+            Self::Type(ty) => Some(ty),
+            Self::Const(_) => None,
+        }
+    }
+
+    /// The argument with its type, where it is one, as `replace` makes it.
+    pub fn map_type(&self, replace: impl FnOnce(&Type) -> Type) -> Self {
+        match self {
+            Self::Type(ty) => Self::Type(replace(ty)),
+            Self::Const(constant) => Self::Const(constant.clone()),
+        }
+    }
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TraitRef {
     pub trait_id: TraitId,
     pub self_ty: Type,
-    pub arguments: Vec<Type>,
+    /// The trait's arguments after `Self`, and, of a projection's, the associated type's own
+    /// after them.
+    pub arguments: Vec<GenericArgument>,
 }
 
 impl TraitRef {
+    /// A trait reference whose arguments are all types, as every standard trait's are.
+    pub fn of_types(trait_id: TraitId, self_ty: Type, arguments: Vec<Type>) -> Self {
+        Self {
+            trait_id,
+            self_ty,
+            arguments: arguments.into_iter().map(GenericArgument::Type).collect(),
+        }
+    }
+
+    /// The arguments that are types, in order.
+    pub fn types(&self) -> impl Iterator<Item = &Type> {
+        self.arguments.iter().filter_map(GenericArgument::as_type)
+    }
+
+    /// The arguments that are constants, in order: what an impl of the trait gives a default
+    /// method of it before the method's own.
+    pub fn constants(&self) -> impl Iterator<Item = &ConstArgument> {
+        self.arguments.iter().filter_map(|argument| match argument {
+            GenericArgument::Const(constant) => Some(constant),
+            GenericArgument::Type(_) => None,
+        })
+    }
+
     /// Whether it names a type parameter anywhere, in its type or its arguments, as a projection
-    /// does: generic code is then handed what proves it, which only its caller can choose.
+    /// does, or a const parameter among its arguments: generic code is then handed what proves
+    /// it, which only its caller can choose.
     pub fn mentions_parameters(&self) -> bool {
         let mut mentioned = Vec::new();
         self.self_ty.collect_parameters(&mut mentioned);
         for argument in &self.arguments {
-            argument.collect_parameters(&mut mentioned);
+            match argument {
+                GenericArgument::Type(ty) => ty.collect_parameters(&mut mentioned),
+                GenericArgument::Const(constant) => {
+                    if constant.mentions_parameters() {
+                        return true;
+                    }
+                }
+            }
         }
         !mentioned.is_empty()
     }
@@ -83,7 +154,11 @@ impl TraitRef {
         Self {
             trait_id: self.trait_id,
             self_ty: replace(&self.self_ty),
-            arguments: self.arguments.iter().map(&replace).collect(),
+            arguments: self
+                .arguments
+                .iter()
+                .map(|argument| argument.map_type(&replace))
+                .collect(),
         }
     }
 }

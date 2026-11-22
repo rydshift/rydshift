@@ -76,14 +76,19 @@ pub(super) struct Signature {
 
 /// The object of `shape` that fixes each of its members at the Swift name of the member.
 fn associated_parameters(shape: &ObjectShape<'_>) -> TraitObject {
-    opened_object(shape.symbol, &shape.associated, |_, associated| {
-        Type::Parameter(GenericParamId {
-            index: 0,
-            name: associated.name.clone(),
-            is_self: false,
-            owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
-        })
-    })
+    opened_object(
+        shape.symbol,
+        &shape.associated,
+        &shape.parameters,
+        |_, associated| {
+            Type::Parameter(GenericParamId {
+                index: 0,
+                name: associated.name.clone(),
+                is_self: false,
+                owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
+            })
+        },
+    )
 }
 
 /// A holder of a trait object being declared: which one, the witness of the impl it calls, the

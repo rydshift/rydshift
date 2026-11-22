@@ -51,7 +51,7 @@ pub(in crate::witnesses) fn net_comparison(
 ) -> Option<SwiftType> {
     let comparison = NetComparison::of(
         proof.trait_ref.self_ty.peel_references(),
-        proof.trait_ref.arguments.first()?.peel_references(),
+        proof.trait_ref.types().next()?.peel_references(),
     )?;
     let (runtime, against) = match comparison {
         NetComparison::IpWithV4 => (Runtime::IpAddr, "Ipv4"),

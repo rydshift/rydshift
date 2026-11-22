@@ -99,7 +99,7 @@ fn error_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Pro
 fn boxed_error_layout(proofs: &[Proof], ty: &Type) -> Option<LayoutSite> {
     proofs.iter().find_map(|proof| {
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::From)
-            && proof.trait_ref.arguments.first() == Some(ty)
+            && proof.trait_ref.types().next() == Some(ty)
             && let Some(site) = proof.layouts
         {
             Some(site)

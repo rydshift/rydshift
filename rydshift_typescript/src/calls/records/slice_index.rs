@@ -27,7 +27,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let index = &bound.trait_ref.self_ty;
-        let Some(container) = bound.trait_ref.arguments.first() else {
+        let Some(container) = bound.trait_ref.types().next() else {
             self.error(span, "rydshift: a `SliceIndex` without what it indexes");
             return None;
         };

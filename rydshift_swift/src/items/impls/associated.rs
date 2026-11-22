@@ -28,11 +28,11 @@ impl<'ir> SwiftCodegen<'ir> {
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
         let mut members = Vec::new();
-        let arguments = implementation
+        let arguments: Vec<&Type> = implementation
             .trait_ref
-            .as_ref()
-            .map(|trait_ref| trait_ref.arguments.as_slice())
-            .unwrap_or_default();
+            .iter()
+            .flat_map(|trait_ref| trait_ref.types())
+            .collect();
         let params = trait_item
             .generics
             .params

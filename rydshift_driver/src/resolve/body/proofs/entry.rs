@@ -141,15 +141,15 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             self.resolver
                 .error(span, "rydshift: this standard trait has no definition");
             return Proof {
-                trait_ref: TraitRef {
-                    trait_id: TraitId::Std(trait_id),
-                    self_ty: self.ty(self_ty, span),
-                    arguments: arguments
+                trait_ref: TraitRef::of_types(
+                    TraitId::Std(trait_id),
+                    self.ty(self_ty, span),
+                    arguments
                         .iter()
                         .copied()
                         .map(|argument| self.ty(argument, span))
                         .collect(),
-                },
+                ),
                 declared_trait_ref: None,
                 source: ProofSource::Standard,
                 type_arguments: Vec::new(),

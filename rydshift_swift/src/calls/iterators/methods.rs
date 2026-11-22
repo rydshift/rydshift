@@ -422,7 +422,7 @@ impl<'ir> Lowering<'ir, '_> {
                     proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend)
                         && proof.trait_ref.self_ty == *ty
                 })
-                .and_then(|proof| proof.trait_ref.arguments.first())
+                .and_then(|proof| proof.trait_ref.types().next())
                 .cloned()
         };
         let items: [Type; 2] = match iterable_item(receiver) {

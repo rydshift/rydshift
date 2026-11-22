@@ -12,7 +12,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn slice_index_record_type(&self, bound: &TraitRef) -> TSType<'a> {
         let self_ty = &bound.self_ty;
 
-        let container = bound.arguments.first().unwrap_or(self_ty);
+        let container = bound.types().next().unwrap_or(self_ty);
         // An `Output` the item's bounds fix is that type, whose place a mutable borrow
         // of it is.
         let projected = self.projection_output(bound);

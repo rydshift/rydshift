@@ -34,25 +34,6 @@ pub(super) struct Scoped {
     pub(super) arguments: Vec<SwiftType>,
 }
 
-/// Whether `expression` is a literal or a product of them, which reads no const parameter.
-pub(super) fn structural(expression: &Expression) -> bool {
-    if let ExpressionKind::Literal(literal) = &expression.kind {
-        return !matches!(literal, Literal::ConstParameter(_));
-    }
-    if let ExpressionKind::Tuple(parts) | ExpressionKind::Array(parts) = &expression.kind {
-        return parts.iter().all(structural);
-    }
-    if let ExpressionKind::Borrow { place, .. } | ExpressionKind::Coerce { operand: place, .. } =
-        &expression.kind
-    {
-        return structural(place);
-    }
-    if let ExpressionKind::Adt { fields, .. } = &expression.kind {
-        return fields.iter().all(|(_, field)| structural(field));
-    }
-    false
-}
-
 /// How Swift writes `op` of operands of `ty`: a `Bool`'s `&`, `|` and `^` are its `&&`, `||` and
 /// `!=`, which read both operands as Rust's do, as neither has effects.
 fn operator(op: BinaryOp, ty: &Type) -> &'static str {

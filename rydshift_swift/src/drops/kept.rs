@@ -19,7 +19,7 @@ use crate::items::inout::member_place;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
-use crate::types::substituted;
+use crate::types::substituted::substituted;
 
 impl SwiftCodegen<'_> {
     /// The `Drop` impl of `adt`, where a value of it keeps its destructor: one whose impl is

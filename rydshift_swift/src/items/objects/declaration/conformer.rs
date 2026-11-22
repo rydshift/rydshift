@@ -143,7 +143,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 relation: Relation::Same,
                 right: witness_value(&witness),
             });
-            let Some(other) = reached.object.arguments.first() else {
+            let Some(other) = reached.object.types().next() else {
                 self.error(
                     place,
                     "rydshift: a view's trait object without what it views as",

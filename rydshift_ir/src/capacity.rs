@@ -147,10 +147,10 @@ fn hands_string_buffer(proof: &Proof) -> bool {
     let trait_ref = &proof.trait_ref;
     let converts = (trait_ref.trait_id == TraitId::Std(StdTrait::From)
         && takes_buffer(&trait_ref.self_ty)
-        && trait_ref.arguments.first().is_some_and(owned_string))
+        && trait_ref.types().next().is_some_and(owned_string))
         || (trait_ref.trait_id == TraitId::Std(StdTrait::Into)
             && owned_string(&trait_ref.self_ty)
-            && trait_ref.arguments.first().is_some_and(takes_buffer));
+            && trait_ref.types().next().is_some_and(takes_buffer));
     converts
         || proof.nested.iter().any(hands_string_buffer)
         || proof.supertraits.iter().any(hands_string_buffer)

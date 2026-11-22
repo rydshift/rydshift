@@ -10,7 +10,7 @@
 
 use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
+use rydshift_ir::generics::{GenericArgument, GenericParamId, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
@@ -41,7 +41,11 @@ const OTHERWISE: &str = "a trait object a requirement of a trait of the crate's 
 fn object_at(object: &TraitObject, at: &dyn Fn(&Type) -> Type) -> TraitObject {
     TraitObject {
         trait_id: object.trait_id,
-        arguments: object.arguments.iter().map(at).collect(),
+        arguments: object
+            .arguments
+            .iter()
+            .map(|argument| argument.map_type(at))
+            .collect(),
         associated: object
             .associated
             .iter()
@@ -57,20 +61,14 @@ fn at_impl(ty: &Type, trait_item: &Trait, implementation: &Impl) -> Type {
         .generics
         .params
         .iter()
-        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+        .filter(|param| !param.id.is_self)
         .map(|param| &param.id)
         .collect();
     let handed = implementation
         .trait_ref
         .as_ref()
         .map_or(&[][..], |trait_ref| trait_ref.arguments.as_slice());
-    ty.replaced(&|part| match part {
-        Type::Parameter(parameter) if parameter.is_self => Some(implementation.self_ty.clone()),
-        Type::Parameter(parameter) => params
-            .iter()
-            .position(|param| *param == parameter)
-            .and_then(|position| handed.get(position))
-            .cloned(),
+    let projected = ty.replaced(&|part| match part {
         Type::Projection {
             trait_ref,
             associated,
@@ -82,6 +80,7 @@ fn at_impl(ty: &Type, trait_item: &Trait, implementation: &Impl) -> Type {
                 .map(|declared| declared.ty.clone())
         }
         Type::Projection { .. }
+        | Type::Parameter(_)
         | Type::Unit
         | Type::Never
         | Type::Bool
@@ -98,6 +97,17 @@ fn at_impl(ty: &Type, trait_item: &Trait, implementation: &Impl) -> Type {
         | Type::Adt(..)
         | Type::Std(..)
         | Type::Host(_) => None,
+    });
+    // The impl's types name its own parameters, which no parameter of the trait's is.
+    projected.with_arguments(&|parameter| {
+        if parameter.is_self {
+            return Some(GenericArgument::Type(implementation.self_ty.clone()));
+        }
+        params
+            .iter()
+            .position(|param| *param == parameter)
+            .and_then(|position| handed.get(position))
+            .cloned()
     })
 }
 
@@ -320,7 +330,11 @@ impl SwiftCodegen<'_> {
                 let on = TraitRef {
                     trait_id: bound.trait_id,
                     self_ty: named(&bound.self_ty),
-                    arguments: bound.arguments.iter().map(named).collect(),
+                    arguments: bound
+                        .arguments
+                        .iter()
+                        .map(|argument| argument.map_type(named))
+                        .collect(),
                 };
                 self.side_witness(&on, proof, &side.held, span)
             }
@@ -372,8 +386,7 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftType> {
         // A bound may name the type it bounds again, as a conversion of a type into itself does.
         if on
-            .arguments
-            .iter()
+            .types()
             .any(|argument| *argument != on.self_ty && self.held_at(argument, held))
         {
             return self.unsupported(Some(span), OTHERWISE);
@@ -442,7 +455,7 @@ impl SwiftCodegen<'_> {
                 // of each way, at the impl's form.
                 if on.self_ty == held.self_ty {
                     let caller = self.witness_type(proof, span)?;
-                    let element = if let Some(Type::Slice(element)) = on.arguments.first() {
+                    let element = if let Some(Type::Slice(element)) = on.types().next() {
                         Some(self.callee_type(element, &held.within, span)?)
                     } else {
                         None

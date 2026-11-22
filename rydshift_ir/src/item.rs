@@ -4,7 +4,7 @@ use std::borrow::Cow;
 
 use super::adt::Adt;
 use super::body::Body;
-use super::call::{ConstArgument, Proof};
+use super::call::Proof;
 use super::expression::{Expression, ExpressionKind};
 use super::generics::{Generics, ProjectionEquality, TraitRef};
 use super::host::HostProtocol;
@@ -270,9 +270,6 @@ pub struct Impl {
     /// A default method is called with them. The bound of `Self` by the trait itself has none:
     /// the impl is that proof.
     pub trait_bounds: Vec<Option<Proof>>,
-    /// The const arguments the impl gives the trait, which a default method is handed before
-    /// its own. Empty for an impl of no trait.
-    pub trait_consts: Vec<ConstArgument>,
 }
 
 impl Impl {

@@ -108,7 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
         trait_ref: &TraitRef,
     ) -> Option<JsExpression<'a>> {
         let own = side(&trait_ref.self_ty)?;
-        let other = side(trait_ref.arguments.first()?)?;
+        let other = side(trait_ref.types().next()?)?;
         let ordered = if member == TraitRecordMember::PartialOrd {
             true
         } else if member == TraitRecordMember::PartialEq {

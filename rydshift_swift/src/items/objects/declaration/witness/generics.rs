@@ -212,9 +212,12 @@ pub(super) fn owner_member(owner: &ObjectShape<'_>, index: usize) -> Type {
         .and_then(|associated| associated.bound.as_ref())
     {
         Some(bound) => {
-            let open = opened_object(owner.symbol, &owner.associated, |open, _| {
-                owner_generic(open)
-            });
+            let open = opened_object(
+                owner.symbol,
+                &owner.associated,
+                &owner.parameters,
+                |open, _| owner_generic(open),
+            );
             fixing(bound, owner.symbol, &owner.associated, &open)
         }
         None => owner_generic(index),
@@ -223,9 +226,12 @@ pub(super) fn owner_member(owner: &ObjectShape<'_>, index: usize) -> Type {
 
 /// The object of `owner`'s trait, its open types the generics of its witness.
 pub(in crate::items::objects::declaration) fn owner_opened(owner: &ObjectShape<'_>) -> TraitObject {
-    opened_object(owner.symbol, &owner.associated, |index, _| {
-        owner_member(owner, index)
-    })
+    opened_object(
+        owner.symbol,
+        &owner.associated,
+        &owner.parameters,
+        |index, _| owner_member(owner, index),
+    )
 }
 
 /// The position among `owner`'s open types of `ty`, where it is one of the generics of its witness.

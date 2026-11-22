@@ -113,7 +113,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
                     )
             })?;
-        let params = match bound.arguments.first() {
+        let params = match bound.types().next() {
             // A callable that takes nothing has the empty tuple for its arguments.
             Some(Type::Unit) => &[],
             Some(Type::Tuple(params)) => params.as_slice(),

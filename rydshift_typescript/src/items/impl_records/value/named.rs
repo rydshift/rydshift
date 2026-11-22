@@ -1,7 +1,6 @@
 //! A trait's declaration of a method, named as an impl's own of it names its parameters.
 
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, ProjectionEquality};
-use rydshift_ir::types::Type;
 
 /// `declaration`, a trait's generics of a method, with each of its parameters named as the
 /// parameter of `own`, the impl's method's, in its place.
@@ -11,9 +10,7 @@ pub(super) fn own_named(declaration: &Generics, own: &Generics) -> Generics {
             .params
             .iter()
             .position(|candidate| candidate.id == *parameter)?;
-        own.params
-            .get(position)
-            .map(|written| Type::Parameter(written.id.clone()))
+        own.params.get(position).map(GenericParam::argument)
     };
     Generics {
         params: declaration
@@ -28,14 +25,14 @@ pub(super) fn own_named(declaration: &Generics, own: &Generics) -> Generics {
         bounds: declaration
             .bounds
             .iter()
-            .map(|bound| bound.map_types(|ty| ty.with_parameters(&named)))
+            .map(|bound| bound.with_arguments(&named))
             .collect(),
         projections: declaration
             .projections
             .iter()
             .map(|equality| ProjectionEquality {
-                projection: equality.projection.with_parameters(&named),
-                value: equality.value.with_parameters(&named),
+                projection: equality.projection.with_arguments(&named),
+                value: equality.value.with_arguments(&named),
             })
             .collect(),
     }

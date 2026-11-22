@@ -40,7 +40,7 @@ impl<'ir> Lowering<'ir, '_> {
         }) else {
             return Some(iterator);
         };
-        let Some(element) = proof.trait_ref.arguments.first() else {
+        let Some(element) = proof.trait_ref.types().next() else {
             return Some(iterator);
         };
         let Some(kind) = ReferencedItems::of(extended, element) else {

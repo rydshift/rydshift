@@ -103,7 +103,7 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
         if erased.iter().any(|known| known.param == *param) {
             continue;
         }
-        let params = match bound.arguments.first() {
+        let params = match bound.types().next() {
             Some(Type::Tuple(parts)) => parts.clone(),
             Some(_) | None => Vec::new(),
         };

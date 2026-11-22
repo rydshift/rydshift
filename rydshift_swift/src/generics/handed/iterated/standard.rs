@@ -52,7 +52,7 @@ impl SwiftCodegen<'_> {
         // A conversion or a borrow of the iterator into itself, the only one a standard iterator
         // has, by the impl of every type.
         let reflexive = || {
-            if bound.arguments.first() == Some(&bound.self_ty) {
+            if bound.types().next() == Some(&bound.self_ty) {
                 Some(())
             } else {
                 self.error(span, UNMET);
@@ -89,7 +89,7 @@ impl SwiftCodegen<'_> {
             }
             StdTrait::IntoIterator => Runtime::Iterable.ty(vec![view.witness.clone()]),
             StdTrait::View(ViewTrait::AsRef) => {
-                if !matches!(bound.arguments.first(), Some(Type::Slice(_))) {
+                if !matches!(bound.types().next(), Some(Type::Slice(_))) {
                     self.error(span, UNMET);
                     return None;
                 }

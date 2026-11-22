@@ -1,7 +1,8 @@
 //! An associated type generic over parameters of its own, which a protocol declares no associated
 //! type of. Generic code holds a value of it as `Any`, and finds its glue and the witness of each
 //! of its bounds through the impl's witness: a requirement gives each at the type's arguments,
-//! generic at them, their glue and the witnesses of the bounds the type declares of them, and an
+//! generic at its types, their glue, the kind of each of its constants and the witnesses of the
+//! bounds the type declares of them, and an
 //! enum beside the protocol is the runtime's erased glue or witness that forwards to it
 //! (`enums.rs`, `lang/erased/`). The impl's witness meets each requirement
 //! (`impls/erased_associated.rs`).
@@ -10,9 +11,10 @@ mod enums;
 mod erasures;
 mod forwarded;
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{ConstArgument, TraitId};
 use rydshift_ir::generics::{
-    GenericParam, GenericParamId, GenericParamKind, Generics, ParamOwner, Placeholder, TraitRef,
+    GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, ParamOwner,
+    Placeholder, TraitRef,
 };
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::symbol::SpanId;
@@ -20,9 +22,11 @@ use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::drops::glues::drop_glue_parameter;
-use crate::generics::{Witnesses, drop_glue_value_name};
+use crate::generics::{Witnesses, drop_glue_value_name, type_params};
+use crate::items::consts::{HeldConst, const_kind};
 use crate::runtime::Runtime;
 use crate::swift::{Declaration, Function, Param, Statement, Type as SwiftType};
+use crate::types::parameter;
 
 pub(crate) use erasures::erasure;
 
@@ -37,13 +41,47 @@ pub(crate) fn own_placeholder(position: usize) -> GenericParamId {
     }
 }
 
-/// `ty`, each of `own`, an associated type's own parameters, its placeholder.
+/// `ty`, each of `own`, an associated type's own parameters, a type's or a constant's, its
+/// placeholder.
 pub(crate) fn placed(ty: &Type, own: &[GenericParam]) -> Type {
-    ty.with_parameters(&|parameter| {
-        own.iter()
-            .position(|param| param.id == *parameter)
-            .map(|position| Type::Parameter(own_placeholder(position)))
+    ty.with_arguments(&|parameter| placed_argument(parameter, own))
+}
+
+/// `bound`, each of `own` its placeholder, as `placed` gives it.
+pub(crate) fn placed_bound(bound: &TraitRef, own: &[GenericParam]) -> TraitRef {
+    bound.with_arguments(&|parameter| placed_argument(parameter, own))
+}
+
+/// The placeholder of `parameter`, where it is one of `own`.
+fn placed_argument(parameter: &GenericParamId, own: &[GenericParam]) -> Option<GenericArgument> {
+    let position = own.iter().position(|param| param.id == *parameter)?;
+    let placeholder = own_placeholder(position);
+    own.get(position).map(|param| match param.kind {
+        GenericParamKind::Type => GenericArgument::Type(Type::Parameter(placeholder)),
+        GenericParamKind::Const(_) => GenericArgument::Const(ConstArgument::Parameter(placeholder)),
     })
+}
+
+/// What code written for any arguments of an associated type reads each of its own constants
+/// from: the kind of the constant's placeholder, by the placeholder and by each parameter of
+/// `named` in its place, the type's own parameters as its declaration or an impl names them.
+fn erased_consts(named: &[&[GenericParam]]) -> Vec<(GenericParamId, HeldConst)> {
+    let mut held = Vec::new();
+    for own in named {
+        for (position, param) in own.iter().enumerate() {
+            let GenericParamKind::Const(ty) = &param.kind else {
+                continue;
+            };
+            let placeholder = own_placeholder(position);
+            let kind = HeldConst::Kind {
+                kind: const_kind(&placeholder),
+                ty: ty.clone(),
+            };
+            held.push((param.id.clone(), kind.clone()));
+            held.push((placeholder, kind));
+        }
+    }
+    held
 }
 
 /// The requirement of a trait's protocol that gives the glue of its associated type `name`.
@@ -74,25 +112,31 @@ fn erased_result(protocol: SwiftType) -> SwiftType {
 }
 
 impl SwiftCodegen<'_> {
+    /// What `make` makes where the code is written for any arguments of an associated type whose
+    /// own parameters `named` name: each of its constants read from its placeholder's kind.
+    pub(crate) fn with_erased_consts<Made>(
+        &self,
+        named: &[&[GenericParam]],
+        make: impl FnOnce() -> Made,
+    ) -> Made {
+        let outer = self.consts.replace({
+            let mut consts = self.consts.borrow().clone();
+            consts.extend(erased_consts(named));
+            consts
+        });
+        let made = make();
+        self.consts.replace(outer);
+        made
+    }
+
     /// The generics of an associated type of `own` parameters bound by `own_bounds`, each
-    /// parameter its placeholder, or an error where one is a const parameter, which an erased
-    /// value's witnesses are not handed.
+    /// parameter its placeholder.
     pub(crate) fn erased_generics(
         &self,
         own: &[GenericParam],
         own_bounds: &[TraitRef],
-        place: SpanId,
-    ) -> Option<Generics> {
-        if own
-            .iter()
-            .any(|param| matches!(param.kind, GenericParamKind::Const(_)))
-        {
-            return self.unsupported(
-                Some(place),
-                "an associated type generic over a constant of its own, reached through a type parameter",
-            );
-        }
-        Some(Generics {
+    ) -> Generics {
+        Generics {
             params: own
                 .iter()
                 .enumerate()
@@ -103,15 +147,16 @@ impl SwiftCodegen<'_> {
                 .collect(),
             bounds: own_bounds
                 .iter()
-                .map(|bound| bound.map_types(|ty| placed(ty, own)))
+                .map(|bound| placed_bound(bound, own))
                 .collect(),
             projections: Vec::new(),
-        })
+        }
     }
 
-    /// What a requirement of such a type is generic at and handed, for `generics`: each own
-    /// parameter, its glue, and, where `bounded`, the witness of each bound of them, the first at
-    /// `offset`. A bound that names the trait's parameters names them as the scope does.
+    /// What a requirement of such a type is generic at and handed, for `generics`: each own type
+    /// parameter, its glue, the kind of each own constant, and, where `bounded`, the witness of
+    /// each bound of them, the first at `offset`. A bound that names the trait's parameters names
+    /// them as the scope does.
     pub(crate) fn erased_witnesses(
         &self,
         generics: &Generics,
@@ -120,7 +165,7 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Option<Witnesses> {
         let mut witnesses = self.type_parameters(generics);
-        for param in &generics.params {
+        for param in type_params(generics) {
             witnesses.add_drop_glue(&param.id, self.parameter_name(&param.id));
             witnesses.params.push(Param {
                 escaping: true,
@@ -129,6 +174,20 @@ impl SwiftCodegen<'_> {
                 ty: SwiftType::Metatype(Box::new(drop_glue_parameter(&param.id))),
                 inout: false,
             });
+        }
+        let (kinds, values) = self.const_generics(generics.params.iter(), place)?;
+        witnesses.generics.extend(kinds);
+        witnesses.requirements.extend(values);
+        for param in &generics.params {
+            if let GenericParamKind::Const(_) = param.kind {
+                witnesses.params.push(Param {
+                    escaping: true,
+                    label: None,
+                    name: parameter(&param.id),
+                    ty: SwiftType::Metatype(Box::new(const_kind(&param.id))),
+                    inout: false,
+                });
+            }
         }
         if bounded {
             self.bound_witnesses(generics, offset, place, &mut witnesses)?;
@@ -165,11 +224,22 @@ impl SwiftCodegen<'_> {
         name: &str,
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
-        let generics =
-            self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
+        let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
+        self.with_erased_consts(&[&declaration.own_params], || {
+            self.erased_requirements_of(declaration, &generics, name, place)
+        })
+    }
+
+    fn erased_requirements_of(
+        &self,
+        declaration: &AssociatedTypeDeclaration,
+        generics: &Generics,
+        name: &str,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
         let mut requirements = vec![Self::erased_requirement(
             erased_glue_requirement(name),
-            self.erased_witnesses(&generics, 0, false, place)?,
+            self.erased_witnesses(generics, 0, false, place)?,
             Runtime::DropGlue.ty(Vec::new()),
             None,
         )];
@@ -179,7 +249,7 @@ impl SwiftCodegen<'_> {
             };
             requirements.push(Self::erased_requirement(
                 erased_bound_requirement(name, position),
-                self.erased_witnesses(&generics, 0, true, place)?,
+                self.erased_witnesses(generics, 0, true, place)?,
                 protocol,
                 None,
             ));

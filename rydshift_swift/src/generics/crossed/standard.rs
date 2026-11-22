@@ -5,7 +5,8 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{CROSSING, Instantiation, Toward, tried_where, tried_where_either};
+use super::tried::{tried_where, tried_where_either};
+use super::{CROSSING, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;

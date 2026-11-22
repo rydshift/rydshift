@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
-use crate::items::substitutions::substitute_trait_type;
+use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::value_case;
 use crate::runtime::dynamic::{DynField, DynRecord};
@@ -85,7 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
             mutable: true,
             pointee: Box::new(bound.trait_ref.self_ty.clone()),
         };
-        let Some(operand) = bound.trait_ref.arguments.first() else {
+        let Some(operand) = bound.trait_ref.types().next() else {
             self.error(
                 span,
                 "rydshift: a compound assignment's object without its right side's type",
@@ -289,8 +289,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ));
                 continue;
             }
-            let selected =
-                supertrait.map_types(|ty| substitute_trait_type(ty, declaration, trait_ref));
+            let selected = substitute_trait_ref(supertrait, declaration, trait_ref);
             // Any other of the standard library's with a record is the object's, which its
             // vtable holds by name.
             if let TraitId::Std(_) = supertrait.trait_id {

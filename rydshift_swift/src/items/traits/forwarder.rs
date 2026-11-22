@@ -70,7 +70,7 @@ fn bound_sides(trait_item: &Trait, bound: &TraitRef, members: Members) -> Option
         });
         found.get()
     };
-    let argument_is_program = bound.arguments.first().is_some_and(is_self);
+    let argument_is_program = bound.types().next().is_some_and(is_self);
     let side_members = match bound.trait_id {
         TraitId::Std(standard) => std_variant(standard, argument_is_program)
             .and_then(ProgramName::form)
@@ -81,7 +81,7 @@ fn bound_sides(trait_item: &Trait, bound: &TraitRef, members: Members) -> Option
         .iter()
         .map(|member| {
             let given = match member.of {
-                SideOf::Argument => bound.arguments.first(),
+                SideOf::Argument => bound.types().next(),
                 SideOf::Associated(associated) => {
                     trait_item.generics.projections.iter().find_map(|equality| {
                         matches!(
@@ -314,7 +314,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .params
             .iter()
             .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
-            .zip(&bound.arguments)
+            .zip(bound.types())
             .filter(|(_, argument)| is_value(argument))
             .map(|(param, _)| {
                 (

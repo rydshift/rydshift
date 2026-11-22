@@ -84,7 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let named = impls
             .iter()
             .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::FromIterator))
-            .and_then(|proof| proof.trait_ref.arguments.first())
+            .and_then(|proof| proof.trait_ref.types().next())
             .cloned();
         let item = named.or_else(|| {
             source_arguments

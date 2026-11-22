@@ -76,11 +76,11 @@ impl SwiftCodegen<'_> {
             {
                 let gathering = self.witness_from_iterator(
                     &Proof::standard(
-                        TraitRef {
-                            trait_id: TraitId::Std(StdTrait::FromIterator),
-                            self_ty: Type::Std(StdType::String, Vec::new()),
-                            arguments: vec![item.clone()],
-                        },
+                        TraitRef::of_types(
+                            TraitId::Std(StdTrait::FromIterator),
+                            Type::Std(StdType::String, Vec::new()),
+                            vec![item.clone()],
+                        ),
                         Vec::new(),
                     ),
                     span,
@@ -262,7 +262,7 @@ impl SwiftCodegen<'_> {
             ProofSource::Standard | ProofSource::Builtin,
         ) = (
             &proof.trait_ref.self_ty,
-            proof.trait_ref.arguments.first(),
+            proof.trait_ref.types().next(),
             &proof.source,
         )
         else {
@@ -277,11 +277,11 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let gathered = Proof {
-            trait_ref: TraitRef {
-                trait_id: TraitId::Std(StdTrait::FromIterator),
-                self_ty: held.clone(),
-                arguments: vec![item.clone()],
-            },
+            trait_ref: TraitRef::of_types(
+                TraitId::Std(StdTrait::FromIterator),
+                held.clone(),
+                vec![item.clone()],
+            ),
             declared_trait_ref: None,
             source: proof.source.clone(),
             type_arguments: Vec::new(),

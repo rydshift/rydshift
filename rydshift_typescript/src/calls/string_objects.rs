@@ -150,7 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if !self.holds_string_objects() || member != TraitRecordMember::PartialEq {
             return None;
         }
-        let other = trait_ref.arguments.first()?.peel_references();
+        let other = trait_ref.types().next()?.peel_references();
         let own = trait_ref.self_ty.peel_references();
         let string = |ty: &Type| matches!(ty, Type::Std(StdType::String, _));
         let record = if string(own) && *other == Type::Str {

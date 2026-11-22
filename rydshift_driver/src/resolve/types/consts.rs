@@ -7,6 +7,7 @@ use rustc_span::Span;
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
+use rydshift_ir::generics::GenericArgument;
 
 use crate::resolve::Resolver;
 use crate::resolve::body::BodyResolver;
@@ -37,36 +38,60 @@ impl<'tcx> Resolver<'tcx> {
         arguments
             .iter()
             .filter_map(|argument| argument.as_const())
-            .filter_map(|constant| match constant.kind() {
-                ty::ConstKind::Param(parameter) => self
-                    .param_id(parameter.index, parameter.name, span)
-                    .map(ConstArgument::Parameter),
-                _ => constant
-                    .try_to_value()
-                    .and_then(|value| self.const_value(value, span))
-                    .or_else(|| self.const_expression(constant, span))
-                    .map(|built| match built {
-                        Expression {
-                            kind: ExpressionKind::Literal(value),
-                            ty,
-                            ..
-                        } => ConstArgument::Value { value, ty },
-                        built => ConstArgument::Built {
-                            expression: Box::new(built),
-                            key: constant.to_string(),
-                        },
-                    })
-                    .or_else(|| {
-                        self.error(
-                            span,
-                            format!(
-                                "rydshift: the const argument `{constant}` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them"
-                            ),
-                        );
-                        None
-                    }),
+            .filter_map(|constant| self.const_argument(constant, span))
+            .collect()
+    }
+
+    /// `arguments`, a trait's after `Self` or an associated type's, each type and constant in
+    /// order: lifetimes are rustc's to check.
+    pub(in crate::resolve) fn generic_arguments(
+        &self,
+        arguments: impl Iterator<Item = ty::GenericArg<'tcx>>,
+        span: Span,
+    ) -> Vec<GenericArgument> {
+        arguments
+            .filter_map(|argument| match argument.kind() {
+                ty::GenericArgKind::Type(ty) => {
+                    Some(GenericArgument::Type(self.resolve_type(ty, span)))
+                }
+                ty::GenericArgKind::Const(constant) => self
+                    .const_argument(constant, span)
+                    .map(GenericArgument::Const),
+                ty::GenericArgKind::Lifetime(_) => None,
             })
             .collect()
+    }
+
+    fn const_argument(&self, constant: ty::Const<'tcx>, span: Span) -> Option<ConstArgument> {
+        match constant.kind() {
+            ty::ConstKind::Param(parameter) => self
+                .param_id(parameter.index, parameter.name, span)
+                .map(ConstArgument::Parameter),
+            _ => constant
+                .try_to_value()
+                .and_then(|value| self.const_value(value, span))
+                .or_else(|| self.const_expression(constant, span))
+                .map(|built| match built {
+                    Expression {
+                        kind: ExpressionKind::Literal(value),
+                        ty,
+                        ..
+                    } => ConstArgument::Value { value, ty },
+                    built => ConstArgument::Built {
+                        expression: Box::new(built),
+                        key: constant.to_string(),
+                    },
+                })
+                .or_else(|| {
+                    self.error(
+                        span,
+                        format!(
+                            "rydshift: the const argument `{constant}` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them"
+                        ),
+                    );
+                    None
+                }),
+        }
     }
 
     /// An abstract const argument as the operation over its const parameters rustc retained.

@@ -23,7 +23,7 @@ impl Lowering<'_, '_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let Some(viewed) = proof.trait_ref.arguments.first() else {
+        let Some(viewed) = proof.trait_ref.types().next() else {
             self.module
                 .error(span, "rydshift: a mutable view without what it views as");
             return None;

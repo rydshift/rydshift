@@ -163,7 +163,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 bound: TraitRef {
                     trait_id: bound.trait_id,
                     self_ty: fixed(&bound.self_ty),
-                    arguments: bound.arguments.iter().map(fixed).collect(),
+                    arguments: bound
+                        .arguments
+                        .iter()
+                        .map(|argument| argument.map_type(fixed))
+                        .collect(),
                 },
             });
         }

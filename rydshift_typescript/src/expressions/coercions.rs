@@ -122,8 +122,8 @@ impl<'a> TsCodegen<'_, 'a> {
         if member == "index" {
             let indexed = supertrait
                 .trait_ref
-                .arguments
-                .first()
+                .types()
+                .next()
                 .map(|argument| self.compile_type(argument));
             params.push(JsParam {
                 name: index.clone(),

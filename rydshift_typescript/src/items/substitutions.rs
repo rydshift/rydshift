@@ -3,37 +3,43 @@
 use std::collections::HashSet;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::generics::{
+    GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef,
+};
 use rydshift_ir::item::Trait;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
 
-pub(super) fn substitute_trait_ref(
+pub(crate) fn substitute_trait_ref(
     trait_ref: &TraitRef,
     declaration: &Trait,
     selected: &TraitRef,
 ) -> TraitRef {
-    trait_ref.map_types(|ty| substitute_trait_type(ty, declaration, selected))
+    trait_ref.with_arguments(&|parameter| trait_argument(parameter, declaration, selected))
 }
 
 pub(crate) fn substitute_trait_type(ty: &Type, declaration: &Trait, selected: &TraitRef) -> Type {
-    ty.with_parameters(&|parameter| {
-        if parameter.is_self {
-            return Some(selected.self_ty.clone());
-        }
-        let position = declaration
-            .generics
-            .params
-            .iter()
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .position(|param| param.id == *parameter)?;
-        // The first type parameter of a trait is its `Self`.
-        match position.checked_sub(1) {
-            None => Some(selected.self_ty.clone()),
-            Some(argument) => selected.arguments.get(argument).cloned(),
-        }
-    })
+    ty.with_arguments(&|parameter| trait_argument(parameter, declaration, selected))
+}
+
+/// What `selected`, a reference to the trait `declaration` declares, gives its parameter
+/// `parameter`: its `Self` the type, each other the argument in its place, a type or a constant.
+fn trait_argument(
+    parameter: &GenericParamId,
+    declaration: &Trait,
+    selected: &TraitRef,
+) -> Option<GenericArgument> {
+    if parameter.is_self {
+        return Some(GenericArgument::Type(selected.self_ty.clone()));
+    }
+    let position = declaration
+        .generics
+        .params
+        .iter()
+        .filter(|param| !param.id.is_self)
+        .position(|param| param.id == *parameter)?;
+    selected.arguments.get(position).cloned()
 }
 
 pub(super) fn substitute_self(ty: &Type, self_ty: &Type) -> Type {
@@ -53,7 +59,7 @@ pub(super) fn mentions_self(ty: &Type) -> bool {
             params.iter().any(mentions_self) || mentions_self(output)
         }
         Type::Projection { trait_ref, .. } => {
-            mentions_self(&trait_ref.self_ty) || trait_ref.arguments.iter().any(mentions_self)
+            mentions_self(&trait_ref.self_ty) || trait_ref.types().any(mentions_self)
         }
         Type::Host(host) => host.arguments().iter().any(mentions_self),
         Type::Unit
@@ -181,7 +187,7 @@ pub(super) fn substitute_standard_trait_ref(
                 return None;
             }
             let argument = usize::try_from(parameter.index).ok()?.checked_sub(1)?;
-            selected.arguments.get(argument).cloned()
+            selected.types().nth(argument).cloned()
         })
     })
 }

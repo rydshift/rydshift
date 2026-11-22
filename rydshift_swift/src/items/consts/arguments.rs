@@ -5,7 +5,7 @@ use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
 
 use super::HeldConst;
-use super::computed::{Scoped, structural};
+use super::computed::Scoped;
 use crate::SwiftCodegen;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -64,7 +64,7 @@ impl SwiftCodegen<'_> {
                 }
             }
             ConstArgument::Value { value, ty } => self.const_value_type(value, ty, span),
-            ConstArgument::Built { expression, key } if structural(expression) => {
+            ConstArgument::Built { expression, key } if expression.is_structural() => {
                 let value = self.structural_const_expression(expression, span)?;
                 self.const_expression_type(
                     key,

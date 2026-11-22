@@ -54,7 +54,7 @@ impl SwiftCodegen<'_> {
         if let Some(converted) = converted_runtime(on.trait_id) {
             return Some(Runtime::Viewed(converted).ty(vec![caller.clone(), held()]));
         }
-        let reflexive = on.arguments.first() == Some(&on.self_ty);
+        let reflexive = on.types().next() == Some(&on.self_ty);
         let item = || {
             let item = form.item.clone();
             if item.is_none() {

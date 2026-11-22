@@ -92,7 +92,7 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
             }
         }
         Type::TraitObject(object) => {
-            for argument in &object.arguments {
+            for argument in object.types() {
                 collect_opaque(argument, found);
             }
             for (_, associated) in &object.associated {

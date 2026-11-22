@@ -241,7 +241,7 @@ impl SwiftCodegen<'_> {
                 self.operator_witness_decided(
                     op,
                     &proof.trait_ref.self_ty,
-                    proof.trait_ref.arguments.first(),
+                    proof.trait_ref.types().next(),
                     proof.overflow,
                     span,
                 )
@@ -252,7 +252,7 @@ impl SwiftCodegen<'_> {
                 self.assign_witness_decided(
                     op,
                     &proof.trait_ref.self_ty,
-                    proof.trait_ref.arguments.first(),
+                    proof.trait_ref.types().next(),
                     proof.overflow,
                     span,
                 )

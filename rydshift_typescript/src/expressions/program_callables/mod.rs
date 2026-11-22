@@ -80,7 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return value;
         };
-        let taken = match proof.trait_ref.arguments.first() {
+        let taken = match proof.trait_ref.types().next() {
             Some(Type::Tuple(parts)) => parts.as_slice(),
             Some(_) | None => &[],
         };

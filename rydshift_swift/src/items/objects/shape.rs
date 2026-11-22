@@ -2,7 +2,9 @@
 //! objects of its supertraits, and the formatting of those of the standard library's.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
+use rydshift_ir::generics::{
+    GenericArgument, GenericParam, GenericParamId, GenericParamKind, TraitRef,
+};
 use rydshift_ir::item::TraitMethod;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -150,7 +152,7 @@ impl ObjectAssociated {
     /// The type `object` fixes it at.
     pub(crate) fn fixed<'object>(&self, object: &'object TraitObject) -> Option<&'object Type> {
         match &self.id {
-            ObjectMember::Parameter(position, _) => object.arguments.get(*position),
+            ObjectMember::Parameter(position, _) => object.types().nth(*position),
             ObjectMember::Associated(id) => object
                 .associated
                 .iter()
@@ -171,6 +173,9 @@ pub(crate) enum ShapeRefusal {
 /// What a trait object of a trait holds.
 pub(crate) struct ObjectShape<'ir> {
     pub(crate) symbol: SymbolId,
+    /// The trait's own parameters after `Self`, as arguments, which an object opened at its
+    /// members names its constants by.
+    pub(crate) parameters: Vec<GenericArgument>,
     pub(crate) associated: Vec<ObjectAssociated>,
     pub(crate) methods: Vec<ObjectMethod<'ir>>,
     /// Methods Rust excludes from the vtable because they require `Self: Sized`.
@@ -262,7 +267,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let of_self = handed.iter().any(|bound| {
             let mut named = Vec::new();
             bound.self_ty.collect_parameters(&mut named);
-            for argument in &bound.arguments {
+            for argument in bound.types() {
                 argument.collect_parameters(&mut named);
             }
             named.iter().any(|parameter| parameter.is_self)
@@ -320,7 +325,7 @@ impl<'ir> SwiftCodegen<'ir> {
         // `Eq`'s `PartialEq<Self>` does (E0038).
         if trait_item.generics.bounds.iter().any(|bound| {
             is_self(&bound.self_ty)
-                && bound.arguments.iter().any(|argument| {
+                && bound.types().any(|argument| {
                     let mut named = Vec::new();
                     argument.collect_parameters(&mut named);
                     named.iter().any(|parameter| parameter.is_self)
@@ -379,7 +384,14 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         // What a method names of the associated types is the object's: no `Self` is left in it.
-        let opened = opened_object(symbol, &associated, |_, _| Type::Unit);
+        let parameters: Vec<GenericArgument> = trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self)
+            .map(GenericParam::argument)
+            .collect();
+        let opened = opened_object(symbol, &associated, &parameters, |_, _| Type::Unit);
         let supertraits::HeldSupertraits {
             supertraits,
             witnessed: witnessed_supertraits,
@@ -445,6 +457,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         Ok(ObjectShape {
             symbol,
+            parameters,
             associated,
             methods,
             omitted_methods,

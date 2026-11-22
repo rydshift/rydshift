@@ -133,7 +133,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The record type of `erased` over the value `object` erases.
     fn erased_record(&self, erased: Erased, object: &TraitObject) -> Option<TSType<'a>> {
-        let argument = object.arguments.first();
+        let argument = object.types().next();
         let bound = |name: StdAssociatedType| {
             object
                 .associated

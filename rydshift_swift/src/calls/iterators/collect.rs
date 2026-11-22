@@ -88,7 +88,7 @@ impl<'ir> Lowering<'ir, '_> {
         let item = iterable_item(iterable).or_else(|| {
             built
                 .and_then(|call| call.proofs.first())
-                .and_then(|proof| proof.trait_ref.arguments.first())
+                .and_then(|proof| proof.trait_ref.types().next())
                 .cloned()
         });
         // What is gathered is each item, or what each holds where an item may stop it.

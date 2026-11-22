@@ -26,7 +26,8 @@ use crate::items::folds;
 use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
-use crate::types::{mutable_reference_is_object, substituted};
+use crate::types::mutable_reference_is_object;
+use crate::types::substituted::substituted;
 use crate::witnesses::Instantiated;
 
 impl<'ir> Lowering<'ir, '_> {

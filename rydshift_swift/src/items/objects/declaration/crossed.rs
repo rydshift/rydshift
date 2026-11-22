@@ -100,14 +100,19 @@ pub(crate) enum CrossingWay {
 
 /// The object of `shape`'s trait whose members are each a parameter of the member's name.
 fn placeholders(shape: &ObjectShape<'_>) -> TraitObject {
-    opened_object(shape.symbol, &shape.associated, |_, associated| {
-        Type::Parameter(GenericParamId {
-            index: 0,
-            name: associated.name.clone(),
-            is_self: false,
-            owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
-        })
-    })
+    opened_object(
+        shape.symbol,
+        &shape.associated,
+        &shape.parameters,
+        |_, associated| {
+            Type::Parameter(GenericParamId {
+                index: 0,
+                name: associated.name.clone(),
+                is_self: false,
+                owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
+            })
+        },
+    )
 }
 
 /// The generic parameter of a crossed conformer that stands for the original's type of the

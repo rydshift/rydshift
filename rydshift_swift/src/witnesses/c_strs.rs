@@ -65,7 +65,7 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let own = &proof.trait_ref.self_ty;
-        let argument = proof.trait_ref.arguments.first();
+        let argument = proof.trait_ref.types().next();
         let named = |name: &str| Some(Some(CText::CStrs.ty(Vec::new()).member(name, Vec::new())));
         // An error's impls are its runtime type's, each named for its trait.
         if let Some(error) = c_str_type(own).and_then(error_runtime) {

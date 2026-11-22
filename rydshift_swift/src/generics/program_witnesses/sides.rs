@@ -277,7 +277,7 @@ impl SwiftCodegen<'_> {
             .iter()
             .map(|member| {
                 let ty = match member.of {
-                    SideOf::Argument => proof.trait_ref.arguments.first(),
+                    SideOf::Argument => proof.trait_ref.types().next(),
                     SideOf::Associated(associated) => {
                         self.impl_associated_reached(proof, associated)
                     }

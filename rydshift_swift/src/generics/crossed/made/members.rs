@@ -3,7 +3,7 @@
 //! the supertrait's types where its `Self` is the impl's self type.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{GenericArgument, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -12,7 +12,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::SwiftCodegen;
 use crate::generics::type_params;
 use crate::items::projected::instantiates;
-use crate::types::substituted;
+use crate::types::substituted::substituted;
 
 /// The proof of a supertrait's impl, and that supertrait at the types of the impl it stands on.
 struct Declaring<'proof> {
@@ -107,9 +107,8 @@ impl SwiftCodegen<'_> {
         let matched = instantiates(&inherited.self_ty, &trait_ref.self_ty, &wanted, &mut found)
             && implemented.arguments.len() == trait_ref.arguments.len()
             && implemented
-                .arguments
-                .iter()
-                .zip(&trait_ref.arguments)
+                .types()
+                .zip(trait_ref.types())
                 .all(|(declared, at)| instantiates(declared, at, &wanted, &mut found));
         // rustc selects the impl only where it applies, which fixes each of its parameters.
         let arguments = matched
@@ -183,22 +182,22 @@ impl SwiftCodegen<'_> {
             bound.trait_id == trait_id
                 && matches!(&bound.self_ty, Type::Parameter(parameter) if parameter.is_self)
         })?;
-        let at = |ty: &Type| {
-            ty.with_parameters(&|parameter| {
-                if parameter.is_self {
-                    return Some(owner.self_ty.clone());
-                }
-                type_params(&declared.generics)
-                    .filter(|param| !param.id.is_self)
-                    .position(|param| param.id == *parameter)
-                    .and_then(|position| owner.arguments.get(position))
-                    .cloned()
-            })
-        };
+        let at = bound.with_arguments(&|parameter| {
+            if parameter.is_self {
+                return Some(GenericArgument::Type(owner.self_ty.clone()));
+            }
+            declared
+                .generics
+                .params
+                .iter()
+                .filter(|param| !param.id.is_self)
+                .position(|param| param.id == *parameter)
+                .and_then(|position| owner.arguments.get(position))
+                .cloned()
+        });
         Some(TraitRef {
-            trait_id,
             self_ty: owner.self_ty.clone(),
-            arguments: bound.arguments.iter().map(at).collect(),
+            ..at
         })
     }
 }

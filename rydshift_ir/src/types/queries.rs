@@ -39,7 +39,7 @@ impl Type {
                 }
             }
             Type::TraitObject(object) => {
-                for argument in &object.arguments {
+                for argument in object.types() {
                     argument.collect_parameters(found);
                 }
                 for (_, associated) in &object.associated {
@@ -48,7 +48,7 @@ impl Type {
             }
             Type::Projection { trait_ref, .. } => {
                 trait_ref.self_ty.collect_parameters(found);
-                for argument in &trait_ref.arguments {
+                for argument in trait_ref.types() {
                     argument.collect_parameters(found);
                 }
             }
@@ -79,7 +79,7 @@ impl Type {
                 parts.iter().all(Type::is_one_type)
             }
             Type::TraitObject(object) => {
-                object.arguments.iter().all(Type::is_one_type)
+                object.types().all(Type::is_one_type)
                     && object.associated.iter().all(|(_, ty)| ty.is_one_type())
             }
             Type::Host(host) => host.arguments().iter().all(Type::is_one_type),
@@ -356,7 +356,7 @@ impl Type {
             Type::TraitObject(_) => true,
             Type::Projection { trait_ref, .. } => {
                 trait_ref.self_ty.contains_trait_object()
-                    || trait_ref.arguments.iter().any(Type::contains_trait_object)
+                    || trait_ref.types().any(Type::contains_trait_object)
             }
             Type::Reference { pointee, .. } | Type::Slice(pointee) => {
                 pointee.contains_trait_object()

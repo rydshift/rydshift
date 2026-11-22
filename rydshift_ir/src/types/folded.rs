@@ -39,7 +39,7 @@ pub fn folded<'ty>(ty: &'ty Type, result: &GenericParamId) -> Option<Folded<'ty>
         && trait_ref.trait_id == TraitId::Std(StdTrait::Residual)
         && residual(&trait_ref.self_ty)
     {
-        return trait_ref.arguments.first().map(Folded::Flow);
+        return trait_ref.types().next().map(Folded::Flow);
     }
     None
 }

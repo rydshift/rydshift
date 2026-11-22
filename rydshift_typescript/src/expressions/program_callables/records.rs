@@ -132,13 +132,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if standard == StdTrait::Into {
             return named(
                 TraitMethod::Into.as_str(),
-                shape(proof.trait_ref.arguments.first()),
+                shape(proof.trait_ref.types().next()),
             )
             .into_iter()
             .collect();
         }
         if standard == StdTrait::TryInto {
-            let target = shape(proof.trait_ref.arguments.first()).map(Box::new);
+            let target = shape(proof.trait_ref.types().next()).map(Box::new);
             let error = shape(associated(StdAssociatedType::Error)).map(Box::new);
             let converted =
                 (target.is_some() || error.is_some()).then_some(HeldShape::Result(target, error));
@@ -189,7 +189,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return Vec::new();
         };
         // `Sum` and `Product` default their argument to `Self`.
-        let item = proof.trait_ref.arguments.first().unwrap_or(held);
+        let item = proof.trait_ref.types().next().unwrap_or(held);
         let Some(shape) = HeldShape::of(item, &|ty: &Type| ty == held) else {
             return Vec::new();
         };
@@ -239,7 +239,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
             .map(|param| &param.id)
-            .zip(&proof.trait_ref.arguments)
+            .zip(proof.trait_ref.types())
             .collect();
         let given = |associated: &AssociatedTypeId| {
             let ProofSource::Local(symbol) = proof.source else {
@@ -312,7 +312,7 @@ impl<'a> TsCodegen<'_, 'a> {
     fn remaking_members(&self, proof: &Proof, held: &Type) -> Vec<String> {
         let trait_id = proof.trait_ref.trait_id;
         let gives_held = || self.impl_gives(proof, StdAssociatedType::Output, held);
-        let lends_held = proof.trait_ref.arguments.first() == Some(held);
+        let lends_held = proof.trait_ref.types().next() == Some(held);
         let made =
             match trait_id {
                 TraitId::Std(StdTrait::Clone) => Some(TraitMethod::Clone),

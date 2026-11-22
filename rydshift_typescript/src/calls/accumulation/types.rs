@@ -18,7 +18,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `FromIterator`: its method, generic over what it takes.
     pub(crate) fn accumulation_record_type(&self, bound: &TraitRef) -> TSType<'a> {
         let self_ty = &bound.self_ty;
-        let argument = bound.arguments.first().unwrap_or(self_ty);
+        let argument = bound.types().next().unwrap_or(self_ty);
         let type_param = |name: &str| TypeParam {
             name: name.to_string(),
             constraint: None,

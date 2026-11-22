@@ -15,7 +15,7 @@ use super::erasures::{Erasure, erasure};
 use super::forwarded::{Beside, FORWARDED};
 use super::{
     erased_bound_enum, erased_bound_requirement, erased_glue_requirement, erased_result,
-    erased_value, placed,
+    erased_value, placed, placed_bound,
 };
 use crate::SwiftCodegen;
 use crate::drops::glues::defaults::member_glue_name;
@@ -61,107 +61,109 @@ impl SwiftCodegen<'_> {
                 );
                 return None;
             };
-            let generics =
-                self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
-            enums.push(self.erased_scoped(trait_item, &generics, place, |witness| {
-                let forwarded = Forwarded {
-                    name: member_glue_name(protocol, &name),
-                    erased: Runtime::ErasedGlue.ty(Vec::new()),
-                    witness_protocol: Runtime::DropGlue.ty(Vec::new()),
-                    requirement: erased_glue_requirement(&name),
-                    member: ERASED,
-                    through: None,
-                };
-                let witnesses = self.erased_witnesses(&generics, 0, false, place)?;
-                Some(erased_enum(
-                    protocol,
-                    witness,
-                    witnesses,
-                    forwarded,
-                    Vec::new(),
-                ))
-            })?);
-            let iterated =
-                match self.erased_iterated(protocol, &name, declaration, trait_item, place)? {
-                    Some((iterated, shared)) => {
-                        enums.extend(shared);
-                        Some(iterated)
-                    }
-                    None => None,
-                };
-            for (position, bound) in declaration.bounds.iter().enumerate() {
-                let Some(witness_protocol) = self.erased_bound_protocol(bound, place)? else {
-                    continue;
-                };
-                let shape = erasure(bound.trait_id);
-                enums.extend(self.erased_scoped(trait_item, &generics, place, |witness| {
-                    let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
-                    let requirement = erased_bound_requirement(&name, position);
-                    let name = erased_bound_enum(protocol, &name, position);
-                    // A trait of the standard library's has the runtime's erased witness, and one
-                    // of the crate's an enum of its own protocol, beside the enums of the
-                    // witnesses that protocol names.
-                    let (forwarded, members, beside) = match &shape {
-                        Some(shape) => (
-                            Forwarded {
-                                name,
-                                erased: self.erased_protocol(&witness_protocol, place)?,
-                                witness_protocol,
-                                requirement,
-                                member: ERASED,
-                                through: None,
-                            },
-                            self.erased_aliases(
-                                declaration,
-                                bound,
-                                shape,
-                                iterated
-                                    .as_ref()
-                                    .map(|name| scoped_type(name, witness, &witnesses)),
-                                place,
-                            )?,
-                            Vec::new(),
-                        ),
-                        None => {
-                            let mut generics = vec![Generic {
-                                name: witness.to_owned(),
-                                conforms: Some(SwiftType::named(protocol, &[])),
-                            }];
-                            generics.extend(witnesses.generics.iter().cloned());
-                            let beside = Beside {
-                                name: name.clone(),
-                                generics,
-                                requirements: witnesses.requirements.clone(),
-                                unfixed: None,
-                            };
-                            let forwarding = self.forwarded_members(
-                                declaration,
-                                bound,
-                                &witness_protocol,
-                                &beside,
-                                place,
-                            )?;
-                            (
+            let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
+            self.with_erased_consts(&[&declaration.own_params], || {
+                enums.push(self.erased_scoped(trait_item, &generics, place, |witness| {
+                    let forwarded = Forwarded {
+                        name: member_glue_name(protocol, &name),
+                        erased: Runtime::ErasedGlue.ty(Vec::new()),
+                        witness_protocol: Runtime::DropGlue.ty(Vec::new()),
+                        requirement: erased_glue_requirement(&name),
+                        member: ERASED,
+                        through: None,
+                    };
+                    let witnesses = self.erased_witnesses(&generics, 0, false, place)?;
+                    Some(erased_enum(
+                        protocol,
+                        witness,
+                        witnesses,
+                        forwarded,
+                        Vec::new(),
+                    ))
+                })?);
+                let iterated =
+                    match self.erased_iterated(protocol, &name, declaration, trait_item, place)? {
+                        Some((iterated, shared)) => {
+                            enums.extend(shared);
+                            Some(iterated)
+                        }
+                        None => None,
+                    };
+                for (position, bound) in declaration.bounds.iter().enumerate() {
+                    let Some(witness_protocol) = self.erased_bound_protocol(bound, place)? else {
+                        continue;
+                    };
+                    let shape = erasure(bound.trait_id);
+                    enums.extend(self.erased_scoped(trait_item, &generics, place, |witness| {
+                        let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
+                        let requirement = erased_bound_requirement(&name, position);
+                        let name = erased_bound_enum(protocol, &name, position);
+                        // A trait of the standard library's has the runtime's erased witness, and one
+                        // of the crate's an enum of its own protocol, beside the enums of the
+                        // witnesses that protocol names.
+                        let (forwarded, members, beside) = match &shape {
+                            Some(shape) => (
                                 Forwarded {
                                     name,
-                                    erased: witness_protocol.clone(),
+                                    erased: self.erased_protocol(&witness_protocol, place)?,
                                     witness_protocol,
                                     requirement,
-                                    member: FORWARDED,
+                                    member: ERASED,
                                     through: None,
                                 },
-                                forwarding.members,
-                                forwarding.beside,
-                            )
-                        }
-                    };
-                    let mut declared = vec![erased_enum(
-                        protocol, witness, witnesses, forwarded, members,
-                    )];
-                    declared.extend(beside);
-                    Some(declared)
-                })?);
-            }
+                                self.erased_aliases(
+                                    declaration,
+                                    bound,
+                                    shape,
+                                    iterated
+                                        .as_ref()
+                                        .map(|name| scoped_type(name, witness, &witnesses)),
+                                    place,
+                                )?,
+                                Vec::new(),
+                            ),
+                            None => {
+                                let mut generics = vec![Generic {
+                                    name: witness.to_owned(),
+                                    conforms: Some(SwiftType::named(protocol, &[])),
+                                }];
+                                generics.extend(witnesses.generics.iter().cloned());
+                                let beside = Beside {
+                                    name: name.clone(),
+                                    generics,
+                                    requirements: witnesses.requirements.clone(),
+                                    unfixed: None,
+                                };
+                                let forwarding = self.forwarded_members(
+                                    declaration,
+                                    bound,
+                                    &witness_protocol,
+                                    &beside,
+                                    place,
+                                )?;
+                                (
+                                    Forwarded {
+                                        name,
+                                        erased: witness_protocol.clone(),
+                                        witness_protocol,
+                                        requirement,
+                                        member: FORWARDED,
+                                        through: None,
+                                    },
+                                    forwarding.members,
+                                    forwarding.beside,
+                                )
+                            }
+                        };
+                        let mut declared = vec![erased_enum(
+                            protocol, witness, witnesses, forwarded, members,
+                        )];
+                        declared.extend(beside);
+                        Some(declared)
+                    })?);
+                }
+                Some(())
+            })?;
         }
         Some(enums)
     }
@@ -196,8 +198,7 @@ impl SwiftCodegen<'_> {
         {
             return Some(Some((erased_bound_enum(protocol, name, at), None)));
         }
-        let generics =
-            self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
+        let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
         let shared = format!("{protocol}_{name}_Iterated");
         let declared = self.erased_scoped(trait_item, &generics, place, |witness| {
             let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
@@ -246,7 +247,7 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Option<Vec<Requirement>> {
         let own = &declaration.own_params;
-        let bound = bound.map_types(|ty| placed(ty, own));
+        let bound = placed_bound(bound, own);
         let projections: Vec<ProjectionEquality> = declaration
             .projections
             .iter()

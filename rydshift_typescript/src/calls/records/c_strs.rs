@@ -94,7 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if member == TraitRecordMember::Index
             && is(peeled, CStrType::CStr)
             && matches!(
-                trait_ref.arguments.first(),
+                trait_ref.types().next(),
                 Some(Type::Std(StdType::RangeFrom, _))
             )
         {
@@ -104,7 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
             matches!(own, Type::Reference { pointee, .. } if is(pointee, CStrType::CStr));
         let applies = (member == TraitRecordMember::PartialEq
             && compared(own)
-            && trait_ref.arguments.first().is_some_and(compared))
+            && trait_ref.types().next().is_some_and(compared))
             || ([
                 TraitRecordMember::PartialOrd,
                 TraitRecordMember::Ord,
@@ -124,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
             || (member == TraitRecordMember::Index
                 && is(peeled, CStrType::CString)
                 && matches!(
-                    trait_ref.arguments.first(),
+                    trait_ref.types().next(),
                     Some(Type::Std(StdType::RangeFull, _))
                 ));
         applies.then(|| self.runtime_member(RuntimeValue::CStr, member.as_str()))

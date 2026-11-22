@@ -6,7 +6,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{
-    GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
+    GenericArgument, GenericParam, GenericParamId, Generics, ProjectionEquality, TraitRef,
 };
 use rydshift_ir::item::{Code, Function, Impl, RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::std_item::StdTrait;
@@ -17,7 +17,7 @@ use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::runtime::{Runtime, Tries};
 use crate::swift::{Declaration, Type as SwiftType};
-use crate::types::substituted;
+use crate::types::substituted::substituted_arguments;
 use rydshift_ir::symbol::SpanId;
 
 mod forwarding;
@@ -46,33 +46,34 @@ struct AtImpl<'a> {
     trait_ref: &'a TraitRef,
     trait_params: Vec<&'a GenericParamId>,
     method_params: Vec<&'a GenericParamId>,
-    own_params: Vec<&'a GenericParamId>,
+    own_params: Vec<&'a GenericParam>,
     /// What the crate's impl of `Iterator` for the impl's type gives, which a double-ended or
     /// exact-size iterator's methods name as `Self::Item`.
     iterator_item: Option<Type>,
 }
 
 impl AtImpl<'_> {
+    /// What the impl gives `parameter`, one of the trait's or of the method's.
+    fn argument(&self, parameter: &GenericParamId) -> Option<GenericArgument> {
+        if parameter.is_self {
+            return Some(GenericArgument::Type(self.trait_ref.self_ty.clone()));
+        }
+        if let Some(position) = self
+            .trait_params
+            .iter()
+            .position(|param| *param == parameter)
+        {
+            return self.trait_ref.arguments.get(position).cloned();
+        }
+        let position = self
+            .method_params
+            .iter()
+            .position(|param| *param == parameter)?;
+        self.own_params.get(position).map(|param| param.argument())
+    }
+
     fn ty(&self, ty: &Type) -> Type {
-        let at_parameters = ty.with_parameters(&|parameter| {
-            if parameter.is_self {
-                return Some(self.trait_ref.self_ty.clone());
-            }
-            if let Some(position) = self
-                .trait_params
-                .iter()
-                .position(|param| *param == parameter)
-            {
-                return self.trait_ref.arguments.get(position).cloned();
-            }
-            let position = self
-                .method_params
-                .iter()
-                .position(|param| *param == parameter)?;
-            self.own_params
-                .get(position)
-                .map(|param| Type::Parameter((*param).clone()))
-        });
+        let at_parameters = ty.with_arguments(&|parameter| self.argument(parameter));
         at_parameters.replaced(&|part| {
             let Type::Projection {
                 trait_ref: projected,
@@ -96,7 +97,7 @@ impl AtImpl<'_> {
                     .associated_types
                     .iter()
                     .find(|value| value.id == *associated && value.has_own_generics)
-                    .map(|value| substituted(&value.ty, &value.own_params, arguments));
+                    .map(|value| substituted_arguments(&value.ty, &value.own_params, arguments));
             }
             if **projected != *self.trait_ref {
                 let item = projected.trait_id == TraitId::Std(StdTrait::Iterator)
@@ -114,17 +115,35 @@ impl AtImpl<'_> {
     }
 
     fn bound(&self, bound: &TraitRef) -> TraitRef {
-        bound.map_types(|ty| self.ty(ty))
+        TraitRef {
+            trait_id: bound.trait_id,
+            self_ty: self.ty(&bound.self_ty),
+            arguments: bound
+                .arguments
+                .iter()
+                .map(|argument| match argument {
+                    GenericArgument::Type(ty) => GenericArgument::Type(self.ty(ty)),
+                    GenericArgument::Const(constant) => GenericArgument::Const(
+                        constant.with_arguments(&|parameter| self.argument(parameter)),
+                    ),
+                })
+                .collect(),
+        }
     }
 }
 
-/// The type parameters among `params`.
-fn type_param_ids(params: &[rydshift_ir::generics::GenericParam]) -> Vec<&GenericParamId> {
+/// The parameters among `params` other than `Self`, of types and of constants.
+fn param_ids(params: &[GenericParam]) -> Vec<&GenericParamId> {
     params
         .iter()
-        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+        .filter(|param| !param.id.is_self)
         .map(|param| &param.id)
         .collect()
+}
+
+/// The same, as the parameters they are.
+fn own_params(params: &[GenericParam]) -> Vec<&GenericParam> {
+    params.iter().filter(|param| !param.id.is_self).collect()
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -164,9 +183,9 @@ impl<'ir> SwiftCodegen<'ir> {
         let at_impl = AtImpl {
             implementation,
             trait_ref,
-            trait_params: type_param_ids(&trait_item.generics.params),
-            method_params: type_param_ids(&method.generics.params),
-            own_params: type_param_ids(&function.generics.params),
+            trait_params: param_ids(&trait_item.generics.params),
+            method_params: param_ids(&method.generics.params),
+            own_params: own_params(&function.generics.params),
             iterator_item: None,
         };
         let met = Met {
@@ -209,9 +228,9 @@ impl<'ir> SwiftCodegen<'ir> {
         let at_impl = AtImpl {
             implementation,
             trait_ref,
-            trait_params: type_param_ids(&trait_item.generics.params),
-            method_params: type_param_ids(&method.generics.params),
-            own_params: type_param_ids(&function.generics.params),
+            trait_params: param_ids(&trait_item.generics.params),
+            method_params: param_ids(&method.generics.params),
+            own_params: own_params(&function.generics.params),
             iterator_item: None,
         };
         Some(at_impl.ty(pointee))
@@ -238,8 +257,8 @@ impl<'ir> SwiftCodegen<'ir> {
             implementation,
             trait_ref,
             trait_params: Vec::new(),
-            method_params: type_param_ids(&generics.params),
-            own_params: type_param_ids(&function.generics.params),
+            method_params: param_ids(&generics.params),
+            own_params: own_params(&function.generics.params),
             iterator_item: self.context.index.iterator_item(&trait_ref.self_ty),
         };
         let method = TraitMethod {
@@ -337,7 +356,7 @@ impl SwiftCodegen<'_> {
             };
             Some(Runtime::Tries(Tries::ResidualAs).ty(vec![required, value, made]))
         } else if bound.trait_id == TraitId::Std(StdTrait::FromIterator) {
-            let element = bound.arguments.first()?;
+            let element = bound.types().next()?;
             let Some(element) = ty(element) else {
                 return Some(None);
             };

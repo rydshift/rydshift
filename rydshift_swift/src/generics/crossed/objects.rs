@@ -187,7 +187,11 @@ impl Lowering<'_, '_> {
                         let fixed = TraitRef {
                             trait_id: bound.trait_id,
                             self_ty: named(&bound.self_ty),
-                            arguments: bound.arguments.iter().map(named).collect(),
+                            arguments: bound
+                                .arguments
+                                .iter()
+                                .map(|argument| argument.map_type(named))
+                                .collect(),
                         };
                         let located = matches!(&fixed.self_ty, Type::Parameter(param)
                             if instantiation.erased.iter().any(|erased| erased.param == *param));

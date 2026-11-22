@@ -95,7 +95,12 @@ impl<'ir> SwiftCodegen<'ir> {
         let trait_ref = TraitRef {
             trait_id: bound.bound.trait_id,
             self_ty: fixed(&bound.bound.self_ty),
-            arguments: bound.bound.arguments.iter().map(fixed).collect(),
+            arguments: bound
+                .bound
+                .arguments
+                .iter()
+                .map(|argument| argument.map_type(fixed))
+                .collect(),
         };
         let projections = bound
             .projections

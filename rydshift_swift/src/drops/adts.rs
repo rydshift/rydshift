@@ -26,7 +26,7 @@ use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
-use crate::types::substituted;
+use crate::types::substituted::substituted;
 
 /// `adt` at its own parameters, and its projections of them.
 fn own_type(adt: &Adt) -> Type {

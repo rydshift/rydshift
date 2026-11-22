@@ -120,7 +120,7 @@ impl SwiftCodegen<'_> {
         mutable: bool,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
-        let index = proof.trait_ref.arguments.first()?;
+        let index = proof.trait_ref.types().next()?;
         if !matches!(index, Type::Parameter(_) | Type::Projection { .. }) {
             return None;
         }

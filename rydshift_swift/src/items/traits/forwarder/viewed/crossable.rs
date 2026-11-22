@@ -2,7 +2,7 @@
 //! trait declares on them, and what the forwarder of a supertrait is instantiated at of them.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
+use rydshift_ir::generics::{GenericArgument, GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
@@ -90,19 +90,46 @@ pub(crate) fn supertrait_terms(
     (trait_item, supertrait): (&Trait, &Trait),
     bound: &TraitRef,
 ) -> Type {
-    let params: Vec<&GenericParamId> = supertrait
+    fixed_by(ty, trait_item, bound)
+        .with_arguments(&|parameter| supertrait_argument(parameter, supertrait, bound))
+}
+
+/// `declared`, a bound of `supertrait`'s, in `trait_item`'s terms, as `supertrait_terms` gives
+/// them.
+fn supertrait_bound_terms(
+    declared: &TraitRef,
+    (trait_item, supertrait): (&Trait, &Trait),
+    bound: &TraitRef,
+) -> TraitRef {
+    declared
+        .map_types(|ty| fixed_by(ty, trait_item, bound))
+        .with_arguments(&|parameter| supertrait_argument(parameter, supertrait, bound))
+}
+
+/// What `bound`, the bound on `Self` by `supertrait`, hands `parameter`, one of the supertrait's
+/// own, a type or a constant.
+fn supertrait_argument(
+    parameter: &GenericParamId,
+    supertrait: &Trait,
+    bound: &TraitRef,
+) -> Option<GenericArgument> {
+    if parameter.is_self {
+        return None;
+    }
+    supertrait
         .generics
         .params
         .iter()
-        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
-        .map(|param| &param.id)
-        .collect();
+        .filter(|param| !param.id.is_self)
+        .position(|param| param.id == *parameter)
+        .and_then(|position| bound.arguments.get(position))
+        .cloned()
+}
+
+/// `ty`, each associated type of `Self` it names what `trait_item` fixes it at, as `bound`
+/// names it.
+fn fixed_by(ty: &Type, trait_item: &Trait, bound: &TraitRef) -> Type {
     ty.replaced(&|part| match part {
-        Type::Parameter(parameter) if !parameter.is_self => params
-            .iter()
-            .position(|param| *param == parameter)
-            .and_then(|position| bound.arguments.get(position))
-            .cloned(),
         Type::Projection {
             trait_ref,
             associated,
@@ -222,9 +249,7 @@ impl SwiftCodegen<'_> {
         self.view_crossed_members(supertrait)
             .iter()
             .map(|(_, member)| match member {
-                Crossable::Parameter(position, _) => {
-                    bound.arguments.get(*position).and_then(seen_of)
-                }
+                Crossable::Parameter(position, _) => bound.types().nth(*position).and_then(seen_of),
                 Crossable::Associated(id) => trait_item
                     .generics
                     .projections
@@ -259,7 +284,6 @@ impl SwiftCodegen<'_> {
         };
         let own = self.view_crossed_members(trait_item);
         let own_bounds = self.view_crossed_bounds(trait_item);
-        let ours = |ty: &Type| supertrait_terms(ty, (trait_item, supertrait), bound);
         // Whether `ty` names a parameter of `trait_item` its forwarder takes as its own.
         let names_seen = |ty: &Type| {
             let mut named = Vec::new();
@@ -272,19 +296,15 @@ impl SwiftCodegen<'_> {
         };
         let mut seen = Vec::new();
         for (_, declared) in self.view_crossed_bounds(supertrait) {
-            let mapped = TraitRef {
-                trait_id: declared.trait_id,
-                self_ty: ours(&declared.self_ty),
-                arguments: declared.arguments.iter().map(ours).collect(),
-            };
-            if !names_seen(&mapped.self_ty) && !mapped.arguments.iter().any(names_seen) {
+            let mapped = supertrait_bound_terms(&declared, (trait_item, supertrait), bound);
+            if !names_seen(&mapped.self_ty) && !mapped.types().any(names_seen) {
                 seen.push(None);
                 continue;
             }
             let Some((name, _)) = own_bounds
                 .iter()
                 .find(|(_, held)| *held == mapped)
-                .filter(|_| !mapped.arguments.iter().any(names_seen))
+                .filter(|_| !mapped.types().any(names_seen))
             else {
                 return Err(UNMATCHED);
             };

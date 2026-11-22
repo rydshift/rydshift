@@ -84,8 +84,9 @@ impl<'a> TsCodegen<'_, 'a> {
             let own_type_params = own.type_params.clone();
             arguments.extend(
                 implementation
-                    .trait_consts
+                    .trait_ref
                     .iter()
+                    .flat_map(TraitRef::constants)
                     .map(|argument| self.const_argument(argument, span)),
             );
             arguments.extend(own.const_names().iter().map(|name| self.js.ident(name)));
@@ -138,7 +139,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             ));
             let mut type_arguments = vec![self.compile_type(&trait_ref.self_ty)];
-            type_arguments.extend(trait_ref.arguments.iter().map(|ty| self.compile_type(ty)));
+            type_arguments.extend(trait_ref.types().map(|ty| self.compile_type(ty)));
             type_arguments.extend(
                 own_type_params
                     .iter()

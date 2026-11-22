@@ -3,7 +3,8 @@
 //! witness of each impl that takes it meets the requirement with a member that calls it, handing it
 //! the constants the impl gives the trait and the layouts the impl's record hands it.
 
-use rydshift_ir::generics::GenericParamKind;
+use rydshift_ir::call::ConstArgument;
+use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Code, Impl, RequirementCaller, Trait};
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::symbol::SpanId;
@@ -66,7 +67,13 @@ impl<'ir> SwiftCodegen<'ir> {
             let layouts = self.handed_from(handed, &needs, place);
             self.required.replace(outer_required);
             let layouts = layouts?;
-            let consts = self.const_argument_values(&implementation.trait_consts, place)?;
+            let trait_consts: Vec<ConstArgument> = implementation
+                .trait_ref
+                .iter()
+                .flat_map(TraitRef::constants)
+                .cloned()
+                .collect();
+            let consts = self.const_argument_values(&trait_consts, place)?;
             let Some(own) = own_bound(trait_item) else {
                 self.error(place, "rydshift: a trait without its bound of `Self`");
                 return None;

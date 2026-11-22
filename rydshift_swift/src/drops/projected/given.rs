@@ -9,7 +9,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{made_iterator, projection};
 use crate::SwiftCodegen;
-use crate::types::{runtime_future_output, substituted, yielded};
+use crate::types::substituted::substituted;
+use crate::types::{runtime_future_output, yielded};
 
 impl SwiftCodegen<'_> {
     /// The type of what the impl `proof` selects gives as `associated`: the type its impl of the

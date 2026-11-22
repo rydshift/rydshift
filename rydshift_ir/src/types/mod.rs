@@ -5,7 +5,7 @@
 //! associated type from the receiver's concrete shape.
 
 use super::call::{ConstArgument, TraitId};
-use super::generics::{GenericParamId, TraitRef};
+use super::generics::{GenericArgument, GenericParamId, TraitRef};
 use super::host::HostType;
 use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
@@ -161,15 +161,29 @@ pub enum AssociatedTypeId {
 }
 
 /// `dyn Trait<Argument, Associated = Type>`: the principal trait of a trait object's vtable, the
-/// type arguments of that trait, after `Self`, and the associated types the trait object fixes.
+/// arguments of that trait, after `Self`, and the associated types the trait object fixes.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TraitObject {
     pub trait_id: TraitId,
-    pub arguments: Vec<Type>,
+    pub arguments: Vec<GenericArgument>,
     pub associated: Vec<(AssociatedTypeId, Type)>,
 }
 
 impl TraitObject {
+    /// The arguments that are types, in order.
+    pub fn types(&self) -> impl Iterator<Item = &Type> {
+        self.arguments.iter().filter_map(GenericArgument::as_type)
+    }
+
+    /// The trait reference of a value of `self_ty` the object holds.
+    pub fn trait_ref(&self, self_ty: Type) -> TraitRef {
+        TraitRef {
+            trait_id: self.trait_id,
+            self_ty,
+            arguments: self.arguments.clone(),
+        }
+    }
+
     /// What an object of an iterator trait yields: its `Item`. `None` for an object of any
     /// other trait.
     pub fn iterator_item(&self) -> Option<&Type> {

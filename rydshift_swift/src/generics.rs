@@ -15,7 +15,9 @@ pub(crate) mod proofs;
 pub(crate) mod values;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::generics::{
+    GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef,
+};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::SwiftPath;
 use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind};
@@ -66,12 +68,12 @@ fn runtime_bound(trait_id: TraitId) -> bool {
 /// The position among the bounds of `trait_item` of its own, `Self: Trait<..>` at its own type
 /// parameters, by which its default methods call the impl they are the defaults of.
 pub(crate) fn own_bound(trait_item: &Trait) -> Option<usize> {
-    let own: Vec<Type> = trait_item
+    let own: Vec<GenericArgument> = trait_item
         .generics
         .params
         .iter()
-        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
-        .map(|param| Type::Parameter(param.id.clone()))
+        .filter(|param| !param.id.is_self)
+        .map(GenericParam::argument)
         .collect();
     trait_item.generics.bounds.iter().position(|bound| {
         bound.trait_id == TraitId::User(trait_item.symbol)

@@ -307,7 +307,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
             }
             if method == StdTraitMethodName::From
-                && let Some(source) = proof.trait_ref.arguments.first()
+                && let Some(source) = proof.trait_ref.types().next()
             {
                 return self.cow_from(source, arguments, span);
             }
@@ -333,7 +333,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if method == StdTraitMethodName::From
             && let Type::Std(StdType::Box, held) = &proof.trait_ref.self_ty
             && matches!(held.first(), Some(Type::TraitObject(_)))
-            && let Some(source) = proof.trait_ref.arguments.first()
+            && let Some(source) = proof.trait_ref.types().next()
         {
             return match self.operands(arguments).into_iter().next() {
                 Some(value) => self

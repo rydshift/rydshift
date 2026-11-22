@@ -56,7 +56,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let own = &bound.trait_ref.self_ty;
-        let element = bound.trait_ref.arguments.first()?;
+        let element = bound.trait_ref.types().next()?;
         let iterated = self.stepped_iterable()?;
         let view = self.item_view(element, bound, span)?;
         let glue = self.drop_function(element);

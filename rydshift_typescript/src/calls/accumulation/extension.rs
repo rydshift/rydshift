@@ -36,7 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return record;
         }
         let extended = &bound.trait_ref.self_ty;
-        let element = bound.trait_ref.arguments.first()?;
+        let element = bound.trait_ref.types().next()?;
         let target = RecordParameter::Value.as_str();
         let iterated = self.stepped_iterable()?;
         let target_value = self.extended_value(extended);
@@ -267,8 +267,8 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let Some(kind) = proof
             .trait_ref
-            .arguments
-            .first()
+            .types()
+            .next()
             .and_then(|element| ReferencedItems::of(extended, element))
         else {
             return values;
@@ -286,8 +286,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ReferencedItems::Cloned => {
                 let record = proof
                     .trait_ref
-                    .arguments
-                    .first()
+                    .types()
+                    .next()
                     .and_then(|element| {
                         let Type::Reference { pointee, .. } = element else {
                             return None;
@@ -360,8 +360,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 // What drops the item where Rust's default hands it to an `extend` that leaves it.
                 let glue = proof
                     .trait_ref
-                    .arguments
-                    .first()
+                    .types()
+                    .next()
                     .and_then(|item| self.drop_function(item));
                 values.extend(glue);
                 IterMethod::ExtendOne

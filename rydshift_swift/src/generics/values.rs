@@ -20,7 +20,8 @@ use crate::items::inout::handed;
 use crate::items::names::shim_name;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::{mutable_reference_is_object, substituted};
+use crate::types::mutable_reference_is_object;
+use crate::types::substituted::substituted;
 
 /// A method of a trait as a value, and where it reports a panic where it tracks its caller.
 pub(crate) struct TraitFunctionValue<'ir> {

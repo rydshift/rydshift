@@ -138,8 +138,7 @@ impl Lowering<'_, '_> {
             })
             .collect();
         let named: Vec<&Type> = bound
-            .arguments
-            .iter()
+            .types()
             .chain(fixed.iter().map(|(_, value)| *value))
             .collect();
         for ty in named {
@@ -190,8 +189,7 @@ impl Lowering<'_, '_> {
                 .error(span, "rydshift: a trait impl without its trait");
             return None;
         };
-        let mut matched: Vec<(&Type, &Type)> =
-            bound.arguments.iter().zip(&trait_ref.arguments).collect();
+        let mut matched: Vec<(&Type, &Type)> = bound.types().zip(trait_ref.types()).collect();
         for (id, value) in &fixed {
             let Some(declared) = implementation
                 .associated_types

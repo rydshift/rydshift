@@ -95,8 +95,7 @@ impl SwiftCodegen<'_> {
             // An object is written of its trait's arguments and the types it binds, as an
             // iterator's of what it yields.
             Type::TraitObject(object) => object
-                .arguments
-                .iter()
+                .types()
                 .chain(object.associated.iter().map(|(_, bound)| bound))
                 .any(otherwise),
             // A value of an associated type generic over parameters of its own, which the callee

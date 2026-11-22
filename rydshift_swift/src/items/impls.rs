@@ -366,7 +366,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let other = implementation
                 .trait_ref
                 .as_ref()
-                .and_then(|trait_ref| trait_ref.arguments.first())
+                .and_then(|trait_ref| trait_ref.types().next())
                 .unwrap_or(&implementation.self_ty);
             members.push(Declaration::TypeAlias {
                 name: "Other".to_owned(),
@@ -409,7 +409,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let rhs = implementation
                 .trait_ref
                 .as_ref()
-                .and_then(|trait_ref| trait_ref.arguments.first())
+                .and_then(|trait_ref| trait_ref.types().next())
                 .unwrap_or(&implementation.self_ty);
             members.push(Declaration::TypeAlias {
                 name: "Rhs".to_owned(),

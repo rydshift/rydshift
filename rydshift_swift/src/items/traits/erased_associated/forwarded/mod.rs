@@ -24,7 +24,7 @@ use leaves::renamed_leaves;
 
 use super::enums::ERASED;
 use super::erasures::erasure;
-use super::{erased_value, placed};
+use super::{erased_value, placed, placed_bound};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::runtime::MODULE;
@@ -100,7 +100,7 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let own_params = &declaration.own_params;
-        let bound = bound.map_types(|ty| placed(ty, own_params));
+        let bound = placed_bound(bound, own_params);
         let projections: Vec<ProjectionEquality> = declaration
             .projections
             .iter()

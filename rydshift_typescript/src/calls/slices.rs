@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let borrowing = impls.iter().find(|proof| {
             proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
         });
-        let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
+        let borrowed = borrowing.and_then(|proof| proof.trait_ref.types().next());
         let slice_separator = arguments
             .get(1)
             .is_some_and(|separator| matches!(separator.ty.peel_references(), Type::Slice(_)));

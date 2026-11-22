@@ -15,7 +15,7 @@ use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as Sw
 /// Whether `proof` is of `From<T> for T`, which gives its value back.
 fn identity(proof: &Proof) -> bool {
     matches!(proof.source, ProofSource::Standard)
-        && proof.trait_ref.arguments.first() == Some(&proof.trait_ref.self_ty)
+        && proof.trait_ref.types().next() == Some(&proof.trait_ref.self_ty)
 }
 
 /// How `?` converts the error it returns.
@@ -81,7 +81,7 @@ impl<'ir> Lowering<'ir, '_> {
             Some(proof)
                 if matches!(proof.source, ProofSource::Standard)
                     && boxes_error(&proof.trait_ref.self_ty)
-                    && let Some(source) = proof.trait_ref.arguments.first() =>
+                    && let Some(source) = proof.trait_ref.types().next() =>
             {
                 Converted::BoxedError { source, proof }
             }
@@ -89,7 +89,7 @@ impl<'ir> Lowering<'ir, '_> {
                 if matches!(proof.source, ProofSource::Standard)
                     && matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoError, _))
                     && matches!(
-                        proof.trait_ref.arguments.first(),
+                        proof.trait_ref.types().next(),
                         Some(Type::Std(StdType::IoErrorKind, _))
                     ) =>
             {

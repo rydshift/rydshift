@@ -77,11 +77,11 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let owned_ty = owned_type(&bound.trait_ref.self_ty);
         let borrow = Proof::standard(
-            TraitRef {
-                trait_id: TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
-                self_ty: owned_ty,
-                arguments: vec![bound.trait_ref.self_ty.clone()],
-            },
+            TraitRef::of_types(
+                TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
+                owned_ty,
+                vec![bound.trait_ref.self_ty.clone()],
+            ),
             Vec::new(),
         );
         let record = self.view_record(&borrow, ViewTrait::Borrow, span)?;

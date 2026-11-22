@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
+use rydshift_ir::generics::{GenericArgument, GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -19,18 +19,18 @@ use super::super::super::runtime::dynamic::DynDrop;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::substitutions::mentions_self;
 
-/// The type argument a trait object of `trait_item` gives for `parameter`, one of the trait's
-/// type parameters: `arguments` are the object's, after `Self`.
+/// The argument a trait object of `trait_item` gives for `parameter`, one of the trait's
+/// parameters: `arguments` are the object's, after `Self`.
 fn trait_argument(
     trait_item: &Trait,
-    arguments: &[Type],
+    arguments: &[GenericArgument],
     parameter: &GenericParamId,
-) -> Option<Type> {
+) -> Option<GenericArgument> {
     let position = trait_item
         .generics
         .params
         .iter()
-        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+        .filter(|param| !param.id.is_self)
         .position(|param| param.id == *parameter)?;
     arguments.get(position).cloned()
 }
@@ -40,7 +40,7 @@ impl<'a> TsCodegen<'_, 'a> {
     fn user_dyn_supertrait_types(
         &self,
         trait_item: &Trait,
-        arguments: &[Type],
+        arguments: &[GenericArgument],
         associated: &[(AssociatedTypeId, Type)],
         span: SpanId,
         seen: &mut Vec<TraitId>,
@@ -54,14 +54,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             }
             seen.push(supertrait.trait_id);
-            let inherited: Vec<Type> = supertrait
-                .arguments
+            let inherited = supertrait
+                .with_arguments(&|parameter| trait_argument(trait_item, arguments, parameter))
+                .arguments;
+            let inherited_types: Vec<Type> = inherited
                 .iter()
-                .map(|argument| {
-                    argument.with_parameters(&|parameter| {
-                        trait_argument(trait_item, arguments, parameter)
-                    })
-                })
+                .filter_map(GenericArgument::as_type)
+                .cloned()
                 .collect();
             let record = match supertrait.trait_id {
                 TraitId::User(symbol) => {
@@ -72,13 +71,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments,
                     associated,
                     supertrait.trait_id,
-                    &inherited,
+                    &inherited_types,
                 ),
             };
             // What a supertrait of the standard library's stands on, the object's vtable holds
             // beside it, as an impl's record does.
             if let TraitId::Std(held) = supertrait.trait_id {
-                for (implied, implied_arguments) in std_supertraits(held, &inherited) {
+                for (implied, implied_arguments) in std_supertraits(held, &inherited_types) {
                     let implied = TraitId::Std(implied);
                     if seen.contains(&implied) {
                         continue;
@@ -121,7 +120,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn user_dyn_dictionary_type(
         &self,
         trait_id: SymbolId,
-        arguments: &[Type],
+        arguments: &[GenericArgument],
         associated: &[(AssociatedTypeId, Type)],
     ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
@@ -136,7 +135,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .find(|(named, _)| named == id)
                     .map(|(_, value)| value.clone()),
-                Type::Parameter(parameter) => trait_argument(trait_item, arguments, parameter),
+                Type::Parameter(parameter) => trait_argument(trait_item, arguments, parameter)
+                    .and_then(|argument| argument.as_type().cloned()),
                 Type::Unit
                 | Type::Never
                 | Type::Bool
@@ -201,7 +201,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn user_dyn_vtable_type(
         &self,
         trait_id: SymbolId,
-        arguments: &[Type],
+        arguments: &[GenericArgument],
         associated: &[(AssociatedTypeId, Type)],
     ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
@@ -257,20 +257,20 @@ impl<'a> TsCodegen<'_, 'a> {
     fn std_dyn_supertrait_type(
         &self,
         trait_item: &Trait,
-        arguments: &[Type],
+        arguments: &[GenericArgument],
         associated: &[(AssociatedTypeId, Type)],
         trait_id: TraitId,
         inherited: &[Type],
     ) -> TSType<'a> {
-        let bound = TraitRef {
+        let bound = TraitRef::of_types(
             trait_id,
-            self_ty: Type::TraitObject(Box::new(TraitObject {
+            Type::TraitObject(Box::new(TraitObject {
                 trait_id: TraitId::User(trait_item.symbol),
                 arguments: arguments.to_vec(),
                 associated: associated.to_vec(),
             })),
-            arguments: inherited.to_vec(),
-        };
+            inherited.to_vec(),
+        );
         let before = self.projections.borrow().clone();
         for projection in self.dictionary_projections(&bound) {
             let Type::Projection {

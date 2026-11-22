@@ -31,7 +31,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let self_ty = &bound.trait_ref.self_ty;
-        let index = bound.trait_ref.arguments.first();
+        let index = bound.trait_ref.types().next();
         if !mutable && matches!(self_ty, Type::Std(StdType::HashMap | StdType::BTreeMap, _)) {
             return self.map_index_record(bound, index?, span);
         }

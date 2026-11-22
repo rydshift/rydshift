@@ -190,7 +190,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments: bound
                         .arguments
                         .iter()
-                        .map(|argument| argument.with_parameters(&of_type))
+                        .map(|argument| {
+                            argument.map_type(|argument| argument.with_parameters(&of_type))
+                        })
                         .collect(),
                 };
                 self.bound_dictionary(index, &bound)?.ty

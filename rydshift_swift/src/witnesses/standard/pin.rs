@@ -46,8 +46,7 @@ impl SwiftCodegen<'_> {
                 self.nested_witness(proof, StdTrait::Fmt(format), pointer, span)?
             }
             Witnessed::PartialEq | Witnessed::PartialOrd => {
-                let Some(Type::Std(StdType::Pin, compared)) = proof.trait_ref.arguments.first()
-                else {
+                let Some(Type::Std(StdType::Pin, compared)) = proof.trait_ref.types().next() else {
                     self.error(
                         span,
                         "rydshift: a `Pin` comparison without its other pointer",
