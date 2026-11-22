@@ -42,9 +42,26 @@ impl Lowering<'_, '_> {
         // The proofs of the methods' own bounds at the object, as the caller holds it.
         let body = self.body;
         let instantiated = instantiation.instantiated(declared);
-        let proved = body.objects.iter().find(
-            |entry| matches!(&instantiated, Type::TraitObject(held) if entry.object == **held),
-        );
+        let proved = match &instantiated {
+            Type::TraitObject(held) => self.module.proved_object(&body.objects, held),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Reference { .. }
+            | Type::Projection { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => None,
+        };
         let vacant = proved.map_or_else(Vec::new, |entry| {
             entry
                 .methods

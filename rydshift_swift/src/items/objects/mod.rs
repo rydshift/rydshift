@@ -18,6 +18,7 @@ mod layout;
 mod levels;
 mod made;
 mod made_value;
+mod proved;
 mod shape;
 mod standard;
 mod standard_kinds;

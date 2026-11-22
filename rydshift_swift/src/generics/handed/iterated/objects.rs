@@ -184,7 +184,7 @@ impl SwiftCodegen<'_> {
                 callee.instantiation.instantiated(ty)
             });
             let Some(entry) =
-                proof.and_then(|proof| proof.objects.iter().find(|held| held.object == at_caller))
+                proof.and_then(|proof| self.proved_object(&proof.objects, &at_caller))
             else {
                 self.error(span, UNGATHERED);
                 return None;
