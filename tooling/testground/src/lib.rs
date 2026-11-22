@@ -36,6 +36,7 @@
     can_vector,
     write_all_vectored,
     core_io_borrowed_buf,
+    cstr_bytes,
     read_buf,
     borrowed_buf_init,
     iter_advance_by,

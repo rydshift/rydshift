@@ -1,4 +1,5 @@
 #![feature(
+    cstr_bytes,
     file_buffered,
     adt_const_params,
     min_adt_const_params,

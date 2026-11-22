@@ -10,8 +10,9 @@ use std::error::Error;
 use std::ffi::{CStr, CString, FromBytesUntilNulError, FromBytesWithNulError, NulError};
 use std::fmt::{Debug, Display};
 use std::hash::{Hash, Hasher};
+use std::iter::FusedIterator;
 use std::num::NonZero;
-use std::ops::{Deref, Index, RangeFull};
+use std::ops::{Deref, Index, RangeFrom, RangeFull};
 use std::rc::Rc;
 use std::str::FromStr;
 use std::sync::Arc;
@@ -48,6 +49,28 @@ fn dereferenced<T: Deref<Target = CStr>>(value: &T) -> bool {
 
 fn indexed<T: Index<RangeFull, Output = CStr>>(value: &T) -> &CStr {
     &value[..]
+}
+
+fn tail<T: Index<RangeFrom<usize>, Output = CStr> + ?Sized>(value: &T, from: usize) -> &CStr {
+    &value[from..]
+}
+
+fn stepped<I: Iterator<Item = u8> + FusedIterator + Clone + Debug>(mut bytes: I) -> String {
+    let copy = bytes.clone();
+    let first = bytes.next();
+    let marker = format!("{bytes:?}");
+    let marker = marker
+        .split("phantom: ")
+        .nth(1)
+        .unwrap_or_default()
+        .to_owned();
+    format!(
+        "{first:?} {:?} {:?} {} {:?} {marker}",
+        bytes.size_hint(),
+        copy.collect::<Vec<u8>>(),
+        bytes.clone().count(),
+        bytes.by_ref().last()
+    ) + &format!(" {:?} {:?}", bytes.next(), bytes.size_hint())
 }
 
 fn made<T: Into<Vec<u8>>>(value: T) -> Result<CString, NulError> {
@@ -368,6 +391,40 @@ fn through_bounds() {
     println!("{displayed}");
 }
 
+fn indexed_and_stepped() {
+    let text = c"hello";
+    println!("{:?} {:?} {:?}", &text[1..], &text[4..], &text[5..]);
+    let owned = CString::from(text);
+    println!("{:?} {:?}", tail(text, 2), tail(owned.as_c_str(), 5));
+    println!("{:?}", &owned.as_c_str()[3..]);
+    let mut bytes = c"ab\xff".bytes();
+    println!("{:?} {}", bytes.size_hint(), bytes.clone().count());
+    println!("{:?} {:?}", bytes.next(), bytes.size_hint());
+    let rest: Vec<u8> = bytes.clone().collect();
+    println!(
+        "{rest:?} {:?} {:?} {:?}",
+        bytes.next(),
+        bytes.next(),
+        bytes.next()
+    );
+    println!(
+        "{:?} {:?} {}",
+        bytes.next(),
+        bytes.size_hint(),
+        bytes.count()
+    );
+    println!("{:?}", c"".bytes().size_hint());
+    let debug = format!("{:?}", c"x".bytes());
+    println!(
+        "{} {}",
+        debug.starts_with("Bytes { ptr: 0x"),
+        debug.split("phantom: ").nth(1).unwrap_or_default()
+    );
+    let mapped: String = c"map".bytes().map(char::from).collect();
+    println!("{mapped} {}", stepped(c"steps".bytes()));
+    println!("{}", stepped(owned.bytes()));
+}
+
 pub fn main() {
     made_of_text();
     taken_apart();
@@ -376,6 +433,14 @@ pub fn main() {
     held();
     compared();
     through_bounds();
+    indexed_and_stepped();
+}
+
+/// A `CStr` indexed from past the end of its nul.
+pub fn panic_case_index_past_nul() {
+    let text = c"ab";
+    let start = text.count_bytes() + 1;
+    println!("{:?}", &text[start..]);
 }
 
 /// A nul in the text given to `CString::new`, unwrapped.
