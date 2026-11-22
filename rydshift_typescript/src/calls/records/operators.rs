@@ -220,6 +220,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Float(float) => RuntimeValue::of_float(*float),
             Type::Bool => RuntimeValue::Bool,
             Type::Std(StdType::String, _) => self.string_namespace(),
+            // `Cow<str> + &str` and `+ Cow<str>` append to the left side.
+            Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str) => {
+                self.string_namespace()
+            }
             Type::Str => RuntimeValue::Str,
             Type::Std(StdType::Duration, _) => RuntimeValue::Duration,
             Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
@@ -333,8 +337,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(namespace, function.as_str()),
             )]));
         }
+        // A `Cow`'s, whose record says what it appends.
+        let appended = matches!(operand, Type::Std(StdType::Cow, _))
+            .then(|| cow_add_member(bound.trait_ref.arguments.first().map(Type::peel_references)));
+        let record_of = |op: BinaryOp| appended.or_else(|| TraitRecordMember::of_binary(op));
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id {
-            let member = TraitRecordMember::of_binary(op)?;
+            let member = record_of(op)?;
             return Some(self.runtime_member(namespace, member.as_str()));
         }
         if let TraitId::Std(StdTrait::Unary(op)) = trait_id {
@@ -348,7 +356,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         };
         let (record, combine, assign) = (
-            TraitRecordMember::of_binary(op)?,
+            record_of(op)?,
             TraitMethod::of_binary(op)?,
             TraitMethod::of_assign(op)?,
         );
@@ -415,5 +423,14 @@ const fn non_zero_negation(int: IntType) -> Option<LibrarySite> {
         | IntType::U64
         | IntType::U128
         | IntType::Usize => None,
+    }
+}
+
+/// The record of `Add` of `Cow<str>` and `right`: another `Cow<str>`, or text.
+pub(crate) fn cow_add_member(right: Option<&Type>) -> TraitRecordMember {
+    if matches!(right, Some(Type::Std(StdType::Cow, _))) {
+        TraitRecordMember::CowAddCow
+    } else {
+        TraitRecordMember::CowAdd
     }
 }

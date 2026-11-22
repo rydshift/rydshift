@@ -90,7 +90,9 @@ is `Self`, and which drops a value of `Self` through the witness's `_dropValue`,
 of every trait with a default, which a trait object's witness meets too), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
 and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
 a borrowed hash or tree set's bitwise and subtraction witnesses clone the corresponding lazy set
-operation into the owned set Rust returns (`collections/SetOperators.swift`),
+operation into the owned set Rust returns (`collections/SetOperators.swift`), a `Cow<str>`'s
+`+` and `+=` of text or of another `Cow<str>` append as Rust's do, an empty left side becoming
+the right side and a borrow first made a string with room for both (`ops/CowOperators.swift`),
 a crate's `fmt::Write` its `FmtWriteWitness`, whose provided methods are Rust's defaults and
 whose formatter sink dispatches each string and character write through the impl,
 a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,

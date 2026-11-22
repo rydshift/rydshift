@@ -11,10 +11,12 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::methods::StrMethod;
 use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::records::fixed::fixed_namespace;
+use super::super::records::operators::cow_add_member;
 use crate::expressions::construction::binary::OperatorDispatch;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -56,6 +58,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 .js
                 .call(self.js.member(record, method.as_str()), [receiver, operand]);
         }
+        // A `Cow<str>` lent mutably as the object itself takes what its `+` appends in place.
+        if op == BinaryOp::Add
+            && let Type::Std(StdType::Cow, parts) = target_ty
+            && parts.first() == Some(&Type::Str)
+            && !self.reference_is_boxed(target_ty)
+        {
+            let name = self.spill("target", receiver, &argument.ty);
+            let member = cow_add_member(arguments.get(1).map(|right| right.ty.peel_references()));
+            let added = self.js.call(
+                self.js.member(
+                    self.runtime_member(self.string_namespace(), member.as_str()),
+                    TraitMethod::Add.as_str(),
+                ),
+                [self.js.ident(&name), operand],
+            );
+            return self.js.call(
+                self.runtime(RuntimeValue::AssignInPlace),
+                [self.js.ident(&name), added],
+            );
+        }
         let name = self.spill("target", receiver, &argument.ty);
         let current = self
             .js
@@ -71,6 +93,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                 ],
             ),
+            // `Cow<str> += &str` and `+= Cow<str>`, by what its `+` appends.
+            (BinaryOp::Add, Type::Std(StdType::Cow, parts))
+                if parts.first() == Some(&Type::Str) =>
+            {
+                let member =
+                    cow_add_member(arguments.get(1).map(|right| right.ty.peel_references()));
+                self.js.call(
+                    self.js.member(
+                        self.runtime_member(self.string_namespace(), member.as_str()),
+                        TraitMethod::Add.as_str(),
+                    ),
+                    [current, operand],
+                )
+            }
             (_, Type::Int(_) | Type::Float(_) | Type::Bool) => self.binary(
                 op,
                 current,

@@ -94,3 +94,4 @@ export {
 	IndexRustString as Index,
 } from "../records.ts";
 export { tryReserve, tryReserveExact } from "../capacity.ts";
+export { Add, CowAdd, CowAddCow } from "../cow-add.ts";

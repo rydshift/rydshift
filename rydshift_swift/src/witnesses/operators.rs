@@ -284,6 +284,20 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::String, _) if among(&[BinaryOp::Add]) => {
                 runtime_type(Runtime::RustString, Vec::new())
             }
+            // `Cow<str> + &str` and `Cow<str> + Cow<str>`, which append to the left side.
+            Type::Std(StdType::Cow, parts)
+                if among(&[BinaryOp::Add]) && parts.first() == Some(&Type::Str) =>
+            {
+                let right = if matches!(other, Some(Type::Std(StdType::Cow, _))) {
+                    "Cow"
+                } else {
+                    "Str"
+                };
+                return Some(
+                    self.swift_type(ty, Some(span))?
+                        .member(&format!("{name}{right}"), Vec::new()),
+                );
+            }
             Type::Unit
             | Type::Never
             | Type::Bool

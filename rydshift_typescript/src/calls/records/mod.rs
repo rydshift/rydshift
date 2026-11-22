@@ -12,7 +12,7 @@ mod io_writes;
 mod iterator_defaults;
 pub(crate) mod members;
 mod net;
-mod operators;
+pub(crate) mod operators;
 pub(crate) mod paths;
 mod references;
 pub(crate) mod slice_index;

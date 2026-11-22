@@ -135,6 +135,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             TraitRecordMember::Default => (TraitMethod::Default, Vec::new(), js.undefined()),
             TraitRecordMember::Add
+            | TraitRecordMember::CowAdd
+            | TraitRecordMember::CowAddCow
             | TraitRecordMember::Any
             | TraitRecordMember::FmtWrite
             | TraitRecordMember::IoWrite

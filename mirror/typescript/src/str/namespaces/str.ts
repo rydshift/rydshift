@@ -119,3 +119,4 @@ export { WriteString as FmtWrite } from "../../fmt/write.ts";
 export { reserve, tryReserve, withCapacity } from "../room.ts";
 export { getRangeMut, sliceRangeMut } from "../range-mut.ts";
 export { cloneEncodeUtf16, encodeUtf16 } from "../utf16.ts";
+export { Add, CowAdd, CowAddCow } from "../cow-add.ts";

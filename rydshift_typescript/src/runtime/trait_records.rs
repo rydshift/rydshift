@@ -9,6 +9,9 @@ use rydshift_ir::std_item::traits::ViewTrait;
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TraitRecordMember {
     Add,
+    /// `Add` of `Cow<str>` and `&str`, and of two `Cow<str>`.
+    CowAdd,
+    CowAddCow,
     Any,
     Sub,
     Div,
@@ -68,6 +71,8 @@ impl TraitRecordMember {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Add => "Add",
+            Self::CowAdd => "CowAdd",
+            Self::CowAddCow => "CowAddCow",
             Self::Any => "Any",
             Self::Sub => "Sub",
             Self::Div => "Div",
