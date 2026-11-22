@@ -14,7 +14,7 @@ use super::{CROSSING, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::generics::callables::callable;
 use crate::generics::proofs::Taken;
-use crate::items::objects::{CrossingWay, ORIGINAL, Slot, SlotKind};
+use crate::items::objects::{Bounded, CrossingWay, ORIGINAL, Slot, SlotKind};
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Type as SwiftType};
 
 /// What a crossing site meets where the body holds no proof of a method's own bounds at the object
@@ -53,7 +53,9 @@ impl Lowering<'_, '_> {
                 .map(|method| method.method)
                 .collect()
         });
-        let crossing = self.module.crossed_object(symbol, vacant, span)?;
+        let crossing = self
+            .module
+            .crossed_object(symbol, Bounded::Slotted(vacant), span)?;
         let mut members = Vec::new();
         for associated in &shape.associated {
             let Some(member) = associated.fixed(object) else {

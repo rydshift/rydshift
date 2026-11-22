@@ -265,7 +265,7 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// The conformer each trait object of the crate's the module crosses a generic call as, by its
     /// trait and the methods vacant in its vtable (`items/objects/declaration/crossed.rs`).
-    pub(crate) crossed_objects: RefCell<Vec<(CrossedKey, Declaration)>>,
+    pub(crate) crossed_objects: RefCell<Vec<(CrossedKey, Vec<Declaration>)>>,
     /// How many state machines the module has named, each numbered in the module's order.
     pub(crate) machines_named: Cell<usize>,
 }

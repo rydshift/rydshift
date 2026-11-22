@@ -879,7 +879,8 @@ makes of each object a body's values hold (`Body::objects`): toward the callee w
 method there hands, toward the caller what a call of generic code hands for a bound of the same
 type. Where a bound does not hold at the object, the method's entry in the vtable is vacant and
 the conformer's requirement unreachable, so the module declares a conformer per trait and set of
-vacant methods. A trait whose own bound by a function trait erases a parameter takes it, in its
+vacant methods, and one per trait whose methods adapt the witnesses their callers hand them
+instead, which a forwarding enum crosses an object by. A trait whose own bound by a function trait erases a parameter takes it, in its
 protocol and its objects' alike, as the `Owning` or function the bound spells out, whatever the
 object fixes it at, and a call through such an object is a call of the object's witness, handed
 what a call through a bound hands (`declaration/erased.rs`). Each conformer holds such a
@@ -929,7 +930,11 @@ the opened witness's on the impl's side (`leaves.rs`); one that keeps its destru
 the original's over a view of itself that makes each field back as it is read and again as it is
 written (`adts/kept.rs`), and a trait object of the crate's crosses as the module's crossed
 conformer of its trait, each value its methods take or give made the other side's as the enum
-makes any (`adts/objects.rs`), where none of the trait's methods has bounds of its own. A bound by
+makes any (`adts/objects.rs`); a method of it with bounds of its own hands the original's an
+adapter of each witness its caller hands it, at the original's members, which Swift casts each
+value of as an adapter of a requirement's witness does (`forwarded/adapters.rs`), so the method
+is reachable wherever its caller proves its bounds, as the vtable of the object at the types Rust
+runs it at has it, and a member one side holds inside a type other than a tuple is refused. A bound by
 an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
 which forwards to the impl's where the bound fixes the items, as the impl's are then the same
 type, and, where it leaves them open, to the impl's read at the `Any` that holds them

@@ -4,14 +4,16 @@
 //! conformer is generic at those too, each a slot the crossing site writes from the proofs of the
 //! method's bounds at the object (`generics/crossed/objects.rs`), tied to the original's members
 //! as the requirement ties its own to the side's. Where a bound does not hold at the object, the
-//! method's entry in the vtable is vacant and nothing calls it.
+//! method's entry in the vtable is vacant and nothing calls it. A conformer whose methods adapt
+//! hands the original's instead an adapter of each witness its own caller hands it, at the
+//! original's members (`forwarded/adapters.rs`).
 
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::method::Met;
-use super::{Declared, Slot, SlotKind, original};
+use super::{Bounded, Declared, Slot, SlotKind, original};
 use crate::SwiftCodegen;
 use crate::drops::projected::ProjectedGlue;
 use crate::generics::witness_parameter;
@@ -34,51 +36,43 @@ fn names(requirement: &Requirement, renames: &[(String, String)]) -> bool {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// `requirement`, the object protocol's of `met`'s method, met by the original's handed the
-    /// conformer's slots for the witnesses and the glue it is handed, and what it takes and gives
-    /// crossed as any method's are.
+    /// `requirement`, the object protocol's of `met`'s method, met by the original's handed, for
+    /// each witness and glue it is handed that its where-clause ties to a member, the conformer's
+    /// slot or an adapter of it, as `declared` says, and what it takes and gives crossed as any
+    /// method's are.
     pub(super) fn crossed_bounded(
         &self,
         met: &Met<'_, 'ir>,
         requirement: SwiftFunction,
         declared: &mut Declared,
     ) -> Option<SwiftFunction> {
-        if declared.vacant.contains(&met.method.method.symbol) {
-            return Some(SwiftFunction {
-                body: Some(vec![Statement::Expression(
-                    Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
-                        Literal::String(
-                            "a method of a trait object whose bounds do not hold at it".to_owned(),
-                        ),
+        let handed = match &declared.bounded {
+            Bounded::Adapted => self.adapters(met, &requirement, declared)?,
+            Bounded::Slotted(vacant) if vacant.contains(&met.method.method.symbol) => {
+                return Some(SwiftFunction {
+                    body: Some(vec![Statement::Expression(
+                        Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                            Literal::String(
+                                "a method of a trait object whose bounds do not hold at it"
+                                    .to_owned(),
+                            ),
+                        )]),
                     )]),
-                )]),
-                ..requirement
-            });
-        }
-        let slotted = self.slots(met, &requirement, declared)?;
-        let mut renames = declared.renames.clone();
-        renames.extend(slotted.iter().cloned());
-        for bound in &requirement.requirements {
-            if names(bound, &slotted) {
-                declared.slot_requirements.push(Requirement {
-                    left: bound.left.renamed(&renames),
-                    relation: bound.relation.clone(),
-                    right: bound.right.renamed(&renames),
+                    ..requirement
                 });
             }
-        }
+            Bounded::Slotted(_) => self.slotted(met, &requirement, declared)?,
+        };
         let mut body = Vec::new();
         let mut arguments = Vec::new();
         for parameter in &requirement.params {
-            let slot = slotted.iter().find(|(generic, _)| {
-                parameter.ty == SwiftType::Metatype(Box::new(SwiftType::named(generic, &[])))
-            });
+            let instead = handed.iter().find(|(name, _)| *name == parameter.name);
             let position = parameter
                 .name
                 .strip_prefix("param")
                 .and_then(|digits| digits.parse::<usize>().ok());
-            arguments.push(match (slot, position) {
-                (Some((_, slot)), _) => Expression::Metatype(SwiftType::named(slot, &[])),
+            arguments.push(match (instead, position) {
+                (Some((_, instead)), _) => instead.clone(),
                 (None, Some(position)) => {
                     self.crossed_argument(met, parameter, (position, position), declared, &mut body)
                 }
@@ -99,6 +93,76 @@ impl<'ir> SwiftCodegen<'ir> {
             body: Some(body),
             ..requirement
         })
+    }
+
+    /// The slot the original's is handed in place of each parameter of `requirement` that is a
+    /// witness or glue tied to a member, by the parameter's name, each slot declared with what
+    /// ties it to the original's members.
+    fn slotted(
+        &self,
+        met: &Met<'_, 'ir>,
+        requirement: &SwiftFunction,
+        declared: &mut Declared,
+    ) -> Option<Vec<(String, Expression)>> {
+        let slotted = self.slots(met, requirement, declared)?;
+        let mut renames = declared.renames.clone();
+        renames.extend(slotted.iter().cloned());
+        for bound in &requirement.requirements {
+            if names(bound, &slotted) {
+                declared.slot_requirements.push(Requirement {
+                    left: bound.left.renamed(&renames),
+                    relation: bound.relation.clone(),
+                    right: bound.right.renamed(&renames),
+                });
+            }
+        }
+        Some(
+            requirement
+                .params
+                .iter()
+                .filter_map(|parameter| {
+                    slotted
+                        .iter()
+                        .find(|(generic, _)| {
+                            parameter.ty
+                                == SwiftType::Metatype(Box::new(SwiftType::named(generic, &[])))
+                        })
+                        .map(|(_, slot)| {
+                            (
+                                parameter.name.clone(),
+                                Expression::Metatype(SwiftType::named(slot, &[])),
+                            )
+                        })
+                })
+                .collect(),
+        )
+    }
+
+    /// The adapter at the original's members the original's is handed in place of each parameter
+    /// of `requirement` that is a witness or glue tied to a member, by the parameter's name, each
+    /// declared beside the conformer.
+    fn adapters(
+        &self,
+        met: &Met<'_, 'ir>,
+        requirement: &SwiftFunction,
+        declared: &mut Declared,
+    ) -> Option<Vec<(String, Expression)>> {
+        let span = declared.span;
+        let mut traits = Vec::new();
+        for bound in &met.method.method.generics.bounds {
+            if self.witnessed(bound) {
+                traits.push((self.witness_protocol(bound.trait_id, span)?, bound.trait_id));
+            }
+        }
+        let adapted = self.adapted_requirement(
+            requirement,
+            &format!("{}_{}", declared.adapter_prefix, met.requirement),
+            &declared.renames,
+            &traits,
+            span,
+        )?;
+        declared.adapters.extend(adapted.declared);
+        Some(adapted.handed)
     }
 
     /// The generics of `requirement` its own requirements tie to a member of the object, or to

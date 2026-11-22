@@ -21,7 +21,7 @@ use super::forwarded::at_callee;
 use super::witnessed::Handing;
 use crate::SwiftCodegen;
 use crate::generics::proofs::Taken;
-use crate::items::objects::{Slot, SlotKind};
+use crate::items::objects::{Bounded, Slot, SlotKind};
 use crate::items::traits::forwarder::viewed::{
     ForwardedInstances, ObjectInstance, supertrait_terms,
 };
@@ -195,7 +195,7 @@ impl SwiftCodegen<'_> {
                 .filter(|method| method.proofs.is_none())
                 .map(|method| method.method)
                 .collect();
-            let crossing = self.crossed_object(symbol, vacant.clone(), span)?;
+            let crossing = self.crossed_object(symbol, Bounded::Slotted(vacant.clone()), span)?;
             let toward_impl = SlotSide {
                 object: at_callee_object,
                 held: Held::Callee(handing),

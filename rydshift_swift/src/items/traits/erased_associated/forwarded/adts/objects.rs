@@ -3,14 +3,20 @@
 //! crossed conformer of the trait's object protocol (`items/objects/declaration/crossed.rs`),
 //! generic at the members the object fixes on the side it reaches and on the original's, which
 //! holds the original and a closure for each value a requirement of it takes or gives that names
-//! a member, made one of the other as the enum makes any value of its requirements.
+//! a member, made one of the other as the enum makes any value of its requirements. A method of
+//! the trait with bounds of its own hands the original's an adapter of each witness its caller
+//! hands it, which Swift casts each value of at the other side's members: neither side's proofs
+//! decide whether the method is reachable, its caller's do, as the vtable of the object at the
+//! types Rust runs it at does.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::SpanId;
 
 use super::super::leaves::renamed_leaves;
 use crate::SwiftCodegen;
-use crate::items::objects::{CrossingWay, ORIGINAL};
+use crate::items::objects::{Bounded, CrossingWay, ORIGINAL};
 use crate::items::recast::{Leaf, Remade, recast_through};
+use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Cast, Expression, Statement, Type as SwiftType};
 
@@ -31,11 +37,25 @@ fn existential(ty: &SwiftType) -> Option<(&[String], &[SwiftType])> {
     }
 }
 
+/// Whether Swift casts a value of `from` to `to`, two forms of a member of an object: the same
+/// type, one of them `Any`, a leaf `leaf` casts, or tuples of such parts.
+fn castable(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> bool {
+    if from == to || *from == erased_value() || *to == erased_value() || leaf(from, to) {
+        return true;
+    }
+    let (SwiftType::Tuple(froms), SwiftType::Tuple(tos)) = (from, to) else {
+        return false;
+    };
+    froms.len() == tos.len()
+        && froms
+            .iter()
+            .zip(tos)
+            .all(|(from, to)| castable(from, to, leaf))
+}
+
 /// `value`, an object of the existential `from`, as one of `to`, the same object protocol at
 /// other members: the crossed conformer of the trait, each value it crosses made the other's by
-/// `remade` and Swift's cast at `leaf`. None where either is no object of a trait of the crate's,
-/// or the trait's methods have bounds of their own, whose witnesses at the original's members
-/// the conformer is generic at.
+/// `remade` and Swift's cast at `leaf`. None where either is no object of a trait of the crate's.
 pub(super) fn crossed_object(
     codegen: &SwiftCodegen<'_>,
     place: SpanId,
@@ -50,10 +70,23 @@ pub(super) fn crossed_object(
         return None;
     }
     let symbol = codegen.object_trait_at(path)?;
-    let crossing = codegen.crossed_object(symbol, Vec::new(), place)?;
-    if !crossing.slots.is_empty() {
-        return None;
-    }
+    let bounded = if codegen.object_bounded(TraitId::User(symbol)) {
+        // An adapter reads each value of a witness it adapts back by Swift's cast.
+        if originals
+            .iter()
+            .zip(reached)
+            .any(|(original, side)| !castable(side, original, leaf))
+        {
+            return codegen.unsupported(
+                Some(place),
+                "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a trait object whose trait's methods have bounds of their own, at a type that holds the trait's associated type inside a type other than a tuple, reached through a type parameter",
+            );
+        }
+        Bounded::Adapted
+    } else {
+        Bounded::Slotted(Vec::new())
+    };
+    let crossing = codegen.crossed_object(symbol, bounded, place)?;
     let at = |members: &[SwiftType], ty: &SwiftType| {
         renamed_leaves(ty, &crossing.member_names, &|name: &str| {
             crossing

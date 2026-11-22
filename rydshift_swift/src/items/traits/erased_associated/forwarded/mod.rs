@@ -370,7 +370,8 @@ impl SwiftCodegen<'_> {
             // A requirement whose own where-clause fixes what a witness it is handed gives by the
             // protocol's associated types hands the impl's an adapter of it at the opened
             // witness's.
-            let adapted = self.adapted_witnesses(function, index, beside, &scope, visiting)?;
+            let prefix = format!("{}_{index}", beside.name);
+            let adapted = self.adapted_witnesses(function, &prefix, &scope, visiting)?;
             enums.extend(adapted.declared);
             let Some(forwarded) = forwarded_function(
                 function,
@@ -382,7 +383,7 @@ impl SwiftCodegen<'_> {
             ) else {
                 return self.unsupported(
                     Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in an object of a trait whose methods have bounds of their own, reached through a type parameter",
+                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types inside a type no value of which is made again as the other side holds it, reached through a type parameter",
                 );
             };
             members.push(Declaration::Function(forwarded));

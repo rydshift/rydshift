@@ -27,7 +27,7 @@ mod viewed;
 mod vtable_witness;
 
 pub(crate) use declaration::crossed::{
-    CrossedKey, CrossedObject, CrossingWay, ORIGINAL, Slot, SlotKind, original_name,
+    Bounded, CrossedKey, CrossedObject, CrossingWay, ORIGINAL, Slot, SlotKind, original_name,
 };
 pub(crate) use made::ObjectMetadata;
 pub(crate) use shape::{Inherited, fixing};

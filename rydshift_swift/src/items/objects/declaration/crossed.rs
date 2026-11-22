@@ -6,8 +6,9 @@
 //! crate's and `Iterator`'s among them, calls the original's with what it takes crossed back and
 //! crosses what it gives; a place handed `inout` is crossed back as the call ends, however it ends.
 //! A method with bounds of its own is handed their witnesses at the original's members by slots
-//! the conformer is generic at (`crossed/bounded.rs`). The module declares one per trait it
-//! crosses an object of and set of methods vacant in that object's vtable.
+//! the conformer is generic at, or by adapters of those its caller hands it (`crossed/bounded.rs`).
+//! The module declares one per trait it crosses an object of and set of methods vacant in that
+//! object's vtable, and one per trait whose methods adapt.
 
 mod bounded;
 mod forwarded;
@@ -35,9 +36,25 @@ use crate::paths;
 use crate::runtime::thrown::panic_type;
 use crate::swift::{Declaration, Expression, Generic, Requirement, Type as SwiftType};
 
-/// What a crossed conformer is declared for: the trait, and the methods vacant in the vtable of
-/// the objects it crosses.
-pub(crate) type CrossedKey = (SymbolId, Vec<SymbolId>);
+/// What a crossed conformer is declared for: the trait, and how its methods with bounds of their
+/// own are handed their witnesses at the original's members.
+pub(crate) type CrossedKey = (SymbolId, Bounded);
+
+/// How a crossed conformer hands the original's methods with bounds of their own the witnesses of
+/// those bounds at the original's members.
+#[derive(Clone, PartialEq, Eq)]
+pub(crate) enum Bounded {
+    /// By the slots the conformer is generic at, which the crossing site writes from the proofs of
+    /// the bounds at the object; the methods listed are vacant in the vtable of the objects it
+    /// crosses, and unreachable.
+    Slotted(Vec<SymbolId>),
+    /// By an adapter of each witness the caller of the conformer's method hands it, which reads
+    /// each value back as the original's members hold it (`forwarded/adapters.rs`): where one
+    /// side holds a member as `Any` that holds the other's, as a forwarding enum holds the
+    /// impl's, Swift casts each value, and a method is reachable wherever its caller proves its
+    /// bounds.
+    Adapted,
+}
 
 /// The stored original object of a crossed conformer, which its memberwise initializer takes
 /// first.
@@ -122,19 +139,23 @@ pub(crate) fn original_name(name: &str) -> String {
 }
 
 /// A crossed conformer being declared: its stored closures and its requirements, the names of
-/// those already met, what renames a type of the side's members to the original's, the methods
-/// whose entries in the vtable are vacant, and the slots of the methods with bounds of their own,
-/// with what ties those to the original's members.
+/// those already met, what renames a type of the side's members to the original's, how the
+/// methods with bounds of their own are handed their witnesses, and the slots of those, with what
+/// ties them to the original's members.
 struct Declared {
     crossings: Vec<Crossing>,
     stored: Vec<Declaration>,
     functions: Vec<Declaration>,
     seen: BTreeSet<String>,
     renames: Vec<(String, String)>,
-    vacant: Vec<SymbolId>,
+    bounded: Bounded,
     slots: Vec<Slot>,
     slot_generics: Vec<Generic>,
     slot_requirements: Vec<Requirement>,
+    /// The adapters the methods hand the original's, declared beside the conformer, and what
+    /// their names begin with: the conformer of a trait whose methods adapt is its only one.
+    adapters: Vec<Declaration>,
+    adapter_prefix: String,
     span: SpanId,
 }
 
@@ -184,12 +205,13 @@ fn stored(label: &str) -> Expression {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// What crosses a trait object of the trait `symbol` whose methods `vacant` are vacant in its
-    /// vtable, its conformer declared in the module the first time.
+    /// What crosses a trait object of the trait `symbol` whose methods with bounds of their own
+    /// are handed their witnesses as `bounded` says, its conformer declared in the module the
+    /// first time.
     pub(crate) fn crossed_object(
         &self,
         symbol: SymbolId,
-        vacant: Vec<SymbolId>,
+        bounded: Bounded,
         span: SpanId,
     ) -> Option<CrossedObject> {
         let shape = self.object_shape_at(symbol, Some(span))?;
@@ -203,10 +225,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 .iter()
                 .map(|associated| (associated.name.clone(), original_name(&associated.name)))
                 .collect(),
-            vacant,
+            bounded,
             slots: Vec::new(),
             slot_generics: Vec::new(),
             slot_requirements: Vec::new(),
+            adapters: Vec::new(),
+            adapter_prefix: format!("_CrossedAdapted{}", symbol.index),
             span,
         };
         // The conformer is declared apart from the code being generated, whose own parameters
@@ -233,7 +257,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let slots = std::mem::take(&mut declared.slots);
         let slot_generics = declared.slot_generics.clone();
         let slot_requirements = declared.slot_requirements.clone();
-        let key = (symbol, declared.vacant.clone());
+        let key = (symbol, declared.bounded.clone());
         let known = self
             .crossed_objects
             .borrow()
@@ -243,8 +267,9 @@ impl<'ir> SwiftCodegen<'ir> {
             Some(index) => index,
             None => {
                 let index = self.crossed_objects.borrow().len();
-                let declaration = self.crossed_declaration(&shape, declared, index)?;
-                self.crossed_objects.borrow_mut().push((key, declaration));
+                let mut declarations = std::mem::take(&mut declared.adapters);
+                declarations.insert(0, self.crossed_declaration(&shape, declared, index)?);
+                self.crossed_objects.borrow_mut().push((key, declarations));
                 index
             }
         };
@@ -440,7 +465,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.crossed_objects
             .take()
             .into_iter()
-            .map(|(_, declaration)| declaration)
+            .flat_map(|(_, declarations)| declarations)
             .collect()
     }
 }

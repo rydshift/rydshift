@@ -2,7 +2,9 @@
 //! a witness it is handed gives by the protocol's associated types: the enum's associated types
 //! are not the opened witness's, so each such witness is handed as an adapter, an enum generic at
 //! the witness handed and at the opened witness's types, that forwards to it what the impl's
-//! asks, each value read back as the type the witness handed takes.
+//! asks, each value read back as the type the witness handed takes. A crossed conformer whose
+//! methods adapt hands the original's the same of each witness its caller hands it, at the
+//! original's members (`objects/declaration/crossed/bounded.rs`).
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -20,9 +22,9 @@ use crate::swift::{
 /// The generic parameter of an adapter that is the witness it is handed.
 const HANDED: &str = "Handed";
 
-/// Where a forwarding enum's requirement is written: `at_opened` writes a type of the protocol's
-/// as the opened witness's, and `traits` names the trait of each witness protocol the trait's
-/// methods are handed.
+/// Where a requirement whose witnesses are adapted is written: `at_opened` writes a type of the
+/// side the requirement is called at as the other side's, the opened witness's or the original
+/// object's, and `traits` names the trait of each witness protocol the requirement is handed.
 pub(super) struct Scope<'scope> {
     pub(super) at_opened: &'scope dyn Fn(&SwiftType) -> SwiftType,
     pub(super) traits: &'scope [(SwiftType, TraitId)],
@@ -33,9 +35,9 @@ pub(super) struct Scope<'scope> {
 /// protocol's associated types, by the name of the parameter each is handed as, and the adapters
 /// declared for them.
 #[derive(Default)]
-pub(super) struct Adapted {
-    pub(super) handed: Vec<(String, Expression)>,
-    pub(super) declared: Vec<Declaration>,
+pub(crate) struct Adapted {
+    pub(crate) handed: Vec<(String, Expression)>,
+    pub(crate) declared: Vec<Declaration>,
 }
 
 /// What a clause fixes an associated type of a witness to: its name, and what it is at the opened
@@ -119,14 +121,33 @@ fn handed_member(name: &str, protocol: &SwiftType) -> Declaration {
 }
 
 impl SwiftCodegen<'_> {
-    /// What the requirement `function`, at `index` among the protocol's members of the enum
-    /// `beside`, hands the impl's in place of each witness its where-clause fixes by the
-    /// protocol's associated types.
+    /// What a crossed conformer's requirement `function`, of a method with bounds of its own whose
+    /// witnesses are of `traits`, hands the original's in place of each witness its where-clause
+    /// ties to a member of the object, of which `renames` writes each as the original's: an
+    /// adapter of it at the original's members, each named after `prefix`.
+    pub(crate) fn adapted_requirement(
+        &self,
+        function: &Function,
+        prefix: &str,
+        renames: &[(String, String)],
+        traits: &[(SwiftType, TraitId)],
+        place: SpanId,
+    ) -> Option<Adapted> {
+        let scope = Scope {
+            at_opened: &|ty: &SwiftType| ty.renamed(renames),
+            traits,
+            place,
+        };
+        self.adapted_witnesses(function, prefix, &scope, &mut Vec::new())
+    }
+
+    /// What the requirement `function`, of the enum whose adapters are named after `prefix`,
+    /// hands the impl's in place of each witness its where-clause fixes by the protocol's
+    /// associated types.
     pub(super) fn adapted_witnesses(
         &self,
         function: &Function,
-        index: usize,
-        beside: &Beside,
+        prefix: &str,
         scope: &Scope<'_>,
         visiting: &mut Vec<SymbolId>,
     ) -> Option<Adapted> {
@@ -192,7 +213,7 @@ impl SwiftCodegen<'_> {
                 );
                 return None;
             };
-            let name = format!("{}_{index}_{generic}", beside.name);
+            let name = format!("{prefix}_{generic}");
             let handed = if conforms == Runtime::DropGlue.ty(Vec::new()) {
                 // Glue is the runtime's of the value it reads back.
                 let Some(value) = fixed.iter().find(|fixed| fixed.name == "Value") else {

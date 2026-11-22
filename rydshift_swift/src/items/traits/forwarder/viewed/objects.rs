@@ -19,7 +19,7 @@ use super::super::nested::{Leaves, Toward, crossing, impl_type};
 use super::crossable::in_forwarder;
 use crate::SwiftCodegen;
 use crate::items::objects::{
-    CrossedObject, CrossingWay, Inherited, ORIGINAL, fixing, original_name,
+    Bounded, CrossedObject, CrossingWay, Inherited, ORIGINAL, fixing, original_name,
 };
 use crate::swift::{Argument, Cast, Expression, Generic, Requirement, Type as SwiftType};
 
@@ -225,7 +225,7 @@ impl SwiftCodegen<'_> {
             let existential =
                 self.swift_type(&Type::TraitObject(Box::new(object.clone())), Some(place))?;
             let vacant = vacant.get(index).cloned().unwrap_or_default();
-            let crossing = self.crossed_object(symbol, vacant.clone(), place)?;
+            let crossing = self.crossed_object(symbol, Bounded::Slotted(vacant.clone()), place)?;
             let generic_side: Vec<SwiftType> = existential_arguments(&existential)
                 .iter()
                 .map(of_forwarder)
