@@ -831,11 +831,14 @@ the code handing the view writes from the proofs the proof of the bound carries 
 trait's methods name (`Proof::objects`), a forwarder handing the forwarder of each supertrait of
 the crate's the generics that stand for that one's; where the impl holds the type such a bound
 bounds, its own iterator, otherwise than the caller, its witness is written at the impl's form as
-at any iterator for the iterator traits, `IntoIterator`, the conversions and borrows of itself,
-`ToOwned` and `Any`, and is otherwise the caller's reached through the crossing the code handing
-the view registered of the two forms: the runtime's `Converted…` of `Clone`, `Debug` and `Default`
-(`iter/ConvertedWitnesses.swift`) and, of a trait of the crate's, the module's converted
-forwarder, each requirement the caller's impl's, the form it takes and gives crossed
+at any iterator for the iterator traits, `IntoIterator` and the conversions and borrows of itself,
+and is otherwise the caller's reached through the crossing the code handing the view registered
+of the two forms, and of the iterator's elements: the runtime's `Converted…` of `Clone`, `Debug`,
+`Default`, `ToOwned`, `Any` and `AsRef<[T]>` (`iter/ConvertedWitnesses.swift`) and, of a trait of
+the crate's, the module's converted forwarder, each requirement the caller's impl's, the form it
+takes and gives crossed, and each supertrait's witness the one at the form; toward the impl, a
+bound of the view the call hands no witness of is written as any such bound is, from what its
+proof carries of its members and objects
 (`forwarder/converted.rs`, `handed/iterated/converted.rs`) (`forwarder/viewed/objects.rs`,
 `handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
 to such an impl, or a type the bound names otherwise, and back, the code handing the view
