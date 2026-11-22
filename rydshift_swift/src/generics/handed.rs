@@ -436,6 +436,10 @@ impl<'ir> Lowering<'ir, '_> {
                     continue;
                 }
             }
+            if let Some(lent) = self.object_lent_to_generic(value, argument, declared, span) {
+                *value = lent?;
+                continue;
+            }
             if let Some(lent) =
                 self.lent_taken_back(value, declared, &instantiation, span, &mut deferred)
             {

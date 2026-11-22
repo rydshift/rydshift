@@ -399,3 +399,34 @@ pub(super) fn shared_receiver(made: &Made<'_>) -> SwiftExpression {
         Pointer::Mutable => held.member("value"),
     }
 }
+
+impl Lowering<'_, '_> {
+    /// `value`, an object of a trait of the crate's the IR hands as itself where Rust reborrows
+    /// it mutably (`&mut *boxed`), of `argument`, handed to generic code that takes a `&mut` of
+    /// a type parameter, `declared`, which holds it as a place: the place of the object, which
+    /// Rust never writes through a borrow of an unsized value. `None` for any other argument.
+    pub(crate) fn object_lent_to_generic(
+        &mut self,
+        value: &SwiftExpression,
+        argument: &Type,
+        declared: &Type,
+        span: SpanId,
+    ) -> Option<Option<SwiftExpression>> {
+        let Type::Reference {
+            mutable: true,
+            pointee: taken,
+        } = declared
+        else {
+            return None;
+        };
+        if !matches!(**taken, Type::Parameter(_) | Type::Projection { .. })
+            || !matches!(argument, Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)))
+        {
+            return None;
+        }
+        Some(
+            self.ty(argument, span)
+                .map(|object| unwritten(value.clone(), object)),
+        )
+    }
+}
