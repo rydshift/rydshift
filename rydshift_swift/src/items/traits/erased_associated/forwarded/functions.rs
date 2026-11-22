@@ -1,10 +1,7 @@
 //! The members of a forwarding enum that open the impl's witness: each requirement, which calls
 //! the impl's own, and each witness its protocol names, which gives the impl's.
 
-use std::cell::Cell;
-
 use rydshift_ir::item::TraitMethod;
-use rydshift_ir::types::Type;
 
 use super::{Beside, FORWARDED, OPENED};
 use crate::items::recast::{
@@ -57,26 +54,6 @@ pub(super) fn opening(
                     .call(vec![Expression::TypeName(beside.ty()).member(FORWARDED)]),
             )),
         ],
-    }
-}
-
-/// How a value of `ty`, a type a method of the trait takes or gives, crosses: in a place where it
-/// holds a `&mut`, whose objects of the runtime's each side reaches as one, as a `&mut` of a vector
-/// is the vector itself.
-fn crossing(ty: Option<&Type>) -> Crossing {
-    let holds = Cell::new(false);
-    if let Some(ty) = ty {
-        ty.replaced(&|part| {
-            if matches!(part, Type::Reference { mutable: true, .. }) {
-                holds.set(true);
-            }
-            None
-        });
-    }
-    if holds.get() {
-        Crossing::Placed
-    } else {
-        Crossing::Moved
     }
 }
 
@@ -150,7 +127,10 @@ pub(super) fn forwarded_function(
                 (&ours, &theirs),
                 leaf,
                 remade,
-                crossing(method.params.get(position)),
+                method
+                    .params
+                    .get(position)
+                    .map_or(Crossing::Moved, Crossing::of),
             )?
         };
         arguments.push(Argument {
@@ -181,7 +161,7 @@ pub(super) fn forwarded_function(
             (&given_type, &ours),
             leaf,
             remade,
-            crossing(Some(&method.output)),
+            Crossing::of(&method.output),
         )?)));
     }
     let open = Function {

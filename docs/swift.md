@@ -983,10 +983,10 @@ and written back as the call ends, however it ends, so what the callee changes i
 vector it pushes to, which the recast makes a new value of, is the caller's as Rust leaves the
 place, a panic's unwinding included (`crossed/method.rs`, `forwarded/functions.rs`, the runtime's
 `MutRef.lent`). One whose borrow outlives the call is a view of the place, and a value in a place,
-which a `&mut` a requirement takes or gives refers to, is made with each vector, deque or box it
-holds a view of the other side's, each of whose changes is made that one's too, in place, and
-which crosses back as that one (`Crossing::Placed` in `items/recast.rs`, the runtime's
-`Placing.swift`): a vector the caller pushes to through a `&mut` the impl gives back, of what it
+which a `&mut` a requirement or a crossed conformer's method takes or gives refers to, as
+vectors nested in a vector, is made with each vector, deque or box it holds a view of the other
+side's, each of whose changes is made that one's too, in place, and which crosses back as that one
+(`Crossing::Placed` in `items/recast.rs`, `adts/objects.rs`, the runtime's `Placing.swift`): a vector the caller pushes to through a `&mut` the impl gives back, of what it
 was handed or of its own, is the one both hold, as Rust's `&mut` is one place. A bound by
 an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
 which forwards to the impl's where the bound fixes the items, as the impl's are then the same

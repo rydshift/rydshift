@@ -7,6 +7,10 @@
 //! runtime's in it a view of the other's, each of whose changes is made that one's too
 //! (`Crossing::Placed`, the runtime's `Placing.swift`).
 
+use std::cell::Cell;
+
+use rydshift_ir::types::Type;
+
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
@@ -22,6 +26,26 @@ const CROSSED: [Runtime; 3] = [Runtime::Vec, Runtime::VecDeque, Runtime::Box];
 pub(crate) enum Crossing {
     Moved,
     Placed,
+}
+
+impl Crossing {
+    /// How a value of `ty`, a type a method takes or gives, crosses: in a place where it holds a
+    /// `&mut`, whose objects of the runtime's each side reaches as one, as a `&mut` of a vector
+    /// is the vector itself.
+    pub(crate) fn of(ty: &Type) -> Crossing {
+        let holds = Cell::new(false);
+        ty.replaced(&|part| {
+            if matches!(part, Type::Reference { mutable: true, .. }) {
+                holds.set(true);
+            }
+            None
+        });
+        if holds.get() {
+            Crossing::Placed
+        } else {
+            Crossing::Moved
+        }
+    }
 }
 
 /// Whether a value of `from` is one of `to` by Swift's cast, where the two are leaves each side

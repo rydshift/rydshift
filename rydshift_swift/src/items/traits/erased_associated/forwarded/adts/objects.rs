@@ -17,7 +17,7 @@ use rydshift_ir::symbol::SpanId;
 use super::super::leaves::renamed_leaves;
 use crate::SwiftCodegen;
 use crate::items::objects::{Bounded, CrossingWay, ORIGINAL};
-use crate::items::recast::{Leaf, Remade, recast_through};
+use crate::items::recast::{Crossing, Leaf, Remade, recast_crossing};
 use crate::items::recasters::{Recasting, recaster};
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::thrown::panics;
@@ -129,7 +129,20 @@ pub(super) fn crossed_object(
             CrossingWay::Given => (original, side, true),
             CrossingWay::PlacedBack => (original, side, false),
         };
-        let made = recast_through(Expression::name("part"), &taken, &given, leaf, remade)?;
+        // What a method takes or gives that holds a `&mut` is in a place both sides reach, as a
+        // `&mut` of a vector is the vector itself: each object of the runtime's in it is made a
+        // view of the other side's.
+        let crossing = match each.way {
+            CrossingWay::Taken | CrossingWay::Given => Crossing::of(&each.declared),
+            CrossingWay::PlacedIn | CrossingWay::PlacedBack => Crossing::Moved,
+        };
+        let made = recast_crossing(
+            Expression::name("part"),
+            (&taken, &given),
+            leaf,
+            remade,
+            crossing,
+        )?;
         handed.push(Argument {
             label: Some(each.label.clone()),
             value: Expression::Closure {
